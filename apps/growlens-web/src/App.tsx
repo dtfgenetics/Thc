@@ -13,6 +13,7 @@ import {
   luxToPpfd,
   round,
 } from './calculations';
+import { inspectPhoto } from './photoEvidence';
 import { diagnoseSymptoms, symptomOptions } from './diagnostics';
 import {
   createId,
@@ -637,7 +638,7 @@ export default function App() {
             <form className="stack-form" onSubmit={saveObservation}>
               <label>Plant<select value={observationPlantId} onChange={(event) => setObservationPlantId(event.target.value)}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input type="file" accept="image/*" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
-              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><figcaption>{photoPreview.name} · preview only in this foundation build</figcaption></figure> : null}
+              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><figcaption>{photoPreview.name}</figcaption><PhotoEvidence url={photoPreview.url} /></figure> : null}
               <fieldset className="symptom-grid"><legend>Visible symptoms</legend>{symptomOptions.map(([code, label]) => <label className={selectedSymptoms.includes(code) ? 'symptom-option selected' : 'symptom-option'} key={code}><input type="checkbox" checked={selectedSymptoms.includes(code)} onChange={() => toggleSymptom(code)} /><span>{label}</span></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
@@ -693,4 +694,18 @@ export default function App() {
       <nav className="bottom-nav" aria-label="Mobile navigation">{navItems.slice(0, 6).map((item) => <button key={item.route} className={route === item.route ? 'active' : ''} onClick={() => navigate(item.route)}><span>{item.icon}</span><small>{item.label}</small></button>)}</nav>
     </div>
   );
+}
+
+function PhotoEvidence({url}:{url:string}){
+ const [report,setReport]=useState('');
+ useEffect(()=>{
+   let active=true;
+   setReport('Measuring image locally…');
+   fetch(url).then(r=>r.blob()).then(blob=>inspectPhoto(new File([blob],'photo',{type:blob.type}))).then(m=>{
+     if(active) setReport((m.limited?'Image quality limited. ':'')+
+       'Whole-image color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Candidate color coverage '+Math.round(m.candidateCoverage*100)+'%. '+(m.candidateCoverage<0.2?'Little candidate tissue color detected. ':'')+'Color filtering cannot distinguish leaves from similarly colored backgrounds. Confirm visible symptoms below.');
+   }).catch(()=>{if(active)setReport('Image could not be measured. Choose a supported, clear photo.');});
+   return ()=>{active=false;};
+ },[url]);
+ return <p role="status">{report}</p>;
 }
