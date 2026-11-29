@@ -13,7 +13,7 @@ import {
   luxToPpfd,
   round,
 } from './calculations';
-import { inspectPhoto, validatePhoto } from './photoEvidence';
+import { inspectPhoto, validatePhoto, suggestObservations } from './photoEvidence';
 import { diagnoseSymptoms, symptomOptions, verifyDifferential } from './diagnostics';
 import {
   createId,
@@ -702,14 +702,17 @@ export default function App() {
 function PhotoEvidence({url}:{url:string}){
  const [report,setReport]=useState('');
  const [centerCrop,setCenterCrop]=useState(false);
+ const [prompts,setPrompts]=useState<string[]>([]);
  useEffect(()=>{
    let active=true;
    setReport('Measuring image locally…');
+   setPrompts([]);
    fetch(url).then(r=>r.blob()).then(blob=>inspectPhoto(new File([blob],'photo',{type:blob.type}),centerCrop)).then(m=>{
+     if(active) setPrompts(suggestObservations(m).map(s=>s.prompt));
      if(active) setReport((m.limited?'Image quality limited. ':'')+
        'Analyzed-region color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Candidate color coverage '+Math.round(m.candidateCoverage*100)+'%. '+(m.candidateCoverage<0.2?'Little candidate tissue color detected. ':'')+'Brown-colored regions above noise threshold: '+m.brownRegionCount+'. Largest: '+m.largestBrownRegion+' pixels. Relative spatial detail: '+(m.sharpness===null?'unavailable':m.sharpness.toFixed(1))+'. Color filtering cannot distinguish leaves from similarly colored backgrounds. Confirm visible symptoms below.');
    }).catch(()=>{if(active)setReport('Image could not be measured. Choose a supported, clear photo.');});
    return ()=>{active=false;};
  },[url,centerCrop]);
- return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p></div>;
+ return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p>{prompts.length>0&&<ul>{prompts.map(prompt=><li key={prompt}>{prompt}</li>)}</ul>}</div>;
 }
