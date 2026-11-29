@@ -83,6 +83,7 @@ export type Observation = {
   id: string;
   plantId: string | null;
   symptoms: string[];
+  absentSymptoms?: string[];
   notes: string;
   possibleCauses: string[];
   severity?: ObservationSeverity;

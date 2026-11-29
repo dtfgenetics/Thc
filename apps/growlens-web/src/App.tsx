@@ -16,7 +16,8 @@ import {
 import { inspectPhoto, validatePhoto, suggestObservations } from './photoEvidence';
 import { symptomOptions } from './diagnostics';
 import {runDiagnosticEngine} from './diagnostics/diagnosticEngine';
-import {fromSelectedSymptoms} from './diagnostics/evidence/symptomExtraction';
+import type {SpatialEvidence} from './diagnostics/reasoning/spatialReasoning';
+import {savedObservationEvidence} from './diagnostics/evidence/savedObservations';
 import {
   createId,
   emptyState,
@@ -29,6 +30,8 @@ import type {
   EntryType,
   GrowLensState,
   PlantStage,
+  ObservationTissue,
+  ObservationPlantLocation,
 } from './types';
 
 type Route = 'dashboard' | 'grow' | 'diary' | 'tasks' | 'tools' | 'observe' | 'settings';
@@ -138,7 +141,11 @@ export default function App() {
   const [calibrationFactor, setCalibrationFactor] = useState(0.015);
 
   const [observationPlantId, setObservationPlantId] = useState('');
-  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
+  const [observationTissue,setObservationTissue]=useState<ObservationTissue|''>('');
+  const [observationLocation,setObservationLocation]=useState<ObservationPlantLocation|''>('');
+  const [includeHistory,setIncludeHistory]=useState(false);
+  const [symptomStates,setSymptomStates]=useState<Record<string,'present'|'absent'|'unknown'>>({});
+  const selectedSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='present');
   const [observationNotes, setObservationNotes] = useState('');
   const [photoPreview, setPhotoPreview] = useState<{ name: string; url: string } | null>(null);
 
@@ -179,7 +186,12 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(fromSelectedSymptoms(selectedSymptoms)), [selectedSymptoms]);
+  const {results:diagnosisResults,verification,guidance,conflicts,evidenceReview} = useMemo(()=>{
+    const now=Date.now(),scope=observationPlantId?{specimenId:observationPlantId}:undefined;
+    const history=includeHistory?savedObservationEvidence(data.observations,observationPlantId,observationTissue||undefined,observationLocation||undefined,now):[];
+    const current=Object.entries(symptomStates).map(([code,state]):SpatialEvidence=>({code,state,source:'user',observedAt:new Date(now).toISOString(),...(scope??{})}));
+    return runDiagnosticEngine([...history,...current],{tissue:observationTissue,locationOnPlant:observationLocation},now,scope);
+  },[symptomStates,observationTissue,observationLocation,observationPlantId,includeHistory,data.observations]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -345,13 +357,17 @@ export default function App() {
 
   function saveObservation(event: FormEvent) {
     event.preventDefault();
-    if (selectedSymptoms.length === 0 && !observationNotes.trim()) return;
+    const absentSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='absent');
+    if (selectedSymptoms.length === 0 && absentSymptoms.length===0 && !observationNotes.trim()) return;
     setData((current) => ({
       ...current,
       observations: [...current.observations, {
         id: createId('observation'),
         plantId: observationPlantId || null,
         symptoms: selectedSymptoms,
+        absentSymptoms,
+        ...(observationTissue?{tissue:observationTissue}:{}),
+        ...(observationLocation?{locationOnPlant:observationLocation}:{}),
         notes: observationNotes.trim(),
         possibleCauses: diagnosisResults.map((result) => result.cause),
         createdAt: new Date().toISOString(),
@@ -362,9 +378,7 @@ export default function App() {
   }
 
   function toggleSymptom(code: string) {
-    setSelectedSymptoms((current) => current.includes(code)
-      ? current.filter((symptom) => symptom !== code)
-      : [...current, code]);
+    setSymptomStates(current=>({...current,[code]:current[code]==='present'?'unknown':'present'}));
   }
 
   function handlePhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -642,14 +656,21 @@ export default function App() {
               <label>Plant<select value={observationPlantId} onChange={(event) => setObservationPlantId(event.target.value)}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
               {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
-              <fieldset className="symptom-grid"><legend>Visible symptoms</legend>{symptomOptions.map(([code, label]) => <label className={selectedSymptoms.includes(code) ? 'symptom-option selected' : 'symptom-option'} key={code}><input type="checkbox" checked={selectedSymptoms.includes(code)} onChange={() => toggleSymptom(code)} /><span>{label}</span></label>)}</fieldset>
+              <label>Tissue observed<select value={observationTissue} onChange={e=>setObservationTissue(e.target.value as ObservationTissue|'')}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
+              <label>Location on plant<select value={observationLocation} onChange={e=>setObservationLocation(e.target.value as ObservationPlantLocation|'')}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
+              <label><input type="checkbox" checked={includeHistory} disabled={!observationPlantId||!observationTissue||!observationLocation} onChange={e=>setIncludeHistory(e.target.checked)}/> Include matching observations from the last 24 hours</label>
+              <fieldset className="symptom-grid"><legend>Inspected symptoms</legend><p>Choose absent only after inspecting. Unknown means not established.</p>{symptomOptions.map(([code,label])=><label key={code}>{label}<select value={symptomStates[code]??'unknown'} onChange={e=>setSymptomStates(current=>({...current,[code]:e.target.value as 'present'|'absent'|'unknown'}))}><option value="unknown">Unknown</option><option value="present">Present</option><option value="absent">Absent after inspection</option></select></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
             </form>
           </Section>
           <Section title="Possible causes" description="Ranked by current supporting and conflicting evidence.">
             <p role="status">{verification.status === "ambiguous" ? "Competing or conflicting explanations: additional observations needed." : verification.status === "verification-required" ? "Possible causes only. Independent verification is required." : "Insufficient evidence for a differential."}</p>
-            {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
+            {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}{result.contextualEvidence.length>0&&<p><strong>Context:</strong> {result.contextualEvidence.join(', ')}</p>}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
+            {conflicts.length>0&&<p role="alert">Conflicting observations: {conflicts.join(', ')}. Resolve before interpreting results.</p>}
+            {evidenceReview.missing.some(m=>m.codes.length>0)&&<details><summary>Missing evidence to investigate</summary>{evidenceReview.missing.filter(m=>m.codes.length>0).map(m=><p key={m.cause}><strong>{m.cause}:</strong> {m.codes.map(c=>c.replaceAll('-',' ')).join(', ')}</p>)}</details>}
+            {evidenceReview.alternatives.length>0&&<details><summary>Compare alternative explanations</summary><p>These are distinguishing observations from the rule catalog, not proof of a cause.</p>{evidenceReview.alternatives.map(a=><section key={a.alternative}><h4>{diagnosisResults[0]?.cause} versus {a.alternative}</h4><p>Investigate evidence more specific to the leading possibility: {a.leadingOnly.map(c=>c.replaceAll('-',' ')).join(', ')||'No remaining unique checks in the catalog.'}</p><p>Investigate evidence more specific to the alternative: {a.alternativeOnly.map(c=>c.replaceAll('-',' ')).join(', ')||'No remaining unique checks in the catalog.'}</p></section>)}</details>}
+            <section aria-label="Verification guidance"><h3>Verification guidance</h3><p>Status: {guidance.status.replaceAll('-',' ')}. No treatment is authorized by this assessment.</p><ul>{guidance.actions.map(action=><li key={action}>{action}</li>)}</ul>{guidance.checks.length>0&&<details><summary>Combined verification checklist</summary><ol>{guidance.checks.map(check=><li key={check}>{check}</li>)}</ol></details>}</section>
             <div className="warning-note"><strong>Safety rule</strong><span>Do not stack treatments based on a guess. Verify root-zone conditions, environment, pest evidence, and symptom location first.</span></div>
           </Section>
         </div>
@@ -702,18 +723,20 @@ export default function App() {
 
 function PhotoEvidence({url,selected,onToggle}:{url:string;selected:string[];onToggle:(code:string)=>void}){
  const [report,setReport]=useState('');
+ const [measurements,setMeasurements]=useState<Awaited<ReturnType<typeof inspectPhoto>>|null>(null);
  const [centerCrop,setCenterCrop]=useState(false);
  const [prompts,setPrompts]=useState<ReturnType<typeof suggestObservations>>([]);
  useEffect(()=>{
    let active=true;
    setReport('Measuring image locally…');
+   setMeasurements(null);
    setPrompts([]);
    fetch(url).then(r=>r.blob()).then(blob=>inspectPhoto(new File([blob],'photo',{type:blob.type}),centerCrop)).then(m=>{
-     if(active) setPrompts(suggestObservations(m));
+     if(active){setPrompts(suggestObservations(m));setMeasurements(m);}
      if(active) setReport((m.limited?'Image quality limited. ':'')+
        'Analyzed-region color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Candidate color coverage '+Math.round(m.candidateCoverage*100)+'%. '+(m.candidateCoverage<0.2?'Little candidate tissue color detected. ':'')+'Brown-colored regions above noise threshold: '+m.brownRegionCount+'. Largest: '+m.largestBrownRegion+' pixels. Relative spatial detail: '+(m.sharpness===null?'unavailable':m.sharpness.toFixed(1))+'. Color filtering cannot distinguish leaves from similarly colored backgrounds. Confirm visible symptoms below.');
    }).catch(()=>{if(active)setReport('Image could not be measured. Choose a supported, clear photo.');});
    return ()=>{active=false;};
  },[url,centerCrop]);
- return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p>{prompts.length>0&&<ul>{prompts.map(prompt=><li key={prompt.code}><label><input type="checkbox" checked={selected.includes(prompt.code)} onChange={()=>onToggle(prompt.code)} /> {prompt.prompt} Confirm only if observed.</label></li>)}</ul>}</div>;
+ return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p>{measurements&&<details><summary>Image measurement details</summary><dl><dt>Opaque samples</dt><dd>{measurements.exposure.samples}</dd><dt>Mean image intensity (0–255)</dt><dd>{measurements.exposure.meanLuminance?.toFixed(1)??'Unavailable'}</dd><dt>Intensity standard deviation</dt><dd>{measurements.exposure.luminanceStdDev?.toFixed(1)??'Unavailable'}</dd><dt>Dark / bright pixel fractions</dt><dd>{measurements.exposure.darkFraction===null?'Unavailable':(100*measurements.exposure.darkFraction).toFixed(1)+'%'} / {measurements.exposure.brightFraction===null?'Unavailable':(100*measurements.exposure.brightFraction).toFixed(1)+'%'}</dd><dt>Experimental green foreground coverage</dt><dd>{measurements.foregroundCandidate.status==='unresolved'?'Unresolved':(100*(measurements.foregroundCandidate.coverage??0)).toFixed(1)+'%'}</dd><dt>Candidate connected regions</dt><dd>{measurements.foregroundCandidate.status==='unresolved'?'Unavailable':measurements.foregroundCandidate.regionCount}</dd></dl><p>These are camera-space image measurements, not confirmed tissue or disease findings. Green backgrounds may be included and discolored tissue may be missed.</p></details>}{prompts.length>0&&<ul>{prompts.map(prompt=><li key={prompt.code}><label><input type="checkbox" checked={selected.includes(prompt.code)} onChange={()=>onToggle(prompt.code)} /> {prompt.prompt} Confirm only if observed.</label></li>)}</ul>}</div>;
 }

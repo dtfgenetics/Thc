@@ -1,6 +1,8 @@
 import {measureTexture} from './diagnostics/vision/textureAnalysis';
 import {measureVeinCandidates} from './diagnostics/vision/veinDetection';
-import {applyRegionMask} from './diagnostics/vision/segmentation';
+import {measureColorDistribution} from './diagnostics/vision/colorDistribution';
+import {measureMorphology} from './diagnostics/vision/morphology';
+import {applyRegionMask,estimateForeground} from './diagnostics/vision/segmentation';
 import {measureSharpness} from './diagnostics/vision/imageQuality';
 import {connectedRegions} from './diagnostics/vision/lesionAnalysis';
 export {measureSharpness,connectedRegions};
@@ -18,7 +20,11 @@ export function measurePhotoDescriptors(data:Uint8ClampedArray,width:number,heig
  const edges=measureVeinCandidates(pixels,width,height);
  let sum=0;
  for(let i=0;i<edges.magnitude.length;i++)if(edges.valid[i])sum+=edges.magnitude[i];
- return {...color,sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
+ const {histograms,...exposure}=measureColorDistribution(pixels,width,height);
+ const candidate=estimateForeground(pixels,width,height);
+ const regions=measureMorphology(candidate.mask,width,height);
+ // Candidate green regions never replace the original measurement or assert tissue identity.
+ return {...color,exposure,foregroundCandidate:{status:candidate.status,coverage:candidate.coverage,threshold:candidate.threshold,regionCount:regions.length,largestRegion:regions[0]??null},sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
 }
 export async function inspectPhoto(file: File, centerCrop=false){
   validatePhoto(file);
