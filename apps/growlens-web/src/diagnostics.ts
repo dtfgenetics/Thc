@@ -251,8 +251,10 @@ export const symptomOptions = [
 export function diagnoseSymptoms(
   selectedSymptoms: string[],
   context: DiagnosticContext = {},
+  absentSymptoms: readonly string[] = [],
 ): DiagnosticResult[] {
-  const selected = new Set(selectedSymptoms);
+  const absent = new Set(absentSymptoms);
+  const selected = new Set(selectedSymptoms.filter(code => !absent.has(code)));
   return rules
     .map((rule) => {
       const evidence = Object.keys(rule.supports).filter((symptom) => selected.has(symptom));
@@ -270,7 +272,8 @@ export function diagnoseSymptoms(
       }
 
       const positive = evidence.reduce((sum, symptom) => sum + rule.supports[symptom], 0) + contextScore;
-      const negative = conflicts.reduce((sum, symptom) => sum + rule.conflicts[symptom], 0);
+      const absentDirect = (rule.directSymptoms ?? []).filter(code => absent.has(code));
+      const negative = absentDirect.reduce((sum, code) => sum + (rule.supports[code] ?? 0), 0) + conflicts.reduce((sum, symptom) => sum + rule.conflicts[symptom], 0);
       const score = Math.max(0, positive - negative);
       const hasDirectEvidence = (rule.directSymptoms ?? []).some((symptom) => selected.has(symptom));
       const evidenceQuality: DiagnosticEvidenceQuality = hasDirectEvidence
@@ -281,7 +284,7 @@ export function diagnoseSymptoms(
 
       let confidence: DiagnosticResult['confidence'] = score >= 3 && evidence.length >= 2 ? 'medium' : 'low';
       if (score >= 6 && evidence.length >= 2 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
-      if (conflicts.length > 0) confidence = 'low';
+      if (conflicts.length > 0 || absentDirect.length > 0) confidence = 'low';
 
       return {
         cause: rule.cause,
@@ -290,7 +293,7 @@ export function diagnoseSymptoms(
         score,
         evidence,
         contextualEvidence,
-        conflicts,
+        conflicts: [...conflicts, ...absentDirect.map(code => `absent:${code}`)],
         verifyNext: rule.verifyNext,
       } satisfies DiagnosticResult;
     })
