@@ -29,6 +29,16 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible salt deposition",supports:{"surface-salt-crust":3},conflicts:{},verifyNext:["Distinguish mineral deposits from biological growth using water and substrate analysis."]},
+  {cause:"Possible iron toxicity",supports:{"bronzing-young-leaves":3},conflicts:{},verifyNext:["Obtain tissue analysis; bronzing is nonspecific."]},
+  {cause:"Possible manganese toxicity",supports:{"dark-speckling":3},conflicts:{},verifyNext:["Compare tissue analysis with unaffected plants."]},
+  {cause:"Possible copper uptake disorder",supports:{"distorted-wilting-tips":3},conflicts:{},verifyNext:["Exclude physical and vascular injury and obtain tissue analysis."]},
+  {cause:"Possible molybdenum uptake disorder",supports:{"marginal-chlorosis":3},conflicts:{},verifyNext:["Obtain tissue analysis; compare other nutrient disorders."]},
+  {cause:"Possible sodium injury",supports:{"salt-exposure-history":3},conflicts:{},verifyNext:["Confirm sodium concentration with laboratory water or tissue analysis."]},
+  {cause:"Possible chloride injury",supports:{"chloride-exposure-history":3},conflicts:{},verifyNext:["Confirm chloride concentration through laboratory testing."]},
+  {cause:"Possible mealybug infestation",supports:{"cottony-insect-clusters":3},conflicts:{},verifyNext:["Inspect individual insects under magnification."]},
+  {cause:"Possible caterpillar injury",supports:{"chewed-leaves-frass":3},conflicts:{},verifyNext:["Inspect for larvae and distinguish other chewing organisms."]},
+  {cause:"Possible slug or snail injury",supports:{"slime-trails":3},conflicts:{},verifyNext:["Inspect for mollusks and distinguish mechanical damage."]},
   {cause:"Possible bacterial leaf spot",supports:{"water-soaked-spots":3},conflicts:{},verifyNext:["Obtain laboratory identification; fungal and abiotic spots can look similar."]},
   {cause:"Possible fungal leaf spot",supports:{"expanding-ringed-spots":3},conflicts:{},verifyNext:["Inspect lesion margins and obtain microscopy or laboratory identification."]},
   {cause:"Possible vascular wilt",supports:{"vascular-browning":3},conflicts:{},verifyNext:["Seek laboratory testing; discoloration alone does not establish a pathogen."]},
@@ -149,6 +159,16 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["surface-salt-crust","Crystalline crust on substrate"],
+  ["bronzing-young-leaves","Bronzing of young leaves"],
+  ["dark-speckling","Dark speckling within leaf tissue"],
+  ["distorted-wilting-tips","Distorted wilting shoot tips"],
+  ["marginal-chlorosis","Marginal chlorosis without clear cause"],
+  ["salt-exposure-history","Documented sodium exposure"],
+  ["chloride-exposure-history","Documented chloride exposure"],
+  ["cottony-insect-clusters","Cottony insect clusters"],
+  ["chewed-leaves-frass","Chewed tissue with pellet-like deposits"],
+  ["slime-trails","Slime trails near irregular holes"],
   ["water-soaked-spots","Water-soaked leaf spots"],
   ["expanding-ringed-spots","Expanding spots with concentric rings"],
   ["vascular-browning","Internal vascular discoloration"],
