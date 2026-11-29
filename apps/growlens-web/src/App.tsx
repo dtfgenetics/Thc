@@ -703,7 +703,7 @@ function PhotoEvidence({url}:{url:string}){
    setReport('Measuring image locally…');
    fetch(url).then(r=>r.blob()).then(blob=>inspectPhoto(new File([blob],'photo',{type:blob.type}))).then(m=>{
      if(active) setReport((m.limited?'Image quality limited. ':'')+
-       'Whole-image color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Background and lighting affect these values; they do not establish a diagnosis. Confirm visible symptoms below.');
+       'Whole-image color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Candidate color coverage '+Math.round(m.candidateCoverage*100)+'%. '+(m.candidateCoverage<0.2?'Little candidate tissue color detected. ':'')+'Color filtering cannot distinguish leaves from similarly colored backgrounds. Confirm visible symptoms below.');
    }).catch(()=>{if(active)setReport('Image could not be measured. Choose a supported, clear photo.');});
    return ()=>{active=false;};
  },[url]);
