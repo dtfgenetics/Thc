@@ -29,6 +29,14 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible root restriction",supports:{"circling-roots":3},conflicts:{},verifyNext:["Inspect root architecture and distinguish restriction from root decay."]},
+  {cause:"Possible substrate compaction",supports:{"compacted-medium":3},conflicts:{},verifyNext:["Compare substrate structure and drainage with unaffected containers."]},
+  {cause:"Possible transplant injury",supports:{"recent-transplant-wilt":3},conflicts:{},verifyNext:["Review timing and inspect for physical root damage."]},
+  {cause:"Possible waterlogging",supports:{"standing-water":3},conflicts:{},verifyNext:["Verify drainage and distinguish temporary saturation from persistent waterlogging."]},
+  {cause:"Possible wind injury",supports:{"windward-damage":3},conflicts:{},verifyNext:["Compare exposed and sheltered tissue and inspect for abrasion."]},
+  {cause:"Possible frost injury",supports:{"post-frost-collapse":3},conflicts:{},verifyNext:["Review temperature records and distinguish freezing injury from decay."]},
+  {cause:"Possible sunscald",supports:{"exposed-bleached-patches":3},conflicts:{},verifyNext:["Compare shaded and exposed tissue and review recent exposure changes."]},
+  {cause:"Possible herbicide drift injury",supports:{"drift-pattern":3},conflicts:{},verifyNext:["Review nearby chemical applications and seek professional residue assessment."]},
   {cause:"Possible potassium uptake issue",supports:{"older-margin-necrosis":3,"older-leaves-yellow":1},conflicts:{"new-growth-twisted":2},verifyNext:["Compare age distribution and obtain substrate and tissue nutrient measurements."]},
   {cause:"Possible phosphorus uptake issue",supports:{"unusual-purple-leaves":2,"slow-growth":1},conflicts:{},verifyNext:["Distinguish genetic pigmentation and cold exposure from nutrient limitations."]},
   {cause:"Possible sulfur uptake issue",supports:{"young-uniform-yellow":3,"slow-growth":1},conflicts:{"older-leaves-yellow":2},verifyNext:["Compare with iron and nitrogen patterns; confirm with tissue analysis."]},
@@ -133,6 +141,14 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["circling-roots","Dense circling roots"],
+  ["compacted-medium","Visibly compacted substrate"],
+  ["recent-transplant-wilt","Wilting began after transplant"],
+  ["standing-water","Persistent standing water around roots"],
+  ["windward-damage","Damage concentrated on exposed side"],
+  ["post-frost-collapse","Tissue collapse after frost exposure"],
+  ["exposed-bleached-patches","Bleached patches on exposed surfaces"],
+  ["drift-pattern","Distorted growth along an exposure gradient"],
   ["older-margin-necrosis","Older leaf margins yellow or die"],
   ["unusual-purple-leaves","Unusual purple leaf discoloration"],
   ["young-uniform-yellow","Uniform yellowing of young leaves"],
