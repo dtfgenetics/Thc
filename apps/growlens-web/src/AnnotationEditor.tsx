@@ -2,8 +2,8 @@ import {useEffect,useState} from 'react';
 import {measureAnnotatedPhoto} from './diagnostics/guidance/annotatedArea';
 import type {NormalizedRegion} from './diagnostics/vision/regionSelection';
 const full:NormalizedRegion={left:0,top:0,right:1,bottom:1};
-type Result=Awaited<ReturnType<typeof measureAnnotatedPhoto>>;
-export function AnnotationEditor({url}:{url:string}){
+export type Result=Awaited<ReturnType<typeof measureAnnotatedPhoto>>;
+export function AnnotationEditor({url,onMeasurement}:{url:string;onMeasurement:(result:Result|null)=>void}){
  const [tissue,setTissue]=useState(full);
  const [regions,setRegions]=useState<NormalizedRegion[]>([]);
  const [confirmed,setConfirmed]=useState(false);
@@ -11,13 +11,13 @@ export function AnnotationEditor({url}:{url:string}){
  const [status,setStatus]=useState('');
  useEffect(()=>{
   let active=true;
-  setResult(null);setStatus('Measuring…');
+  setResult(null);onMeasurement(null);setStatus('Measuring…');
   fetch(url).then(r=>{if(!r.ok)throw new Error('Photo unavailable');return r.blob();})
    .then(blob=>measureAnnotatedPhoto(blob,tissue,regions,confirmed))
-   .then(value=>{if(active){setResult(value);setStatus('Measurement updated');}})
+   .then(value=>{if(active){setResult(value);onMeasurement(value);setStatus('Measurement updated');}})
    .catch(()=>{if(active)setStatus('Measurement unavailable. Check the image and region bounds.');});
   return ()=>{active=false;};
- },[url,tissue,regions,confirmed]);
+ },[url,tissue,regions,confirmed,onMeasurement]);
  function controls(region:NormalizedRegion,change:(r:NormalizedRegion)=>void){
   return (['left','top','right','bottom'] as const).map(key=><label key={key}>{key} ({Math.round(region[key]*100)}%)<input type="range" min={key==='right'?region.left+.01:key==='bottom'?region.top+.01:0} max={key==='left'?region.right-.01:key==='top'?region.bottom-.01:1} step={.01} value={region[key]} onChange={e=>change({...region,[key]:Number(e.target.value)})}/></label>);
  }
