@@ -16,7 +16,8 @@ import {
 import { inspectPhoto, validatePhoto, suggestObservations } from './photoEvidence';
 import { symptomOptions } from './diagnostics';
 import {runDiagnosticEngine} from './diagnostics/diagnosticEngine';
-import type {Evidence} from './diagnostics/evidence/evidenceSchema';
+import type {SpatialEvidence} from './diagnostics/reasoning/spatialReasoning';
+import {savedObservationEvidence} from './diagnostics/evidence/savedObservations';
 import {
   createId,
   emptyState,
@@ -142,6 +143,7 @@ export default function App() {
   const [observationPlantId, setObservationPlantId] = useState('');
   const [observationTissue,setObservationTissue]=useState<ObservationTissue|''>('');
   const [observationLocation,setObservationLocation]=useState<ObservationPlantLocation|''>('');
+  const [includeHistory,setIncludeHistory]=useState(false);
   const [symptomStates,setSymptomStates]=useState<Record<string,'present'|'absent'|'unknown'>>({});
   const selectedSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='present');
   const [observationNotes, setObservationNotes] = useState('');
@@ -184,7 +186,12 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const {results:diagnosisResults,verification,guidance,conflicts} = useMemo(() => runDiagnosticEngine(Object.entries(symptomStates).map(([code,state]):Evidence=>({code,state,source:'user'})),{tissue:observationTissue,locationOnPlant:observationLocation}), [symptomStates,observationTissue,observationLocation]);
+  const {results:diagnosisResults,verification,guidance,conflicts,evidenceReview} = useMemo(()=>{
+    const now=Date.now(),scope=observationPlantId?{specimenId:observationPlantId}:undefined;
+    const history=includeHistory?savedObservationEvidence(data.observations,observationPlantId,observationTissue||undefined,observationLocation||undefined,now):[];
+    const current=Object.entries(symptomStates).map(([code,state]):SpatialEvidence=>({code,state,source:'user',observedAt:new Date(now).toISOString(),...(scope??{})}));
+    return runDiagnosticEngine([...history,...current],{tissue:observationTissue,locationOnPlant:observationLocation},now,scope);
+  },[symptomStates,observationTissue,observationLocation,observationPlantId,includeHistory,data.observations]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -651,6 +658,7 @@ export default function App() {
               {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
               <label>Tissue observed<select value={observationTissue} onChange={e=>setObservationTissue(e.target.value as ObservationTissue|'')}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label>Location on plant<select value={observationLocation} onChange={e=>setObservationLocation(e.target.value as ObservationPlantLocation|'')}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
+              <label><input type="checkbox" checked={includeHistory} disabled={!observationPlantId||!observationTissue||!observationLocation} onChange={e=>setIncludeHistory(e.target.checked)}/> Include matching observations from the last 24 hours</label>
               <fieldset className="symptom-grid"><legend>Inspected symptoms</legend><p>Choose absent only after inspecting. Unknown means not established.</p>{symptomOptions.map(([code,label])=><label key={code}>{label}<select value={symptomStates[code]??'unknown'} onChange={e=>setSymptomStates(current=>({...current,[code]:e.target.value as 'present'|'absent'|'unknown'}))}><option value="unknown">Unknown</option><option value="present">Present</option><option value="absent">Absent after inspection</option></select></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
@@ -660,6 +668,7 @@ export default function App() {
             <p role="status">{verification.status === "ambiguous" ? "Competing or conflicting explanations: additional observations needed." : verification.status === "verification-required" ? "Possible causes only. Independent verification is required." : "Insufficient evidence for a differential."}</p>
             {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}{result.contextualEvidence.length>0&&<p><strong>Context:</strong> {result.contextualEvidence.join(', ')}</p>}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
             {conflicts.length>0&&<p role="alert">Conflicting observations: {conflicts.join(', ')}. Resolve before interpreting results.</p>}
+            {evidenceReview.missing.some(m=>m.codes.length>0)&&<details><summary>Missing evidence to investigate</summary>{evidenceReview.missing.filter(m=>m.codes.length>0).map(m=><p key={m.cause}><strong>{m.cause}:</strong> {m.codes.map(c=>c.replaceAll('-',' ')).join(', ')}</p>)}</details>}
             <p>Verification status: {guidance.status.replaceAll('-',' ')}. No treatment is authorized by this assessment.</p>
             <div className="warning-note"><strong>Safety rule</strong><span>Do not stack treatments based on a guess. Verify root-zone conditions, environment, pest evidence, and symptom location first.</span></div>
           </Section>
