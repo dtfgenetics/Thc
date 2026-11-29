@@ -315,3 +315,5 @@ export function verifyDifferential(results:DiagnosticResult[]){
  const status=!first?'insufficient-evidence':ambiguous||first.conflicts.length?'ambiguous':'verification-required';
  return {status,ambiguous,confirmed:false as const,checks:[...new Set(results.flatMap(r=>r.verifyNext))]};
 }
+
+export function diagnosticEvidenceCatalog(){return rules.map(r=>({cause:r.cause,supports:Object.keys(r.supports),conflicts:Object.keys(r.conflicts),direct:[...(r.directSymptoms??[])]}));}
