@@ -16,7 +16,7 @@ import {
 import { inspectPhoto, validatePhoto, suggestObservations } from './photoEvidence';
 import { symptomOptions } from './diagnostics';
 import {runDiagnosticEngine} from './diagnostics/diagnosticEngine';
-import {fromSelectedSymptoms} from './diagnostics/evidence/symptomExtraction';
+import type {Evidence} from './diagnostics/evidence/evidenceSchema';
 import {
   createId,
   emptyState,
@@ -142,7 +142,8 @@ export default function App() {
   const [observationPlantId, setObservationPlantId] = useState('');
   const [observationTissue,setObservationTissue]=useState<ObservationTissue|''>('');
   const [observationLocation,setObservationLocation]=useState<ObservationPlantLocation|''>('');
-  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
+  const [symptomStates,setSymptomStates]=useState<Record<string,'present'|'absent'|'unknown'>>({});
+  const selectedSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='present');
   const [observationNotes, setObservationNotes] = useState('');
   const [photoPreview, setPhotoPreview] = useState<{ name: string; url: string } | null>(null);
 
@@ -183,7 +184,7 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(fromSelectedSymptoms(selectedSymptoms),{tissue:observationTissue,locationOnPlant:observationLocation}), [selectedSymptoms,observationTissue,observationLocation]);
+  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(Object.entries(symptomStates).map(([code,state]):Evidence=>({code,state,source:'user'})),{tissue:observationTissue,locationOnPlant:observationLocation}), [symptomStates,observationTissue,observationLocation]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -368,9 +369,7 @@ export default function App() {
   }
 
   function toggleSymptom(code: string) {
-    setSelectedSymptoms((current) => current.includes(code)
-      ? current.filter((symptom) => symptom !== code)
-      : [...current, code]);
+    setSymptomStates(current=>({...current,[code]:current[code]==='present'?'unknown':'present'}));
   }
 
   function handlePhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -650,7 +649,7 @@ export default function App() {
               {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
               <label>Tissue observed<select value={observationTissue} onChange={e=>setObservationTissue(e.target.value as ObservationTissue|'')}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label>Location on plant<select value={observationLocation} onChange={e=>setObservationLocation(e.target.value as ObservationPlantLocation|'')}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
-              <fieldset className="symptom-grid"><legend>Visible symptoms</legend>{symptomOptions.map(([code, label]) => <label className={selectedSymptoms.includes(code) ? 'symptom-option selected' : 'symptom-option'} key={code}><input type="checkbox" checked={selectedSymptoms.includes(code)} onChange={() => toggleSymptom(code)} /><span>{label}</span></label>)}</fieldset>
+              <fieldset className="symptom-grid"><legend>Inspected symptoms</legend><p>Choose absent only after inspecting. Unknown means not established.</p>{symptomOptions.map(([code,label])=><label key={code}>{label}<select value={symptomStates[code]??'unknown'} onChange={e=>setSymptomStates(current=>({...current,[code]:e.target.value as 'present'|'absent'|'unknown'}))}><option value="unknown">Unknown</option><option value="present">Present</option><option value="absent">Absent after inspection</option></select></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
             </form>
