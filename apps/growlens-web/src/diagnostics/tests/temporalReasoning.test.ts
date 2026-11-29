@@ -1,6 +1,6 @@
 import {runDiagnosticEngine} from '../diagnosticEngine';
 import {it,expect} from 'vitest';
-import {assessTemporalEvidence} from '../reasoning/temporalReasoning';
+import {assessTemporalEvidence,partitionEvidenceByTime} from '../reasoning/temporalReasoning';
 import type {Evidence} from '../evidence/evidenceSchema';
 const r:Evidence={code:'white-powder',source:'user',state:'present',observedAt:'2026-01-01T00:00:00Z'};
 it('reports elapsed age without changing evidence state',()=>{
@@ -23,4 +23,13 @@ it('retains historical observation alongside unresolved future record',()=>{
  expect(report).toHaveLength(2);
  expect(report[0]).toMatchObject({state:'present',ageMs:86400000});
  expect(report[1]).toMatchObject({state:'absent',timing:'unresolved'});
+});
+
+it('partitions boundary, malformed and future timestamps consistently',()=>{
+ const asOf=Date.parse(r.observedAt!);
+ const malformed:Evidence={...r,observedAt:'invalid'};
+ const undated:Evidence={...r,observedAt:undefined};
+ const future:Evidence={...r,observedAt:'2026-01-02T00:00:00Z'};
+ expect(partitionEvidenceByTime([r,malformed,undated,future],asOf)).toEqual({eligible:[r,malformed,undated],future:[future]});
+ expect(()=>partitionEvidenceByTime([],NaN)).toThrow();
 });
