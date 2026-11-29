@@ -1,4 +1,4 @@
-import {assessTemporalEvidence} from './reasoning/temporalReasoning';
+import {assessTemporalEvidence,partitionEvidenceByTime} from './reasoning/temporalReasoning';
 import {traceEvidence} from './reasoning/causalReasoning';
 import {evaluateDifferential} from './reasoning/differential';
 import {independentlyVerify} from './verification/independentVerifier';
@@ -10,8 +10,7 @@ import {contradictoryCodes} from './reasoning/contradictions';
 import {summarizeEvidence} from './evidence/evidenceQuality';
 import {latestEvidence} from './evidence/observationHistory';
 export function runDiagnosticEngine(records:readonly Evidence[],context:DiagnosticContext={},asOf=Date.now()){
- if(!Number.isFinite(asOf))throw new Error('Invalid assessment time');
- const eligible=records.filter(r=>!r.observedAt||!Number.isFinite(Date.parse(r.observedAt))||Date.parse(r.observedAt)<=asOf);
+ const {eligible}=partitionEvidenceByTime(records,asOf);
  const current=latestEvidence(eligible);
  const conflicts=contradictoryCodes(current);
  const results=evaluateDifferential(current,context);
