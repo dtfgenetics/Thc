@@ -15,15 +15,25 @@ test('all ten laboratories navigate and preserve one panel per type',async ({pag
 test('VPD updates from user measurements, with uncertainty interval',async ({page})=>{
  await page.locator('#navigation button',{hasText:'VPD & transpiration'}).click();
  await expect(page.locator('#answer')).toHaveText('0.97');
- await expect(page.locator('[data-quantitative-lab]')).toContainText('Estimated range:');
+ const bounds=page.locator('[data-quantitative-lab] .metricbox');
+ await expect(bounds).toHaveText('Conservative bounds: 0.54 to 1.40 kPa');
+ const initial=await bounds.textContent();
  await page.locator('#rh').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}))});
  await expect(page.locator('#answer')).not.toHaveText('0.97');
- await expect(page.locator('[data-quantitative-lab]')).toContainText('kPa');
+ await expect(bounds).not.toHaveText(initial);
+ await expect(bounds).toContainText('kPa');
 });
 test('DLI, genetics and diagnostic reasoning respond to controls',async ({page})=>{
  await page.locator('#navigation button',{hasText:'Light laboratory'}).click();
  await expect(page.locator('#dli')).toHaveText('21.60');
- await expect(page.locator('[data-quantitative-lab]')).toContainText('Mean');
+ const samples=page.locator('[data-quantitative-lab] input[type=number]');
+ const summary=page.locator('[data-quantitative-lab] .metricbox');
+ await expect(samples).toHaveCount(5);
+ for(const sample of await samples.all()) await sample.fill('100.5');
+ await expect(summary).toContainText('Mean 100.5');
+ await expect(summary).toContainText('CV 0.0%');
+ await samples.first().fill('');
+ await expect(summary).toContainText('blank readings are not zero');
  await page.locator('#navigation button',{hasText:'Genetics & breeding'}).click();
  await expect(page.locator('[data-quantitative-lab]')).toContainText('AA: 25.0%');
  await page.locator('#navigation button',{hasText:'Diagnostic reasoning'}).click();

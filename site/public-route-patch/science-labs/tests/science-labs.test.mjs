@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -88,8 +89,8 @@ test('quantitative results announce complete values and explicit PPFD units',()=
       assert.ok(quantitative.includes(target+".setAttribute('"+attribute+"','"+value+"')"));
     }
   }
-  assert.ok(quantitative.includes("fmt(Math.min(...a),0)+' µmol m⁻² s⁻¹"));
-  assert.ok(quantitative.includes("fmt(Math.max(...a),0)+' µmol m⁻² s⁻¹"));
+  assert.ok(quantitative.includes("fmt(Math.min(...a),1)+' µmol m⁻² s⁻¹"));
+  assert.ok(quantitative.includes("fmt(Math.max(...a),1)+' µmol m⁻² s⁻¹"));
 });
 
 
@@ -103,4 +104,36 @@ test('VPD chart covers signed extremes without clipping',()=>{
     const y=v=>224-(v-lower)/(upper-lower)*189;
     for(const rh of [20,60,100])assert.ok(y(at(rh))>=35-1e-9&&y(at(rh))<=224+1e-9);
   }
+});
+
+test('lighting lab executes fractional, blank and zero readings',()=>{
+  const nodes=[];
+  function element(tag){
+    const e={tag,children:[],dataset:{},value:'',textContent:'',listeners:{},
+      append(x){this.children.push(x)},setAttribute(){},
+      addEventListener(name,fn){this.listeners[name]=fn},
+      querySelector(){return null}};
+    nodes.push(e);return e;
+  }
+  const area=element('div');
+  runInNewContext(quantitative,{
+    document:{createElement:element,getElementById:id=>id==='interactive'?area:null},
+    window:{addEventListener(){}},location:{hash:'#lighting'}
+  });
+  const inputs=nodes.filter(x=>x.tag==='input');
+  const result=nodes.find(x=>x.className==='metricbox');
+  assert.equal(inputs.length,5);
+  for(const input of inputs){assert.equal(input.step,'any');input.value='100.5'}
+  inputs[0].listeners.input();
+  assert.match(result.textContent,/Mean 100\.5.*minimum 100\.5.*maximum 100\.5.*CV 0\.0%/);
+  inputs[0].value='';inputs[0].listeners.input();
+  assert.match(result.textContent,/blank readings are not zero/);
+  for(const input of inputs)input.value='0';
+  inputs[0].listeners.input();
+  assert.match(result.textContent,/undefined at zero mean/);
+});
+test('VPD uncertainty wording accurately describes conservative outer bounds',()=>{
+  assert.match(quantitative,/not necessarily attainable endpoints/);
+  assert.match(quantitative,/No probability distribution is assumed/);
+  assert.match(quantitative,/Conservative bounds:/);
 });
