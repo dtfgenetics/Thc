@@ -9,7 +9,7 @@ it('normalizes affected pixels by tissue and reports outside pixels',()=>{
  const r=measureRegionalDistribution(new Uint8Array([1,0,0,0,1,0,0,0,0]),new Uint8Array([1,1,0,0,0,0,0,0,0]),3,3);
  expect(r.cells[0].fraction).toBe(1);expect(r.cells[4].fraction).toBe(0);expect(r.cells[1].fraction).toBeNull();expect(r.outside).toBe(1);
 });
-it('rejects invalid masks',()=>expect(filterSmallRegions(new Uint8Array([2]),1,1,1)).toThrow());
+it('rejects invalid masks',()=>expect(()=>filterSmallRegions(new Uint8Array([2]),1,1,1)).toThrow());
 
 import {edgeOrientation,summarizeRegionAreas} from '../vision/spatialAnalysis';
 it('measures horizontal gradient orientation on a vertical edge',()=>{
