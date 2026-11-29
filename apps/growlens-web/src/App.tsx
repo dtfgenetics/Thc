@@ -1,3 +1,4 @@
+import {AnnotationEditor} from './AnnotationEditor';
 import {
   useEffect,
   useMemo,
@@ -663,7 +664,7 @@ export default function App() {
             <form className="stack-form" onSubmit={saveObservation}>
               <label>Plant<select value={observationPlantId} onChange={(event) => {setObservationPlantId(event.target.value);resetObservationEvidence();}}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input key={photoInputVersion} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
-              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
+              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><AnnotationEditor key={photoPreview.url} url={photoPreview.url}/><figcaption>{photoPreview.name}</figcaption></figure> : null}
               <p>Changing plant, tissue or location clears the selected photo, notes, symptoms and historical evidence opt-in. Select the evidence again for the new scope.</p><label>Tissue observed<select value={observationTissue} onChange={e=>{setObservationTissue(e.target.value as ObservationTissue|'');resetObservationEvidence();}}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label>Location on plant<select value={observationLocation} onChange={e=>{setObservationLocation(e.target.value as ObservationPlantLocation|'');resetObservationEvidence();}}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label><input type="checkbox" checked={includeHistory} disabled={!observationPlantId||!observationTissue||!observationLocation} onChange={e=>setIncludeHistory(e.target.checked)}/> Include matching observations from the last 24 hours</label>
