@@ -32,3 +32,9 @@ it('never confirms a cause from ranking alone',()=>{
  expect(verifyDifferential(r).confirmed).toBe(false);
  expect(verifyDifferential(r).checks.length).toBeGreaterThan(0);
 });
+
+it("Possible spider mite injury",()=>expect(diagnoseSymptoms(["mites-under-leaf"]).some(r=>r.cause==="Possible spider mite injury"&&r.confidence==='low')).toBe(true));
+it("Possible thrips injury",()=>expect(diagnoseSymptoms(["slender-insects"]).some(r=>r.cause==="Possible thrips injury"&&r.confidence==='low')).toBe(true));
+it("Possible aphid infestation",()=>expect(diagnoseSymptoms(["aphid-colonies"]).some(r=>r.cause==="Possible aphid infestation"&&r.confidence==='low')).toBe(true));
+it("Possible whitefly infestation",()=>expect(diagnoseSymptoms(["white-winged-insects"]).some(r=>r.cause==="Possible whitefly infestation"&&r.confidence==='low')).toBe(true));
+it("Possible scale insect infestation",()=>expect(diagnoseSymptoms(["attached-shells"]).some(r=>r.cause==="Possible scale insect infestation"&&r.confidence==='low')).toBe(true));
