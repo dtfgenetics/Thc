@@ -10,3 +10,12 @@ it('excludes affected pixels outside the supplied region',()=>{
  const r=advancedDescriptors(p,2,1,new Uint8Array([1,0]),new Uint8Array([1,1]));
  expect(r.samples).toBe(1);expect(r.distribution?.outside).toBe(1);expect(r.areas?.total).toBe(1);
 });
+
+it('excludes transparent pixels from spatial denominators',()=>{
+ const p=new Uint8ClampedArray([255,255,255,255,0,0,0,0]);
+ const r=advancedDescriptors(p,2,1,new Uint8Array([1,1]),new Uint8Array([1,1]));
+ expect(r.samples).toBe(1);expect(r.areas?.total).toBe(1);expect(r.distribution?.outside).toBe(1);
+});
+it('rejects an affected mask without a tissue denominator',()=>{
+ expect(()=>advancedDescriptors(new Uint8ClampedArray(4),1,1,undefined,new Uint8Array([1]))).toThrow();
+});
