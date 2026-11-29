@@ -29,6 +29,8 @@ import type {
   EntryType,
   GrowLensState,
   PlantStage,
+  ObservationTissue,
+  ObservationPlantLocation,
 } from './types';
 
 type Route = 'dashboard' | 'grow' | 'diary' | 'tasks' | 'tools' | 'observe' | 'settings';
@@ -138,6 +140,8 @@ export default function App() {
   const [calibrationFactor, setCalibrationFactor] = useState(0.015);
 
   const [observationPlantId, setObservationPlantId] = useState('');
+  const [observationTissue,setObservationTissue]=useState<ObservationTissue|''>('');
+  const [observationLocation,setObservationLocation]=useState<ObservationPlantLocation|''>('');
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
   const [observationNotes, setObservationNotes] = useState('');
   const [photoPreview, setPhotoPreview] = useState<{ name: string; url: string } | null>(null);
@@ -179,7 +183,7 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(fromSelectedSymptoms(selectedSymptoms)), [selectedSymptoms]);
+  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(fromSelectedSymptoms(selectedSymptoms),{tissue:observationTissue,locationOnPlant:observationLocation}), [selectedSymptoms,observationTissue,observationLocation]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -352,6 +356,8 @@ export default function App() {
         id: createId('observation'),
         plantId: observationPlantId || null,
         symptoms: selectedSymptoms,
+        ...(observationTissue?{tissue:observationTissue}:{}),
+        ...(observationLocation?{locationOnPlant:observationLocation}:{}),
         notes: observationNotes.trim(),
         possibleCauses: diagnosisResults.map((result) => result.cause),
         createdAt: new Date().toISOString(),
@@ -642,6 +648,8 @@ export default function App() {
               <label>Plant<select value={observationPlantId} onChange={(event) => setObservationPlantId(event.target.value)}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
               {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
+              <label>Tissue observed<select value={observationTissue} onChange={e=>setObservationTissue(e.target.value as ObservationTissue|'')}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
+              <label>Location on plant<select value={observationLocation} onChange={e=>setObservationLocation(e.target.value as ObservationPlantLocation|'')}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <fieldset className="symptom-grid"><legend>Visible symptoms</legend>{symptomOptions.map(([code, label]) => <label className={selectedSymptoms.includes(code) ? 'symptom-option selected' : 'symptom-option'} key={code}><input type="checkbox" checked={selectedSymptoms.includes(code)} onChange={() => toggleSymptom(code)} /><span>{label}</span></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
@@ -649,7 +657,7 @@ export default function App() {
           </Section>
           <Section title="Possible causes" description="Ranked by current supporting and conflicting evidence.">
             <p role="status">{verification.status === "ambiguous" ? "Competing or conflicting explanations: additional observations needed." : verification.status === "verification-required" ? "Possible causes only. Independent verification is required." : "Insufficient evidence for a differential."}</p>
-            {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
+            {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}{result.contextualEvidence.length>0&&<p><strong>Context:</strong> {result.contextualEvidence.join(', ')}</p>}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
             <div className="warning-note"><strong>Safety rule</strong><span>Do not stack treatments based on a guess. Verify root-zone conditions, environment, pest evidence, and symptom location first.</span></div>
           </Section>
         </div>
