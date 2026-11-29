@@ -1,3 +1,4 @@
+import {advancedDescriptors} from './diagnostics/vision/advancedDescriptors';
 import {measureTexture} from './diagnostics/vision/textureAnalysis';
 import {measureVeinCandidates} from './diagnostics/vision/veinDetection';
 import {measureColorDistribution} from './diagnostics/vision/colorDistribution';
@@ -24,7 +25,7 @@ export function measurePhotoDescriptors(data:Uint8ClampedArray,width:number,heig
  const candidate=estimateForeground(pixels,width,height);
  const regions=measureMorphology(candidate.mask,width,height);
  // Candidate green regions never replace the original measurement or assert tissue identity.
- return {...color,exposure,foregroundCandidate:{status:candidate.status,coverage:candidate.coverage,threshold:candidate.threshold,regionCount:regions.length,largestRegion:regions[0]??null},sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
+ return {...color,advanced:advancedDescriptors(pixels,width,height),exposure,foregroundCandidate:{status:candidate.status,coverage:candidate.coverage,threshold:candidate.threshold,regionCount:regions.length,largestRegion:regions[0]??null},sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
 }
 export async function inspectPhoto(file: File, centerCrop=false){
   validatePhoto(file);
