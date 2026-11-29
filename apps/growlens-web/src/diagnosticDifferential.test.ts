@@ -63,3 +63,14 @@ it("Possible viral disease",()=>expect(diagnoseSymptoms(["mosaic-pattern"]).some
 it("Possible genetic variegation",()=>expect(diagnoseSymptoms(["stable-variegation"]).some(r=>r.cause==="Possible genetic variegation"&&r.confidence==='low')).toBe(true));
 it("Possible guttation residue",()=>expect(diagnoseSymptoms(["margin-crystals"]).some(r=>r.cause==="Possible guttation residue"&&r.confidence==='low')).toBe(true));
 it("Possible abrasion",()=>expect(diagnoseSymptoms(["surface-scrapes"]).some(r=>r.cause==="Possible abrasion"&&r.confidence==='low')).toBe(true));
+
+it("Possible salt deposition",()=>expect(diagnoseSymptoms(["surface-salt-crust"]).some(r=>r.cause==="Possible salt deposition"&&r.confidence==='low')).toBe(true));
+it("Possible iron toxicity",()=>expect(diagnoseSymptoms(["bronzing-young-leaves"]).some(r=>r.cause==="Possible iron toxicity"&&r.confidence==='low')).toBe(true));
+it("Possible manganese toxicity",()=>expect(diagnoseSymptoms(["dark-speckling"]).some(r=>r.cause==="Possible manganese toxicity"&&r.confidence==='low')).toBe(true));
+it("Possible copper uptake disorder",()=>expect(diagnoseSymptoms(["distorted-wilting-tips"]).some(r=>r.cause==="Possible copper uptake disorder"&&r.confidence==='low')).toBe(true));
+it("Possible molybdenum uptake disorder",()=>expect(diagnoseSymptoms(["marginal-chlorosis"]).some(r=>r.cause==="Possible molybdenum uptake disorder"&&r.confidence==='low')).toBe(true));
+it("Possible sodium injury",()=>expect(diagnoseSymptoms(["salt-exposure-history"]).some(r=>r.cause==="Possible sodium injury"&&r.confidence==='low')).toBe(true));
+it("Possible chloride injury",()=>expect(diagnoseSymptoms(["chloride-exposure-history"]).some(r=>r.cause==="Possible chloride injury"&&r.confidence==='low')).toBe(true));
+it("Possible mealybug infestation",()=>expect(diagnoseSymptoms(["cottony-insect-clusters"]).some(r=>r.cause==="Possible mealybug infestation"&&r.confidence==='low')).toBe(true));
+it("Possible caterpillar injury",()=>expect(diagnoseSymptoms(["chewed-leaves-frass"]).some(r=>r.cause==="Possible caterpillar injury"&&r.confidence==='low')).toBe(true));
+it("Possible slug or snail injury",()=>expect(diagnoseSymptoms(["slime-trails"]).some(r=>r.cause==="Possible slug or snail injury"&&r.confidence==='low')).toBe(true));
