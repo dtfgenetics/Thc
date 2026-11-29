@@ -1,6 +1,8 @@
 // Original browser implementation; PlantCV color-analysis workflow is a reference.
 export function measurePhoto(data: Uint8ClampedArray, width?:number, height?:number) {
   if (!data.length || data.length % 4) throw new Error('Invalid RGBA pixels');
+  if((width===undefined)!==(height===undefined)) throw new Error('Both dimensions required');
+  if(width!==undefined&&height!==undefined&&(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width*height!==data.length/4||width*height>262144)) throw new Error('Invalid image dimensions');
   const brownMask=width!==undefined&&height!==undefined?new Uint8Array(data.length/4):null;
   let n=0, dark=0, bright=0, green=0, yellow=0, brown=0;
   for(let i=0;i<data.length;i+=4){
@@ -25,7 +27,7 @@ export function measurePhoto(data: Uint8ClampedArray, width?:number, height?:num
     limited:dark/n>0.4||bright/n>0.4||n<100};
 }
 export function validatePhoto(file: Pick<File,'type'|'size'>){
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024) throw new Error('Choose JPEG, PNG or WebP up to 15 MB');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<=0||file.size>15*1024*1024) throw new Error('Choose JPEG, PNG or WebP up to 15 MB');
 }
 export async function inspectPhoto(file: File, centerCrop=false){
   validatePhoto(file);
