@@ -187,8 +187,8 @@ export function diagnoseSymptoms(
           ? 'contextual'
           : 'pattern';
 
-      let confidence: DiagnosticResult['confidence'] = score >= 3 ? 'medium' : 'low';
-      if (score >= 6 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
+      let confidence: DiagnosticResult['confidence'] = score >= 3 && evidence.length >= 2 ? 'medium' : 'low';
+      if (score >= 6 && evidence.length >= 2 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
       if (conflicts.length > 0) confidence = 'low';
 
       return {
