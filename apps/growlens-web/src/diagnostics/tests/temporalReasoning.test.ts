@@ -16,3 +16,11 @@ it('future observations cannot influence historical diagnosis',()=>{
  expect(runDiagnosticEngine([r],{},0).results).toEqual([]);
  expect(runDiagnosticEngine([r],{},Date.parse('2026-01-02T00:00:00Z')).results.length).toBeGreaterThan(0);
 });
+
+it('retains historical observation alongside unresolved future record',()=>{
+ const future:Evidence={...r,state:'absent',observedAt:'2026-01-03T00:00:00Z'};
+ const report=assessTemporalEvidence([r,future],Date.parse('2026-01-02T00:00:00Z'));
+ expect(report).toHaveLength(2);
+ expect(report[0]).toMatchObject({state:'present',ageMs:86400000});
+ expect(report[1]).toMatchObject({state:'absent',timing:'unresolved'});
+});
