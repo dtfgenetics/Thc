@@ -152,7 +152,8 @@ export function diagnoseSymptoms(
           : 'pattern';
 
       let confidence: DiagnosticResult['confidence'] = score >= 3 ? 'medium' : 'low';
-      if (score >= 6 && hasDirectEvidence) confidence = 'high';
+      if (score >= 6 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
+      if (conflicts.length > 0) confidence = 'low';
 
       return {
         cause: rule.cause,
