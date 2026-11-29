@@ -3,6 +3,12 @@ import {edgeOrientation,measureRegionalDistribution,summarizeRegionAreas} from '
 import {connectedRegions} from './lesionAnalysis';
 /** Camera-space measurements only; candidate masks are not confirmed anatomy. */
 export function advancedDescriptors(data:Uint8ClampedArray,width:number,height:number,tissue?:Uint8Array,affected?:Uint8Array){
+ if(affected&&!tissue)throw new Error('Affected mask requires a tissue mask');
+ // Spatial statistics must use the same opaque pixels as color measurements.
+ if(tissue){
+ if(tissue.length!==width*height||tissue.some(v=>v>1))throw new Error('Invalid tissue mask');
+ tissue=tissue.map((v,i)=>v&&data[i*4+3]>=250?1:0);
+ }
  const entropy=luminanceEntropy(data,width,height,tissue);
  const orientation=edgeOrientation(data,width,height,tissue);
  let samples=0,l=0,a=0,b=0,s=0,v=0;
