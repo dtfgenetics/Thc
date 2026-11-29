@@ -30,6 +30,25 @@ type Rule = {
 
 const rules: Rule[] = [
   {
+    cause: 'Possible iron uptake issue',
+    supports: {'new-growth-yellow':3,'interveinal-yellowing':2},
+    conflicts: {'older-leaves-yellow':3},
+    verifyNext:['Compare young and mature leaves.','Check substrate pH and obtain tissue analysis if needed.'],
+  },
+  {
+    cause: 'Possible natural leaf senescence',
+    supports: {'older-leaves-yellow':2,'lower-leaves-only':2},
+    conflicts: {'new-growth-yellow':3,'new-growth-twisted':2},
+    verifyNext:['Compare leaf age and plant developmental stage.','Check whether yellowing is spreading to younger tissue.'],
+  },
+  {
+    cause: 'Possible physical or contact injury',
+    supports: {'localized-injury':4,'rust-spots':1},
+    conflicts: {'uniform-pale-color':2},
+    verifyNext:['Compare affected areas with contact points or recent handling.','Check whether new damage appears without further contact.'],
+  },
+
+  {
     cause: 'Possible nitrogen deficiency',
     supports: { 'older-leaves-yellow': 3, 'slow-growth': 1, 'uniform-pale-color': 2 },
     conflicts: { 'new-growth-yellow': 2, 'leaf-tips-burned': 1 },
@@ -95,6 +114,7 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ['localized-injury', 'Damage restricted to a contact area'],
   ['older-leaves-yellow', 'Older leaves yellow first'],
   ['new-growth-yellow', 'Newest growth is yellow'],
   ['uniform-pale-color', 'Plant is uniformly pale'],
