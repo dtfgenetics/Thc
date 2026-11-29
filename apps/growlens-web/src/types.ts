@@ -1,3 +1,5 @@
+import type { MeasurementRecord } from './diagnostics/guidance/measurementRecord';
+
 export type PlantStage = 'seedling' | 'vegetative' | 'flowering' | 'drying' | 'curing' | 'complete';
 export type PlantStatus = 'active' | 'paused' | 'harvested' | 'archived';
 export type EntryType = 'note' | 'watering' | 'feeding' | 'training' | 'transplant' | 'pest-check' | 'photo' | 'harvest';
@@ -90,6 +92,7 @@ export type Observation = {
   locationOnPlant?: ObservationPlantLocation;
   tissue?: ObservationTissue;
   photoIds?: string[];
+  measurement?: MeasurementRecord;
   createdAt: string;
 };
 

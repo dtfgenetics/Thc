@@ -1,3 +1,4 @@
+import { normalizeMeasurementRecord } from './diagnostics/guidance/measurementRecord';
 import {
   normalizeFeedingRecords,
   normalizeHarvestRecords,
@@ -51,7 +52,14 @@ export function normalizeState(value: unknown): GrowLensState {
     calibrationProfiles: Array.isArray(value.calibrationProfiles)
       ? value.calibrationProfiles as GrowLensState['calibrationProfiles']
       : [],
-    observations: Array.isArray(value.observations) ? value.observations as GrowLensState['observations'] : [],
+    observations: Array.isArray(value.observations) ? value.observations.map(row => {
+      if (!isRecord(row)) return row;
+      const { measurement, ...rest } = row;
+      const normalized = normalizeMeasurementRecord(measurement);
+      return normalized && normalized.specimenId === row.plantId
+        ? { ...rest, measurement: normalized }
+        : rest;
+    }) as GrowLensState['observations'] : [],
     irrigationRecords: normalizeIrrigationRecords(value.irrigationRecords),
     feedingRecords: normalizeFeedingRecords(value.feedingRecords),
     reservoirRecords: normalizeReservoirRecords(value.reservoirRecords),
@@ -123,6 +131,16 @@ export function parseBackup(raw: string): GrowLensState {
     const rows = candidate[key];
     if (Array.isArray(rows) && rows.some(row => !isRecord(row))) {
       throw new Error('Invalid backup record in ' + key);
+    }
+  }
+  if (Array.isArray(candidate.observations)) {
+    for (const row of candidate.observations) {
+      if (isRecord(row) && 'measurement' in row) {
+        const measurement = normalizeMeasurementRecord(row.measurement);
+        if (!measurement || measurement.specimenId !== row.plantId) {
+          throw new Error('Invalid or mismatched observation measurement');
+        }
+      }
     }
   }
   const normalized = normalizeState(candidate);
