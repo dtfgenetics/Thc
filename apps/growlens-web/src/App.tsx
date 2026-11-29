@@ -184,7 +184,7 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(Object.entries(symptomStates).map(([code,state]):Evidence=>({code,state,source:'user'})),{tissue:observationTissue,locationOnPlant:observationLocation}), [symptomStates,observationTissue,observationLocation]);
+  const {results:diagnosisResults,verification,guidance,conflicts} = useMemo(() => runDiagnosticEngine(Object.entries(symptomStates).map(([code,state]):Evidence=>({code,state,source:'user'})),{tissue:observationTissue,locationOnPlant:observationLocation}), [symptomStates,observationTissue,observationLocation]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -350,13 +350,15 @@ export default function App() {
 
   function saveObservation(event: FormEvent) {
     event.preventDefault();
-    if (selectedSymptoms.length === 0 && !observationNotes.trim()) return;
+    const absentSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='absent');
+    if (selectedSymptoms.length === 0 && absentSymptoms.length===0 && !observationNotes.trim()) return;
     setData((current) => ({
       ...current,
       observations: [...current.observations, {
         id: createId('observation'),
         plantId: observationPlantId || null,
         symptoms: selectedSymptoms,
+        absentSymptoms,
         ...(observationTissue?{tissue:observationTissue}:{}),
         ...(observationLocation?{locationOnPlant:observationLocation}:{}),
         notes: observationNotes.trim(),
@@ -657,6 +659,8 @@ export default function App() {
           <Section title="Possible causes" description="Ranked by current supporting and conflicting evidence.">
             <p role="status">{verification.status === "ambiguous" ? "Competing or conflicting explanations: additional observations needed." : verification.status === "verification-required" ? "Possible causes only. Independent verification is required." : "Insufficient evidence for a differential."}</p>
             {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}{result.contextualEvidence.length>0&&<p><strong>Context:</strong> {result.contextualEvidence.join(', ')}</p>}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
+            {conflicts.length>0&&<p role="alert">Conflicting observations: {conflicts.join(', ')}. Resolve before interpreting results.</p>}
+            <p>Verification status: {guidance.status.replaceAll('-',' ')}. No treatment is authorized by this assessment.</p>
             <div className="warning-note"><strong>Safety rule</strong><span>Do not stack treatments based on a guess. Verify root-zone conditions, environment, pest evidence, and symptom location first.</span></div>
           </Section>
         </div>
