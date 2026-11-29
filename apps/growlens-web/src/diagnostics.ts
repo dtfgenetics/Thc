@@ -29,6 +29,14 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible fungus gnat presence",supports:{"small-flies-substrate":3},conflicts:{},verifyNext:["Identify adults and larvae; adult presence alone does not establish root damage."]},
+  {cause:"Possible root aphid infestation",supports:{"root-insect-colonies":3},conflicts:{},verifyNext:["Obtain magnified identification and distinguish other root organisms."]},
+  {cause:"Possible nematode-associated root injury",supports:{"root-galls":3},conflicts:{},verifyNext:["Obtain laboratory nematode identification; swellings are nonspecific."]},
+  {cause:"Possible stem canker",supports:{"sunken-stem-lesion":3},conflicts:{},verifyNext:["Inspect lesion progression and obtain pathogen testing."]},
+  {cause:"Possible mineral residue on foliage",supports:{"droplet-residue":3},conflicts:{},verifyNext:["Compare residue distribution with water exposure and inspect under magnification."]},
+  {cause:"Possible natural anthocyanin pigmentation",supports:{"stable-purple-pigment":3},conflicts:{},verifyNext:["Compare healthy tissue and developmental history."]},
+  {cause:"Possible mechanical girdling",supports:{"stem-constriction":3},conflicts:{},verifyNext:["Inspect contact point and compare tissue above and below constriction."]},
+  {cause:"Possible root desiccation injury",supports:{"dry-brittle-roots":3},conflicts:{},verifyNext:["Review moisture history and distinguish dead roots from other root disorders."]},
   {cause:"Possible salt deposition",supports:{"surface-salt-crust":3},conflicts:{},verifyNext:["Distinguish mineral deposits from biological growth using water and substrate analysis."]},
   {cause:"Possible iron toxicity",supports:{"bronzing-young-leaves":3},conflicts:{},verifyNext:["Obtain tissue analysis; bronzing is nonspecific."]},
   {cause:"Possible manganese toxicity",supports:{"dark-speckling":3},conflicts:{},verifyNext:["Compare tissue analysis with unaffected plants."]},
@@ -159,6 +167,14 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["small-flies-substrate","Small flies emerging from substrate"],
+  ["root-insect-colonies","Insect colonies on roots"],
+  ["root-galls","Unusual root swellings"],
+  ["sunken-stem-lesion","Expanding sunken stem lesion"],
+  ["droplet-residue","Deposits following dried droplets"],
+  ["stable-purple-pigment","Stable purple pigmentation without tissue death"],
+  ["stem-constriction","Stem constricted by external material"],
+  ["dry-brittle-roots","Dry brittle root tissue"],
   ["surface-salt-crust","Crystalline crust on substrate"],
   ["bronzing-young-leaves","Bronzing of young leaves"],
   ["dark-speckling","Dark speckling within leaf tissue"],
