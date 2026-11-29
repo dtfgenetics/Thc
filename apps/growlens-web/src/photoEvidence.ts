@@ -16,7 +16,8 @@ export function measurePhoto(data: Uint8ClampedArray) {
     else if(h>=10&&h<40&&max<0.65) brown++;
   }
   if(!n) throw new Error('No opaque pixels');
-  return {dark:dark/n,bright:bright/n,green:green/n,yellow:yellow/n,brown:brown/n,
+  const candidate=green+yellow+brown;
+  return {candidateCoverage:candidate/n, candidateYellow:candidate?yellow/candidate:null, candidateBrown:candidate?brown/candidate:null, dark:dark/n,bright:bright/n,green:green/n,yellow:yellow/n,brown:brown/n,
     limited:dark/n>0.4||bright/n>0.4||n<100};
 }
 export async function inspectPhoto(file: File){
