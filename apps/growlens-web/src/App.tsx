@@ -14,7 +14,7 @@ import {
   round,
 } from './calculations';
 import { inspectPhoto } from './photoEvidence';
-import { diagnoseSymptoms, symptomOptions } from './diagnostics';
+import { diagnoseSymptoms, symptomOptions, verifyDifferential } from './diagnostics';
 import {
   createId,
   emptyState,
@@ -178,6 +178,7 @@ export default function App() {
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
   const diagnosisResults = useMemo(() => diagnoseSymptoms(selectedSymptoms), [selectedSymptoms]);
+  const verification = useMemo(() => verifyDifferential(diagnosisResults), [diagnosisResults]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
@@ -645,6 +646,7 @@ export default function App() {
             </form>
           </Section>
           <Section title="Possible causes" description="Ranked by current supporting and conflicting evidence.">
+            <p role="status">{verification.status === "ambiguous" ? "Competing or conflicting explanations: additional observations needed." : verification.status === "verification-required" ? "Possible causes only. Independent verification is required." : "Insufficient evidence for a differential."}</p>
             {diagnosisResults.length ? <div className="diagnosis-list">{diagnosisResults.map((result) => <article className="diagnosis-card" key={result.cause}><div><h3>{result.cause}</h3><span className={`confidence ${result.confidence}`}>{result.confidence} confidence</span></div><p><strong>Supporting evidence:</strong> {result.evidence.length ? result.evidence.join(', ') : 'Limited'}</p>{result.conflicts.length ? <p><strong>Conflicting evidence:</strong> {result.conflicts.join(', ')}</p> : null}<strong>Verify next</strong><ol>{result.verifyNext.map((step) => <li key={step}>{step}</li>)}</ol></article>)}</div> : <Empty title="Select symptoms to compare possibilities" detail="Direct measurements and close inspection are more useful than guessing from leaf color alone." />}
             <div className="warning-note"><strong>Safety rule</strong><span>Do not stack treatments based on a guess. Verify root-zone conditions, environment, pest evidence, and symptom location first.</span></div>
           </Section>
