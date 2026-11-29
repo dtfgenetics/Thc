@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {measurePhoto,measureSharpness,connectedRegions,suggestObservations} from './photoEvidence';
+import {measurePhoto,measureSharpness,connectedRegions,suggestObservations,validatePhoto} from './photoEvidence';
 describe('photo evidence',()=>{
  it('measures opaque green and yellow pixels',()=>{
   const m=measurePhoto(new Uint8ClampedArray([0,255,0,255,255,255,0,255,0,0,0,0]));
@@ -43,4 +43,12 @@ it('only suggests observations for adequate candidate color coverage',()=>{
  const p=new Uint8ClampedArray(400);for(let i=0;i<100;i++)p.set([255,255,0,255],i*4);
  expect(suggestObservations(measurePhoto(p,10,10)).map(s=>s.code)).toContain('interveinal-yellowing');
  expect(suggestObservations(measurePhoto(p.slice(0,4)))).toEqual([]);
+});
+
+it('rejects incomplete dimensions and empty files',()=>{
+ const p=new Uint8ClampedArray([0,255,0,255]);
+ expect(()=>measurePhoto(p,1)).toThrow();
+ expect(()=>measurePhoto(p,2,1)).toThrow();
+ expect(()=>validatePhoto({type:'image/png',size:0})).toThrow();
+ expect(()=>validatePhoto({type:'image/png',size:1})).not.toThrow();
 });
