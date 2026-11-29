@@ -1,3 +1,4 @@
+import {rectangularRegionMask,type NormalizedRegion} from './diagnostics/vision/regionSelection';
 import {advancedDescriptors} from './diagnostics/vision/advancedDescriptors';
 import {measureTexture} from './diagnostics/vision/textureAnalysis';
 import {measureVeinCandidates} from './diagnostics/vision/veinDetection';
@@ -27,7 +28,7 @@ export function measurePhotoDescriptors(data:Uint8ClampedArray,width:number,heig
  // Candidate green regions never replace the original measurement or assert tissue identity.
  return {...color,advanced:advancedDescriptors(pixels,width,height),exposure,foregroundCandidate:{status:candidate.status,coverage:candidate.coverage,threshold:candidate.threshold,regionCount:regions.length,largestRegion:regions[0]??null},sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
 }
-export async function inspectPhoto(file: File, centerCrop=false){
+export async function inspectPhoto(file: File, centerCrop=false,region?:NormalizedRegion){
   validatePhoto(file);
   const bitmap=await createImageBitmap(file);
   try{
@@ -41,7 +42,7 @@ export async function inspectPhoto(file: File, centerCrop=false){
     if(!ctx) throw new Error('Canvas unavailable');
     ctx.drawImage(bitmap,Math.floor((bitmap.width-w)/2),Math.floor((bitmap.height-h)/2),w,h,0,0,canvas.width,canvas.height);
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    return measurePhotoDescriptors(pixels,canvas.width,canvas.height);
+    return measurePhotoDescriptors(pixels,canvas.width,canvas.height,region?rectangularRegionMask(canvas.width,canvas.height,region):undefined);
   } finally {bitmap.close();}
 }
 
