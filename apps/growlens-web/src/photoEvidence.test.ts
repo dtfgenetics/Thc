@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {measurePhoto,measureSharpness} from './photoEvidence';
+import {measurePhoto,measureSharpness,connectedRegions} from './photoEvidence';
 describe('photo evidence',()=>{
  it('measures opaque green and yellow pixels',()=>{
   const m=measurePhoto(new Uint8ClampedArray([0,255,0,255,255,255,0,255,0,0,0,0]));
@@ -24,4 +24,11 @@ it('measures spatial detail without treating transparent edges as detail',()=>{
  expect(measureSharpness(p,3,3)).toBeGreaterThan(0);
  p[19]=0;expect(measureSharpness(p,3,3)).toBeNull();
  expect(()=>measureSharpness(p,4,3)).toThrow();
+});
+
+it('keeps diagonal and row-boundary pixels separate',()=>{
+ expect(connectedRegions(new Uint8Array([1,0,1,0,1,0]),3,2).map(r=>r.area)).toEqual([1,1,1]);
+ expect(connectedRegions(new Uint8Array([1,1,0,1,0,0]),3,2)).toEqual([{area:3,left:0,right:1,top:0,bottom:1}]);
+ expect(connectedRegions(new Uint8Array(4),2,2)).toEqual([]);
+ expect(()=>connectedRegions(new Uint8Array(4),3,2)).toThrow();
 });
