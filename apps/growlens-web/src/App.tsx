@@ -640,7 +640,7 @@ export default function App() {
             <form className="stack-form" onSubmit={saveObservation}>
               <label>Plant<select value={observationPlantId} onChange={(event) => setObservationPlantId(event.target.value)}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
-              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
+              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
               <fieldset className="symptom-grid"><legend>Visible symptoms</legend>{symptomOptions.map(([code, label]) => <label className={selectedSymptoms.includes(code) ? 'symptom-option selected' : 'symptom-option'} key={code}><input type="checkbox" checked={selectedSymptoms.includes(code)} onChange={() => toggleSymptom(code)} /><span>{label}</span></label>)}</fieldset>
               <label>Context notes<textarea rows={5} value={observationNotes} onChange={(event) => setObservationNotes(event.target.value)} placeholder="Location on plant, progression, pH/EC, irrigation, recent changes, pests seen…" /></label>
               <button className="primary-button" type="submit">Save observation</button>
@@ -699,20 +699,20 @@ export default function App() {
   );
 }
 
-function PhotoEvidence({url}:{url:string}){
+function PhotoEvidence({url,selected,onToggle}:{url:string;selected:string[];onToggle:(code:string)=>void}){
  const [report,setReport]=useState('');
  const [centerCrop,setCenterCrop]=useState(false);
- const [prompts,setPrompts]=useState<string[]>([]);
+ const [prompts,setPrompts]=useState<ReturnType<typeof suggestObservations>>([]);
  useEffect(()=>{
    let active=true;
    setReport('Measuring image locally…');
    setPrompts([]);
    fetch(url).then(r=>r.blob()).then(blob=>inspectPhoto(new File([blob],'photo',{type:blob.type}),centerCrop)).then(m=>{
-     if(active) setPrompts(suggestObservations(m).map(s=>s.prompt));
+     if(active) setPrompts(suggestObservations(m));
      if(active) setReport((m.limited?'Image quality limited. ':'')+
        'Analyzed-region color fractions: green '+Math.round(m.green*100)+'%, yellow '+Math.round(m.yellow*100)+'%, brown '+Math.round(m.brown*100)+'%. Candidate color coverage '+Math.round(m.candidateCoverage*100)+'%. '+(m.candidateCoverage<0.2?'Little candidate tissue color detected. ':'')+'Brown-colored regions above noise threshold: '+m.brownRegionCount+'. Largest: '+m.largestBrownRegion+' pixels. Relative spatial detail: '+(m.sharpness===null?'unavailable':m.sharpness.toFixed(1))+'. Color filtering cannot distinguish leaves from similarly colored backgrounds. Confirm visible symptoms below.');
    }).catch(()=>{if(active)setReport('Image could not be measured. Choose a supported, clear photo.');});
    return ()=>{active=false;};
  },[url,centerCrop]);
- return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p>{prompts.length>0&&<ul>{prompts.map(prompt=><li key={prompt}>{prompt}</li>)}</ul>}</div>;
+ return <div><label><input type="checkbox" checked={centerCrop} onChange={e=>setCenterCrop(e.target.checked)} /> Analyze center half of image width and height only</label><p role="status">{report}</p>{prompts.length>0&&<ul>{prompts.map(prompt=><li key={prompt.code}><label><input type="checkbox" checked={selected.includes(prompt.code)} onChange={()=>onToggle(prompt.code)} /> {prompt.prompt} Confirm only if observed.</label></li>)}</ul>}</div>;
 }
