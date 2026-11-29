@@ -563,6 +563,23 @@ jobs:
             dist/weedopolis/js/weedopolis-assets.js
             dist/weedopolis/js/weedopolis-engine.js
             dist/weedopolis/js/weedopolis-ui.js
+            dist/weedopolis/city.css
+            dist/weedopolis/js/city-layout.js
+            dist/weedopolis/js/city-buildings.js
+            dist/weedopolis/js/city-dice.js
+            dist/weedopolis/js/city-environment.js
+            dist/weedopolis/js/city-development.js
+            dist/weedopolis/js/city-landmarks.js
+            dist/weedopolis/js/city-characters.js
+            dist/weedopolis/js/city-effects.js
+            dist/weedopolis/js/city-lighting.js
+            dist/weedopolis/js/city-festival.js
+            dist/weedopolis/js/city-label-layout.js
+            dist/weedopolis/js/weedopolis-city.js
+            dist/weedopolis/js/weedopolis-trade-ui.js
+            dist/weedopolis/vendor/three/three.module.js
+            dist/weedopolis/vendor/three/three.core.js
+            dist/weedopolis/vendor/three/OrbitControls.js
             dist/weedopolis/assets/board/weedopolis-master-board.webp
           )
           for file in "${required[@]}"; do test -s "$file"; done
@@ -574,6 +591,10 @@ jobs:
           node --check dist/weedopolis/js/weedopolis-assets.js
           node --check dist/weedopolis/js/weedopolis-engine.js
           node --check dist/weedopolis/js/weedopolis-ui.js
+          for module in dist/weedopolis/js/city-*.js dist/weedopolis/js/weedopolis-city.js; do node --check "$module"; done
+          grep -Fq 'id="cityViewport"' dist/weedopolis/index.html
+          grep -Fq 'id="cityLocationPicker"' dist/weedopolis/index.html
+          grep -Fq 'id="cityTradeDesk"' dist/weedopolis/index.html
           test ! -e dist/weedopolis/js/weedopolis-tests.js
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
