@@ -10,7 +10,7 @@ export function normalizeMeasurementRecord(value:unknown):MeasurementRecord|null
  if(typeof specimenId!=='string'||!specimenId.trim()||typeof tissueId!=='string'||!tissueId.trim()||typeof protocolId!=='string'||!protocolId.trim()||typeof observedAt!=='string'||!Number.isFinite(Date.parse(observedAt)))return null;
  const valid=(v:unknown):v is number=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=262144;
  if(!valid(referencePixels)||!valid(affectedPixels)||!valid(outsidePixels)||affectedPixels>referencePixels||referencePixels+outsidePixels>262144)return null;
- return {specimenId,tissueId,protocolId,observedAt,referencePixels,affectedPixels,outsidePixels,inspected:inspected===true};
+ return {specimenId,tissueId,protocolId,observedAt,referencePixels,affectedPixels,outsidePixels,inspected:inspected===true||affectedPixels>0||outsidePixels>0};
 }
 export function measurementFraction(record:MeasurementRecord){
  const r=normalizeMeasurementRecord(record);
