@@ -7,3 +7,6 @@ it('retains the latest dated observation regardless of input order',()=>expect(l
 it('retains simultaneous contradictions',()=>expect(latestEvidence([newer,{...newer,state:'present'}])).toHaveLength(2));
 it('does not invent ordering for undated evidence',()=>expect(latestEvidence([newer,{...old,observedAt:undefined}])).toHaveLength(2));
 it('handles long histories without argument overflow',()=>expect(latestEvidence([...Array<Evidence>(150000).fill(old),newer])).toEqual([newer]));
+
+it('unknown follow-up does not erase a dated observation',()=>expect(latestEvidence([old,{...newer,state:'unknown'}])).toEqual([old]));
+it('confirmed absence supersedes earlier presence',()=>expect(latestEvidence([old,newer])).toEqual([newer]));
