@@ -24,17 +24,22 @@ export function measurePhoto(data: Uint8ClampedArray, width?:number, height?:num
   return {discardedBrownRegions:rawBrownRegions.length-brownRegions.length,minimumArea,brownRegionCount:brownRegions.length,largestBrownRegion:brownRegions[0]?.area??0,candidateCoverage:candidate/n, candidateYellow:candidate?yellow/candidate:null, candidateBrown:candidate?brown/candidate:null, dark:dark/n,bright:bright/n,green:green/n,yellow:yellow/n,brown:brown/n,
     limited:dark/n>0.4||bright/n>0.4||n<100};
 }
-export async function inspectPhoto(file: File){
+export function validatePhoto(file: Pick<File,'type'|'size'>){
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024) throw new Error('Choose JPEG, PNG or WebP up to 15 MB');
+}
+export async function inspectPhoto(file: File, centerCrop=false){
+  validatePhoto(file);
   const bitmap=await createImageBitmap(file);
   try{
-    const scale=Math.min(1,512/Math.max(bitmap.width,bitmap.height));
+    const fraction=centerCrop?0.5:1;
+    const w=Math.max(1,Math.floor(bitmap.width*fraction)),h=Math.max(1,Math.floor(bitmap.height*fraction));
+    const scale=Math.min(1,512/Math.max(w,h));
     const canvas=document.createElement('canvas');
-    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.width=Math.max(1,Math.round(w*scale));
+    canvas.height=Math.max(1,Math.round(h*scale));
     const ctx=canvas.getContext('2d');
     if(!ctx) throw new Error('Canvas unavailable');
-    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    ctx.drawImage(bitmap,Math.floor((bitmap.width-w)/2),Math.floor((bitmap.height-h)/2),w,h,0,0,canvas.width,canvas.height);
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
     return {...measurePhoto(pixels,canvas.width,canvas.height),sharpness:measureSharpness(pixels,canvas.width,canvas.height)};
   } finally {bitmap.close();}
