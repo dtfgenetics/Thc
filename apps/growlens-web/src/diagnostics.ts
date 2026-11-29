@@ -1,3 +1,4 @@
+import { symptomGroup } from './diagnostics/knowledge/symptomRelationships';
 import type { ObservationPlantLocation, ObservationTissue } from './types';
 
 export type DiagnosticEvidenceQuality = 'pattern' | 'contextual' | 'direct';
@@ -271,7 +272,12 @@ export function diagnoseSymptoms(
         contextualEvidence.push(`tissue:${context.tissue}`);
       }
 
-      const positive = evidence.reduce((sum, symptom) => sum + rule.supports[symptom], 0) + contextScore;
+      const groups = new Map<string, number>();
+      for (const symptom of evidence) {
+        const group = symptomGroup(symptom);
+        groups.set(group, Math.max(groups.get(group) ?? 0, rule.supports[symptom]));
+      }
+      const positive = [...groups.values()].reduce((sum, weight) => sum + weight, 0) + contextScore;
       const absentDirect = (rule.directSymptoms ?? []).filter(code => absent.has(code));
       const negative = absentDirect.reduce((sum, code) => sum + (rule.supports[code] ?? 0), 0) + conflicts.reduce((sum, symptom) => sum + rule.conflicts[symptom], 0);
       const score = Math.max(0, positive - negative);
@@ -282,8 +288,8 @@ export function diagnoseSymptoms(
           ? 'contextual'
           : 'pattern';
 
-      let confidence: DiagnosticResult['confidence'] = score >= 3 && evidence.length >= 2 ? 'medium' : 'low';
-      if (score >= 6 && evidence.length >= 2 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
+      let confidence: DiagnosticResult['confidence'] = score >= 3 && groups.size >= 2 ? 'medium' : 'low';
+      if (score >= 6 && groups.size >= 2 && hasDirectEvidence && conflicts.length === 0) confidence = 'high';
       if (conflicts.length > 0 || absentDirect.length > 0) confidence = 'low';
 
       return {
