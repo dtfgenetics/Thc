@@ -1,3 +1,5 @@
+import {compareHypotheses} from './reasoning/multiDisorder';
+import {assessUncertainty} from './reasoning/uncertainty';
 import {diagnoseSymptoms,verifyDifferential,type DiagnosticContext} from '../diagnostics';
 import {confirmedSymptoms,type Evidence} from './evidence/evidenceSchema';
 import {contradictoryCodes} from './reasoning/contradictions';
@@ -8,5 +10,5 @@ export function runDiagnosticEngine(records:readonly Evidence[],context:Diagnost
  const conflicts=contradictoryCodes(current);
  const results=diagnoseSymptoms(confirmedSymptoms(current),context,current.filter(r=>r.state==='absent'&&r.source!=='image-inference'&&!conflicts.includes(r.code)).map(r=>r.code));
  const verification=verifyDifferential(results);
- return {results,verification,conflicts,evidenceQuality:summarizeEvidence(current)};
+ return {results,verification,conflicts,hypothesisRelationships:compareHypotheses(results),uncertainty:assessUncertainty(results,conflicts),evidenceQuality:summarizeEvidence(current)};
 }
