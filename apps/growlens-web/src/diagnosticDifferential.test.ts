@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {diagnoseSymptoms} from './diagnostics';
+import {diagnoseSymptoms,verifyDifferential} from './diagnostics';
 describe('differential safeguards',()=>{
  it('does not diagnose without symptoms',()=>expect(diagnoseSymptoms([])).toEqual([]));
  it('includes iron uptake for young interveinal yellowing',()=>expect(diagnoseSymptoms(['new-growth-yellow','interveinal-yellowing']).some(r=>r.cause==='Possible iron uptake issue')).toBe(true));
@@ -23,4 +23,12 @@ it('does not elevate confidence from a single symptom or repeated input',()=>{
  for(const symptoms of [['white-powder'],['white-powder','white-powder'],['visible-insects']]){
  const results=diagnoseSymptoms(symptoms);expect(results.length).toBeGreaterThan(0);expect(results.every(r=>r.confidence==='low')).toBe(true);
  }
+});
+
+it('never confirms a cause from ranking alone',()=>{
+ expect(verifyDifferential([]).status).toBe('insufficient-evidence');
+ const r=diagnoseSymptoms(['white-powder','gray-fuzzy-decay']);
+ expect(verifyDifferential(r).status).toBe('ambiguous');
+ expect(verifyDifferential(r).confirmed).toBe(false);
+ expect(verifyDifferential(r).checks.length).toBeGreaterThan(0);
 });
