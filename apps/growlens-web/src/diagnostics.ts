@@ -29,6 +29,14 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible powdery mildew",supports:{"white-powder":3},conflicts:{},verifyNext:["Inspect surface deposits under magnification; distinguish fungal growth from dried residue."]},
+  {cause:"Possible gray mold",supports:{"gray-fuzzy-decay":3},conflicts:{},verifyNext:["Inspect affected tissue and obtain pathogen identification; avoid disturbing suspect mold."]},
+  {cause:"Possible edema",supports:{"raised-blisters":3},conflicts:{},verifyNext:["Inspect underside blisters and compare with physical injury."]},
+  {cause:"Possible chemical contact injury",supports:{"spray-pattern":3},conflicts:{},verifyNext:["Compare distribution with recent spray exposure."]},
+  {cause:"Possible cold injury",supports:{"cold-exposure":3},conflicts:{},verifyNext:["Review recorded temperatures and timing of damage."]},
+  {cause:"Possible mechanical stem injury",supports:{"stem-wound":3},conflicts:{},verifyNext:["Inspect the stem for localized damage and constriction."]},
+  {cause:"Possible root decay",supports:{"root-decay":3},conflicts:{},verifyNext:["Inspect root condition and seek pathogen testing where appropriate."]},
+  {cause:"Possible leaf miner injury",supports:{"serpentine-trails":3},conflicts:{},verifyNext:["Inspect trails under magnification for larvae or frass."]},
   {
     cause: 'Possible iron uptake issue',
     supports: {'new-growth-yellow':3,'interveinal-yellowing':2},
@@ -114,6 +122,14 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["white-powder","white powder"],
+  ["gray-fuzzy-decay","gray fuzzy decay"],
+  ["raised-blisters","raised blisters"],
+  ["spray-pattern","spray pattern"],
+  ["cold-exposure","cold exposure"],
+  ["stem-wound","stem wound"],
+  ["root-decay","root decay"],
+  ["serpentine-trails","serpentine trails"],
   ['localized-injury', 'Damage restricted to a contact area'],
   ['older-leaves-yellow', 'Older leaves yellow first'],
   ['new-growth-yellow', 'Newest growth is yellow'],
