@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {measurePhoto,measureSharpness,connectedRegions} from './photoEvidence';
+import {measurePhoto,measureSharpness,connectedRegions,suggestObservations} from './photoEvidence';
 describe('photo evidence',()=>{
  it('measures opaque green and yellow pixels',()=>{
   const m=measurePhoto(new Uint8ClampedArray([0,255,0,255,255,255,0,255,0,0,0,0]));
@@ -37,4 +37,10 @@ it('filters isolated brown pixels but retains connected patches',()=>{
  const p=new Uint8ClampedArray(4*4*4);for(let i=0;i<16;i++)p.set([128,128,128,255],i*4);
  for(const i of [0,1,4,15])p.set([128,64,16,255],i*4);
  const m=measurePhoto(p,4,4);expect(m.brownRegionCount).toBe(1);expect(m.largestBrownRegion).toBe(3);expect(m.discardedBrownRegions).toBe(1);
+});
+
+it('only suggests observations for adequate candidate color coverage',()=>{
+ const p=new Uint8ClampedArray(400);for(let i=0;i<100;i++)p.set([255,255,0,255],i*4);
+ expect(suggestObservations(measurePhoto(p,10,10)).map(s=>s.code)).toContain('interveinal-yellowing');
+ expect(suggestObservations(measurePhoto(p.slice(0,4)))).toEqual([]);
 });
