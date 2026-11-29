@@ -15,3 +15,11 @@ it('requires specimen identity and preserves it in longitudinal observations',()
  expect(normalizeMeasurementRecord({...row,specimenId:' '})).toBeNull();
  expect(toAreaObservation(row)).toEqual({specimenId,tissueId:row.tissueId,protocolId:row.protocolId,observedAt:row.observedAt,fraction:.25});
 });
+
+it('preserves unknown versus explicitly inspected zero through conversion',()=>{
+ const zero={...row,affectedPixels:0,outsidePixels:0};
+ expect(toAreaObservation(zero).fraction).toBeNull();
+ expect(toAreaObservation({...zero,inspected:true}).fraction).toBe(0);
+ expect(normalizeMeasurementRecord({...row,inspected:false})).toBeNull();
+ expect(normalizeMeasurementRecord({...zero,inspected:'yes'})).toBeNull();
+});
