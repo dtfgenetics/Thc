@@ -206,3 +206,11 @@ export function diagnoseSymptoms(
     .sort((a, b) => b.score - a.score || b.evidence.length - a.evidence.length)
     .slice(0, 4);
 }
+
+/** Verification is independent of ranking; unmeasured evidence never confirms a cause. */
+export function verifyDifferential(results:DiagnosticResult[]){
+ const first=results[0],second=results[1];
+ const ambiguous=!!first&&!!second&&first.score-second.score<=1;
+ const status=!first?'insufficient-evidence':ambiguous||first.conflicts.length?'ambiguous':'verification-required';
+ return {status,ambiguous,confirmed:false as const,checks:[...new Set(results.flatMap(r=>r.verifyNext))]};
+}
