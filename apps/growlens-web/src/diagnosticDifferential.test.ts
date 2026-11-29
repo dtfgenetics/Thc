@@ -45,3 +45,12 @@ it("Possible sulfur uptake issue",()=>expect(diagnoseSymptoms(["young-uniform-ye
 it("Possible manganese uptake issue",()=>expect(diagnoseSymptoms(["young-speckled-chlorosis"]).some(r=>r.cause==="Possible manganese uptake issue"&&r.confidence==='low')).toBe(true));
 it("Possible zinc uptake issue",()=>expect(diagnoseSymptoms(["small-malformed-leaves"]).some(r=>r.cause==="Possible zinc uptake issue"&&r.confidence==='low')).toBe(true));
 it("Possible boron uptake issue",()=>expect(diagnoseSymptoms(["growing-tip-death"]).some(r=>r.cause==="Possible boron uptake issue"&&r.confidence==='low')).toBe(true));
+
+it("Possible root restriction",()=>expect(diagnoseSymptoms(["circling-roots"]).some(r=>r.cause==="Possible root restriction"&&r.confidence==='low')).toBe(true));
+it("Possible substrate compaction",()=>expect(diagnoseSymptoms(["compacted-medium"]).some(r=>r.cause==="Possible substrate compaction"&&r.confidence==='low')).toBe(true));
+it("Possible transplant injury",()=>expect(diagnoseSymptoms(["recent-transplant-wilt"]).some(r=>r.cause==="Possible transplant injury"&&r.confidence==='low')).toBe(true));
+it("Possible waterlogging",()=>expect(diagnoseSymptoms(["standing-water"]).some(r=>r.cause==="Possible waterlogging"&&r.confidence==='low')).toBe(true));
+it("Possible wind injury",()=>expect(diagnoseSymptoms(["windward-damage"]).some(r=>r.cause==="Possible wind injury"&&r.confidence==='low')).toBe(true));
+it("Possible frost injury",()=>expect(diagnoseSymptoms(["post-frost-collapse"]).some(r=>r.cause==="Possible frost injury"&&r.confidence==='low')).toBe(true));
+it("Possible sunscald",()=>expect(diagnoseSymptoms(["exposed-bleached-patches"]).some(r=>r.cause==="Possible sunscald"&&r.confidence==='low')).toBe(true));
+it("Possible herbicide drift injury",()=>expect(diagnoseSymptoms(["drift-pattern"]).some(r=>r.cause==="Possible herbicide drift injury"&&r.confidence==='low')).toBe(true));
