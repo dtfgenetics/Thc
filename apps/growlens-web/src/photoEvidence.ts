@@ -82,3 +82,16 @@ export function connectedRegions(mask:Uint8Array,width:number,height:number){
  }
  return regions.sort((a,b)=>b.area-a.area);
 }
+
+/** Photo measurements prompt inspection, never silently assert a clinical symptom. */
+export function suggestObservations(m:ReturnType<typeof measurePhoto>){
+ if(m.limited||m.candidateCoverage<0.2)return [];
+ const suggestions:{code:string;prompt:string}[]=[];
+ if(m.candidateYellow!==null&&m.candidateYellow>=0.15){
+  suggestions.push({code:'interveinal-yellowing',prompt:'Check whether yellow areas are between green veins.'});
+  suggestions.push({code:'older-leaves-yellow',prompt:'Check whether older leaves yellowed first.'});
+  suggestions.push({code:'new-growth-yellow',prompt:'Check whether the newest leaves are yellow.'});
+ }
+ if(m.brownRegionCount>0)suggestions.push({code:'rust-spots',prompt:'Check whether brown regions are actual spots on tissue rather than background.'});
+ return suggestions;
+}
