@@ -29,6 +29,11 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible spider mite injury",supports:{"stippling":2,"webbing":2,"mites-under-leaf":4},conflicts:{},verifyNext:["Confirm mite identity under magnification; webbing alone is not specific."]},
+  {cause:"Possible thrips injury",supports:{"silver-streaks":3,"black-frass":2,"slender-insects":3},conflicts:{},verifyNext:["Inspect insects and dark deposits under magnification."]},
+  {cause:"Possible aphid infestation",supports:{"aphid-colonies":4,"sticky-honeydew":2},conflicts:{},verifyNext:["Identify insects and distinguish honeydew from other sticky deposits."]},
+  {cause:"Possible whitefly infestation",supports:{"white-winged-insects":4,"sticky-honeydew":2},conflicts:{},verifyNext:["Inspect adults and immature stages on leaf undersides."]},
+  {cause:"Possible scale insect infestation",supports:{"attached-shells":4,"sticky-honeydew":2},conflicts:{},verifyNext:["Inspect attached structures under magnification to distinguish insects from plant tissue."]},
   {cause:"Possible powdery mildew",supports:{"white-powder":3},conflicts:{},verifyNext:["Inspect surface deposits under magnification; distinguish fungal growth from dried residue."]},
   {cause:"Possible gray mold",supports:{"gray-fuzzy-decay":3},conflicts:{},verifyNext:["Inspect affected tissue and obtain pathogen identification; avoid disturbing suspect mold."]},
   {cause:"Possible edema",supports:{"raised-blisters":3},conflicts:{},verifyNext:["Inspect underside blisters and compare with physical injury."]},
@@ -122,6 +127,13 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["mites-under-leaf","Mites visible under leaf magnification"],
+  ["slender-insects","Slender insects on affected tissue"],
+  ["aphid-colonies","Clusters of soft-bodied insects"],
+  ["white-winged-insects","Small white-winged insects beneath leaves"],
+  ["attached-shells","Attached shell-like insects"],
+  ["black-frass","Dark insect-like deposits"],
+  ["sticky-honeydew","Sticky deposits on leaves"],
   ["white-powder","white powder"],
   ["gray-fuzzy-decay","gray fuzzy decay"],
   ["raised-blisters","raised blisters"],
