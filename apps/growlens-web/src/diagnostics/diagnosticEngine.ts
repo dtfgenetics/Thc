@@ -10,7 +10,9 @@ import {contradictoryCodes} from './reasoning/contradictions';
 import {summarizeEvidence} from './evidence/evidenceQuality';
 import {latestEvidence} from './evidence/observationHistory';
 export function runDiagnosticEngine(records:readonly Evidence[],context:DiagnosticContext={},asOf=Date.now()){
- const current=latestEvidence(records);
+ if(!Number.isFinite(asOf))throw new Error('Invalid assessment time');
+ const eligible=records.filter(r=>!r.observedAt||!Number.isFinite(Date.parse(r.observedAt))||Date.parse(r.observedAt)<=asOf);
+ const current=latestEvidence(eligible);
  const conflicts=contradictoryCodes(current);
  const results=evaluateDifferential(current,context);
  const verification=verifyDifferential(results);
