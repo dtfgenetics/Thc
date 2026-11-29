@@ -5,6 +5,6 @@ export function latestEvidence(records:readonly Evidence[]):Evidence[]{
  return [...groups.values()].flatMap(group=>{
  const times=group.map(r=>r.observedAt?Date.parse(r.observedAt):NaN);
  if(times.some(t=>!Number.isFinite(t)))return group;
- const latest=Math.max(...times);return group.filter((_,i)=>times[i]===latest);
+ const latest=times.reduce((max,t)=>Math.max(max,t),-Infinity);return group.filter((_,i)=>times[i]===latest);
  });
 }
