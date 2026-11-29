@@ -9,3 +9,12 @@ describe('differential safeguards',()=>{
  expect(results.filter(r=>r.conflicts.length>0).every(r=>r.confidence==='low')).toBe(true);
  });
 });
+
+it("recognizes white-powder",()=>expect(diagnoseSymptoms(["white-powder"]).some(r=>r.cause==="Possible powdery mildew"&&r.confidence!=='high')).toBe(true));
+it("recognizes gray-fuzzy-decay",()=>expect(diagnoseSymptoms(["gray-fuzzy-decay"]).some(r=>r.cause==="Possible gray mold"&&r.confidence!=='high')).toBe(true));
+it("recognizes raised-blisters",()=>expect(diagnoseSymptoms(["raised-blisters"]).some(r=>r.cause==="Possible edema"&&r.confidence!=='high')).toBe(true));
+it("recognizes spray-pattern",()=>expect(diagnoseSymptoms(["spray-pattern"]).some(r=>r.cause==="Possible chemical contact injury"&&r.confidence!=='high')).toBe(true));
+it("recognizes cold-exposure",()=>expect(diagnoseSymptoms(["cold-exposure"]).some(r=>r.cause==="Possible cold injury"&&r.confidence!=='high')).toBe(true));
+it("recognizes stem-wound",()=>expect(diagnoseSymptoms(["stem-wound"]).some(r=>r.cause==="Possible mechanical stem injury"&&r.confidence!=='high')).toBe(true));
+it("recognizes root-decay",()=>expect(diagnoseSymptoms(["root-decay"]).some(r=>r.cause==="Possible root decay"&&r.confidence!=='high')).toBe(true));
+it("recognizes serpentine-trails",()=>expect(diagnoseSymptoms(["serpentine-trails"]).some(r=>r.cause==="Possible leaf miner injury"&&r.confidence!=='high')).toBe(true));
