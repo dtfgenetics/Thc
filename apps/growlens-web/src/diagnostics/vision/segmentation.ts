@@ -10,3 +10,25 @@ export function applyRegionMask(data:Uint8ClampedArray,mask:Uint8Array,width:num
  }
  return {pixels,selected,coverage:selected/mask.length};
 }
+
+/** Experimental green-excess Otsu baseline. A candidate mask, not confirmed tissue.
+ * Method reference: https://docs.plantcv.org/en/stable/otsu_threshold/
+ */
+export function estimateForeground(data:Uint8ClampedArray,width:number,height:number){
+ const n=width*height;
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||n>262144||data.length!==n*4)throw new Error('Invalid image dimensions');
+ const hist=new Uint32Array(256),values=new Uint8Array(n);
+ let count=0,total=0;
+ for(let i=0;i<n;i++){const j=i*4;if(data[j+3]<250)continue;
+ const v=Math.round((2*data[j+1]-data[j]-data[j+2]+510)/4);
+ values[i]=v;hist[v]++;count++;total+=v;
+ }
+ let left=0,sum=0,best=0,threshold:null|number=null;
+ for(let t=0;t<255;t++){left+=hist[t];sum+=t*hist[t];const right=count-left;if(!left||!right)continue;
+ const variance=left*right*(sum/left-(total-sum)/right)**2;
+ if(variance>best){best=variance;threshold=t;}
+ }
+ const mask=new Uint8Array(n);let selected=0;
+ if(threshold!==null)for(let i=0;i<n;i++)if(data[i*4+3]>=250&&values[i]>threshold&&values[i]>128){mask[i]=1;selected++;}
+ return {mask,threshold,coverage:count?selected/count:null,status:selected?'candidate' as const:'unresolved' as const};
+}
