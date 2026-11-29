@@ -14,3 +14,10 @@ it('excludes transparent pixels and reports outside annotations',()=>{
 it('returns unavailable for an empty opaque denominator',()=>{
  expect(measureAnnotatedArea(new Uint8ClampedArray(4),1,1,full,[full]).fraction).toBeNull();
 });
+
+it('distinguishes uninspected tissue from confirmed zero affected area',()=>{
+ const p=new Uint8ClampedArray(16).fill(255);
+ expect(measureAnnotatedArea(p,2,2,full,[]).fraction).toBeNull();
+ expect(measureAnnotatedArea(p,2,2,full,[],true).fraction).toBe(0);
+ expect(()=>measureAnnotatedArea(p,2,2,full,[half],true)).toThrow();
+});
