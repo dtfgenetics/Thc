@@ -1,3 +1,6 @@
+import {measureTexture} from './diagnostics/vision/textureAnalysis';
+import {measureVeinCandidates} from './diagnostics/vision/veinDetection';
+import {applyRegionMask} from './diagnostics/vision/segmentation';
 import {measureSharpness} from './diagnostics/vision/imageQuality';
 import {connectedRegions} from './diagnostics/vision/lesionAnalysis';
 export {measureSharpness,connectedRegions};
@@ -5,6 +8,17 @@ import {measurePhoto} from './diagnostics/vision/colorAnalysis';
 export {measurePhoto};
 export function validatePhoto(file: Pick<File,'type'|'size'>){
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size<=0||file.size>15*1024*1024) throw new Error('Choose JPEG, PNG or WebP up to 15 MB');
+}
+/** Image descriptors only; no inferred tissue identity or disease label. */
+export function measurePhotoDescriptors(data:Uint8ClampedArray,width:number,height:number,mask?:Uint8Array){
+ const region=mask?applyRegionMask(data,mask,width,height):null;
+ const pixels=region?.pixels??data;
+ const color=measurePhoto(pixels,width,height);
+ const texture=measureTexture(pixels,width,height);
+ const edges=measureVeinCandidates(pixels,width,height);
+ let sum=0;
+ for(let i=0;i<edges.magnitude.length;i++)if(edges.valid[i])sum+=edges.magnitude[i];
+ return {...color,sharpness:measureSharpness(pixels,width,height),texture,edgeSamples:edges.samples,meanEdgeMagnitude:edges.samples?sum/edges.samples:null,regionCoverage:region?.coverage??null};
 }
 export async function inspectPhoto(file: File, centerCrop=false){
   validatePhoto(file);
@@ -20,7 +34,7 @@ export async function inspectPhoto(file: File, centerCrop=false){
     if(!ctx) throw new Error('Canvas unavailable');
     ctx.drawImage(bitmap,Math.floor((bitmap.width-w)/2),Math.floor((bitmap.height-h)/2),w,h,0,0,canvas.width,canvas.height);
     const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    return {...measurePhoto(pixels,canvas.width,canvas.height),sharpness:measureSharpness(pixels,canvas.width,canvas.height)};
+    return measurePhotoDescriptors(pixels,canvas.width,canvas.height);
   } finally {bitmap.close();}
 }
 
