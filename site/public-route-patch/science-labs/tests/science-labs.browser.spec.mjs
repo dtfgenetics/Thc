@@ -51,3 +51,36 @@ test('mobile has no horizontal viewport overflow and all controls are reachable'
  await page.locator('#navigation button',{hasText:'Trichomes & terpenes'}).click();
  await expect(page.locator('#interactive')).toContainText('Plastidial MEP pathway');
 });
+
+test('diagnostic observations explain matching evidence and reset correctly',async ({page})=>{
+ await page.locator('#navigation button',{hasText:'Diagnostic reasoning'}).click();
+ const exercise=page.locator('[data-differential-tool]');
+ await expect(exercise.getByRole('group',{name:'Location',exact:true})).toBeVisible();
+ await expect(exercise.getByRole('group',{name:'Measurements',exact:true})).toBeVisible();
+ const upper=exercise.getByRole('button',{name:'Mostly upper canopy'});
+ const heat=exercise.getByRole('button',{name:'Elevated leaf temperature measured'});
+ await upper.click();
+ await heat.click();
+ await expect(upper).toHaveAttribute('aria-pressed','true');
+ await expect(exercise).toContainText('Matching observations: Mostly upper canopy; Elevated leaf temperature measured.');
+ await heat.click();
+ await expect(exercise).toContainText('Matching observations: Mostly upper canopy.');
+ await exercise.getByRole('button',{name:'Clear observations'}).click();
+ await expect(upper).toHaveAttribute('aria-pressed','false');
+ await expect(exercise).toContainText('Begin with observations');
+ await expect(exercise.locator('.detail')).toHaveCount(0);
+});
+
+test('light uniformity identifies sample positions and handles zero mean',async ({page})=>{
+ await page.locator('#navigation button',{hasText:'Light laboratory'}).click();
+ const lab=page.locator('[data-quantitative-lab]');
+ const inputs=lab.locator('input[type=number]');
+ const summary=lab.locator('.metricbox');
+ await expect(lab.getByRole('spinbutton',{name:/Center PPFD/})).toBeVisible();
+ for(const input of await inputs.all()) await input.fill('100');
+ await expect(summary).toContainText('Minimum/mean 100.0%');
+ await inputs.first().fill('0');
+ await expect(summary).toContainText('Minimum/mean 0.0%');
+ for(const input of await inputs.all()) await input.fill('0');
+ await expect(summary).toContainText('Minimum/mean undefined at zero mean');
+});
