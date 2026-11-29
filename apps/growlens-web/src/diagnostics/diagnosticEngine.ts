@@ -1,3 +1,4 @@
+import {buildCorrectiveGuidance} from './guidance/correctiveGuidance';
 import {isolateSpatialEvidence,type SpatialEvidence,type EvidenceScope} from './reasoning/spatialReasoning';
 import {assessTemporalEvidence,partitionEvidenceByTime} from './reasoning/temporalReasoning';
 import {traceEvidence} from './reasoning/causalReasoning';
@@ -17,5 +18,5 @@ export function runDiagnosticEngine(records:readonly SpatialEvidence[],context:D
  const conflicts=contradictoryCodes(current);
  const results=evaluateDifferential(current,context);
  const verification=verifyDifferential(results);
- return {results,verification,conflicts,spatial,temporalEvidence:assessTemporalEvidence(spatial.selected,asOf),evidenceTrace:traceEvidence(current),evidenceReview:independentlyVerify(results,current),hypothesisRelationships:compareHypotheses(results),uncertainty:assessUncertainty(results,conflicts),evidenceQuality:summarizeEvidence(current)};
+ return {results,verification,guidance:buildCorrectiveGuidance(results,conflicts),conflicts,spatial,temporalEvidence:assessTemporalEvidence(spatial.selected,asOf),evidenceTrace:traceEvidence(current),evidenceReview:independentlyVerify(results,current),hypothesisRelationships:compareHypotheses(results),uncertainty:assessUncertainty(results,conflicts),evidenceQuality:summarizeEvidence(current)};
 }
