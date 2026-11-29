@@ -38,3 +38,10 @@ it("Possible thrips injury",()=>expect(diagnoseSymptoms(["slender-insects"]).som
 it("Possible aphid infestation",()=>expect(diagnoseSymptoms(["aphid-colonies"]).some(r=>r.cause==="Possible aphid infestation"&&r.confidence==='low')).toBe(true));
 it("Possible whitefly infestation",()=>expect(diagnoseSymptoms(["white-winged-insects"]).some(r=>r.cause==="Possible whitefly infestation"&&r.confidence==='low')).toBe(true));
 it("Possible scale insect infestation",()=>expect(diagnoseSymptoms(["attached-shells"]).some(r=>r.cause==="Possible scale insect infestation"&&r.confidence==='low')).toBe(true));
+
+it("Possible potassium uptake issue",()=>expect(diagnoseSymptoms(["older-margin-necrosis"]).some(r=>r.cause==="Possible potassium uptake issue"&&r.confidence==='low')).toBe(true));
+it("Possible phosphorus uptake issue",()=>expect(diagnoseSymptoms(["unusual-purple-leaves"]).some(r=>r.cause==="Possible phosphorus uptake issue"&&r.confidence==='low')).toBe(true));
+it("Possible sulfur uptake issue",()=>expect(diagnoseSymptoms(["young-uniform-yellow"]).some(r=>r.cause==="Possible sulfur uptake issue"&&r.confidence==='low')).toBe(true));
+it("Possible manganese uptake issue",()=>expect(diagnoseSymptoms(["young-speckled-chlorosis"]).some(r=>r.cause==="Possible manganese uptake issue"&&r.confidence==='low')).toBe(true));
+it("Possible zinc uptake issue",()=>expect(diagnoseSymptoms(["small-malformed-leaves"]).some(r=>r.cause==="Possible zinc uptake issue"&&r.confidence==='low')).toBe(true));
+it("Possible boron uptake issue",()=>expect(diagnoseSymptoms(["growing-tip-death"]).some(r=>r.cause==="Possible boron uptake issue"&&r.confidence==='low')).toBe(true));
