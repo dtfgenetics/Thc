@@ -18,3 +18,9 @@ it("recognizes cold-exposure",()=>expect(diagnoseSymptoms(["cold-exposure"]).som
 it("recognizes stem-wound",()=>expect(diagnoseSymptoms(["stem-wound"]).some(r=>r.cause==="Possible mechanical stem injury"&&r.confidence!=='high')).toBe(true));
 it("recognizes root-decay",()=>expect(diagnoseSymptoms(["root-decay"]).some(r=>r.cause==="Possible root decay"&&r.confidence!=='high')).toBe(true));
 it("recognizes serpentine-trails",()=>expect(diagnoseSymptoms(["serpentine-trails"]).some(r=>r.cause==="Possible leaf miner injury"&&r.confidence!=='high')).toBe(true));
+
+it('does not elevate confidence from a single symptom or repeated input',()=>{
+ for(const symptoms of [['white-powder'],['white-powder','white-powder'],['visible-insects']]){
+ const results=diagnoseSymptoms(symptoms);expect(results.length).toBeGreaterThan(0);expect(results.every(r=>r.confidence==='low')).toBe(true);
+ }
+});
