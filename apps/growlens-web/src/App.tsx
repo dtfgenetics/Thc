@@ -14,7 +14,9 @@ import {
   round,
 } from './calculations';
 import { inspectPhoto, validatePhoto, suggestObservations } from './photoEvidence';
-import { diagnoseSymptoms, symptomOptions, verifyDifferential } from './diagnostics';
+import { symptomOptions } from './diagnostics';
+import {runDiagnosticEngine} from './diagnostics/diagnosticEngine';
+import {fromSelectedSymptoms} from './diagnostics/evidence/symptomExtraction';
 import {
   createId,
   emptyState,
@@ -177,8 +179,7 @@ export default function App() {
     const plant = data.plants.find((candidate) => candidate.id === entry.plantId);
     return `${entry.title} ${entry.notes} ${entry.type} ${plant?.name ?? ''}`.toLowerCase().includes(query);
   });
-  const diagnosisResults = useMemo(() => diagnoseSymptoms(selectedSymptoms), [selectedSymptoms]);
-  const verification = useMemo(() => verifyDifferential(diagnosisResults), [diagnosisResults]);
+  const {results:diagnosisResults,verification} = useMemo(() => runDiagnosticEngine(fromSelectedSymptoms(selectedSymptoms)), [selectedSymptoms]);
 
   function navigate(nextRoute: Route) {
     setRoute(nextRoute);
