@@ -29,6 +29,12 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible potassium uptake issue",supports:{"older-margin-necrosis":3,"older-leaves-yellow":1},conflicts:{"new-growth-twisted":2},verifyNext:["Compare age distribution and obtain substrate and tissue nutrient measurements."]},
+  {cause:"Possible phosphorus uptake issue",supports:{"unusual-purple-leaves":2,"slow-growth":1},conflicts:{},verifyNext:["Distinguish genetic pigmentation and cold exposure from nutrient limitations."]},
+  {cause:"Possible sulfur uptake issue",supports:{"young-uniform-yellow":3,"slow-growth":1},conflicts:{"older-leaves-yellow":2},verifyNext:["Compare with iron and nitrogen patterns; confirm with tissue analysis."]},
+  {cause:"Possible manganese uptake issue",supports:{"young-speckled-chlorosis":3,"interveinal-yellowing":1},conflicts:{},verifyNext:["Compare iron-related patterns and obtain tissue analysis."]},
+  {cause:"Possible zinc uptake issue",supports:{"small-malformed-leaves":3,"slow-growth":1},conflicts:{},verifyNext:["Compare genetic and environmental explanations; confirm with tissue analysis."]},
+  {cause:"Possible boron uptake issue",supports:{"growing-tip-death":3,"new-growth-twisted":2},conflicts:{},verifyNext:["Distinguish physical injury, calcium transport issues and boron disorders using tissue analysis."]},
   {cause:"Possible spider mite injury",supports:{"stippling":2,"webbing":2,"mites-under-leaf":4},conflicts:{},verifyNext:["Confirm mite identity under magnification; webbing alone is not specific."]},
   {cause:"Possible thrips injury",supports:{"silver-streaks":3,"black-frass":2,"slender-insects":3},conflicts:{},verifyNext:["Inspect insects and dark deposits under magnification."]},
   {cause:"Possible aphid infestation",supports:{"aphid-colonies":4,"sticky-honeydew":2},conflicts:{},verifyNext:["Identify insects and distinguish honeydew from other sticky deposits."]},
@@ -127,6 +133,12 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["older-margin-necrosis","Older leaf margins yellow or die"],
+  ["unusual-purple-leaves","Unusual purple leaf discoloration"],
+  ["young-uniform-yellow","Uniform yellowing of young leaves"],
+  ["young-speckled-chlorosis","Young leaves show chlorosis with fine necrotic specks"],
+  ["small-malformed-leaves","Unusually small malformed new leaves"],
+  ["growing-tip-death","Active growing tips die"],
   ["mites-under-leaf","Mites visible under leaf magnification"],
   ["slender-insects","Slender insects on affected tissue"],
   ["aphid-colonies","Clusters of soft-bodied insects"],
