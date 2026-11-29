@@ -29,6 +29,14 @@ type Rule = {
 };
 
 const rules: Rule[] = [
+  {cause:"Possible bacterial leaf spot",supports:{"water-soaked-spots":3},conflicts:{},verifyNext:["Obtain laboratory identification; fungal and abiotic spots can look similar."]},
+  {cause:"Possible fungal leaf spot",supports:{"expanding-ringed-spots":3},conflicts:{},verifyNext:["Inspect lesion margins and obtain microscopy or laboratory identification."]},
+  {cause:"Possible vascular wilt",supports:{"vascular-browning":3},conflicts:{},verifyNext:["Seek laboratory testing; discoloration alone does not establish a pathogen."]},
+  {cause:"Possible damping-off",supports:{"seedling-base-collapse":3},conflicts:{},verifyNext:["Inspect stem base and roots; distinguish infection from physical injury."]},
+  {cause:"Possible viral disease",supports:{"mosaic-pattern":3},conflicts:{},verifyNext:["Compare genetic variegation and chemical injury; obtain virus testing."]},
+  {cause:"Possible genetic variegation",supports:{"stable-variegation":3},conflicts:{},verifyNext:["Compare developmental history and exclude infectious causes."]},
+  {cause:"Possible guttation residue",supports:{"margin-crystals":3},conflicts:{},verifyNext:["Inspect deposits and distinguish dried droplets from fungal growth."]},
+  {cause:"Possible abrasion",supports:{"surface-scrapes":3},conflicts:{},verifyNext:["Compare with contact surfaces and insect feeding patterns."]},
   {cause:"Possible root restriction",supports:{"circling-roots":3},conflicts:{},verifyNext:["Inspect root architecture and distinguish restriction from root decay."]},
   {cause:"Possible substrate compaction",supports:{"compacted-medium":3},conflicts:{},verifyNext:["Compare substrate structure and drainage with unaffected containers."]},
   {cause:"Possible transplant injury",supports:{"recent-transplant-wilt":3},conflicts:{},verifyNext:["Review timing and inspect for physical root damage."]},
@@ -141,6 +149,14 @@ const rules: Rule[] = [
 ];
 
 export const symptomOptions = [
+  ["water-soaked-spots","Water-soaked leaf spots"],
+  ["expanding-ringed-spots","Expanding spots with concentric rings"],
+  ["vascular-browning","Internal vascular discoloration"],
+  ["seedling-base-collapse","Seedling collapses at substrate line"],
+  ["mosaic-pattern","Irregular mosaic pigmentation"],
+  ["stable-variegation","Stable patterned pigmentation across new growth"],
+  ["margin-crystals","Crystalline deposits along leaf margins"],
+  ["surface-scrapes","Superficial scrape marks"],
   ["circling-roots","Dense circling roots"],
   ["compacted-medium","Visibly compacted substrate"],
   ["recent-transplant-wilt","Wilting began after transplant"],
