@@ -74,3 +74,12 @@ it("Possible chloride injury",()=>expect(diagnoseSymptoms(["chloride-exposure-hi
 it("Possible mealybug infestation",()=>expect(diagnoseSymptoms(["cottony-insect-clusters"]).some(r=>r.cause==="Possible mealybug infestation"&&r.confidence==='low')).toBe(true));
 it("Possible caterpillar injury",()=>expect(diagnoseSymptoms(["chewed-leaves-frass"]).some(r=>r.cause==="Possible caterpillar injury"&&r.confidence==='low')).toBe(true));
 it("Possible slug or snail injury",()=>expect(diagnoseSymptoms(["slime-trails"]).some(r=>r.cause==="Possible slug or snail injury"&&r.confidence==='low')).toBe(true));
+
+it("Possible fungus gnat presence",()=>expect(diagnoseSymptoms(["small-flies-substrate"]).some(r=>r.cause==="Possible fungus gnat presence"&&r.confidence==='low')).toBe(true));
+it("Possible root aphid infestation",()=>expect(diagnoseSymptoms(["root-insect-colonies"]).some(r=>r.cause==="Possible root aphid infestation"&&r.confidence==='low')).toBe(true));
+it("Possible nematode-associated root injury",()=>expect(diagnoseSymptoms(["root-galls"]).some(r=>r.cause==="Possible nematode-associated root injury"&&r.confidence==='low')).toBe(true));
+it("Possible stem canker",()=>expect(diagnoseSymptoms(["sunken-stem-lesion"]).some(r=>r.cause==="Possible stem canker"&&r.confidence==='low')).toBe(true));
+it("Possible mineral residue on foliage",()=>expect(diagnoseSymptoms(["droplet-residue"]).some(r=>r.cause==="Possible mineral residue on foliage"&&r.confidence==='low')).toBe(true));
+it("Possible natural anthocyanin pigmentation",()=>expect(diagnoseSymptoms(["stable-purple-pigment"]).some(r=>r.cause==="Possible natural anthocyanin pigmentation"&&r.confidence==='low')).toBe(true));
+it("Possible mechanical girdling",()=>expect(diagnoseSymptoms(["stem-constriction"]).some(r=>r.cause==="Possible mechanical girdling"&&r.confidence==='low')).toBe(true));
+it("Possible root desiccation injury",()=>expect(diagnoseSymptoms(["dry-brittle-roots"]).some(r=>r.cause==="Possible root desiccation injury"&&r.confidence==='low')).toBe(true));
