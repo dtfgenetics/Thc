@@ -10,3 +10,9 @@ describe('photo evidence',()=>{
   expect(()=>measurePhoto(new Uint8ClampedArray([0,0,0,0]))).toThrow();
  });
 });
+
+it('excludes neutral background from candidate color denominator',()=>{
+ const m=measurePhoto(new Uint8ClampedArray([0,255,0,255,255,255,0,255,128,128,128,255]));
+ expect(m.candidateCoverage).toBe(2/3);expect(m.candidateYellow).toBe(.5);
+ expect(measurePhoto(new Uint8ClampedArray([128,128,128,255])).candidateYellow).toBeNull();
+});
