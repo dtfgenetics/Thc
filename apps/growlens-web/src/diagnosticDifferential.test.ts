@@ -54,3 +54,12 @@ it("Possible wind injury",()=>expect(diagnoseSymptoms(["windward-damage"]).some(
 it("Possible frost injury",()=>expect(diagnoseSymptoms(["post-frost-collapse"]).some(r=>r.cause==="Possible frost injury"&&r.confidence==='low')).toBe(true));
 it("Possible sunscald",()=>expect(diagnoseSymptoms(["exposed-bleached-patches"]).some(r=>r.cause==="Possible sunscald"&&r.confidence==='low')).toBe(true));
 it("Possible herbicide drift injury",()=>expect(diagnoseSymptoms(["drift-pattern"]).some(r=>r.cause==="Possible herbicide drift injury"&&r.confidence==='low')).toBe(true));
+
+it("Possible bacterial leaf spot",()=>expect(diagnoseSymptoms(["water-soaked-spots"]).some(r=>r.cause==="Possible bacterial leaf spot"&&r.confidence==='low')).toBe(true));
+it("Possible fungal leaf spot",()=>expect(diagnoseSymptoms(["expanding-ringed-spots"]).some(r=>r.cause==="Possible fungal leaf spot"&&r.confidence==='low')).toBe(true));
+it("Possible vascular wilt",()=>expect(diagnoseSymptoms(["vascular-browning"]).some(r=>r.cause==="Possible vascular wilt"&&r.confidence==='low')).toBe(true));
+it("Possible damping-off",()=>expect(diagnoseSymptoms(["seedling-base-collapse"]).some(r=>r.cause==="Possible damping-off"&&r.confidence==='low')).toBe(true));
+it("Possible viral disease",()=>expect(diagnoseSymptoms(["mosaic-pattern"]).some(r=>r.cause==="Possible viral disease"&&r.confidence==='low')).toBe(true));
+it("Possible genetic variegation",()=>expect(diagnoseSymptoms(["stable-variegation"]).some(r=>r.cause==="Possible genetic variegation"&&r.confidence==='low')).toBe(true));
+it("Possible guttation residue",()=>expect(diagnoseSymptoms(["margin-crystals"]).some(r=>r.cause==="Possible guttation residue"&&r.confidence==='low')).toBe(true));
+it("Possible abrasion",()=>expect(diagnoseSymptoms(["surface-scrapes"]).some(r=>r.cause==="Possible abrasion"&&r.confidence==='low')).toBe(true));
