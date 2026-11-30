@@ -2,6 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
+if(site !== 'https://dtfseeds.com') throw new Error('Only the approved HTTPS production origin is supported.');
 const username=process.env.WP_API_USERNAME;
 const password=process.env.WP_API_PASSWORD;
 if(!username||!password) throw new Error('Protected WordPress credentials are required.');
@@ -12,9 +13,9 @@ const sha=createHash('sha256').update(code).digest('hex');
 const name='DTF Seed Sales Hold — source controlled';
 const auth='Basic '+Buffer.from(username+':'+password).toString('base64');
 async function api(path,method='GET',data){
-  const res=await fetch(site+path,{method,headers:{Authorization:auth,Accept:'application/json',...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,signal:AbortSignal.timeout(45000)});
+  const res=await fetch(site+path,{method,headers:{Authorization:auth,Accept:'application/json',...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,redirect:'error',signal:AbortSignal.timeout(45000)});
   const text=await res.text();let json;try{json=JSON.parse(text)}catch{json=text}
-  if(!res.ok)throw new Error(method+' '+path+' HTTP '+res.status+': '+String(typeof json==='string'?json:JSON.stringify(json)).slice(0,350));
+  if(!res.ok)throw new Error(method+' '+path+' HTTP '+res.status);
   return json;
 }
 function records(data){return Array.isArray(data)?data:Array.isArray(data?.snippets)?data.snippets:Array.isArray(data?.data)?data.data:[]}
