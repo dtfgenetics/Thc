@@ -67,11 +67,17 @@ jobs:
       - name: Run GrowLens PHP backend smoke test
         run: php apps/growlens-web/tests/php-backend-smoke.php
 
+      - name: Test GrowLens Origin security boundary
+        run: php apps/growlens-web/tests/php-origin-security-smoke.php
+
       - name: Run GrowLens schema-v2 persistence smoke test
         run: php apps/growlens-web/tests/php-state-v2-smoke.php
 
       - name: Run GrowLens private image storage smoke test
         run: php apps/growlens-web/tests/php-image-storage-smoke.php
+
+      - name: Run GrowLens private-data tools smoke test
+        run: php apps/growlens-web/tests/php-private-data-tools-smoke.php
 
       - name: Run GrowLens unit tests
         run: npm run test:growlens
