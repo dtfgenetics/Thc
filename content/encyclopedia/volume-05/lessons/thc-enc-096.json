@@ -24,7 +24,10 @@
   "coreScience": [
     "Leaf temperature, not room temperature alone, determines the thermal condition of photosynthetic tissue. Radiation can warm leaves above air; transpiration and convection can cool them. When water supply or stomatal conductance declines, evaporative cooling weakens and leaf temperature may rise rapidly.",
     "Moderate warming changes enzyme kinetics, respiration, development, and VPD. At damaging temperatures, membranes become unstable, proteins lose function, photosystems are impaired, and reproductive tissues may be especially sensitive. High night temperature can increase respiratory carbon loss even without visible daytime scorch.",
-    "Heat load also affects roots and equipment. Warm root zones hold less dissolved oxygen and can accelerate respiration and microbial processes. Local heat from fixtures, drivers, ducts, pumps, sunlit walls, or failed cooling can create zones that an average sensor misses."
+    "Heat load also affects roots and equipment. Warm root zones hold less dissolved oxygen and can accelerate respiration and microbial processes. Local heat from fixtures, drivers, ducts, pumps, sunlit walls, or failed cooling can create zones that an average sensor misses.",
+    "Leaf energy balance: At approximate steady state, net radiation (Rn) is balanced by sensible heat exchange (H), latent heat exchange from transpiration (λE), and smaller storage/other terms: Rn ≈ H + λE. Sign conventions depend on the measurement system. Higher radiation can warm leaves; transpiration can dissipate energy if water supply and stomatal conductance permit.",
+    "Physiological injury: Temperature affects enzyme rates and respiration before visible injury. Sustained or severe heat can disrupt membranes, protein folding, photosystem function and reproductive development. Heat-shock proteins participate in protection and repair, but induction does not prove full recovery.",
+    "Interacting controls: VPD, stomatal behavior, root hydraulic capacity, airflow and leaf orientation influence temperature and cooling. Air temperature, leaf temperature and root-zone temperature should be measured separately."
   ],
   "cultivationRelevance": [
     "Use leaf-temperature maps, canopy air measurements, root-zone temperature, PPFD, irrigation status, and HVAC state to identify the pathway. Cooling may involve reducing radiant load, improving heat exchange, restoring water supply, shading a greenhouse, increasing ventilation, or using evaporative cooling where climate and water quality allow.",
@@ -50,6 +53,10 @@
     {
       "field": "Recovery",
       "requirement": "Temperature normalization, residual injury, new growth, and crop disposition."
+    },
+    {
+      "field": "Comparative observation",
+      "requirement": "Map leaf temperatures at multiple canopy heights and positions, and compare them with nearby air temperature, RH, PPFD and irrigation status. Document exposure duration and timing, including night temperatures; avoid interpreting a single peak reading as a universal injury threshold. Evaluate recovery by new growth, injury progression, water use and photosynthetic performance where measured; restored leaf posture alone is not proof of recovery."
     }
   ],
   "misconceptions": [
@@ -58,7 +65,10 @@
     "More humidity always solves heat: It can reduce evaporative demand but may limit cooling, increase condensation risk, and burden dehumidification."
   ],
   "evidenceLimits": [
-    "Cannabis temperature-response studies often use specific genotypes, leaf-level measurements, or short exposures. Do not convert one experimental optimum into a universal room setpoint."
+    "Cannabis temperature-response studies often use specific genotypes, leaf-level measurements, or short exposures. Do not convert one experimental optimum into a universal room setpoint.",
+    "The energy-balance diagram is qualitative; arrow size is not a measured energy flux. The simplified equation omits storage and other minor terms.",
+    "Leaf infrared readings depend on emissivity, viewing geometry and background reflection. Canopy averages can hide local hotspots.",
+    "Evidence from one cultivar, developmental stage or exposure duration does not establish a universal cannabis heat-stress threshold."
   ],
   "crossLinks": "THC-ENC-066-068, THC-ENC-082-089, THC-ENC-094, THC-ENC-097-100, and lighting heat-load analysis.",
   "sourceNotes": [
