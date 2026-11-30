@@ -20,13 +20,14 @@ vpd:function(parent){
  [a.input,r.input,l.input,document.getElementById('tmp'),document.getElementById('rh'),document.getElementById('off')].forEach(x=>x?.addEventListener('input',read));read();},
 lighting:function(parent){
  const w=add('section',parent,'stage');add('h3',w,'','Uniformity sampling exercise');
- add('p',w,'muted','A mean PPFD can hide nonuniformity. Change the corners and center of a five-point illustrative grid. Calculate average, minimum, maximum and coefficient of variation.');
+ add('p',w,'muted','A mean PPFD can hide nonuniformity. Change the corners and center of a five-point illustrative grid. Calculate average, minimum, maximum, minimum-to-average uniformity and coefficient of variation.');
  const grid=add('div',w,'tools'),inputs=[];
- for(let i=0;i<5;i++){let label=add('label',grid,'control','Point '+(i+1));const input=add('input',label);input.type='number';input.min='0';input.max='3000';input.step='any';input.value=String([380,450,550,450,380][i]);input.setAttribute('aria-label','Sample point '+(i+1)+' PPFD in micromoles per square meter per second');inputs.push(input)}
+ const positions=['Front left','Front right','Center','Rear left','Rear right'];
+ for(let i=0;i<5;i++){let label=add('label',grid,'control',positions[i]);const input=add('input',label);input.type='number';input.min='0';input.max='3000';input.step='any';input.value=String([380,450,550,450,380][i]);input.setAttribute('aria-label',positions[i]+' PPFD in micromoles per square meter per second');inputs.push(input)}
  const result=add('div',w,'metricbox');result.setAttribute('role','status');result.setAttribute('aria-live','polite');result.setAttribute('aria-atomic','true');
  const calc=()=>{const a=inputs.map(x=>x.value.trim()===''?NaN:Number(x.value));if(a.some(x=>!Number.isFinite(x)||x<0||x>3000)){result.textContent='Enter five valid PPFD readings (0–3000); blank readings are not zero.';return}
  const mean=a.reduce((x,y)=>x+y)/a.length,sd=Math.sqrt(a.reduce((x,y)=>x+(y-mean)**2,0)/a.length);
- result.textContent='Mean '+fmt(mean,1)+' µmol m⁻² s⁻¹ · minimum '+fmt(Math.min(...a),1)+' µmol m⁻² s⁻¹ · maximum '+fmt(Math.max(...a),1)+' µmol m⁻² s⁻¹ · CV '+(mean>0?fmt(sd/mean*100,1)+'%':'undefined at zero mean');};
+ result.textContent='Mean '+fmt(mean,1)+' µmol m⁻² s⁻¹ · minimum '+fmt(Math.min(...a),1)+' µmol m⁻² s⁻¹ · maximum '+fmt(Math.max(...a),1)+' µmol m⁻² s⁻¹ · Minimum/mean '+(mean>0?fmt(Math.min(...a)/mean*100,1)+'%':'undefined at zero mean')+' · CV '+(mean>0?fmt(sd/mean*100,1)+'%':'undefined at zero mean');};
  inputs.forEach(x=>x.addEventListener('input',calc));calc();add('p',w,'muted','Five points are illustrative, not an adequate measurement grid for every grow space; choose sampling density to match actual geometry and fixture variation.');},
 genetics:function(parent){
  const w=add('section',parent,'stage');add('h3',w,'','Genotype frequency explorer');
