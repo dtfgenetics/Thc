@@ -1,3 +1,4 @@
+import {AnnotationEditor,type Result as AnnotationResult} from './AnnotationEditor';
 import {
   useEffect,
   useMemo,
@@ -147,8 +148,12 @@ export default function App() {
   const [symptomStates,setSymptomStates]=useState<Record<string,'present'|'absent'|'unknown'>>({});
   const selectedSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='present');
   const [observationNotes, setObservationNotes] = useState('');
+  const [annotationResult,setAnnotationResult]=useState<AnnotationResult|null>(null);
+  const [trackedTissueId,setTrackedTissueId]=useState('');
   const [photoInputVersion, setPhotoInputVersion] = useState(0);
   function resetObservationEvidence() {
+    setAnnotationResult(null);
+    setTrackedTissueId('');
     setSymptomStates({});
     setIncludeHistory(false);
     setObservationNotes('');
@@ -365,13 +370,15 @@ export default function App() {
 
   function saveObservation(event: FormEvent) {
     event.preventDefault();
+    const measurement=annotationResult?.inspected&&annotationResult.fraction!==null&&observationPlantId&&observationTissue&&trackedTissueId.trim()?{specimenId:observationPlantId,tissueId:observationTissue+':'+trackedTissueId.trim(),protocolId:'user-annotated-rectangles-v1',observedAt:new Date().toISOString(),referencePixels:annotationResult.tissuePixels,affectedPixels:annotationResult.affectedPixels,outsidePixels:annotationResult.outsidePixels,inspected:true}:undefined;
     const absentSymptoms=Object.keys(symptomStates).filter(code=>symptomStates[code]==='absent');
-    if (selectedSymptoms.length === 0 && absentSymptoms.length===0 && !observationNotes.trim()) return;
+    if (selectedSymptoms.length === 0 && absentSymptoms.length===0 && !observationNotes.trim() && !measurement) return;
     setData((current) => ({
       ...current,
       observations: [...current.observations, {
         id: createId('observation'),
         plantId: observationPlantId || null,
+        ...(measurement?{measurement}:{}),
         symptoms: selectedSymptoms,
         absentSymptoms,
         ...(observationTissue?{tissue:observationTissue}:{}),
@@ -390,6 +397,7 @@ export default function App() {
   }
 
   function handlePhoto(event: ChangeEvent<HTMLInputElement>) {
+    setAnnotationResult(null);
     const file = event.target.files?.[0];
     if (!file) return;
     try { validatePhoto(file); } catch { setPhotoPreview(null); setNotice('Choose JPEG, PNG or WebP up to 15 MB.'); event.target.value=''; return; }
@@ -663,7 +671,7 @@ export default function App() {
             <form className="stack-form" onSubmit={saveObservation}>
               <label>Plant<select value={observationPlantId} onChange={(event) => {setObservationPlantId(event.target.value);resetObservationEvidence();}}><option value="">Unassigned observation</option>{data.plants.map((plant) => <option key={plant.id} value={plant.id}>{plant.name} · {plant.strain}</option>)}</select></label>
               <label className="photo-input">Photo<input key={photoInputVersion} type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={handlePhoto} /><span>Use camera or choose an image</span></label>
-              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><figcaption>{photoPreview.name}</figcaption></figure> : null}
+              {photoPreview ? <figure className="photo-preview"><img src={photoPreview.url} alt="Selected plant observation" /><PhotoEvidence url={photoPreview.url} selected={selectedSymptoms} onToggle={toggleSymptom} /><AnnotationEditor key={photoPreview.url} url={photoPreview.url} onMeasurement={setAnnotationResult}/><label>Tracked tissue identifier<input value={trackedTissueId} onChange={e=>setTrackedTissueId(e.target.value)} placeholder="e.g. tagged leaf 3"/></label><p>To save a measurement, select a plant and tissue and enter a stable identifier for the same physical tissue. Otherwise only symptom evidence and notes are saved.</p><figcaption>{photoPreview.name}</figcaption></figure> : null}
               <p>Changing plant, tissue or location clears the selected photo, notes, symptoms and historical evidence opt-in. Select the evidence again for the new scope.</p><label>Tissue observed<select value={observationTissue} onChange={e=>{setObservationTissue(e.target.value as ObservationTissue|'');resetObservationEvidence();}}><option value="">Unknown / not specified</option>{(['leaf','stem','flower','root','whole-plant'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label>Location on plant<select value={observationLocation} onChange={e=>{setObservationLocation(e.target.value as ObservationPlantLocation|'');resetObservationEvidence();}}><option value="">Unknown / not specified</option>{(['new-growth','upper-canopy','middle-canopy','lower-canopy','whole-plant','flowers','root-zone'] as const).map(t=><option key={t} value={t}>{t.replaceAll('-',' ')}</option>)}</select></label>
               <label><input type="checkbox" checked={includeHistory} disabled={!observationPlantId||!observationTissue||!observationLocation} onChange={e=>setIncludeHistory(e.target.checked)}/> Include matching observations from the last 24 hours</label>
