@@ -26,6 +26,11 @@ try{
   assert.equal(fs.readFileSync(file,'utf8'),original);
   assert.throws(()=>migrate(root,{write:true,approved:[{...dry.candidates[0],before:'stale'}]}),/Stale/);
   assert.equal(fs.readFileSync(file,'utf8'),original);
+  assert.throws(()=>migrate(root,{write:true,approved:[dry.candidates[0],dry.candidates[0]]}),/Duplicate approval/);
+  assert.throws(()=>migrate(root,{write:true,approved:[{...dry.candidates[0],index:-1}]}),/Invalid approval/);
+  assert.throws(()=>migrate(root,{write:true,approved:[null]}),/Invalid approval/);
+  assert.throws(()=>migrate(root,{write:true,approved:{}}),/must be an array/);
+  assert.equal(fs.readFileSync(file,'utf8'),original);
   assert.equal(migrate(root,{write:true,approved:dry.candidates}).written,1);
   assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),{...lesson,misconceptions:[after,lesson.misconceptions[1]]});
   assert.equal(migrate(root).candidates.length,0);
