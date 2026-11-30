@@ -1,5 +1,7 @@
 {
   "schemaVersion": "1.2.0",
+  "generatedFrom": "content/encyclopedia/volume-*/manifest.json",
+  "generationRule": "Discover every volume directory and include each source volume whose catalogRegistration is not withheld_until_review_gate.",
   "volumes": [
     {
       "id": "THC-ENC-V01",
@@ -148,7 +150,5 @@
       "path": "content/encyclopedia/volume-21/manifest.json",
       "route": "/encyclopedia/volume-21-measurement-data-systems-quality-and-research-literacy"
     }
-  ],
-  "generatedFrom": "content/encyclopedia/volume-*/manifest.json",
-  "generationRule": "Discover every volume directory and include each source volume whose catalogRegistration is not withheld_until_review_gate."
+  ]
 }
