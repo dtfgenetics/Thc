@@ -34,6 +34,16 @@ expectStatus('work lane rejects unrelated files for one chat session', 1, [
   '--files=games/high-life/index.html'
 ]);
 
+expectStatus('encyclopedia lane accepts canonical lessons and visual sources', 0, [
+  '--branch=work/encyclopedia/lessons-095-097/reconcile-20261129',
+  '--files=content/encyclopedia/volume-05/lessons/thc-enc-095.json,site/public-route-patch/assets/education/encyclopedia/thc-enc-095/root-zone-oxygen-pathways.svg'
+]);
+
+expectStatus('encyclopedia lane rejects unrelated application and checkout files', 1, [
+  '--branch=work/encyclopedia/lessons-095-097/reconcile-20261129',
+  '--files=games/high-iq/app.js,site/wordpress/mu-plugins/dtf-seed-sales-hold.php'
+]);
+
 expectStatus('project lane accepts owned game files', 0, [
   '--branch=project/high-iq/question-ui',
   '--files=games/high-iq/app.js,site/public-route-patch/games/high-iq/index.html'
