@@ -21,7 +21,18 @@ export function normalizeMisconception(value) {
 }
 
 export function migrate(root,{write=false,approved=[]}={}) {
-  const allowed=new Map(approved.map(x=>[x.lessonId+':'+x.index,x]));
+  if(!Array.isArray(approved)) throw Error('Approval file must be an array');
+  const allowed=new Map();
+  for(const entry of approved){
+    if(!entry || typeof entry.lessonId!=='string' || !/^THC-ENC-\d{3}$/.test(entry.lessonId) ||
+       !Number.isSafeInteger(entry.index) || entry.index<0 ||
+       typeof entry.before!=='string' || typeof entry.after!=='string'){
+      throw Error('Invalid approval entry');
+    }
+    const key=entry.lessonId+':'+entry.index;
+    if(allowed.has(key)) throw Error('Duplicate approval entry: '+key);
+    allowed.set(key,entry);
+  }
   const report={schemaVersion:1,write,candidates:[],review:[],written:0};
   const enc=path.join(root,'content','encyclopedia');
   const files=[];
