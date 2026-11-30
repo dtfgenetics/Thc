@@ -16,10 +16,17 @@ on:
       - games/seed-man-platformer/**
       - site/public-route-patch/**
       - site/deployment/public-apps.json
+      - data/project-os/deployment-fingerprint-contract.json
+      - data/project-os/acceptance-manifests.json
+      - data/project-os/definitions-of-done.json
+      - scripts/build-project-os-release-fingerprint.mjs
+      - scripts/reconcile-project-os-deployment.mjs
+      - scripts/verify-project-os-release-fingerprint-live.mjs
       - site/deployment/release-resources.json
       - scripts/build-canonical-sitemap.mjs
       - scripts/package-public-suite-wordpress.py
       - scripts/package-public-suite-wordpress-resource-aware.py
+      - scripts/verify-public-hub-contract.mjs
       - scripts/public_suite_resource_ownership.py
       - scripts/assemble-wordpress-suite-v2.py
       - scripts/assemble-wordpress-suite-resource-aware.py
@@ -171,6 +178,7 @@ jobs:
           required=(
             sitemap.xml
             games/index.html
+            games/dtf-route.css
             games/high-land/index.html
             games/high-iq/index.html
             games/high-iq/app.js
@@ -364,6 +372,7 @@ jobs:
                   'assets/vendor/uplot-1.6.32.min.css',
                   'growlens/index.html',
                   'thc-grow-doc/index.html',
+                  'games/dtf-route.css',
                   'games/high-land/index.html',
                   'games/protect-the-plants/index.html',
                   'games/bud-or-bluff/index.html',
@@ -526,11 +535,26 @@ jobs:
               rm -f "$body" "$headers"
               return 1
             fi
+            if [[ "$url" == https://dtfseeds.com/games/* && "$url" != "https://dtfseeds.com/games/" ]]; then
+              for placeholder in 'class="route-placeholder"' 'class="route-placeholder-card"' 'Check the Game Hub for live status updates'; do
+                if grep -Fqi "$placeholder" "$body"; then
+                  echo "Playable game route is still serving a source placeholder at $url: $placeholder" >&2
+                  rm -f "$body" "$headers"
+                  return 1
+                fi
+              done
+            fi
             rm -f "$body" "$headers"
           }
-          check 'https://dtfseeds.com/games/' '23 playable browser games'
-          check 'https://dtfseeds.com/projects/' '23 public browser games'
+          for hub in games projects; do
+            hub_body="$RUNNER_TEMP/current-${hub}-hub.html"
+            curl -fsS --retry 5 --retry-delay 5 \
+              -H 'Cache-Control: no-cache, no-store, max-age=0' \
+              "https://dtfseeds.com/${hub}/?dtf_hub_verify=${GITHUB_RUN_ID}" -o "$hub_body"
+            node scripts/verify-public-hub-contract.mjs "site/public-route-patch/${hub}/index.html" "$hub_body"
+          done
           check 'https://dtfseeds.com/games/high-land/' 'High Land'
+          check 'https://dtfseeds.com/games/dtf-route.css' '.game-detail-page'
           check 'https://dtfseeds.com/games/weedopolis/' 'Weedopolis'
           check 'https://dtfseeds.com/games/crossword/' 'Crossword'
           check 'https://dtfseeds.com/games/strain-showdown/' 'Eight play styles. One showdown.'
@@ -600,7 +624,7 @@ jobs:
             echo "- Atlas verification: ${{ steps.live_atlas.outcome }}"
             echo '- High IQ is resource-owned and intentionally excluded from this transaction and its suite-owned live verification.'
             echo '- High Land remains suite-owned until its independent SSH publisher is proven in production.'
-            echo '- Game Hub and Projects verification require the current 23-game public registry while this writer publishes all suite-owned routes.'
+            echo '- Game Hub and Projects verification require packaged headings and all internal destinations; release counts are not hardcoded.'
             echo '- Who Took It verification requires the current case-board edition marker and its own canonical public route.'
             echo '- PhenoQuest must package as a verified self-contained canonical build.'
             echo '- Terpocalypse must package validated browser runtime JavaScript from the integration snapshot.'

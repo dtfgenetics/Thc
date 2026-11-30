@@ -66,6 +66,12 @@ on:
       - scripts/validate-education-visual-system.mjs
       - scripts/validate-learning-content-quality.mjs
       - site/deployment/public-apps.json
+      - data/project-os/deployment-fingerprint-contract.json
+      - data/project-os/acceptance-manifests.json
+      - data/project-os/definitions-of-done.json
+      - scripts/build-project-os-release-fingerprint.mjs
+      - scripts/reconcile-project-os-deployment.mjs
+      - scripts/verify-project-os-release-fingerprint-live.mjs
       - data/public-navigation.json
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
@@ -84,7 +90,10 @@ concurrency:
   # Build artifacts are disposable until promotion. A newer run for the same
   # event/ref supersedes an older build, while production publication remains
   # serialized separately by the Production Gateway.
-  group: dtfseeds-public-suite-${{ github.event_name }}-${{ github.ref_name }}
+  # Explicit dispatches are immutable candidate-fixture builds. Give each its own
+  # concurrency key so a second validation cannot cancel the first fixture.
+  # Scheduled/PR/push runs retain supersession per event and ref.
+  group: dtfseeds-public-suite-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -108,10 +117,21 @@ jobs:
           set -euo pipefail
           npm run verify:portfolio
           node scripts/validate-public-navigation.mjs
-          grep -Fq '23 playable browser games' site/public-route-patch/games/index.html
+          grep -Fq '24 playable browser games' site/public-route-patch/games/index.html
           test -s site/public-route-patch/games/dtf-route.css
           grep -Fq '.route-placeholder-card' site/public-route-patch/games/dtf-route.css
-          for slug in weedopolis crossword who-took-it ganjumanji thc-rpg; do
+          grep -Fq '.game-detail-page' site/public-route-patch/games/dtf-route.css
+          high_land='site/public-route-patch/games/high-land/index.html'
+          test -s "$high_land"
+          grep -Fq 'href="/games/dtf-route.css"' "$high_land"
+          grep -Fq 'class="game-detail-page high-land-page"' "$high_land"
+          grep -Fq 'class="skip-link"' "$high_land"
+          grep -Fq 'aria-label="Game navigation"' "$high_land"
+          ! grep -Fq '<style>' "$high_land"
+          ! grep -Fq 'style="' "$high_land"
+          # Only unreleased candidates require holding-page markup.
+          # Packaged Ganjumanji and THC RPG retain their separate bundle checks.
+          for slug in weedopolis crossword who-took-it; do
             page="site/public-route-patch/games/$slug/index.html"
             test -s "$page"
             grep -Fq 'href="/games/dtf-route.css"' "$page"
@@ -119,6 +139,23 @@ jobs:
             grep -Fq 'class="route-placeholder-card"' "$page"
             ! grep -Fq '<style>' "$page"
           done
+          for slug in weedopolis crossword who-took-it; do
+            grep -Fq 'data-route-state="candidate"' "site/public-route-patch/games/$slug/index.html"
+          done
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('site/public-route-patch/games/index.html', 'utf8');
+          const cards = html.split('<article').slice(1).map((chunk) => '<article' + chunk.split('</article>')[0] + '</article>');
+          for (const slug of ['weedopolis','crossword','who-took-it']) {
+            const card = cards.find((article) =>
+              article.includes('data-release-state="candidate"')
+              && article.includes('href="/games/' + slug + '/"')
+            );
+            if (!card) throw new Error('Candidate game card is missing for ' + slug);
+            if (/Play now|>Play [^<]*→/.test(card)) throw new Error('Candidate game is still advertised as playable: ' + slug);
+            if (!/Release candidate/.test(card)) throw new Error('Candidate status label missing for ' + slug);
+          }
+          NODE
 
       - name: Build canonical sitemap inventory
         run: |
@@ -434,7 +471,7 @@ jobs:
           test -s site/public-route-patch/games/phenoquest/source-revision.txt
           grep -Fq 'repository=dtfgenetics/Catching-phenos' site/public-route-patch/games/phenoquest/source-revision.txt
           grep -Eq '^commit=[0-9a-f]{40}$' site/public-route-patch/games/phenoquest/source-revision.txt
-          grep -Fq '23 playable browser games' site/public-route-patch/games/index.html
+          grep -Fq '24 playable browser games' site/public-route-patch/games/index.html
           grep -Fq '/games/terpocalypse/' site/public-route-patch/games/index.html
           grep -Fq '/games/phenoquest/' site/public-route-patch/games/index.html
 
@@ -528,6 +565,23 @@ jobs:
             dist/weedopolis/js/weedopolis-assets.js
             dist/weedopolis/js/weedopolis-engine.js
             dist/weedopolis/js/weedopolis-ui.js
+            dist/weedopolis/city.css
+            dist/weedopolis/js/city-layout.js
+            dist/weedopolis/js/city-buildings.js
+            dist/weedopolis/js/city-dice.js
+            dist/weedopolis/js/city-environment.js
+            dist/weedopolis/js/city-development.js
+            dist/weedopolis/js/city-landmarks.js
+            dist/weedopolis/js/city-characters.js
+            dist/weedopolis/js/city-effects.js
+            dist/weedopolis/js/city-lighting.js
+            dist/weedopolis/js/city-festival.js
+            dist/weedopolis/js/city-label-layout.js
+            dist/weedopolis/js/weedopolis-city.js
+            dist/weedopolis/js/weedopolis-trade-ui.js
+            dist/weedopolis/vendor/three/three.module.js
+            dist/weedopolis/vendor/three/three.core.js
+            dist/weedopolis/vendor/three/OrbitControls.js
             dist/weedopolis/assets/board/weedopolis-master-board.webp
           )
           for file in "${required[@]}"; do test -s "$file"; done
@@ -539,6 +593,10 @@ jobs:
           node --check dist/weedopolis/js/weedopolis-assets.js
           node --check dist/weedopolis/js/weedopolis-engine.js
           node --check dist/weedopolis/js/weedopolis-ui.js
+          for module in dist/weedopolis/js/city-*.js dist/weedopolis/js/weedopolis-city.js; do node --check "$module"; done
+          grep -Fq 'id="cityViewport"' dist/weedopolis/index.html
+          grep -Fq 'id="cityLocationPicker"' dist/weedopolis/index.html
+          grep -Fq 'id="cityTradeDesk"' dist/weedopolis/index.html
           test ! -e dist/weedopolis/js/weedopolis-tests.js
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -827,7 +885,7 @@ jobs:
           node scripts/test-sitewide-footer-reconciliation.mjs
           node scripts/apply-sitewide-header.mjs release
           node scripts/apply-sitewide-header.mjs release --check
-          for file in release/games/index.html release/growlens/index.html release/thc-grow-doc/index.html release/tools/index.html release/projects/index.html; do
+          for file in release/games/index.html release/games/high-iq/index.html release/growlens/index.html release/thc-grow-doc/index.html release/tools/index.html release/projects/index.html; do
             grep -Fq 'data-dtf-shell="header-v6"' "$file"
             grep -Fq 'data-dtf-sitewide-header="canonical-five-v1"' "$file"
             grep -Fq 'data-dtf-shell="footer-v6"' "$file"
@@ -840,7 +898,7 @@ jobs:
             grep -Fq '>Tools</a>' "$file"
             grep -Fq '>Games</a>' "$file"
             grep -Fq '>Community</a>' "$file"
-            grep -Fq '>Shop</a>' "$file"
+            ! grep -Fq '>Shop</a>' "$file"
             grep -Fq 'dtf-sitewide-header-v6-script' "$file"
           done
 
@@ -1078,6 +1136,11 @@ jobs:
           grep -Fq "commit=$CROSSWORD_SHA" release/games/crossword/source-revision.txt
           grep -Fq "\"crossword\": \"$CROSSWORD_SHA\"" release/dtf-build.json
           grep -Fq '/games/who-took-it/' release/games/who-took-it/index.html
+          for game in weedopolis crossword who-took-it; do
+            ! grep -Fq 'class="route-placeholder"' "release/games/$game/index.html"
+            ! grep -Fq 'class="route-placeholder-card"' "release/games/$game/index.html"
+            ! grep -Fqi 'Check the Game Hub for live status updates' "release/games/$game/index.html"
+          done
           grep -Fq 'repository=dtfgenetics/Thc-guess-who' release/games/who-took-it/source-revision.txt
           grep -Fq "commit=$WHO_TOOK_IT_SHA" release/games/who-took-it/source-revision.txt
           grep -Fq 'route=/games/who-took-it/' release/games/who-took-it/source-revision.txt
@@ -1098,7 +1161,7 @@ jobs:
           test -d release/thc-grow-doc/reference-media/crops
           test ! -e release/thc-grow-doc/reference-media/original
           test "$(find release/thc-grow-doc/reference-media/crops -type f | wc -l | tr -d ' ')" = "66"
-          grep -Fq '23 playable browser games' release/games/index.html
+          grep -Fq '24 playable browser games' release/games/index.html
 
           ! grep -RFiq 'email@email.com' release
           ! grep -RFiq '+123456789' release

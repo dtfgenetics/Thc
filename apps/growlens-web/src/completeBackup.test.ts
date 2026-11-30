@@ -78,6 +78,38 @@ describe('GrowLens complete backups', () => {
     }))).rejects.toThrow('not a supported GrowLens complete backup');
   });
 
+  it('rejects incomplete archives rather than silently omitting records or photos', async () => {
+    const valid = JSON.parse(await serializeCompleteBackup(state, [photo]));
+    const missingPhotos = { ...valid };
+    delete missingPhotos.photos;
+    await expect(parseCompleteBackup(JSON.stringify(missingPhotos))).rejects.toThrow('photos array');
+
+    const invalidPhotos = { ...valid, photos: {} };
+    await expect(parseCompleteBackup(JSON.stringify(invalidPhotos))).rejects.toThrow('photos array');
+
+    const missingState = { ...valid };
+    delete missingState.state;
+    await expect(parseCompleteBackup(JSON.stringify(missingState))).rejects.toThrow('state object');
+
+    const invalidState = { ...valid, state: [] };
+    await expect(parseCompleteBackup(JSON.stringify(invalidState))).rejects.toThrow('state object');
+  });
+
+  it('rejects missing or invalid state collections before normalization can discard records', async () => {
+    const valid = JSON.parse(await serializeCompleteBackup(state, [photo]));
+    for (const key of Object.keys(emptyState).filter((key) => key !== 'schemaVersion')) {
+      const missing = structuredClone(valid);
+      delete missing.state[key];
+      await expect(parseCompleteBackup(JSON.stringify(missing))).rejects.toThrow(key);
+      const invalid = structuredClone(valid);
+      invalid.state[key] = {};
+      await expect(parseCompleteBackup(JSON.stringify(invalid))).rejects.toThrow(key);
+    }
+    const outdated = structuredClone(valid);
+    outdated.state.schemaVersion = 1;
+    await expect(parseCompleteBackup(JSON.stringify(outdated))).rejects.toThrow('schema version');
+  });
+
   it('rejects duplicate photo IDs and byte-length mismatches', async () => {
     const valid = JSON.parse(await serializeCompleteBackup(state, [photo]));
     valid.photos.push(valid.photos[0]);

@@ -22,7 +22,9 @@ if(canonical.length!==registryState.totalCount) throw new Error(`Expected ${regi
 
 const defects=[
   {id:'malformed-source-label',re:/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i},
-  {id:'generic-misconception-placeholder',re:/Correction:\s*See the (?:controlled )?lesson evidence and context\.?/i}
+  {id:'generic-misconception-placeholder',re:/Correction:\s*See the (?:controlled )?lesson evidence and context\.?/i},
+  {id:'joined-claim-boundary',re:/[.!?](?:Claim|Misconception|Correction):/i},
+  {id:'non-certification-assessment',re:/\bCheck your reasoning\b/i}
 ];
 
 const normalizeForCompare=value=>String(value??'')
@@ -61,6 +63,12 @@ function decodeHtml(value=''){
     .replaceAll('&amp;','&')
     .replaceAll('&quot;','"')
     .replaceAll('&#39;',"'")
+    .replace(/&#(?:8216|8217);/g,"'")
+    .replace(/&#(?:8220|8221);/g,'"')
+    .replace(/&#(?:8211|8212);/g,'-')
+    .replace(/&#x(?:2018|2019);/gi,"'")
+    .replace(/&#x(?:201c|201d);/gi,'"')
+    .replace(/&#x(?:2013|2014);/gi,'-')
     .replace(/\s+/g,' ')
     .trim();
 }

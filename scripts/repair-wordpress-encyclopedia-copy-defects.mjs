@@ -15,7 +15,12 @@ if(!user||!pass) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are requir
 
 const auth='Basic '+Buffer.from(`${user}:${pass}`).toString('base64');
 const malformedPublicCopy=/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i;
+// Historical citations with presentation-only labels need a renderer refresh
+// when source-note display code changes; the canonical fingerprint is unchanged.
+const orphanCitationLabel=/\\s{2,}(?:Open source|Publisher record)\\s*$/i;
+const refreshCitationDisplay=process.env.ENC_COPY_REPAIR_REFRESH_CITATION_DISPLAY==='true';
 const genericMisconceptionPlaceholder=/Correction:\s*See the (?:controlled )?lesson evidence and context\.?/i;
+const joinedClaimBoundary=/[.!?](?:Claim|Misconception|Correction):/i;
 const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({
   id:a.id,title:a.title,objective:a.objective,terms:a.terms,coreScience:a.coreScience,
   cultivationRelevance:a.cultivationRelevance,measureAndRecord:a.measureAndRecord,
@@ -102,6 +107,8 @@ const copyDefectKinds=html=>{
   const kinds=[];
   if(malformedPublicCopy.test(html)) kinds.push('malformed-source-copy');
   if(genericMisconceptionPlaceholder.test(html)) kinds.push('generic-misconception-placeholder');
+  if(joinedClaimBoundary.test(decodeHtml(html))) kinds.push('joined-claim-boundary');
+  if(/<h2\b[^>]*\bid=["']reasoning["'][^>]*>/i.test(html) || /<h2\b[^>]*>\s*Check your reasoning\s*<\/h2>/i.test(html)) kinds.push('non-certification-assessment');
   return kinds;
 };
 const fingerprintDefectKinds=(raw,expectedFingerprint)=>{
@@ -125,6 +132,16 @@ const children=await allChildren(encyclopedia.id);
 const canonical=readCanonicalEncyclopediaLessons(process.cwd());
 const byId=new Map(canonical.map(lesson=>[lesson.id,lesson]));
 const lessonPages=children.filter(page=>/^thc-enc-\d{3}$/.test(page.slug||''));
+// The repair scanner must not silently accept an incomplete or duplicate core.
+const protectedIds=canonical.filter(lesson=>/^THC-ENC-(?:0[0-9]{2}|[1-3][0-9]{2}|4(?:0[0-9]|1[0-9]|20))$/.test(lesson.id)).map(lesson=>lesson.id);
+const publishedIds=lessonPages.map(page=>String(page.slug).toUpperCase());
+const counts=new Map();
+for(const id of publishedIds) counts.set(id,(counts.get(id)||0)+1);
+const missing=protectedIds.filter(id=>!counts.has(id));
+const duplicates=[...counts].filter(([,count])=>count>1).map(([id])=>id);
+if(protectedIds.length!==420||missing.length||duplicates.length){
+  throw new Error(`Encyclopedia repair requires all 420 unique core pages; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
+}
 const scanConcurrency=Math.max(1,Math.min(24,Number(process.env.ENC_COPY_REPAIR_CONCURRENCY||8)));
 const scanResults=new Array(lessonPages.length);
 let scanNext=0;
@@ -145,11 +162,25 @@ async function scanWorker(){
     const renderedKinds=publicView.status===200
       ? [...copyDefectKinds(publicView.text),...publicParityDefectKinds(publicView.raw,id,expectedFingerprint)]
       : [];
-    const kinds=[...new Set([...storedKinds,...renderedKinds])];
+    const displayRefresh=refreshCitationDisplay && Array.isArray(lesson?.sourceNotes) &&
+      lesson.sourceNotes.some(note=>orphanCitationLabel.test(String(note||'')));
+    const kinds=[...new Set([...storedKinds,...renderedKinds,...(displayRefresh?['citation-display-refresh']:[])])];
     scanResults[index]={page,id,expectedFingerprint,storedKinds,publicView,renderedKinds,kinds};
   }
 }
 await Promise.all(Array.from({length:scanConcurrency},()=>scanWorker()));
+
+// A failed public fetch must never be interpreted as a clean published lesson.
+// Stop before constructing a publication manifest when visitor parity is unknown.
+const unreachable=scanResults.filter(row=>row.publicView.status!==200);
+if(unreachable.length){
+  await writeFile('/tmp/encyclopedia-copy-repair-scan.json',JSON.stringify({
+    result:'blocked-public-visibility',
+    scannedPublishedLessons:lessonPages.length,
+    unreachable:unreachable.map(row=>({id:row.id,slug:row.page.slug,status:row.publicView.status,error:row.publicView.error||null}))
+  },null,2)+'\n','utf8');
+  throw new Error(`Encyclopedia repair stopped: ${unreachable.length} published lessons could not be verified with HTTP 200.`);
+}
 
 const candidates=[];
 const blocked=[];

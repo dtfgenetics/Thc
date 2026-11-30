@@ -8,10 +8,27 @@ if(!fs.existsSync(auditPath)) throw new Error('Missing live encyclopedia copy au
 const scan=JSON.parse(fs.readFileSync(scanPath,'utf8'));
 const audit=JSON.parse(fs.readFileSync(auditPath,'utf8'));
 const blocked=new Map((scan.blocked||[]).map(x=>[x.id,x]));
+const failures=Array.isArray(audit.failedRoutes)?audit.failedRoutes:[];
+const reportedFailures=Number(audit.failures);
+if(!Number.isSafeInteger(reportedFailures)||reportedFailures<0||reportedFailures!==failures.length){
+  throw new Error('Live copy audit failure count does not match its failed route records.');
+}
+if(scan.result==='blocked-public-visibility'||!Number.isSafeInteger(Number(scan.scannedPublishedLessons))||Number(scan.scannedPublishedLessons)<420){
+  throw new Error('Copy-repair scan is incomplete or public visibility was blocked.');
+}
+const ids=new Set();
+for(const route of failures){
+  if(!route?.id||ids.has(route.id)) throw new Error('Live copy audit includes a missing or duplicate failed route ID.');
+  ids.add(route.id);
+}
 const unexpected=[];
 for(const route of audit.failedRoutes||[]){
   const hold=blocked.get(route.id);
-  if(!hold || hold.reason!=='publication-hold') unexpected.push(route);
+  // A publication hold may explain stale approved copy, never a missing page,
+  // failed fetch, or invalid route. Fail closed unless both scans saw HTTP 200.
+  if(!hold || hold.reason!=='publication-hold' || Number(route.status)!==200 || Number(hold.publicStatus)!==200){
+    unexpected.push(route);
+  }
 }
 const repairedButStillFailing=(scan.candidates||[]).filter(x=>(audit.failedRoutes||[]).some(r=>r.id===x.id));
 if(repairedButStillFailing.length) unexpected.push(...repairedButStillFailing.map(x=>({id:x.id,reason:'repairable-route-still-failing'})));

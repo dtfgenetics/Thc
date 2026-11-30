@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from wordpress_suite_registry_patch import registered_local_static_apps
 
 if len(sys.argv) != 3:
     raise SystemExit("usage: package-public-suite-wordpress.py RELEASE_DIR OUTPUT_ZIP")
@@ -232,8 +233,10 @@ allowed = [
     "assets/thc-cultivation-data-store-v1.mjs",
     "assets/thc-cultivation-data-ui-v1.mjs",
     "assets/thc-cultivation-math-v1.mjs",
+    "assets/thc-chemistry-formula-v1.mjs",
     "assets/thc-fertigation-compatibility-v1.mjs",
     "assets/thc-fertigation-solver-v1.mjs",
+    "assets/thc-fertigation-audit-v1.mjs",
     "assets/thc-history-core-v1.mjs",
     "assets/thc-light-lab-math-v1.mjs",
     "assets/thc-live-data-core-v1.mjs",
@@ -389,7 +392,12 @@ required = [
     "projects/index.html",
     "puzzles/current.json",
     "atlas/index.html",
-    "atlas/assets",
+    "atlas/assets/THC-ENC-068_Stomata_Guard_Cells_and_Gas_Exchange.jpg",
+    "atlas/assets/THC-ENC-041_Root_Tip_Development_and_Functional_Zones.jpg",
+    "atlas/assets/THC-ENC-001_VIS-07_Trichomes_on_Cannabis_Surfaces_v3.0.0.jpg",
+    "atlas/assets/THC-ENC-001_VIS-06_Achene_Embryo_Germination_v3.0.0.jpg",
+    "atlas/assets/THC-ENC-001_VIS-05_Reproductive_Structures_v3.0.0.jpg",
+    "atlas/assets/THC-ENC-001_VIS-03_Nodes_Internodes_Branching_v3.0.0.jpg",
     "atlas/atlas-v5.css",
     "atlas/atlas-anatomy-index-v1.js",
     "atlas/atlas-guided-tour-v1.js",
@@ -471,6 +479,11 @@ required = [
     "dtf-content-overlay/seed-ascent.html",
     "dtf-content-overlay/seed-ascent/engine.js",
 ]
+for target in registered_local_static_apps(repo_root):
+    if target not in allowed:
+        allowed.append(target)
+    if f"{target}/index.html" not in required:
+        required.append(f"{target}/index.html")
 for target in registered_local_game_targets:
     index_path = f"{target}/index.html"
     if index_path not in required:

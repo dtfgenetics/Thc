@@ -15,14 +15,24 @@ const review=JSON.parse(fs.readFileSync(reviewPath,'utf8'));
 const reviewById=new Map((review.lessons||[]).map(x=>[x.lessonId,x]));
 const rows=[];
 const errors=[];
+const seenTasks=new Set();
+const controlledTarget=(candidate)=>{
+  const name=`${candidate.lessonId}_${String(candidate.visualOrdinal).padStart(2,'0')}_${candidate.visualRole}.png`;
+  const expected=`site/wordpress/assets/infographics/${name}`;
+  return /^THC-ENC-\d{3,}$/.test(candidate.lessonId||'') && Number.isInteger(candidate.visualOrdinal) && candidate.visualOrdinal>=1 && candidate.visualOrdinal<=10 && /^[a-z0-9][a-z0-9_-]*$/i.test(candidate.visualRole||'') && candidate.targetRepositoryPath===expected;
+};
 const visualQueuePath=path.join(root,'content','encyclopedia','visual-production-queue-v1.json');
 const visualQueue=fs.existsSync(visualQueuePath)?JSON.parse(fs.readFileSync(visualQueuePath,'utf8')):{items:[]};
 const visualById=new Map((visualQueue.items||[]).map(x=>[x.lessonId,x]));
 
 for(const candidate of preflight.candidates||[]){
   const external=reviewById.get(candidate.lessonId);
-  const visualTask=external?.reviewTasks?.teachingVisual||{};
-  const decision=visualTask.reviewerDecision;
+  const visualReviewRoot=external?.reviewTasks?.teachingVisual||{};
+  const candidateTaskId=candidate.visualTaskId||`${candidate.lessonId}:${candidate.visualRole||'legacy'}:${candidate.visualOrdinal||0}`;
+  if(seenTasks.has(candidateTaskId)) errors.push(`${candidateTaskId}: duplicate preflight visual task`);
+  seenTasks.add(candidateTaskId);
+  const visualTask=visualReviewRoot.visualReviews?.[candidateTaskId]||{};
+  const decision=visualTask.decision;
   const reviewerId=visualTask.reviewerId;
   const reviewedAt=visualTask.reviewedAt;
   const reviewNotes=visualTask.reviewNotes;
@@ -32,14 +42,20 @@ for(const candidate of preflight.candidates||[]){
   const queueRow=visualById.get(candidate.lessonId)||{};
   const assetPaths=Array.isArray(queueRow.canonicalAssetPaths)?queueRow.canonicalAssetPaths:[];
   const expectedTarget=String(candidate.targetRepositoryPath||'');
-  const assetPresent=assetPaths.includes(expectedTarget) && fs.existsSync(path.join(root,expectedTarget));
+  const safeTarget=controlledTarget(candidate);
+  if(!safeTarget) errors.push(`${candidateTaskId}: target must match controlled lesson ID, role, and ordinal filename`);
+  const assetPresent=safeTarget && assetPaths.includes(expectedTarget) && fs.existsSync(path.join(root,expectedTarget));
   const eligible=Boolean(candidate.machinePreflightPassed) && reviewerEvidenceComplete && assetPresent;
-  if(decision==='approved'&&!reviewerEvidenceComplete) errors.push(`${candidate.lessonId}: approval is incomplete without reviewer identity, date, notes, and all six controlled review checks`);
+  if(decision==='approved'&&!reviewerEvidenceComplete) errors.push(`${candidateTaskId}: approval is incomplete without reviewer identity, date, notes, and all six controlled review checks`);
   rows.push({
     lessonId:candidate.lessonId,
+    visualTaskId:candidateTaskId,
+    visualRole:candidate.visualRole||null,
+    visualOrdinal:candidate.visualOrdinal||null,
     targetRepositoryPath:candidate.targetRepositoryPath,
     machinePreflightPassed:Boolean(candidate.machinePreflightPassed),
     candidateAssetPresent:assetPresent,
+    controlledTargetValid:safeTarget,
     candidateAssetPaths:assetPaths,
     independentVisualReview:{
       decision:decision??null,
@@ -58,7 +74,7 @@ const output={
   schemaVersion:'1.0.0',
   artifactId:'thc-encyclopedia-visual-promotion-manifest',
   generatedBy:'scripts/build-encyclopedia-visual-promotion-manifest.mjs',
-  boundary:'This manifest can identify externally approved visual assets but never writes public assets, never invents reviewer evidence, and never grants publication authorization. Promotion eligibility also requires the exact target raster to exist in the canonical visual queue/repository.',
+  boundary:'This manifest evaluates each visual task independently. Approval of one role never authorizes sibling visuals for the same lesson. It never writes public assets, invents reviewer evidence, or grants publication authorization; eligibility also requires the exact target raster to exist in the canonical queue/repository.',
   summary:{
     candidateCount:rows.length,
     machinePreflightPassed:rows.filter(x=>x.machinePreflightPassed).length,

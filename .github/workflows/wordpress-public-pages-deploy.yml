@@ -101,7 +101,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          grep -Fq 'https://discord.gg/xJbUeHFPMt' site/wordpress/pages/community.html
+          grep -Fq 'https://discord.gg/ZzYTUWKKW' site/wordpress/pages/community.html
+          grep -Fq 'Join THC — Teaching Healthy Cultivation Discord' site/wordpress/pages/community.html
+          grep -Fq 'Join THC — Teaching Healthy Cultivation Discord' site/wordpress/pages/contact.html
+          grep -Fq 'Join THC learning community' site/wordpress/pages/learn.html
+          grep -Fq 'https://discord.gg/ZzYTUWKKW' site/wordpress/pages/learn.html
           grep -Fq '/thc-grow-doc/' site/wordpress/pages/learn.html
           grep -Fq '/growlens/' site/wordpress/pages/learn.html
           grep -Fq 'id="dtf-learn-v5-atlas-alignment"' site/wordpress/pages/learn.html
@@ -112,7 +116,7 @@ jobs:
           grep -Fq 'DTF Journal' site/wordpress/pages/journal.html
           grep -Fq 'A changelog, not a duplicate library.' site/wordpress/pages/journal.html
 
-      - name: Report validation stage to issue 46
+      - name: Report validation stage to THC release issue 2337
         if: always()
         continue-on-error: true
         uses: actions/github-script@v7
@@ -138,12 +142,12 @@ jobs:
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: 46,
+                issue_number: 2337,
                 body
               });
             } catch (error) {
               if (error?.status === 403) {
-                core.warning('Issue 46 reporting skipped because commenting is disabled or capped.');
+                core.warning('Issue 2337 reporting skipped because commenting is disabled or capped.');
               } else {
                 throw error;
               }
@@ -231,8 +235,12 @@ jobs:
 
           verify_page '/' 'Genetics first. Learn the plant behind the pack.'
           verify_page '/learn/' 'Learn the plant as one connected system.'
-          verify_page '/community/' 'Join the official DTF / Teaching Healthy Cultivation Discord'
-          verify_page '/contact/' 'Join the official DTF / Teaching Healthy Cultivation Discord'
+          verify_page '/community/' 'Join THC — Teaching Healthy Cultivation Discord'
+          verify_page '/community/' 'discord.gg/ZzYTUWKKW'
+          verify_page '/contact/' 'Join THC — Teaching Healthy Cultivation Discord'
+          verify_page '/contact/' 'discord.gg/ZzYTUWKKW'
+          verify_page '/learn/' 'Join THC learning community'
+          verify_page '/learn/' 'discord.gg/ZzYTUWKKW'
           verify_page '/blog/' 'DTF Field Notes &amp; Updates'
           verify_page '/blog/' 'Follow what we are learning, building, and releasing.'
           verify_page '/journal/' 'DTF Journal'
@@ -247,7 +255,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Report production page deployment to issue 46
+      - name: Report production page deployment to THC release issue 2337
         if: always()
         continue-on-error: true
         uses: actions/github-script@v7
@@ -278,12 +286,12 @@ jobs:
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: 46,
+                issue_number: 2337,
                 body
               });
             } catch (error) {
               if (error?.status === 403) {
-                core.warning('Issue 46 reporting skipped because commenting is disabled or capped.');
+                core.warning('Issue 2337 reporting skipped because commenting is disabled or capped.');
               } else {
                 throw error;
               }

@@ -36,6 +36,16 @@ function randomForCard(id: string): number {
 }
 
 describe('game engine', () => {
+  it.each(['resolving_card', 'choosing_player', 'moving', 'game_over'] as const)(
+    'does not roll while phase is %s', (phase) => {
+      const state = { ...createInitialGame(2), phase };
+      let calls = 0;
+      const next = rollCurrentTurn(state, () => { calls++; return 0; });
+      expect(next).toBe(state);
+      expect(calls).toBe(0);
+    }
+  );
+
   it('rolls from 1 to 6', () => {
     expect(rollDie(() => 0)).toBe(1);
     expect(rollDie(() => 0.99)).toBe(6);
@@ -46,6 +56,17 @@ describe('game engine', () => {
   it('clamps movement at start and finish', () => {
     expect(calculateMove(0, -3, finishIndex).toIndex).toBe(0);
     expect(calculateMove(finishIndex - 1, 10, finishIndex).toIndex).toBe(finishIndex);
+  });
+
+  it('rejects corrupted movement values before they can enter game state', () => {
+    for (const value of [NaN, Infinity, -Infinity, 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(() => calculateMove(0, value, finishIndex)).toThrow(RangeError);
+      expect(() => calculateMove(value, 1, finishIndex)).toThrow(RangeError);
+    }
+    expect(() => calculateMove(-1, 1, finishIndex)).toThrow(RangeError);
+    expect(() => calculateMove(0, 1, NaN)).toThrow(RangeError);
+    expect(() => calculateMove(0, 1, -1)).toThrow(RangeError);
+    expect(() => calculateMove(Number.MAX_SAFE_INTEGER, 1, finishIndex)).toThrow(RangeError);
   });
 
   it('returns each traversed index', () => {
@@ -111,7 +132,7 @@ describe('game engine', () => {
   it('draws a random card action when landing on HIT', () => {
     const hitIndex = actionSpaceIndexes[0];
     const state = buildStateAt(hitIndex - 1);
-    const next = rollCurrentTurn(state, sequenceRandom([0, 0.74]));
+    const next = rollCurrentTurn(state, sequenceRandom([0, randomForCard('card-030')]));
 
     expect(boardPath[hitIndex].type).toBe('action');
     expect(next.lastRoll).toBe(1);

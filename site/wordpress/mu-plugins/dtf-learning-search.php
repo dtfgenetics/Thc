@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-const DTF_LEARNING_SEARCH_VERSION = '1.0.0';
+const DTF_LEARNING_SEARCH_VERSION = '1.0.1';
 const DTF_LEARNING_SEARCH_NAMESPACE = 'dtf-learning/v1';
 
 function dtf_learning_search_option_key(string $kind): string {
@@ -123,6 +123,78 @@ add_action('rest_api_init', static function (): void {
         ],
     ]);
 });
+
+/**
+ * Safeguard the third-party age gate's unexpected outbound "No" link.
+ *
+ * This is a client-side defense, not a substitute for correcting the age-gate
+ * plugin setting/template. Scope strictly to its agl_no_button control.
+ */
+add_action('wp_footer', static function (): void {
+    ?>
+    <script data-dtf-age-gate-safeguard="mu-v2">
+    (() => {
+      const deniedMessage = 'You must be at least 18 to enter this site.';
+      const selector = 'a.agl_no_button[href]';
+      const isUnsafeNoLink = link => {
+        if (!link.matches(selector)) return false;
+        if ((link.textContent || '').trim().toLowerCase() !== 'no') return false;
+        try {
+          const url = new URL(link.getAttribute('href'), document.baseURI);
+          return url.hostname === 'google.com' || url.hostname.endsWith('.google.com');
+        } catch { return false; }
+      };
+      const safeguard = link => {
+        if (!isUnsafeNoLink(link)) return;
+        link.setAttribute('href', '#');
+        link.setAttribute('role', 'button');
+        link.setAttribute('aria-label', 'I am not old enough to enter');
+        link.dataset.dtfAgeGateNo = 'safe-v2';
+      };
+      const scan = root => {
+        if (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
+        if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) safeguard(root);
+        root.querySelectorAll(selector).forEach(safeguard);
+      };
+      // Capture events before the age-gate plugin can navigate externally.
+      document.addEventListener('click', event => {
+        const link = event.target instanceof Element ? event.target.closest('a.agl_no_button') : null;
+        if (!link || (link.dataset.dtfAgeGateNo !== 'safe-v2' && !isUnsafeNoLink(link))) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        safeguard(link);
+        const gate = link.closest('[role="dialog"],dialog,section,.age-gate,.age_gate') || link.parentElement;
+        if (!gate) return;
+        let status = gate.querySelector('[data-dtf-age-gate-denied]');
+        if (!status) {
+          status = document.createElement('p');
+          status.dataset.dtfAgeGateDenied = 'true';
+          status.setAttribute('role', 'status');
+          status.setAttribute('aria-live', 'polite');
+          status.style.margin = '12px 0 0';
+          status.style.fontWeight = '700';
+          gate.appendChild(status);
+        }
+        status.textContent = deniedMessage;
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => scan(document), {once:true});
+      } else {
+        scan(document);
+      }
+      const observer = new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of record.addedNodes) scan(node);
+          if (record.type === 'attributes') safeguard(record.target);
+        }
+      });
+      observer.observe(document.documentElement, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ['href']
+      });
+    })();
+    </script>
+    <?php
+}, 5);
 
 function dtf_learning_search_surface(): string {
     $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);

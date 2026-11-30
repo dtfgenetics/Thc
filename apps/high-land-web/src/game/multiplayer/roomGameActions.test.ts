@@ -33,6 +33,14 @@ function randomForCard(id: string): number {
 }
 
 describe('room game actions', () => {
+  it.each(['moving', 'resolving_card', 'choosing_player', 'game_over'] as const)(
+    'rejects room rolls in phase %s without emitting events', (phase) => {
+      const started = startRoomGameplay(makeRoom());
+      const blocked = { ...started.room, gameState: { ...started.room.gameState!, phase } };
+      expect(() => rollRoomGameplay(blocked, () => 0)).toThrow('Room is not currently playing.');
+    }
+  );
+
   it('starts room gameplay and creates an event', () => {
     const result = startRoomGameplay(makeRoom());
 
@@ -65,7 +73,7 @@ describe('room game actions', () => {
       }
     };
 
-    const result = rollRoomGameplay(roomAtHitApproach, sequenceRandom([0, 0.74]));
+    const result = rollRoomGameplay(roomAtHitApproach, sequenceRandom([0, randomForCard('card-030')]));
 
     expect(result.events.map((event) => event.name)).toEqual(['dice_rolled', 'hit_card_drawn']);
     expect(result.events[0].payload).toMatchObject({ roll: 1, fromIndex: hitIndex - 1, toIndex: hitIndex });

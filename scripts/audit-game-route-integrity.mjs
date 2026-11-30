@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { setDefaultResultOrder } from 'node:dns';
+import { isHighLandPlayableDocument } from './game-route-identity.mjs';
 
 setDefaultResultOrder('ipv4first');
 
@@ -319,14 +320,40 @@ function auditCandidateGame(game) {
 
   const html = fs.readFileSync(source.indexPath, 'utf8');
   if (html.length < 180) problems.push(`candidate HTML payload too small (${html.length} bytes)`);
+  // Explicit release placeholders must never satisfy a playable-route audit.
+  if (game.status !== 'candidate' &&
+      /data-route-state=["']candidate["']|class=["'][^"']*route-placeholder|public route promotion is still pending/i.test(html)) {
+    problems.push('playable route is a release placeholder; package the canonical runtime before promotion');
+  }
   if (!/<title\b[^>]*>[^<]+<\/title>/i.test(html)) problems.push('candidate route missing document title');
   if (/email@email\.com|\+123456789|Needed from owner|Reserved strain card/i.test(html)) {
     problems.push('candidate route contains stale placeholder content');
   }
-  if (game.status === 'multiplayer') {
+  const hasRuntimeMarker=/(<script\b|<button\b|<canvas\b|<form\b|id=["']root["'])/i.test(html);
+  if (game.status === 'candidate') {
+    // Candidate placeholders are allowed only when they explicitly disclose
+    // non-playability; never treat them as successful playable releases.
+    if (!hasRuntimeMarker && !/data-route-state=["']candidate["']/i.test(html)) {
+      problems.push('candidate route lacks both runtime and explicit non-playable status');
+    }
+  } else if (game.status === 'multiplayer') {
     if (!/(create|join|room|match|session)/i.test(html)) problems.push('candidate multiplayer route lacks create/join/session UI markers');
-  } else if (!/(<script\b|<button\b|<canvas\b|<form\b|id=["']root["'])/i.test(html)) {
-    problems.push('candidate play-now route exposes no obvious interactive runtime marker');
+  } else if (!hasRuntimeMarker) {
+    // High Land's public route is an intentional launch page. Require both
+    // its playable destination and a real interactive source application.
+    if (game.id === 'high-land') {
+      const playRoute = `${game.route}play/`;
+      const runtimeIndex = path.join(source.sourceRoot, 'index.html');
+      const runtimeHtml = fs.existsSync(runtimeIndex) ? fs.readFileSync(runtimeIndex, 'utf8') : '';
+      if (!html.includes(`href="${playRoute}"`) && !html.includes(`href='${playRoute}'`)) {
+        problems.push('High Land launch page lacks a link to its playable route');
+      }
+      if (!/(<script\b|<button\b|<canvas\b|<form\b|id=["']root["'])/i.test(runtimeHtml)) {
+        problems.push('High Land playable source lacks an interactive runtime marker');
+      }
+    } else {
+      problems.push('play-now route exposes no obvious interactive runtime marker');
+    }
   }
 
   const assetAudit = checkRouteAssets(html, game, source.routeRoot);
@@ -379,7 +406,27 @@ async function auditLiveGame(game) {
     const readiness = await auditRuntimeJson(game, finalUrl.href);
     if (readiness.problems.length) problems.push(`broken runtime data: ${readiness.problems.join(', ')}`);
 
-    if (game.status === 'multiplayer') {
+    if (game.id === 'high-land') {
+      // Always audit the playable destination; landing-page scripts do not prove game delivery.
+      const playUrl = new URL('/games/high-land/play/', BASE);
+      if (!html.includes('/games/high-land/play/')) {
+        problems.push('High Land landing page lacks its same-origin playable route');
+      }
+      try {
+        const playable = await fetchWithTimeout(playUrl.href, { attempts: 2, timeoutMs: 10_000 });
+        const playableHtml = await playable.text();
+        const resolved = new URL(playable.url);
+        if (!playable.ok ||
+            resolved.origin !== playUrl.origin ||
+            resolved.pathname !== playUrl.pathname ||
+            !/text\/html/i.test(playable.headers.get('content-type') || '') ||
+            !isHighLandPlayableDocument(playableHtml)) {
+          problems.push('High Land playable route returned an unavailable, redirected, or non-game document');
+        }
+      } catch (error) {
+        problems.push(`High Land playable route failed: ${errorDetail(error)}`);
+      }
+    } else if (game.status === 'multiplayer') {
       if (!/(create|join|room|match|session)/i.test(html)) problems.push('multiplayer route lacks create/join/session UI markers');
     } else if (!/(<script\b|<button\b|<canvas\b|<form\b)/i.test(html)) {
       problems.push('play-now route exposes no obvious interactive runtime marker');

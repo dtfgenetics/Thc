@@ -14,12 +14,34 @@ export const SITEWIDE_HEADER_MARKER = `data-dtf-shell="header-${SITEWIDE_HEADER_
 export const SITEWIDE_HEADER_REFERENCE = 'site/wordpress/assets/design-references/approved-sitewide-header-reference.json';
 
 export const SITEWIDE_HEADER_STYLE_TAG = `${V5_BASE_STYLE_TAG}<style id="dtf-sitewide-header-v6-style">
-.dtf-global-nav{gap:3px!important}
-.dtf-global-nav a{padding-inline:10px!important}
-@media(max-width:1320px){.dtf-global-nav a{padding-inline:8px!important;font-size:.86rem!important}}
-@media(max-width:1120px){.dtf-global-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-@media(max-width:700px){.dtf-global-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:480px){.dtf-global-nav{grid-template-columns:1fr!important}}
+/* V6 presentation correction: keep the canonical IA while reducing header bulk and visual noise. */
+.dtf-global-header{box-shadow:0 6px 20px rgba(0,0,0,.14)!important}
+.dtf-global-header__inner{min-height:74px!important;grid-template-columns:minmax(126px,158px) minmax(0,1fr) auto!important;gap:14px!important}
+.dtf-global-brand{min-width:126px!important}
+.dtf-global-brand__dtf{font-size:2.15rem!important;text-shadow:none!important}
+.dtf-global-brand__genetics{margin-top:6px!important;font-size:.78rem!important;letter-spacing:.16em!important}
+.dtf-global-brand__tag{display:none!important}
+.dtf-global-tagline{display:none!important}
+.dtf-global-nav{gap:2px!important}
+.dtf-global-nav a{min-height:42px!important;padding:9px 9px!important;border-radius:8px!important;font-size:.82rem!important}
+.dtf-global-nav a[aria-current="page"],.dtf-global-nav a.is-active{box-shadow:inset 0 0 0 1px rgba(117,220,125,.13)!important}
+.dtf-global-actions{gap:1px!important}
+.dtf-global-icon{width:44px!important;height:44px!important;border-radius:8px!important}
+.dtf-global-icon svg{width:20px!important;height:20px!important}
+@media(max-width:1320px){
+  .dtf-global-header__inner{grid-template-columns:minmax(118px,146px) minmax(0,1fr) auto!important;gap:9px!important}
+  .dtf-global-nav a{padding-inline:7px!important;font-size:.78rem!important}
+}
+@media(max-width:1120px){
+  .dtf-global-header__inner{min-height:66px!important}
+  .dtf-global-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  .dtf-global-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+  .dtf-global-nav,.dtf-global-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style>${SITEWIDE_CONTENT_DENSITY_STYLE_TAG}${SITEWIDE_VISUAL_REPAIR_STYLE_TAG}`;
 
 export const SITEWIDE_MOBILE_POLISH_STYLE_TAG = String.raw`<style id="dtf-sitewide-mobile-polish-v1-style">
@@ -32,8 +54,8 @@ body{font-size:16px!important;overflow-x:clip!important}
 .dtf-global-brand__genetics{margin-top:5px!important;font-size:.62rem!important;letter-spacing:.13em!important}
 .dtf-global-brand__tag,.dtf-global-tagline{display:none!important}
 .dtf-global-actions__icons .dtf-global-icon:nth-child(2){display:none!important}
-.dtf-global-icon{width:36px!important;height:40px!important;border-radius:10px!important}
-.dtf-global-menu{min-width:44px!important;height:40px!important;border-radius:10px!important;padding-inline:10px!important;background:rgba(255,255,255,.065)!important}
+.dtf-global-icon{width:44px!important;height:44px!important;border-radius:10px!important}
+.dtf-global-menu{min-width:44px!important;height:44px!important;border-radius:10px!important;padding-inline:10px!important;background:rgba(255,255,255,.065)!important}
 .dtf-global-nav,.dtf-global-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .dtf-global-nav.is-open{margin:4px 0 2px!important;padding:10px!important;gap:7px!important;border:1px solid rgba(126,207,126,.2)!important;border-radius:15px!important;background:linear-gradient(180deg,rgba(5,31,18,.99),rgba(3,23,14,.99))!important;box-shadow:0 16px 36px rgba(0,0,0,.24)!important}
 .dtf-global-nav a{min-height:46px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.055)!important;border-radius:10px!important;background:rgba(255,255,255,.025)!important;font-size:.82rem!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}
@@ -76,8 +98,8 @@ body{font-size:16px!important;overflow-x:clip!important}
 .dtf-global-header__inner{width:calc(100% - 14px)!important}
 .dtf-global-brand__dtf{font-size:1.58rem!important}
 .dtf-global-brand__genetics{font-size:.56rem!important}
-.dtf-global-icon{width:32px!important}
-.dtf-global-menu{min-width:40px!important;padding-inline:8px!important}
+.dtf-global-icon{width:44px!important;height:44px!important}
+.dtf-global-menu{min-width:44px!important;height:44px!important;padding-inline:8px!important}
 .dtf-global-nav,.dtf-global-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .dtf-global-nav a{min-height:44px!important;padding:9px 8px!important;font-size:.78rem!important}
 .v3 .hero h1,.dtf-page .dtf-hero h1,.dtf-v1 h1,.game-hub-page .hero h1{font-size:clamp(2rem,10.5vw,2.8rem)!important}
@@ -90,9 +112,9 @@ const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" 
 const userIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="7" r="4"></circle></svg>';
 const cartIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"></path></svg>';
 
-export const SITEWIDE_HEADER_HTML = String.raw`<header class="dtf-global-header" data-dtf-shell="header-v6" data-dtf-sitewide-header="canonical-five-v1"><div class="dtf-global-header__inner"><a class="dtf-global-brand" href="/" aria-label="DTF Genetics home"><span class="dtf-global-brand__dtf">DTF</span><span class="dtf-global-brand__genetics">GENETICS</span><span class="dtf-global-brand__tag">DREAM THE FUTURE <span class="dtf-global-brand__arrow" aria-hidden="true">›</span></span></a><button class="dtf-global-menu" type="button" aria-expanded="false" aria-controls="dtf-global-primary-nav" aria-label="Open primary navigation">Menu</button><nav id="dtf-global-primary-nav" class="dtf-global-nav" aria-label="Primary navigation"><a href="/" data-dtf-nav-group="home">Home</a><a href="/seeds/">Seeds</a><a href="/learn/" data-dtf-nav-group="learn">Learn</a><a href="/courses/" data-dtf-nav-group="courses">Courses</a><a href="/tools/" data-dtf-nav-group="tools">Tools</a><a href="/games/">Games</a><a href="/community/" data-dtf-nav-group="community">Community</a><a href="/shop/" data-dtf-nav-group="shop">Shop</a></nav><div class="dtf-global-actions"><div class="dtf-global-actions__icons"><a class="dtf-global-icon" href="/?s=" aria-label="Search DTF Genetics">${searchIcon}</a><a class="dtf-global-icon" href="/my-account/" aria-label="Account">${userIcon}</a><a class="dtf-global-icon" href="/cart/" aria-label="Cart">${cartIcon}</a></div><span class="dtf-global-tagline">Teaching<br>Healthy Cultivation</span></div></div></header>`;
+export const SITEWIDE_HEADER_HTML = String.raw`<header class="dtf-global-header" data-dtf-shell="header-v6" data-dtf-sitewide-header="canonical-five-v1"><div class="dtf-global-header__inner"><a class="dtf-global-brand" href="/" aria-label="DTF Genetics Dream the Future home"><span class="dtf-global-brand__dtf">DTF</span><span class="dtf-global-brand__genetics">GENETICS</span><span class="dtf-global-brand__tag">DREAM THE FUTURE <span class="dtf-global-brand__arrow" aria-hidden="true">›</span></span></a><button class="dtf-global-menu" type="button" aria-expanded="false" aria-controls="dtf-global-primary-nav" aria-label="Open primary navigation menu">Menu</button><nav id="dtf-global-primary-nav" class="dtf-global-nav" aria-label="Primary navigation"><a href="/" data-dtf-nav-group="home">Home</a><a href="/seeds/">Seeds</a><a href="/learn/" data-dtf-nav-group="learn">Learn</a><a href="/courses/" data-dtf-nav-group="courses">Courses</a><a href="/tools/" data-dtf-nav-group="tools">Tools</a><a href="/games/">Games</a><a href="/community/" data-dtf-nav-group="community">Community</a></nav><div class="dtf-global-actions"><div class="dtf-global-actions__icons"><a class="dtf-global-icon" href="/?s=" aria-label="Search DTF Genetics">${searchIcon}</a><a class="dtf-global-icon" href="/my-account/" aria-label="Account">${userIcon}</a></div><span class="dtf-global-tagline">Teaching<br>Healthy Cultivation</span></div></div></header>`;
 
-const SITEWIDE_HEADER_SCRIPT=String.raw`(function(){function norm(p){return p==='/'?'/':'/'+String(p||'/').split('/').filter(Boolean).join('/')+'/';}function enhanceCourseLayout(){var root=document.querySelector('.lhv3');if(!root||root.querySelector('.lhv3-right-rail'))return;var main=root.querySelector('.lhv3-main');var layout=root.querySelector('.lhv3-layout');if(!main||!layout)return;var toc=null,objective=null;Array.prototype.slice.call(main.children).forEach(function(child){if(child.classList.contains('lhv3-toc'))toc=child;if(child.classList.contains('lhv3-objective'))objective=child;});if(!toc&&!objective)return;var rail=document.createElement('aside');rail.className='lhv3-right-rail';rail.setAttribute('aria-label','Lesson context');if(toc)rail.appendChild(toc);if(objective)rail.appendChild(objective);layout.appendChild(rail);}function boot(){var header=document.querySelector('[data-dtf-shell="header-v6"]');if(!header)return;var menu=header.querySelector('.dtf-global-menu');var nav=header.querySelector('.dtf-global-nav');function setOpen(open){if(!menu||!nav)return;nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close primary navigation':'Open primary navigation');}if(menu&&nav&&!menu.dataset.bound){menu.dataset.bound='1';menu.addEventListener('click',function(){setOpen(!nav.classList.contains('is-open'));});nav.addEventListener('click',function(event){if(event.target&&event.target.closest('a'))setOpen(false);});document.addEventListener('keydown',function(event){if(event.key==='Escape'&&nav.classList.contains('is-open')){setOpen(false);menu.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>1120)setOpen(false);});}var path=norm(location.pathname);header.querySelectorAll('.dtf-global-nav a').forEach(function(a){var href=norm(a.getAttribute('href')||'/');var group=a.dataset.dtfNavGroup||'';var active=false;if(group==='home')active=path==='/';else if(group==='learn')active=/^\/(learn|education|yellow-leaves)\//.test(path);else if(group==='courses')active=/^\/(courses|learn\/learning-hub)\//.test(path);else if(group==='tools')active=/^\/(tools|growlens|thc-grow-doc|ph-meter|tds-meter|vpd-chart|ppfd-chart|atlas|terpene-atlas)\//.test(path);else if(group==='community')active=/^\/(community|gallery)\//.test(path);else if(group==='shop')active=/^\/(shop|product|cart|checkout|my-account)\//.test(path);else active=path.indexOf(href)===0;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});setOpen(false);enhanceCourseLayout();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();`;
+const SITEWIDE_HEADER_SCRIPT=String.raw`(function(){function norm(p){return p==='/'?'/':'/'+String(p||'/').split('/').filter(Boolean).join('/')+'/';}function enhanceCourseLayout(){var root=document.querySelector('.lhv3');if(!root||root.querySelector('.lhv3-right-rail'))return;var main=root.querySelector('.lhv3-main');var layout=root.querySelector('.lhv3-layout');if(!main||!layout)return;var toc=null,objective=null;Array.prototype.slice.call(main.children).forEach(function(child){if(child.classList.contains('lhv3-toc'))toc=child;if(child.classList.contains('lhv3-objective'))objective=child;});if(!toc&&!objective)return;var rail=document.createElement('aside');rail.className='lhv3-right-rail';rail.setAttribute('aria-label','Lesson context');if(toc)rail.appendChild(toc);if(objective)rail.appendChild(objective);layout.appendChild(rail);}function boot(){var header=document.querySelector('[data-dtf-shell="header-v6"]');if(!header)return;var menu=header.querySelector('.dtf-global-menu');var nav=header.querySelector('.dtf-global-nav');function setOpen(open){if(!menu||!nav)return;nav.classList.toggle('is-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close primary navigation menu':'Open primary navigation menu');}if(menu&&nav&&!menu.dataset.bound){menu.dataset.bound='1';menu.addEventListener('click',function(){setOpen(!nav.classList.contains('is-open'));});nav.addEventListener('click',function(event){if(event.target&&event.target.closest('a'))setOpen(false);});document.addEventListener('keydown',function(event){if(event.key==='Escape'&&nav.classList.contains('is-open')){setOpen(false);menu.focus();}});window.addEventListener('resize',function(){if(window.innerWidth>1120)setOpen(false);});}var path=norm(location.pathname);header.querySelectorAll('.dtf-global-nav a').forEach(function(a){var href=norm(a.getAttribute('href')||'/');var group=a.dataset.dtfNavGroup||'';var active=false;if(group==='home')active=path==='/';else if(group==='learn')active=/^\/(learn|education|yellow-leaves)\//.test(path);else if(group==='courses')active=/^\/(courses|learn\/learning-hub)\//.test(path);else if(group==='tools')active=/^\/(tools|growlens|thc-grow-doc|ph-meter|tds-meter|vpd-chart|ppfd-chart|atlas|terpene-atlas)\//.test(path);else if(group==='community')active=/^\/(community|gallery)\//.test(path);else if(group==='shop')active=/^\/(shop|product|cart|checkout|my-account)\//.test(path);else active=path.indexOf(href)===0;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});setOpen(false);enhanceCourseLayout();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();`;
 export const SITEWIDE_HEADER_SCRIPT_TAG = `${getWordPressSafeInlineScriptTag('dtf-sitewide-header-v6-script',SITEWIDE_HEADER_SCRIPT)}${SITEWIDE_CONTENT_DENSITY_SCRIPT_TAG}${SITEWIDE_VISUAL_REPAIR_SCRIPT_TAG}`;
 
 export function getWordPressSitewideHeaderBlock(extraStyle = '') {

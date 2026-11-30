@@ -9,6 +9,7 @@ on:
     branches:
       - main
     paths:
+      - site/wordpress/education/encyclopedia-deployment-target.json
       - scripts/attach-wordpress-encyclopedia-visuals.mjs
       - 'scripts/publish-wordpress-encyclopedia-*.mjs'
       - scripts/build-encyclopedia-full-publication-manifest.mjs
@@ -68,6 +69,7 @@ jobs:
           node --check scripts/build-encyclopedia-full-publication-manifest.mjs
           node --check scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
           node --check scripts/verify-wordpress-encyclopedia-full-live.mjs
+          node scripts/test-encyclopedia-live-verifier-config.mjs
           node scripts/build-encyclopedia-full-publication-manifest.mjs
           node scripts/validate-encyclopedia-release-control.mjs "$ENCYCLOPEDIA_FULL_BATCH_FILE"
 
@@ -93,7 +95,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/verify-wordpress-encyclopedia-full-live.mjs
+          ENCYCLOPEDIA_VERIFY_REPORT="$BACKUP_ROOT/encyclopedia-420-live-verification.json" node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/verify-wordpress-encyclopedia-full-live.mjs
 
       - name: Build controlled visual inventory and approved publication subset
         shell: bash
@@ -115,7 +117,7 @@ jobs:
           node - <<'NODE'
           const fs=require('fs');
           const map=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_VISUAL_MAP,'utf8'));
-          if(map.schemaVersion!==1 || map.batch!=='encyclopedia-authorized-approved-raster-visuals-v2' || !Array.isArray(map.items) || !map.items.length) throw new Error('Unexpected approved encyclopedia visual map.');
+          if(map.schemaVersion!==1 || map.batch!=='encyclopedia-authorized-approved-raster-visuals-v2' || !Array.isArray(map.items)) throw new Error('Unexpected approved encyclopedia visual map.');
           const manifest=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_FULL_BATCH_FILE,'utf8'));
           const authorized=new Set(manifest.lessonFiles.map(file=>{ const name=String(file).split('/').pop()||''; return String(name.endsWith('.json')?name.slice(0,-5):name).toUpperCase(); }));
           const ids=map.items.map(x=>x.id);
@@ -129,8 +131,10 @@ jobs:
           }
           console.log(`Validated ${map.items.length} approved canonical lesson-to-visual mappings; review-pending generated candidates remain held.`);
           NODE
+          echo "approved_count=$(node -p \"require('./' + process.env.ENCYCLOPEDIA_VISUAL_MAP).items.length\")" >> "$GITHUB_OUTPUT"
 
       - name: Attach existing WordPress media to encyclopedia lessons
+        if: ${{ steps.validate.outputs.approved_count != '0' }}
         id: publish
         shell: bash
         run: |
@@ -145,6 +149,7 @@ jobs:
           echo "uploads=$(node -p "require(process.argv[1]).newMediaUploads" "$report")" >> "$GITHUB_OUTPUT"
 
       - name: Verify all publication-authorized visitor-facing lesson visuals
+        if: ${{ steps.publish.outcome == 'success' }}
         id: verify
         shell: bash
         run: |
@@ -189,6 +194,17 @@ jobs:
             done
             [[ "$ok" -eq 1 ]] || { echo "$id visitor visual verification failed" >&2; exit 1; }
           done < "$RUNNER_TEMP/visuals.tsv"
+
+      - name: Verify exact published image bytes against canonical source and live lesson figure
+        if: ${{ steps.publish.outcome == 'success' && steps.verify.outcome == 'success' }}
+        shell: bash
+        env:
+          ENCYCLOPEDIA_VISUAL_PUBLICATION_REPORT: ${{ steps.publish.outputs.report }}
+          ENCYCLOPEDIA_VISUAL_LIVE_AUDIT_REPORT: /tmp/dtf-encyclopedia-visuals/encyclopedia-wordpress-visual-live-parity.json
+        run: |
+          set -euo pipefail
+          node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/audit-wordpress-encyclopedia-visual-parity.mjs
+          test -s "$ENCYCLOPEDIA_VISUAL_LIVE_AUDIT_REPORT"
 
       - name: Upload rollback and publication evidence
         if: always()
