@@ -129,7 +129,9 @@ jobs:
           grep -Fq 'aria-label="Game navigation"' "$high_land"
           ! grep -Fq '<style>' "$high_land"
           ! grep -Fq 'style="' "$high_land"
-          for slug in weedopolis crossword who-took-it ganjumanji thc-rpg; do
+          # Only unreleased candidates require holding-page markup.
+          # Packaged Ganjumanji and THC RPG retain their separate bundle checks.
+          for slug in weedopolis crossword who-took-it; do
             page="site/public-route-patch/games/$slug/index.html"
             test -s "$page"
             grep -Fq 'href="/games/dtf-route.css"' "$page"
