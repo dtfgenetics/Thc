@@ -32,16 +32,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          base="${{ github.event.pull_request.base.sha || github.sha }}"
           head="${{ github.event.pull_request.head.sha || github.sha }}"
-          files="$(git diff --name-only "$base...$head" | paste -sd, -)"
+          if [ "$base" = "$head" ]; then
+            files="package.json"
+          else
+            files="$(git diff --name-only "$base...$head" | paste -sd, -)"
+          fi
           echo "files=$files" >> "$GITHUB_OUTPUT"
       - name: Build deterministic CI plan
         id: plan
+        env:
+          CHANGED_FILES: ${{ steps.changes.outputs.files }}
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/run-project-os-ci-plan.mjs --files "${{ steps.changes.outputs.files }}" | tee "$RUNNER_TEMP/project-os-plan.json"
+          node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" | tee "$RUNNER_TEMP/project-os-plan.json"
           broad="$(node -e "const p=require(process.argv[1]);process.stdout.write(String((p.broadChecks||[]).length>0))" "$RUNNER_TEMP/project-os-plan.json")"
           echo "broad=$broad" >> "$GITHUB_OUTPUT"
 
@@ -58,7 +64,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Run narrow changed-area checks
-        run: node scripts/run-project-os-ci-plan.mjs --files "${{ needs.plan.outputs.files }}" --stage narrow --execute
+        env:
+          CHANGED_FILES: ${{ needs.plan.outputs.files }}
+        run: node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage narrow --execute
 
   broad:
     needs: [plan, narrow]
@@ -74,4 +82,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Run broad checks in a clean workspace
-        run: node scripts/run-project-os-ci-plan.mjs --files "${{ needs.plan.outputs.files }}" --stage broad --execute
+        env:
+          CHANGED_FILES: ${{ needs.plan.outputs.files }}
+        run: node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage broad --execute
