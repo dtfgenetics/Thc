@@ -227,7 +227,7 @@
     "build:encyclopedia-lifecycle-report": "node scripts/validate-encyclopedia-lifecycle.mjs --write-report",
     "test:encyclopedia-routes": "node scripts/test-encyclopedia-routes.mjs",
     "verify:encyclopedia-ui": "node scripts/validate-encyclopedia-experience-ui.mjs",
-    "verify:encyclopedia-visual-renderer-coverage": "node scripts/validate-encyclopedia-visual-renderer-coverage.mjs",
+    "verify:encyclopedia-visual-renderer-coverage": "npm run verify:encyclopedia-visual-queue && node scripts/validate-encyclopedia-visual-renderer-coverage.mjs",
     "build:encyclopedia-experience-readiness": "npm run build:encyclopedia-lifecycle-report && npm run build:encyclopedia-visual-queue && npm run build:encyclopedia-discovery && node scripts/build-encyclopedia-experience-readiness.mjs",
     "verify:local-ai-integration": "node scripts/validate-local-ai-integration.mjs && node scripts/test-local-ai-worker-plan.mjs",
     "plan:local-ai-worker": "node scripts/plan-local-ai-worker.mjs",
