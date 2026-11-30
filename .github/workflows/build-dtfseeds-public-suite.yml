@@ -66,6 +66,12 @@ on:
       - scripts/validate-education-visual-system.mjs
       - scripts/validate-learning-content-quality.mjs
       - site/deployment/public-apps.json
+      - data/project-os/deployment-fingerprint-contract.json
+      - data/project-os/acceptance-manifests.json
+      - data/project-os/definitions-of-done.json
+      - scripts/build-project-os-release-fingerprint.mjs
+      - scripts/reconcile-project-os-deployment.mjs
+      - scripts/verify-project-os-release-fingerprint-live.mjs
       - data/public-navigation.json
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
@@ -557,6 +563,23 @@ jobs:
             dist/weedopolis/js/weedopolis-assets.js
             dist/weedopolis/js/weedopolis-engine.js
             dist/weedopolis/js/weedopolis-ui.js
+            dist/weedopolis/city.css
+            dist/weedopolis/js/city-layout.js
+            dist/weedopolis/js/city-buildings.js
+            dist/weedopolis/js/city-dice.js
+            dist/weedopolis/js/city-environment.js
+            dist/weedopolis/js/city-development.js
+            dist/weedopolis/js/city-landmarks.js
+            dist/weedopolis/js/city-characters.js
+            dist/weedopolis/js/city-effects.js
+            dist/weedopolis/js/city-lighting.js
+            dist/weedopolis/js/city-festival.js
+            dist/weedopolis/js/city-label-layout.js
+            dist/weedopolis/js/weedopolis-city.js
+            dist/weedopolis/js/weedopolis-trade-ui.js
+            dist/weedopolis/vendor/three/three.module.js
+            dist/weedopolis/vendor/three/three.core.js
+            dist/weedopolis/vendor/three/OrbitControls.js
             dist/weedopolis/assets/board/weedopolis-master-board.webp
           )
           for file in "${required[@]}"; do test -s "$file"; done
@@ -568,6 +591,10 @@ jobs:
           node --check dist/weedopolis/js/weedopolis-assets.js
           node --check dist/weedopolis/js/weedopolis-engine.js
           node --check dist/weedopolis/js/weedopolis-ui.js
+          for module in dist/weedopolis/js/city-*.js dist/weedopolis/js/weedopolis-city.js; do node --check "$module"; done
+          grep -Fq 'id="cityViewport"' dist/weedopolis/index.html
+          grep -Fq 'id="cityLocationPicker"' dist/weedopolis/index.html
+          grep -Fq 'id="cityTradeDesk"' dist/weedopolis/index.html
           test ! -e dist/weedopolis/js/weedopolis-tests.js
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -856,7 +883,7 @@ jobs:
           node scripts/test-sitewide-footer-reconciliation.mjs
           node scripts/apply-sitewide-header.mjs release
           node scripts/apply-sitewide-header.mjs release --check
-          for file in release/games/index.html release/growlens/index.html release/thc-grow-doc/index.html release/tools/index.html release/projects/index.html; do
+          for file in release/games/index.html release/games/high-iq/index.html release/growlens/index.html release/thc-grow-doc/index.html release/tools/index.html release/projects/index.html; do
             grep -Fq 'data-dtf-shell="header-v6"' "$file"
             grep -Fq 'data-dtf-sitewide-header="canonical-five-v1"' "$file"
             grep -Fq 'data-dtf-shell="footer-v6"' "$file"
@@ -869,7 +896,7 @@ jobs:
             grep -Fq '>Tools</a>' "$file"
             grep -Fq '>Games</a>' "$file"
             grep -Fq '>Community</a>' "$file"
-            grep -Fq '>Shop</a>' "$file"
+            ! grep -Fq '>Shop</a>' "$file"
             grep -Fq 'dtf-sitewide-header-v6-script' "$file"
           done
 

@@ -1,0 +1,1 @@
+export {diagnosticEvidenceCatalog} from '../../diagnostics';
