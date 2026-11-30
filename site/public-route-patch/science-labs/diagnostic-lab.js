@@ -27,16 +27,16 @@ function el(tag,cls,content){const n=document.createElement(tag);if(cls)n.classN
 function mount(){const area=document.getElementById('interactive');if(!area)return;area.querySelector('[data-differential-tool]')?.remove();if(location.hash!=='#diagnostics')return;
 const box=el('section','stage');box.dataset.differentialTool='true';box.setAttribute('aria-label','Differential diagnosis reasoning exercise');
 box.append(el('h3','','Observation-based differential explorer'),el('p','muted','Mark available observations. The tool groups relevant hypotheses for verification; it does not determine a diagnosis or assign disease probabilities.'));
-const controls=el('div','path'),results=el('div','');results.setAttribute('aria-live','polite');
-options.forEach(o=>{const button=el('button','node',o.label);button.type='button';button.dataset.observation=o.id;button.setAttribute('aria-pressed',String(state.has(o.id)));button.addEventListener('click',()=>{if(state.has(o.id))state.delete(o.id);else state.add(o.id);button.setAttribute('aria-pressed',String(state.has(o.id)));render()});controls.append(button)});
+const controls=el('div','path'),results=el('div','');results.setAttribute('aria-live','polite');results.setAttribute('aria-atomic','true');
+const groups=new Map();
+options.forEach(o=>{if(!groups.has(o.group)){const group=el('div','');group.setAttribute('role','group');group.setAttribute('aria-label',o.group);group.append(el('h4','',o.group));groups.set(o.group,group);controls.append(group)}const button=el('button','node',o.label);button.type='button';button.dataset.observation=o.id;button.setAttribute('aria-pressed',String(state.has(o.id)));button.addEventListener('click',()=>{if(state.has(o.id))state.delete(o.id);else state.add(o.id);button.setAttribute('aria-pressed',String(state.has(o.id)));render()});groups.get(o.group).append(button)});
 const actions=el('div','links');const reset=el('button','node','Clear observations');reset.type='button';reset.addEventListener('click',()=>{state.clear();controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));render()});actions.append(reset);
 box.append(controls,actions,results);area.prepend(box);
 function render(){results.replaceChildren();const count=state.size;results.append(el('h3','',count?'Hypotheses to investigate':'Begin with observations'));
 if(!count){results.append(el('p','muted','Select one or more measured or observed findings. Avoid interpreting symptom color as proof of one cause.'));return}
 const scored=models.map(m=>({...m,matched:m.checks.filter(c=>state.has(c))})).sort((a,b)=>b.matched.length-a.matched.length||a.name.localeCompare(b.name));
-const max=scored[0].matched.length;
 results.append(el('p','muted','Showing possible causes ordered by matching teaching cues. Match counts are not statistical probabilities and do not indicate that a cause is confirmed.'));
-scored.forEach(m=>{const card=el('section','detail');card.append(el('h4','',m.name),el('p','',m.why),el('p','',m.matched.length?'Matches '+m.matched.length+' selected cue(s).':'No direct cue selected; not ruled out.'),el('p','', 'Verification: '+m.verify));results.append(card)});
+scored.forEach(m=>{const card=el('section','detail');card.append(el('h4','',m.name),el('p','',m.why),el('p','',m.matched.length?'Matching observations: '+m.matched.map(id=>options.find(o=>o.id===id).label).join('; ')+'.':'No direct cue selected; not ruled out.'),el('p','', 'Verification: '+m.verify));results.append(card)});
 const warning=el('p','note','Always check measurement method, baseline and time course. More than one stressor may be present at once; incompatible findings are not automatically excluded.');results.append(warning)}
 render()}
 window.addEventListener('thc:lab-change',e=>{if(e.detail?.id==='diagnostics')mount()});
