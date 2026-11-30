@@ -21,7 +21,8 @@
     "package.json",
     "package-lock.json",
     "pnpm-lock.yaml",
-    "pnpm-workspace.yaml"
+    "pnpm-workspace.yaml",
+    "scripts/test-parallel-project-system.mjs"
   ],
   "genericProjectPrefixes": [
     "games/{id}/",
@@ -134,6 +135,14 @@
         "scripts/publish-wordpress-genetics-"
       ],
       "description": "Genetics Library, seed catalog, breeder/pedigree, and genetics-owned publication/SEO validation work."
+    },
+    "encyclopedia": {
+      "prefixes": [
+        "content/encyclopedia/",
+        "site/public-route-patch/assets/education/encyclopedia/",
+        "site/public-route-patch/learn/encyclopedia/",
+        "site/wordpress/education/encyclopedia/"
+      ]
     }
   }
 }
