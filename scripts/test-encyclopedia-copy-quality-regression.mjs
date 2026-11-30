@@ -61,6 +61,23 @@ try{
   assert.equal(result.code,1);
   assert.match(result.report.findings.map(f=>f.message).join(' '),/malformed source-note label/);
 
+  // An unsupported misconception must never pass merely because it is long.
+  fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[
+    'Every visible trait of a clone is automatically identical across all environments.'
+  ]}));
+  result=run();
+  assert.equal(result.code,1);
+  assert.match(result.report.findings.map(f=>f.message).join(' '),/missing a claim\/correction separator/);
+
+  // A claim and correction must be distinct; duplicated claims are rejected.
+  fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[
+    'All wet media are equally oxygenated: Pore connectivity and gas renewal affect root oxygen supply.',
+    'All wet media are equally oxygenated: Dissolved oxygen and gas-filled pore space describe different properties.'
+  ]}));
+  result=run();
+  assert.equal(result.code,1);
+  assert.match(result.report.findings.map(f=>f.message).join(' '),/repeated misconception claim/);
+
   console.log('Encyclopedia copy-quality regression PASS: clean, concatenated, malformed source note.');
 }finally{
   fs.rmSync(temp,{recursive:true,force:true});
