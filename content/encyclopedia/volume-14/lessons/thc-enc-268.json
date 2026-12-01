@@ -37,7 +37,8 @@
     "Measure leaf temperature and duration in affected zones instead of relying only on the room thermostat.",
     "Map radiation/light, airflow, irrigation/root status, and fixture or HVAC failures alongside heat symptoms.",
     "Correct failed environmental or water-delivery systems while avoiding abrupt secondary stress from extreme cold/dry air or large simultaneous changes.",
-    "Use recovery of gas exchange, turgor, root function, reproductive development, and normal new growth as stronger evidence than appearance of old injured tissue."
+    "Use recovery of gas exchange, turgor, root function, reproductive development, and normal new growth as stronger evidence than appearance of old injured tissue.",
+    "Distinguish reversible functional impairment from irreversible tissue injury when interpreting observations made before and after an exposure."
   ],
   "measureAndRecord": [
     {
@@ -59,6 +60,10 @@
     {
       "field": "Recovery",
       "requirement": "Record time to renewed turgor/function, new-growth quality, persistent injury, and recurrence after conditions normalize."
+    },
+    {
+      "field": "Measurement uncertainty",
+      "requirement": "Record sensor accuracy, sampling interval and whether measurements represent instantaneous or time-averaged exposure."
     }
   ],
   "misconceptions": [
