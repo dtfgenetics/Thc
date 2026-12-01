@@ -37,7 +37,8 @@
     "Use sticky cards or field sampling to track leafhopper movement while recording surrounding weeds/crops, wind events, field edges, and symptom onset separately.",
     "Submit symptomatic plant tissue for BCTV testing when disease confirmation matters; do not diagnose curly top from the insect capture alone.",
     "Map symptomatic plants and vector captures independently so spatial association can be evaluated rather than assumed.",
-    "Treat vector suppression, disease diagnosis, and regulated product authorization as distinct decisions governed by current evidence and law."
+    "Treat vector suppression, disease diagnosis, and regulated product authorization as distinct decisions governed by current evidence and law.",
+    "A vector identification and a laboratory pathogen result should remain separate observations in a case report."
   ],
   "measureAndRecord": [
     {
@@ -59,14 +60,18 @@
     {
       "field": "Epidemiological confidence",
       "requirement": "Separate vector present, vector viruliferous, plant infected, and causal linkage as distinct evidence states."
+    },
+    {
+      "field": "Evidence interpretation",
+      "requirement": "Record the diagnostic method, specimen identity and uncertainty associated with any reported pathogen result."
     }
   ],
   "misconceptions": [
-    "Every beet leafhopper found near hemp carries BCTV.",
-    "A leafhopper capture proves a symptomatic plant has curly top.",
-    "Hemp must support a complete beet-leafhopper life cycle for BCTV transmission to occur.",
-    "All BCTV strains affect every hemp genotype identically.",
-    "Leaf curl alone is specific for BCTV."
+    "Every beet leafhopper found near hemp carries BCTV: Individual insects may differ in infection status, which cannot be established from species identity alone.",
+    "A leafhopper capture proves a symptomatic plant has curly top: Vector occurrence and confirmed viral infection are separate observations requiring different evidence.",
+    "Hemp must support a complete beet-leafhopper life cycle for BCTV transmission to occur: Transmission can occur during feeding even on a host that does not support the complete insect life cycle.",
+    "All BCTV strains affect every hemp genotype identically: Viral variants and host genetic backgrounds can differ in their biological interactions.",
+    "Leaf curl alone is specific for BCTV: Leaf curling is nonspecific and cannot establish the identity of a viral pathogen."
   ],
   "evidenceLimits": [
     "BCTV and beet leafhopper are directly documented in hemp, including multistate 2026 evidence, but infection risk depends on vector infection status, movement, feeding, virus strain, hemp genotype, plant age, and landscape context. Vector abundance should not be converted into a universal disease probability or treatment threshold."
