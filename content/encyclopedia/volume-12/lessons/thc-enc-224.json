@@ -37,7 +37,8 @@
     "Use capitate-stalked glands as defined anatomical and sampling units, not as a direct field potency meter.",
     "Protect reproductive tissue from unnecessary abrasion when preserving trichome morphology or studying resin-bearing structures.",
     "Record whether observations are fresh, dried, frozen, stored, or otherwise handled because morphology changes after harvest.",
-    "Link trichome observations to matched chemical samples when testing relationships between morphology and cannabinoid concentration."
+    "Link trichome observations to matched chemical samples when testing relationships between morphology and cannabinoid concentration.",
+    "When comparing published morphological datasets, account for differences in specimen preparation, optical resolution and classification definitions before attributing observed differences to biological variation."
   ],
   "measureAndRecord": [
     {
@@ -59,6 +60,10 @@
     {
       "field": "Matched chemistry",
       "requirement": "Record analytes, tissue mass or area denominator, moisture basis, analytical method, and uncertainty for paired chemical samples."
+    },
+    {
+      "field": "Sampling uncertainty",
+      "requirement": "Record the number of independent specimens, image fields and repeat measurements used to estimate morphological variation."
     }
   ],
   "misconceptions": [
