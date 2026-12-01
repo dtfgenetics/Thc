@@ -24,11 +24,13 @@
   "coreScience": [
     "Chemotype is observed chemistry, not a name or DNA result. Traditional major classes distinguish THCA-dominant, mixed THCA/CBDA, and CBDA-dominant material; additional CBGA-dominant and other profiles require explicit criteria. Ratio class and absolute concentration answer different questions.",
     "A valid chemotype record names the organ, position, maturity, harvest and drying state, storage, extraction, analytical method, analytes, reporting basis, and laboratory. Acid cannabinoids in living inflorescences must not be silently reported as neutral cannabinoids. Total-potential calculations must state the conversion factor and whether values are mass fraction or concentration.",
-    "Genotype strongly influences biosynthetic capacity, but environment, stage, tissue, pollination, health, and measurement affect the chemical phenotype. One result can characterize the tested sample; repeated standardized samples are needed to claim stability."
+    "Genotype strongly influences biosynthetic capacity, but environment, stage, tissue, pollination, health, and measurement affect the chemical phenotype. One result can characterize the tested sample; repeated standardized samples are needed to claim stability.",
+    "Chemical classification requires attention to the mathematical relationship between ratios and absolute quantities. Two samples may share an identical ratio while containing very different total quantities of the measured substances. A ratio also becomes unstable when its denominator approaches the analytical limit of quantification. Analytical uncertainty, sample representativeness and reporting conventions therefore influence classification. A phenotype describes an observed characteristic under specified conditions rather than a permanent guarantee about all material sharing a name."
   ],
   "cultivationRelevance": [
     "Use chemistry to confirm breeding populations, select parents, monitor segregation, and verify name claims. Do not substitute a terpene impression or effect report for analytical composition.",
-    "Compliance classification and breeding chemotype may use different thresholds and analyte rules. Keep the scientific record separate from the jurisdiction's legal calculation."
+    "Compliance classification and breeding chemotype may use different thresholds and analyte rules. Keep the scientific record separate from the jurisdiction's legal calculation.",
+    "Chemical phenotypes illustrate why biological identity and analytical identity are distinct concepts. The name assigned to a specimen does not establish its measured composition, and a classification threshold is not a direct measurement. Reports should distinguish the measurement itself from the category assigned to it."
   ],
   "measureAndRecord": [
     {
@@ -50,15 +52,20 @@
     {
       "field": "Repeatability",
       "requirement": "Replicate samples, dates, environments, within-plant variance, and historical trend."
+    },
+    {
+      "field": "Interpretation and uncertainty",
+      "requirement": "Record uncertainty associated with reported quantities, distinguish nondetection from zero and identify ratios whose denominators are below reliable quantification limits."
     }
   ],
   "misconceptions": [
-    "The name predicts chemotype: Names are unreliable without a qualified sample.",
-    "THC:CBD ratio equals potency: Ratio omits absolute concentration and total flower yield.",
+    "The name predicts chemotype: Names are unreliable without a representative sample and a validated chemical measurement.",
+    "The THC-to-CBD ratio equals potency: A ratio describes relative abundance but omits absolute concentrations and total flower yield.",
     "One top flower represents the whole plant: Chemistry varies by position, maturity, sampling, and handling."
   ],
   "evidenceLimits": [
-    "Chemotype boundaries differ among studies and laws. Laboratory bias, sample heterogeneity, decarboxylation, moisture, and developmental timing can change classification near a threshold."
+    "Chemotype boundaries differ among studies and laws. Laboratory bias, sample heterogeneity, decarboxylation, moisture, and developmental timing can change classification near a threshold.",
+    "Classification near a boundary may be uncertain even when the laboratory follows a validated procedure. Report uncertainty rather than treating every numerical distinction as biologically meaningful."
   ],
   "crossLinks": "THC-ENC-019, THC-ENC-149-152, THC-ENC-261-280, THC-ENC-381-400, and THC-GROW-030.",
   "sourceNotes": [

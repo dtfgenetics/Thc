@@ -37,7 +37,8 @@
     "Use capitate-stalked glands as defined anatomical and sampling units, not as a direct field potency meter.",
     "Protect reproductive tissue from unnecessary abrasion when preserving trichome morphology or studying resin-bearing structures.",
     "Record whether observations are fresh, dried, frozen, stored, or otherwise handled because morphology changes after harvest.",
-    "Link trichome observations to matched chemical samples when testing relationships between morphology and cannabinoid concentration."
+    "Link trichome observations to matched chemical samples when testing relationships between morphology and cannabinoid concentration.",
+    "When comparing published morphological datasets, account for differences in specimen preparation, optical resolution and classification definitions before attributing observed differences to biological variation."
   ],
   "measureAndRecord": [
     {
@@ -59,14 +60,18 @@
     {
       "field": "Matched chemistry",
       "requirement": "Record analytes, tissue mass or area denominator, moisture basis, analytical method, and uncertainty for paired chemical samples."
+    },
+    {
+      "field": "Sampling uncertainty",
+      "requirement": "Record the number of independent specimens, image fields and repeat measurements used to estimate morphological variation."
     }
   ],
   "misconceptions": [
-    "Every large capitate-stalked head contains the same amount of cannabinoid.",
-    "Amber capitate-stalked heads directly prove that THC has converted to CBN.",
-    "More stalked heads per photograph automatically means a higher whole-flower cannabinoid percentage.",
-    "Dry trichome morphology is identical to the living preharvest state.",
-    "A single intact gland can represent the chemical maturity of an entire plant."
+    "Every large capitate-stalked head contains the same amount of cannabinoid: Individual glands vary in volume, developmental history and chemical composition.",
+    "Amber capitate-stalked heads directly prove that THC has converted to CBN: Visible color is not a compound-specific analytical measurement and cannot establish the extent of a chemical transformation.",
+    "More stalked heads per photograph automatically means a higher whole-flower cannabinoid percentage: Photographic counts depend on field of view and sampling, while bulk concentration requires chemical measurement.",
+    "Dry trichome morphology is identical to the living preharvest state: Dehydration and physical handling can change gland dimensions, shape and integrity.",
+    "A single intact gland can represent the chemical maturity of an entire plant: An individual gland is a local observation rather than a representative chemical sample of an entire organism."
   ],
   "evidenceLimits": [
     "Capitate-stalked trichome anatomy and their central role in cannabis specialized metabolism are strongly supported by microscopy and localization studies. The contribution of one gland to whole-tissue chemistry, however, requires secretion volume, metabolite concentration, tissue abundance, and representative sampling rather than morphology alone."

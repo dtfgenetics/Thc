@@ -31,13 +31,15 @@
     "A PPFD map describes the photon field at the time and geometry measured. It does not automatically predict yield because leaves differ in orientation, acclimation, duration of exposure, temperature, water status, and developmental role.",
     "Yield per plant and yield per unit area answer different questions. Higher individual-plant yield can coexist with lower area productivity when plant density differs, and the reverse can also occur.",
     "Before-and-after observations on one plant can document change but cannot isolate treatment causation from growth, time, environment, or other interventions. Strong treatment claims require suitable controls, replication, and consistent measurement.",
-    "A useful canopy record links intervention dates to mapped geometry, light, microclimate, recovery, and harvest position. The goal is a traceable evidence chain, not simply collecting more numbers."
+    "A useful canopy record links intervention dates to mapped geometry, light, microclimate, recovery, and harvest position. The goal is a traceable evidence chain, not simply collecting more numbers.",
+    "Spatial sampling introduces uncertainty because measurements at discrete locations represent only part of a continuous distribution. The arithmetic mean can obscure variation, while the range is sensitive to extreme observations and does not describe the frequency of intermediate values."
   ],
   "cultivationRelevance": [
     "Create a fixed grid or named canopy zones and reuse them for measurements through the crop cycle.",
     "Record fixture settings, sensor height/orientation, and environmental conditions with every light map so later readings are comparable.",
     "Separate plant-level and area-level performance when comparing spacing or training systems.",
-    "Use untreated controls or matched comparison plants when practical before concluding that a canopy intervention caused an observed outcome."
+    "Use untreated controls or matched comparison plants when practical before concluding that a canopy intervention caused an observed outcome.",
+    "A measurement map is a representation of sampled conditions, not a causal explanation. Conclusions should distinguish observed spatial associations from effects established by controlled experiments."
   ],
   "measureAndRecord": [
     {
@@ -62,11 +64,11 @@
     }
   ],
   "misconceptions": [
-    "One center-canopy PPFD reading represents the entire crop.",
-    "The plant with the highest yield always belongs to the most productive spacing system.",
-    "A correlation between higher light and heavier flowers proves light alone caused the difference.",
-    "Before-and-after measurements on one plant are equivalent to a replicated experiment.",
-    "More measurements automatically create better evidence even when locations and methods are inconsistent."
+    "One center-canopy PPFD reading represents the entire crop: Photon flux density varies spatially with source geometry and shading; a single reading cannot describe a heterogeneous field.",
+    "The plant with the highest yield always belongs to the most productive spacing system: Individual yield and yield per unit area are different quantities, so comparisons require a consistent denominator and observation period.",
+    "A correlation between higher light and heavier flowers proves light alone caused the difference: Correlation cannot isolate causation because genotype, temperature, water status and other variables may covary with light exposure.",
+    "Before-and-after measurements on one plant are equivalent to a replicated experiment: Repeated observations of one individual are not independent biological replicates and cannot estimate between-individual variability.",
+    "More measurements automatically create better evidence even when locations and methods are inconsistent: Inconsistent sampling introduces measurement bias and confounding; increasing sample count alone does not correct systematic errors."
   ],
   "evidenceLimits": [
     "This lesson provides a measurement and interpretation framework rather than universal cannabis performance thresholds. Sensor uncertainty, spatial variation, genotype, environment, sample handling, and experimental design all affect conclusions. Strong causal claims require controls and independent replication beyond ordinary crop records."

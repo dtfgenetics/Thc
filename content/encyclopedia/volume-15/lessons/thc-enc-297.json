@@ -37,7 +37,8 @@
     "Choose the sampling method based on the pest's biology and the life stage you need to detect rather than using one favorite method for every problem.",
     "Use consistent card size, placement, exposure interval, plant sample size, canopy position, and magnification so counts can be compared across dates.",
     "Preserve unknown organisms for identification instead of forcing all captures into preselected pest categories.",
-    "Record beneficial organisms and non-pest captures as well as pests so monitoring does not erase biological-control activity."
+    "Record beneficial organisms and non-pest captures as well as pests so monitoring does not erase biological-control activity.",
+    "Distinguish raw observations from normalized estimates when interpreting published datasets."
   ],
   "measureAndRecord": [
     {
@@ -59,14 +60,18 @@
     {
       "field": "Comparability",
       "requirement": "Document any method or placement change so apparent population shifts are not confused with sampling changes."
+    },
+    {
+      "field": "Evidence interpretation",
+      "requirement": "Record uncertainty associated with the observation method and its detection limitations."
     }
   ],
   "misconceptions": [
-    "Sticky cards measure the total pest population in a crop.",
-    "A card with no mites means mites are absent.",
-    "Tap-test counts can be compared even if the number of plants and taps changes each week.",
-    "A high sticky-card catch proves plant injury is severe.",
-    "Scouting only symptomatic plants provides an unbiased crop estimate."
+    "Sticky cards measure the total pest population in a crop: Capture counts reflect the interaction between organism behavior and the observation method rather than a complete population census.",
+    "A card with no mites means mites are absent: A negative result is conditional on the detection capability of the method used.",
+    "Tap-test counts can be compared even if the number of plants and taps changes each week: Changes in observation effort alter the denominator and can undermine comparisons of raw counts.",
+    "A high sticky-card catch proves plant injury is severe: Capture abundance and tissue injury severity represent distinct measurement endpoints.",
+    "Scouting only symptomatic plants provides an unbiased crop estimate: Selecting only injured specimens introduces selection bias into estimates of population-wide occurrence."
   ],
   "evidenceLimits": [
     "Greenhouse and hemp extension literature strongly supports multimethod scouting, but sampling efficiency differs among species, life stages, canopy structures, and environments. Monitoring methods should therefore be calibrated to the local system and used for consistent trend detection rather than treated as direct whole-crop population censuses."

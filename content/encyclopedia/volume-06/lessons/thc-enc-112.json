@@ -24,11 +24,13 @@
   "coreScience": [
     "Leaves absorb red light strongly and transmit or reflect a larger fraction of far-red, so vegetation can lower the red-to-far-red environment perceived by neighboring and lower tissues. Phytochromes translate this spectral information into gene regulation affecting elongation, leaf expansion, branching, circadian timing, and flowering.",
     "Far-red photons can contribute to photosynthesis when combined with 400-700 nm photons, but photosynthetic contribution and phytochrome signaling are different mechanisms. The same far-red treatment can alter both carbon gain and architecture; separating them requires spectral, photon-dose, timing, and morphological measurements.",
-    "End-of-day far-red, continuous far-red, and daytime spectrum changes are not equivalent. Response depends on dose, duration, background spectrum, photoperiod, genotype, stage, temperature, density, and subsequent darkness. A fixture's color label or a single R:FR value cannot fully describe the phytochrome stimulus."
+    "End-of-day far-red, continuous far-red, and daytime spectrum changes are not equivalent. Response depends on dose, duration, background spectrum, photoperiod, genotype, stage, temperature, density, and subsequent darkness. A fixture's color label or a single R:FR value cannot fully describe the phytochrome stimulus.",
+    "Phytochromes are photoreceptors with interconvertible conformations whose absorption spectra overlap. Photoconversion in either direction depends on the incident spectrum, and thermal reversion can change receptor state even in darkness. Downstream signaling involves interactions with transcriptional regulators, so a spectral ratio is only a proxy for a dynamic molecular state. A measured photon spectrum and a biological response are separate categories of evidence."
   ],
   "cultivationRelevance": [
     "Red/far-red management may change internode length, leaf display, canopy openness, shade response, and reproductive timing, affecting spacing and training decisions.",
-    "Any spectral trial should keep total photons and distribution controlled where possible, document timing, and measure development rather than assuming a desired effect."
+    "Any spectral trial should keep total photons and distribution controlled where possible, document timing, and measure development rather than assuming a desired effect.",
+    "Photobiology illustrates the distinction between energy transfer and informational signaling. Radiation can participate in both processes, but a change in carbon assimilation does not demonstrate a particular photoreceptor-mediated developmental response. The experimental evidence for each mechanism must be considered independently."
   ],
   "measureAndRecord": [
     {
@@ -50,15 +52,20 @@
     {
       "field": "Controls",
       "requirement": "Matched PPFD/ePPFD, DLI, environment, irrigation, nutrition, and untreated comparison."
+    },
+    {
+      "field": "Interpretation and uncertainty",
+      "requirement": "Document instrument calibration, spectral resolution, repeatability and the distinction between measured radiation and inferred receptor state; report assumptions explicitly."
     }
   ],
   "misconceptions": [
-    "Far-red is only wasted heat: Far-red is radiation that can participate in photosynthesis with other wavelengths and strongly affect signaling.",
-    "R:FR predicts the whole response: Absolute photon dose, spectral bands, timing, background light, genotype, and stage also matter.",
-    "Far-red always causes stretch: Direction and magnitude depend on the complete treatment and biological context."
+    "Far-red is only wasted heat: Far-red photons can contribute to photosynthesis in combination with shorter wavelengths and influence phytochrome signaling.",
+    "The red to far-red ratio predicts the whole response: Absolute photon dose, spectral bands, timing, background light, genotype, and developmental stage also influence the response.",
+    "Far-red always causes stretch: The direction and magnitude of a developmental response depend on the complete light treatment and biological context."
   ],
   "evidenceLimits": [
-    "Cannabis-specific controlled far-red studies remain limited, and responses from other short-day crops are mechanistic context rather than direct production targets."
+    "Cannabis-specific controlled far-red studies remain limited, and responses from other short-day crops are mechanistic context rather than direct production targets.",
+    "Photoreceptor state inferred from a spectrum depends on model assumptions. Results from one species or experimental system do not establish an equivalent response in another."
   ],
   "crossLinks": "THC-ENC-104, THC-ENC-114, THC-ENC-116-118, THC-ENC-157-160, and THC-GROW-060.",
   "sourceNotes": [
