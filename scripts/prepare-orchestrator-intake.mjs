@@ -4,9 +4,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { resolveProject } from './project-context.mjs';
+import { validateAgentContract, inspectContractScope } from './orchestrator/repo-contract.mjs';
+import { workerSpec, loadWorkerRegistry } from './orchestrator/executor.mjs';
 
 const list = value => [...new Set(String(value || '').split('|').map(item => item.trim()).filter(Boolean))];
-export function prepareIntake({ options, issue, execution, registry, games = {}, config, profiles, root }) {
+export function readRepositoryContract(repository) {
+  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) throw new Error('Invalid canonical repository identity.');
+  // Omitting ref intentionally reads the canonical repository's current default branch.
+  return JSON.parse(execFileSync('gh', ['api', `repos/${repository}/contents/dtf-agent-contract.json`, '-H', 'Accept: application/vnd.github.raw+json'], { encoding: 'utf8', timeout: 60000, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
+}
+export function prepareIntake({ options, issue, execution, registry, games = {}, config, profiles, root, readContract = readRepositoryContract, workerRegistry }) {
   const number = Number(options.issue);
   if (!Number.isInteger(number) || number < 1 || number !== issue.number) throw new Error('A matching positive --issue is required.');
   if (options.repo !== config.controlRepository) throw new Error('Existing planner adopts issues in the control repository only. Preserve external issue provenance and resolve its existing control job explicitly; no duplicate issue is created.');
@@ -19,15 +26,34 @@ export function prepareIntake({ options, issue, execution, registry, games = {},
   if (!repository) throw new Error('Project has no canonical GitHub repository.');
   if (!list(options.acceptance).length || !list(options.resources).length) throw new Error('Explicit acceptance criteria and resources are required.');
   const profile = options['verification-profile'];
-  if (!profile || !profiles.profiles?.[profile]) throw new Error('An existing explicit verification profile is required.');
+  if (!profile) throw new Error('An existing explicit verification profile is required.');
   const kind = options['worker-kind'] || 'code';
   if (!config.workerKinds?.[kind]) throw new Error('Unknown worker kind.');
   const impact = options['production-impact'];
   if (!['true', 'false'].includes(impact)) throw new Error('Explicit --production-impact=true or false is required.');
   if (impact === 'false' && list(options['production-targets']).length) throw new Error('Production targets conflict with production-impact=false.');
+  let contractEvidence;
+  if (repository === config.controlRepository) {
+    if (!profiles.profiles?.[profile]) throw new Error('An existing explicit verification profile is required.');
+  } else {
+    const allowedPaths = list(options['allowed-paths']);
+    if (!allowedPaths.length) throw new Error('External intake requires explicit non-empty allowed paths.');
+    for (const rule of allowedPaths) {
+      const segments = rule.replace(/\/$/, '').split('/');
+      if (/^\/|[\\\x00-\x1f\x7f:]/.test(rule) || segments.some(segment => !segment || segment === '.' || segment === '..' || segment.toLowerCase() === '.git')) throw new Error(`Invalid external allowed path: ${rule}`);
+    }
+    const worker = workerSpec(kind, workerRegistry || loadWorkerRegistry(fileURLToPath(new URL('../configuration/orchestrator/workers.json', import.meta.url))));
+    if (worker.productionAccess || worker.requiresProtectedEnvironment) throw new Error('Production workers require the protected release controller; implementation intake cannot authorize them.');
+    const contract = validateAgentContract(readContract(repository), { expectedRepository: repository, expectedControlRepository: config.controlRepository });
+    if (!Object.hasOwn(contract.verificationProfiles, profile)) throw new Error(`External repository contract rejected intake: verification-profile-not-owned: ${profile}`);
+    const gate = inspectContractScope({ repository, baseBranch: config.baseBranch || 'main', workerKind: kind, allowedPaths, verificationProfile: profile }, contract);
+    if (!gate.ok) throw new Error(`External repository contract rejected intake: ${gate.violations.map(item => `${item.code}: ${item.detail}`).join('; ')}`);
+    if (gate.verificationProfile.commands.some(command => typeof command !== 'string' || !command.trim())) throw new Error('External verification profile must declare executable commands.');
+    contractEvidence = { repository, url: `https://github.com/${repository}/blob/${contract.defaultBranch}/dtf-agent-contract.json`, defaultBranch: contract.defaultBranch, verificationProfile: gate.verificationProfile };
+  }
   const args = [path.join(root, 'scripts/orchestrator-plan-job.mjs'), `--issue=${number}`, `--project=${project.id}`, `--target-repository=${repository}`, `--worker-kind=${kind}`, `--acceptance=${list(options.acceptance).join('|')}`, `--resources=${list(options.resources).join('|')}`, `--verification-profile=${profile}`, `--production-impact=${impact}`];
   for (const key of ['allowed-paths', 'dependencies', 'production-targets', 'priority']) if (options[key]) args.push(`--${key}=${options[key]}`);
-  return { schemaVersion: 1, status: 'prepared-not-applied', source: { repository: options.repo, issue: number, url: issue.html_url, updatedAt: issue.updated_at }, project: project.id, canonicalRepo: repository,
+  return { schemaVersion: 1, status: 'prepared-not-applied', source: { repository: options.repo, issue: number, url: issue.html_url, updatedAt: issue.updated_at }, project: project.id, canonicalRepo: repository, ...(contractEvidence ? { agentContract: contractEvidence } : {}),
     preview: { executable: 'node', args, cwd: root, env: { GITHUB_REPOSITORY: options.repo } },
     adoption: { executable: 'node', args: [...args, '--apply=true'], cwd: root, env: { GITHUB_REPOSITORY: options.repo } },
     readyArgument: '--ready=true',
