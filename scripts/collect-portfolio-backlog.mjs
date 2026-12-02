@@ -5,11 +5,21 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const exec = promisify(execFile);
-export async function github(args) {
-  const { stdout } = await exec('gh', args, { encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024 });
-  return JSON.parse(stdout);
+export async function github(args, { run = exec, sleep = delay } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const { stdout } = await run('gh', args, { encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024 });
+      return JSON.parse(stdout);
+    } catch (error) {
+      const detail = `${error.message || ''} ${error.stderr || ''}`;
+      const transient = /TLS handshake timeout|ETIMEDOUT|connection reset|network is unreachable|temporary failure|HTTP (?:429|502|503|504)/i.test(detail);
+      if (!transient || attempt >= 2) throw error;
+      await sleep(1000 * 2 ** attempt);
+    }
+  }
 }
 export async function allPages(endpoint, request = github) {
   const pages = await request(['api', '--paginate', '--slurp', endpoint]);

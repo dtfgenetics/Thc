@@ -32,7 +32,8 @@ test('snapshot provenance and backlog links are explicit', () => {
   assert.equal(packet.backlog.issues.length, 1);
   assert.equal(packet.backlog.pullRequests.length, 1);
   assert.equal(packet.backlog.capturedAt, '2026-12-01T12:00:00Z');
-  assert.match(markdown(packet), /https:\/\/github.com\/dtfgenetics\/Tools\/pulls/);
+  assert.equal(packet.locations.pullRequests, 'https://github.com/dtfgenetics/Tools/pulls');
+  assert.ok(markdown(packet).includes(packet.locations.pullRequests));
 });
 test('missing optional project data stays unresolved instead of fabricated', () => {
   const packet = buildContext({ query: 'private', execution: {}, registry: { projects: [{ id: 'private' }] }, checkouts: [{ path: '/unknown', remote: null }] });

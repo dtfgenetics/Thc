@@ -1,8 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { allPages, collectPortfolio, summarize, renderSummary } from './collect-portfolio-backlog.mjs';
+import { github, allPages, collectPortfolio, summarize, renderSummary } from './collect-portfolio-backlog.mjs';
 
 const repo = (name, privateRepo = false) => ({ full_name: `dtfgenetics/${name}`, owner: { login: 'dtfgenetics' }, private: privateRepo, default_branch: 'main' });
+test('transient TLS failures retry within a bound; access failures do not loop', async () => {
+  let attempts = 0;
+  const pauses = [];
+  const result = await github(['api', 'endpoint'], { run: async () => { if (++attempts < 3) throw new Error('TLS handshake timeout'); return { stdout: '[1]' }; }, sleep: async ms => pauses.push(ms) });
+  assert.deepEqual(result, [1]);
+  assert.deepEqual(pauses, [1000, 2000]);
+  attempts = 0;
+  await assert.rejects(github([], { run: async () => { attempts++; throw new Error('HTTP 403: access denied'); }, sleep: async () => assert.fail('must not retry policy denial') }), /access denied/);
+  assert.equal(attempts, 1);
+  attempts = 0;
+  await assert.rejects(github([], { run: async () => { attempts++; throw new Error('TLS handshake timeout'); }, sleep: async () => {} }), /timeout/);
+  assert.equal(attempts, 3);
+});
 test('allPages preserves every page and rejects unexpected shapes', async () => {
   assert.deepEqual(await allPages('endpoint', async () => [[1], [], [2, 3]]), [1, 2, 3]);
   await assert.rejects(allPages('endpoint', async () => [{}]), /arrays/);
