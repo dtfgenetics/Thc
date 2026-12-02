@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import { buildClaim, dependenciesSatisfied, dependencyBlockers, dependencyIssueNumber, isReady, planClaims, planMetadataFromIssue, resourceSetsOverlap, validateConfig } from './orchestrator/core.mjs'
 import { newJob, transitionJob, canTransition } from './orchestrator/state.mjs'
 import { createLease, heartbeatLease, isLeaseExpired, recoveryDisposition } from './orchestrator/leases.mjs'
@@ -12,6 +14,9 @@ import { resolveCanonicalRepository, resolveProjectRepository } from './orchestr
 import { epicSummary, materializeJobPlan, topologicalJobOrder, validateEpicManifest } from './orchestrator/epics.mjs'
 import { inspectContractScope, validateAgentContract, verificationProfileFromContract } from './orchestrator/repo-contract.mjs'
 import { buildOperatorStatus } from './orchestrator/operator-status.mjs'
+
+const labelSuite = spawnSync(process.execPath, ['--test', fileURLToPath(new URL('./orchestrator-labels.test.mjs', import.meta.url))], { encoding: 'utf8' })
+assert.equal(labelSuite.status, 0, labelSuite.stderr || labelSuite.stdout)
 
 const config = validateConfig({
   version: 2,

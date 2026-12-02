@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process'
+import { ensureOrchestratorLabels } from './orchestrator/labels.mjs'
 import { dependencyBlockers, dependencyIssueNumber, loadConfig, planClaims, planMetadataFromIssue, leaseTtlMinutes, maxAttempts } from './orchestrator/core.mjs'
 import { createLease, heartbeatLease, isLeaseExpired } from './orchestrator/leases.mjs'
 import { newJob, transitionJob } from './orchestrator/state.mjs'
@@ -110,26 +111,8 @@ function listActiveClaims(repo, config) {
   })
 }
 
-function ensureLabel(repo, name, color, description) {
-  if (!name) return
-  capture(['label', 'create', name, '--repo', repo, '--color', color, '--description', description], { allowFailure: true })
-}
-
 function ensureLabels(repo, config) {
-  ensureLabel(repo, config.labels.ready, '0E8A16', 'Ready for worker orchestration')
-  ensureLabel(repo, config.labels.claimed, 'FBCA04', 'Claimed by worker orchestrator')
-  ensureLabel(repo, config.labels.running, 'D4C5F9', 'Worker is actively running')
-  ensureLabel(repo, config.labels.verifying, 'BFDADC', 'Worker output is being verified')
-  ensureLabel(repo, config.labels.retry, 'FEF2C0', 'Worker task waiting to retry')
-  ensureLabel(repo, config.labels.stale, 'E4E669', 'Worker lease expired or state is stale')
-  ensureLabel(repo, config.labels.blocked, 'B60205', 'Worker cannot proceed safely')
-  ensureLabel(repo, config.labels.failed, 'D93F0B', 'Worker attempt failed')
-  ensureLabel(repo, config.labels.quarantined, '5319E7', 'Worker task quarantined after bounded retries')
-  ensureLabel(repo, config.labels.integrationReady, '0E8A16', 'Verified and ready for integration')
-  ensureLabel(repo, config.labels.done, '5319E7', 'Worker task completed and integrated')
-  for (const [kind, entry] of Object.entries(config.workerKinds)) {
-    ensureLabel(repo, entry.label, '1D76DB', `Worker kind: ${kind}`)
-  }
+  return ensureOrchestratorLabels(repo, config, capture)
 }
 
 function branchExists(repo, branch) {
