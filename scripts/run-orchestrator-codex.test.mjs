@@ -63,7 +63,7 @@ test('candidate validation protects dirty work, wrong owners/branches, expired l
 function fixture(t, { code = 0, dirty = false, heartbeatFailure = false, claimChange = value => value } = {}) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-adapter-'))
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
-  const calls = [], writes = new Map()
+  const calls = [], writes = new Map(), writeHistory = []
   const options = parseOptions(['--issue=12', '--execute', `--checkout=${directory}`, '--executor-id=test-executor'])
   const run = async (file, args, opts) => {
     calls.push({ file, args, opts })
@@ -84,8 +84,41 @@ function fixture(t, { code = 0, dirty = false, heartbeatFailure = false, claimCh
     if (command === 'heartbeat' && heartbeatFailure) return { code: 1, stdout: '', stderr: 'lease was lost' }
     return success({ ok: true })
   }
-  return { options, calls, writes, deps: { run, controlRoot: path.join(directory, 'control'), loadRetryPolicies: () => ({ defaultPolicy: 'implementation', policies: { implementation: { maxAttempts: 3 } } }), timers: { setInterval: () => 1, clearInterval: () => {} }, write: (file, value) => writes.set(file, value) } }
+  return { options, calls, writes, writeHistory, deps: { run, controlRoot: path.join(directory, 'control'), loadRetryPolicies: () => ({ defaultPolicy: 'implementation', policies: { implementation: { maxAttempts: 3 } } }), timers: { setInterval: () => 1, clearInterval: () => {} }, write: (file, value) => { writes.set(file, value); writeHistory.push({ file, value }) } } }
 }
+
+test('cross-repository prompt names the real control issue and requires its full acceptance and handoff', () => {
+  const input = buildPrompt({ ...packet(), issueNumber: 2713 }, { repository: 'dtfgenetics/Thc', issue: 2713 })
+  assert.match(input, /Target implementation repository: dtfgenetics\/Tools/)
+  assert.match(input, /Control issue: https:\/\/github.com\/dtfgenetics\/Thc\/issues\/2713/)
+  assert.match(input, /full acceptance criteria and latest handoff before editing/)
+  assert.match(input, /rather than expanding the job or its permissions/)
+  assert.doesNotMatch(input, /https:\/\/github.com\/dtfgenetics\/Tools\/issues\/2713/)
+})
+
+test('legacy or incomplete prompt provenance stays unresolved without fabricated URLs', () => {
+  for (const options of [undefined, {}, { repository: 'dtfgenetics/Thc' }, { issue: 2713 }, { repository: '../invalid', issue: 2713 }, { repository: 'dtfgenetics/Thc', issue: -1 }]) {
+    const input = buildPrompt({ ...packet(), issueNumber: 2713 }, options)
+    assert.match(input, /Control issue: unresolved/)
+    assert.doesNotMatch(input, /https:\/\/github.com\/.+\/issues\//)
+  }
+})
+
+test('saved preclaim and postclaim prompts and actual child input retain caller control provenance', async t => {
+  const f = fixture(t)
+  f.options.issue = 2713
+  await executeJob(f.options, f.deps)
+  const saved = f.writeHistory.filter(entry => entry.file.endsWith('prompt.md'))
+  const actual = f.calls.find(call => call.file === 'codex' && call.args[0] === 'exec').opts.input
+  assert.equal(saved.length, 2)
+  for (const input of [...saved.map(entry => entry.value), actual]) {
+    assert.match(input, /https:\/\/github.com\/dtfgenetics\/Thc\/issues\/2713/)
+    assert.doesNotMatch(input, /https:\/\/github.com\/dtfgenetics\/Tools\/issues\//)
+  }
+  assert.equal(actual, saved.at(-1).value)
+  assert.equal(JSON.parse(saved[0].value.split('\n\n').at(-1)).state, 'LEASED')
+  assert.equal(JSON.parse(actual.split('\n\n').at(-1)).state, 'RUNNING')
+})
 
 test('dry-run reads durable packet but cannot claim, provision or launch a worker', async t => {
   const f = fixture(t)
