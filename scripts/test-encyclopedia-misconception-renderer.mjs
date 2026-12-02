@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('./publish-wordpress-encyclopedia-canonical-batch.mjs',import.meta.url),'utf8');
-const line=source.split('\n').find(line=>line.startsWith('const paired=a=>'));
+for(const newline of ['\n','\r\n']){
+const fixture=source.replace(/\r?\n/g,newline);
+const line=fixture.split('\n').find(line=>line.startsWith('const paired=a=>'))?.trimEnd();
 assert.ok(line,'Misconception renderer exists');
 const paired=vm.runInNewContext(line.replace(/^const paired=/,'(').replace(/;$/,'')+')', {
   esc: value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -19,4 +21,5 @@ assert.equal((html.match(/<li>/g)||[]).length,2);
 assert.equal((html.match(/<\/li>/g)||[]).length,2);
 assert.match(html, /<\/ol>$/);
 assert.doesNotMatch(html, /<article>/);
-console.log('Encyclopedia misconception renderer: semantic, escaped, and paired checks passed');
+}
+console.log('Encyclopedia misconception renderer: LF/CRLF, semantic, escaped, and paired checks passed');

@@ -2,13 +2,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {splitMisconceptionPair,hasEmbeddedMisconceptionLabel} from './lib/encyclopedia-copy-pair.mjs';
 
 // A punctuation-only migration. Do not invent corrections or guess at
 // ambiguous sentence boundaries. The independent quality gate remains strict.
 export function normalizeMisconception(value) {
   if (typeof value !== 'string') return {value,status:'review'};
-  if (/(?:^|[.!?]\s*|\s+)(?:Claim|Correction|Misconception)\s*:/i.test(value)) return {value,status:'review'};
-  if (value.includes(':')) return {value,status:'unchanged'};
+  if (hasEmbeddedMisconceptionLabel(value)) return {value,status:'review'};
+  if (splitMisconceptionPair(value)) return {value,status:'unchanged'};
   const match = value.match(/^([^.!?]+)\.\s+([A-Z][\s\S]+)$/);
   if (!match) return {value,status:'review'};
   const claim=match[1].trim(), correction=match[2].trim();

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import {splitMisconceptionPair,hasEmbeddedMisconceptionLabel} from './lib/encyclopedia-copy-pair.mjs';
 
 const root=process.cwd();
 const enc=path.join(root,'content','encyclopedia');
@@ -40,13 +41,12 @@ for(let part=1;part<=21;part++){
     const seenPairs=new Set();
     for(const entry of misconceptionRows){
       const value=text(entry).trim();
-      const colon=value.indexOf(':');
-      if(colon<=0 || colon===value.length-1){
+      const pair=splitMisconceptionPair(value);
+      if(!pair || !pair.claim || !pair.correction){
         failures.push(`${lesson.id}: misconception missing a claim/correction separator`);
         continue;
       }
-      const claim=value.slice(0,colon).trim();
-      const correction=value.slice(colon+1).trim();
+      const {claim,correction}=pair;
       if(claim.length<12 || correction.length<25){
         failures.push(`${lesson.id}: misconception claim or correction is too short for a useful teaching pair`);
       }
@@ -65,7 +65,7 @@ for(let part=1;part<=21;part++){
     // legitimate entries cannot be mistaken for a corruption.
     for(const entry of Array.isArray(lesson.misconceptions)?lesson.misconceptions:[]){
       const value=text(entry);
-      if(/(?:[.!?]\s*|\s+)(?:Claim|Correction|Misconception)\s*:/i.test(value)){
+      if(hasEmbeddedMisconceptionLabel(value)){
         failures.push(`${lesson.id}: misconception entry contains an embedded claim/correction label`);
       }
       if(/\S(?:Claim|Correction|Misconception)\s*:/i.test(value)){
