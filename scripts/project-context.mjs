@@ -37,8 +37,12 @@ export function projectContinuity({ records, project, repository, controlReposit
     for (const issue of issueRecords(record)) {
       if (issue.pull_request || !Number.isSafeInteger(issue.number) || issue.number < 1) continue;
       const body = String(issue.body || '');
-      const match = body.match(/<!--\s*worker-(orchestrator):(\{.*?\})\s*-->/s) || body.match(/<!--\s*worker-(plan):(\{.*?\})\s*-->/s);
-      if (!match) continue;
+      const hasJob = /<!--\s*worker-orchestrator:/.test(body);
+      const match = hasJob ? body.match(/<!--\s*worker-(orchestrator):(\{.*?\})\s*-->/s) : body.match(/<!--\s*worker-(plan):(\{.*?\})\s*-->/s);
+      if (!match) {
+        if (hasJob || /<!--\s*worker-plan:/.test(body)) warnings.push(`Cannot read managed work in ${owner}#${issue.number}; inspect its live issue.`);
+        continue;
+      }
       let value;
       try { value = JSON.parse(match[2]); } catch { warnings.push(`Cannot read managed work in ${owner}#${issue.number}; inspect its live issue.`); continue; }
       if (!value || typeof value !== 'object' || (match[1] === 'orchestrator' ? value.schemaVersion !== 2 : value.planVersion !== 1)) {

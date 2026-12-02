@@ -112,6 +112,16 @@ test('missing snapshots and missing control coverage never imply no unfinished w
   assert.match(packet.continuity.warnings[0], /Control repository absent/);
   assert.deepEqual(packet.continuity.work, []);
 });
+
+test('an unreadable durable marker never falls back to an older accepted plan', () => {
+  const plan = '<!-- worker-plan:{"planVersion":1,"project":"tools","targetRepository":"dtfgenetics/Tools"} -->';
+  for (const broken of ['<!-- worker-orchestrator:{"schemaVersion":2,"state":"RUNNING" -->', '<!-- worker-orchestrator:{"schemaVersion":2}', '<!-- worker-orchestrator:broken -->']) {
+    const packet = buildContext({ query: 'tools', execution, registry, snapshot: { repositories: [{ nameWithOwner: 'dtfgenetics/Tools', issues: [{ number: 99, body: plan + broken }] }] } });
+    assert.deepEqual(packet.continuity.work, []);
+    assert.equal(packet.continuity.warnings.length, 1);
+    assert.match(packet.continuity.warnings[0], /Cannot read managed work/);
+  }
+});
 test('real game registry supplies High Land paths and checks plus game aliases', () => {
   const read = name => JSON.parse(fs.readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
   const execution = read('project-execution-registry.json');
