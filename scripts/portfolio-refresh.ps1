@@ -30,7 +30,7 @@ if ($Install) {
     $action = New-ScheduledTaskAction -Execute $powershellPath -Argument $arguments -WorkingDirectory $controlRoot
     $trigger = New-ScheduledTaskTrigger -Daily -At $parsedTime
     $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
-    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
     $registration = @{ TaskName = $taskName; Action = $action; Trigger = $trigger; Principal = $principal; Settings = $settings; Description = 'Refresh private local DTF repository backlog observations. No coding, job claims, publication or deployment.' }
     if ($existing) { $registration.Force = $true }
     Register-ScheduledTask @registration | Select-Object TaskName, State
