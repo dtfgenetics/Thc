@@ -63,6 +63,65 @@ test('compact backlog excludes bodies and provider metadata', () => {
 test('project list exposes declared names and aliases', () => {
   assert.deepEqual(listProjects(execution, registry), [{ id: 'tools', name: 'Cultivation Tools', aliases: ['cultivation'], canonicalRepo: 'dtfgenetics/Tools' }]);
 });
+
+test('external project resumes control-repository jobs without exposing full issue payloads', () => {
+  const job = { schemaVersion: 2, jobId: 'issue-2711', project: 'tools', repository: 'dtfgenetics/Tools', state: 'RUNNING', branch: 'work/tools/vpd-i2711-abcdef0', expectedHeadSha: 'a'.repeat(40), allowedPaths: ['site/tool.mjs'], verificationProfile: 'public', acceptanceCriteria: ['Count a single excursion'], executor: { executorId: 'private-worker-id', handoff: { completed: ['Reproduced failure'], remaining: ['Implement regression'], blockers: [] }, rawLog: 'PRIVATE_LOG' }, lease: { leaseId: 'PRIVATE_LEASE' } };
+  const body = `PRIVATE_PROSE\n<!-- worker-plan:${JSON.stringify({ planVersion: 1 })} -->\n<!-- worker-orchestrator:${JSON.stringify(job)} -->`;
+  const packet = buildContext({ query: 'tools', execution: { projects: [...execution.projects, { id: 'other', canonicalRepo: 'dtfgenetics/Tools' }] }, registry, contracts: { controlRepository: 'dtfgenetics/Thc' }, snapshot: { repositories: [
+    { repository: { full_name: 'dtfgenetics/Thc' }, openItems: [{ number: 2711, body, user: { token: 'PRIVATE_TOKEN' } }, { number: 2712, body: `<!-- worker-orchestrator:${JSON.stringify({ ...job, project: 'other' })} -->` }] },
+    { repository: { full_name: 'dtfgenetics/Tools' }, openItems: [] },
+    { repository: { full_name: 'outside/unknown' }, openItems: [{ number: 99, body }] }
+  ] } });
+  assert.equal(packet.continuity.work.length, 1);
+  const work = packet.continuity.work[0];
+  assert.equal(work.source, 'durable-job');
+  assert.equal(work.state, 'RUNNING');
+  assert.equal(work.issueUrl, 'https://github.com/dtfgenetics/Thc/issues/2711');
+  assert.equal(work.canonicalRepo, 'dtfgenetics/Tools');
+  assert.deepEqual(work.remaining, ['Implement regression']);
+  assert.deepEqual(work.acceptanceCriteria, ['Count a single excursion']);
+  assert.match(work.nextAction, /do not launch a competing worker/);
+  assert.equal(work.production.impact, null);
+  assert.match(markdown(packet), /Recorded project work/);
+  assert.ok(markdown(packet).includes(work.issueUrl));
+  assert.doesNotMatch(JSON.stringify(packet), /PRIVATE_|private-worker-id|rawLog|leaseId/);
+});
+
+test('accepted plans retain project aliases and completion evidence stays distinct from release', () => {
+  const plan = { planVersion: 1, targetRepository: 'dtfgenetics/Tools', verificationProfile: 'default', allowedPaths: ['scripts/test.mjs'], acceptanceCriteria: ['Preserve scope'] };
+  const done = { schemaVersion: 2, project: 'tools', repository: 'dtfgenetics/Tools', state: 'DONE', prNumber: 42, productionImpact: false, verification: { headSha: 'b'.repeat(40), checkedAt: '2026-12-02T10:00:00Z' } };
+  const packet = buildContext({ query: 'cultivation', execution, registry, contracts: { controlRepository: 'dtfgenetics/Thc' }, snapshot: { repos: [{ nameWithOwner: 'dtfgenetics/Thc', issues: [
+    { number: 1, labels: ['project:cultivation'], body: `<!-- worker-plan:${JSON.stringify(plan)} -->` },
+    { number: 2, body: `<!-- worker-orchestrator:${JSON.stringify(done)} -->` },
+    { number: 3, body: '<!-- worker-orchestrator:{broken} -->' },
+    { number: 4, body: '<!-- worker-orchestrator:{"schemaVersion":99} -->' }
+  ] }] } });
+  assert.equal(packet.continuity.work[0].state, 'PLANNED');
+  assert.equal(packet.continuity.work[0].branch, null);
+  assert.equal(packet.continuity.work[1].pullRequest.url, 'https://github.com/dtfgenetics/Tools/pull/42');
+  assert.match(packet.continuity.work[1].nextAction, /do not reopen/);
+  assert.equal(packet.continuity.work[1].production.impact, false);
+  assert.equal(packet.continuity.warnings.length, 2);
+});
+
+test('missing snapshots and missing control coverage never imply no unfinished work', () => {
+  const base = { query: 'tools', execution, registry, contracts: { controlRepository: 'dtfgenetics/Thc' } };
+  assert.equal(buildContext(base).continuity.source, 'not-fetched');
+  const packet = buildContext({ ...base, snapshot: { repositories: [{ nameWithOwner: 'dtfgenetics/Tools', issues: [] }] } });
+  assert.equal(packet.continuity.source, 'provided-snapshot');
+  assert.match(packet.continuity.warnings[0], /Control repository absent/);
+  assert.deepEqual(packet.continuity.work, []);
+});
+
+test('an unreadable durable marker never falls back to an older accepted plan', () => {
+  const plan = '<!-- worker-plan:{"planVersion":1,"project":"tools","targetRepository":"dtfgenetics/Tools"} -->';
+  for (const broken of ['<!-- worker-orchestrator:{"schemaVersion":2,"state":"RUNNING" -->', '<!-- worker-orchestrator:{"schemaVersion":2}', '<!-- worker-orchestrator:broken -->']) {
+    const packet = buildContext({ query: 'tools', execution, registry, snapshot: { repositories: [{ nameWithOwner: 'dtfgenetics/Tools', issues: [{ number: 99, body: plan + broken }] }] } });
+    assert.deepEqual(packet.continuity.work, []);
+    assert.equal(packet.continuity.warnings.length, 1);
+    assert.match(packet.continuity.warnings[0], /Cannot read managed work/);
+  }
+});
 test('real game registry supplies High Land paths and checks plus game aliases', () => {
   const read = name => JSON.parse(fs.readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
   const execution = read('project-execution-registry.json');

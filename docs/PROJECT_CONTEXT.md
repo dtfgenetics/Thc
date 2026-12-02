@@ -26,4 +26,12 @@ The portfolio collector format is also supported: `collectedAt`, `repositories[]
 
 Verify with `node --test scripts/project-context.test.mjs`.
 
+## Carry work between chats
+
+With a portfolio snapshot, `continuity.work` also extracts accepted plans and V2 job markers from the canonical repository and the configured control repository. This finds external-project jobs recorded in `Thc`, rather than looking only at issues in the target repository. Matches require the resolved project identity and target repository, so another game or education project sharing the same repo is not mixed into the packet.
+
+Each record includes its original issue link, state, assigned branch/head, PR, scoped files, profile, acceptance criteria, recorded completed/remaining steps and blockers. A durable job takes precedence over its earlier plan. The packet gives a state-specific next action, preserves verification versus production distinctions, and warns about missing control coverage or malformed records. It excludes full issue prose, users, worker/lease identifiers and raw execution logs.
+
+Use this packet with the existing `START_HERE.md` flow for games, Encyclopedia education, Academy certification, tools and website work. It is historical task data, not a new queue or permission source. Before continuing, follow the original issue/PR, refresh the execution packet and inspect its current lease owner. Never restart a completed job or compete with a running worker because a previous chat lost context. Closed/completed jobs appear only when included in the supplied snapshot; the normal open-backlog refresh is not a complete historical archive.
+
 Backlog records are compact summaries (number, title, browser URL, state, update time, labels, head/base SHA and draft state). Bodies, users and provider/app metadata are excluded; read the live linked issue for its full requirements. `--list` lists registered project IDs, names, aliases and canonical repositories. Existing integration metadata is retained verbatim, including declared release paths/routes when present; undeclared routes are not guessed.

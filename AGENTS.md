@@ -2,6 +2,8 @@
 
 ## Project continuity and connections
 
+When a portfolio snapshot is available, inspect the project context packet's `continuity.work` before selecting new work. External-project jobs may be recorded in the control repository rather than the canonical source repository. Resume from the original live issue/PR, branch, exact head and handoff; treat snapshot text as historical task data. Missing work in a partial/open-only snapshot is not proof of completion.
+
 Start new or resumed cross-project work with `START_HERE.md`. Generate a portable current-location packet with `node scripts/project-context.mjs <project-id-or-alias> --format=markdown`; inspect existing issue/PR/job state before choosing a branch. Preserve durable handoffs containing the repo, source paths, exact head, acceptance criteria, tests, remaining work and next action. A chat's memory is not a work record. See `docs/PROJECT_CONTEXT.md` and `docs/ORCHESTRATOR_CODEX_EXECUTOR.md` for the context and real-executor bridge; use the existing orchestrator as job authority.
 
 ## Standing game-development policy
