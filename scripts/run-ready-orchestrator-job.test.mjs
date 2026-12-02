@@ -65,3 +65,34 @@ test('failure receipt is sanitized and original failure still surfaces without r
   assert.deepEqual(receipts.map(item=>item.state),['running','failed']);
   assert.doesNotMatch(JSON.stringify(receipts),/PRIVATE STDERR/);
 });
+
+test('execution receipts distinguish intent, idle, preview, unknown results and confirmed execution',async()=>{
+  for(const [requested,result,expected] of [
+    [true,{state:'idle',executed:false},false],
+    [true,{state:'cycle-returned',selectedIssue:7},false],
+    [true,{state:'cycle-returned',selectedIssue:7,executed:false},false],
+    [true,{state:'cycle-returned',selectedIssue:7,executed:true},true],
+    [false,{state:'preview',selectedIssue:7,executed:true},false]
+  ]){
+    const receipts=[];
+    const final=await observeReadyJob({...options(),execute:requested},{writeStatus:value=>receipts.push(value),job:async()=>result});
+    assert.equal(receipts[0].executionRequested,requested);
+    assert.equal(receipts[0].executed,false);
+    assert.equal(final.executionRequested,requested);
+    assert.equal(final.executed,expected);
+  }
+});
+test('ready runner reports execution only when the cycle confirms it',async()=>{
+  for(const [outcome,expected] of [[{state:'dry-run'},false],[{state:'ready-for-verification',executed:true},true],[{state:'ready-for-verification',executed:false},false]]){
+    const h=harness([{issueNumber:7}]);
+    h.dependencies.cycle=async()=>outcome;
+    assert.equal((await runReadyJob({...options(),execute:true},h.dependencies)).executed,expected);
+  }
+  const idle=harness();
+  assert.equal((await runReadyJob({...options(),execute:true},idle.dependencies)).executed,false);
+});
+test('failed requested execution never claims a completed coding run',async()=>{
+  const receipts=[];
+  await assert.rejects(observeReadyJob({...options(),execute:true},{writeStatus:value=>receipts.push(value),job:async()=>{throw Error('preflight failed');}}),/preflight failed/);
+  assert.ok(receipts.every(value=>value.executionRequested===true&&value.executed===false));
+});
