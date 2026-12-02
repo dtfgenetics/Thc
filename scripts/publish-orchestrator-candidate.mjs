@@ -157,6 +157,8 @@ export async function publishCandidate(options, {
     await stopHeartbeat()
     await refreshOwner()
     const evidence = [`head:${head}`, `profile:${packet.verification.profile}`, ...receipt.checks.map((_, index) => `check:${index}:pass`)].join('|')
+    await protocol('handoff', [`--head-sha=${head}`, '--completed=Candidate committed and required verification passed on the exact head|Assigned branch pushed and pull request published', '--remaining=Independent exact-head CI and semantic review|Integrate through the existing orchestrator after required gates pass', '--blockers='])
+    await refreshOwner()
     await protocol('result', ['--outcome=ready-for-verification', `--head-sha=${head}`, `--pr=${pr.number}`, `--evidence=${evidence}`])
     receipt.state = 'ready-for-verification'
     save()
