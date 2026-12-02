@@ -34,6 +34,24 @@ expectStatus('work lane rejects unrelated files for one chat session', 1, [
   '--files=games/high-life/index.html'
 ]);
 
+expectStatus('orchestrator branch accepts owned files with issue identity', 0, [
+  '--branch=work/high-iq/fix-question-ui-i2705-6e284b2',
+  '--files=games/high-iq/app.js'
+]);
+expectStatus('orchestrator branch still rejects unrelated project files', 1, [
+  '--branch=work/high-iq/fix-question-ui-i2705-6e284b2',
+  '--files=games/high-life/index.html'
+]);
+expectStatus('existing accepted platform job retains its original branch', 0, [
+  '--branch=work/platform/resolve-game-locations-and-alias-i2705-6e284b2',
+  '--files=scripts/project-session-plan.mjs,scripts/test-project-session-plan.mjs'
+]);
+for (const branch of ['work/high-iq/manual-task', 'work/high-iq/task-i2705-invalid', 'work/high-iq/task-i0-6e284b2']) {
+  expectStatus(`malformed managed branch rejected: ${branch}`, 2, [
+    `--branch=${branch}`, '--files=games/high-iq/app.js'
+  ]);
+}
+
 expectStatus('encyclopedia lane accepts canonical lessons and visual sources', 0, [
   '--branch=work/encyclopedia/lessons-095-097/reconcile-20261129',
   '--files=content/encyclopedia/volume-05/lessons/thc-enc-095.json,site/public-route-patch/assets/education/encyclopedia/thc-enc-095/root-zone-oxygen-pathways.svg'

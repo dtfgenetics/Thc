@@ -2,6 +2,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { parseManagedBranch } from './orchestrator/audit.mjs';
 
 const config = JSON.parse(readFileSync('data/project-work-lanes.json', 'utf8'));
 const argv = Object.fromEntries(process.argv.slice(2).map((arg) => {
@@ -86,11 +87,17 @@ if (branch.startsWith(multiPrefix)) {
   unrestricted = true;
 } else if (branch.startsWith(workPrefix)) {
   const parts = branch.slice(workPrefix.length).split('/').filter(Boolean);
-  if (parts.length !== 3) {
+  const managed = parts.length === 2 ? parseManagedBranch(branch) : null;
+  if (managed && managed.issueNumber > 0) {
+    projectId = managed.project;
+    task = managed.task;
+    sessionId = `i${managed.issueNumber}-${managed.digest}`;
+  } else if (parts.length === 3) {
+    [projectId, task, sessionId] = parts;
+  } else {
     console.error('Studio work branch must be work/<project>/<task>/<session>.');
     process.exit(2);
   }
-  [projectId, task, sessionId] = parts;
   mode = 'work';
   unrestricted = projectId === config.branching.platformProjectId || Boolean(config.lanes[projectId]?.unrestricted);
 } else if (branch.startsWith(projectPrefix)) {
