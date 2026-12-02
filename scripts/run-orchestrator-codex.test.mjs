@@ -3,7 +3,23 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { EventEmitter } from 'node:events'
 import { parseOptions, repositoryFromRemote, validateCandidate, executeJob, runCommand, buildPrompt, standaloneWorkerEnvironment } from './run-orchestrator-codex.mjs'
+import { terminateWindowsChild } from './run-orchestrator-codex.mjs'
+
+test('Windows timeout falls back when taskkill fails rather than waiting forever', () => {
+  for (const failure of ['exit', 'error', 'success']) {
+    const killer = new EventEmitter(), signals = []
+    terminateWindowsChild({ pid: 123, kill: signal => signals.push(signal) }, (file, args) => {
+      assert.equal(file, 'taskkill.exe')
+      assert.deepEqual(args, ['/PID', '123', '/T', '/F'])
+      return killer
+    })
+    if (failure === 'error') { killer.emit('error', new Error('unavailable')); killer.emit('exit', 1) }
+    else killer.emit('exit', failure === 'exit' ? 1 : 0)
+    assert.deepEqual(signals, failure === 'success' ? [] : ['SIGKILL'])
+  }
+})
 
 test('standalone worker drops desktop runtime identities without changing parent auth or tools', () => {
   const parent = { CODEX_HOME: '/private/config', CODEX_APP_TOOLS_PIPE_PATH: 'parent-pipe', CODEX_THREAD_ID: 'parent-chat', codex_session_id: 'parent-session', CODEX_PERMISSION_PROFILE: 'parent-profile', PATH: '/tools', GH_TOKEN: 'test-placeholder', GITHUB_REPOSITORY: 'old/repo' }

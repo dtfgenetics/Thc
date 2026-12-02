@@ -89,6 +89,18 @@ export function validateClaim(previousPacket, previousJob, claimed, options) {
 }
 
 // No shell interpolation. Logs stay in Git metadata, outside tracked source.
+export function terminateWindowsChild(child, spawnProcess = spawn) {
+  let fallbackUsed = false
+  const fallback = () => {
+    if (fallbackUsed) return
+    fallbackUsed = true
+    try { child.kill('SIGKILL') } catch {}
+  }
+  const killer = spawnProcess('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+  killer.on('error', fallback)
+  killer.on('exit', code => { if (code !== 0) fallback() })
+}
+
 export function runCommand(file, args, { cwd = root, env = process.env, input, signal, stdoutPath, stderrPath, timeoutMs = 60_000, windowsVerbatimArguments = false } = {}) {
   return new Promise((resolve, reject) => {
     let stdout = '', stderr = '', stopReason = null, settled = false, forceTimer
@@ -98,8 +110,7 @@ export function runCommand(file, args, { cwd = root, env = process.env, input, s
     function killTree(force = false) {
       if (!child.pid) return
       if (process.platform === 'win32') {
-        const killer = spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
-        killer.on('error', () => child.kill())
+        terminateWindowsChild(child)
       } else {
         try { process.kill(-child.pid, force ? 'SIGKILL' : 'SIGTERM') } catch {}
       }
