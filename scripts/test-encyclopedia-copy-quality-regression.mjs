@@ -32,6 +32,33 @@ try{
   assert.equal(result.code,0,'clean claim/correction pair must pass');
   assert.equal(result.report.findingCount,0);
 
+  // Real canonical lessons encode scientific ratios within the claim. Those
+  // colons are not the whitespace-delimited claim/correction boundary.
+  for(const entry of [
+    'R:FR predicts the whole response: Absolute photon dose, spectral bands, timing, background light, genotype, and stage also matter.',
+    'A 3:1-looking family proves one gene: Several mechanisms and small samples can mimic the same pattern.',
+    'THC:CBD ratio equals potency: Ratio omits absolute concentration and total flower yield.',
+    'Damaged leaves should become perfect after correction: Necrosis is irreversible and recovery is better judged by new growth and halted spread.'
+  ]){
+    fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[entry]}));
+    result=run();
+    assert.equal(result.code,0,`valid source pair must pass: ${entry}`);
+  }
+
+  fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[
+    'THC:CBD ratio alone always proves the absolute concentration of each compound.'
+  ]}));
+  result=run();
+  assert.equal(result.code,1,'an uncorrected ratio claim remains invalid');
+  assert.match(result.report.findings.map(f=>f.message).join(' '),/missing a claim\/correction separator/);
+
+  fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[
+    'All wet media are equally oxygenated: Pore structures differ. correction: A second joined correction remains invalid.'
+  ]}));
+  result=run();
+  assert.equal(result.code,1,'sentence-boundary labels are rejected regardless of capitalization');
+  assert.match(result.report.findings.map(f=>f.message).join(' '),/embedded claim\/correction label/);
+
   fs.writeFileSync(file,JSON.stringify({...good,misconceptions:[
     'Roots need no oxygen: Roots respire.Correction: This is a second accidental correction joined to the entry.'
   ]}));
