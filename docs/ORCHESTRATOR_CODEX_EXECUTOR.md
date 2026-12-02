@@ -35,6 +35,8 @@ Codex runs through `codex exec`, with workspace-write sandboxing and unattended 
 
 ## Evidence and continuation
 
+The standalone worker removes inherited `CODEX_*` desktop request/session variables, retaining `CODEX_HOME`, `CODEX_API_KEY` and ordinary tool/authentication variables. This prevents a child CLI from attaching to a parent app provisioning pipe that cannot serve its request. User configuration and authentication remain in their existing home; workspace-write sandboxing and approval policy remain explicit CLI arguments. A Windows read-only local-command probe reproduced the provisioning failure with the inherited environment and succeeded with this separation.
+
 Evidence lives under the target checkout's Git metadata in `orchestrator-runs/<executor-id>/`: packet, prompt, Codex event stream, stderr, final message, tracked candidate patch and result metadata. Untracked candidate files remain in the original checkout and must be preserved there. Treat logs and patches as private implementation evidence; review them before publication.
 
 A zero Codex exit records a durable **handoff**, not a passing verification or completed job. Review the candidate and actual test output, commit it on the same branch, run the required checks on the exact head and publish/update its PR through the existing workflow. This adapter deliberately leaves PR publication and verification to that review/integration path. It never merges, deploys or claims a public route changed.

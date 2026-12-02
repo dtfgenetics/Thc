@@ -3,7 +3,16 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { parseOptions, repositoryFromRemote, validateCandidate, executeJob, runCommand, buildPrompt } from './run-orchestrator-codex.mjs'
+import { parseOptions, repositoryFromRemote, validateCandidate, executeJob, runCommand, buildPrompt, standaloneWorkerEnvironment } from './run-orchestrator-codex.mjs'
+
+test('standalone worker drops desktop runtime identities without changing parent auth or tools', () => {
+  const parent = { CODEX_HOME: '/private/config', CODEX_APP_TOOLS_PIPE_PATH: 'parent-pipe', CODEX_THREAD_ID: 'parent-chat', codex_session_id: 'parent-session', CODEX_PERMISSION_PROFILE: 'parent-profile', PATH: '/tools', GH_TOKEN: 'test-placeholder', GITHUB_REPOSITORY: 'old/repo' }
+  const child = standaloneWorkerEnvironment(parent, 'dtfgenetics/Tools')
+  assert.deepEqual(child, { CODEX_HOME: '/private/config', PATH: '/tools', GH_TOKEN: 'test-placeholder', GITHUB_REPOSITORY: 'dtfgenetics/Tools' })
+  assert.equal(standaloneWorkerEnvironment({ CODEX_API_KEY: 'test-placeholder' }, 'owner/repo').CODEX_API_KEY, 'test-placeholder')
+  assert.equal(parent.CODEX_THREAD_ID, 'parent-chat')
+  assert.equal(parent.GITHUB_REPOSITORY, 'old/repo')
+})
 
 const packet = () => ({
   jobId: 'job-1', repository: 'dtfgenetics/Tools', state: 'LEASED', branchProvisioned: true,

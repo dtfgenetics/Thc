@@ -55,6 +55,15 @@ export function validateCandidate(packet, job, options, { remote, branch, status
   if (Number(job.attempt || 0) >= max) throw new Error('Job attempt limit reached; use configured reconciliation/quarantine policy')
 }
 
+// Desktop request pipes/session identities belong to the parent invocation.
+// Inheriting them makes a standalone CLI request an unavailable app runtime.
+// Keep the user's auth/config home and ordinary tool/credential environment.
+export function standaloneWorkerEnvironment(environment, repository) {
+  return { ...Object.fromEntries(Object.entries(environment).filter(([key]) =>
+    !/^CODEX_/i.test(key) || ['CODEX_HOME', 'CODEX_API_KEY'].includes(key.toUpperCase()))),
+    GITHUB_REPOSITORY: repository }
+}
+
 export function buildPrompt(packet) {
   return [
     'Execute this one existing DTF orchestrator job in the assigned checkout.',
@@ -183,7 +192,7 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   try {
     if (heartbeatFailure) throw heartbeatFailure
     childResult = await run('codex', ['exec', '--cd', options.checkout, '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '--json', '--output-last-message', path.join(evidenceDir, 'final.md'), '-'], {
-      cwd: options.checkout, env: { ...process.env, GITHUB_REPOSITORY: packet.repository }, input: buildPrompt(packet), signal: abort.signal,
+      cwd: options.checkout, env: standaloneWorkerEnvironment(process.env, packet.repository), input: buildPrompt(packet), signal: abort.signal,
       stdoutPath: path.join(evidenceDir, 'events.jsonl'), stderrPath: path.join(evidenceDir, 'stderr.log'), timeoutMs: options.timeoutMinutes * 60_000,
     })
   } catch (error) { runFailure = error }
