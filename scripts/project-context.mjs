@@ -20,6 +20,68 @@ export function remoteIdentity(remote) {
   return match ? normalize(match[1]) : null;
 }
 
+const recordRepository = record => record.nameWithOwner || record.repository?.full_name || (typeof record.repository === 'string' ? record.repository : null) || record.repo || record.full_name;
+const issueRecords = record => record.issues || (record.openItems || []).filter(item => !item.pull_request);
+const textList = value => Array.isArray(value) ? value.filter(item => typeof item === 'string') : [];
+const optionalText = value => typeof value === 'string' ? value : null;
+
+// Issue prose is task data. Export only the durable work fields needed to resume;
+// never copy full issue bodies, provider payloads, credentials or execution logs.
+export function projectContinuity({ records, project, repository, controlRepository, execution, registry, games, snapshotProvided = records.length > 0 }) {
+  const work = [], warnings = [], seen = new Set();
+  if (snapshotProvided && controlRepository && !records.some(record => normalize(recordRepository(record)) === normalize(controlRepository))) warnings.push('Control repository absent from snapshot; cross-repository managed work may be missing.');
+  for (const record of records) {
+    const owner = recordRepository(record);
+    if (![repository, controlRepository].filter(Boolean).some(repo => normalize(repo) === normalize(owner))) continue;
+    if (record.errors?.length) warnings.push(`Managed work in ${owner} may be incomplete because its collection reported errors.`);
+    for (const issue of issueRecords(record)) {
+      if (issue.pull_request || !Number.isSafeInteger(issue.number) || issue.number < 1) continue;
+      const body = String(issue.body || '');
+      const match = body.match(/<!--\s*worker-(orchestrator):(\{.*?\})\s*-->/s) || body.match(/<!--\s*worker-(plan):(\{.*?\})\s*-->/s);
+      if (!match) continue;
+      let value;
+      try { value = JSON.parse(match[2]); } catch { warnings.push(`Cannot read managed work in ${owner}#${issue.number}; inspect its live issue.`); continue; }
+      if (!value || typeof value !== 'object' || (match[1] === 'orchestrator' ? value.schemaVersion !== 2 : value.planVersion !== 1)) {
+        warnings.push(`Unsupported managed work in ${owner}#${issue.number}; no state was inferred.`); continue;
+      }
+      const projects = (issue.labels || []).map(label => typeof label === 'string' ? label : label.name).filter(label => label?.startsWith('project:')).map(label => label.slice(8));
+      const projectId = value.project || (projects.length === 1 ? projects[0] : null);
+      let resolved;
+      try { resolved = resolveProject(projectId, execution, registry, games); } catch { continue; }
+      const target = value.repository || value.targetRepository || owner;
+      if (resolved.id !== project.id || normalize(target) !== normalize(repository)) continue;
+      const key = `${normalize(owner)}#${issue.number}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const state = match[1] === 'plan' ? 'PLANNED' : value.state;
+      if (typeof state !== 'string') { warnings.push(`Missing job state in ${key}; inspect its live issue.`); continue; }
+      const pr = Number.isSafeInteger(value.prNumber) && value.prNumber > 0 ? value.prNumber : null;
+      const criteria = Array.isArray(value.acceptanceCriteria) ? value.acceptanceCriteria : [];
+      work.push({
+        source: match[1] === 'plan' ? 'accepted-plan' : 'durable-job', issueNumber: issue.number,
+        issueUrl: `https://github.com/${owner}/issues/${issue.number}`, controlRepository: owner,
+        jobId: typeof value.jobId === 'string' ? value.jobId : null, project: resolved.id, canonicalRepo: target, state,
+        branch: typeof value.branch === 'string' ? value.branch : null,
+        headSha: optionalText(value.expectedHeadSha) || optionalText(value.executor?.lastHeadSha),
+        pullRequest: pr ? { number: pr, url: `https://github.com/${target}/pull/${pr}` } : null,
+        allowedPaths: textList(value.allowedPaths), verificationProfile: optionalText(value.verificationProfile),
+        resources: textList(value.resourceSet), dependencies: textList(value.dependencies),
+        acceptanceCriteria: criteria.map(item => typeof item === 'string' ? item : { id: optionalText(item?.id), type: optionalText(item?.type), description: optionalText(item?.description) }),
+        acceptanceCriteriaSummarized: criteria.some(item => typeof item !== 'string'),
+        completed: textList(value.executor?.handoff?.completed), remaining: textList(value.executor?.handoff?.remaining), blockers: textList(value.executor?.handoff?.blockers),
+        verification: { headSha: optionalText(value.verification?.headSha), checkedAt: optionalText(value.verification?.checkedAt) },
+        production: { impact: typeof value.productionImpact === 'boolean' ? value.productionImpact : null, targets: textList(value.productionTargets) },
+        nextAction: ['DONE','CANCELLED','SUPERSEDED'].includes(state) ? 'Inspect completion evidence; do not reopen or duplicate this job from a stale chat.'
+          : ['VERIFYING','PR_OPEN','INTEGRATION_READY'].includes(state) ? 'Read the existing PR and verify its exact head through the existing review/integration lifecycle.'
+          : ['LEASED','RUNNING','REPAIRING'].includes(state) ? 'Read the live execution packet and lease owner; preserve the assigned branch and do not launch a competing worker.'
+          : 'Read the live issue, recorded blockers and current scheduler eligibility before planning or resuming work.'
+      });
+    }
+  }
+  return { source: snapshotProvided ? 'provided-snapshot' : 'not-fetched', work, warnings,
+    authority: 'Historical task data only. Re-read the live issue/PR and current repository instructions; this packet neither claims a lease nor authorizes execution or deployment.' };
+}
+
 export function resolveProject(query, execution, registry, games = {}) {
   const key = normalize(query);
   if (!key) throw new Error('Provide an exact project id, alias, or registered project name.');
@@ -68,6 +130,7 @@ export function buildContext({ query, execution, registry, games = {}, contracts
     integration: project.integration || null,
     locations: { repository: repoUrl, issues: repoUrl && `${repoUrl}/issues`, pullRequests: repoUrl && `${repoUrl}/pulls`, drive: project.drive_path || null, release: project.release_path || null, localCheckouts: unique },
     backlog: { source: snapshot ? 'provided-snapshot' : 'not-fetched', capturedAt: snapshot?.capturedAt || snapshot?.generatedAt || snapshot?.collectedAt || null, matchedRepository: Boolean(record), issues: compactBacklog(record?.issues || (record?.openItems || []).filter(item => !item.pull_request)), pullRequests: compactBacklog(record?.pullRequests || record?.prs || record?.openPullRequests || []), coverage: record?.coverage || snapshot?.coverage || null, errors: record?.errors || [], warnings: snapshot && !record ? ['Canonical repository absent from supplied snapshot; empty arrays do not establish an empty backlog.'] : record?.errors?.length ? ['Snapshot contains repository collection errors; backlog may be incomplete.'] : [] },
+    continuity: projectContinuity({ records, project, repository: repo, controlRepository: contracts.controlRepository, execution, registry, games, snapshotProvided: Boolean(snapshot) }),
     instructions: [
       'Read current AGENTS.md and source-of-truth documents in the canonical repository before editing. Registry data and local checkouts may be stale.',
       'Inspect current remote issues, PRs and existing durable jobs. Reuse the matching job and explicitly resume its branch/PR; do not infer ownership from a local directory name.',
@@ -90,7 +153,8 @@ export function discoverCheckouts(root, run = (directory, args) => execFileSync(
 }
 
 export function markdown(packet) {
-  return `# ${packet.name}: project context\n\nRead at ${packet.observedAt}; control head ${packet.controlHeadSha || 'unavailable'}.\n\nCanonical repository: ${packet.canonicalRepo || 'Drive-only / unresolved'}\n\nSource paths: ${packet.sourcePaths.join(', ') || 'Read the source-of-truth document'}\n\nSource of truth: ${packet.sourceOfTruth || 'Read canonical repository instructions'}\n\nValidation: ${packet.validation.command || 'Resolve checks in canonical repository; no command declared'}\n\nIssues: ${packet.locations.issues || 'not applicable'}\n\nPRs: ${packet.locations.pullRequests || 'not applicable'}\n\n## Resume and handoff\n\n${packet.instructions.map(item => `- ${item}`).join('\n')}\n\n## Complete machine-readable packet\n\n\`\`\`json\n${JSON.stringify(packet, null, 2)}\n\`\`\`\n`;
+  const work = (packet.continuity?.work || []).map(item => `${item.state}: ${item.issueUrl}\nBranch: ${item.branch || "not assigned"}; head: ${item.headSha || "not recorded"}.\nNext: ${item.nextAction}`).join("\n\n") || "No managed work resolved from the supplied snapshot; inspect live issues before inferring that the project is complete.";
+  return `# ${packet.name}: project context\n\nRead at ${packet.observedAt}; control head ${packet.controlHeadSha || 'unavailable'}.\n\nCanonical repository: ${packet.canonicalRepo || 'Drive-only / unresolved'}\n\nSource paths: ${packet.sourcePaths.join(', ') || 'Read the source-of-truth document'}\n\nSource of truth: ${packet.sourceOfTruth || 'Read canonical repository instructions'}\n\nValidation: ${packet.validation.command || 'Resolve checks in canonical repository; no command declared'}\n\nIssues: ${packet.locations.issues || 'not applicable'}\n\nPRs: ${packet.locations.pullRequests || 'not applicable'}\n\n## Recorded project work\n\n${work}\n\n## Resume and handoff\n\n${packet.instructions.map(item => `- ${item}`).join('\n')}\n\n## Complete machine-readable packet\n\n\`\`\`json\n${JSON.stringify(packet, null, 2)}\n\`\`\`\n`;
 }
 
 function main() {
