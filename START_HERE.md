@@ -77,6 +77,7 @@ The detailed authenticated snapshot and local Codex topic index are kept outside
 ## Automation state
 
 - Existing Worker Orchestrator: reconciliation, audit and planning.
+- Windows local refresh: `scripts/portfolio-refresh.ps1 -Install -OutputDirectory <private-local-directory>` registers a daily 09:00 local-time refresh under the current signed-in Windows user. Run the script without `-Install` to refresh immediately. It uses existing GitHub credentials, writes private local observations and never launches coding or deployment. The computer must be available and that user signed in; `STATUS.txt` and `refresh.log` expose failure or stale data.
 - Portfolio continuity workflow: daily public backlog observation and focused regression checks on changes; active after its PR enters the default branch.
 - Local Codex executor: one real bounded coding run on an assigned job, with heartbeat and durable handoff; explicit execution required.
 - Autonomous coding schedule: requires an authenticated runner, scoped ready jobs and activation. No hosted OpenAI API key or new coding schedule was configured by this change.
