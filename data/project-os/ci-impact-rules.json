@@ -6,6 +6,61 @@
   ],
   "domains": [
     {
+      "id": "portfolio-continuity",
+      "paths": [
+        ".github/workflows/portfolio-continuity.yml",
+        ".github/workflows/parallel-project-safety.yml",
+        "scripts/project-context.mjs",
+        "scripts/project-context.test.mjs",
+        "scripts/collect-portfolio-backlog.mjs",
+        "scripts/collect-portfolio-backlog.test.mjs",
+        "scripts/portfolio-refresh.ps1",
+        "scripts/prepare-orchestrator-intake.mjs",
+        "scripts/prepare-orchestrator-intake.test.mjs",
+        "scripts/run-orchestrator-codex.mjs",
+        "scripts/run-orchestrator-codex.test.mjs",
+        "configuration/orchestrator/verification-profiles.json",
+        "START_HERE.md",
+        "docs/ORCHESTRATOR_CODEX_EXECUTOR.md",
+        "docs/ORCHESTRATOR_INTAKE.md",
+        "docs/PORTFOLIO_GOALS.md",
+        "docs/PROJECT_CONTEXT.md",
+        "scripts/run-orchestrator-cycle.mjs",
+        "scripts/run-orchestrator-cycle.test.mjs",
+        "scripts/publish-orchestrator-candidate.mjs",
+        "scripts/publish-orchestrator-candidate.test.mjs",
+        "docs/ORCHESTRATOR_CYCLE.md",
+        "scripts/orchestrator.mjs",
+        "scripts/orchestrator/dispatch-selection.mjs",
+        "scripts/run-ready-orchestrator-job.mjs",
+        "scripts/run-ready-orchestrator-job.test.mjs",
+        "scripts/orchestrator/core.mjs",
+        "scripts/orchestrator-claim-scope.test.mjs",
+        "docs/GITHUB_WORKER_ORCHESTRATOR.md",
+        "scripts/install-orchestrator-worker.ps1"
+      ],
+      "checks": [
+        "verify:project-os-core"
+      ],
+      "nodeChecks": [
+        [
+          "--test",
+          "scripts/project-context.test.mjs",
+          "scripts/collect-portfolio-backlog.test.mjs",
+          "scripts/prepare-orchestrator-intake.test.mjs",
+          "scripts/run-orchestrator-codex.test.mjs",
+          "scripts/run-orchestrator-cycle.test.mjs",
+          "scripts/publish-orchestrator-candidate.test.mjs",
+          "scripts/run-ready-orchestrator-job.test.mjs",
+          "scripts/orchestrator-claim-scope.test.mjs"
+        ],
+        [
+          "scripts/test-worker-orchestrator.mjs"
+        ]
+      ],
+      "broadChecks": []
+    },
+    {
       "id": "project-os",
       "paths": [
         "data/project-os/",
@@ -15,7 +70,11 @@
         "scripts/build-project-os-",
         "scripts/reconcile-project-os-",
         "scripts/verify-project-os-",
-        "package.json"
+        "package.json",
+        "scripts/plan-project-os-ci.mjs",
+        "scripts/run-project-os-ci-plan.mjs",
+        "scripts/test-project-os-ci-planner.mjs",
+        "scripts/test-project-os-ci-runner.mjs"
       ],
       "checks": [
         "verify:project-os-queue",
@@ -110,6 +169,10 @@
       ],
       "broadChecks": [
         "verify:project-os"
+      ],
+      "excludePaths": [
+        ".github/workflows/portfolio-continuity.yml",
+        ".github/workflows/parallel-project-safety.yml"
       ]
     },
     {
@@ -127,5 +190,9 @@
         "verify:project-os"
       ]
     }
+  ],
+  "repositoryControlWorkflows": [
+    ".github/workflows/portfolio-continuity.yml",
+    ".github/workflows/parallel-project-safety.yml"
   ]
 }

@@ -5,6 +5,7 @@ import { dependencyBlockers, dependencyIssueNumber, loadConfig, planClaims, plan
 import { createLease, heartbeatLease, isLeaseExpired } from './orchestrator/leases.mjs'
 import { newJob, transitionJob } from './orchestrator/state.mjs'
 import { buildOperatorStatus } from './orchestrator/operator-status.mjs'
+import { selectDispatchClaims } from './orchestrator/dispatch-selection.mjs'
 
 const MARKER_RE = /<!-- worker-orchestrator:(\{.*?\}) -->/s
 
@@ -314,10 +315,15 @@ if (command === 'status' || command === 'plan') {
 }
 
 if (command === 'dispatch') {
-  ensureLabels(repo, config)
   const apply = options.apply === 'true'
+  let selected
+  try { selected = selectDispatchClaims(plan, options.issue) }
+  catch (error) {
+    console.error(JSON.stringify({ ok: false, repo, mode: 'dispatch', error: error.message }, null, 2))
+    process.exit(1)
+  }
   if (!apply) {
-    console.log(JSON.stringify({ ok: true, repo, mode: 'dispatch-dry-run', plannedClaims: plan, dependencyBlocked, expiredClaims: expired }, null, 2))
+    console.log(JSON.stringify({ ok: true, repo, mode: 'dispatch-dry-run', plannedClaims: selected, dependencyBlocked, expiredClaims: expired }, null, 2))
     process.exit(0)
   }
 
@@ -332,10 +338,11 @@ if (command === 'dispatch') {
     process.exit(1)
   }
 
+  ensureLabels(repo, config)
   const workerId = options.worker || (process.env.GITHUB_RUN_ID ? `github-run:${process.env.GITHUB_RUN_ID}` : 'manual-worker')
   const claimed = []
   const failures = []
-  for (const claim of plan) {
+  for (const claim of selected) {
     try {
       claimed.push(claimIssue(repo, claim, config, workerId))
     } catch (error) {

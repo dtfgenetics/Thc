@@ -10,6 +10,15 @@ on:
       - 'scripts/collect-portfolio-backlog*'
       - 'scripts/portfolio-refresh.ps1'
       - 'scripts/run-orchestrator-codex*'
+      - 'scripts/run-orchestrator-cycle*'
+      - 'scripts/run-ready-orchestrator-job*'
+      - 'scripts/install-orchestrator-worker.ps1'
+      - 'scripts/publish-orchestrator-candidate*'
+      - 'scripts/orchestrator.mjs'
+      - 'scripts/orchestrator/dispatch-selection.mjs'
+      - 'scripts/orchestrator/core.mjs'
+      - 'scripts/orchestrator-claim-scope.test.mjs'
+      - 'scripts/test-worker-orchestrator.mjs'
       - 'scripts/prepare-orchestrator-intake*'
       - '.github/workflows/portfolio-continuity.yml'
       - 'configuration/orchestrator/verification-profiles.json'
@@ -25,6 +34,15 @@ on:
       - 'scripts/collect-portfolio-backlog*'
       - 'scripts/portfolio-refresh.ps1'
       - 'scripts/run-orchestrator-codex*'
+      - 'scripts/run-orchestrator-cycle*'
+      - 'scripts/run-ready-orchestrator-job*'
+      - 'scripts/install-orchestrator-worker.ps1'
+      - 'scripts/publish-orchestrator-candidate*'
+      - 'scripts/orchestrator.mjs'
+      - 'scripts/orchestrator/dispatch-selection.mjs'
+      - 'scripts/orchestrator/core.mjs'
+      - 'scripts/orchestrator-claim-scope.test.mjs'
+      - 'scripts/test-worker-orchestrator.mjs'
       - 'scripts/prepare-orchestrator-intake*'
       - '.github/workflows/portfolio-continuity.yml'
       - 'configuration/orchestrator/verification-profiles.json'
@@ -54,7 +72,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify context, backlog, intake and executor boundaries
-        run: node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs
+        run: node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs scripts/run-orchestrator-cycle.test.mjs scripts/publish-orchestrator-candidate.test.mjs scripts/run-ready-orchestrator-job.test.mjs scripts/orchestrator-claim-scope.test.mjs
       - name: Resolve real project connections
         run: |
           node scripts/project-context.mjs tools

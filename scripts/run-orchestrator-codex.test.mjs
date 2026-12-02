@@ -164,6 +164,21 @@ test('real process runner enforces a time budget', async () => {
   assert.notEqual(result.code, 0)
 })
 
+test('Windows trusted cmd commands actually execute quoted Node programs and preserve failure exit codes', { skip: process.platform !== 'win32' }, async () => {
+  const shell = process.env.ComSpec || 'cmd.exe'
+  const executable = process.execPath.includes(' ') ? `"${process.execPath}"` : process.execPath
+  const run = program => runCommand(shell, ['/d', '/s', '/c', `"${executable} -e "${program}""`], { windowsVerbatimArguments: true })
+  const passing = await run("console.log('verification-actually-ran')")
+  assert.equal(passing.code, 0)
+  assert.match(passing.stdout, /verification-actually-ran/)
+  const failing = await run("throw new Error('verification-must-fail')")
+  assert.notEqual(failing.code, 0)
+  assert.match(failing.stderr, /verification-must-fail/)
+  const profileStyle = await runCommand(shell, ['/d', '/s', '/c', '"node -e "console.log(123)""'], { windowsVerbatimArguments: true })
+  assert.equal(profileStyle.code, 0)
+  assert.match(profileStyle.stdout, /123/)
+})
+
 test('prompt carries immutable assignment and truthful evidence requirements', () => {
   assert.match(buildPrompt(packet()), /work\/tools\/fix\/session/)
   assert.match(buildPrompt(packet()), /Do not claim tests passed unless actually run/)

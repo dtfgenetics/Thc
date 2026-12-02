@@ -47,7 +47,7 @@ These are current mappings, not restrictions on deliberate redesign. Update regi
 3. Define the outcome, acceptance criteria, source/resource scope, verification profile and production impact. Use [existing orchestrator intake](docs/ORCHESTRATOR_INTAKE.md) to prepare an existing issue for execution.
 4. Work in an isolated session branch. Implement and test; preserve unrelated uncommitted work.
 5. Use the [Codex executor](docs/ORCHESTRATOR_CODEX_EXECUTOR.md) when running a real unattended coding process. Planning and claiming are not implementation. Execution needs a live authenticated runner and renewable lease.
-6. Open/update one PR for the task. Verify its current exact head before integration. Use the existing production gateway for deployment, then prove the visitor-facing result separately.
+6. For an accepted ready issue, use the [one-shot cycle](docs/ORCHESTRATOR_CYCLE.md): `node scripts/run-orchestrator-cycle.mjs --issue 123` previews; adding `--execute` runs its assigned isolated coding/check/publication lifecycle. Explicit `--resume` continues the same job after a durable handoff. Open/update one PR for the task. Verify its current exact head before integration. Use the existing production gateway for deployment, then prove the visitor-facing result separately.
 
 ## What every handoff must save
 
@@ -79,7 +79,7 @@ The detailed authenticated snapshot and local Codex topic index are kept outside
 - Existing Worker Orchestrator: reconciliation, audit and planning.
 - Windows local refresh: `scripts/portfolio-refresh.ps1 -Install -OutputDirectory <private-local-directory>` registers a daily 09:00 local-time refresh under the current signed-in Windows user, launching Node directly with explicit CLI locations. Run the script without `-Install` to refresh immediately. It uses existing GitHub credentials, writes private local observations and never launches coding or deployment. The computer must be available and that user signed in; the scheduled run writes `portfolio.json.status.json` with running/complete/partial/failed state. Immediate PowerShell runs additionally write `STATUS.txt` and `refresh.log`.
 - Portfolio continuity workflow: daily public backlog observation and focused regression checks on changes; active after its PR enters the default branch.
-- Local Codex executor: one real bounded coding run on an assigned job, with heartbeat and durable handoff; explicit execution required.
+- Local one-shot cycle: implemented ready-issue → scoped dispatch → isolated Codex → declared exact-commit checks → branch/PR publication, with renewable lease and same-job resume. Preview is read-only; `--execute` is required. This implementation is tested with fixtures; it has not been activated as an unattended coding schedule or demonstrated against a production backlog job. Independent CI/review, merge and deployment remain later gates.
 - Autonomous coding schedule: requires an authenticated runner, scoped ready jobs and activation. No hosted OpenAI API key or new coding schedule was configured by this change.
 
 Use [project context](docs/PROJECT_CONTEXT.md), [system orchestration](.agents/skills/dtf-system-orchestrator/SKILL.md), and [research/repair](.agents/skills/dtf-research-repair/SKILL.md) for detailed mechanics. These tools extend the existing job system; they do not introduce a second backlog database or deployer.

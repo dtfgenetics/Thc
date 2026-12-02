@@ -80,10 +80,10 @@ export function validateClaim(previousPacket, previousJob, claimed, options) {
 }
 
 // No shell interpolation. Logs stay in Git metadata, outside tracked source.
-export function runCommand(file, args, { cwd = root, env = process.env, input, signal, stdoutPath, stderrPath, timeoutMs = 60_000 } = {}) {
+export function runCommand(file, args, { cwd = root, env = process.env, input, signal, stdoutPath, stderrPath, timeoutMs = 60_000, windowsVerbatimArguments = false } = {}) {
   return new Promise((resolve, reject) => {
     let stdout = '', stderr = '', stopReason = null, settled = false, forceTimer
-    const child = spawn(file, args, { cwd, env, shell: false, windowsHide: true, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'] })
+    const child = spawn(file, args, { cwd, env, shell: false, windowsHide: true, windowsVerbatimArguments: process.platform === 'win32' && windowsVerbatimArguments, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'] })
     const out = stdoutPath ? fs.createWriteStream(stdoutPath) : null
     const err = stderrPath ? fs.createWriteStream(stderrPath) : null
     function killTree(force = false) {

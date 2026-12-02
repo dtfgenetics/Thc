@@ -103,7 +103,7 @@ New scoped jobs may include one machine-readable planning marker in the issue bo
 <!-- worker-plan:{"resourceSet":["game.high-iq"],"verificationProfile":"high-iq","dependencies":[],"acceptanceCriteria":["mobile UI remains usable"]} -->
 ```
 
-The orchestrator resolves resource IDs through `data/studio-resources.json`. Known resources automatically contribute their allowed source paths and production targets. Explicit `allowedPaths` and `productionTargets` may extend the resolved scope when the planner has a justified cross-resource requirement.
+The orchestrator resolves resource IDs through `data/studio-resources.json`. When a local plan omits `allowedPaths`, known resources provide the default source-path scope. A nonempty explicit `allowedPaths` list instead selects the job's entire path scope; broad resource paths are not silently unioned back into a bounded plan. Accepted explicit paths may include a justified cross-resource extension, but must be safe repository-relative exact paths, directory prefixes, or trailing `/**` rules. Absolute paths, traversal, Git metadata, backslashes and ambiguous wildcard rules are rejected. Resource claims still govern coordination, and resource-derived production targets remain combined with explicitly declared production targets. External jobs retain their explicit-scope and agent-contract gates.
 
 Examples:
 

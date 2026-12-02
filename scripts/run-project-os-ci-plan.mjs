@@ -15,6 +15,11 @@ if(planned.status!==0){process.stderr.write(planned.stderr);process.exit(planned
 const plan=JSON.parse(planned.stdout);
 console.log(JSON.stringify(plan,null,2));
 if(!argv.includes('--execute')) process.exit(0);
+if(stage!=='broad') for(const args of plan.nodeChecks||[]){
+  console.log('[project-os-ci] node '+JSON.stringify(args));
+  const result=spawnSync(process.execPath,args,{stdio:'inherit',shell:false});
+  if(result.status!==0) process.exit(result.status??1);
+}
 const stages=stage==='all'?['narrowChecks','broadChecks']:[stage==='narrow'?'narrowChecks':'broadChecks'];
 for(const key of stages){
   for(const script of plan[key]||[]){
