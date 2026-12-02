@@ -1,5 +1,9 @@
 # Repository Agent Instructions
 
+## Project continuity and connections
+
+Start new or resumed cross-project work with `START_HERE.md`. Generate a portable current-location packet with `node scripts/project-context.mjs <project-id-or-alias> --format=markdown`; inspect existing issue/PR/job state before choosing a branch. Preserve durable handoffs containing the repo, source paths, exact head, acceptance criteria, tests, remaining work and next action. A chat's memory is not a work record. See `docs/PROJECT_CONTEXT.md` and `docs/ORCHESTRATOR_CODEX_EXECUTOR.md` for the context and real-executor bridge; use the existing orchestrator as job authority.
+
 ## Standing game-development policy
 
 For all DTFSeeds game and game-adjacent work, read `docs/GAME_DEVELOPMENT_FREEDOM.md` first.

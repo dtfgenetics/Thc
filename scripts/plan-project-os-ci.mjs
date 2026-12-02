@@ -18,16 +18,20 @@ else{
 const affected=[];
 const checks=new Set(rules.defaultChecks||[]);
 const broad=new Set();
+const nodeChecks=new Map();
 for(const d of rules.domains){
-  const matched=files.filter(f=>d.paths.some(p=>matches(f,p)));
+  const matched=files.filter(f=>d.paths.some(p=>matches(f,p)) && !(d.excludePaths||[]).some(p=>matches(f,p)));
   if(matched.length){
     affected.push({id:d.id,matchedFiles:matched});
     for(const c of d.checks||[]) checks.add(c);
+    for(const args of d.nodeChecks||[]) nodeChecks.set(JSON.stringify(args),args);
     for(const c of d.broadChecks||[]) broad.add(c);
   }
 }
-const full=argv.includes('--full')||affected.length>=3||files.some(f=>f==='package.json'||f.startsWith('.github/workflows/'));
+const unknownWorkflow=files.some(f=>f.startsWith('.github/workflows/') && !(rules.repositoryControlWorkflows||[]).includes(f));
+const full=argv.includes('--full')||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||files.includes('package.json')||unknownWorkflow;
+if(full && (argv.includes('--full')||unknownWorkflow||files.includes('package.json'))) broad.add('verify:project-os');
 const narrowChecks=[...checks].sort();
 const broadChecks=full?[...broad].sort():[];
-const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
+const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
 console.log(JSON.stringify(result,null,2));

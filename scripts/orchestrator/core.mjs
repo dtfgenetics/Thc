@@ -115,6 +115,16 @@ export function priorityRank(issue, config) {
   return index === -1 ? (config.priorities || []).length : index
 }
 
+function explicitLocalAllowedPaths(paths, issueNumber) {
+  for (const rule of paths) {
+    const parts = rule.split('/')
+    if (!rule || rule.startsWith('/') || rule.includes('\\') || /[\x00-\x1f\x7f:]/.test(rule) || parts.some(part => ['.', '..', '.git'].includes(part.toLowerCase())) || parts.slice(0, -1).includes('') || ['?', '[', ']', '{', '}'].some(character => rule.includes(character)) || (rule.includes('*') && (!rule.endsWith('/**') || rule.slice(0, -3).includes('*'))) || rule === '**') {
+      throw new Error(`Issue #${issueNumber} has an unsafe or unsupported explicit allowed path: ${rule}`)
+    }
+  }
+  return [...new Set(paths)].sort()
+}
+
 export function buildClaim(issue, config) {
   const project = projectFromIssue(issue)
   const kind = workerKindFromIssue(issue, config)
@@ -154,7 +164,12 @@ export function buildClaim(issue, config) {
     if (resolved.unknown.length) {
       throw new Error(`Issue #${issue.number} references unknown resources: ${resolved.unknown.join(', ')}`)
     }
-    allowedPaths = [...new Set([...resolved.allowedPaths, ...metadata.allowedPaths])].sort()
+    // Resource claims coordinate work and provide a legacy/default path scope.
+    // An accepted explicit scope selects the job's actual writable paths; unioning
+    // broad resource roots here silently undoes a deliberately bounded plan.
+    allowedPaths = metadata.allowedPaths.length
+      ? explicitLocalAllowedPaths(metadata.allowedPaths, issue.number)
+      : [...new Set(resolved.allowedPaths)].sort()
     productionTargets = [...new Set([...resolved.productionTargets, ...metadata.productionTargets])].sort()
     verificationProfile = resolveVerificationProfile(metadata.resourceSet, metadata.verificationProfile)
   }
