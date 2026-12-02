@@ -21,7 +21,8 @@ if (-not (Test-Path -LiteralPath $NodeExecutable -PathType Leaf) -or -not (Test-
 
 if ($Install) {
     $parsedTime = [datetime]::ParseExact($At, 'HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $powershellPath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $modernShell = Get-Command pwsh.exe -ErrorAction SilentlyContinue
+    $powershellPath = if ($modernShell) { $modernShell.Source } else { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' }
     $arguments = '-NoProfile -NonInteractive -WindowStyle Hidden -File "{0}" -OutputDirectory "{1}" -NodeExecutable "{2}" -GhExecutable "{3}"' -f $scriptPath, $outputRoot, $NodeExecutable, $GhExecutable
     $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
     if ($existing -and ($existing.Actions.Count -ne 1 -or $existing.Actions[0].Arguments -notlike ('*"' + $scriptPath + '"*'))) {
@@ -41,6 +42,7 @@ New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
 $env:PATH = (Split-Path -Parent $GhExecutable) + [IO.Path]::PathSeparator + $env:PATH
 $snapshot = Join-Path $outputRoot 'portfolio.json'
 $logPath = Join-Path $outputRoot 'refresh.log'
+@("Refresh running: $([datetime]::UtcNow.ToString('o'))", 'Previous snapshot, if present, remains historical until this run completes.') | Set-Content -LiteralPath (Join-Path $outputRoot 'STATUS.txt') -Encoding UTF8
 try {
     & $NodeExecutable (Join-Path $PSScriptRoot 'collect-portfolio-backlog.mjs') '--owner=dtfgenetics' ("--output=" + $snapshot) *> $logPath
     $resultCode = $LASTEXITCODE
