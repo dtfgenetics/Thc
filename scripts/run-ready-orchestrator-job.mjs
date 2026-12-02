@@ -27,13 +27,13 @@ export function parseReadyOptions(argv, config) {
 
 export async function observeReadyJob(options, { writeStatus = () => {}, job = runReadyJob, now = () => new Date().toISOString() } = {}) {
   const startedAt = now();
-  const record = state => ({ schemaVersion: 1, state, startedAt, updatedAt: now(), repository: options.repository, executed: Boolean(options.execute) });
+  const record = state => ({ schemaVersion: 1, state, startedAt, updatedAt: now(), repository: options.repository, executionRequested: Boolean(options.execute), executed: false });
   writeStatus(record('running'));
   try {
     const result = await job(options);
     const publication = result.outcome?.publication;
     const state = result.state === 'idle' ? 'idle' : !options.execute ? 'preview' : ['ready-for-verification','already-verifying'].includes(result.outcome?.state) ? 'ready-for-verification' : 'cycle-returned';
-    const receipt = { ...record(state), selectedIssue: result.selectedIssue || null, head: publication?.head || null, prNumber: publication?.prNumber || null, prUrl: publication?.prUrl || null };
+    const receipt = { ...record(state), executed: Boolean(options.execute && result.state !== 'idle' && result.executed === true), selectedIssue: result.selectedIssue || null, head: publication?.head || null, prNumber: publication?.prNumber || null, prUrl: publication?.prUrl || null };
     writeStatus(receipt);
     return receipt;
   } catch (error) {
@@ -54,7 +54,7 @@ export async function runReadyJob(options, { run = runCommand, cycle = runCycle,
   // Preserve scheduler order. runCycle rechecks acceptance, current eligibility,
   // credentials, capacity and immutable assignment before any targeted dispatch.
   const outcome = await cycle({ ...options, issue });
-  return { state: options.execute ? 'cycle-returned' : 'preview', repository: options.repository, selectedIssue: issue, executed: Boolean(options.execute), outcome };
+  return { state: options.execute ? 'cycle-returned' : 'preview', repository: options.repository, selectedIssue: issue, executed: Boolean(options.execute && outcome.executed === true), outcome };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
