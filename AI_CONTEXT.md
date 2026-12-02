@@ -1,5 +1,9 @@
 # AI Assistant Context for the DTFSeeds Workspace
 
+## Resume project work
+
+Read [START_HERE.md](START_HERE.md) for the request → canonical repository → issue/job → tested PR → production gateway → verified website connection. Run `node scripts/project-context.mjs <project-id-or-alias> --format=markdown` to resolve locations and continuation requirements. Keep acceptance criteria, issue/PR links, exact head, evidence, blockers and the next action in the existing durable work record so another chat can resume it.
+
 ## Standing unrestricted development policy
 
 For all DTFSeeds website, application, game, tool, course, educational-content, UI/UX, data, and deployment work, repository history and older architecture documents are context rather than artificial blockers.
