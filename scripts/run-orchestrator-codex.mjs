@@ -55,6 +55,15 @@ export function validateCandidate(packet, job, options, { remote, branch, status
   if (Number(job.attempt || 0) >= max) throw new Error('Job attempt limit reached; use configured reconciliation/quarantine policy')
 }
 
+// Desktop request pipes/session identities belong to the parent invocation.
+// Inheriting them makes a standalone CLI request an unavailable app runtime.
+// Keep the user's auth/config home and ordinary tool/credential environment.
+export function standaloneWorkerEnvironment(environment, repository) {
+  return { ...Object.fromEntries(Object.entries(environment).filter(([key]) =>
+    !/^CODEX_/i.test(key) || ['CODEX_HOME', 'CODEX_API_KEY'].includes(key.toUpperCase()))),
+    GITHUB_REPOSITORY: repository }
+}
+
 export function buildPrompt(packet) {
   return [
     'Execute this one existing DTF orchestrator job in the assigned checkout.',
@@ -80,6 +89,18 @@ export function validateClaim(previousPacket, previousJob, claimed, options) {
 }
 
 // No shell interpolation. Logs stay in Git metadata, outside tracked source.
+export function terminateWindowsChild(child, spawnProcess = spawn) {
+  let fallbackUsed = false
+  const fallback = () => {
+    if (fallbackUsed) return
+    fallbackUsed = true
+    try { child.kill('SIGKILL') } catch {}
+  }
+  const killer = spawnProcess('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
+  killer.on('error', fallback)
+  killer.on('exit', code => { if (code !== 0) fallback() })
+}
+
 export function runCommand(file, args, { cwd = root, env = process.env, input, signal, stdoutPath, stderrPath, timeoutMs = 60_000, windowsVerbatimArguments = false } = {}) {
   return new Promise((resolve, reject) => {
     let stdout = '', stderr = '', stopReason = null, settled = false, forceTimer
@@ -89,8 +110,7 @@ export function runCommand(file, args, { cwd = root, env = process.env, input, s
     function killTree(force = false) {
       if (!child.pid) return
       if (process.platform === 'win32') {
-        const killer = spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' })
-        killer.on('error', () => child.kill())
+        terminateWindowsChild(child)
       } else {
         try { process.kill(-child.pid, force ? 'SIGKILL' : 'SIGTERM') } catch {}
       }
@@ -183,7 +203,7 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   try {
     if (heartbeatFailure) throw heartbeatFailure
     childResult = await run('codex', ['exec', '--cd', options.checkout, '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '--json', '--output-last-message', path.join(evidenceDir, 'final.md'), '-'], {
-      cwd: options.checkout, env: { ...process.env, GITHUB_REPOSITORY: packet.repository }, input: buildPrompt(packet), signal: abort.signal,
+      cwd: options.checkout, env: standaloneWorkerEnvironment(process.env, packet.repository), input: buildPrompt(packet), signal: abort.signal,
       stdoutPath: path.join(evidenceDir, 'events.jsonl'), stderrPath: path.join(evidenceDir, 'stderr.log'), timeoutMs: options.timeoutMinutes * 60_000,
     })
   } catch (error) { runFailure = error }

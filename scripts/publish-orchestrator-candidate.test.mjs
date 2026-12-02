@@ -76,6 +76,11 @@ test('one candidate is scoped, committed, tested, pushed and attached to the exi
   assert.ok(testIndex > f.calls.findIndex(call => call.file === 'git' && call.args[0] === 'commit'))
   assert.ok(testIndex < f.calls.findIndex(call => call.file === 'git' && call.args[0] === 'push'))
   assert.equal(f.job.state, 'VERIFYING')
+  const handoff = f.calls.find(call => call.args[1] === 'handoff')
+  assert.ok(handoff.args.includes(`--head-sha=${f.candidate}`))
+  assert.match(handoff.args.find(arg => arg.startsWith('--completed=')), /verification passed.*pull request published/)
+  assert.match(handoff.args.find(arg => arg.startsWith('--remaining=')), /Independent exact-head CI/)
+  assert.ok(f.calls.indexOf(handoff) < f.calls.findIndex(call => call.args[1] === 'result'))
 })
 test('an existing job PR is reused without overwriting its human description', async () => {
   const f = fixture({ existingPr: true })
