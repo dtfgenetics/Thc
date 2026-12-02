@@ -46,3 +46,8 @@ assert.ok(forcedObserver.broadChecks.includes('verify:project-os'));
 const isolation=run('.github/workflows/parallel-project-safety.yml');
 assert.equal(isolation.fullValidation,false);
 assert.ok(isolation.checks.includes('verify:project-os-core'));
+
+const labelsPreflight=run('scripts/orchestrator/labels.mjs,scripts/orchestrator-labels.test.mjs');
+assert.ok(labelsPreflight.affectedDomains.some(domain=>domain.id==='portfolio-continuity'));
+assert.ok(labelsPreflight.checks.includes('verify:project-os-core'));
+assert.ok(labelsPreflight.nodeChecks.some(args=>args.includes('scripts/test-worker-orchestrator.mjs')));
