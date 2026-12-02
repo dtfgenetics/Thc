@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const exec = promisify(execFile);
-export async function github(args, { run = exec, sleep = delay } = {}) {
+export async function github(args, { run = exec, sleep = delay, executable = 'gh' } = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
-      const { stdout } = await run('gh', args, { encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024 });
+      const { stdout } = await run(executable, args, { encoding: 'utf8', timeout: 180000, maxBuffer: 64 * 1024 * 1024 });
       return JSON.parse(stdout);
     } catch (error) {
       const detail = `${error.message || ''} ${error.stderr || ''}`;
@@ -72,17 +72,23 @@ export function renderSummary(snapshot) {
 }
 async function main() {
   const options = Object.fromEntries(process.argv.slice(2).map(arg => {
-    const match = arg.match(/^--(owner|visibility|output)=(.+)$/);
+    const match = arg.match(/^--(owner|visibility|output|gh-executable)=(.+)$/);
     if (!match) throw new Error(`Unknown argument ${arg}`);
     return [match[1], match[2]];
   }));
-  const snapshot = await collectPortfolio({ owner: options.owner || 'dtfgenetics', visibility: options.visibility || 'all' });
-  if (options.output) {
-    const output = path.resolve(options.output);
-    fs.mkdirSync(path.dirname(output), { recursive: true });
+  const output = options.output ? path.resolve(options.output) : null;
+  if (output) fs.mkdirSync(path.dirname(output), { recursive: true });
+  const status = (state, error = null) => { if (output) fs.writeFileSync(output + '.status.json', JSON.stringify({ state, at: new Date().toISOString(), error }, null, 2) + '\n'); };
+  status('running');
+  let snapshot;
+  try {
+    snapshot = await collectPortfolio({ owner: options.owner || 'dtfgenetics', visibility: options.visibility || 'all', request: args => github(args, { executable: options['gh-executable'] || 'gh' }) });
+  } catch (error) { status('failed', error.message); throw error; }
+  if (output) {
     fs.writeFileSync(output, JSON.stringify(snapshot, null, 2) + '\n');
     fs.writeFileSync(output + '.md', renderSummary(snapshot));
   }
+  status(summarize(snapshot).coverageGaps ? 'partial' : 'complete');
   console.log(JSON.stringify(summarize(snapshot), null, 2));
   if (summarize(snapshot).coverageGaps) process.exitCode = 2;
 }

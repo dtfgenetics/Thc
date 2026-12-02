@@ -21,14 +21,14 @@ if (-not (Test-Path -LiteralPath $NodeExecutable -PathType Leaf) -or -not (Test-
 
 if ($Install) {
     $parsedTime = [datetime]::ParseExact($At, 'HH:mm', [Globalization.CultureInfo]::InvariantCulture)
-    $modernShell = Get-Command pwsh.exe -ErrorAction SilentlyContinue
-    $powershellPath = if ($modernShell) { $modernShell.Source } else { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' }
-    $arguments = '-NoProfile -NonInteractive -WindowStyle Hidden -File "{0}" -OutputDirectory "{1}" -NodeExecutable "{2}" -GhExecutable "{3}"' -f $scriptPath, $outputRoot, $NodeExecutable, $GhExecutable
+    $collectorPath = Join-Path $PSScriptRoot 'collect-portfolio-backlog.mjs'
+    $snapshotPath = Join-Path $outputRoot 'portfolio.json'
+    $arguments = '"{0}" --owner=dtfgenetics "--output={1}" "--gh-executable={2}"' -f $collectorPath, $snapshotPath, $GhExecutable
     $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
-    if ($existing -and ($existing.Actions.Count -ne 1 -or $existing.Actions[0].Arguments -notlike ('*"' + $scriptPath + '"*'))) {
+    if ($existing -and ($existing.Actions.Count -ne 1 -or ($existing.Actions[0].Arguments -notlike ('*"' + $scriptPath + '"*') -and $existing.Actions[0].Arguments -notlike ('*"' + $collectorPath + '"*')))) {
         throw 'A different task already uses this name; it was preserved.'
     }
-    $action = New-ScheduledTaskAction -Execute $powershellPath -Argument $arguments -WorkingDirectory $controlRoot
+    $action = New-ScheduledTaskAction -Execute $NodeExecutable -Argument $arguments -WorkingDirectory $controlRoot
     $trigger = New-ScheduledTaskTrigger -Daily -At $parsedTime
     $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
     $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
