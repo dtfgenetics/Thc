@@ -4,6 +4,10 @@ This repository is the primary monorepo for DTF Genetics browser games, shared g
 
 Production target: **https://dtfseeds.com**
 
+## Start or continue with ChatGPT and Codex
+
+Read [START_HERE.md](START_HERE.md) first. It connects games, education, tools and website work to their canonical repositories, goals, current jobs and release paths. Generate a [project context packet](docs/PROJECT_CONTEXT.md), read the original live issue/PR and its handoff, and resume the recorded branch before starting another implementation. Keep goals and progress in repository records so the next chat can continue without relying on conversation memory.
+
 Mandatory product-wide quality guidance: `docs/PRODUCTION_STANDARDS.md`. Production-facing work is not complete until the relevant standards and deterministic verification gates pass. Implementation conventions live in `docs/SHARED_UI_IMPLEMENTATION_GUIDE.md`.
 
 ## THC educational community
