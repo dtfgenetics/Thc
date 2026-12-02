@@ -150,7 +150,7 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     if (packet.repository !== assignment.repository || packet.branch.name !== assignment.branch) throw new Error('Provisioned assignment changed; preserve its branch and reconcile before preparing a checkout')
     if (!checkoutExists) {
       // Existing directories are never deleted, reset or repurposed on a retry.
-      await checked('gh', ['repo', 'clone', packet.repository, checkout, '--', '--no-checkout', '--filter=blob:none'])
+      await checked('gh', ['repo', 'clone', packet.repository, checkout, '--', '--no-checkout', '--filter=blob:none', '--single-branch', '--branch', packet.branch.base])
       await git(['fetch', '--no-tags', 'origin', `refs/heads/${packet.branch.name}`])
       await git(['checkout', '-b', packet.branch.name, 'FETCH_HEAD'])
       checkoutExists = true

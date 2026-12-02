@@ -17,6 +17,8 @@ on:
       - 'scripts/orchestrator.mjs'
       - 'scripts/orchestrator/dispatch-selection.mjs'
       - 'scripts/orchestrator/core.mjs'
+      - 'scripts/orchestrator/github-issues.mjs'
+      - 'scripts/orchestrator-github-issues.test.mjs'
       - 'scripts/orchestrator-claim-scope.test.mjs'
       - 'scripts/test-worker-orchestrator.mjs'
       - 'scripts/prepare-orchestrator-intake*'
@@ -41,6 +43,8 @@ on:
       - 'scripts/orchestrator.mjs'
       - 'scripts/orchestrator/dispatch-selection.mjs'
       - 'scripts/orchestrator/core.mjs'
+      - 'scripts/orchestrator/github-issues.mjs'
+      - 'scripts/orchestrator-github-issues.test.mjs'
       - 'scripts/orchestrator-claim-scope.test.mjs'
       - 'scripts/test-worker-orchestrator.mjs'
       - 'scripts/prepare-orchestrator-intake*'
@@ -72,7 +76,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify context, backlog, intake and executor boundaries
-        run: node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs scripts/run-orchestrator-cycle.test.mjs scripts/publish-orchestrator-candidate.test.mjs scripts/run-ready-orchestrator-job.test.mjs scripts/orchestrator-claim-scope.test.mjs
+        run: node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs scripts/run-orchestrator-cycle.test.mjs scripts/publish-orchestrator-candidate.test.mjs scripts/run-ready-orchestrator-job.test.mjs scripts/orchestrator-claim-scope.test.mjs scripts/orchestrator-github-issues.test.mjs
       - name: Resolve real project connections
         run: |
           node scripts/project-context.mjs tools

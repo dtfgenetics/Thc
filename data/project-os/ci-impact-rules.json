@@ -35,6 +35,8 @@
         "scripts/run-ready-orchestrator-job.mjs",
         "scripts/run-ready-orchestrator-job.test.mjs",
         "scripts/orchestrator/core.mjs",
+        "scripts/orchestrator/github-issues.mjs",
+        "scripts/orchestrator-github-issues.test.mjs",
         "scripts/orchestrator-claim-scope.test.mjs",
         "docs/GITHUB_WORKER_ORCHESTRATOR.md",
         "scripts/install-orchestrator-worker.ps1"
@@ -52,7 +54,8 @@
           "scripts/run-orchestrator-cycle.test.mjs",
           "scripts/publish-orchestrator-candidate.test.mjs",
           "scripts/run-ready-orchestrator-job.test.mjs",
-          "scripts/orchestrator-claim-scope.test.mjs"
+          "scripts/orchestrator-claim-scope.test.mjs",
+          "scripts/orchestrator-github-issues.test.mjs"
         ],
         [
           "scripts/test-worker-orchestrator.mjs"

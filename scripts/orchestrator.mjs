@@ -6,6 +6,7 @@ import { createLease, heartbeatLease, isLeaseExpired } from './orchestrator/leas
 import { newJob, transitionJob } from './orchestrator/state.mjs'
 import { buildOperatorStatus } from './orchestrator/operator-status.mjs'
 import { selectDispatchClaims } from './orchestrator/dispatch-selection.mjs'
+import { openIssuesWithLabel } from './orchestrator/github-issues.mjs'
 
 const MARKER_RE = /<!-- worker-orchestrator:(\{.*?\}) -->/s
 
@@ -39,11 +40,7 @@ function repoFromEnvOrGh() {
 }
 
 function listReadyIssues(repo, config) {
-  return json([
-    'api', '--method', 'GET', '--paginate', `repos/${repo}/issues`,
-    '-f', 'state=open', '-f', `labels=${config.labels.ready}`, '-f', 'per_page=100',
-    '--jq', '[.[] | select(.pull_request == null)]'
-  ], [])
+  return openIssuesWithLabel(repo, config.labels.ready, capture)
 }
 
 function resolveSatisfiedDependencies(repo, readyIssues, config) {
@@ -95,11 +92,7 @@ function editIssueBody(repo, issue, payload) {
 }
 
 function listActiveClaims(repo, config) {
-  const issues = json([
-    'api', '--method', 'GET', '--paginate', `repos/${repo}/issues`,
-    '-f', 'state=open', '-f', `labels=${config.labels.claimed}`, '-f', 'per_page=100',
-    '--jq', '[.[] | select(.pull_request == null)]'
-  ], [])
+  const issues = openIssuesWithLabel(repo, config.labels.claimed, capture)
   return issues.map((issue) => {
     const payload = parseMarker(issue)
     if (!payload) return { issueNumber: issue.number, project: 'general', active: true, malformed: true }
