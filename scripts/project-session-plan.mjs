@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { resolveProject } from './project-context.mjs';
 
 const raw=String(process.argv[2]||'').trim().toLowerCase();
 if(!raw){
@@ -11,6 +12,37 @@ const projects=JSON.parse(fs.readFileSync('data/project-registry.json','utf8'));
 const externalContracts=JSON.parse(fs.readFileSync('data/external-agent-contract-registry.json','utf8'));
 const contractByRepo=new Map((externalContracts.repositories||[]).map(entry=>[entry.repo,entry]));
 const readiness=(repo)=>repo===externalContracts.controlRepository?{mode:'local',path:null}:contractByRepo.has(repo)?{mode:contractByRepo.get(repo).mode,path:contractByRepo.get(repo).path||externalContracts.contractPath||'dtf-agent-contract.json'}:{mode:'undeclared',path:null};
+const games=JSON.parse(fs.readFileSync('data/game-registry-v2.json','utf8'));
+let resolved;
+try {
+  resolved=resolveProject(raw,execution,projects,games);
+} catch(error) {
+  console.error(error.message);
+  process.exit(1);
+}
+// Share V2 identity/location resolution with the context packet, including
+// aliases that overlap older project records. Keep non-game planner output intact.
+if((games.games||[]).some(game=>game.id===resolved.id)){
+  const agent=readiness(resolved.canonicalRepo);
+  console.log(JSON.stringify({
+    ok:true,
+    project:resolved.id,
+    canonicalRepo:resolved.canonicalRepo,
+    agentExecutionMode:agent.mode,
+    agentContractPath:agent.path,
+    branchPattern:'work/'+resolved.id+'/<task>/<session-id>',
+    sourcePaths:resolved.sourcePaths,
+    sourceOfTruth:resolved.source_of_truth_doc||null,
+    status:resolved.status,
+    repoRole:resolved.repo_role,
+    validationCommand:resolved.validationCommand,
+    focusedValidationCommand:resolved.focusedValidationCommand||null,
+    buildCommand:resolved.buildCommand||null,
+    integration:resolved.integration,
+    notes:resolved.notes
+  },null,2));
+  process.exit(0);
+}
 const direct=(execution.projects||[]).find(p=>p.id===raw||(p.aliases||[]).includes(raw));
 if(direct){
   const agent=readiness(direct.canonicalRepo);
