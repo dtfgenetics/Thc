@@ -69,7 +69,7 @@ export const SITEWIDE_VISUAL_REPAIR_STYLE_TAG = String.raw`<style id="dtf-sitewi
 .v3 :where(.section,.hero),.dtf-page :where(.dtf-section,.dtf-hero){position:relative}
 .v3 .section+.section,.dtf-page .dtf-section+.dtf-section{border-top:1px solid rgba(16,43,26,.08)}
 .v3 .heading h2,.dtf-page .dtf-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{
-  max-width:15ch;letter-spacing:-.045em!important;line-height:.98!important
+  max-width:24ch;letter-spacing:-.035em!important;line-height:var(--dtf-ux-heading-leading,1.12)!important
 }
 .v3 .heading>p,.dtf-page .dtf-heading>p,.game-hub-page .section-heading>p,body:has(.tool-chooser) .section-heading>p{
   color:var(--dtf-polish-muted)!important;line-height:1.7!important
@@ -81,10 +81,10 @@ export const SITEWIDE_VISUAL_REPAIR_STYLE_TAG = String.raw`<style id="dtf-sitewi
 }
 .v3 .hero-grid:after,.dtf-page .dtf-hero-grid:after,.game-hub-page .hero-grid:after,body:has(.tool-chooser) .hero-grid:after{
   content:"";position:absolute;z-index:-1;inset:auto -4% -14% 44%;height:48%;pointer-events:none;
-  background:radial-gradient(circle,rgba(214,183,92,.13),rgba(33,108,61,.04) 44%,transparent 72%);filter:blur(18px)
+  background:radial-gradient(circle,rgba(214,183,92,.13),rgba(33,108,61,.04) 44%,transparent 72%)
 }
 .v3 .hero h1,.dtf-page .dtf-hero h1,.game-hub-page .hero h1,body:has(.tool-chooser) .hero h1{
-  text-wrap:balance;letter-spacing:-.052em!important
+  text-wrap:balance;letter-spacing:-.035em!important
 }
 .v3 .lede,.dtf-page .dtf-lede,.game-hub-page .hero p,body:has(.tool-chooser) .hero p{
   color:var(--dtf-polish-muted);max-width:66ch;line-height:1.72
@@ -116,8 +116,8 @@ body:has(.tool-chooser) .tool-feature:before{
 /* Home: keep three primary jobs and current releases visually dominant. */
 .v3[data-dtf-layout="home-v3"] .feature-grid{gap:clamp(18px,2.4vw,28px)!important}
 .v3[data-dtf-layout="home-v3"] .feature{min-height:0!important}
-.v3[data-dtf-layout="home-v3"] .feature-copy{display:flex;flex-direction:column;min-height:280px}
-.v3[data-dtf-layout="home-v3"] .feature-copy .v3-text-link{margin-top:auto;padding-top:22px}
+.v3[data-dtf-layout="home-v3"] .feature-copy{display:flex;flex-direction:column;min-height:0}
+.v3[data-dtf-layout="home-v3"] .feature-copy .v3-text-link{margin-top:auto;padding-top:14px}
 .v3[data-dtf-layout="home-v3"] .release-grid{align-items:stretch}
 .v3[data-dtf-layout="home-v3"] .release{display:flex;flex-direction:column;height:100%}
 .v3[data-dtf-layout="home-v3"] .release-copy{display:flex;flex:1;flex-direction:column}
@@ -126,7 +126,7 @@ body:has(.tool-chooser) .tool-feature:before{
 /* Learn root: preserve the four entry goals and learning map; deeper libraries collapse cleanly. */
 .v3[data-dtf-layout="learn-v3"] .path-grid{align-items:stretch}
 .v3[data-dtf-layout="learn-v3"] .path{display:flex;flex-direction:column}
-.v3[data-dtf-layout="learn-v3"] .path .v3-text-link{margin-top:auto;padding-top:18px}
+.v3[data-dtf-layout="learn-v3"] .path .v3-text-link{margin-top:auto;padding-top:12px}
 .v3[data-dtf-layout="learn-v3"] .all-subjects{max-width:1120px}
 .v3[data-dtf-layout="learn-v3"] .subject-mini{position:relative;padding-right:22px!important}
 .v3[data-dtf-layout="learn-v3"] .subject-mini:after{
@@ -173,7 +173,7 @@ body:has(.tool-chooser) .tool-feature:before{
 @media(max-width:900px){
   .v3[data-dtf-topic] .topic-hero{gap:28px!important}
   .v3[data-dtf-topic] .lesson-grid{grid-template-columns:1fr!important}
-  .v3 .heading h2,.dtf-page .dtf-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{max-width:19ch}
+  .v3 .heading h2,.dtf-page .dtf-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{max-width:100%}
 }
 @media(max-width:700px){
   .dtf-visual-placeholder{min-height:170px;padding:22px}
