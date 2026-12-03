@@ -63,8 +63,14 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import os, pathlib
+          import ast, os, pathlib, re
           text=(pathlib.Path(os.environ['RUNNER_TEMP'])/'dtf-suite-v2.mjs').read_text()
+          live_checks=re.search(r"const liveChecks = (\[[\s\S]*?\]);", text)
+          assert live_checks, 'generated route checks missing'
+          routes=ast.literal_eval(live_checks.group(1))
+          tools_markers=[marker for route, marker in routes if route == '/tools/']
+          tools_page=pathlib.Path('site/public-route-patch/tools/index.html').read_text()
+          tools_search='id="toolSearch"'
           endpoints=['/state/(?P<id>[a-f0-9]{24})','/init','/chunk','/commit','/rollback','/abort','/finalize']
           namespace='dtf-suite/v2-${deploymentId}'
           checks={
@@ -101,7 +107,7 @@ jobs:
             'blog static forbidden': "strpos($name, 'blog/')" in text,
             'app-only WordPress ownership boundary': 'Home and Learn are WordPress-owned and are verified independently after this app-only transaction.' in text,
             'current games marker': 'Pick what is playable. See what is coming next.' in text,
-            'current tools marker': 'Grow with records. Diagnose with evidence.' in text,
+            'Tools route verifies the canonical search control': tools_markers == [tools_search] and tools_page.count(tools_search) == 1,
             'durable projects marker': 'DTF Projects' in text,
             'Protect the Plants route': "['/games/protect-the-plants/', 'Protect the Plants']" in text,
             'Protect the Plants API gate': '/games/protect-the-plants/api.php?action=active' in text,
