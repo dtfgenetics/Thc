@@ -24,11 +24,13 @@
   "coreScience": [
     "DNA is organized into chromosomes, but only part of the sequence consists of protein-coding genes. Promoters, other regulatory regions, transposable elements, repeated sequences, and noncoding RNAs also influence genome function. A gene is therefore not a detachable instruction for an entire named trait; it operates within a genomic, developmental, and environmental network.",
     "A diploid cannabis plant usually carries two homologous copies of each autosome, one inherited through each gamete, plus a pair of sex chromosomes in commonly studied dioecious material. The two copies at a locus may carry the same allele or different alleles. Sequence differences range from single-nucleotide variants to insertions, deletions, copy-number differences, inversions, and larger rearrangements.",
-    "Genotype assays observe selected sequence features. They can confirm a match to a reference sample or detect an allele, but they do not directly measure vigor, aroma, potency, flowering time, disease status, or crop quality. Those outcomes require correctly defined phenotypes and, often, replicated trials."
+    "Genotype assays observe selected sequence features. They can confirm a match to a reference sample or detect an allele, but they do not directly measure vigor, aroma, potency, flowering time, disease status, or crop quality. Those outcomes require correctly defined phenotypes and, often, replicated trials.",
+    "Homologous chromosomes carry corresponding loci, although their sequences need not be identical. During meiosis, segregation separates homologues and recombination can exchange segments between them. Consequently, offspring can inherit combinations of alleles different from those observed in either parent. Linked loci do not necessarily segregate independently."
   ],
   "cultivationRelevance": [
     "Identity control starts with an unambiguous plant or lot ID connected to the sampled tissue, source, propagation history, and assay. A leaf tube without chain of custody cannot validate the plant later sold under the same name.",
-    "Breeding decisions improve when markers are treated as evidence about inheritance rather than as marketing labels. A favorable allele can be ineffective in a different genetic background or environment."
+    "Breeding decisions improve when markers are treated as evidence about inheritance rather than as marketing labels. A favorable allele can be ineffective in a different genetic background or environment.",
+    "When comparing named accessions, distinguish a genetic identity match at the assayed markers from a claim that all genomic regions or observable traits are identical. Record the scope of that comparison."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Decision",
       "requirement": "Question asked, comparison set, acceptance rule, uncertainty, and reviewer."
+    },
+    {
+      "field": "Assay reproducibility",
+      "requirement": "Record technical replicate agreement, failed control results, sample exclusions and the reason for any repeat analysis. Preserve the original calls alongside revised interpretations."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Two allele copies are always identical: Diploid individuals can be homozygous or heterozygous at each locus."
   ],
   "evidenceLimits": [
-    "Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits."
+    "Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits.",
+    "A marker association established in one population may not transfer to unrelated germplasm; independent validation is required before generalizing its predictive value."
   ],
   "crossLinks": "THC-ENC-002-005, THC-ENC-142-160, THC-ENC-181-200, and THC-GROW-030.",
   "sourceNotes": [
