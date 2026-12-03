@@ -24,7 +24,8 @@
     "Dimensional analysis is a practical error control. Units should cancel through a calculation, leaving the expected result. Equations should preserve unrounded input values, while reported digits should reflect measurement resolution and uncertainty. Spreadsheets need locked unit columns, validation rules, and explicit conversions rather than mixed units hidden inside formulas. A unit conversion can be mathematically correct while the conclusion remains biologically wrong if sample identity, time, or basis changed."
   ],
   "cultivationRelevance": [
-    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context."
+    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context.",
+    "For a field monitoring program, distinguish a recorded sensor output from a calculated indicator. A conductivity reading and a derived dissolved-solids estimate should occupy separate fields, even when displayed by the same instrument. When comparing measurements across facilities, check the quantity definition and conversion convention before calculating a difference. Preserve the original data alongside the normalized value so that a revised conversion convention can be applied without losing the measurement history."
   ],
   "measureAndRecord": [
     "Record the quantity name, original value, unit symbol, prefix, sample or system basis, wet or dry state, and numerator/denominator definition before any conversion. Preserve the unconverted source value so later reviewers can reconstruct the calculation.",
