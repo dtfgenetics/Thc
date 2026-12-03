@@ -17,8 +17,9 @@ on:
           - harvestOutdoor
   push:
     branches: [main]
-    # Read-only database auditing must not replay the production backlog.
+    # Read-only database auditing and gateway-only repairs must not replay the production backlog.
     paths-ignore:
+      - '.github/workflows/dtfseeds-production-gateway.yml'
       - '.github/workflows/hostinger-db-storage-audit.yml'
       - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
       - 'docs/operations/hostinger-db-audit-recipient.pem'
@@ -177,12 +178,8 @@ jobs:
               bash scripts/run-workflow-and-wait.sh deploy-thc-learning-center-expansion-v1.yml
             fi
           }
-          for attempt in 1 2 3; do
-            if run_lane; then exit 0; fi
-            [[ "$attempt" -eq 3 ]] && exit 1
-            sleep $((attempt * 12))
-            NORMAL_PUSH=false
-          done
+          # A failed child may have partially written WordPress; never replay the lane automatically.
+          run_lane
 
       - name: Recheck freshness before Harvest and Outdoor publication
         id: freshness_after_education
@@ -217,12 +214,8 @@ jobs:
               bash scripts/run-workflow-and-wait.sh wordpress-harvest-outdoor-v6-production.yml
             fi
           }
-          for attempt in 1 2 3; do
-            if run_lane; then exit 0; fi
-            [[ "$attempt" -eq 3 ]] && exit 1
-            sleep $((attempt * 12))
-            NORMAL_PUSH=false
-          done
+          # A failed child may have partially written WordPress; never replay the lane automatically.
+          run_lane
 
       - name: Recheck freshness before Public Suite publication
         id: freshness_after_harvest_outdoor
