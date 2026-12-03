@@ -76,6 +76,16 @@ workflow = (ROOT / ".github/workflows/deploy-public-suite-wordpress-v2.yml").rea
 if workflow.splitlines().count(f"            {chlorosis}") != 1 or workflow.splitlines().count(f"                  '{chlorosis}',") != 1:
     raise SystemExit("Atlas chlorosis illustration missing from archive and deployment verification")
 
+atlas_step = workflow.split("      - name: Verify Atlas live routes", 1)[1].split("\n      - name:", 1)[0]
+for required_check in (
+    f"asset_path='{chlorosis}'",
+    "/atlas/leaf-module/chlorosis/",
+    r"image/svg\+xml",
+    'cmp "site/public-route-patch/$asset_path" "$live_svg"',
+):
+    if required_check not in atlas_step:
+        raise SystemExit(f"Atlas live verification omits {required_check}")
+
 referenced_assets: set[str] = set()
 for suffix in ("*.html", "*.js", "*.mjs"):
     for source in PUBLIC_ROOT.rglob(suffix):
