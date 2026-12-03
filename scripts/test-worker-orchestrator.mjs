@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { buildClaim, dependenciesSatisfied, dependencyBlockers, dependencyIssueNumber, isReady, planClaims, planMetadataFromIssue, resourceSetsOverlap, validateConfig } from './orchestrator/core.mjs'
 import { newJob, transitionJob, canTransition } from './orchestrator/state.mjs'
 import { createLease, heartbeatLease, isLeaseExpired, recoveryDisposition } from './orchestrator/leases.mjs'
-import { classifyReconciliation, reconciliationNeedsMutation } from './orchestrator/reconcile.mjs'
+import { classifyReconciliation, reconciliationNeedsMutation, inspectSetupRecovery } from './orchestrator/reconcile.mjs'
 import { exactHeadMatches, inspectAllowedPaths, inspectCheckRollup, isPathAllowed, normalizeCheck } from './orchestrator/verification.mjs'
 import { classifyJobHealth, findDuplicateActiveResourceClaims, findOrphanManagedBranches, findOrphanManagedPrs, parseManagedBranch } from './orchestrator/audit.mjs'
 import { buildExecutionPacket, buildHandoffPacket, claimExecutor, executorHandoff, executorResult, heartbeatExecutor, renderHandoffMarkdown } from './orchestrator/executor.mjs'
@@ -645,3 +645,14 @@ assert.doesNotThrow(() => assertUnchangedInspection(priorInspection, structuredC
 assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,issue:{...priorInspection.issue,body:'new owner'}}), /ownership/)
 assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,branch:{exists:true,sha:'b'.repeat(40)}}), /Remote evidence/)
 assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,openPr:{number:42}}), /Remote evidence/)
+
+const setupJob = newJob({jobId:'issue-99',issueId:99,title:'Recover setup',state:'LEASED',repository:'dtfgenetics/Thc',project:'platform',workerKind:'code',branch:'work/platform/setup-i99',baseSha:'c'.repeat(40),resourceSet:['platform.repo-control'],allowedPaths:['scripts/'],verificationProfile:'repo-control',acceptanceCriteria:['Regression fixed'],lease:{leaseId:'old',workerId:'worker',expiresAt:'2026-12-01T00:00:00Z'},history:[{from:'READY',to:'LEASED',event:'dispatch'}]})
+const setupEvidence = {job:setupJob,assignment:structuredClone(setupJob),remoteHead:setupJob.baseSha,pullRequests:[],ownerStopped:true,resourcesAvailable:true,now:'2026-12-02T00:00:00Z'}
+assert.deepEqual(inspectSetupRecovery(setupEvidence),{ok:true,reasons:[]})
+for (const patch of [{ownerStopped:false},{resourcesAvailable:undefined},{remoteHead:'d'.repeat(40)},{pullRequests:null},{pullRequests:[{number:7,state:'CLOSED'}]},{assignment:{...setupJob,allowedPaths:['other/']}},{now:'2026-11-30T00:00:00Z'}]) assert.equal(inspectSetupRecovery({...setupEvidence,...patch}).ok,false)
+for (const patch of [{executor:{}},{prNumber:9},{expectedHeadSha:setupJob.baseSha},{attempt:3},{history:[]},{productionImpact:true},{branchProvisioned:false},{allowedPaths:[]},{lease:null}]) {
+  const changed={...setupJob,...patch}
+  assert.equal(inspectSetupRecovery({...setupEvidence,job:changed,assignment:structuredClone(changed)}).ok,false)
+}
+assert.equal(setupJob.attempt,0)
+assert.equal(setupJob.state,'LEASED')
