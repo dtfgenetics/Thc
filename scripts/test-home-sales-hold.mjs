@@ -14,7 +14,7 @@ assert.equal(geneticsLinks.length, 3, 'All three strain-card CTAs must lead to i
 console.log('Homepage sales-hold contract passed: no purchasing CTAs, three genetics links, visible hold notice.');
 
 const publisher = readFileSync(resolve('scripts/rebuild-wordpress-learning-experience-v3.mjs'), 'utf8');
-const routes = ['/seeds/', '/learn/', '/tools/', '/courses/', '/learn/atlas/', '/games/'];
+const routes = ['/seeds/', '/learn/', '/tools/', '/courses/', '/atlas/', '/games/'];
 for (const source of [html, publisher]) {
   const start = source.indexOf('data-dtf-home-discovery="six"');
   assert.ok(start >= 0, 'Homepage discovery marker must exist');
