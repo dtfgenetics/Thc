@@ -7,14 +7,16 @@ import { createHash, randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { executeJob, repositoryFromRemote, runCommand } from './run-orchestrator-codex.mjs'
 import { selectDispatchClaims } from './orchestrator/dispatch-selection.mjs'
+import { assertSetupOnly, setupIssueDigest, setupAssignmentDigest, assertEmptySetupCheckout } from './orchestrator/setup-recovery.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MARKER = /<!-- worker-orchestrator:(\{.*?\}) -->/s
 const PLAN = /<!-- worker-plan:(\{.*?\}) -->/s
+const directoryIdentity = directory => process.platform === 'win32' ? path.resolve(directory).toLowerCase() : path.resolve(directory)
 
 export function parseCycleOptions(argv) {
   const values = {}, flags = new Set(['execute', 'resume', 'help'])
-  const names = new Set([...flags, 'issue', 'repo', 'work-root', 'timeout-minutes'])
+  const names = new Set([...flags, 'issue', 'repo', 'work-root', 'timeout-minutes', 'setup-checkout'])
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith('--')) throw new Error(`Unexpected argument: ${argv[i]}`)
     const [name, ...parts] = argv[i].slice(2).split('=')
@@ -27,7 +29,8 @@ export function parseCycleOptions(argv) {
   if (!Number.isSafeInteger(issue) || issue < 1) throw new Error('--issue must be a positive integer; automatic global dispatch is not supported')
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('--repo must be owner/name')
   if (!Number.isFinite(timeoutMinutes) || timeoutMinutes < 3 || timeoutMinutes > 180) throw new Error('--timeout-minutes must be between 3 and 180 so execution and publication both have a budget')
-  return { issue, repository, timeoutMinutes, execute: Boolean(values.execute), resume: Boolean(values.resume), workRoot: path.resolve(values['work-root'] || path.join(os.homedir(), '.codex', 'orchestrator-worktrees')) }
+  if (values['setup-checkout'] && !values.resume) throw new Error('--setup-checkout requires explicit --resume and an inspected isolated checkout')
+  return { issue, repository, timeoutMinutes, execute: Boolean(values.execute), resume: Boolean(values.resume), setupCheckout: values['setup-checkout'] ? path.resolve(values['setup-checkout']) : null, workRoot: path.resolve(values['work-root'] || path.join(os.homedir(), '.codex', 'orchestrator-worktrees')) }
 }
 
 function marker(body, expression) {
@@ -40,6 +43,13 @@ export function inspectCycleIssue(issue, config, resume = false, now = Date.now(
   if (issue.pull_request || issue.state !== 'open') throw new Error('Cycle requires an existing open control issue, not a pull request')
   const job = marker(issue.body, MARKER), plan = marker(issue.body, PLAN)
   const labels = new Set((issue.labels || []).map(label => typeof label === 'string' ? label : label.name))
+  if (job && ((job.state === 'READY' && job.branch) || (job.state === 'LEASED' && job.lease && Date.parse(job.lease.expiresAt) <= now))) {
+    if (job.state === 'LEASED' && !resume) throw new Error('Expired setup requires explicit --resume; preserve the assigned branch')
+    if (!plan?.acceptanceCriteria?.length || !plan?.resourceSet?.length || !plan?.verificationProfile) throw new Error('Setup recovery needs its original accepted plan')
+    if (job.state === 'READY' && !labels.has(config.labels.ready)) throw new Error('READY setup is missing its ready lifecycle label')
+    assertSetupOnly(job, { now: new Date(now), limit: Math.min(job.maxAttempts || 3, config.lease?.maxAttempts || 3) })
+    return { disposition: 'recover-setup', job, plan }
+  }
   if (!job || job.state === 'READY') {
     if (job?.branch || job?.lease) throw new Error('READY job already owns branch/lease state; reconcile it before dispatch')
     if (!plan || !labels.has(config.labels.ready)) throw new Error('Issue needs an accepted worker-plan and explicit ready label before execution')
@@ -75,7 +85,8 @@ async function defaultPublisher(options) {
   return publishCandidate(options)
 }
 
-export async function runCycle(options, { controlRoot = root, run = runCommand, execute = executeJob, publish = defaultPublisher, now = () => Date.now(), exists = fs.existsSync, mkdir = directory => fs.mkdirSync(directory, { recursive: true }), loadConfig = () => JSON.parse(fs.readFileSync(path.join(controlRoot, 'data/worker-orchestrator.json'), 'utf8')) } = {}) {
+export async function runCycle(options, { controlRoot = root, run = runCommand, execute = executeJob, publish = defaultPublisher, now = () => Date.now(), exists = fs.existsSync, mkdir = directory => fs.mkdirSync(directory, { recursive: true }), loadConfig = () => JSON.parse(fs.readFileSync(path.join(controlRoot, 'data/worker-orchestrator.json'), 'utf8')), onPhase = () => {}, readSetupEvidence = file => JSON.parse(fs.readFileSync(file, 'utf8')), writeSetupEvidence = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n') }, listCheckout = directory => fs.readdirSync(directory) } = {}) {
+  onPhase('planning')
   const config = loadConfig()
   if (options.repository.toLowerCase() !== String(config.controlRepository).toLowerCase()) throw new Error('Cycle only dispatches issues in the configured control repository')
   const deadline = now() + options.timeoutMinutes * 60_000
@@ -87,7 +98,7 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
   }
   async function checked(file, args, extra = {}) {
     const result = await run(file, args, { cwd: controlRoot, env, timeoutMs: Math.min(remainingMs(), 600_000), ...extra })
-    if (result.code !== 0) throw new Error(`${path.basename(file)} exited ${result.code}: ${result.stderr || result.stopReason || 'inspect process evidence'}`)
+    if (result.code !== 0 || result.stopReason) throw new Error(`${path.basename(file)} exited ${result.code}: ${result.stderr || result.stopReason || 'inspect process evidence'}`)
     return result.stdout.trim()
   }
   const ghJson = async args => JSON.parse(await checked('gh', args))
@@ -105,9 +116,15 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     packet = (await protocol('orchestrator-executor.mjs', 'packet', [`--issue=${options.issue}`])).packet
     assignment = { issueNumber: options.issue, repository: packet.repository, project: packet.project, branch: packet.branch.name, base: packet.branch.base, resourceSet: packet.scope.resources, allowedPaths: packet.scope.allowedPaths, verificationProfile: packet.verification.profile, acceptanceCriteria: packet.scope.acceptanceCriteria, productionImpact: packet.production.impact, productionTargets: packet.production.targets }
   }
-  const checkout = checkoutLocation(options.workRoot, assignment.repository, assignment.branch, options.issue)
+  const recovering = inspection.disposition === 'recover-setup'
+  let recoveryJob = inspection.job
+  if (options.setupCheckout && (!options.resume || !recovering)) throw new Error('Supervised --setup-checkout is only valid for setup recovery with --resume')
+  const checkout = options.setupCheckout || checkoutLocation(options.workRoot, assignment.repository, assignment.branch, options.issue)
+  if (directoryIdentity(checkout) === directoryIdentity(controlRoot)) throw new Error('Setup checkout must be isolated from the control checkout')
+  const setupFile = path.join(options.workRoot, '.orchestrator-setup', createHash('sha256').update(checkout).digest('hex') + '.json')
   const summary = { mode: options.execute ? 'execute' : 'dry-run', issue: options.issue, repository: options.repository, disposition: inspection.disposition, assignment, checkout, timeoutMinutes: options.timeoutMinutes, verified: false, merged: false, deployed: false }
   if (!options.execute) return summary
+  onPhase('preflight')
   // Credentials and runner binaries must exist before a ready job acquires a lease.
   await checked('git', ['--version'])
   await checked('gh', ['auth', 'status'])
@@ -121,16 +138,34 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     if (!exists(checkout)) return false
     const remote = await git(['remote', 'get-url', 'origin'])
     if (repositoryFromRemote(remote) !== assignment.repository.toLowerCase()) throw new Error('Existing cycle checkout belongs to another repository; preserve and inspect it')
-    if (await git(['branch', '--show-current']) !== assignment.branch) throw new Error('Existing cycle checkout is on another branch; preserve it without switching')
+    if (recovering && directoryIdentity(await git(['rev-parse', '--show-toplevel'])) !== directoryIdentity(checkout)) throw new Error('Recovery requires the exact isolated Git checkout root')
+    if (recovering) for (const name of ['orchestrator-runs', 'orchestrator-publication']) if (exists(path.resolve(checkout, await git(['rev-parse', '--git-path', name])))) throw new Error('Prior local executor/candidate evidence requires supervised recovery')
+    const branch = await git(['branch', '--show-current'])
+    if (branch !== assignment.branch) {
+      if (!recovering || options.setupCheckout) throw new Error('Existing cycle checkout is on another branch; preserve it without switching')
+      let evidence
+      try { evidence = readSetupEvidence(setupFile) } catch { throw new Error('Partial checkout lacks runner setup evidence; supervised selection required') }
+      assertEmptySetupCheckout(evidence, { job: recoveryJob, checkout, names: listCheckout(checkout), index: await git(['ls-files', '--stage', '-z']), head: await git(['rev-parse', 'HEAD']), branch })
+      return 'empty-setup'
+    }
     const status = await git(['status', '--porcelain'])
     if (status && !allowCandidate) throw new Error('Existing checkout contains uncommitted candidate work; use its durable handoff/recovery path rather than dispatching or overwriting')
+    if (recovering) {
+      if (recoveryJob.branchProvisioned === false || await git(['rev-parse', 'HEAD']) !== recoveryJob.baseSha) throw new Error('Existing setup checkout has unknown base or unique commits; preserve it')
+    }
     return true
   }
   let checkoutExists = await inspectCheckout(inspection.disposition === 'publish-existing')
   if (inspection.disposition === 'dispatch-one' && checkoutExists) throw new Error('A checkout for the unleased planned branch already exists; reconcile partial dispatch before creating a lease')
   if (inspection.disposition === 'publish-existing' && !checkoutExists) throw new Error('Candidate checkout is missing; recover the preserved branch/evidence before publication')
   mkdir(options.workRoot)
+  if (recovering) {
+    onPhase('dispatch')
+    const recovered = await protocol('orchestrator.mjs', 'recover-setup', [`--issue=${options.issue}`, `--expected-setup=${setupIssueDigest(issue)}`, '--apply=true', `--worker=cycle-recovery-${randomUUID()}`])
+    if (!recovered.ok || setupAssignmentDigest(recovered.job) !== setupAssignmentDigest(inspection.job)) throw new Error('Recovered assignment changed; preserve the branch and lease for reconciliation')
+  }
   if (inspection.disposition === 'dispatch-one') {
+    onPhase('dispatch')
     // Re-read immediately before dispatch; unrelated ready issues are never claimed.
     const fresh = await getIssue()
     if (fresh.updated_at !== issue.updated_at || fresh.body !== issue.body || !isDeepStrictEqual(fresh.labels, issue.labels)) throw new Error('Issue changed during runner preflight; inspect the updated plan before dispatch')
@@ -144,16 +179,30 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     packet = (await protocol('orchestrator-executor.mjs', 'packet', [`--issue=${options.issue}`])).packet
     if (packet.repository !== assignment.repository || packet.branch.name !== assignment.branch) throw new Error('Current job assignment differs from the prepared checkout; reconcile before execution')
     if (packet.branchProvisioned === false) {
+      onPhase('provision')
       await protocol('orchestrator-executor.mjs', 'provision', [`--issue=${options.issue}`])
       packet = (await protocol('orchestrator-executor.mjs', 'packet', [`--issue=${options.issue}`])).packet
     }
     if (packet.repository !== assignment.repository || packet.branch.name !== assignment.branch) throw new Error('Provisioned assignment changed; preserve its branch and reconcile before preparing a checkout')
-    if (!checkoutExists) {
-      // Existing directories are never deleted, reset or repurposed on a retry.
-      await checked('gh', ['repo', 'clone', packet.repository, checkout, '--', '--no-checkout', '--filter=blob:none', '--single-branch', '--branch', packet.branch.base])
-      await git(['fetch', '--no-tags', 'origin', `refs/heads/${packet.branch.name}`])
-      await git(['checkout', '-b', packet.branch.name, 'FETCH_HEAD'])
-      checkoutExists = true
+    if (recovering) recoveryJob = { ...recoveryJob, branchProvisioned: packet.branchProvisioned, baseSha: packet.branch.baseSha }
+    if (!checkoutExists || checkoutExists === 'empty-setup') {
+      const setupJob = { ...inspection.job, jobId: packet.jobId, issueId: options.issue, title: assignment.title || inspection.job?.title || issue.title, project: packet.project, repository: packet.repository, canonicalDomain: packet.canonicalDomain, dispatchMode: packet.dispatchMode, workerKind: packet.worker?.kind || inspection.job?.workerKind, branch: packet.branch.name, baseBranch: packet.branch.base, baseSha: packet.branch.baseSha, branchProvisioned: packet.branchProvisioned, resourceSet: packet.scope.resources, allowedPaths: packet.scope.allowedPaths, verificationProfile: packet.verification.profile, acceptanceCriteria: packet.scope.acceptanceCriteria, dependencies: packet.scope.dependencies || [], productionImpact: packet.production.impact, productionTargets: packet.production.targets }
+      let evidence = { schemaVersion: 1, runner: 'dtf-orchestrator-cycle', controlRepository: options.repository, issue: options.issue, targetRepository: packet.repository, branch: packet.branch.name, baseSha: packet.branch.baseSha, checkout, assignment: setupAssignmentDigest(setupJob), phase: 'cloning', lastSafePhase: null }
+      if (checkoutExists === 'empty-setup') evidence = readSetupEvidence(setupFile)
+      const saveSetup = () => writeSetupEvidence(setupFile, { ...evidence, updatedAt: new Date(now()).toISOString() })
+      try {
+        if (!checkoutExists) {
+          onPhase('clone'); saveSetup()
+          await checked('gh', ['repo', 'clone', packet.repository, checkout, '--', '--no-checkout', '--filter=blob:none', '--single-branch', '--branch', packet.branch.base])
+          evidence.phase = evidence.lastSafePhase = 'cloned-no-checkout'; saveSetup()
+        }
+        onPhase('checkout')
+        await git(['fetch', '--no-tags', 'origin', `refs/heads/${packet.branch.name}`])
+        evidence.phase = evidence.lastSafePhase = 'fetched'; saveSetup()
+        await git(['checkout', '-b', packet.branch.name, 'FETCH_HEAD'])
+        evidence.phase = evidence.lastSafePhase = 'prepared'; saveSetup()
+        checkoutExists = true
+      } catch (error) { evidence.phase = 'interrupted'; evidence.failure = 'Setup interrupted; preserve checkout and inspect its private phase evidence'; saveSetup(); throw error }
     }
     await inspectCheckout(false)
   }
@@ -168,9 +217,11 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     const reserve = Math.min(15, Math.max(1, Math.floor(options.timeoutMinutes / 4)))
     const minutes = Math.floor(remainingMs() / 60_000) - reserve
     if (minutes < 1) throw new Error('Insufficient cycle budget to attach a worker; preserve the leased job for explicit --resume')
+    onPhase('executor')
     candidate = await execute({ issue: options.issue, repository: options.repository, checkout, execute: true, provision: false, timeoutMinutes: minutes, heartbeatSeconds: 60, executorId: `codex-${randomUUID()}` }, { controlRoot })
   }
   const publicationBudget = remainingMs() / 60_000
+  onPhase('publication')
   const publication = await publish({ controlRoot, repository: options.repository, issue: options.issue, checkout, packet: candidate.packet, executorId: candidate.executorId, leaseId: candidate.leaseId, evidenceDir: candidate.evidenceDir, timeoutMinutes: publicationBudget })
   return { ...summary, executed: inspection.disposition !== 'publish-existing', state: publication.state, candidate, publication, verified: Boolean(publication.head && publication.checks?.length), next: 'Follow exact-head CI/review through existing orchestrator integration. Merge, deployment and live verification remain separate.' }
 }
