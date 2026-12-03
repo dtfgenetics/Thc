@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process'
+import { isDeepStrictEqual } from 'node:util'
+import { pathToFileURL } from 'node:url'
+import path from 'node:path'
 import { loadConfig } from './orchestrator/core.mjs'
 import { classifyReconciliation } from './orchestrator/reconcile.mjs'
 import { clearLease } from './orchestrator/leases.mjs'
@@ -8,18 +11,41 @@ import { validateJob } from './orchestrator/state.mjs'
 
 const MARKER_RE = /<!-- worker-orchestrator:(\{.*?\}) -->/s
 
-function capture(args, { allowFailure = false } = {}) {
-  try {
-    return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim()
-  } catch (error) {
-    if (allowFailure) return ''
-    throw error
-  }
+function capture(args) {
+  return execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).trim()
 }
 
-function json(args, fallback = null) {
-  const text = capture(args, { allowFailure: fallback !== null })
-  return text ? JSON.parse(text) : fallback
+function json(args) {
+  return JSON.parse(capture(args))
+}
+
+export function readComparisonCount(data) {
+  if (!Number.isSafeInteger(data?.ahead_by) || data.ahead_by < 0) {
+    throw new Error('Branch comparison evidence is unavailable or invalid; reconciliation refused')
+  }
+  return data.ahead_by
+}
+
+export function readBranchEvidence(data, branch) {
+  if (!Array.isArray(data)) throw new Error('Branch lookup evidence is invalid')
+  const matches = data.filter(item => item?.ref === `refs/heads/${branch}`)
+  if (!matches.length) return { exists: false, sha: null }
+  if (matches.length !== 1 || !/^[a-f0-9]{40}$/i.test(matches[0]?.object?.sha || '')) throw new Error('Branch identity evidence is invalid')
+  return { exists: true, sha: matches[0].object.sha }
+}
+
+export function readPrEvidence(data) {
+  if (!Array.isArray(data) || data.some(pr => !Number.isSafeInteger(pr?.number) || pr.number < 1 || !['OPEN','CLOSED','MERGED'].includes(pr.state))) throw new Error('Pull request evidence is invalid')
+  return data
+}
+
+export function assertUnchangedInspection(previous, current) {
+  for (const key of ['body','updated_at','state','labels']) {
+    if (!isDeepStrictEqual(previous.issue[key], current.issue[key])) throw new Error('Issue ownership or state changed during reconciliation; no mutation performed')
+  }
+  for (const key of ['branch','uniqueCommits','openPr','mergedPr','result']) {
+    if (!isDeepStrictEqual(previous[key], current[key])) throw new Error('Remote evidence changed during reconciliation; no mutation performed')
+  }
 }
 
 function parseArgs(argv) {
@@ -56,7 +82,7 @@ function issuesWithLabel(repo, label) {
     'api', '--method', 'GET', '--paginate', `repos/${repo}/issues`,
     '-f', 'state=open', '-f', `labels=${label}`, '-f', 'per_page=100',
     '--jq', '[.[] | select(.pull_request == null)]'
-  ], [])
+  ])
 }
 
 function reconciliationIssues(repo, config) {
@@ -70,23 +96,22 @@ function reconciliationIssues(repo, config) {
 function branchInfo(repo, branch) {
   if (!branch) return { exists: false, sha: null }
   const encoded = encodeURIComponent(branch)
-  const data = json(['api', `repos/${repo}/git/ref/heads/${encoded}`], null)
-  return data ? { exists: true, sha: data.object?.sha || null } : { exists: false, sha: null }
+  const data = json(['api', `repos/${repo}/git/matching-refs/heads/${encoded}`])
+  return readBranchEvidence(data, branch)
 }
 
 function uniqueCommits(repo, base, branch) {
   if (!base || !branch) return 0
   const endpoint = `repos/${repo}/compare/${encodeURIComponent(base)}...${encodeURIComponent(branch)}`
-  const data = json(['api', endpoint], null)
-  return Number(data?.ahead_by || 0)
+  return readComparisonCount(json(['api', endpoint]))
 }
 
 function prsForBranch(repo, branch) {
   if (!branch) return []
-  return json([
+  return readPrEvidence(json([
     'pr', 'list', '--repo', repo, '--head', branch, '--state', 'all', '--limit', '20',
     '--json', 'number,state,mergedAt,mergeCommit,headRefName,headRefOid,url'
-  ], [])
+  ]))
 }
 
 function normalizePr(pr) {
@@ -214,6 +239,7 @@ function apply(repo, inspection, config) {
   if (result.action === 'ORPHAN_BRANCH') throw new Error('Orphan branch reconciliation requires an owning job and is report-only')
   if (['ACTIVE', 'NOOP'].includes(result.action)) return inspection.job
 
+  assertUnchangedInspection(inspection, inspect(repo, inspection.issue.number))
   const next = reconciled(inspection.job, result, inspection)
   const body = replaceMarker(inspection.issue.body, next)
   capture(['issue', 'edit', String(inspection.issue.number), '--repo', repo, '--body', body])
@@ -251,38 +277,40 @@ function reconcileAll(repo, config, applyChanges) {
   return { candidates: candidates.length, results, failures }
 }
 
-const options = parseArgs(process.argv.slice(2))
-const repo = repoFromEnvOrGh()
-const config = loadConfig(options.config || 'data/worker-orchestrator.json')
-const applyChanges = options.apply === 'true'
-const all = options.all === 'true'
-const issueNumber = Number(options.issue)
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const options = parseArgs(process.argv.slice(2))
+  const repo = repoFromEnvOrGh()
+  const config = loadConfig(options.config || 'data/worker-orchestrator.json')
+  const applyChanges = options.apply === 'true'
+  const all = options.all === 'true'
+  const issueNumber = Number(options.issue)
 
-if (!all && (!Number.isInteger(issueNumber) || issueNumber <= 0)) {
-  console.error('Usage: node scripts/orchestrator-reconcile.mjs (--issue=N | --all=true) [--apply=true] [--config=path]')
-  process.exit(2)
-}
-
-try {
-  if (all) {
-    const sweep = reconcileAll(repo, config, applyChanges)
-    console.log(JSON.stringify({
-      ok: sweep.failures.length === 0,
-      repo,
-      mode: applyChanges ? 'reconcile-all-apply' : 'reconcile-all-dry-run',
-      ...sweep,
-    }, null, 2))
-    process.exit(sweep.failures.length ? 1 : 0)
+  if (!all && (!Number.isInteger(issueNumber) || issueNumber <= 0)) {
+    console.error('Usage: node scripts/orchestrator-reconcile.mjs (--issue=N | --all=true) [--apply=true] [--config=path]')
+    process.exit(2)
   }
 
-  const result = reconcileOne(repo, issueNumber, config, applyChanges)
-  console.log(JSON.stringify({
-    ok: true,
-    repo,
-    mode: applyChanges ? 'reconcile-apply' : 'reconcile-dry-run',
-    ...result,
-  }, null, 2))
-} catch (error) {
-  console.error(JSON.stringify({ ok: false, repo, issueNumber: all ? null : issueNumber, error: error.message }, null, 2))
-  process.exit(1)
+  try {
+    if (all) {
+      const sweep = reconcileAll(repo, config, applyChanges)
+      console.log(JSON.stringify({
+        ok: sweep.failures.length === 0,
+        repo,
+        mode: applyChanges ? 'reconcile-all-apply' : 'reconcile-all-dry-run',
+        ...sweep,
+      }, null, 2))
+      process.exit(sweep.failures.length ? 1 : 0)
+    }
+
+    const result = reconcileOne(repo, issueNumber, config, applyChanges)
+    console.log(JSON.stringify({
+      ok: true,
+      repo,
+      mode: applyChanges ? 'reconcile-apply' : 'reconcile-dry-run',
+      ...result,
+    }, null, 2))
+  } catch (error) {
+    console.error(JSON.stringify({ ok: false, repo, issueNumber: all ? null : issueNumber, error: error.message }, null, 2))
+    process.exit(1)
+  }
 }
