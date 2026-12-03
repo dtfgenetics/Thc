@@ -24,7 +24,8 @@
     "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
   ],
   "cultivationRelevance": [
-    "Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection."
+    "Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection.",
+    "A botanical collection can contain several accessions with similar labels and multiple specimens descended from one accession. A relational record should distinguish an individual specimen from a collection event and from a genetic identity hypothesis. Verify that each reference points to an existing record and that duplicate identifiers cannot be assigned. When specimens are exchanged between institutions, retain both the original accession number and the receiving institution identifier to preserve provenance."
   ],
   "measureAndRecord": [
     "Assign a permanent machine-readable ID to each plant, batch, room, genetic line, clone, seed lot, or other tracked entity. Record entity type, creation date, source system, parent relationships, source or lot IDs, and responsible person.",
