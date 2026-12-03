@@ -23,7 +23,7 @@ export const SITEWIDE_HEADER_STYLE_TAG = `${V5_BASE_STYLE_TAG}<style id="dtf-sit
 .dtf-global-brand__tag{display:none!important}
 .dtf-global-tagline{display:none!important}
 .dtf-global-nav{gap:2px!important}
-.dtf-global-nav a{min-height:42px!important;padding:9px 9px!important;border-radius:8px!important;font-size:.82rem!important}
+.dtf-global-nav a{min-height:44px!important;padding:9px 9px!important;border-radius:8px!important;font-size:.82rem!important}
 .dtf-global-nav a[aria-current="page"],.dtf-global-nav a.is-active{box-shadow:inset 0 0 0 1px rgba(117,220,125,.13)!important}
 .dtf-global-actions{gap:1px!important}
 .dtf-global-icon{width:44px!important;height:44px!important;border-radius:8px!important}
@@ -46,7 +46,7 @@ export const SITEWIDE_HEADER_STYLE_TAG = `${V5_BASE_STYLE_TAG}<style id="dtf-sit
 
 export const SITEWIDE_MOBILE_POLISH_STYLE_TAG = String.raw`<style id="dtf-sitewide-mobile-polish-v1-style">
 @media(max-width:700px){
-:root{--dtf-mobile-gutter:16px;--dtf-mobile-section:clamp(38px,10vw,54px);--dtf-mobile-radius:16px;--dtf-global-header-height:66px}
+:root{--dtf-mobile-gutter:var(--dtf-layout-gutter,14px);--dtf-mobile-section:clamp(32px,8vw,48px);--dtf-mobile-radius:16px;--dtf-global-header-height:66px}
 html{scroll-padding-top:calc(var(--dtf-global-header-height) + 12px)!important}
 body{font-size:16px!important;overflow-x:clip!important}
 .dtf-global-header__inner{width:calc(100% - 20px)!important;min-height:66px!important;padding:7px 0!important;gap:6px!important}
@@ -61,12 +61,12 @@ body{font-size:16px!important;overflow-x:clip!important}
 .dtf-global-nav a{min-height:46px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.055)!important;border-radius:10px!important;background:rgba(255,255,255,.025)!important;font-size:.82rem!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}
 .dtf-global-nav a[aria-current="page"],.dtf-global-nav a.is-active{border-color:rgba(129,224,132,.28)!important;background:linear-gradient(180deg,#247d40,#155d2e)!important}
 .v3 .wrap,.dtf-page .dtf-wrap,.dtf-v1 .wrap,.dtf-v1 .gen-wrap,.dtf-v1 .adult-note,.game-hub-page .wrap,body:has(.tool-chooser) .wrap,.dtf-footer-v3 .inner{width:calc(100% - (var(--dtf-mobile-gutter) * 2))!important;margin-inline:auto!important}
-.v3 .hero,.dtf-page .dtf-hero,.dtf-v1 .site-hero,.dtf-v1 .genetics-hero{padding-block:clamp(36px,10vw,52px)!important}
-.v3 .hero h1,.dtf-page .dtf-hero h1,.dtf-v1 h1,.game-hub-page .hero h1{font-size:clamp(2.15rem,10vw,3.25rem)!important;line-height:.98!important;letter-spacing:-.045em!important;text-wrap:balance!important}
+.v3 .hero,.dtf-page .dtf-hero,.dtf-v1 .site-hero,.dtf-v1 .genetics-hero{padding-block:clamp(28px,7vw,48px)!important}
+.v3 .hero h1,.dtf-page .dtf-hero h1,.dtf-v1 h1,.game-hub-page .hero h1{font-size:clamp(2rem,8vw,3rem)!important;line-height:1.08!important;letter-spacing:-.035em!important;text-wrap:balance!important}
 .v3 .lede,.dtf-page .dtf-lede,.dtf-v1 .hero-copy>p:not(.eyebrow),.dtf-v1 .genetics-hero-copy>p:not(:first-child),.game-hub-page .hero p,body:has(.tool-chooser) .hero p{font-size:1rem!important;line-height:1.58!important}
 .v3 .section,.dtf-page .dtf-section,.dtf-v1 .section,.dtf-v1 .gen-section,.game-hub-page .content,body:has(.tool-chooser) .section{padding-block:var(--dtf-mobile-section)!important}
 .v3 .heading,.dtf-page .dtf-heading,.dtf-v1 .section-heading,.dtf-v1 .gen-heading,.game-hub-page .section-heading,body:has(.tool-chooser) .section-heading{grid-template-columns:1fr!important;align-items:start!important;margin-bottom:22px!important;gap:10px!important}
-.v3 .heading h2,.dtf-page .dtf-heading h2,.dtf-v1 .section-heading h2,.dtf-v1 .gen-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{font-size:clamp(1.75rem,8vw,2.5rem)!important;line-height:1.02!important}
+.v3 .heading h2,.dtf-page .dtf-heading h2,.dtf-v1 .section-heading h2,.dtf-v1 .gen-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{font-size:clamp(1.65rem,6vw,2.25rem)!important;line-height:1.12!important}
 .v3 :where(p,li),.dtf-page :where(p,li),.dtf-v1 :where(p,li),.lhv3 :where(p,li),.game-hub-page :where(p,li),body:has(.tool-chooser) :where(p,li){font-size:1rem!important;line-height:1.58!important}
 .v3 .feature,.v3 .release,.v3 .path,.v3 .lesson,.v3 .visual,.dtf-page .dtf-card,.dtf-page .dtf-path-card,.dtf-page .dtf-flow>article,.dtf-v1 .collection-card,.dtf-v1 .line-card,.game-hub-page .card,body:has(.tool-chooser) .tool-feature,body:has(.tool-chooser) .flow>article{min-height:0!important;border-radius:var(--dtf-mobile-radius)!important;box-shadow:0 8px 20px rgba(12,39,23,.07)!important}
 .v3 .feature-copy,.v3 .release-copy,.v3 .path,.v3 .lesson,.dtf-page .dtf-card-copy,.dtf-page .dtf-path-card,.dtf-page .dtf-flow>article,.dtf-v1 .collection-card,.dtf-v1 .line-card,.game-hub-page .card,body:has(.tool-chooser) .tool-feature,body:has(.tool-chooser) .flow>article{padding:18px!important}
@@ -94,7 +94,7 @@ body{font-size:16px!important;overflow-x:clip!important}
 .dtf-footer-v3{padding-bottom:max(22px,env(safe-area-inset-bottom))!important}
 }
 @media(max-width:420px){
-:root{--dtf-mobile-gutter:14px}
+:root{--dtf-mobile-gutter:var(--dtf-layout-gutter,10px)}
 .dtf-global-header__inner{width:calc(100% - 14px)!important}
 .dtf-global-brand__dtf{font-size:1.58rem!important}
 .dtf-global-brand__genetics{font-size:.56rem!important}
@@ -102,7 +102,7 @@ body{font-size:16px!important;overflow-x:clip!important}
 .dtf-global-menu{min-width:44px!important;height:44px!important;padding-inline:8px!important}
 .dtf-global-nav,.dtf-global-nav.is-open{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .dtf-global-nav a{min-height:44px!important;padding:9px 8px!important;font-size:.78rem!important}
-.v3 .hero h1,.dtf-page .dtf-hero h1,.dtf-v1 h1,.game-hub-page .hero h1{font-size:clamp(2rem,10.5vw,2.8rem)!important}
+.v3 .hero h1,.dtf-page .dtf-hero h1,.dtf-v1 h1,.game-hub-page .hero h1{font-size:clamp(2rem,8vw,2.8rem)!important}
 .v3 .feature-copy,.v3 .release-copy,.v3 .path,.v3 .lesson,.dtf-page .dtf-card-copy,.dtf-page .dtf-path-card,.dtf-page .dtf-flow>article,.dtf-v1 .collection-card,.dtf-v1 .line-card,.dtf-v1 .about-card,.dtf-v1 .participation-card,.dtf-v1 .route-card,.dtf-v1 .record-step,.game-hub-page .card,body:has(.tool-chooser) .tool-feature,body:has(.tool-chooser) .flow>article{padding:16px!important}
 .dtf-v1 .genetics-board,.dtf-v1 .gallery-stage,.dtf-v1 .standard-intro,.dtf-v1 .parent-panel,.dtf-v1 .release-copy,.dtf-v1 .standard-copy,.dtf-v1 .about-hero-panel,.dtf-v1 .about-cta,.dtf-v1 .community-command,.dtf-v1 .contact-router-preview,.dtf-v1 .privacy-intro{padding:18px!important}
 }
