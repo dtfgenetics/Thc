@@ -18,6 +18,8 @@ jobs:
     outputs:
       files: ${{ steps.changes.outputs.files }}
       broad: ${{ steps.plan.outputs.broad }}
+      narrow_dependencies: ${{ steps.plan.outputs.narrow_dependencies }}
+      broad_dependencies: ${{ steps.plan.outputs.broad_dependencies }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,8 +27,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
       - name: Determine changed files
         id: changes
         shell: bash
@@ -44,12 +44,17 @@ jobs:
         id: plan
         env:
           CHANGED_FILES: ${{ steps.changes.outputs.files }}
+          EVENT_NAME: ${{ github.event_name }}
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" | tee "$RUNNER_TEMP/project-os-plan.json"
-          broad="$(node -e "const p=require(process.argv[1]);process.stdout.write(String((p.broadChecks||[]).length>0))" "$RUNNER_TEMP/project-os-plan.json")"
-          echo "broad=$broad" >> "$GITHUB_OUTPUT"
+          extra=()
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then extra+=(--full); fi
+          node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" "${extra[@]}" | tee "$RUNNER_TEMP/project-os-plan.json"
+          node -e 'const p = require(process.argv[1]);
+            console.log("broad=" + (p.broadChecks.length > 0));
+            console.log("narrow_dependencies=" + p.installDependencies.narrow);
+            console.log("broad_dependencies=" + p.installDependencies.broad);' "$RUNNER_TEMP/project-os-plan.json" >> "$GITHUB_OUTPUT"
 
   narrow:
     needs: plan
@@ -61,12 +66,20 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+          cache: ${{ needs.plan.outputs.narrow_dependencies == 'true' && 'npm' || '' }}
+      - name: Install workspace dependencies if selected checks need them
+        if: needs.plan.outputs.narrow_dependencies == 'true'
+        run: npm ci
       - name: Run narrow changed-area checks
         env:
           CHANGED_FILES: ${{ needs.plan.outputs.files }}
-        run: node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage narrow --execute
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then extra+=(--full); fi
+          node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage narrow --execute "${extra[@]}"
 
   broad:
     needs: [plan, narrow]
@@ -79,9 +92,17 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+          cache: ${{ needs.plan.outputs.broad_dependencies == 'true' && 'npm' || '' }}
+      - name: Install workspace dependencies if selected checks need them
+        if: needs.plan.outputs.broad_dependencies == 'true'
+        run: npm ci
       - name: Run broad checks in a clean workspace
         env:
           CHANGED_FILES: ${{ needs.plan.outputs.files }}
-        run: node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage broad --execute
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then extra+=(--full); fi
+          node scripts/run-project-os-ci-plan.mjs --files "$CHANGED_FILES" --stage broad --execute "${extra[@]}"

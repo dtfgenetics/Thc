@@ -16,26 +16,25 @@ assert.ok(projectOs.checks.includes('verify:project-os-ci-planner'));
 
 const cross=run('data/project-os/work-queue.json,site/deployment/public-apps.json,apps/growlens-web/src/main.ts');
 assert.equal(cross.fullValidation,true);
-assert.ok(cross.checks.includes('verify:project-os'));
+assert.ok(cross.checks.includes('verify:project-os-software'));
 const pkg=run('package.json');
 assert.equal(pkg.fullValidation,true);
-assert.ok(pkg.checks.includes('verify:project-os'));
-assert.ok(!pkg.narrowChecks.includes('verify:project-os'));
-assert.ok(pkg.broadChecks.includes('verify:project-os'));
-console.log('Project OS CI planner tests passed');
+assert.ok(pkg.checks.includes('verify:project-os-software'));
+assert.ok(!pkg.narrowChecks.includes('verify:project-os-software'));
+assert.ok(pkg.broadChecks.includes('verify:project-os-software'));
 const observer=run('.github/workflows/portfolio-continuity.yml,scripts/project-context.mjs,configuration/orchestrator/verification-profiles.json');
 assert.equal(observer.fullValidation,false);
 assert.ok(observer.affectedDomains.some(domain=>domain.id==='portfolio-continuity'));
 assert.ok(!observer.affectedDomains.some(domain=>domain.id==='deployment'));
 assert.ok(observer.checks.includes('verify:project-os-core'));
-assert.ok(!observer.checks.includes('verify:project-os'));
+assert.ok(!observer.checks.includes('verify:project-os-software'));
 assert.ok(observer.nodeChecks.some(args=>args.includes('scripts/project-context.test.mjs')));
 assert.ok(observer.nodeChecks.some(args=>args.includes('scripts/run-orchestrator-codex.test.mjs')));
 assert.ok(observer.nodeChecks.some(args=>args.includes('scripts/test-worker-orchestrator.mjs')));
 for(const file of ['.github/workflows/unknown-observer.yml','.github/workflows/build-dtfseeds-public-suite.yml','site/deployment/public-apps.json','site/design-system/main.css']) {
  const plan=run(file);
  assert.equal(plan.fullValidation,true,file);
- assert.ok(plan.broadChecks.includes('verify:project-os'),file);
+ assert.ok(plan.broadChecks.includes('verify:project-os-software'),file);
 }
 const educationWithObserver=run('.github/workflows/portfolio-continuity.yml,content/encyclopedia/catalog.json');
 assert.ok(educationWithObserver.checks.includes('verify:encyclopedia-production-readiness'));
@@ -51,3 +50,38 @@ const labelsPreflight=run('scripts/orchestrator/labels.mjs,scripts/orchestrator-
 assert.ok(labelsPreflight.affectedDomains.some(domain=>domain.id==='portfolio-continuity'));
 assert.ok(labelsPreflight.checks.includes('verify:project-os-core'));
 assert.ok(labelsPreflight.nodeChecks.some(args=>args.includes('scripts/test-worker-orchestrator.mjs')));
+
+// A workflow-only software repair needs broad validation, not copy-editing.
+const software=run('.github/workflows/build-dtfseeds-public-suite.yml');
+assert.deepEqual(software.installDependencies,{narrow:false,broad:false});
+assert.ok(software.broadChecks.includes('verify:project-os-software'));
+assert.ok(!software.checks.includes('verify:project-os-editorial'));
+assert.ok(enc.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(enc.narrowChecks.includes('verify:encyclopedia-crosslinks'));
+assert.ok(!enc.installDependencies.narrow);
+const mixed=run('apps/growlens-web/src/main.ts,site/wordpress/education/encyclopedia-runtime.mjs');
+assert.ok(mixed.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(mixed.installDependencies.narrow);
+assert.ok(!mixed.installDependencies.broad);
+const deps=run('package-lock.json');
+assert.ok(deps.broadChecks.includes('verify:project-os-software'));
+for(const file of ['scripts/validate-encyclopedia-copy-quality.mjs','scripts/lib/encyclopedia-copy-pair.mjs']) {
+ const editorCode=run(file);
+ assert.ok(editorCode.narrowChecks.includes('verify:project-os-editorial'),file);
+}
+for(const file of [
+ 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs',
+ 'scripts/publish-wordpress-encyclopedia-batch.mjs',
+ 'scripts/lib/encyclopedia-structured-data.mjs',
+ 'scripts/lib/encyclopedia-visual-preservation.mjs',
+ '.github/workflows/wordpress-encyclopedia-production.yml'
+]) {
+ const renderer=run(file);
+ for(const check of ['verify:encyclopedia-crosslinks','verify:project-os-editorial','verify:encyclopedia-renderer']) {
+  assert.ok(renderer.narrowChecks.includes(check),file+': '+check);
+ }
+}
+assert.deepEqual(mixed.installDependencies,{narrow:true,broad:false});
+assert.ok(deps.narrowChecks.includes('verify:project-os-ci-planner'));
+assert.ok(!deps.narrowChecks.includes('verify:project-os-editorial'));
+console.log('Project OS CI planner tests passed');

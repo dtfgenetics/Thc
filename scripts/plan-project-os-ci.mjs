@@ -16,22 +16,32 @@ else{
   files=diff.split(/\r?\n/).map(norm).filter(Boolean);
 }
 const affected=[];
+const forceFull=argv.includes('--full');
 const checks=new Set(rules.defaultChecks||[]);
 const broad=new Set();
 const nodeChecks=new Map();
 for(const d of rules.domains){
-  const matched=files.filter(f=>d.paths.some(p=>matches(f,p)) && !(d.excludePaths||[]).some(p=>matches(f,p)));
+  const matched=files.filter(f=>(d.paths.some(p=>matches(f,p)) || (d.pathPrefixes||[]).some(p=>f.startsWith(p))) && !(d.excludePaths||[]).some(p=>matches(f,p)));
   if(matched.length){
     affected.push({id:d.id,matchedFiles:matched});
-    for(const c of d.checks||[]) checks.add(c);
+    for(const c of d.checks||[]) if(!forceFull||c!=='verify:project-os-editorial') checks.add(c);
     for(const args of d.nodeChecks||[]) nodeChecks.set(JSON.stringify(args),args);
     for(const c of d.broadChecks||[]) broad.add(c);
   }
 }
 const unknownWorkflow=files.some(f=>f.startsWith('.github/workflows/') && !(rules.repositoryControlWorkflows||[]).includes(f));
-const full=argv.includes('--full')||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||files.includes('package.json')||unknownWorkflow;
-if(full && (argv.includes('--full')||unknownWorkflow||files.includes('package.json'))) broad.add('verify:project-os');
+const packageChange=files.includes('package.json')||files.includes('package-lock.json');
+const full=forceFull||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||packageChange||unknownWorkflow;
+if(forceFull){
+  broad.delete('verify:project-os-software');
+  broad.add('verify:project-os');
+}else if(unknownWorkflow||packageChange){
+  broad.add('verify:project-os-software');
+}
 const narrowChecks=[...checks].sort();
 const broadChecks=full?[...broad].sort():[];
-const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
+const rootDependencies=new Set(rules.workspaceInstallChecks||[]);
+const requiresInstall=stageChecks=>stageChecks.some(check=>rootDependencies.has(check));
+const installDependencies={narrow:requiresInstall(narrowChecks),broad:requiresInstall(broadChecks)};
+const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,installDependencies,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
 console.log(JSON.stringify(result,null,2));
