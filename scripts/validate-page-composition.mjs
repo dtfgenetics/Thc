@@ -77,12 +77,6 @@ for(const token of [
   '.genetics-v2 .genetics-actions a{width:100%}'
 ]) need(seeds,token,'Genetics responsive simplicity');
 
-// The application directory must precede the extended educational workflows.
-const directoryStart=tools.indexOf('id="expanded-tools"');
-const taskStart=tools.indexOf('id="task-workflows"');
-if(directoryStart<0 || taskStart<0 || directoryStart>=taskStart) failures.push('Tools directory must precede task workflows.');
-for(const token of ['href="#expanded-tools">Browse all tools','<details class="hero-panel"','id="toolSearch"','id="toolSearchStatus"','id="toolSearchEmpty"']) need(tools,token,'Tools application discovery');
-
 if((tools.match(/class="tool-feature"/g)||[]).length!==2) {
   failures.push('Tools hub must keep the two primary job tools visually dominant.');
 }

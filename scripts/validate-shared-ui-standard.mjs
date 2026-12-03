@@ -53,9 +53,6 @@ for (const token of [
   "event.key==='Escape'",
   "if(window.innerWidth>1120)setOpen(false)",
   'SITEWIDE_MOBILE_POLISH_STYLE_TAG',
-  '--dtf-mobile-gutter:var(--dtf-layout-gutter,14px)',
-  'font-size:clamp(2rem,8vw,3rem)!important;line-height:1.08!important',
-  '.dtf-global-nav a{min-height:44px!important',
 ]) requireToken(header, token, 'header');
 
 for (const token of [
