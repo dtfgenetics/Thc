@@ -212,7 +212,7 @@ if (!publisher.includes(originalReleaseCss) && !publisher.includes(reviewedRelea
 publisher = publisher.replace(originalReleaseCss, reviewedReleaseCss);
 
 const originalHomeHero = "<div class=\"hero-media\">${img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div>";
-const reviewedHomeHero = "<div class=\"hero-media\">${img(reviewedGeneticsHero, 'Blue Mango F2 Regular DTF Genetics strain card', { ratio: '2/3', eager: true })}</div>";
+const reviewedHomeHero = "<div class=\"hero-media\">${img(reviewedGeneticsHero, 'Blue Mango F2 Regular DTF Genetics strain card', { ratio: '2/3', eager: true, sizes: '(max-width: 980px) calc(100vw - 48px), 540px' })}</div>";
 if (!publisher.includes(originalHomeHero) && !publisher.includes(reviewedHomeHero)) {
   throw new Error('Could not locate the Learning V3 Home hero image slot.');
 }

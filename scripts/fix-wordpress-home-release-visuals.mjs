@@ -113,7 +113,16 @@ for (const card of cards) {
 function releaseImage(imageUrl, card) {
   const width = Number(card.expectedWidth) || 1024;
   const height = Number(card.expectedHeight) || 1536;
-  return `<img class="dtf-img dtf-release-card-image" src="${esc(imageUrl)}" alt="${esc(card.altText)}" loading="lazy" decoding="async" width="${width}" height="${height}" style="aspect-ratio:2/3;object-fit:contain;background:#f3efe5">`;
+  let responsive = '';
+  if (/^https:\/\/cdn\.shopify\.com\/s\/files\//i.test(imageUrl)) {
+    const srcset = [320, 480, 640, 800, 960].filter(size => size <= width).map(size => {
+      const url = new URL(imageUrl);
+      url.searchParams.set('width', size);
+      return `${url.href} ${size}w`;
+    }).join(', ');
+    if (srcset) responsive = ` srcset="${esc(srcset)}" sizes="(max-width: 620px) calc(100vw - 48px), (max-width: 980px) 45vw, 370px"`;
+  }
+  return `<img class="dtf-img dtf-release-card-image" src="${esc(imageUrl)}"${responsive} alt="${esc(card.altText)}" loading="lazy" decoding="async" width="${width}" height="${height}" style="aspect-ratio:2/3;object-fit:contain;background:#f3efe5">`;
 }
 
 function replaceReleaseImage(content, card, imageUrl, index) {
