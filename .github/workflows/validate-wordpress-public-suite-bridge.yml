@@ -6,6 +6,8 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
       - scripts/wordpress-suite-v2/**
       - .github/workflows/validate-wordpress-public-suite-bridge.yml
   push:
@@ -13,6 +15,8 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
       - scripts/wordpress-suite-v2/**
       - .github/workflows/validate-wordpress-public-suite-bridge.yml
       - .github/wordpress-suite-bridge-trigger.txt
@@ -52,6 +56,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --test scripts/test/wait-for-public-suite-fixture.test.mjs
           python -m py_compile scripts/package-public-suite-wordpress.py scripts/assemble-wordpress-suite-v2.py
           python scripts/assemble-wordpress-suite-v2.py "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
           node --check "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
@@ -78,10 +83,8 @@ jobs:
           run_url="$(gh workflow run build-dtfseeds-public-suite.yml --ref "$FIXTURE_REF")"
           run_id="${run_url##*/}"
           [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "Could not parse public-suite build run from: $run_url" >&2; exit 1; }
-          actual_sha="$(gh run view "$run_id" --json headSha --jq .headSha)"
-          [[ "$actual_sha" == "$FIXTURE_SHA" ]] || { echo "Fixture revision mismatch: expected $FIXTURE_SHA, got $actual_sha" >&2; exit 1; }
+          node scripts/wait-for-public-suite-fixture.mjs "$GITHUB_REPOSITORY" "$run_id" "$FIXTURE_SHA"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          gh run watch "$run_id" --exit-status
 
       - name: Download current fully validated app fixture
         shell: bash
