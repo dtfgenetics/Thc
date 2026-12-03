@@ -123,6 +123,13 @@ body:has(.tool-chooser) .tool-feature:before{
 .v3[data-dtf-layout="home-v3"] .release-copy{display:flex;flex:1;flex-direction:column}
 .v3[data-dtf-layout="home-v3"] .release-copy .v3-text-link{margin-top:auto;padding-top:14px}
 
+/* Homepage department discovery: compact, content-first, no media dependency. */
+.v3[data-dtf-layout="home-v3"] [data-dtf-home-discovery="six"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:var(--dtf-layout-gap,16px)!important}
+.v3[data-dtf-layout="home-v3"] [data-dtf-home-discovery="six"] .path{display:flex;flex-direction:column;min-height:0!important;padding:clamp(18px,2vw,26px)!important}
+.v3[data-dtf-layout="home-v3"] [data-dtf-home-discovery="six"] .v3-text-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:900px){.v3[data-dtf-layout="home-v3"] [data-dtf-home-discovery="six"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:420px){.v3[data-dtf-layout="home-v3"] [data-dtf-home-discovery="six"]{grid-template-columns:1fr!important}}
+
 /* Learn root: preserve the four entry goals and learning map; deeper libraries collapse cleanly. */
 .v3[data-dtf-layout="learn-v3"] .path-grid{align-items:stretch}
 .v3[data-dtf-layout="learn-v3"] .path{display:flex;flex-direction:column}
