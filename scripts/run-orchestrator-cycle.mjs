@@ -172,7 +172,7 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
   }
   const publicationBudget = remainingMs() / 60_000
   const publication = await publish({ controlRoot, repository: options.repository, issue: options.issue, checkout, packet: candidate.packet, executorId: candidate.executorId, leaseId: candidate.leaseId, evidenceDir: candidate.evidenceDir, timeoutMinutes: publicationBudget })
-  return { ...summary, state: publication.state, candidate, publication, verified: Boolean(publication.head && publication.checks?.length), next: 'Follow exact-head CI/review through existing orchestrator integration. Merge, deployment and live verification remain separate.' }
+  return { ...summary, executed: inspection.disposition !== 'publish-existing', state: publication.state, candidate, publication, verified: Boolean(publication.head && publication.checks?.length), next: 'Follow exact-head CI/review through existing orchestrator integration. Merge, deployment and live verification remain separate.' }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
