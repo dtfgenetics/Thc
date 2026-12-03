@@ -18,10 +18,12 @@
   "coreScience": [
     "Moisture content is the mass of water relative to wet or dry material under a defined method. Water activity is the ratio of water-vapor pressure above the sample to that above pure water at the same temperature.",
     "Two samples can have similar moisture content but different water activity because composition, structure, salts, sugars, temperature, and sorption history alter how tightly water is associated with the matrix.",
-    "Water activity helps assess microbial-growth and chemical-stability risk, but one value does not prove absence of pathogens, toxins, uneven wet pockets, or future moisture migration."
+    "Water activity helps assess microbial-growth and chemical-stability risk, but one value does not prove absence of pathogens, toxins, uneven wet pockets, or future moisture migration.",
+    "Water content and water activity are distinct thermodynamic and analytical concepts. Water content is a compositional quantity, while activity describes the chemical potential of water relative to a reference state. An equilibrium vapor pressure measurement depends on the temperature and on whether the instrument has reached a stable response. A gravimetric method estimates a mass difference under its stated conditions and may be affected by loss of other volatile constituents. Consequently, the method definition is part of the reported result. Wet basis and dry basis use different denominators, so their numerical percentages cannot be compared without identifying the basis. Neither measurement identifies the microbial species present in a specimen. Analytical uncertainty and heterogeneity limit conclusions drawn from a single observation."
   ],
   "cultivationRelevance": [
-    "Record both metrics where relevant, including method, basis, temperature, equilibration, and sample preparation. Do not convert moisture percentage to aW with a universal formula."
+    "Record both metrics where relevant, including method, basis, temperature, equilibration, and sample preparation. Do not convert moisture percentage to aW with a universal formula.",
+    "In a materials science dataset, a reported moisture percentage should retain its denominator and analytical method. Water activity is a dimensionless quantity and should occupy a separate data field. When comparing published measurements, record the temperature, sample identity and method limitations. A discrepancy between the two quantities does not necessarily indicate instrument failure because they describe different material properties."
   ],
   "measureAndRecord": [
     "Before evaluating moisture content and water activity, record the starting context and identifiers, including Sample identity, wet/dry basis, oven or analyzer method. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
