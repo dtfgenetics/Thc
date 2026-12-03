@@ -13,6 +13,12 @@ const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
 const configPath = args.config || 'site/deployment/release-lanes.json';
 const config = JSON.parse(readFileSync(configPath, 'utf8'));
 const mode = args.mode || process.env.RELEASE_MODE || 'auto';
+const automatic = mode === 'auto';
+const manualFull = mode === 'full';
+if (!automatic && !manualFull && !Object.hasOwn(config.lanes, mode)) {
+  console.error(`Unknown release mode: ${mode}`);
+  process.exit(2);
+}
 const head = args.head || process.env.GITHUB_SHA || 'HEAD';
 const requestedBase = args.base || process.env.RELEASE_BASE || '';
 const fallbackBase = args['fallback-base'] || process.env.RELEASE_FALLBACK_BASE || '';
@@ -39,7 +45,7 @@ function resolveCheckpoint() {
   // integration previews, and controlled release comparisons. Production
   // automatic releases omit that exact base so the last successful production
   // checkpoint can accumulate every not-yet-deployed parallel merge.
-  if (mode !== 'auto' || requestedBase || !config.productionCheckpointTag) return null;
+  if (!automatic || requestedBase || !config.productionCheckpointTag) return null;
   const ref = `refs/tags/${config.productionCheckpointTag}`;
   const sha = gitText(['rev-parse', '--verify', ref]);
   if (!sha) return null;
@@ -51,7 +57,7 @@ const checkpoint = resolveCheckpoint();
 const base = requestedBase || checkpoint?.sha || fallbackBase;
 
 function changedFiles() {
-  if (mode === 'full') return ['<manual-full-release>'];
+  if (manualFull) return ['<manual-full-release>'];
   try {
     if (base && !/^0+$/.test(base)) {
       return execFileSync('git', ['diff', '--name-only', base, head], { encoding: 'utf8' })
@@ -70,26 +76,27 @@ function matches(path, rule) {
 }
 
 const files = changedFiles();
-const forceFull = mode === 'full' || files.some((file) => config.fullReleasePaths.includes(file));
+const forceFull = manualFull || (automatic && files.some((file) => config.fullReleasePaths.includes(file)));
 const lanes = {};
 for (const [name, rule] of Object.entries(config.lanes)) {
-  lanes[name] = forceFull || mode === name || files.some((file) => matches(file, rule));
+  // An operator-selected lane is an allowlist of one, not an addition to automatic routing.
+  lanes[name] = forceFull || mode === name || (automatic && files.some((file) => matches(file, rule)));
 }
 
 // Approved education assets can affect both the learning pages and WordPress media shell.
-if (files.some((file) => file.startsWith('site/wordpress/assets/infographics/'))) {
+if (automatic && files.some((file) => file.startsWith('site/wordpress/assets/infographics/'))) {
   lanes.wordpress = true;
   lanes.education = true;
 }
 
 // The public Learn infographic library is WordPress-owned content even though its source package lives under the public-route tree.
-if (files.some((file) => file.startsWith('site/public-route-patch/learn/infographics/'))) {
+if (automatic && files.some((file) => file.startsWith('site/public-route-patch/learn/infographics/'))) {
   lanes.wordpress = true;
   lanes.education = true;
 }
 
 // Other public-route education files remain WordPress-owned and must never be deployed by the game/static worker.
-if (files.some((file) => file.startsWith('site/public-route-patch/learn/'))) {
+if (automatic && files.some((file) => file.startsWith('site/public-route-patch/learn/'))) {
   lanes.education = true;
 }
 
