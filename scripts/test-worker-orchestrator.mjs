@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from 'node:assert/strict'
+import { readComparisonCount, readBranchEvidence, readPrEvidence, assertUnchangedInspection } from './orchestrator-reconcile.mjs'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { buildClaim, dependenciesSatisfied, dependencyBlockers, dependencyIssueNumber, isReady, planClaims, planMetadataFromIssue, resourceSetsOverlap, validateConfig } from './orchestrator/core.mjs'
@@ -626,3 +627,21 @@ const productionMerged = newJob({ jobId: 'prod-1', title: 'Production', state: '
 assert.throws(() => transitionJob(productionMerged, 'DONE'), /Production-impacting/)
 
 console.log(JSON.stringify({ ok: true, tests: 155 }, null, 2))
+
+// Reconciliation must never infer absence from failed or malformed remote evidence.
+assert.equal(readComparisonCount({ ahead_by: 0 }), 0)
+assert.equal(readComparisonCount({ ahead_by: 3 }), 3)
+for (const invalid of [null, {}, { ahead_by: null }, { ahead_by: '0' }, { ahead_by: -1 }, { ahead_by: 0.5 }]) assert.throws(() => readComparisonCount(invalid), /comparison evidence/)
+const evidenceSha = 'a'.repeat(40)
+assert.deepEqual(readBranchEvidence([], 'work/a'), { exists: false, sha: null })
+assert.deepEqual(readBranchEvidence([{ref:'refs/heads/work/abc',object:{sha:evidenceSha}}], 'work/a'), {exists:false,sha:null})
+assert.deepEqual(readBranchEvidence([{ref:'refs/heads/work/a',object:{sha:evidenceSha}}], 'work/a'), {exists:true,sha:evidenceSha})
+assert.throws(() => readBranchEvidence(null, 'work/a'), /lookup evidence/)
+assert.throws(() => readBranchEvidence([{ref:'refs/heads/work/a',object:{}}], 'work/a'), /identity evidence/)
+assert.deepEqual(readPrEvidence([]), [])
+for (const invalid of [null, {}, [{}], [{number:1,state:'UNKNOWN'}]]) assert.throws(() => readPrEvidence(invalid), /request evidence/)
+const priorInspection = {issue:{body:'old',updated_at:'2026-12-01',state:'open',labels:[]},branch:{exists:true,sha:evidenceSha},uniqueCommits:0,openPr:null,mergedPr:null,result:{action:'REQUEUE'}}
+assert.doesNotThrow(() => assertUnchangedInspection(priorInspection, structuredClone(priorInspection)))
+assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,issue:{...priorInspection.issue,body:'new owner'}}), /ownership/)
+assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,branch:{exists:true,sha:'b'.repeat(40)}}), /Remote evidence/)
+assert.throws(() => assertUnchangedInspection(priorInspection, {...priorInspection,openPr:{number:42}}), /Remote evidence/)
