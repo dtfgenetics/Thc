@@ -56,3 +56,12 @@ node --test scripts/run-orchestrator-codex.test.mjs
 ```
 
 Tests use injected commands for the lifecycle and a real disposable child process for timeout enforcement. They do not launch an authenticated Codex worker or mutate GitHub.
+
+
+## Scheduled setup observations
+
+The ready-job launcher separates intent from observed execution: `executionRequested` records the CLI option; `executed` is false for idle/preview, true only when the cycle confirms execution, and null when a requested run fails or its outcome is unknown. A setup lease or a phase named `executor` does not prove a coding process ran.
+
+With `--status-file=/private/worker-status.json`, setup evidence is retained separately at `worker-status.json.private.json`; use `--evidence-file=/private/other.json` to override. Keep this evidence private. It records the latest reported phase, selected control issue and a bounded diagnostic with configured credentials and common GitHub/Bearer tokens redacted. Receipts contain no diagnostic or candidate output. Runtime errors still surface to the caller, and no retry or claim is authorized by either file. Inspect the durable issue, remote branch and preserved checkout before resuming an interrupted run.
+
+Phase evidence is observational: `planning`, `selected`, then the cycle's available `preflight`, `dispatch`, `provision`, `clone`, `checkout`, `executor` and `publication` reports. Failure to initialize evidence stops before selecting work. Evidence-write failure during setup preserves any existing durable ownership for reconciliation.

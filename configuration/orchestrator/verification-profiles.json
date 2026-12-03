@@ -3,7 +3,7 @@
   "profiles": {
     "repo-control": {
       "commands": [
-        "node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs scripts/run-orchestrator-cycle.test.mjs scripts/publish-orchestrator-candidate.test.mjs scripts/run-ready-orchestrator-job.test.mjs scripts/orchestrator-claim-scope.test.mjs scripts/orchestrator-github-issues.test.mjs",
+        "node --test scripts/project-context.test.mjs scripts/collect-portfolio-backlog.test.mjs scripts/prepare-orchestrator-intake.test.mjs scripts/run-orchestrator-codex.test.mjs scripts/run-orchestrator-cycle.test.mjs scripts/publish-orchestrator-candidate.test.mjs scripts/run-ready-orchestrator-job.test.mjs scripts/orchestrator-claim-scope.test.mjs scripts/orchestrator-github-issues.test.mjs scripts/orchestrator-setup-recovery.test.mjs",
         "node --check scripts/orchestrator.mjs",
         "node --check scripts/orchestrator-plan-job.mjs",
         "node scripts/orchestrator-epic.mjs --manifest=configuration/orchestrator/example-epic-manifest.json",

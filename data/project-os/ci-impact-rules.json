@@ -4,7 +4,9 @@
   "defaultChecks": [
     "verify:project-os-queue"
   ],
-  "workspaceInstallChecks": ["verify:growlens"],
+  "workspaceInstallChecks": [
+    "verify:growlens"
+  ],
   "domains": [
     {
       "id": "portfolio-continuity",
@@ -42,7 +44,9 @@
         "docs/GITHUB_WORKER_ORCHESTRATOR.md",
         "scripts/install-orchestrator-worker.ps1",
         "scripts/orchestrator/labels.mjs",
-        "scripts/orchestrator-labels.test.mjs"
+        "scripts/orchestrator-labels.test.mjs",
+        "scripts/orchestrator/setup-recovery.mjs",
+        "scripts/orchestrator-setup-recovery.test.mjs"
       ],
       "checks": [
         "verify:project-os-core"
@@ -58,7 +62,8 @@
           "scripts/publish-orchestrator-candidate.test.mjs",
           "scripts/run-ready-orchestrator-job.test.mjs",
           "scripts/orchestrator-claim-scope.test.mjs",
-          "scripts/orchestrator-github-issues.test.mjs"
+          "scripts/orchestrator-github-issues.test.mjs",
+          "scripts/orchestrator-setup-recovery.test.mjs"
         ],
         [
           "scripts/test-worker-orchestrator.mjs"

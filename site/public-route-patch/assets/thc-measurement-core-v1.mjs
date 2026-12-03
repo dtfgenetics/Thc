@@ -78,10 +78,11 @@ export function evaluateBandSeries(values,{low,high,sustainSamples=3,clearMargin
     const side=v<lo?'low':v>hi?'high':'normal';
     if(state==='normal'){
       if(side==='normal'){pending=null;count=0}
-      else if(pending===side){
-        count++;
+      else{
+        count=pending===side?count+1:1;
+        pending=side;
         if(count>=sustain){state=side;episodes++;pending=null;count=0}
-      }else{pending=side;count=1}
+      }
     }else{
       const clearLow=lo+margin,clearHigh=hi-margin;
       const cleared=state==='low'?v>=clearLow:v<=clearHigh;
