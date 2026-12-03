@@ -17,6 +17,13 @@ on:
           - harvestOutdoor
   push:
     branches: [main]
+    # Read-only database auditing must not replay the production backlog.
+    paths-ignore:
+      - '.github/workflows/hostinger-db-storage-audit.yml'
+      - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
+      - 'docs/operations/hostinger-db-audit-recipient.pem'
+      - 'docs/operations/wordpress-database-storage-inventory.sql'
+      - 'scripts/deploy/hostinger-db-storage-audit.sh'
 
 permissions:
   actions: write
