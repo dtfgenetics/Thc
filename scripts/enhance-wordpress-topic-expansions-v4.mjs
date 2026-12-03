@@ -79,7 +79,11 @@ for(const [id,item] of Object.entries(expansions.topics)){
   const next=renderLayer(rendered(page.content),block(id,item));
   await writeFile(join(backupDir,`${id}-before.json`),`${JSON.stringify(page,null,2)}\n`);
   const action = !apply ? 'dry-run' : isUnchangedPublishedPage(page,next) ? 'unchanged' : 'updated';
-  if(action === 'updated')await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
+  if(action === 'updated') {
+    await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
+    const fresh = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
+    if (!isUnchangedPublishedPage(fresh, next)) throw new Error(`${id}: published content failed read-back verification; stopping publisher`);
+  }
   results.push({id,route:topic.route,pageId:page.id,sections:item.sections.length,action});
 }
 const report={generatedAt:new Date().toISOString(),apply,topicCount:results.length,results};await writeFile(join(backupRoot,'topic-expansions-v4-report.json'),`${JSON.stringify(report,null,2)}\n`);await writeFile(join(backupDir,'topic-expansions-v4-report.json'),`${JSON.stringify(report,null,2)}\n`);console.log(JSON.stringify(report,null,2));
