@@ -20,15 +20,18 @@
   "coreScience": [
     "A laboratory result belongs to the submitted sample and method. Extending it to a plant, batch, product, or cultivar requires representative sampling and intact identity. The record should link sample ID, source population, increments, composite or individual status, collector, date, mass, container, preservation, transport, receipt condition, laboratory accession, subsampling, preparation, and remaining retained material.",
     "Method scope matters. A validated cannabinoid method for dried flower may not be valid for roots, extracts, wet tissue, soil, or a different concentration range. Results need units, wet or dry basis, sample preparation, method version, instrument platform, calibration, quality controls, detection and quantitation limits, dilution, uncertainty where available, and accreditation scope. “Not detected” means below the method’s detection capability under the reported conditions—not zero.",
-    "Certificates of analysis should be reviewed for identity, dates, authorized signatures, amendments, qualifiers, calculations, and linked corrections. Interlaboratory variation can arise from sampling, moisture correction, extraction, calibration, chromatography, reference materials, analyte definitions, and decision rules. Retests require a written rationale; selecting the most favorable result without investigating disagreement is not evidence control."
+    "Certificates of analysis should be reviewed for identity, dates, authorized signatures, amendments, qualifiers, calculations, and linked corrections. Interlaboratory variation can arise from sampling, moisture correction, extraction, calibration, chromatography, reference materials, analyte definitions, and decision rules. Retests require a written rationale; selecting the most favorable result without investigating disagreement is not evidence control.",
+    "A detection limit concerns distinguishability from background, while a quantitation limit concerns acceptable quantitative performance under specified conditions."
   ],
   "cultivationRelevance": [
-    "Maintain a sample manifest and result-review checklist. Preserve original reports, amended reports, machine-readable data where possible, and the decision record that used them."
+    "Maintain a sample manifest and result-review checklist. Preserve original reports, amended reports, machine-readable data where possible, and the decision record that used them.",
+    "A laboratory report may contain a numerical value alongside a qualifier indicating that the value is estimated or outside the validated measurement range. Preserve these qualifiers when importing results into a database. A comparison between reports requires compatible units, analyte definitions, sample matrices and reporting conventions. If these differ, retain the original results and explain the comparison boundary rather than combining them into a misleading average."
   ],
   "measureAndRecord": [
     "Record source plant or batch ID, sampling plan, increments or subsamples, collector, date and time, container, preservation, custody transfers, laboratory accession number, and matrix.",
     "Record preparation and homogenization method, analytical method and version, accreditation scope where relevant, units and basis, LOD or LOQ, QC results, qualifiers, reported result, uncertainty, and report revision.",
-    "Link each result back to the exact decision it supports. Preserve amended reports, retained-sample information, review notes, and final disposition rather than replacing earlier result versions."
+    "Link each result back to the exact decision it supports. Preserve amended reports, retained-sample information, review notes, and final disposition rather than replacing earlier result versions.",
+    "Record the laboratory's report identifier and any qualifiers attached to individual results."
   ],
   "misconceptions": [
     "A COA proves every unit in the batch has the reported value: The result characterizes the submitted sample under the method used and supports batch inference only to the extent the sampling plan is representative.",
