@@ -117,6 +117,18 @@ fi
 AFTER="$(sha256sum "$PUBLIC_ROOT/games/index.html" | awk '{print $1}')"
 [[ "$BEFORE" == "$AFTER" ]] || fail "validation failure mutated the public route"
 
+# Rejected archives must not accumulate extracted files or empty rollback trees.
+[[ -z "$(find "$DOMAIN" -maxdepth 1 -name '.dtf-stage-*' -print -quit)" ]] || fail "rejected archive left a staging directory"
+[[ -z "$(find "$DOMAIN/.dtf-backups" -mindepth 1 -maxdepth 1 -name '*-bbbbbbbbbbbb-*' -print -quit)" ]] || fail "rejected archive created a backup"
+TRUNCATED="$TMP/truncated.tgz"
+printf 'invalid archive' > "$TRUNCATED"
+if HOME="$TMP/home" bash "$DEPLOYER" activate "$PUBLIC_ROOT" "$BAD_SHA" games "$TRUNCATED" >/dev/null 2>&1; then
+  fail "invalid archive was accepted"
+fi
+[[ -z "$(find "$DOMAIN" -maxdepth 1 -name '.dtf-stage-*' -print -quit)" ]] || fail "invalid archive left a staging directory"
+[[ -z "$(find "$DOMAIN/.dtf-backups" -mindepth 1 -maxdepth 1 -name '*-bbbbbbbbbbbb-*' -print -quit)" ]] || fail "invalid archive created a backup"
+
+
 UNSAFE_ROOT="$TMP/not-public-root"
 mkdir -p "$UNSAFE_ROOT"
 UNSAFE_SHA="cccccccccccccccccccccccccccccccccccccccc"
