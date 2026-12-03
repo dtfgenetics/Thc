@@ -247,10 +247,16 @@ activate() {
   backup="$backup_root/$backup_id"
   manifest="$backup/manifest.tsv"
 
-  rm -rf "$stage"
-  mkdir -p "$stage" "$backup"
-  tar -xzf "$incoming" -C "$stage"
-  validate_stage "$stage" "$source_sha"
+  # Validate before creating a backup. A rejected or truncated archive must
+  # not leave a full extracted staging tree on the hosting filesystem.
+  (
+    trap 'rm -rf -- "$stage"' EXIT
+    mkdir -- "$stage"
+    tar -xzf "$incoming" -C "$stage"
+    validate_stage "$stage" "$source_sha"
+    trap - EXIT
+  )
+  mkdir -p "$backup"
   backup_metadata "$public_root" "$backup"
   printf '%s\n' "$scope" > "$backup/scope"
   printf '%s\n' "$source_sha" > "$backup/source-sha"
