@@ -4,6 +4,7 @@ const read = path => fs.readFileSync(path, 'utf8');
 const responsive = read('site/wordpress/assets/responsive-layout-v1.css');
 const ux = read('site/wordpress/assets/sitewide-ux-polish-v1.css');
 const header = read('scripts/lib/sitewide-header-template-v6.mjs');
+const visual = read('scripts/lib/sitewide-visual-repair-v2.mjs');
 const footer = read('scripts/lib/sitewide-footer-template-v6.mjs');
 const publicNav = JSON.parse(read('data/public-navigation.json'));
 const siteNav = JSON.parse(read('data/site-navigation-v6.json'));
@@ -52,6 +53,9 @@ for (const token of [
   "event.key==='Escape'",
   "if(window.innerWidth>1120)setOpen(false)",
   'SITEWIDE_MOBILE_POLISH_STYLE_TAG',
+  '--dtf-mobile-gutter:var(--dtf-layout-gutter,14px)',
+  'font-size:clamp(2rem,8vw,3rem)!important;line-height:1.08!important',
+  '.dtf-global-nav a{min-height:44px!important',
 ]) requireToken(header, token, 'header');
 
 for (const token of [
@@ -59,6 +63,11 @@ for (const token of [
   'data-dtf-sitewide-footer="canonical-eight-v1"',
   'href="/tools/">Tools</a>',
 ]) requireToken(footer, token, 'footer');
+
+for (const token of [
+  'line-height:var(--dtf-ux-heading-leading,1.12)!important',
+  '.feature-copy{display:flex;flex-direction:column;min-height:0}',
+]) requireToken(visual, token, 'visual repair system');
 
 const canonicalLabels = ['Home','Seeds','Learn','Courses','Tools','Games','Community','Shop'];
 for (const [label, nav] of [['public-navigation', publicNav.primaryNavigation], ['site-navigation-v6', siteNav.primaryNavigation], ['site-registry', siteRegistry.information_architecture?.canonical_primary_navigation]]) {
