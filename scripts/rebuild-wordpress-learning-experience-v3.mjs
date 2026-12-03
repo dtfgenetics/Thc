@@ -161,7 +161,7 @@ function chooseMedia(media, groups, used = new Set()) {
 function imageUrl(item) { return item?.source_url || item?.guid?.rendered || ''; }
 function imageAlt(item, fallback) { return plain(item?.alt_text || rendered(item?.title) || fallback); }
 function img(item, alt, { ratio = '4/3', eager = false, sizes } = {}) {
-  if (!item) return '<div class="v3-image-placeholder" aria-hidden="true"></div>';
+  if (!item) return `<div class="v3-image-placeholder" role="img" aria-label="${esc(alt)}"><span>Teaching Healthy Cultivation</span><strong>${esc(alt)}</strong></div>`;
   const original = imageUrl(item);
   let src = original;
   let responsive = '';
@@ -175,7 +175,7 @@ function img(item, alt, { ratio = '4/3', eager = false, sizes } = {}) {
     const srcset = [320, 480, 640, 800, 960].map(width => `${variant(width)} ${width}w`).join(', ');
     responsive = ` srcset="${esc(srcset)}" sizes="${esc(sizes)}"`;
   }
-  return `<img src="${esc(src)}"${responsive} alt="${esc(imageAlt(item, alt))}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:${esc(ratio)}">`;
+  return `<img src="${esc(src)}"${responsive} alt="${esc(imageAlt(item, alt))}" ${eager ? 'loading="eager" fetchpriority="high" data-no-lazy="1"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:${esc(ratio)}">`;
 }
 function btn(href, label, primary = true) { return `<a class="v3-btn ${primary ? 'primary' : 'secondary'}" href="${esc(href)}">${esc(label)}</a>`; }
 function textLink(href, label) { return `<a class="v3-text-link" href="${esc(href)}">${esc(label)} <span aria-hidden="true">→</span></a>`; }
