@@ -12,6 +12,11 @@ on:
       - scripts/package-public-suite-wordpress.py
       - scripts/wordpress_suite_registry_patch.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
+      - scripts/test-public-hub-contract.mjs
       - .github/workflows/external-game-integration-ci.yml
   pull_request:
     branches: [main]
@@ -23,6 +28,11 @@ on:
       - scripts/package-public-suite-wordpress.py
       - scripts/wordpress_suite_registry_patch.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
+      - scripts/test-public-hub-contract.mjs
       - .github/workflows/external-game-integration-ci.yml
 
 permissions:
@@ -61,6 +71,11 @@ jobs:
           grep -Fq 'id="dtf-responsive-layout-v1"' scripts/package-public-suite-wordpress.py
           grep -Fq 'id="dtf-sitewide-ux-polish-v1"' scripts/package-public-suite-wordpress.py
           echo 'external game restaging must reapply the DTFSeeds shell'
+
+      - name: Verify packaged hub identity and rollback gates
+        run: |
+          node scripts/test-public-hub-contract.mjs
+          node --test scripts/test-public-suite-packaged-hubs.mjs
 
       - name: Assemble and validate transactional bridge
         shell: bash

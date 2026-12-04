@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Release lane to publish
+        description: Preview the plan or choose a release lane
         required: true
-        default: full
+        default: preview
         type: choice
         options:
+          - preview
           - full
           - auto
           - publicSuite
@@ -20,6 +21,9 @@ on:
     # Read-only database auditing and gateway-only repairs must not replay the production backlog.
     paths-ignore:
       - '.github/workflows/dtfseeds-production-gateway.yml'
+      - '.github/workflows/dtfseeds-production-gateway-ci.yml'
+      - 'scripts/run-workflow-and-wait.sh'
+      - 'scripts/test-workflow-observation.sh'
       - '.github/workflows/hostinger-db-storage-audit.yml'
       - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
       - 'docs/operations/hostinger-db-audit-recipient.pem'
@@ -37,7 +41,7 @@ jobs:
     name: Plan production release
     runs-on: ubuntu-latest
     outputs:
-      deploy: ${{ steps.plan.outputs.deploy }}
+      deploy: ${{ steps.admit.outputs.deploy }}
       public_suite: ${{ steps.plan.outputs.public_suite }}
       wordpress: ${{ steps.plan.outputs.wordpress }}
       education: ${{ steps.plan.outputs.education }}
@@ -54,13 +58,22 @@ jobs:
       - name: Build route-aware release plan
         id: plan
         env:
-          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'preview' && inputs.mode || 'auto' }}
           RELEASE_BASE: ''
           RELEASE_FALLBACK_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
         shell: bash
         run: |
           set -euo pipefail
           node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
+
+      - name: Admit only qualified production plans
+        id: admit
+        env:
+          RELEASE_REQUEST: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/authorize-dtfseeds-release.mjs "$RUNNER_TEMP/dtfseeds-release-plan.json" "$GITHUB_EVENT_NAME" "$RELEASE_REQUEST" "$GITHUB_SHA"
 
       - name: Record release plan
         shell: bash
@@ -71,6 +84,7 @@ jobs:
             echo '- Source: `${{ github.sha }}`'
             echo '- Event: `${{ github.event_name }}`'
             echo '- Requested mode: `${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}`'
+            echo '- Deployment decision: `${{ steps.admit.outputs.decision }}`'
             echo '- Public Suite: `${{ steps.plan.outputs.public_suite }}`'
             echo '- WordPress: `${{ steps.plan.outputs.wordpress }}`'
             echo '- Education: `${{ steps.plan.outputs.education }}`'

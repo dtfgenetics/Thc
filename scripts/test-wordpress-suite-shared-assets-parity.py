@@ -58,6 +58,34 @@ package_exact = {
 }
 bridge_exact = {path for path in bridge_shared if not path.startswith("assets/vendor/")}
 
+
+# This public Atlas illustration is owned as a single shared asset. Do not
+# admit the full Education assets directory into this transaction.
+chlorosis = "assets/education/infographics/chlorosis-pattern-check.svg"
+chlorosis_page = PUBLIC_ROOT / "atlas/leaf-module/chlorosis/index.html"
+if f'src="/{chlorosis}"' not in chlorosis_page.read_text() or not (PUBLIC_ROOT / chlorosis).is_file():
+    raise SystemExit("Atlas chlorosis route must reference its checked-in illustration")
+for contract, paths in {
+    "package allowlist": package_exact,
+    "package required": literal_collection(PACKAGE, "required"),
+    "WordPress bridge": bridge_exact,
+}.items():
+    if chlorosis not in paths:
+        raise SystemExit(f"Atlas chlorosis illustration missing from {contract}")
+workflow = (ROOT / ".github/workflows/deploy-public-suite-wordpress-v2.yml").read_text()
+if workflow.splitlines().count(f"            {chlorosis}") != 1 or workflow.splitlines().count(f"                  '{chlorosis}',") != 1:
+    raise SystemExit("Atlas chlorosis illustration missing from archive and deployment verification")
+
+atlas_step = workflow.split("      - name: Verify Atlas live routes", 1)[1].split("\n      - name:", 1)[0]
+for required_check in (
+    f"asset_path='{chlorosis}'",
+    "/atlas/leaf-module/chlorosis/",
+    r"image/svg\+xml",
+    'cmp "site/public-route-patch/$asset_path" "$live_svg"',
+):
+    if required_check not in atlas_step:
+        raise SystemExit(f"Atlas live verification omits {required_check}")
+
 referenced_assets: set[str] = set()
 for suffix in ("*.html", "*.js", "*.mjs"):
     for source in PUBLIC_ROOT.rglob(suffix):

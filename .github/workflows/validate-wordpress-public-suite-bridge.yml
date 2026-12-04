@@ -6,6 +6,13 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-suite-resource-aware.py
+      - site/public-route-patch/assets/education/infographics/chlorosis-pattern-check.svg
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
       - scripts/wordpress-suite-v2/**
       - .github/workflows/validate-wordpress-public-suite-bridge.yml
   push:
@@ -13,6 +20,13 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-suite-resource-aware.py
+      - site/public-route-patch/assets/education/infographics/chlorosis-pattern-check.svg
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
       - scripts/wordpress-suite-v2/**
       - .github/workflows/validate-wordpress-public-suite-bridge.yml
       - .github/wordpress-suite-bridge-trigger.txt
@@ -52,6 +66,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --test scripts/test/wait-for-public-suite-fixture.test.mjs
           python -m py_compile scripts/package-public-suite-wordpress.py scripts/assemble-wordpress-suite-v2.py
           python scripts/assemble-wordpress-suite-v2.py "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
           node --check "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
@@ -78,10 +93,8 @@ jobs:
           run_url="$(gh workflow run build-dtfseeds-public-suite.yml --ref "$FIXTURE_REF")"
           run_id="${run_url##*/}"
           [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "Could not parse public-suite build run from: $run_url" >&2; exit 1; }
-          actual_sha="$(gh run view "$run_id" --json headSha --jq .headSha)"
-          [[ "$actual_sha" == "$FIXTURE_SHA" ]] || { echo "Fixture revision mismatch: expected $FIXTURE_SHA, got $actual_sha" >&2; exit 1; }
+          node scripts/wait-for-public-suite-fixture.mjs "$GITHUB_REPOSITORY" "$run_id" "$FIXTURE_SHA"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          gh run watch "$run_id" --exit-status
 
       - name: Download current fully validated app fixture
         shell: bash
@@ -138,6 +151,7 @@ jobs:
                   'atlas/assets/THC-ENC-001_VIS-06_Achene_Embryo_Germination_v3.0.0.jpg',
                   'atlas/assets/THC-ENC-001_VIS-05_Reproductive_Structures_v3.0.0.jpg',
                   'atlas/assets/THC-ENC-001_VIS-03_Nodes_Internodes_Branching_v3.0.0.jpg',
+                  'assets/education/infographics/chlorosis-pattern-check.svg',
                   'assets/project-os-release-fingerprint.json'
               ]
               for path in required: assert path in names, path
@@ -160,7 +174,7 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import ast, os, pathlib, re
+          import os, pathlib
           path = pathlib.Path(os.environ['RUNNER_TEMP']) / 'deploy-public-suite-via-wordpress-v2.mjs'
           text = path.read_text()
           checks = {
@@ -183,9 +197,6 @@ jobs:
               'finalize endpoint': "register_rest_route('dtf-suite/v2-${deploymentId}', '/finalize'" in text,
               'ambiguous commit polling': 'Polling persisted server state before any recovery action.' in text,
               'app-only WordPress ownership boundary': 'Home and Learn are WordPress-owned and are verified independently after this app-only transaction.' in text,
-              # Validate the executable route contract against the packaged fixture.
-              # This fails on missing routes, duplicate routes, and copy drift without
-              # maintaining a second hardcoded list of customer-facing slogans.
               'unified shell allowlist': 'games/dtf-shell.css' in text,
               'Project OS fingerprint exact-file allowlist': "'assets/project-os-release-fingerprint.json'" in text,
               'Protect the Plants deployment scope': 'games/protect-the-plants' in text,
@@ -200,20 +211,46 @@ jobs:
               'stale touched lock refuses takeover': 'dtf_stale_touched_lock' in text,
               'client recovery inspects persisted state': 'const state = await getState();' in text and 'recoverFailure' in text,
           }
-          match = re.search(r"const liveChecks = (\[[\s\S]*?\]);", text)
-          assert match, 'generated liveChecks contract not found'
-          routes = ast.literal_eval(match.group(1))
-          for route in ('/games/', '/tools/', '/projects/'):
-              markers = [marker for candidate, marker in routes if candidate == route]
-              fixture = pathlib.Path(os.environ['SUITE_ROOT']) / route.strip('/') / 'index.html'
-              checks[f'current {route} verification matches packaged page'] = (
-                  len(markers) == 1 and bool(markers[0]) and fixture.is_file()
-                  and markers[0].casefold() in fixture.read_text().casefold()
-              )
+          checks['archive preflight before authentication'] = 0 <= text.find('const packagedHubSources = packagedHubVerifier.readPackagedHubSources(archive);') < text.find('const auth = ')
+          checks['archive-derived verification before finalization'] = 'await packagedHubVerifier.verifyPackagedHubRoutes(packagedHubSources,' in text and 0 <= text.find('await verifyLive();') < text.find('const final = await finalizeWithBridgeRecovery();')
           missing = [name for name, ok in checks.items() if not ok]
           for name, ok in checks.items(): print(f'{name}: {"PASS" if ok else "FAIL"}')
           if missing: raise SystemExit('missing hardened controls: ' + ', '.join(missing))
           PY
+
+      - name: Exercise exact packaged hub contracts and rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/test-public-suite-packaged-hubs.mjs
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          import { PACKAGED_HUB_ENTRIES, readPackagedHubSources, verifyPackagedHubRoutes } from './scripts/public-suite-packaged-hubs.mjs';
+          const archive = readFileSync(join(process.env.RUNNER_TEMP, 'dtf-public-suite-wordpress.zip'));
+          const sources = readPackagedHubSources(archive);
+          const options = {
+            siteUrl: 'https://fixture.invalid', tag: 'ci', attempts: 1,
+            fetchImpl: async url => {
+              const entry = new URL(url).pathname.slice(1) + 'index.html';
+              assert.ok(PACKAGED_HUB_ENTRIES.includes(entry));
+              return { ok: true, status: 200, url, headers: new Headers({ 'content-type': 'text/html' }), text: async () => sources[entry] };
+            }
+          };
+          const results = await verifyPackagedHubRoutes(sources, options);
+          assert.equal(results.length, 3);
+          const stale = { ...options, fetchImpl: async url => {
+            const response = await options.fetchImpl(url);
+            if (new URL(url).pathname === '/tools/') {
+              const html = await response.text();
+              response.text = async () => html.replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i, '$1Stale CI heading$2');
+            }
+            return response;
+          }};
+          await assert.rejects(verifyPackagedHubRoutes(sources, stale), /tools.*H1/);
+          console.log('Exact packaged hub contracts: PASS');
+          NODE
 
       - name: Upload validated deploy inputs
         uses: actions/upload-artifact@v4
