@@ -72,14 +72,14 @@ test('ZIP inspection consumes the exact already-hashed bytes with bounded isolat
   } }), source);
 });
 
-let assembled;
+let assembled, resourceAssembled;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'dtf-hub-transaction-'));
 try {
   const output = path.join(temporary, 'publisher.mjs');
   // Reproduce Git's LF checkout used by Linux CI without touching pinned fragments.
   const fixtureScripts = path.join(temporary, 'scripts');
   fs.mkdirSync(path.join(fixtureScripts, 'wordpress-suite-v2'), { recursive: true });
-  for (const name of ['assemble-wordpress-suite-v2.py', 'public-suite-packaged-hubs.mjs', 'verify-public-hub-contract.mjs']) fs.writeFileSync(path.join(fixtureScripts, name), fs.readFileSync(path.join(root, 'scripts', name), 'utf8').replaceAll('\r\n', '\n'));
+  for (const name of ['assemble-wordpress-suite-v2.py', 'assemble-wordpress-resource-v2.py', 'public-suite-packaged-hubs.mjs', 'verify-public-hub-contract.mjs']) fs.writeFileSync(path.join(fixtureScripts, name), fs.readFileSync(path.join(root, 'scripts', name), 'utf8').replaceAll('\r\n', '\n'));
   for (let index = 0; index < 7; index++) {
     const name = `part-${String(index).padStart(2, '0')}.jsfrag`;
     fs.writeFileSync(path.join(fixtureScripts, 'wordpress-suite-v2', name), fs.readFileSync(path.join(root, 'scripts/wordpress-suite-v2', name), 'utf8').replaceAll('\r\n', '\n'));
@@ -90,11 +90,15 @@ try {
   assert.match(report, /base_sha256=ce032fd96fa576bd4f485f22eedf7209fa444bd784bcb6acea2af7216446a34b/);
   execFileSync(process.execPath, ['--check', output], { windowsHide: true, timeout: 60000 });
   assembled = fs.readFileSync(output, 'utf8');
+  const resourceOutput = path.join(temporary, 'resource-publisher.mjs');
+  execFileSync(python, [path.join(fixtureScripts, 'assemble-wordpress-resource-v2.py'), resourceOutput, 'high-iq'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120000 });
+  execFileSync(process.execPath, ['--check', resourceOutput], { windowsHide: true, timeout: 60000 });
+  resourceAssembled = fs.readFileSync(resourceOutput, 'utf8');
 } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 
-async function publisherHarness(bytes, { stale = false } = {}) {
+async function publisherHarness(bytes, { stale = false, publisherText = assembled } = {}) {
   const calls = [], messages = [];
-  let code = assembled;
+  let code = publisherText;
   for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
   const anchor = '\ntry {\n  const pre = await queryCodeSnippetsPlugin();';
   assert.equal(code.split(anchor).length, 2);
@@ -105,7 +109,7 @@ wpRequest = async () => { calls.push('wordpress-write'); return { ok: true, body
 uploadArchive = async () => { calls.push('upload'); };
 commitWithRecovery = async () => { calls.push('commit'); };
 flushHostingerCacheBestEffort = async () => true;
-verifyRoute = async () => true;
+verifyRoute = async route => { calls.push('verify-route:' + route); return true; };
 getState = async () => ({ status: 'deployed', applied: ['tools'] });
 postSuite = async operation => { calls.push(operation); return { body: { ok: true } }; };
 cleanupTemporaryTools = async () => {};
@@ -141,4 +145,22 @@ test('assembled publisher verifies current packaged hubs before finalizing and r
   assert.ok(stale.calls.indexOf('rollback') > stale.calls.indexOf('commit'));
   assert.ok(stale.calls.indexOf('finalize') > stale.calls.indexOf('rollback'), 'only rollback cleanup finalizes after failure');
   assert.equal(stale.messages.some(message => message.includes('"ok":true')), false);
+});
+
+
+test('independent High IQ publisher accepts its resource-only archive without requiring suite hubs', async () => {
+  assert.doesNotMatch(resourceAssembled, /packagedHubVerifier|packagedHubSources|HUB_ZIP_READER/);
+  assert.match(resourceAssembled, /Resource manifest identity does not match the fixed publisher/);
+  assert.match(resourceAssembled, /dtf_resource_high_iq_deploy_lock/);
+  const resource = JSON.parse(fs.readFileSync(path.join(root,'site/deployment/release-resources.json'),'utf8')).resources['high-iq'];
+  const resourceArchive = zip([
+    ...resource.requiredFiles.map(entry => [entry, entry.endsWith('index.html') ? '<!doctype html><html><body><h1>High IQ</h1></body></html>' : 'fixture']),
+    ['.dtf-resource-manifest.json', JSON.stringify({ schemaVersion:1, purpose:'dtfseeds-public-resource',resourceId:'high-iq',route:resource.route,artifactRoot:resource.artifactRoot,productionTarget:resource.productionTarget,checkpointTag:resource.checkpointTag })],
+  ]);
+  const result = await publisherHarness(resourceArchive, { publisherText: resourceAssembled });
+  await result.run;
+  assert.deepEqual(result.calls.filter(call => call.startsWith('verify-route:')), ['verify-route:/games/high-iq/']);
+  assert.equal(result.calls.includes('rollback'),false);
+  assert.ok(result.calls.includes('finalize'));
+  assert.ok(result.messages.some(message=>message.includes('"verifiedRoutes":1')));
 });

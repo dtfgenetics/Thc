@@ -19,8 +19,9 @@ with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as
         entry = matches[0]
         if entry.is_dir() or entry.file_size < 1 or entry.file_size > limit or entry.flag_bits & 1 or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED) or ((entry.external_attr >> 16) & 0o170000) == 0o120000:
             raise ValueError('Invalid or oversized packaged hub: ' + path)
-        content = archive.read(entry)
-        if len(content) != entry.file_size:
+        with archive.open(entry) as stream:
+            content = stream.read(limit + 1)
+        if len(content) > limit or len(content) != entry.file_size:
             raise ValueError('Packaged hub size differs: ' + path)
         sources[path] = content.decode('utf-8')
     print(json.dumps(sources, ensure_ascii=True))

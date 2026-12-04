@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
       - scripts/wordpress_suite_registry_patch.py
       - scripts/public-suite-packaged-hubs.mjs
       - scripts/test-public-suite-packaged-hubs.mjs
@@ -17,6 +18,7 @@ on:
     branches: [main]
     paths:
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
       - scripts/wordpress_suite_registry_patch.py
       - scripts/public-suite-packaged-hubs.mjs
       - scripts/test-public-suite-packaged-hubs.mjs
