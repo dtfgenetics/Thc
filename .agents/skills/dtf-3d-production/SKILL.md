@@ -22,7 +22,7 @@ Before editing or generating 3D:
 3. For game work, use the canonical game source map before touching an integration copy.
 4. Use `dtf-game-production` / `dtf-game-portfolio-upgrade` for gameplay ownership.
 5. Use `dtf-game-asset-production` / ingest/batch skills for the broader asset lifecycle.
-6. Use `dtf-web-quality-gate` for visitor-facing runtime, responsive, accessibility, Lighthouse, visual, and live-parity checks.
+6. Use `dtf-web-quality-gate` for visitor-facing runtime, responsive, accessibility, visual, and live-parity checks.
 7. Use `dtfseeds-production-publishing` / repair skills for publication and production recovery.
 
 ## Core rule
