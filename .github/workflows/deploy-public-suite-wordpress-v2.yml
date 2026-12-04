@@ -403,6 +403,9 @@ jobs:
               assert '/games/high-land/' not in set(manifest['resourceOwnedRoutesExcluded'])
               assert 'games/high-land' in manifest['targets']
               assert 'games/high-iq' not in manifest['targets']
+              atlas_asset = 'assets/education/infographics/chlorosis-pattern-check.svg'
+              with open('site/public-route-patch/' + atlas_asset, 'rb') as source:
+                  assert z.read(atlas_asset) == source.read(), 'Atlas illustration archive bytes differ from publisher expectation'
           PY
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
 
