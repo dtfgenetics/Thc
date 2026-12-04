@@ -35,6 +35,7 @@ jobs:
           node --check scripts/plan-dtfseeds-release.mjs
           node --check scripts/plan-dtfseeds-resource-release.mjs
           node --check scripts/publish-wordpress-learning-center-expansion-v1.mjs
+          node scripts/test-learning-expansion-mutation-safety.mjs
           node --check scripts/update-wordpress-learn-expansion-v1.mjs
           node --check scripts/prepare-learning-v3-owner-aware-publisher.mjs
           node --check scripts/prepare-learning-owner-aware-followup-publishers.mjs
