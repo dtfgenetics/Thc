@@ -23,7 +23,9 @@ const request = runInNewContext(source.slice(start, end) + '\nrequest', {
     calls.push({ url, options });
     const response = responses.shift();
     if (response instanceof Error) throw response;
-    return { ok: response === 200, status: response, text: async () => '{}' };
+    const status = typeof response === 'number' ? response : response.status;
+    const body = typeof response === 'number' ? {} : response.body;
+    return { ok: status === 200, status, text: async () => JSON.stringify(body) };
   }
 });
 for (const method of ['POST', 'post', 'PUT', 'PATCH', 'DELETE']) {
@@ -41,5 +43,19 @@ for (const method of ['GET', 'get', 'HEAD']) {
   await request('/page', { method });
   assert.equal(calls.length, 2);
   assert.equal(calls[0].options.redirect, 'follow');
+}
+// A database refusal is not transient, even if a proxy reports a retryable status.
+for (const method of ['GET', 'HEAD', 'POST']) {
+  calls.length = 0;
+  responses = [{ status: 503, body: { code: 'db_update_error' } }, 200];
+  await assert.rejects(request('/page', { method }), error => error.body?.code === 'db_update_error');
+  assert.equal(calls.length, 1, method + ' must stop on database refusal');
+}
+// Permanent HTTP failures must not consume the read retry budget.
+for (const status of [400, 401, 403, 404]) {
+  calls.length = 0;
+  responses = [status, 200];
+  await assert.rejects(request('/page', { method: 'GET' }), error => error.status === status);
+  assert.equal(calls.length, 1);
 }
 console.log('Learning publisher mutation safety: PASS');
