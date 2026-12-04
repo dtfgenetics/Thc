@@ -19,20 +19,23 @@
   "coreScience": [
     "Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
     "A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
-    "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work."
+    "Strong causal evidence combines a defined intervention, suitable control, randomization or credible adjustment, temporal order, mechanism, dose or gradient where relevant, replication, and consistency with alternative evidence. Observational data remain valuable for surveillance and hypothesis generation. Models can adjust only for measured, correctly modeled variables; a high correlation coefficient or predictive accuracy does not prove the intervention will work.",
+    "A causal diagram is an explicit statement of assumptions rather than proof of those assumptions. Different plausible diagrams can imply different adjustment strategies and interpretations of the same observed association."
   ],
   "cultivationRelevance": [
-    "Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis."
+    "Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis.",
+    "In a fictional observational dataset, outdoor temperature and electricity use increase together. Ask learners whether temperature, season, occupancy or another variable could explain the association. Draw two plausible causal diagrams and identify what additional evidence would help distinguish them. A forecasting model may predict electricity use accurately without identifying the effect of an intervention. The exercise demonstrates why prediction accuracy alone cannot settle a causal question."
   ],
   "measureAndRecord": [
     "Define exposure, outcome, population, time order, and the causal question explicitly. Draw or document plausible confounders, mediators, colliders, selection mechanisms, and alternative explanations before choosing adjustment variables.",
     "Record allocation or intervention status, controls, repeated measures, missingness, model specification, effect estimates, uncertainty, sensitivity analyses, and whether key variables were measured before or after the exposure.",
-    "Match the final wording to the design: use association language for observational evidence unless stronger causal assumptions are justified, and state which assumptions remain untested."
+    "Match the final wording to the design: use association language for observational evidence unless stronger causal assumptions are justified, and state which assumptions remain untested.",
+    "Distinguish variables measured before the exposure from those that may have changed as a consequence of it."
   ],
   "misconceptions": [
-    "A strong correlation proves a strong causal effect. Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
-    "Controlling for every available variable always improves causal inference. Adjusting for mediators, colliders, or variables affected by the exposure can create bias.",
-    "A predictive model identifies which intervention will change the outcome. Prediction can exploit associations that are useful for forecasting without representing causal mechanisms."
+    "A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+    "Controlling for every available variable always improves causal inference: Adjusting for mediators, colliders, or variables affected by the exposure can create bias.",
+    "A predictive model identifies which intervention will change the outcome: Prediction can exploit associations that are useful for forecasting without representing causal mechanisms."
   ],
   "evidenceLimits": [
     "Causal conclusions depend on design plus assumptions about confounding, selection, measurement, interference, and model structure; some assumptions cannot be verified from the observed data alone.",
@@ -48,7 +51,7 @@
   "knowledgeCheck": [
     "For \"Correlation, Causation, and Confounding\", explain the mechanism behind this objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
     "A learner claims, \"A strong correlation proves a strong causal effect.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
-    "Applied case — Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis. Build a verification plan using the lesson's record set (Exposure and outcome definitions; time order; population; candidate confounders/mediators/colliders; allocation; control; repeated measures; missingness; model; effect estimate/uncertainty; sensitivity checks; alternative explanations; causal wording decision.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+    "Applied case — Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis. Build a verification plan using the lesson's record set (Exposure and outcome definitions; time order; population; candidate confounders/mediators/colliders; allocation; control; repeated measures; missingness; model; effect estimate/uncertainty; sensitivity checks; alternative explanations; causal wording decision). What would you compare before and after the action, and what result would make you revise the original interpretation?"
   ],
   "assessmentStatus": "Draft questions only. Answer rationale and independent assessment review are pending.",
   "publicationAuthorized": true,

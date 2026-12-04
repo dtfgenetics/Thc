@@ -24,7 +24,8 @@
     "Dimensional analysis is a practical error control. Units should cancel through a calculation, leaving the expected result. Equations should preserve unrounded input values, while reported digits should reflect measurement resolution and uncertainty. Spreadsheets need locked unit columns, validation rules, and explicit conversions rather than mixed units hidden inside formulas. A unit conversion can be mathematically correct while the conclusion remains biologically wrong if sample identity, time, or basis changed."
   ],
   "cultivationRelevance": [
-    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context."
+    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context.",
+    "A useful classroom exercise is to compare two fictional laboratory reports that express the same quantity using different units. Ask learners to establish whether the values share a denominator before converting them. For example, a concentration of 1 milligram per gram is 0.1 percent by mass, but a concentration expressed per litre cannot be converted to that mass fraction without additional information about density. Require learners to explain the assumptions behind their comparison."
   ],
   "measureAndRecord": [
     "Record the quantity name, original value, unit symbol, prefix, sample or system basis, wet or dry state, and numerator/denominator definition before any conversion. Preserve the unconverted source value so later reviewers can reconstruct the calculation.",
@@ -32,9 +33,9 @@
     "At review, verify dimensional consistency, basis consistency, and whether percentage, ppm, mg/L, mg/kg, µmol/m²/s, or other expressions are being compared on equivalent terms. Flag values that cannot be normalized without additional context."
   ],
   "misconceptions": [
-    "ppm is one universal concentration unit in every context. Parts per million is a ratio and its practical meaning depends on whether the basis is mass/mass, mass/volume, or an instrument-specific estimate.",
-    "EC can be converted to ppm without naming the instrument factor. EC is a conductivity measurement, while displayed ppm is an estimated TDS value based on a selected conversion factor.",
-    "A percentage is self-explanatory without numerator, denominator, or basis. Percentages can refer to mass, volume, area, recovery, concentration, or relative change and are ambiguous without the stated basis."
+    "ppm is one universal concentration unit in every context: Parts per million is a ratio and its practical meaning depends on whether the basis is mass/mass, mass/volume, or an instrument-specific estimate.",
+    "EC can be converted to ppm without naming the instrument factor: EC is a conductivity measurement, while displayed ppm is an estimated TDS value based on a selected conversion factor.",
+    "A percentage is self-explanatory without numerator, denominator, or basis: Percentages can refer to mass, volume, area, recovery, concentration, or relative change and are ambiguous without the stated basis."
   ],
   "evidenceLimits": [
     "Correct units prevent dimensional and conversion errors but do not establish sample representativeness, instrument accuracy, method suitability, or biological causation.",
@@ -50,7 +51,7 @@
   "knowledgeCheck": [
     "For \"Measurement Units and Conversion Discipline\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
     "A learner claims, \"ppm is one universal concentration unit in every context.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
-    "Applied case — Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context. Build a verification plan using the lesson's record set (Quantity name; value; unit and symbol; prefix; sample or system basis; wet/dry state; numerator/denominator; conversion equation and source; original value; reported value; rounding rule; reviewer.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+    "Applied case — Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context. Build a verification plan using the lesson's record set (Quantity name; value; unit and symbol; prefix; sample or system basis; wet/dry state; numerator/denominator; conversion equation and source; original value; reported value; rounding rule; reviewer). What would you compare before and after the action, and what result would make you revise the original interpretation?"
   ],
   "assessmentStatus": "Draft questions only. Answer rationale and independent assessment review are pending.",
   "publicationAuthorized": true,
