@@ -338,30 +338,7 @@ rollback() {
   scope_items "$scope"
   local item had_old extra allowed candidate
   local -A seen=()
-  while IFS=
-  restore_manifest "$public_root" "$backup" "$failed"
-  restore_metadata "$public_root" "$backup"
-
-  [[ -s "$public_root/games/index.html" ]] || die "rollback did not restore the game hub"
-  printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$backup/rolled-back-at"
-  echo "rolled_back=$backup_id"
-}
-
-main() {
-  [[ "$#" -ge 1 ]] || die "usage: $0 {package|inventory|activate|rollback} ..."
-  local action="$1"
-  shift
-  case "$action" in
-    package) package_release "$@" ;;
-    inventory) inventory_backups "$@" ;;
-    activate) activate "$@" ;;
-    rollback) rollback "$@" ;;
-    *) die "unknown action: $action" ;;
-  esac
-}
-
-main "$@"
-\t' read -r item had_old extra; do
+  while IFS=$'\t' read -r item had_old extra; do
     allowed=0
     for candidate in "${ITEMS[@]}"; do
       if [[ "$item" == "$candidate" ]]; then allowed=1; break; fi
