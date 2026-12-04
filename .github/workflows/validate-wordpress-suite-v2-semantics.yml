@@ -5,7 +5,11 @@ on:
   pull_request:
     paths:
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
       - scripts/wordpress_suite_registry_patch.py
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
       - scripts/wordpress-suite-v2/**
       - site/deployment/public-apps.json
       - .github/workflows/validate-wordpress-suite-v2-semantics.yml
@@ -14,7 +18,11 @@ on:
     branches: [main]
     paths:
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-resource-v2.py
       - scripts/wordpress_suite_registry_patch.py
+      - scripts/public-suite-packaged-hubs.mjs
+      - scripts/test-public-suite-packaged-hubs.mjs
+      - scripts/verify-public-hub-contract.mjs
       - scripts/wordpress-suite-v2/**
       - site/deployment/public-apps.json
       - .github/workflows/validate-wordpress-suite-v2-semantics.yml
@@ -100,9 +108,9 @@ jobs:
             'learn static forbidden': "strpos($name, 'learn/')" in text,
             'blog static forbidden': "strpos($name, 'blog/')" in text,
             'app-only WordPress ownership boundary': 'Home and Learn are WordPress-owned and are verified independently after this app-only transaction.' in text,
-            'current games marker': 'Pick what is playable. See what is coming next.' in text,
-            'current tools marker': 'Grow with records. Diagnose with evidence.' in text,
-            'durable projects marker': 'DTF Projects' in text,
+            'exact archive preflight before authentication': 0 <= text.find('const packagedHubSources = packagedHubVerifier.readPackagedHubSources(archive);') < text.find('const auth = '),
+            'all three packaged hub contracts': all(entry in text for entry in ['games/index.html', 'tools/index.html', 'projects/index.html']) and 'verifyHubContract(source, html)' in text,
+            'live hub contracts before finalization': 'await packagedHubVerifier.verifyPackagedHubRoutes(packagedHubSources,' in text and 0 <= text.find('await verifyLive();') < text.find('const final = await finalizeWithBridgeRecovery();'),
             'Protect the Plants route': "['/games/protect-the-plants/', 'Protect the Plants']" in text,
             'Protect the Plants API gate': '/games/protect-the-plants/api.php?action=active' in text,
           }
@@ -110,6 +118,8 @@ jobs:
           for name,ok in checks.items(): print(f'{name}: {"PASS" if ok else "FAIL"}')
           if missing: raise SystemExit('missing controls: '+', '.join(missing))
           PY
+      - name: Exercise packaged hub identity and rollback
+        run: node --test scripts/test-public-suite-packaged-hubs.mjs
       - name: Report v2 semantic gate
         if: always()
         continue-on-error: true
@@ -125,7 +135,7 @@ jobs:
                   '## Hardened WordPress suite v2 semantic gate','',
                   `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
                   `Commit: \`${context.sha}\``, `Result: **${process.env.STATUS}**`,'',
-                  'This read-only gate reassembles the hash-pinned v2 source, validates registry parity, Node and embedded PHP syntax, requires all seven per-deployment REST endpoints, verifies the unguessable per-run token transports without a capability-dependent custom-route callback, and checks archive safety, transaction recovery, Code Snippets safe-mode cleanup, app-only WordPress ownership boundaries, durable live-route markers, and the Protect the Plants route/API gate.'
+                  'This read-only gate reassembles the hash-pinned v2 source, validates registry parity, Node and embedded PHP syntax, requires all seven per-deployment REST endpoints, verifies the unguessable per-run token transports without a capability-dependent custom-route callback, and checks archive safety, transaction recovery, Code Snippets safe-mode cleanup, app-only WordPress ownership boundaries, archive-derived hub contracts, and the Protect the Plants route/API gate.'
                 ].join('\n')
               });
             } catch (error) {

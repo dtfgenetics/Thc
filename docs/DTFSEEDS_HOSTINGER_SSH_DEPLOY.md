@@ -94,6 +94,16 @@ Backups live outside the public web root under the domain directory:
 
 `<domain-directory>/.dtf-backups/<backup-id>/`
 
+To measure rollout backups without changing server state, run the inventory from an authorized Hostinger shell using a trusted copy of the deployer:
+
+```sh
+bash /path/to/hostinger-overlay.sh inventory /absolute/domain/path/public_html
+```
+
+The report lists the backup ID (which includes the UTC creation time for overlay backups), scope, allocated KiB and state. `current-rollback` is the ID named by the active deployment marker. Unclassified directories are flagged for review. Inventory is read-only and does not make any backup eligible for deletion. This is filesystem usage, not MySQL usage.
+
+The `public-suite` package excludes the eight exact legacy infographic files banned by the WordPress visual policy. It keeps source masters intact and does not touch WordPress uploads or the database. Packaged roots are shared with the activation allowlist, so WordPress Blog and Learning-owned Learn are not included.
+
 A failed new release is preserved inside its backup directory during rollback for diagnosis.
 
 ## Local/CI test

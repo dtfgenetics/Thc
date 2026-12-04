@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { recoverSetup, prBlocksSetup } from './orchestrator/setup-recovery.mjs'
 import { ensureOrchestratorLabels } from './orchestrator/labels.mjs'
 import { dependencyBlockers, dependencyIssueNumber, loadConfig, planClaims, planMetadataFromIssue, leaseTtlMinutes, maxAttempts } from './orchestrator/core.mjs'
 import { createLease, heartbeatLease, isLeaseExpired } from './orchestrator/leases.mjs'
@@ -231,6 +233,34 @@ if (command === 'labels') {
   ensureLabels(repo, config)
   console.log(JSON.stringify({ ok: true, repo, labelsEnsured: true }, null, 2))
   process.exit(0)
+}
+
+if (command === 'recover-setup') {
+  try {
+    const flatten = endpoint => {
+      const pages = json(['api', '--paginate', '--slurp', endpoint]);
+      if (!Array.isArray(pages) || !pages.length || pages.some(page => !Array.isArray(page))) throw new Error('Remote recovery evidence pagination is incomplete');
+      return pages.flat();
+    };
+    const result = recoverSetup({ issueNumber: requireIssueOption(options), expectedDigest: options['expected-setup'], config, workerId: options.worker || 'setup-recovery', apply: options.apply === 'true' }, {
+      now: () => new Date(),
+      retryPolicies: JSON.parse(readFileSync(config.policyFiles?.retryPolicies || 'configuration/orchestrator/retry-policies.json', 'utf8')),
+      readIssue: number => json(['api', 'repos/'+repo+'/issues/'+number]),
+      listBranches: target => flatten('repos/'+target+'/branches?per_page=100'),
+      listPrs: (target, branch) => flatten('repos/'+target+'/pulls?state=all&per_page=100').filter(pr => prBlocksSetup(pr, { repository: repo, issueNumber: requireIssueOption(options), branch })),
+      listReady: () => listReadyIssues(repo, config),
+      listActive: () => flatten('repos/'+repo+'/issues?state=open&per_page=100').filter(issue => !issue.pull_request && String(issue.body || '').includes('<!-- worker-orchestrator:')).map(issue => {
+        const payload = parseMarker(issue);
+        const malformed = !payload || payload.schemaVersion !== 2 || (payload.lease && (!payload.lease.leaseId || !payload.lease.workerId || !Number.isFinite(Date.parse(payload.lease.expiresAt)))) || (!payload.lease && ['LEASED','RUNNING','VERIFYING','REPAIRING','DEPLOYING','LIVE_VERIFYING'].includes(payload.state));
+        const expired = Boolean(payload?.lease && Number.isFinite(Date.parse(payload.lease.expiresAt)) && isLeaseExpired(payload.lease));
+        return { ...payload, issueNumber: issue.number, malformed, expired, active: Boolean(malformed || (payload?.lease && !expired)) };
+      }),
+      satisfiedDependencies: ready => resolveSatisfiedDependencies(repo, ready, config).satisfied,
+      save: (issue, job) => editIssueBody(repo, issue, job),
+      syncLabels: issue => capture(['issue', 'edit', String(issue.number), '--repo', repo, '--remove-label', config.labels.ready, '--add-label', config.labels.claimed]),
+    });
+    console.log(JSON.stringify(result, null, 2)); process.exit(0);
+  } catch (error) { console.error(JSON.stringify({ ok: false, repo, error: error.message })); process.exit(1); }
 }
 
 if (command === 'start') {

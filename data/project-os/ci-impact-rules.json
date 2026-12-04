@@ -4,6 +4,9 @@
   "defaultChecks": [
     "verify:project-os-queue"
   ],
+  "workspaceInstallChecks": [
+    "verify:growlens"
+  ],
   "domains": [
     {
       "id": "portfolio-continuity",
@@ -41,7 +44,9 @@
         "docs/GITHUB_WORKER_ORCHESTRATOR.md",
         "scripts/install-orchestrator-worker.ps1",
         "scripts/orchestrator/labels.mjs",
-        "scripts/orchestrator-labels.test.mjs"
+        "scripts/orchestrator-labels.test.mjs",
+        "scripts/orchestrator/setup-recovery.mjs",
+        "scripts/orchestrator-setup-recovery.test.mjs"
       ],
       "checks": [
         "verify:project-os-core"
@@ -57,7 +62,8 @@
           "scripts/publish-orchestrator-candidate.test.mjs",
           "scripts/run-ready-orchestrator-job.test.mjs",
           "scripts/orchestrator-claim-scope.test.mjs",
-          "scripts/orchestrator-github-issues.test.mjs"
+          "scripts/orchestrator-github-issues.test.mjs",
+          "scripts/orchestrator-setup-recovery.test.mjs"
         ],
         [
           "scripts/test-worker-orchestrator.mjs"
@@ -76,6 +82,7 @@
         "scripts/reconcile-project-os-",
         "scripts/verify-project-os-",
         "package.json",
+        "package-lock.json",
         "scripts/plan-project-os-ci.mjs",
         "scripts/run-project-os-ci-plan.mjs",
         "scripts/test-project-os-ci-planner.mjs",
@@ -89,7 +96,7 @@
         "verify:project-os-ci-planner"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     },
     {
@@ -97,16 +104,38 @@
       "paths": [
         "content/encyclopedia/",
         "site/public-route-patch/learn/encyclopedia/",
-        "site/wordpress/education/encyclopedia-"
+        "site/wordpress/education/encyclopedia/",
+        "scripts/audit-encyclopedia-learning-quality.mjs",
+        "scripts/audit-encyclopedia-substantive-quality.mjs",
+        "scripts/audit-encyclopedia-consistency.mjs",
+        "scripts/validate-encyclopedia-copy-quality.mjs",
+        "scripts/validate-encyclopedia-crosslinks.mjs",
+        "scripts/test-encyclopedia-copy-quality-regression.mjs",
+        "scripts/test-encyclopedia-misconception-migration.mjs",
+        "scripts/normalize-encyclopedia-misconceptions.mjs",
+        "scripts/validate-encyclopedia-renderer-contract.mjs",
+        "scripts/validate-encyclopedia-visual-renderer-coverage.mjs",
+        "scripts/test-encyclopedia-misconception-renderer.mjs",
+        "scripts/test-encyclopedia-source-note-display.mjs",
+        ".github/workflows/thc-encyclopedia-production.yml"
+      ],
+      "pathPrefixes": [
+        "site/wordpress/education/encyclopedia-",
+        "scripts/publish-wordpress-encyclopedia-",
+        "scripts/lib/encyclopedia-",
+        ".github/workflows/wordpress-encyclopedia-"
       ],
       "checks": [
         "verify:encyclopedia-catalog",
+        "verify:encyclopedia-crosslinks",
         "verify:encyclopedia-production-readiness",
+        "verify:encyclopedia-renderer",
         "verify:encyclopedia-structured-data",
-        "verify:encyclopedia-search-benchmark"
+        "verify:encyclopedia-search-benchmark",
+        "verify:project-os-editorial"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     },
     {
@@ -122,7 +151,7 @@
         "verify:cultivation-reference-tools"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     },
     {
@@ -156,7 +185,7 @@
         "verify:growlens"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     },
     {
@@ -173,7 +202,7 @@
         "verify:project-os-release-proof"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ],
       "excludePaths": [
         ".github/workflows/portfolio-continuity.yml",
@@ -192,7 +221,7 @@
         "verify:responsive"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     }
   ],

@@ -163,4 +163,46 @@ HOME="$TMP/home" bash "$DEPLOYER" rollback "$PUBLIC_ROOT" "$SUITE_BACKUP_ID" pub
 [[ "$(sha256sum "$PUBLIC_ROOT/blog/owner-marker.txt" | awk '{print $1}')" == "$BLOG_BEFORE" ]] || fail "public-suite rollback changed the WordPress-owned Blog route"
 [[ "$(sha256sum "$PUBLIC_ROOT/learn/owner-marker.txt" | awk '{print $1}')" == "$LEARN_BEFORE" ]] || fail "public-suite rollback changed the Learning-owned route"
 
-echo "Hostinger overlay activation, rollback, Blog ownership, and Learn ownership tests passed."
+# Exercise the same packaging command used by CI, including all eight exclusions.
+RELEASE="$TMP/public-suite-$SUITE_SHA"
+mkdir -p "$RELEASE/assets/education/infographics"
+mapfile -t banned_images < <(python3 -c 'import json,sys; print(*json.load(open(sys.argv[1]))["bannedHtml"]["urlContains"], sep="\n")' "$ROOT_DIR/site/wordpress/visual-quality-policy.json")
+[[ "${#banned_images[@]}" -eq 8 ]] || fail "expected the eight reviewed quarantine filenames"
+for name in "${banned_images[@]}"; do
+  printf 'legacy source' > "$RELEASE/assets/education/infographics/$name"
+done
+printf 'approved' > "$RELEASE/assets/education/infographics/approved.webp"
+printf 'same basename elsewhere' > "$RELEASE/assets/${banned_images[0]}"
+PACKAGED="$TMP/scoped-suite.tgz"
+( cd "$TMP"; bash "$DEPLOYER" package "$RELEASE" "$SUITE_SHA" public-suite scoped-suite.tgz )
+tar -tzf "$PACKAGED" > "$TMP/scoped-list"
+for name in "${banned_images[@]}"; do
+  ! grep -Fxq "./assets/education/infographics/$name" "$TMP/scoped-list" || fail "quarantined image shipped: $name"
+  [[ -s "$RELEASE/assets/education/infographics/$name" ]] || fail "packaging modified the source tree"
+done
+grep -Fxq "./assets/${banned_images[0]}" "$TMP/scoped-list" || fail "same basename outside the quarantine directory was incorrectly omitted"
+grep -Fxq './assets/education/infographics/approved.webp' "$TMP/scoped-list" || fail "approved image missing"
+grep -Fxq './vpd-chart/index.html' "$TMP/scoped-list" || fail "required tool missing from package"
+! grep -Eq '^\./(blog|learn)/' "$TMP/scoped-list" || fail "another production owner's route was packaged"
+GAMES_PACKAGED="$TMP/scoped-games.tgz"
+bash "$DEPLOYER" package "$RELEASE" "$SUITE_SHA" games "$GAMES_PACKAGED"
+tar -tzf "$GAMES_PACKAGED" > "$TMP/games-list"
+grep -Fxq './games/index.html' "$TMP/games-list" || fail "game hub missing from games scope"
+! grep -Eq '^\./(assets|vpd-chart)/' "$TMP/games-list" || fail "games package contains an out-of-scope route"
+
+# Inventory reports real sizes, skips symlinks, marks the current rollback,
+# and does not mutate backup data or deployment markers.
+printf '%s\n' "$SUITE_BACKUP_ID" > "$PUBLIC_ROOT/.dtf-last-backup"
+mkdir -p "$DOMAIN/.dtf-backups/manual-review"
+ln -s "$TMP/home" "$DOMAIN/.dtf-backups/symlink-review"
+BEFORE_LIST="$(find "$DOMAIN/.dtf-backups" -print | sort)"
+REPORT="$(bash "$DEPLOYER" inventory "$PUBLIC_ROOT")"
+grep -Eq "^$SUITE_BACKUP_ID[[:space:]]+public-suite[[:space:]]+[0-9]+[[:space:]]+current-rollback$" <<< "$REPORT" || fail "inventory did not protect the active rollback"
+grep -Eq '^manual-review[[:space:]]+unknown[[:space:]]+[0-9]+[[:space:]]+unclassified$' <<< "$REPORT" || fail "inventory did not flag an unknown backup"
+! grep -Fq 'symlink-review' <<< "$REPORT" || fail "inventory followed a symlink"
+[[ "$(find "$DOMAIN/.dtf-backups" -print | sort)" == "$BEFORE_LIST" ]] || fail "inventory changed backup contents"
+[[ "$(cat "$PUBLIC_ROOT/.dtf-last-backup")" == "$SUITE_BACKUP_ID" ]] || fail "inventory changed the rollback marker"
+mkdir -p "$TMP/empty-domain/public_html"
+grep -Fxq 'total_allocated_kib=0' < <(bash "$DEPLOYER" inventory "$TMP/empty-domain/public_html") || fail "inventory did not handle absent backups"
+
+echo "Hostinger packaging, activation, rollback, route ownership, and backup inventory tests passed."

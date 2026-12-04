@@ -64,6 +64,8 @@ function isForbiddenWaf(error) {
 }
 
 async function request(path, options = {}) {
+  const method = String(options.method || 'GET').toUpperCase();
+  const readOnly = method === 'GET' || method === 'HEAD';
   let lastError = null;
   for (let attempt = 1; attempt <= requestAttempts; attempt++) {
     try {
@@ -74,7 +76,8 @@ async function request(path, options = {}) {
           ...(options.body ? { 'Content-Type': 'application/json' } : {}),
           ...(options.headers || {})
         },
-        redirect: 'follow',
+        // Never allow fetch to replay a mutation through a 307/308 redirect.
+        redirect: readOnly ? 'follow' : 'error',
         signal: AbortSignal.timeout(requestTimeoutMs)
       });
       const text = await response.text();
@@ -83,11 +86,11 @@ async function request(path, options = {}) {
       if (response.ok) return body;
       const message = `${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 500) : JSON.stringify(body).slice(0, 500)}`;
       const error = makeHttpError(message, response.status, body);
-      if (!retryableStatus.has(response.status) || attempt === requestAttempts) throw error;
+      if (!retryableStatus.has(response.status) || attempt === requestAttempts || !readOnly || body?.code === 'db_update_error') throw error;
       lastError = error;
     } catch (error) {
       lastError = error;
-      if (attempt === requestAttempts) break;
+      if (attempt === requestAttempts || !readOnly || (error.status && (!retryableStatus.has(error.status) || error.body?.code === 'db_update_error'))) break;
     }
     const delay = Math.min(6_000, 1500 * (2 ** (attempt - 1)));
     console.warn(`WordPress request retry ${attempt}/${requestAttempts} for ${path} after ${lastError?.message || 'transient error'}; waiting ${delay}ms`);
@@ -174,7 +177,13 @@ for (const route of routes) {
 
   let page = children[0] || null;
   if (page) {
+    page = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
     await writeFile(join(backupDir, `page-${page.id}-${route.slug}-before.json`), `${JSON.stringify(page, null, 2)}\n`);
+    if (page.title?.raw === route.title && page.content?.raw === content && page.status === 'publish' && page.slug === route.slug && Number(page.parent) === Number(learn.id)) {
+      assertStoredPage(page, route, learn.id);
+      results.push({ slug: route.slug, id: page.id, action: 'unchanged-backing-record', url: `${siteUrl}/learn/${route.slug}/`, publicMarker: route.publicMarker });
+      continue;
+    }
     try {
       page = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`, {
         method: 'POST',
