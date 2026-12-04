@@ -80,7 +80,7 @@ jobs:
           const fs=require('fs');
           const plan=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
           if(!plan.deploy || !plan.forceFull) throw new Error('full release was not forced');
-          for(const lane of ['publicSuite','wordpress','education']) {
+          for(const lane of ['publicSuite','wordpress','education','harvestOutdoor']) {
             if(plan.lanes[lane] !== true) throw new Error(`full release omitted ${lane}`);
           }
           NODE
@@ -117,10 +117,19 @@ jobs:
           NODE
             rm "$output"
           done
-          if node scripts/plan-dtfseeds-release.mjs --mode=publicSuit --base="$base" --head=HEAD; then
-            echo 'Invalid release mode was accepted' >&2
+          # Unknown modes must fail without publishing Actions outputs or a plan artifact.
+          invalid_output="$(mktemp)"
+          invalid_plan="$(mktemp)"
+          rm "$invalid_plan"
+          set +e
+          GITHUB_OUTPUT="$invalid_output" node scripts/plan-dtfseeds-release.mjs --mode=publicSuit --base="$base" --head=HEAD --plan-file="$invalid_plan"
+          status=$?
+          set -e
+          if [[ "$status" != 2 || -s "$invalid_output" || -e "$invalid_plan" ]]; then
+            echo 'Invalid release mode did not fail closed' >&2
             exit 1
           fi
+          rm "$invalid_output"
 
       - name: Verify Learn infographic changes select WordPress and Education only
         shell: bash
