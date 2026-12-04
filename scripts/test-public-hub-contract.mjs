@@ -10,7 +10,7 @@ assert.throws(() => verifyHubContract(source, source.replace('Current hub','Stal
 assert.throws(() => verifyHubContract('<h1>Empty</h1>','<h1>Empty</h1>'), /no internal/);
 assert.equal(verifyHubContract(`<main>${source}</main><footer><a href="/old-footer/">Old</a></footer>`, `<main>${source}</main>`).destinations,2);
 assert.throws(() => verifyHubContract(`<main>${source}</main>`, source), /main content/);
-for (const route of ['games','projects']) {
+for (const route of ['games','tools','projects']) {
   const html = readFileSync(`site/public-route-patch/${route}/index.html`,'utf8');
   assert.ok(verifyHubContract(html,html).destinations > 5);
 }
