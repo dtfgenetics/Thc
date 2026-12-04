@@ -330,6 +330,50 @@ rollback() {
   [[ -s "$backup/scope" ]] || die "backup scope marker is missing"
   [[ "$(cat "$backup/scope")" == "$scope" ]] || die "rollback scope does not match backup scope"
 
+  # Rollback consumes saved route trees. Reject replay or an older snapshot
+  # before moving any live path, and check the entire manifest first.
+  [[ ! -e "$backup/rolled-back-at" ]] || die "backup has already been rolled back"
+  [[ -f "$public_root/.dtf-last-backup" && ! -L "$public_root/.dtf-last-backup" ]] || die "current rollback marker is missing"
+  [[ "$(cat "$public_root/.dtf-last-backup")" == "$backup_id" ]] || die "backup is not the current rollback"
+  scope_items "$scope"
+  local item had_old extra allowed candidate
+  local -A seen=()
+  while IFS=
+  restore_manifest "$public_root" "$backup" "$failed"
+  restore_metadata "$public_root" "$backup"
+
+  [[ -s "$public_root/games/index.html" ]] || die "rollback did not restore the game hub"
+  printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$backup/rolled-back-at"
+  echo "rolled_back=$backup_id"
+}
+
+main() {
+  [[ "$#" -ge 1 ]] || die "usage: $0 {package|inventory|activate|rollback} ..."
+  local action="$1"
+  shift
+  case "$action" in
+    package) package_release "$@" ;;
+    inventory) inventory_backups "$@" ;;
+    activate) activate "$@" ;;
+    rollback) rollback "$@" ;;
+    *) die "unknown action: $action" ;;
+  esac
+}
+
+main "$@"
+\t' read -r item had_old extra; do
+    allowed=0
+    for candidate in "${ITEMS[@]}"; do
+      if [[ "$item" == "$candidate" ]]; then allowed=1; break; fi
+    done
+    [[ "$allowed" == 1 && "$had_old" =~ ^[01]$ && -z "$extra" ]] || die "invalid rollback manifest row"
+    [[ ! ${seen[$item]+present} ]] || die "duplicate rollback manifest item: $item"
+    seen[$item]=1
+    if [[ "$had_old" == 1 ]]; then
+      [[ -e "$backup/$item" || -L "$backup/$item" ]] || die "backup is missing previous item: $item"
+    fi
+  done < "$backup/manifest.tsv"
+
   failed="$backup/failed-release-$(date -u +%Y%m%dT%H%M%SZ)"
   restore_manifest "$public_root" "$backup" "$failed"
   restore_metadata "$public_root" "$backup"

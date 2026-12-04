@@ -107,6 +107,13 @@ grep -Fq 'old game hub' "$PUBLIC_ROOT/games/index.html" || fail "rollback did no
 grep -Fq 'old bob page' "$PUBLIC_ROOT/games/bud-or-bluff/index.html" || fail "rollback did not restore Bud or Bluff"
 [[ "$(cat "$PUBLIC_ROOT/.dtf-deployed-sha")" == "previous-sha" ]] || fail "rollback did not restore deployment metadata"
 
+# A consumed backup must not be replayed against the restored live routes.
+if HOME="$TMP/home" bash "$DEPLOYER" rollback "$PUBLIC_ROOT" "$BACKUP_ID" games >/dev/null 2>&1; then
+  fail "repeated rollback was accepted"
+fi
+grep -Fq 'old game hub' "$PUBLIC_ROOT/games/index.html" || fail "repeated rollback damaged the game hub"
+[[ "$(cat "$PUBLIC_ROOT/.dtf-deployed-sha")" == "previous-sha" ]] || fail "repeated rollback damaged deployment metadata"
+
 BAD_SHA="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 BAD_ARCHIVE="$TMP/release-$BAD_SHA.tgz"
 make_archive "$BAD_ARCHIVE" "$BAD_SHA" no
@@ -170,6 +177,15 @@ fi
 if grep -Eq '^learn\t' "$DOMAIN/.dtf-backups/$SUITE_BACKUP_ID/manifest.tsv"; then
   fail "Learn entered the public-suite mutation manifest"
 fi
+
+# A missing saved route must be detected before any current route is moved.
+mv "$DOMAIN/.dtf-backups/$SUITE_BACKUP_ID/games" "$TMP/saved-games"
+if HOME="$TMP/home" bash "$DEPLOYER" rollback "$PUBLIC_ROOT" "$SUITE_BACKUP_ID" public-suite >/dev/null 2>&1; then
+  fail "incomplete rollback snapshot was accepted"
+fi
+grep -Fq 'public suite replacement' "$PUBLIC_ROOT/games/index.html" || fail "failed rollback changed games"
+[[ "$(cat "$PUBLIC_ROOT/.dtf-deployed-sha")" == "$SUITE_SHA" ]] || fail "failed rollback changed deployment metadata"
+mv "$TMP/saved-games" "$DOMAIN/.dtf-backups/$SUITE_BACKUP_ID/games"
 
 HOME="$TMP/home" bash "$DEPLOYER" rollback "$PUBLIC_ROOT" "$SUITE_BACKUP_ID" public-suite >/dev/null
 [[ "$(sha256sum "$PUBLIC_ROOT/blog/owner-marker.txt" | awk '{print $1}')" == "$BLOG_BEFORE" ]] || fail "public-suite rollback changed the WordPress-owned Blog route"
