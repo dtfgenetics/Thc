@@ -98,7 +98,7 @@ try {
 
 async function publisherHarness(bytes, { stale = false, publisherText = assembled } = {}) {
   const calls = [], messages = [];
-  let code = publisherText;
+  let code = publisherText.replaceAll('\r\n', '\n');
   for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
   const anchor = '\ntry {\n  const pre = await queryCodeSnippetsPlugin();';
   assert.equal(code.split(anchor).length, 2);
