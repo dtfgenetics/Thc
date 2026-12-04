@@ -24,7 +24,8 @@
     "Dimensional analysis is a practical error control. Units should cancel through a calculation, leaving the expected result. Equations should preserve unrounded input values, while reported digits should reflect measurement resolution and uncertainty. Spreadsheets need locked unit columns, validation rules, and explicit conversions rather than mixed units hidden inside formulas. A unit conversion can be mathematically correct while the conclusion remains biologically wrong if sample identity, time, or basis changed."
   ],
   "cultivationRelevance": [
-    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context."
+    "Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context.",
+    "A useful classroom exercise is to compare two fictional laboratory reports that express the same quantity using different units. Ask learners to establish whether the values share a denominator before converting them. For example, a concentration of 1 milligram per gram is 0.1 percent by mass, but a concentration expressed per litre cannot be converted to that mass fraction without additional information about density. Require learners to explain the assumptions behind their comparison."
   ],
   "measureAndRecord": [
     "Record the quantity name, original value, unit symbol, prefix, sample or system basis, wet or dry state, and numerator/denominator definition before any conversion. Preserve the unconverted source value so later reviewers can reconstruct the calculation.",

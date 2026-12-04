@@ -23,7 +23,8 @@
     "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
   ],
   "cultivationRelevance": [
-    "Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria."
+    "Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria.",
+    "Use a simulated instrument history to illustrate why a failed verification affects more than the latest reading. If an instrument passed on Monday and failed on Friday, the intervening results deserve review; the failure does not establish exactly when drift began. Students should distinguish evidence of a measurement problem from evidence of a biological change. A second independent reference may help narrow the affected interval, but it cannot automatically reconstruct missing observations."
   ],
   "measureAndRecord": [
     "Record instrument ID, model, serial number, firmware where relevant, measurand, range, calibration or verification procedure, reference standard ID, lot, assigned value, uncertainty, expiry, and environmental conditions.",

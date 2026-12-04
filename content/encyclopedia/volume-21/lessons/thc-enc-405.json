@@ -24,7 +24,8 @@
     "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
   ],
   "cultivationRelevance": [
-    "Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection."
+    "Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection.",
+    "A useful data exercise is to construct a fictional inventory containing two items with the same display name but different permanent identifiers. Move one item between locations and correct an erroneous label without changing its identifier. The resulting history should preserve the original observation and the correction event. This demonstrates why identity, location and descriptive attributes belong in separate fields, and why referential integrity matters when multiple records depend on the same identifier."
   ],
   "measureAndRecord": [
     "Assign a permanent machine-readable ID to each plant, batch, room, genetic line, clone, seed lot, or other tracked entity. Record entity type, creation date, source system, parent relationships, source or lot IDs, and responsible person.",
