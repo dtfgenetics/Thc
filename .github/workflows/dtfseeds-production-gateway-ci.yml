@@ -7,6 +7,7 @@ on:
       - site/deployment/release-lanes.json
       - scripts/plan-dtfseeds-release.mjs
       - scripts/run-workflow-and-wait.sh
+      - scripts/test-workflow-observation.sh
       - scripts/build-release-observability.mjs
       - scripts/test-release-observability.mjs
       - configuration/release-observability-contract.json
@@ -48,6 +49,23 @@ jobs:
           grep -Fq 'Build release observability ledger' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'actions/attest@v4' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'attestations: write' .github/workflows/dtfseeds-production-gateway.yml
+
+      - name: Verify observer-only changes cannot replay production
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const gateway = readFileSync('.github/workflows/dtfseeds-production-gateway.yml', 'utf8');
+          const ignored = gateway.match(/paths-ignore:\n((?:[ ]+-[^\n]+\n)+)/)?.[1];
+          assert.ok(ignored, 'automatic production exclusions are missing');
+          for (const path of ['.github/workflows/dtfseeds-production-gateway.yml', '.github/workflows/dtfseeds-production-gateway-ci.yml', 'scripts/run-workflow-and-wait.sh', 'scripts/test-workflow-observation.sh']) {
+            assert.ok(ignored.includes("'" + path + "'"), 'observer-only change would replay production: ' + path);
+          }
+          assert.ok(gateway.includes('workflow_dispatch:'));
+          NODE
+
+      - name: Exercise child-run observation without replaying writes
+        run: bash scripts/test-workflow-observation.sh
 
       - name: Verify pinned workflow dispatch tracking
         shell: bash
