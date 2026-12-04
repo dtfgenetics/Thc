@@ -269,24 +269,40 @@ payload = replace_once(
     "new playable game live verification",
 )
 
-payload = replace_once(
-    payload,
-    b"['/games/', 'Original cannabis games built to play, learn, compete, and share.']",
-    b"['/games/', 'Pick what is playable. See what is coming next.']",
-    "Games live-verification marker",
-)
-payload = replace_once(
-    payload,
-    b"['/tools/', 'Practical tools built around observation, records, and evidence.']",
-    b"['/tools/', 'Grow with records. Diagnose with evidence.']",
-    "Tools live-verification marker",
-)
-payload = replace_once(
-    payload,
-    b"['/projects/', 'One place to see what is playable, usable, and still being built.']",
-    b"['/projects/', 'DTF Projects']",
-    "Projects live-verification marker",
-)
+# Hub acceptance is derived from the exact archive bytes sent to the bridge.
+# Keep hash-pinned fragments untouched and fail closed if any guarded anchor drifts.
+for hub, marker in (
+    ('games', 'Original cannabis games built to play, learn, compete, and share.'),
+    ('tools', 'Practical tools built around observation, records, and evidence.'),
+    ('projects', 'One place to see what is playable, usable, and still being built.'),
+):
+    old = f"  ['/{hub}/', '{marker}'],\n".encode()
+    payload = replace_once(payload, old, b'', f"{hub} archive-contract marker removal")
+
+verifier = (PART_DIR.parent / 'verify-public-hub-contract.mjs').read_text(encoding='utf8')
+cli_anchor = '\nif (process.argv[1]'
+if verifier.count(cli_anchor) != 1:
+    raise SystemExit('public hub verifier CLI boundary drifted')
+verifier = verifier.split(cli_anchor, 1)[0]
+for line in (
+    "import { readFileSync } from 'node:fs';\n",
+    "import { pathToFileURL } from 'node:url';\n",
+):
+    verifier = replace_once(verifier.encode(), line.encode(), b'', 'public hub verifier import').decode()
+verifier = replace_once(verifier.encode(), b'export function verifyHubContract', b'function verifyHubContract', 'public hub verifier export').decode()
+runtime = (PART_DIR.parent / 'public-suite-packaged-hubs.mjs').read_text(encoding='utf8')
+for line in (
+    "import { execFileSync as hubExecFileSync } from 'node:child_process';\n",
+    "import { verifyHubContract } from './verify-public-hub-contract.mjs';\n",
+):
+    runtime = replace_once(runtime.encode(), line.encode(), b'', 'packaged hub runtime import').decode()
+for prefix in ('export const ', 'export function ', 'export async function '):
+    runtime = runtime.replace(prefix, prefix.removeprefix('export '))
+bundle = ('const packagedHubVerifier = (() => {\n' + verifier + '\n' + runtime + '\nreturn { readPackagedHubSources, verifyPackagedHubRoutes };\n})();\nconst packagedHubSources = packagedHubVerifier.readPackagedHubSources(archive);\n\n').encode()
+payload = replace_once(payload, b"import crypto from 'node:crypto';", b"import crypto from 'node:crypto';\nimport { execFileSync as hubExecFileSync } from 'node:child_process';", 'packaged hub isolated reader import')
+payload = replace_once(payload, b'const auth = ', bundle + b'const auth = ', 'packaged hub preflight before WordPress mutation')
+payload = replace_once(payload, b"  const tag = process.env.GITHUB_RUN_ID || Date.now().toString();", b"  const tag = process.env.GITHUB_RUN_ID || Date.now().toString();\n  await packagedHubVerifier.verifyPackagedHubRoutes(packagedHubSources, { siteUrl, tag, fetchImpl: fetch, sleep, log: message => console.log(message) });", 'transactional packaged hub live verification')
+payload = replace_once(payload, b'verifiedRoutes: liveChecks.length + 3', b'verifiedRoutes: liveChecks.length + Object.keys(packagedHubSources).length + 2', 'packaged hub verified-route accounting')
 
 # Applied Learning target/required/prefix scope is derived from public-apps.json by
 # wordpress_suite_registry_patch.py. Keep only the transactional live verification here.
