@@ -6,6 +6,10 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-suite-resource-aware.py
+      - site/public-route-patch/assets/education/infographics/chlorosis-pattern-check.svg
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
       - scripts/public-suite-packaged-hubs.mjs
       - scripts/verify-public-hub-contract.mjs
       - scripts/test-public-suite-packaged-hubs.mjs
@@ -16,6 +20,10 @@ on:
     paths:
       - scripts/package-public-suite-wordpress.py
       - scripts/assemble-wordpress-suite-v2.py
+      - scripts/assemble-wordpress-suite-resource-aware.py
+      - site/public-route-patch/assets/education/infographics/chlorosis-pattern-check.svg
+      - scripts/wait-for-public-suite-fixture.mjs
+      - scripts/test/wait-for-public-suite-fixture.test.mjs
       - scripts/public-suite-packaged-hubs.mjs
       - scripts/verify-public-hub-contract.mjs
       - scripts/test-public-suite-packaged-hubs.mjs
@@ -58,6 +66,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --test scripts/test/wait-for-public-suite-fixture.test.mjs
           python -m py_compile scripts/package-public-suite-wordpress.py scripts/assemble-wordpress-suite-v2.py
           python scripts/assemble-wordpress-suite-v2.py "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
           node --check "$RUNNER_TEMP/deploy-public-suite-via-wordpress-v2.mjs"
@@ -84,10 +93,8 @@ jobs:
           run_url="$(gh workflow run build-dtfseeds-public-suite.yml --ref "$FIXTURE_REF")"
           run_id="${run_url##*/}"
           [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "Could not parse public-suite build run from: $run_url" >&2; exit 1; }
-          actual_sha="$(gh run view "$run_id" --json headSha --jq .headSha)"
-          [[ "$actual_sha" == "$FIXTURE_SHA" ]] || { echo "Fixture revision mismatch: expected $FIXTURE_SHA, got $actual_sha" >&2; exit 1; }
+          node scripts/wait-for-public-suite-fixture.mjs "$GITHUB_REPOSITORY" "$run_id" "$FIXTURE_SHA"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          gh run watch "$run_id" --exit-status
 
       - name: Download current fully validated app fixture
         shell: bash
@@ -144,6 +151,7 @@ jobs:
                   'atlas/assets/THC-ENC-001_VIS-06_Achene_Embryo_Germination_v3.0.0.jpg',
                   'atlas/assets/THC-ENC-001_VIS-05_Reproductive_Structures_v3.0.0.jpg',
                   'atlas/assets/THC-ENC-001_VIS-03_Nodes_Internodes_Branching_v3.0.0.jpg',
+                  'assets/education/infographics/chlorosis-pattern-check.svg',
                   'assets/project-os-release-fingerprint.json'
               ]
               for path in required: assert path in names, path
@@ -189,9 +197,6 @@ jobs:
               'finalize endpoint': "register_rest_route('dtf-suite/v2-${deploymentId}', '/finalize'" in text,
               'ambiguous commit polling': 'Polling persisted server state before any recovery action.' in text,
               'app-only WordPress ownership boundary': 'Home and Learn are WordPress-owned and are verified independently after this app-only transaction.' in text,
-              # Validate the executable route contract against the packaged fixture.
-              # This fails on missing routes, duplicate routes, and copy drift without
-              # maintaining a second hardcoded list of customer-facing slogans.
               'unified shell allowlist': 'games/dtf-shell.css' in text,
               'Project OS fingerprint exact-file allowlist': "'assets/project-os-release-fingerprint.json'" in text,
               'Protect the Plants deployment scope': 'games/protect-the-plants' in text,

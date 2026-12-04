@@ -72,7 +72,9 @@ test('ZIP inspection consumes the exact already-hashed bytes with bounded isolat
   } }), source);
 });
 
-let assembled, resourceAssembled;
+const atlasAsset = '/assets/education/infographics/chlorosis-pattern-check.svg';
+const atlasBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', atlasAsset.slice(1)));
+let assembled, resourceAssembled, productionAssembled;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'dtf-hub-transaction-'));
 try {
   const output = path.join(temporary, 'publisher.mjs');
@@ -94,9 +96,12 @@ try {
   execFileSync(python, [path.join(fixtureScripts, 'assemble-wordpress-resource-v2.py'), resourceOutput, 'high-iq'], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120000 });
   execFileSync(process.execPath, ['--check', resourceOutput], { windowsHide: true, timeout: 60000 });
   resourceAssembled = fs.readFileSync(resourceOutput, 'utf8');
+  const productionOutput = path.join(temporary, 'production-publisher.mjs');
+  execFileSync(python, [path.join(root, 'scripts/assemble-wordpress-suite-resource-aware.py'), productionOutput], { cwd: root, timeout: 120000 });
+  productionAssembled = fs.readFileSync(productionOutput, 'utf8');
 } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 
-async function publisherHarness(bytes, { stale = false, publisherText = assembled } = {}) {
+async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {} } = {}) {
   const calls = [], messages = [];
   let code = publisherText.replaceAll('\r\n', '\n');
   for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
@@ -122,6 +127,9 @@ ${anchor}`);
     console: { log: message => messages.push(String(message)), warn() {}, error() {} },
     fetch: async (url, settings) => {
       calls.push('fetch:' + new URL(url).pathname);
+      if (new URL(url).pathname === atlasAsset) {
+        return { ok: true, status: 200, url, headers: { get: () => 'image/svg+xml; charset=UTF-8' }, body: [atlasBytes], ...atlasResponse };
+      }
       if (new URL(url).pathname === '/puzzles/current.json') return { ok: true, text: async () => '{}' };
       if (new URL(url).pathname.endsWith('/api.php')) return { ok: true, json: async () => ({ game: null }) };
       return fetched(pages)(url, settings);
@@ -163,4 +171,26 @@ test('independent High IQ publisher accepts its resource-only archive without re
   assert.equal(result.calls.includes('rollback'),false);
   assert.ok(result.calls.includes('finalize'));
   assert.ok(result.messages.some(message=>message.includes('"verifiedRoutes":1')));
+});
+
+test('production suite confirms exact Atlas SVG while rollback remains available', async () => {
+  const candidate = await publisherHarness(archive, { publisherText: productionAssembled });
+  await candidate.run;
+  const fetchedAt = candidate.calls.indexOf('fetch:' + atlasAsset);
+  assert.ok(fetchedAt > candidate.calls.indexOf('commit') && fetchedAt < candidate.calls.indexOf('finalize'),
+    'production must check the illustration after commit and before finalization');
+  assert.equal(candidate.calls.includes('rollback'), false);
+  for (const atlasResponse of [
+    { status: 404, ok: false },
+    { headers: { get: () => 'text/html' } },
+    { body: [Buffer.alloc(atlasBytes.length, 32)] },
+    { body: [Buffer.alloc(atlasBytes.length + 1)] },
+    { url: 'https://other.invalid' + atlasAsset }
+  ]) {
+    const bad = await publisherHarness(archive, { publisherText: productionAssembled, atlasResponse });
+    await assert.rejects(bad.run, /Atlas illustration/);
+    assert.ok(bad.calls.indexOf('rollback') > bad.calls.indexOf('commit'));
+    assert.ok(bad.calls.indexOf('finalize') > bad.calls.indexOf('rollback'));
+    assert.equal(bad.messages.some(message => message.includes('"ok":true')), false);
+  }
 });

@@ -254,6 +254,7 @@ jobs:
             atlas/environmental-physiology/index.html
             atlas/flowers/index.html
             assets/images/atlas/root-system/rhizosphere-microbe-interaction.svg
+            assets/education/infographics/chlorosis-pattern-check.svg
             assets/.htaccess
             assets/thc-measurement-journal-v1.js
             assets/thc-tool-suite-v1.js
@@ -356,6 +357,7 @@ jobs:
                   'atlas/environmental-physiology/index.html',
                   'atlas/flowers/index.html',
                   'assets/images/atlas/root-system/rhizosphere-microbe-interaction.svg',
+                  'assets/education/infographics/chlorosis-pattern-check.svg',
                   'assets/.htaccess',
                   'assets/thc-measurement-journal-v1.js',
                   'assets/thc-tool-suite-v1.js',
@@ -401,6 +403,9 @@ jobs:
               assert '/games/high-land/' not in set(manifest['resourceOwnedRoutesExcluded'])
               assert 'games/high-land' in manifest['targets']
               assert 'games/high-iq' not in manifest['targets']
+              atlas_asset = 'assets/education/infographics/chlorosis-pattern-check.svg'
+              with open('site/public-route-patch/' + atlas_asset, 'rb') as source:
+                  assert z.read(atlas_asset) == source.read(), 'Atlas illustration archive bytes differ from publisher expectation'
           PY
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
 
@@ -488,6 +493,7 @@ jobs:
             https://dtfseeds.com/atlas/root-system/ \
             https://dtfseeds.com/atlas/root-system/rhizosphere/ \
             https://dtfseeds.com/atlas/downloads/ \
+            https://dtfseeds.com/atlas/leaf-module/chlorosis/ \
             https://dtfseeds.com/atlas/diagnostics/ \
             https://dtfseeds.com/atlas/nodes-branching/ \
             https://dtfseeds.com/atlas/stem-vascular/ \
@@ -501,6 +507,17 @@ jobs:
               "${url}?dtf_atlas_verify=${GITHUB_RUN_ID}")"
             grep -Eiq 'THC Living Plant Atlas|THC Terpene Atlas|Rhizosphere|Field Cards|Root System' <<<"$body"
           done
+
+          # An HTTP 200 page does not prove its illustration was served.
+          asset_path='assets/education/infographics/chlorosis-pattern-check.svg'
+          live_svg="$(mktemp "$RUNNER_TEMP/chlorosis-svg.XXXXXX")"
+          live_headers="$(mktemp "$RUNNER_TEMP/chlorosis-svg-headers.XXXXXX")"
+          curl -fsS --compressed --retry 5 --retry-delay 6 \
+            -H 'Cache-Control: no-cache, no-store, max-age=0' \
+            -D "$live_headers" -o "$live_svg" \
+            "https://dtfseeds.com/$asset_path?dtf_atlas_verify=${GITHUB_RUN_ID}"
+          grep -Eiq '^content-type:[[:space:]]*image/svg\+xml([;[:space:]]|$)' "$live_headers"
+          cmp "site/public-route-patch/$asset_path" "$live_svg"
 
       - name: Verify current suite-owned public application surfaces
         if: steps.publish_freshness.outputs.current == 'true'
