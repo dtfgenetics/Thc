@@ -36,15 +36,20 @@ try {
       NORMALIZED_TOPIC_LITERATURE_PATH:join(temp,'topics.json'), NORMALIZED_LEARNING_V3_PUBLISHER_PATH:normalized}
   });
   assert.notEqual(run.status, 0, 'credential guard must prevent publication');
+  assert.match(run.stderr, /WP_API_USERNAME.*WP_API_PASSWORD/, 'normalization must reach the credential guard');
   const source = readFileSync(normalized,'utf8');
   const renderer = source.match(/function img\(item, alt,[\s\S]*?\n\}/)?.[0];
   assert.ok(renderer, 'normalized image renderer must exist');
-  const render = vm.runInNewContext(`(${renderer})`, {esc:String, imageUrl:x=>x.source_url, imageAlt:(_,alt)=>alt});
+  const render = vm.runInNewContext(`(${renderer})`, {URL, esc:String, imageUrl:x=>x.source_url, imageAlt:(_,alt)=>alt});
   const eager = render({source_url:'https://example.com/hero.jpg'},'Hero',{eager:true});
   assert.match(eager, /loading="eager" fetchpriority="high" data-no-lazy="1"/);
   const lazy = render({source_url:'https://example.com/card.jpg'},'Card');
   assert.match(lazy, /loading="lazy"/);
   assert.doesNotMatch(lazy, /data-no-lazy/);
+  const responsive = render({source_url:'https://cdn.shopify.com/s/files/1/card.jpg?v=123'},'Card',{sizes:'370px'});
+  assert.match(responsive, /srcset="[^"]+width=320 320w/);
+  assert.match(responsive, /sizes="370px"/);
+  assert.match(render(null,'Missing image'), /role="img" aria-label="Missing image"/);
 } finally { rmSync(temp,{recursive:true,force:true}); }
 assert.match(wrapper, /mangoRegular: reviewedGeneticsMedia\(reviewedStrainCards, media,/);
 assert.doesNotMatch(wrapper, /mangoRegular: chooseMedia\(media, \[\['dtf-strain-card-/);

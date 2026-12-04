@@ -160,9 +160,22 @@ function chooseMedia(media, groups, used = new Set()) {
 
 function imageUrl(item) { return item?.source_url || item?.guid?.rendered || ''; }
 function imageAlt(item, fallback) { return plain(item?.alt_text || rendered(item?.title) || fallback); }
-function img(item, alt, { ratio = '4/3', eager = false } = {}) {
-  if (!item) return '<div class="v3-image-placeholder" aria-hidden="true"></div>';
-  return `<img src="${esc(imageUrl(item))}" alt="${esc(imageAlt(item, alt))}" ${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:${esc(ratio)}">`;
+function img(item, alt, { ratio = '4/3', eager = false, sizes } = {}) {
+  if (!item) return `<div class="v3-image-placeholder" role="img" aria-label="${esc(alt)}"><span>Teaching Healthy Cultivation</span><strong>${esc(alt)}</strong></div>`;
+  const original = imageUrl(item);
+  let src = original;
+  let responsive = '';
+  if (sizes && /^https:\/\/cdn\.shopify\.com\/s\/files\//i.test(original)) {
+    const variant = width => {
+      const url = new URL(original);
+      url.searchParams.set('width', width);
+      return url.href;
+    };
+    src = variant(640);
+    const srcset = [320, 480, 640, 800, 960].map(width => `${variant(width)} ${width}w`).join(', ');
+    responsive = ` srcset="${esc(srcset)}" sizes="${esc(sizes)}"`;
+  }
+  return `<img src="${esc(src)}"${responsive} alt="${esc(imageAlt(item, alt))}" ${eager ? 'loading="eager" fetchpriority="high" data-no-lazy="1"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:${esc(ratio)}">`;
 }
 function btn(href, label, primary = true) { return `<a class="v3-btn ${primary ? 'primary' : 'secondary'}" href="${esc(href)}">${esc(label)}</a>`; }
 function textLink(href, label) { return `<a class="v3-text-link" href="${esc(href)}">${esc(label)} <span aria-hidden="true">→</span></a>`; }
@@ -277,7 +290,7 @@ const title = id => topicById[id]?.title || id;
 const summary = id => topicById[id]?.summary || '';
 
 function releaseCard({ tag, name, lineage, href, image }) {
-  return `<article class="release">${img(image, `${name} genetics reference`, { ratio: '16/10' })}<div class="release-copy"><span class="pill">${esc(tag)}</span><h3>${esc(name)}</h3><p><strong>${esc(lineage)}</strong></p>${textLink(href, 'Open release')}</div></article>`;
+  return `<article class="release">${img(image, `${name} genetics reference`, { ratio: '16/10', sizes: '(max-width: 620px) calc(100vw - 48px), (max-width: 980px) 45vw, 370px' })}<div class="release-copy"><span class="pill">${esc(tag)}</span><h3>${esc(name)}</h3><p><strong>${esc(lineage)}</strong></p>${textLink(href, 'Open release')}</div></article>`;
 }
 
 function subjectMini(topic) {
