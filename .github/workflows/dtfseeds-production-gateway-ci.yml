@@ -7,6 +7,7 @@ on:
       - site/deployment/release-lanes.json
       - scripts/plan-dtfseeds-release.mjs
       - scripts/run-workflow-and-wait.sh
+      - scripts/test-workflow-observation.sh
       - scripts/build-release-observability.mjs
       - scripts/test-release-observability.mjs
       - configuration/release-observability-contract.json
@@ -48,6 +49,9 @@ jobs:
           grep -Fq 'Build release observability ledger' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'actions/attest@v4' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'attestations: write' .github/workflows/dtfseeds-production-gateway.yml
+
+      - name: Exercise child-run observation without replaying writes
+        run: bash scripts/test-workflow-observation.sh
 
       - name: Verify pinned workflow dispatch tracking
         shell: bash
