@@ -20,6 +20,7 @@
   --dtf-ux-radius:20px;
   --dtf-ux-radius-small:12px;
   --dtf-ux-max:var(--dtf-layout-max,1360px);
+  --dtf-ux-heading-leading:1.12;
   --dtf-ux-reading:72ch;
   --dtf-ux-section:var(--dtf-layout-section,clamp(56px,7vw,92px));
 }
@@ -107,18 +108,18 @@ body:has(.dtf-v1) :where(.entry-content,.wp-block-post-content){margin:0!importa
 .v3 .wrap,
 .dtf-page .dtf-wrap,
 .game-hub-page .wrap,
-body:has(.tool-chooser) .wrap{width:min(var(--dtf-ux-max),calc(100% - clamp(28px,6vw,72px)))!important;margin-inline:auto!important}
+body:has(.tool-chooser) .wrap{width:min(var(--dtf-ux-max),calc(100% - (var(--dtf-layout-gutter) * 2)))!important;margin-inline:auto!important}
 .v3 .section,.dtf-page .dtf-section{padding-block:var(--dtf-ux-section)!important}
 .v3 .heading,.dtf-page .dtf-heading,.game-hub-page .section-heading,body:has(.tool-chooser) .section-heading{margin-bottom:clamp(28px,4vw,46px)!important}
-.v3 .heading h2,.dtf-page .dtf-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{letter-spacing:-.045em!important;line-height:.99!important}
+.v3 .heading h2,.dtf-page .dtf-heading h2,.game-hub-page .section-heading h2,body:has(.tool-chooser) .section-heading h2{letter-spacing:-.035em!important;line-height:var(--dtf-ux-heading-leading)!important}
 .v3 .heading>p,.dtf-page .dtf-heading>p,.game-hub-page .section-heading>p,body:has(.tool-chooser) .section-heading>p{color:var(--dtf-ux-muted)!important;max-width:52ch!important}
 .v3 .eyebrow,.v3 .kicker,.dtf-page .dtf-kicker{letter-spacing:.15em!important}
 
 /* V3 home + Learn system. */
 .v3{background:var(--dtf-ux-cream)!important}
-.v3 .hero{padding-block:clamp(64px,8vw,104px)!important}
+.v3 .hero{padding-block:clamp(40px,6vw,76px)!important}
 .v3 .hero-grid{gap:clamp(34px,6vw,76px)!important}
-.v3 .hero h1{max-width:13ch!important;font-size:clamp(3rem,6vw,5.7rem)!important;line-height:.92!important}
+.v3 .hero h1{max-width:13ch!important;font-size:clamp(2.75rem,5vw,4.75rem)!important;line-height:1.06!important}
 .v3 .lede{max-width:66ch!important;font-size:clamp(1.05rem,1.4vw,1.2rem)!important;line-height:1.7!important}
 .v3 .hero-media{max-width:520px!important;justify-self:end!important}
 .v3 .hero-media img{box-shadow:0 24px 58px rgba(0,0,0,.24)!important}
@@ -137,7 +138,7 @@ body:has(.tool-chooser) .flow>article{
   box-shadow:var(--dtf-ux-shadow)!important;
 }
 .v3 .feature,.v3 .release,.v3 .path,.v3 .lesson,.v3 .visual{border-radius:18px!important}
-.v3 .feature{min-height:470px!important}
+ .v3 .feature{min-height:0!important}
 .v3 .feature-copy{padding:clamp(24px,4vw,38px)!important}
 .v3 .release-copy{padding:20px 22px 22px!important}
 .v3 .release-grid{gap:20px!important}
@@ -307,9 +308,9 @@ source[srcset*="Cannabis_Sex_Expression_and_Chromosome_Combinations"]{display:no
 @media(max-width:700px){
   :root{--dtf-ux-section:var(--dtf-layout-section,clamp(42px,11vw,64px))}
   html{scroll-padding-top:calc(var(--dtf-global-header-height,66px) + 12px)}
-  .v3 .wrap,.dtf-page .dtf-wrap,.game-hub-page .wrap,body:has(.tool-chooser) .wrap{width:min(100% - 28px,var(--dtf-ux-max))!important}
-  .v3 .hero{padding-block:clamp(42px,10vw,62px)!important}
-  .v3 .hero h1{font-size:clamp(2.2rem,10vw,3.25rem)!important;line-height:.98!important;max-width:none!important}
+  .v3 .wrap,.dtf-page .dtf-wrap,.game-hub-page .wrap,body:has(.tool-chooser) .wrap{width:min(var(--dtf-ux-max),calc(100% - (var(--dtf-layout-gutter) * 2)))!important}
+  .v3 .hero{padding-block:clamp(28px,7vw,48px)!important}
+  .v3 .hero h1{font-size:clamp(2rem,8vw,3rem)!important;line-height:1.08!important;max-width:none!important}
   .v3 .heading,.dtf-page .dtf-heading,.game-hub-page .section-heading,body:has(.tool-chooser) .section-heading{margin-bottom:26px!important}
   .v3 :where(p,li),.dtf-page :where(p,li),.lhv3 :where(p,li),.game-hub-page :where(p,li),body:has(.tool-chooser) :where(p,li){line-height:1.64}
   .v3[data-dtf-layout="learn-v3"] .path-grid{grid-template-columns:1fr!important}
@@ -322,7 +323,7 @@ source[srcset*="Cannabis_Sex_Expression_and_Chromosome_Combinations"]{display:no
 }
 
 @media(max-width:420px){
-  .v3 .wrap,.dtf-page .dtf-wrap,.game-hub-page .wrap,body:has(.tool-chooser) .wrap{width:min(100% - 22px,var(--dtf-ux-max))!important}
+  .v3 .wrap,.dtf-page .dtf-wrap,.game-hub-page .wrap,body:has(.tool-chooser) .wrap{width:min(var(--dtf-ux-max),calc(100% - (var(--dtf-layout-gutter) * 2)))!important}
   .v3 .feature-copy,.v3 .path,.v3 .lesson{padding:20px!important}
   .dtf-page .dtf-actions,.game-hub-page .actions,body:has(.tool-chooser) .actions{gap:10px!important}
   .dtf-global-actions__icons .dtf-global-icon:nth-child(2){display:none!important}

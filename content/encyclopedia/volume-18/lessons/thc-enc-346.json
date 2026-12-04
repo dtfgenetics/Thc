@@ -18,20 +18,22 @@
   "coreScience": [
     "Moisture content is the mass of water relative to wet or dry material under a defined method. Water activity is the ratio of water-vapor pressure above the sample to that above pure water at the same temperature.",
     "Two samples can have similar moisture content but different water activity because composition, structure, salts, sugars, temperature, and sorption history alter how tightly water is associated with the matrix.",
-    "Water activity helps assess microbial-growth and chemical-stability risk, but one value does not prove absence of pathogens, toxins, uneven wet pockets, or future moisture migration."
+    "Water activity helps assess microbial-growth and chemical-stability risk, but one value does not prove absence of pathogens, toxins, uneven wet pockets, or future moisture migration.",
+    "Water content and water activity are distinct thermodynamic and analytical concepts. Water content is a compositional quantity, while activity describes the chemical potential of water relative to a reference state. An equilibrium vapor pressure measurement depends on the temperature and on whether the instrument has reached a stable response. A gravimetric method estimates a mass difference under its stated conditions and may be affected by loss of other volatile constituents. Consequently, the method definition is part of the reported result. Wet basis and dry basis use different denominators, so their numerical percentages cannot be compared without identifying the basis. Neither measurement identifies the microbial species present in a specimen. Analytical uncertainty and heterogeneity limit conclusions drawn from a single observation."
   ],
   "cultivationRelevance": [
-    "Record both metrics where relevant, including method, basis, temperature, equilibration, and sample preparation. Do not convert moisture percentage to aW with a universal formula."
+    "Record both metrics where relevant, including method, basis, temperature, equilibration, and sample preparation. Do not convert moisture percentage to aW with a universal formula.",
+    "In a materials science dataset, a reported moisture percentage should retain its denominator and analytical method. Water activity is a dimensionless quantity and should occupy a separate data field. When comparing published measurements, record the temperature, sample identity and method limitations. A discrepancy between the two quantities does not necessarily indicate instrument failure because they describe different material properties."
   ],
   "measureAndRecord": [
     "Before evaluating moisture content and water activity, record the starting context and identifiers, including Sample identity, wet/dry basis, oven or analyzer method. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
     "During the process, track aW instrument/temperature, equilibration, replicate, along with time, location, material state, and any intervention or environmental change that could alter the response. Preserve raw observations instead of recording only a final pass/fail judgment.",
-    "At the decision point, document water distribution, microbes and storage condition.. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
+    "At the decision point, document water distribution, microbes and storage condition. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
   ],
   "misconceptions": [
-    "Moisture content and water activity are the same measurement. This oversimplifies the system because the observed outcome also depends on material condition, spatial variation, process history, and the measurement method used.",
-    "A dry-feeling flower must have safe water activity. A visible or single-number result does not establish the mechanism by itself; compare representative samples, process conditions, and the relevant quality endpoint before drawing that conclusion.",
-    "One aW result represents every flower in the batch. The claim cannot be generalized across cultivars, loads, rooms, packages, or laboratories without controlled comparison and documented uncertainty."
+    "Moisture content and water activity are the same measurement: Moisture content quantifies water amount, whereas water activity describes the thermodynamic availability of water relative to pure water at the same temperature.",
+    "A dry-feeling flower must have safe water activity: Tactile assessment cannot establish water activity or microbiological acceptability; a validated measurement and appropriate sampling are needed.",
+    "One aW result represents every flower in the batch: Water activity can vary across individual samples and locations; representative sampling is necessary to characterize a batch."
   ],
   "evidenceLimits": [
     "Safety and quality limits are product- and jurisdiction-specific and require representative sampling. Numerical targets and response magnitudes should therefore be treated as system-specific unless the cited evidence directly matches the cultivar or material form, process geometry, measurement method, environmental conditions, and product objective being evaluated.",

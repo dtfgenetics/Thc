@@ -6,6 +6,11 @@ const src=fs.readFileSync(file,'utf8');
 const visualHelper=fs.readFileSync('scripts/lib/encyclopedia-visual-preservation.mjs','utf8');
 const errors=[];
 const required=[
+  ["shared reading gutter","var(--dtf-layout-gutter,22px)"],
+  ["sticky header anchor clearance","scroll-margin-top:calc(var(--dtf-global-header-height,92px) + 16px)"],
+  ["bounded reference rail","max-height:calc(100dvh - var(--dtf-global-header-height,92px) - 32px)"],
+  ["mobile rail reset","position:static;max-height:none;overflow:visible"],
+  ["accessible lesson navigation",".thc-lesson-nav a{display:inline-flex;align-items:center;min-height:44px"],
   ['lesson navigation','thc-lesson-nav'],
   ['related tools panel','toolLinksFor'],
   ['GrowLens link',"'GrowLens','/growlens/'"],

@@ -18,20 +18,22 @@
   "coreScience": [
     "Outdoor light changes continuously with latitude, date, time, cloud cover, smoke, terrain, trees, buildings, greenhouse coverings, and the crop itself. Sun-path diagrams show where the sun can appear, while measurements show how much photosynthetically active radiation reaches a specific position.",
     "Daily light integral is the total photosynthetic photon exposure over a day. A noon PPFD reading cannot describe DLI, and an unshaded weather-station value cannot describe a plant beside a tree line or under polyethylene. Diffuse light can penetrate canopies differently from direct sun. Greenhouse and tunnel films reduce and redistribute radiation according to material, age, condensation, dust, and structure.",
-    "Cannabis generally responds positively to increasing light within studied ranges, but outdoor responses are constrained by temperature, water, nutrition, wind, disease, canopy architecture, and cultivar. More light is not automatically better when leaves overheat or roots cannot support transpiration."
+    "Cannabis generally responds positively to increasing light within studied ranges, but outdoor responses are constrained by temperature, water, nutrition, wind, disease, canopy architecture, and cultivar. More light is not automatically better when leaves overheat or roots cannot support transpiration.",
+    "Photon flux density is a rate per unit area, whereas integrated photon exposure accumulates that rate over time. Instrument spectral response, angular response and sampling interval contribute uncertainty. Radiant energy and photon counts are not directly interchangeable without information about wavelength, since the energy carried by each photon depends on its frequency."
   ],
   "cultivationRelevance": [
-    "Map representative and worst-case positions before planting and as the canopy changes. Use integrated sensors or repeated measurements, record shading events, and evaluate light together with leaf temperature and water status."
+    "Map representative and worst-case positions before planting and as the canopy changes. Use integrated sensors or repeated measurements, record shading events, and evaluate light together with leaf temperature and water status.",
+    "In environmental optics, instantaneous measurements and time-integrated exposures describe different quantities. Comparing published measurements requires checking the spectral range, sensor response, integration period and measurement geometry. A value recorded at one position should not be represented as a direct observation of an entire heterogeneous surface. Retain the original units and distinguish calculated summaries from raw measurements."
   ],
   "measureAndRecord": [
     "Before evaluating sun path, shade, and outdoor dli, record the site, crop, and measurement context, including Location/date/latitude, sun-path obstruction, sensor/model/calibration, PPFD interval. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
     "During the observation period, track calculated DLI, cloud/smoke, film/transmission together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values.",
-    "At the decision point, document canopy position, leaf temperature, irrigation and stress response.. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
+    "At the decision point, document canopy position, leaf temperature, irrigation and stress response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
   ],
   "misconceptions": [
-    "Full sun means the same DLI in every season. This is too simple because outdoor crop response also depends on genotype, developmental stage, local microclimate, soil or root-zone condition, and the way the variable was measured.",
-    "A single noon reading proves adequate light. A single observation cannot establish the mechanism or predict the whole block; use representative locations, repeated measurements, and crop-response data before generalizing.",
-    "Shade always reduces quality. The statement should not be treated as a universal rule across sites, seasons, structures, cultivars, or management systems without local validation."
+    "Full sun means the same DLI in every season: Daily light integral varies with daylength, cloud cover, solar angle and shading; the description full sun does not specify a daily photon total.",
+    "A single noon reading proves adequate light: A noon measurement is an instantaneous observation, whereas daily light integral requires integration over the day.",
+    "Shade always reduces quality: Shade changes radiation and thermal exposure; its effects depend on the plant, environment and quality endpoint rather than a universal rule."
   ],
   "evidenceLimits": [
     "Cannabis light-response findings are cultivar-, stage-, density-, temperature-, water-, and system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",

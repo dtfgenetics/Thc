@@ -58,7 +58,10 @@ for (const [name, source, labels] of sourceChecks) {
 }
 
 if (!density.includes("if(!labels||!labels.length)return")) failures.push('density module must remain route-scoped');
-if (!density.includes("if(!section||section.dataset.dtfDisclosure==='v1')return")) failures.push('density enhancement must remain idempotent');
+if (!density.includes("section.dataset.dtfDisclosure==='v1'")) failures.push('density enhancement must remain idempotent');
+requireToken(density, "section.id==='learn-formats'", 'primary learning destinations remain visible');
+requireToken(density, 'document.getElementById(decodeURIComponent(location.hash.slice(1)))', 'safe fragment resolution');
+if (density.includes('querySelector(location.hash)')) failures.push('Fragment navigation must not interpret URL hashes as CSS selectors');
 if (!density.includes("if(location.hash)")) failures.push('density enhancement must preserve hash-target expansion');
 
 if (failures.length) {
