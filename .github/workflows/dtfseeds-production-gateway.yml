@@ -20,6 +20,9 @@ on:
     # Read-only database auditing and gateway-only repairs must not replay the production backlog.
     paths-ignore:
       - '.github/workflows/dtfseeds-production-gateway.yml'
+      - '.github/workflows/dtfseeds-production-gateway-ci.yml'
+      - 'scripts/run-workflow-and-wait.sh'
+      - 'scripts/test-workflow-observation.sh'
       - '.github/workflows/hostinger-db-storage-audit.yml'
       - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
       - 'docs/operations/hostinger-db-audit-recipient.pem'
