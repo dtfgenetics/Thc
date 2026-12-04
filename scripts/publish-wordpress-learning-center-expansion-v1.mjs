@@ -64,6 +64,8 @@ function isForbiddenWaf(error) {
 }
 
 async function request(path, options = {}) {
+  const method = String(options.method || 'GET').toUpperCase();
+  const readOnly = method === 'GET' || method === 'HEAD';
   let lastError = null;
   for (let attempt = 1; attempt <= requestAttempts; attempt++) {
     try {
@@ -74,7 +76,8 @@ async function request(path, options = {}) {
           ...(options.body ? { 'Content-Type': 'application/json' } : {}),
           ...(options.headers || {})
         },
-        redirect: 'follow',
+        // Never allow fetch to replay a mutation through a 307/308 redirect.
+        redirect: readOnly ? 'follow' : 'error',
         signal: AbortSignal.timeout(requestTimeoutMs)
       });
       const text = await response.text();
@@ -83,11 +86,11 @@ async function request(path, options = {}) {
       if (response.ok) return body;
       const message = `${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 500) : JSON.stringify(body).slice(0, 500)}`;
       const error = makeHttpError(message, response.status, body);
-      if (!retryableStatus.has(response.status) || attempt === requestAttempts || (options.method && options.method !== 'GET' && options.method !== 'HEAD') || body?.code === 'db_update_error') throw error;
+      if (!retryableStatus.has(response.status) || attempt === requestAttempts || !readOnly || body?.code === 'db_update_error') throw error;
       lastError = error;
     } catch (error) {
       lastError = error;
-      if (attempt === requestAttempts || (options.method && options.method !== 'GET' && options.method !== 'HEAD') || (error.status && (!retryableStatus.has(error.status) || error.body?.code === 'db_update_error'))) break;
+      if (attempt === requestAttempts || !readOnly || (error.status && (!retryableStatus.has(error.status) || error.body?.code === 'db_update_error'))) break;
     }
     const delay = Math.min(6_000, 1500 * (2 ** (attempt - 1)));
     console.warn(`WordPress request retry ${attempt}/${requestAttempts} for ${path} after ${lastError?.message || 'transient error'}; waiting ${delay}ms`);
