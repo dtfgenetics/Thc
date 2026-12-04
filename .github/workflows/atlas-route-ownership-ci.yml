@@ -8,6 +8,7 @@ on:
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
       - scripts/verify-atlas-live.mjs
+      - scripts/test/atlas-text-inspector.test.mjs
       - site/public-route-patch/atlas/**
       - .github/workflows/deploy-public-suite-wordpress-v2.yml
       - .github/workflows/atlas-route-ownership-ci.yml
@@ -18,6 +19,7 @@ on:
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
       - scripts/verify-atlas-live.mjs
+      - scripts/test/atlas-text-inspector.test.mjs
       - site/public-route-patch/atlas/**
       - .github/workflows/deploy-public-suite-wordpress-v2.yml
       - .github/workflows/atlas-route-ownership-ci.yml
@@ -36,3 +38,5 @@ jobs:
           node-version: 22
       - name: Validate Atlas route ownership
         run: node scripts/validate-atlas-route-ownership.mjs
+      - name: Validate Atlas text inspector without WebGL
+        run: node --test scripts/test/atlas-text-inspector.test.mjs

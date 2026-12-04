@@ -20,6 +20,13 @@ async function expectRun(sequence, attempts = 5) {
 test('tolerates transient discovery 404, then waits for exact green build', async () => {
   assert.equal(await expectRun([new Error('gh: HTTP 404: Not Found'), { ...base, status: 'queued' }, success]), 3);
 });
+test('retries GitHub CLI status printed in parentheses on stderr', async () => {
+  const error = Object.assign(new Error('Command failed'), { stderr: 'gh: Not Found (HTTP 404)\n' });
+  assert.equal(await expectRun([error, success]), 2);
+  await assert.rejects(expectRun([Object.assign(new Error('Command failed'), {
+    stderr: 'gh: Forbidden (HTTP 403)\n'
+  }), success]), /Command failed/);
+});
 test('fails closed on wrong SHA, wrong run identity, or failed builds', async () => {
   await assert.rejects(expectRun([{...success, head_sha: 'b'.repeat(40)}]), /revision mismatch/);
   await assert.rejects(expectRun([{...success, event: 'push'}]), /identity mismatch/);

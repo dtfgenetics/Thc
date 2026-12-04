@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { setTimeout } from 'node:timers/promises';
 
 const exec = promisify(execFile);
-const transient = error => /HTTP (?:404|429|5[0-9]{2})(?:[:\s]|$)/.test(String(error?.stderr ?? error?.message ?? ''));
+const transient = error => /HTTP (?:404|429|5[0-9]{2})\b/.test(String(error?.stderr ?? error?.message ?? ''));
 
 export async function waitForExactRun({ runId, expectedSha, readRun, attempts = 120, sleep = () => setTimeout(10_000) }) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
