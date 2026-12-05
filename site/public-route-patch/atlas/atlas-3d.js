@@ -632,13 +632,7 @@ if (!supportsWebGL) {
     if (moved > 7) return;
     const group = hitTest(event);
     if (!group) return;
-    selected = group;
-    hovered = group;
-    refreshVisuals();
-    updateInspectionState(group);
-    describe(group, 'selected');
-    const route = group.userData.meta?.route;
-    if (route) window.location.assign(route);
+    focusSystem(group.userData.meta?.id);
   });
 
   focusButtons.forEach((button) => button.addEventListener('click', () => {
@@ -647,6 +641,7 @@ if (!supportsWebGL) {
     focusButtons.forEach((item) => item.classList.toggle('active', item === button && button.dataset.plantFocus !== 'whole'));
   }));
 
+  window.addEventListener('plant-atlas:focus', event => focusSystem(event.detail?.id));
   resetButton?.addEventListener('click', resetView);
 
   function resize() {
@@ -685,6 +680,9 @@ if (!supportsWebGL) {
     updateAnatomyLabel();
     renderer.render(scene, camera);
   });
+
+  host.dataset.controlsReady = 'true';
+  host.dataset.renderState = 'ready';
 
   window.addEventListener('pagehide', () => {
     renderer.setAnimationLoop(null);
