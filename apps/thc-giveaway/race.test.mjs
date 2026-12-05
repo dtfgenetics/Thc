@@ -59,9 +59,13 @@ function exerciseEventControls(html, check){
  get('arenaPause').click();advance(24000);
  check(get('recipient').textContent==='Holly'&&get('arenaRecipient').textContent==='Holly','both result displays agree');
  check(!get('arenaResult').hidden&&get('arenaStart').disabled,'finish controls locked');
+ advance(2500);check(get('arenaRecipient').textContent==='Holly','celebration preserves recipient');
  get('dismissResult').click();check(get('arenaResult').hidden,'dismiss works');
  get('reset').click();check(get('result').hidden&&!get('arenaStart').disabled,'reset restores start');
+ advance(6000);check(frames.size===0,'reset cancels celebration animation');
  get('arenaStart').click();get('reset').click();advance(4000);check(get('countdown').hidden&&get('arenaPause').disabled,'reset cancels pending start');
 }
 
 test('host countdown, pause, resume, result and reset lifecycle',()=>exerciseEventControls(html,(v,msg)=>assert.ok(v,msg)));
+
+test('winter renderer retains accessible disclosure and animated effects',()=>{assert.match(html,/data-race-renderer="winter-river-v2"/);assert.match(html,/function celebrate\(now\)/);assert.match(html,/cancelAnimationFrame\(celebrationFrame\)/);assert.match(html,/if\(!reduce\)\{celebrationStart/);});
