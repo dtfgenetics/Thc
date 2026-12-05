@@ -9,6 +9,10 @@ if(!appliedLearningRevision) throw new Error('Applied Learning source revision i
 
 const routes = [
   {
+    path: '/giveaway/',
+    markers: ['data-race-renderer="winter-river-v2"', 'id="scene"', 'id="arenaRecipient"', 'not a random prize drawing']
+  },
+  {
     path: '/games/high-land/',
     markers: ['High Land: The Sweet Escape'],
     cssMarkers: ['--hl-lime', '#c8ff62']
