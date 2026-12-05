@@ -24,6 +24,14 @@ const assertions=String.raw`<script>
   check(root.scrollWidth<=width+1,'horizontal overflow');
   check(canvas.getBoundingClientRect().width>100&&canvas.height>100,'canvas has usable size');
   check(ctx.getImageData(10,10,1,1).data[3]===255,'canvas rendered opaque scenery');
+  const expectedRenderer=new URLSearchParams(location.search).get('renderer')||'webgl';
+  check(canvas.getAttribute('data-character-renderer')===expectedRenderer,'unexpected renderer '+canvas.getAttribute('data-character-renderer'));
+  if(expectedRenderer==='webgl'){
+   const gl=duck3D.surface.getContext('webgl'),pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);
+   gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+   let opaque=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>100)opaque++;
+   check(gl.getError()===gl.NO_ERROR&&opaque>500,'actual 3D mesh pixels rendered');
+  }
   check($('start').disabled,'requires host preparation');
   $('names').value='Demo A\nDemo B\nDemo C';
   $('names').dispatchEvent(new Event('input',{bubbles:true}));
@@ -39,6 +47,7 @@ const assertions=String.raw`<script>
   const frozen=duckPose(.3,1,false);
   check(frozen.wing===0&&frozen.left===0&&frozen.roll===0&&frozen.blink===1,'reduced-motion pose is static');
   check($('sector').textContent==='Frost bridge','sector changes');
+  if(new URLSearchParams(location.search).get('capture')==='1'){document.querySelector('.race').scrollIntoView({block:'start'});root.dataset.raceQa='passed';return;}
   $('arenaPause').click();const clock=$('clock').textContent;advance(4000);
   check($('clock').textContent===clock,'pause freezes clock');
   $('arenaPause').click();advance(24000);
@@ -47,6 +56,7 @@ const assertions=String.raw`<script>
   const card=$('arenaResult').getBoundingClientRect(),scene=canvas.getBoundingClientRect();
   check(card.width<scene.width&&card.height<scene.height,'finish card leaves race visible');
   check(card.top>=scene.top-1&&card.bottom<=scene.bottom+1,'finish card stays within arena');
+  if(new URLSearchParams(location.search).get('capture')==='finish'){advance(2500);document.querySelector('.race').scrollIntoView({block:'start'});root.dataset.raceQa='passed';return;}
   advance(2500);$('dismissResult').click();$('reset').click();advance(6000);
   check($('arenaResult').hidden&&!$('arenaStart').disabled,'reset restores controls');
   check(document.querySelector('.exhibition-label').textContent.includes('preselected recipient'),'disclosure persists');
