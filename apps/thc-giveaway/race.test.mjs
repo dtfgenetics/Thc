@@ -85,3 +85,11 @@ test('character pose animates independent articulated limbs, freezes under reduc
  for(const [key,value] of Object.entries(pose(5,2.17,false)))assert.equal(value,key==='blink'?1:0);
  assert.match(html,/data-duck-animation="paddle-rig-v1"/);
 });
+
+test('procedural mesh renderer preserves animated Canvas fallback',()=>{
+ assert.match(html,/data-model-engine="procedural-webgl-v1"/);
+ assert.match(html,/getContext\('webgl'/);
+ assert.match(html,/gl\.drawElements\(gl\.TRIANGLES/);
+ assert.match(html,/gl\.DEPTH_TEST/);
+ assert.match(html,/data-character-renderer','canvas'/);
+});
