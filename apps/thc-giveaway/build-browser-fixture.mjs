@@ -33,6 +33,11 @@ const assertions=String.raw`<script>
   check($('countdown').textContent==='3','countdown starts');
   advance(3000);advance(8000);
   check(canvas.toDataURL()!==before,'animated scene changes');
+  check(document.querySelector('[data-duck-animation="paddle-rig-v1"]'),'articulated character renderer enabled');
+  const poseA=duckPose(.1,1,true),poseB=duckPose(.3,1,true);
+  check(poseA.wing!==poseB.wing&&poseA.left!==poseB.left,'character limbs move independently');
+  const frozen=duckPose(.3,1,false);
+  check(frozen.wing===0&&frozen.left===0&&frozen.roll===0&&frozen.blink===1,'reduced-motion pose is static');
   check($('sector').textContent==='Frost bridge','sector changes');
   $('arenaPause').click();const clock=$('clock').textContent;advance(4000);
   check($('clock').textContent===clock,'pause freezes clock');
