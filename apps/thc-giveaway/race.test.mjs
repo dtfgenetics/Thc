@@ -51,9 +51,9 @@ function exerciseEventControls(html, check){
  new Function('document','window','matchMedia','performance','requestAnimationFrame','cancelAnimationFrame','devicePixelRatio',js)(doc,fakeWindow,()=>({matches:false}),{now:()=>now},request,cancel,1);
  check(get('start').disabled===true,'must prepare before start');
  get('gift').value='Holly';get('apply').click();check(!get('arenaStart').disabled,'arena start enabled');
- get('arenaStart').click();check(!get('countdown').hidden&&get('countdown').textContent==='3','countdown starts');
+ get('arenaStart').click();check(!get('countdown').hidden&&get('countdown').textContent==='3','countdown starts');check(!get('openingTitle').hidden,'opening title visible');
  advance(1000);check(get('countdown').textContent==='2','countdown ticks');
- advance(2000);check(get('countdown').hidden&&!get('arenaPause').disabled,'race starts');
+ advance(2000);check(get('countdown').hidden&&!get('arenaPause').disabled,'race starts');check(get('openingTitle').hidden,'opening title cleared');
  advance(8000);const clock=get('clock').textContent;
  get('arenaPause').click();advance(5000);check(get('clock').textContent===clock,'paused clock stable');
  get('arenaPause').click();advance(24000);
@@ -63,7 +63,7 @@ function exerciseEventControls(html, check){
  get('dismissResult').click();check(get('arenaResult').hidden,'dismiss works');
  get('reset').click();check(get('result').hidden&&!get('arenaStart').disabled,'reset restores start');
  advance(6000);check(frames.size===0,'reset cancels celebration animation');
- get('arenaStart').click();get('reset').click();advance(4000);check(get('countdown').hidden&&get('arenaPause').disabled,'reset cancels pending start');
+ get('arenaStart').click();get('reset').click();advance(4000);check(get('countdown').hidden&&get('arenaPause').disabled,'reset cancels pending start');check(get('openingTitle').hidden,'reset cancels opening title');
 }
 
 test('host countdown, pause, resume, result and reset lifecycle',()=>exerciseEventControls(html,(v,msg)=>assert.ok(v,msg)));
