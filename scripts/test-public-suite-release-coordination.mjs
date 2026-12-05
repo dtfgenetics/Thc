@@ -40,6 +40,7 @@ test('Atlas, root calculators and static header source still route to Public Sui
   const routes = contract.lanes.publicSuite.prefixes;
   for (const path of ['site/public-route-patch/atlas/atlas-runtime.js',
     'site/public-route-patch/terpene-atlas/index.html', 'site/public-route-patch/dilution-calculator/index.html',
+    'apps/thc-giveaway/index.html', 'site/public-route-patch/giveaway/index.html',
     'scripts/lib/sitewide-header-template-v6.mjs', 'data/project-os/acceptance-manifests.json']) {
     assert.ok(routes.some(prefix => path.startsWith(prefix)), path);
   }
