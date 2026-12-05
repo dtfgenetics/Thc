@@ -42,6 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.admit.outputs.deploy }}
+      decision: ${{ steps.admit.outputs.decision }}
       public_suite: ${{ steps.plan.outputs.public_suite }}
       wordpress: ${{ steps.plan.outputs.wordpress }}
       education: ${{ steps.plan.outputs.education }}
@@ -257,11 +258,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$NORMAL_PUSH" == 'true' ]]; then
-            bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml --join-existing
-          else
-            bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml
-          fi
+          bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml -f "release_sha=$EXPECTED_SOURCE_SHA"
 
       - name: Recheck automatic release freshness before visitor verification
         id: verify_freshness
@@ -525,9 +522,21 @@ jobs:
           subject-path: artifacts/release-observability.json
 
   no_deploy:
-    name: No production-owned changes
+    name: Report why production was not deployed
     needs: plan
-    if: needs.plan.outputs.deploy != 'true'
+    if: needs.plan.result == 'success' && needs.plan.outputs.deploy == 'false'
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'No production-owned paths changed; no deployment was required.'
+      - name: Record release decision
+        env:
+          RELEASE_DECISION: ${{ needs.plan.outputs.decision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RELEASE_DECISION" in
+            preview) message='Preview only. No production workflow was dispatched.' ;;
+            no-changes) message='No production-owned paths changed; no deployment was required.' ;;
+            full-review-required) message='The cumulative plan requires full reconciliation. Review the plan before explicitly choosing a release scope. No production workflow was dispatched by the gateway.' ;;
+            *) echo "Unrecognized no-deploy decision: $RELEASE_DECISION" >&2; exit 1 ;;
+          esac
+          echo "$message" | tee -a "$GITHUB_STEP_SUMMARY"

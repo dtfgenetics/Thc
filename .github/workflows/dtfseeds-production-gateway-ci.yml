@@ -8,6 +8,11 @@ on:
       - scripts/plan-dtfseeds-release.mjs
       - scripts/authorize-dtfseeds-release.mjs
       - scripts/test-release-admission.mjs
+      - scripts/test-public-suite-release-coordination.mjs
+      - scripts/verify-public-suite-release-source.sh
+      - .github/workflows/deploy-public-suite-wordpress-v2.yml
+      - .github/workflows/deploy-sitewide-header-static-surfaces.yml
+      - .github/workflows/dispatch-public-suite-on-source-change.yml
       - scripts/run-workflow-and-wait.sh
       - scripts/test-workflow-observation.sh
       - scripts/build-release-observability.mjs
@@ -38,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check scripts/plan-dtfseeds-release.mjs
-          node --test scripts/test-release-admission.mjs
+          node --test scripts/test-release-admission.mjs scripts/test-public-suite-release-coordination.mjs
           node --check scripts/build-release-observability.mjs
           node scripts/test-release-observability.mjs
           node -e "JSON.parse(require('fs').readFileSync('configuration/release-observability-contract.json','utf8'))"

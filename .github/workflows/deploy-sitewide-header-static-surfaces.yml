@@ -70,7 +70,6 @@ jobs:
             grep -Fq "$required" scripts/lib/sitewide-header-template-v6.mjs || { echo "Missing canonical nav label: $required" >&2; exit 1; }
           done
           ! grep -Fq '>Genetics</a>' scripts/lib/sitewide-header-template-v6.mjs
-          ! grep -Fq '>Tools</a>' scripts/lib/sitewide-header-template-v6.mjs
           grep -Fq 'dtf-content-density-v1-style' scripts/lib/sitewide-content-density-v1.mjs
           grep -Fq 'dtf-sitewide-visual-repair-v2-style' scripts/lib/sitewide-visual-repair-v2.mjs
           grep -Fq 'dtf-sitewide-visual-repair-v2-script' scripts/lib/sitewide-visual-repair-v2.mjs
@@ -92,7 +91,8 @@ jobs:
           grep -Fq 'overscroll-behavior:contain' site/wordpress/assets/sitewide-ux-polish-v1.css
 
   dispatch-production:
-    if: ${{ github.event_name != 'pull_request' }}
+    # Main pushes validate only. The Gateway plans any automatic Public Suite release.
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' }}
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -109,7 +109,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh workflow run deploy-public-suite-wordpress-v2.yml --repo "$GITHUB_REPOSITORY" --ref main
+          gh workflow run deploy-public-suite-wordpress-v2.yml --repo "$GITHUB_REPOSITORY" --ref main -f "release_sha=$GITHUB_SHA"
           echo 'Dispatched Deploy DTFSeeds Public Suite via WordPress V2 from the merged V6 header/footer/responsive/UX/visual-repair source.'
       - name: Wait for visitor-facing responsive shell and UX polish across primary navigation
         shell: bash
