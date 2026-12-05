@@ -39,6 +39,9 @@ const assertions=String.raw`<script>
   $('arenaPause').click();advance(24000);
   check($('arenaRecipient').textContent==='Demo B'&&!$('arenaResult').hidden,'scripted exhibition result visible');
   check(root.scrollWidth<=width+1,'finish layout overflow');
+  const card=$('arenaResult').getBoundingClientRect(),scene=canvas.getBoundingClientRect();
+  check(card.width<scene.width&&card.height<scene.height,'finish card leaves race visible');
+  check(card.top>=scene.top-1&&card.bottom<=scene.bottom+1,'finish card stays within arena');
   advance(2500);$('dismissResult').click();$('reset').click();advance(6000);
   check($('arenaResult').hidden&&!$('arenaStart').disabled,'reset restores controls');
   check(document.querySelector('.exhibition-label').textContent.includes('preselected recipient'),'disclosure persists');
