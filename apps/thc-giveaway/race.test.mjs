@@ -1,0 +1,67 @@
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const source=html.split('// Pure exhibition logic, independently extracted in the Node tests.')[1].split('// End pure exhibition logic.')[0];
+const context=vm.createContext({});
+vm.runInContext(source+';globalThis.api={parseRoster,makeRace,progressAt,standings}',context);
+const {parseRoster,makeRace,progressAt,standings}=context.api;
+test('rejects duplicates, empty roster, invalid selected recipient',()=>{assert.throws(()=>parseRoster('A\na'));assert.throws(()=>parseRoster('A'));assert.throws(()=>makeRace(['A','B'],'C'));assert.throws(()=>parseRoster(Array.from({length:31},(_,i)=>'D'+i).join('\n')));});
+test('only selected recipient finishes first; all positions bounded',()=>{const names=Array.from({length:30},(_,i)=>'Duck '+i);for(const selected of names){const ducks=makeRace(names,selected);assert.equal(standings(ducks,1)[0].name,selected);assert.equal(progressAt(standings(ducks,1)[0],1),1);for(const d of ducks)for(let i=0;i<=100;i++){const p=progressAt(d,i/100);assert.ok(p>=0&&p<=1);if(i<100)assert.ok(p<1);}}});
+test('discloses exhibition and does not offer prize entry',()=>{assert.match(html,/not a random prize drawing/);assert.match(html,/there are no public prize entries/);assert.doesNotMatch(html,/localStorage|fetch\(|<form\b/);});
+test('canonical source and release mirror match',()=>{assert.equal(html,readFileSync(new URL('../../site/public-route-patch/giveaway/index.html',import.meta.url),'utf8'));});
+
+test('arena retains event disclosure even in full-screen mode',()=>{
+ const arena=html.split('<section class="panel race"')[1].split('</section>')[0];
+ assert.match(arena,/Scripted gift reveal · preselected recipient/);
+ assert.match(arena,/id="arenaRecipient"/);
+ assert.match(html,/text\('arenaRecipient',recipient\)/);
+ assert.match(arena,/id="autoCamera"/);
+ assert.match(arena,/id="fullscreen"/);
+});
+test('full browser script parses',()=>{const js=html.split('<script>')[1].split('</script>')[0];assert.doesNotThrow(()=>new vm.Script(js));});
+
+function exerciseEventControls(html, check){
+ const js=html.split('<script>')[1].split('</script>')[0];
+ const nodes=new Map(), frames=new Map();let now=0,next=0;
+ const gradient={addColorStop(){}};
+ const ctx=new Proxy({measureText(s){return {width:s.length*7}},createLinearGradient(){return gradient},createRadialGradient(){return gradient}}, {get(target,k){return k in target?target[k]:()=>{}}});
+ class Node {
+  constructor(){this.value='';this.textContent='';this.hidden=false;this.disabled=false;this.children=[];this.style={};this.events={};this.attributes={};}
+  addEventListener(n,fn){this.events[n]=fn}
+  click(){if(!this.disabled)this.events.click?.()}
+  append(...items){this.children.push(...items);if(!this.value&&items[0]?.value)this.value=items[0].value}
+  replaceChildren(){this.children=[];this.value=''}
+  setAttribute(k,v){this.attributes[k]=v}
+  getContext(){return ctx}
+  getBoundingClientRect(){return {width:960,height:540}}
+  closest(){return arena}
+  focus(){}
+ }
+ const arena=new Node();
+ for(const id of [...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))nodes.set(id,new Node());
+ const get=id=>{if(!nodes.has(id))throw Error('Missing DOM node: '+id);return nodes.get(id)};
+ get('names').value='Snowflake\nHolly\nNoel';
+ const doc={getElementById:get,createElement:()=>new Node(),addEventListener(){},fullscreenElement:null};
+ const fakeWindow={addEventListener(){}};
+ const request=fn=>{frames.set(++next,fn);return next};
+ const cancel=id=>frames.delete(id);
+ const advance=ms=>{now+=ms;const work=[...frames.entries()];frames.clear();for(const [,fn] of work)fn(now)};
+ new Function('document','window','matchMedia','performance','requestAnimationFrame','cancelAnimationFrame','devicePixelRatio',js)(doc,fakeWindow,()=>({matches:false}),{now:()=>now},request,cancel,1);
+ check(get('start').disabled===true,'must prepare before start');
+ get('gift').value='Holly';get('apply').click();check(!get('arenaStart').disabled,'arena start enabled');
+ get('arenaStart').click();check(!get('countdown').hidden&&get('countdown').textContent==='3','countdown starts');
+ advance(1000);check(get('countdown').textContent==='2','countdown ticks');
+ advance(2000);check(get('countdown').hidden&&!get('arenaPause').disabled,'race starts');
+ advance(8000);const clock=get('clock').textContent;
+ get('arenaPause').click();advance(5000);check(get('clock').textContent===clock,'paused clock stable');
+ get('arenaPause').click();advance(24000);
+ check(get('recipient').textContent==='Holly'&&get('arenaRecipient').textContent==='Holly','both result displays agree');
+ check(!get('arenaResult').hidden&&get('arenaStart').disabled,'finish controls locked');
+ get('dismissResult').click();check(get('arenaResult').hidden,'dismiss works');
+ get('reset').click();check(get('result').hidden&&!get('arenaStart').disabled,'reset restores start');
+ get('arenaStart').click();get('reset').click();advance(4000);check(get('countdown').hidden&&get('arenaPause').disabled,'reset cancels pending start');
+}
+
+test('host countdown, pause, resume, result and reset lifecycle',()=>exerciseEventControls(html,(v,msg)=>assert.ok(v,msg)));

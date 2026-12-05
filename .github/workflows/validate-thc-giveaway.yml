@@ -1,0 +1,19 @@
+name: Validate THC giveaway exhibition
+on:
+  pull_request:
+    paths:
+      - 'apps/thc-giveaway/**'
+      - 'site/public-route-patch/giveaway/**'
+      - '.github/workflows/validate-thc-giveaway.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test apps/thc-giveaway/race.test.mjs
