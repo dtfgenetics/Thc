@@ -69,3 +69,19 @@ function exerciseEventControls(html, check){
 test('host countdown, pause, resume, result and reset lifecycle',()=>exerciseEventControls(html,(v,msg)=>assert.ok(v,msg)));
 
 test('winter renderer retains accessible disclosure and animated effects',()=>{assert.match(html,/data-race-renderer="winter-river-v2"/);assert.match(html,/function celebrate\(now\)/);assert.match(html,/cancelAnimationFrame\(celebrationFrame\)/);assert.match(html,/if\(!reduce\)\{celebrationStart/);});
+
+test('character pose animates independent articulated limbs, freezes under reduced motion',()=>{
+ const body=html.split('// Begin character pose')[1].split('// End character pose')[0];
+ const pose=new Function(body+';return duckPose;')();
+ let movement=false;
+ for(let i=0;i<500;i++){
+  const p=pose(i*.03,2.17,true);
+  assert.ok(Object.values(p).every(Number.isFinite));
+  assert.ok(Math.abs(p.left+p.right)<1e-10);
+  assert.ok(Math.abs(p.wing)<=.321&&Math.abs(p.roll)<=.091);
+  if(Math.abs(p.wing)>.25)movement=true;
+ }
+ assert.ok(movement);
+ for(const [key,value] of Object.entries(pose(5,2.17,false)))assert.equal(value,key==='blink'?1:0);
+ assert.match(html,/data-duck-animation="paddle-rig-v1"/);
+});
