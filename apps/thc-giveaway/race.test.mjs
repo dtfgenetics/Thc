@@ -111,3 +111,14 @@ test('finale particle trajectories remain finite, bounded and deterministic',()=
  assert.equal(particle(5,0),null);
  assert.match(html,/data-finale-engine="spark-trails-v1"/);
 });
+
+test('sculpted character geometry is bounded and distinct from spherical primitives',()=>{
+ const sculpt=new Function(html.slice(html.indexOf('function sculptPoint'),html.indexOf('function createDuck3D'))+';return sculptPoint')();
+ for(let k=0;k<5;k++)for(let j=0;j<=16;j++)for(let i=0;i<=28;i++){
+  const th=j*Math.PI/16,ph=i*Math.PI*2/28,p=sculpt(Math.sin(th)*Math.cos(ph),Math.cos(th),Math.sin(th)*Math.sin(ph),k);
+  assert.ok(p.every(Number.isFinite));assert.ok(Math.hypot(...p)<1.8);
+ }
+ assert.notDeepEqual(sculpt(-1,0,0,1),[-1,0,0]);
+ assert.match(html,/data-duck-model="sculpted-v2"/);
+ assert.match(html,/attribute vec3 normal/);
+});
