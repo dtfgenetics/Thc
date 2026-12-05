@@ -84,4 +84,23 @@ for(const file of [
 assert.deepEqual(mixed.installDependencies,{narrow:true,broad:false});
 assert.ok(deps.narrowChecks.includes('verify:project-os-ci-planner'));
 assert.ok(!deps.narrowChecks.includes('verify:project-os-editorial'));
+
+// Filename prefix rules must select their domains, not behave like directory paths.
+for (const [file, domain, check] of [
+  ['scripts/validate-project-os-example.mjs','project-os','verify:project-os-ci-planner'],
+  ['scripts/build-project-os-example.mjs','project-os','verify:project-os-queue'],
+  ['scripts/growlens-example.mjs','growlens','verify:growlens'],
+  ['scripts/validate-growlens-example.mjs','growlens','validate:growlens-release-contract'],
+  ['scripts/package-public-suite-example.py','deployment','validate:public-suite-qualification-workflow'],
+  ['scripts/assemble-wordpress-suite-example.py','deployment','verify:project-os-release-proof'],
+  ['scripts/lib/sitewide-example.mjs','shared-ui','verify:shared-ui-standard']
+]) {
+  const plan=run(file);
+  assert.ok(plan.affectedDomains.some(d=>d.id===domain), file);
+  assert.ok(plan.narrowChecks.includes(check), file+': '+check);
+  assert.ok(!plan.narrowChecks.includes('verify:project-os-editorial'), file);
+}
+const unrelated=run('scripts/unrelated-growlens-example.mjs');
+assert.ok(!unrelated.affectedDomains.some(d=>d.id==='growlens'));
+
 console.log('Project OS CI planner tests passed');
