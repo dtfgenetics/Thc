@@ -104,3 +104,10 @@ test('cinematic camera is continuous and honors reduced motion',()=>{
  assert.deepEqual(shot(.7,1,true,false),{shift:0,width:.43});
  assert.match(html,/id="sound"[^>]+aria-pressed="false"/);
 });
+
+test('finale particle trajectories remain finite, bounded and deterministic',()=>{
+ const particle=new Function(html.slice(html.indexOf('function finaleParticle'),html.indexOf('function render(t'))+';return finaleParticle')();
+ for(let i=0;i<216;i++)for(let j=0;j<=60;j++){const p=particle(i,j/10);if(p){assert.ok(Object.values(p).every(Number.isFinite));assert.ok(p.alpha>=0&&p.alpha<=1);assert.deepEqual(p,particle(i,j/10));}}
+ assert.equal(particle(5,0),null);
+ assert.match(html,/data-finale-engine="spark-trails-v1"/);
+});
