@@ -48,8 +48,9 @@ function tree(x,y,s){ellipse(x,y,s*.55,s*.12,'#99bbca');ctx.fillStyle='#71503b';
 // Character animation is a visual-only layer, independent of exhibition positions.
 // Begin character pose
 function duckPose(seconds,phase,motion){
+ if(!motion)return {bob:0,roll:0,wing:0,head:0,tail:0,left:0,right:0,blink:1};
  const angle=seconds*2*Math.PI*2.1+phase;
- const amp=motion?1:0;
+ const amp=1;
  return {bob:Math.sin(angle*.5)*.055*amp,roll:Math.sin(angle*.5+.6)*.09*amp,
   wing:Math.sin(angle)*.32*amp,head:Math.sin(angle*.5-.6)*.06*amp,
   tail:Math.sin(angle+.8)*.18*amp,left:Math.sin(angle)*amp,right:Math.sin(angle+Math.PI)*amp,
