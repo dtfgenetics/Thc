@@ -214,6 +214,36 @@ jobs:
             echo "::error::Invalid remote sync branch SHA; refusing integration update."
             exit 1
           fi
+          # Preserve the exact commit and approval state of an equivalent open PR.
+          # A scheduled push with GITHUB_TOKEN requires fresh workflow approval,
+          # even when the only change would be a new commit ID or a newer base.
+          pr_json="$(gh pr list --head "${sync_branch}" --base main --state open --json number,headRefOid)"
+          pr_number="$(jq -r '.[0].number // empty' <<<"$pr_json")"
+          pr_head="$(jq -r '.[0].headRefOid // empty' <<<"$pr_json")"
+          if [ -n "${pr_number}" ]; then
+            if ! [[ "${pr_number}" =~ ^[0-9]+$ ]] ||
+               [ -z "${expected_remote_sha}" ] || [ "${pr_head}" != "${expected_remote_sha}" ]; then
+              echo "::error::Canonical Tools PR and remote branch disagree; retry from a fresh snapshot."
+              exit 1
+            fi
+            git fetch --no-tags origin "${remote_ref}"
+            if [ "$(git rev-parse FETCH_HEAD)" != "${expected_remote_sha}" ]; then
+              echo "::error::Canonical Tools PR changed during inspection; refusing to replace it."
+              exit 1
+            fi
+            remote_pin="$(git show "FETCH_HEAD:site/public-route-patch/assets/release-source-revisions/tools.txt" | sed -n 's/^commit=//p')"
+            if [ "${remote_pin}" = "${expected_tools_sha}" ]; then
+              if merged_tree="$(git merge-tree --write-tree HEAD^ "${expected_remote_sha}")" &&
+                 [ "${merged_tree}" = "$(git rev-parse HEAD^{tree})" ]; then
+                printf 'Preserved canonical Tools PR #%s at `%s`; its merged tree already matches the validated candidate. Existing checks and approvals remain attached.\n' \
+                  "$pr_number" "$expected_remote_sha" | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              echo "::error::PR #${pr_number} already pins this Tools revision but has a different merged result or a conflict. Reconcile it without overwriting the existing review."
+              exit 1
+            fi
+          fi
+
           # Explicit compare-and-swap: reject rather than overwrite an update
           # that lands between remote inspection and our push.
           if ! git push "--force-with-lease=${remote_ref}:${expected_remote_sha}" origin "HEAD:${remote_ref}"; then
@@ -221,7 +251,6 @@ jobs:
             exit 1
           fi
 
-          pr_number="$(gh pr list --head "${sync_branch}" --base main --state open --json number --jq '.[0].number // empty' || true)"
           if [ -z "${pr_number}" ]; then
             if pr_url="$(gh pr create \
               --head "${sync_branch}" \
@@ -251,3 +280,4 @@ jobs:
             exit 1
           fi
           echo "Canonical Tools mirror branch converged to ${remote_tools_sha}; main remains review-gated."
+          echo 'If GitHub requests Actions approval on the updated PR, use **Approve workflows to run**. No production deployment was requested.' >> "$GITHUB_STEP_SUMMARY"
