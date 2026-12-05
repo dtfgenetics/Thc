@@ -33,6 +33,8 @@ const assertions=String.raw`<script>
    check(gl.getError()===gl.NO_ERROR&&opaque>500,'actual 3D mesh pixels rendered');
   }
   check($('start').disabled,'requires host preparation');
+  check($('sound').getAttribute('aria-pressed')==='false'&&!soundOn&&audio===null,'sound starts muted without autoplay');
+  check(document.querySelector('[data-cinematic-camera="smooth-v1"]'),'smooth camera enabled');
   check(document.querySelector('[data-holiday-production="winter-gala-v1"]'),'holiday production renderer enabled');
   if(new URLSearchParams(location.search).get('crowd')==='1'){
    const names=Array.from({length:30},(_,i)=>'Racer '+(i+1));
