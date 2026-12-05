@@ -19,7 +19,7 @@ textarea,select,input{background:#091e30;border-color:#42677c}.notice{background
 <header><a href="/">THC · Teaching Healthy Cultivation</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="https://discord.gg/vZJ94kf7Y" target="_blank" rel="noopener noreferrer">Discord community</a></nav></header>
 <main><section class="hero"><p class="eyebrow">THC Holiday Special · December 19, 2026</p><h1>Christmas<br>Duck Race</h1><p>Snowflakes, racing ducks and a special Christmas surprise.</p><span class="pill">Scripted gift reveal</span><span class="pill">AC Infinity CLOUDRAY S6</span></section>
 <p class="notice"><strong>Event format:</strong> This is a scripted exhibition revealing a privately selected gift recipient, not a random prize drawing. Watching is free; there are no public prize entries. The recipient's identity is revealed at the finish.</p>
-<section class="panel race" aria-label="Christmas race arena" data-race-renderer="winter-river-v2" data-duck-animation="paddle-rig-v1" data-model-engine="procedural-webgl-v1" data-holiday-production="winter-gala-v1" data-cinematic-camera="smooth-v1" data-finale-engine="spark-trails-v1"><div class="hud"><span id="status" role="status">Ready to race</span><strong id="clock">00:00 / 00:32</strong><span id="cameraLabel">Chase camera</span><span class="exhibition-label">Scripted gift reveal · preselected recipient</span></div><div class="progress" role="progressbar" aria-label="Race time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="stage-frame"><canvas id="scene" role="img" aria-label="Illustrated snowy river race with colorful ducks">The live standings below describe the race.</canvas><div id="countdown" class="countdown" aria-live="polite" hidden></div><div class="arena-result" id="arenaResult" hidden role="status"><span class="exhibition-label">Scripted Christmas gift reveal</span><span class="eyebrow">Christmas gift recipient</span><strong id="arenaRecipient"></strong><span>AC Infinity CLOUDRAY S6</span><button id="dismissResult" class="secondary" type="button">Return to race</button></div></div><div class="arena-tools"><button id="fullscreen" class="secondary" type="button">Full screen</button><button id="arenaStart" type="button" disabled>Start exhibition</button><button id="arenaPause" class="secondary" type="button" disabled>Pause</button><button id="autoCamera" class="secondary" type="button" aria-pressed="true">Auto camera: on</button><button id="sound" class="secondary" type="button" aria-pressed="false">Sound: off</button><span class="muted" id="sector">Start gate</span><div class="trackmap" aria-hidden="true"><span id="trackDot"></span></div></div></section>
+<section class="panel race" aria-label="Christmas race arena" data-race-renderer="winter-river-v2" data-duck-animation="paddle-rig-v1" data-model-engine="procedural-webgl-v1" data-holiday-production="winter-gala-v1" data-cinematic-camera="smooth-v1" data-finale-engine="spark-trails-v1" data-duck-model="sculpted-v2"><div class="hud"><span id="status" role="status">Ready to race</span><strong id="clock">00:00 / 00:32</strong><span id="cameraLabel">Chase camera</span><span class="exhibition-label">Scripted gift reveal · preselected recipient</span></div><div class="progress" role="progressbar" aria-label="Race time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="stage-frame"><canvas id="scene" role="img" aria-label="Illustrated snowy river race with colorful ducks">The live standings below describe the race.</canvas><div id="countdown" class="countdown" aria-live="polite" hidden></div><div class="arena-result" id="arenaResult" hidden role="status"><span class="exhibition-label">Scripted Christmas gift reveal</span><span class="eyebrow">Christmas gift recipient</span><strong id="arenaRecipient"></strong><span>AC Infinity CLOUDRAY S6</span><button id="dismissResult" class="secondary" type="button">Return to race</button></div></div><div class="arena-tools"><button id="fullscreen" class="secondary" type="button">Full screen</button><button id="arenaStart" type="button" disabled>Start exhibition</button><button id="arenaPause" class="secondary" type="button" disabled>Pause</button><button id="autoCamera" class="secondary" type="button" aria-pressed="true">Auto camera: on</button><button id="sound" class="secondary" type="button" aria-pressed="false">Sound: off</button><span class="muted" id="sector">Start gate</span><div class="trackmap" aria-hidden="true"><span id="trackDot"></span></div></div></section>
 <section class="result" id="result" hidden aria-live="polite"><p class="eyebrow">Christmas gift recipient</p><h2 id="recipient"></h2><p>Congratulations! AC Infinity CLOUDRAY S6 · open-box gift · approximately $50.</p><a class="button" href="https://discord.gg/vZJ94kf7Y" target="_blank" rel="noopener noreferrer">Celebrate with THC</a></section>
 <div class="layout"><section class="panel"><h2>Race control</h2><p id="commentary" aria-live="polite">The snowy river is ready. The host can prepare a race below.</p><div class="controls"><button id="start">Start exhibition</button><button id="pause" class="secondary" disabled>Pause</button><button id="reset" class="secondary">Reset</button><button id="camera" class="secondary">Change camera</button><button id="skip" class="secondary" hidden>Reveal without animation</button></div>
 <details id="setup"><summary>Host setup (prepare before screen sharing)</summary><p class="muted">Local exhibition controls only. No accounts, registration, server storage or remote control. Do not enter private information.</p><label for="names">Display names (one per line, 2–30)</label><textarea id="names" maxlength="1400" spellcheck="false">Snowflake
@@ -129,24 +129,36 @@ function duck(x,y,s,d,t,celebration=0){
 }
 
 // BEGIN PROCEDURAL 3D DUCK ENGINE: depth-tested ellipsoid meshes, no external assets.
+// Continuous sculpted silhouettes: meridian taper and swept tail, not just spheres.
+function sculptPoint(x,y,z,kind){
+ if(kind===1){const rear=Math.max(0,-x),front=Math.max(0,x);return [x*(1+.13*rear),y*(1-.26*rear)+.31*rear*rear+.10*front*front,z*(1-.40*rear*rear-.13*front)]}
+ if(kind===2){const rear=Math.max(0,-x);return [x,y*(1-.55*rear)+.18*rear,z*(1-.35*rear)]}
+ if(kind===3){return [x,y*(1-.28*Math.max(0,x))+.08*x,z*(1-.38*Math.max(0,x))]}
+ if(kind===4){const top=Math.max(0,y);return [x*(1-.52*top)-.40*top*top,y,z*(1-.55*top)]}
+ return [x,y,z];
+}
 function createDuck3D(){
  const surface=document.createElement('canvas');
  const gl=surface.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
  if(!gl||typeof gl.getParameter(gl.VERSION)!=='string')return null;
- const vertex='attribute vec3 a;uniform vec3 offset,stretch;uniform vec2 center,size;uniform float spin,roll,yaw;varying vec3 n,p;vec3 rz(vec3 v,float t){float c=cos(t),s=sin(t);return vec3(c*v.x-s*v.y,s*v.x+c*v.y,v.z);}vec3 ry(vec3 v,float t){float c=cos(t),s=sin(t);return vec3(c*v.x+s*v.z,v.y,-s*v.x+c*v.z);}void main(){vec3 q=rz(a*stretch,spin)+offset;n=normalize(ry(rz(rz(a/stretch,spin),roll),yaw));q=ry(rz(q,roll),yaw);float tilt=.10;q=vec3(q.x,q.y*cos(tilt)-q.z*sin(tilt),q.y*sin(tilt)+q.z*cos(tilt));n=vec3(n.x,n.y*cos(tilt)-n.z*sin(tilt),n.y*sin(tilt)+n.z*cos(tilt));p=a;gl_Position=vec4(center+q.xy*size,-q.z*.4,1.);}'
- const fragment='precision mediump float;uniform vec3 color;uniform float marble;varying vec3 n,p;void main(){vec3 N=normalize(n),L=normalize(vec3(-.55,.85,.8)),V=vec3(0.,0.,1.);float diffuse=max(dot(N,L),0.);float spec=pow(max(dot(reflect(-L,N),V),0.),36.);float soft=pow(max(dot(reflect(-L,N),V),0.),8.);float rim=pow(1.-max(N.z,0.),2.);float vein=pow(.5+.5*sin(16.*p.x+7.*p.y+4.*sin(5.*p.z+3.*p.y)),8.);vec3 base=mix(color,mix(color,vec3(.94,.98,1.),.55),vein*marble*.7);vec3 lit=base*(.40+.72*diffuse)+vec3(.14,.25,.34)*rim+vec3(.95,.91,.77)*spec*.82+vec3(.55,.75,.9)*soft*.14;gl_FragColor=vec4(clamp(lit,0.,1.),1.);}'
+ const vertex='attribute vec3 a;attribute vec3 normal;uniform vec3 offset,stretch;uniform vec2 center,size;uniform float spin,roll,yaw;varying vec3 n,p;vec3 rz(vec3 v,float t){float c=cos(t),s=sin(t);return vec3(c*v.x-s*v.y,s*v.x+c*v.y,v.z);}vec3 ry(vec3 v,float t){float c=cos(t),s=sin(t);return vec3(c*v.x+s*v.z,v.y,-s*v.x+c*v.z);}void main(){vec3 q=rz(a*stretch,spin)+offset;n=normalize(ry(rz(rz(normal/stretch,spin),roll),yaw));q=ry(rz(q,roll),yaw);float tilt=.10;q=vec3(q.x,q.y*cos(tilt)-q.z*sin(tilt),q.y*sin(tilt)+q.z*cos(tilt));n=vec3(n.x,n.y*cos(tilt)-n.z*sin(tilt),n.y*sin(tilt)+n.z*cos(tilt));p=a;gl_Position=vec4(center+q.xy*size,-q.z*.4,1.);}'
+ const fragment='precision mediump float;uniform vec3 color;uniform float marble;varying vec3 n,p;void main(){vec3 N=normalize(n),L=normalize(vec3(-.55,.85,.8)),V=vec3(0.,0.,1.);float diffuse=max(dot(N,L),0.);float spec=pow(max(dot(reflect(-L,N),V),0.),36.);float soft=pow(max(dot(reflect(-L,N),V),0.),8.);float rim=pow(1.-max(N.z,0.),2.);float warp=sin(5.*p.z+3.*p.y)+.45*sin(11.*p.x-9.*p.z);float vein=pow(.5+.5*sin(13.*p.x+7.*p.y+4.*warp),12.);vec3 base=mix(color,mix(color,vec3(.94,.98,1.),.55),vein*marble*.7);float fill=max(dot(N,normalize(vec3(.8,.2,.5))),0.);vec3 lit=base*(.30+.76*diffuse+.12*fill)+vec3(.12,.21,.33)*rim+vec3(1.,.91,.72)*spec*.90+vec3(.55,.75,.9)*soft*.19;gl_FragColor=vec4(clamp(lit,0.,1.),1.);}'
  function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);throw Error('Duck shader compilation failed')}return s}
  const vs=compile(gl.VERTEX_SHADER,vertex),fs=compile(gl.FRAGMENT_SHADER,fragment),program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);gl.deleteShader(vs);gl.deleteShader(fs);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Duck program link failed');
- const positions=[],indices=[],lat=14,lon=24;
- for(let j=0;j<=lat;j++){const theta=j*Math.PI/lat;for(let i=0;i<=lon;i++){const phi=i*Math.PI*2/lon;positions.push(Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi))}}
- for(let j=0;j<lat;j++)for(let i=0;i<lon;i++){const k=j*(lon+1)+i;indices.push(k,k+lon+1,k+1,k+1,k+lon+1,k+lon+2)}
- const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
- // A second, lower-resolution mesh reduces vertex work for small on-screen racers.
- const lowPositions=[],lowIndices=[],lowLat=8,lowLon=14;
- for(let j=0;j<=lowLat;j++){const theta=j*Math.PI/lowLat;for(let i=0;i<=lowLon;i++){const phi=i*Math.PI*2/lowLon;lowPositions.push(Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi))}}
- for(let j=0;j<lowLat;j++)for(let i=0;i<lowLon;i++){const k=j*(lowLon+1)+i;lowIndices.push(k,k+lowLon+1,k+1,k+1,k+lowLon+1,k+lowLon+2)}
- const lowVB=gl.createBuffer(),lowIB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lowVB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lowPositions),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,lowIB);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(lowIndices),gl.STATIC_DRAW);
- const attr=gl.getAttribLocation(program,'a'),u={};for(const name of ['offset','stretch','center','size','spin','roll','yaw','color','marble'])u[name]=gl.getUniformLocation(program,name);
+ // Meshes are generated once, with finite-difference surface normals and two LODs.
+ function buildMesh(lat,lon,kind){
+  const vertices=[],indices=[];
+  function at(theta,phi){return sculptPoint(Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi),kind)}
+  for(let j=0;j<=lat;j++)for(let i=0;i<=lon;i++){
+   const theta=j*Math.PI/lat,phi=i*Math.PI*2/lon,p=at(theta,phi),q=Math.max(.001,Math.min(Math.PI-.001,theta)),a=at(q+.0005,phi),b=at(q-.0005,phi),c=at(q,phi+.0005),d=at(q,phi-.0005);
+   const u=a.map((v,k)=>v-b[k]),v=c.map((v,k)=>v-d[k]);let n=[v[1]*u[2]-v[2]*u[1],v[2]*u[0]-v[0]*u[2],v[0]*u[1]-v[1]*u[0]];
+   if(n.reduce((sum,x,k)=>sum+x*p[k],0)<0)n=n.map(x=>-x);const len=Math.hypot(...n)||1;vertices.push(...p,...n.map(x=>x/len));
+  }
+  for(let j=0;j<lat;j++)for(let i=0;i<lon;i++){const k=j*(lon+1)+i;indices.push(k,k+lon+1,k+1,k+1,k+lon+1,k+lon+2)}
+  const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);return {vb,ib,count:indices.length};
+ }
+ const meshes=[Array.from({length:5},(_,k)=>buildMesh(16,28,k)),Array.from({length:5},(_,k)=>buildMesh(8,14,k))];
+ const attr=gl.getAttribLocation(program,'a'),normalAttr=gl.getAttribLocation(program,'normal'),u={};for(const name of ['offset','stretch','center','size','spin','roll','yaw','color','marble'])u[name]=gl.getUniformLocation(program,name);
  let lost=false;surface.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true});
  function rgb(h){const v=h/60,k=n=>(n+v)%6,f=n=>.92-.74*Math.max(0,Math.min(k(n),4-k(n),1));return [f(5),f(3),f(1)]}
  function draw(W,H,items,t,celebration){
@@ -154,25 +166,25 @@ function createDuck3D(){
   const scale=Math.min(items.length>18?1:1.5,devicePixelRatio||1);const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));
   if(surface.width!==w||surface.height!==h){surface.width=w;surface.height=h}
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.enableVertexAttribArray(attr);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.useProgram(program);gl.enableVertexAttribArray(attr);gl.enableVertexAttribArray(normalAttr);
   const seconds=t*duration/1000+celebration;
-  let currentMesh='high',drawCount=indices.length;
+  let currentMesh=null;
   for(const {d,x,y,s} of items){
-   const nextMesh=items.length>18||s<35?'low':'high';if(nextMesh!==currentMesh){currentMesh=nextMesh;gl.bindBuffer(gl.ARRAY_BUFFER,nextMesh==='low'?lowVB:vb);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,nextMesh==='low'?lowIB:ib);drawCount=nextMesh==='low'?lowIndices.length:indices.length;}
+   const lod=items.length>18||s<35?1:0;
    const pose=duckPose(seconds,d.phase,!reduce&&(t>0&&t<1||celebration>0));const base=rgb(d.hue);
    gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.center,x/W*2-1,1-(y+pose.bob*s)/H*2);gl.uniform2f(u.size,s*2/W,s*2/H);gl.uniform1f(u.roll,-pose.roll);gl.uniform1f(u.yaw,-.28+(reduce?0:Math.sin(t*8+d.phase)*.13));
-   function part(x,y,z,rx,ry,rz,spin,color,marble=0){gl.uniform3f(u.offset,x,y,z);gl.uniform3f(u.stretch,rx,ry,rz);gl.uniform1f(u.spin,spin);gl.uniform3fv(u.color,color);gl.uniform1f(u.marble,marble);gl.drawElements(gl.TRIANGLES,drawCount,gl.UNSIGNED_SHORT,0)}
+   function part(x,y,z,rx,ry,rz,spin,color,marble=0,kind=0){const mesh=meshes[lod][kind];if(mesh!==currentMesh){currentMesh=mesh;gl.bindBuffer(gl.ARRAY_BUFFER,mesh.vb);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(normalAttr,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ib)}gl.uniform3f(u.offset,x,y,z);gl.uniform3f(u.stretch,rx,ry,rz);gl.uniform1f(u.spin,spin);gl.uniform3fv(u.color,color);gl.uniform1f(u.marble,marble);gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0)}
    const gold=[1,.48,.075],cream=[.94,.97,1],red=[.86,.035,.10],black=[.025,.038,.055];
    part(-.21+pose.right*.12,-.27,-.17,.18,.075,.14,pose.right*.3,gold);part(-.08+pose.left*.12,-.28,.20,.19,.075,.13,pose.left*.3,gold);
-   part(-.54,.10,0,.30,.15,.23,.50+pose.tail,base,1);
-   part(-.09,.025,0,.59,.36,.37,0,base,1);
-   part(-.17,.03,-.28,.32,.17,.14,-pose.wing,base,1);part(-.17,.03,.31,.32,.19,.15,pose.wing,base,1);
+   part(-.54,.10,0,.27,.15,.23,.38+pose.tail,base,1,2);
+   part(-.09,.025,0,.59,.36,.37,0,base,1,1);
+   part(-.17,.03,-.28,.32,.17,.14,-pose.wing,base,1,2);part(-.17,.03,.31,.32,.19,.15,pose.wing,base,1,2);
    part(.26,.25,0,.24,.27,.24,0,base,1);
    const hy=.39-pose.head,hx=.30-pose.head*.7;
    part(hx,hy,0,.30,.30,.28,0,base,1);
-   part(hx+.24,hy-.095,.025,.24,.095,.20,-.07,gold);part(hx+.25,hy-.14,.025,.20,.046,.18,0,[.78,.24,.025]);
+   part(hx+.24,hy-.095,.025,.24,.095,.20,-.07,gold,0,3);part(hx+.25,hy-.14,.025,.20,.046,.18,0,[.78,.24,.025]);
    for(const side of [-1,1]){part(hx+.085,hy+.055,side*.235,.062,.076*pose.blink,.045,0,cream);part(hx+.10,hy+.055,side*.266,.036,.047*pose.blink,.022,0,black);if(pose.blink>.5)part(hx+.112,hy+.075,side*.283,.014,.014,.009,0,cream)}
-   part(hx,hy+.225,0,.30,.075,.28,0,cream);part(hx-.035,hy+.36,0,.235,.18,.215,.20,red);part(hx-.13,hy+.48,0,.14,.14,.13,.45,red);part(hx-.20,hy+.58,0,.085,.085,.085,0,cream);
+   part(hx,hy+.225,0,.30,.075,.28,0,cream);part(hx-.035,hy+.36,0,.235,.18,.215,.20,red,0,4);part(hx-.13,hy+.48,0,.14,.14,.13,.45,red);part(hx-.20,hy+.58,0,.085,.085,.085,0,cream);
   }
   surface.setAttribute('data-mesh-detail',items.length>18?'crowd':'adaptive');return !gl.isContextLost()&&gl.getError()===gl.NO_ERROR;
  }
