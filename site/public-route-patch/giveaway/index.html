@@ -6,7 +6,7 @@
 <header><a href="/">THC · Teaching Healthy Cultivation</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="https://discord.gg/vZJ94kf7Y" target="_blank" rel="noopener noreferrer">Discord community</a></nav></header>
 <main><section class="hero"><p class="eyebrow">THC Holiday Special · December 19, 2026</p><h1>Christmas<br>Duck Race</h1><p>Snowflakes, racing ducks and a special Christmas surprise.</p><span class="pill">Scripted gift reveal</span><span class="pill">AC Infinity CLOUDRAY S6</span></section>
 <p class="notice"><strong>Event format:</strong> This is a scripted exhibition revealing a privately selected gift recipient, not a random prize drawing. Watching is free; there are no public prize entries. The recipient's identity is revealed at the finish.</p>
-<section class="panel race" aria-label="Christmas race arena" data-race-renderer="winter-river-v2"><div class="hud"><span id="status" role="status">Ready to race</span><strong id="clock">00:00 / 00:32</strong><span id="cameraLabel">Chase camera</span><span class="exhibition-label">Scripted gift reveal · preselected recipient</span></div><div class="progress" role="progressbar" aria-label="Race time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="stage-frame"><canvas id="scene" role="img" aria-label="Illustrated snowy river race with colorful ducks">The live standings below describe the race.</canvas><div id="countdown" class="countdown" aria-live="polite" hidden></div><div class="arena-result" id="arenaResult" hidden role="status"><span class="exhibition-label">Scripted Christmas gift reveal</span><span class="eyebrow">Christmas gift recipient</span><strong id="arenaRecipient"></strong><span>AC Infinity CLOUDRAY S6</span><button id="dismissResult" class="secondary" type="button">Return to race</button></div></div><div class="arena-tools"><button id="fullscreen" class="secondary" type="button">Full screen</button><button id="arenaStart" type="button" disabled>Start exhibition</button><button id="arenaPause" class="secondary" type="button" disabled>Pause</button><button id="autoCamera" class="secondary" type="button" aria-pressed="true">Auto camera: on</button><span class="muted" id="sector">Start gate</span><div class="trackmap" aria-hidden="true"><span id="trackDot"></span></div></div></section>
+<section class="panel race" aria-label="Christmas race arena" data-race-renderer="winter-river-v2" data-duck-animation="paddle-rig-v1"><div class="hud"><span id="status" role="status">Ready to race</span><strong id="clock">00:00 / 00:32</strong><span id="cameraLabel">Chase camera</span><span class="exhibition-label">Scripted gift reveal · preselected recipient</span></div><div class="progress" role="progressbar" aria-label="Race time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="stage-frame"><canvas id="scene" role="img" aria-label="Illustrated snowy river race with colorful ducks">The live standings below describe the race.</canvas><div id="countdown" class="countdown" aria-live="polite" hidden></div><div class="arena-result" id="arenaResult" hidden role="status"><span class="exhibition-label">Scripted Christmas gift reveal</span><span class="eyebrow">Christmas gift recipient</span><strong id="arenaRecipient"></strong><span>AC Infinity CLOUDRAY S6</span><button id="dismissResult" class="secondary" type="button">Return to race</button></div></div><div class="arena-tools"><button id="fullscreen" class="secondary" type="button">Full screen</button><button id="arenaStart" type="button" disabled>Start exhibition</button><button id="arenaPause" class="secondary" type="button" disabled>Pause</button><button id="autoCamera" class="secondary" type="button" aria-pressed="true">Auto camera: on</button><span class="muted" id="sector">Start gate</span><div class="trackmap" aria-hidden="true"><span id="trackDot"></span></div></div></section>
 <section class="result" id="result" hidden aria-live="polite"><p class="eyebrow">Christmas gift recipient</p><h2 id="recipient"></h2><p>Congratulations! AC Infinity CLOUDRAY S6 · open-box gift · approximately $50.</p><a class="button" href="https://discord.gg/vZJ94kf7Y" target="_blank" rel="noopener noreferrer">Celebrate with THC</a></section>
 <div class="layout"><section class="panel"><h2>Race control</h2><p id="commentary" aria-live="polite">The snowy river is ready. The host can prepare a race below.</p><div class="controls"><button id="start">Start exhibition</button><button id="pause" class="secondary" disabled>Pause</button><button id="reset" class="secondary">Reset</button><button id="camera" class="secondary">Change camera</button><button id="skip" class="secondary" hidden>Reveal without animation</button></div>
 <details id="setup"><summary>Host setup (prepare before screen sharing)</summary><p class="muted">Local exhibition controls only. No accounts, registration, server storage or remote control. Do not enter private information.</p><label for="names">Display names (one per line, 2–30)</label><textarea id="names" maxlength="1400" spellcheck="false">Snowflake
@@ -45,8 +45,20 @@ function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,Math.max(.01,r
 function poly(points,color){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=color;ctx.fill()}
 function tree(x,y,s){ellipse(x,y,s*.55,s*.12,'#99bbca');ctx.fillStyle='#71503b';ctx.fillRect(x-s*.07,y-s*.28,s*.14,s*.28);for(let k=0;k<3;k++){let yy=y-s*.27-k*s*.26,rr=s*(.48-k*.09);poly([[x-rr,yy],[x,yy-s*.58],[x+rr,yy]],k%2?'#1c514a':'#286458');poly([[x-rr*.66,yy-s*.10],[x,yy-s*.58],[x+rr*.66,yy-s*.10],[x,yy-s*.19]],'#eef9fa')}ellipse(x,y-s*1.08,s*.07,s*.07,'#e5bd65')}
 // Glossy collectible duck racers: layered spherical shading and unique marble veining.
-function duck(x,y,s,d,t){
- const wobble=reduce?0:Math.sin(t*65+d.phase)*s*.045;y+=wobble;
+// Character animation is a visual-only layer, independent of exhibition positions.
+// Begin character pose
+function duckPose(seconds,phase,motion){
+ const angle=seconds*2*Math.PI*2.1+phase;
+ const amp=motion?1:0;
+ return {bob:Math.sin(angle*.5)*.055*amp,roll:Math.sin(angle*.5+.6)*.09*amp,
+  wing:Math.sin(angle)*.32*amp,head:Math.sin(angle*.5-.6)*.06*amp,
+  tail:Math.sin(angle+.8)*.18*amp,left:Math.sin(angle)*amp,right:Math.sin(angle+Math.PI)*amp,
+  blink:motion&&((seconds+phase*.7)%4.8+4.8)%4.8>4.64? .14:1};
+}
+// End character pose
+function duck(x,y,s,d,t,celebration=0){
+ const seconds=t*duration/1000+celebration,pose=duckPose(seconds,d.phase,!reduce&&(t>0&&t<1||celebration>0));
+ y+=pose.bob*s;
  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
  const hue=d.hue,accent=(hue+42)%360;
  function orb(cx,cy,rx,ry){
@@ -63,18 +75,27 @@ function duck(x,y,s,d,t){
  }
  // Water displacement and trailing wake, kept underneath the racer.
  ellipse(0,.24,.78,.19,'#0b334969');
- for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(-.16-k*.12,.25,.72+k*.11,.13+k*.055,0,Math.PI*.15,Math.PI*1.38);ctx.strokeStyle='rgba(233,255,255,'+(.28-k*.075)+')';ctx.lineWidth=.025;ctx.stroke();}
+ for(let k=0;k<3;k++){const drift=reduce?0:((seconds*1.6+k/3)%1)*.22;ctx.beginPath();ctx.ellipse(-.16-k*.12-drift,.25,.72+k*.11+drift,.13+k*.055,0,Math.PI*.15,Math.PI*1.38);ctx.strokeStyle='rgba(233,255,255,'+(.28-k*.075)+')';ctx.lineWidth=.025;ctx.stroke();}
+ // Alternating webbed-foot strokes, partly submerged.
+ for(const [offset,kick] of [[-.28,pose.left],[.05,pose.right]]){
+  ctx.save();ctx.translate(offset+kick*.14,.22);ctx.rotate(kick*.55);ctx.globalAlpha=.8;
+  poly([[-.09,-.045],[.03,-.05],[.18,.04],[.09,.105],[-.015,.065],[-.11,.11],[-.13,.015]],'#f9a549');ctx.restore();
+ }
+ if(!reduce&&t>0&&(t<1||celebration>0)){for(let k=0;k<7;k++){const u=(seconds*2.1+k/7+d.phase)%1;ellipse(-.55-u*.52,.21-Math.sin(u*Math.PI)*(.1+k%3*.05),.018*(1-u)+.006,.024*(1-u)+.006,'rgba(230,252,255,'+(.7*(1-u))+')')}}
+ ctx.rotate(pose.roll);
  // Sculpted tail, glossy body, raised wing and rounded head.
- poly([[-.64,-.03],[-.84,-.25],[-.48,-.20],[-.37,.04]],'hsl('+hue+',80%,55%)');
- orb(-.07,-.01,.61,.35);orb(-.20,.015,.31,.19);
+ ctx.save();ctx.translate(-.48,-.07);ctx.rotate(pose.tail);poly([[-.16,.04],[-.36,-.18],[0,-.13],[.11,.11]],'hsl('+hue+',80%,55%)');ctx.restore();
+ orb(-.07,-.01,.61,.35);
+ ctx.save();ctx.translate(-.21,.015);ctx.rotate(pose.wing);orb(0,0,.31,.19);ctx.restore();
+ ctx.save();ctx.translate(pose.head*.7,pose.head);ctx.rotate(pose.head*.7);
  orb(.26,-.36,.30,.30);
  const bill=ctx.createLinearGradient(0,-.36,0,-.14);bill.addColorStop(0,'#fff1a1');bill.addColorStop(.45,'#ffae38');bill.addColorStop(1,'#c6511d');ellipse(.52,-.25,.25,.105,bill);ellipse(.58,-.29,.12,.022,'#ffe8a6');
- ellipse(.34,-.40,.062,.075,'#f8ffff');ellipse(.36,-.40,.036,.052,'#112634');ellipse(.37,-.425,.012,.018,'white');
+ ellipse(.34,-.40,.062,.075*pose.blink,'#f8ffff');ellipse(.36,-.40,.036,.052*pose.blink,'#112634');if(pose.blink>.5)ellipse(.37,-.425,.012,.018,'white');
  // Santa hat with shaded velvet and fur trim.
  const hat=ctx.createLinearGradient(0,-.92,.45,-.50);hat.addColorStop(0,'#ff8d91');hat.addColorStop(.55,'#db384c');hat.addColorStop(1,'#741733');
  ctx.beginPath();ctx.moveTo(.01,-.54);ctx.quadraticCurveTo(.02,-.88,.27,-.89);ctx.quadraticCurveTo(.45,-.78,.46,-.54);ctx.closePath();ctx.fillStyle=hat;ctx.fill();
  ellipse(.24,-.55,.29,.07,'#d4e8ef');ellipse(.24,-.57,.29,.055,'#fff');ellipse(.27,-.89,.081,.081,'#f6ffff');
- ctx.restore();
+ ctx.restore();ctx.restore();
  // High contrast labels remain readable on phones.
  ctx.font='700 '+Math.max(11,s*.23)+'px system-ui';ctx.textAlign='center';const label=d.name.length>19?d.name.slice(0,18)+'…':d.name;const w=ctx.measureText(label).width+16,top=y-s*1.05-17;
  ctx.fillStyle='#082720ee';ctx.beginPath();ctx.roundRect(x-w/2,top,w,21,7);ctx.fill();ctx.strokeStyle='rgba(246,213,138,.65)';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(label,x,top+15);
@@ -92,7 +113,7 @@ for(let k=0;k<7;k++){const z=.19+k*.09,lane=(k%2?1:-1)*.86,[x,y,s]=project(z,lan
 // Snow-covered cabins and warm festive windows on the far banks.
 for(const [z,side] of [[.22,-1],[.35,1],[.65,-1],[.78,1]]){const [x,y,s]=project(z,side*1.4),u=H*(.025+.07*s);ctx.fillStyle='#795246';ctx.fillRect(x-u*.65,y-u*.65,u*1.3,u*.65);poly([[x-u*.85,y-u*.64],[x,y-u*1.25],[x+u*.85,y-u*.64]],'#bdcad4');poly([[x-u*.85,y-u*.69],[x,y-u*1.25],[x+u*.85,y-u*.69],[x,y-u*1.08]],'#f4ffff');for(const k of [-1,1]){const wx=x+k*u*.33,wy=y-u*.40;const light=ctx.createRadialGradient(wx,wy,0,wx,wy,u*.37);light.addColorStop(0,'#ffcc75a0');light.addColorStop(1,'#ffcc7500');ellipse(wx,wy,u*.37,u*.37,light);ctx.fillStyle='#ffdf92';ctx.fillRect(wx-u*.12,wy-u*.13,u*.24,u*.26);ctx.fillStyle='#593b35';ctx.fillRect(wx-u*.025,wy-u*.13,u*.05,u*.26)}}
 const bridgeZ=.46,ba=project(bridgeZ,-1.06),bb=project(bridgeZ,1.06);ctx.strokeStyle='#815a46';ctx.lineWidth=H*.018;ctx.beginPath();ctx.moveTo(ba[0],ba[1]-H*.05);ctx.quadraticCurveTo(W*.5,ba[1]-H*.15,bb[0],bb[1]-H*.05);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();const fa=project(.11,-1),fb=project(.11,1);ctx.fillStyle='#fff8e2';ctx.fillRect(fa[0]-2,fa[1]-H*.07,4,H*.07);ctx.fillRect(fb[0]-2,fb[1]-H*.07,4,H*.07);ctx.fillStyle='#9b2937';ctx.fillRect(fa[0],fa[1]-H*.075,fb[0]-fa[0],H*.025);ctx.fillStyle='#fff';ctx.font='bold '+Math.max(9,H*.022)+'px system-ui';ctx.textAlign='center';ctx.fillText('FINISH',(fa[0]+fb[0])/2,fa[1]-H*.054);
-let items=ducks.map(d=>{const p=progressAt(d,t),z=.90-.79*p+(1-p)*Math.floor(d.i/6)*.015,lane=((d.i%6)-2.5)/3.1+Math.sin(t*9+d.phase)*.07;return {d,p,a:project(z,lane)}}).sort((a,b)=>a.a[1]-b.a[1]);for(const it of items){const [x,y,s]=it.a;duck(x,y,Math.max(15,H*(.038+.063*s)*(ducks.length>18?.88:1)),it.d,t)}
+let items=ducks.map(d=>{const p=progressAt(d,t),z=.90-.79*p+(1-p)*Math.floor(d.i/6)*.015,lane=((d.i%6)-2.5)/3.1+Math.sin(t*9+d.phase)*.07;return {d,p,a:project(z,lane)}}).sort((a,b)=>a.a[1]-b.a[1]);for(const it of items){const [x,y,s]=it.a;duck(x,y,Math.max(15,H*(.038+.063*s)*(ducks.length>18?.88:1)),it.d,t,celebration)}
 if(!reduce){for(let i=0;i<65;i++){const x=(i*193.71+Math.sin(i)*t*35)%W,y=(i*67.3+t*H*1.6)%H;ellipse(x,y,1+(i%3)*.45,1+(i%3)*.45,'#ffffffb8')}}
 if(t>=1&&!reduce){for(let i=0;i<90;i++){const x=((i*107.3+Math.sin(i)*celebration*28)%W+W)%W,y=(i*71.7+celebration*(24+i%7*9))%H;ctx.fillStyle=['#ffe08b','#ed5863','#86e4ba','#ffffff'][i%4];ctx.fillRect(x,y,4,9)}for(const [fx,fy,color] of [[W*.21,H*.17,'#ffdd80'],[W*.76,H*.21,'#ff7790'],[W*.51,H*.11,'#b1ffe8']]){for(let k=0;k<24;k++){const ang=k*Math.PI/12,r=H*(.045+(k%3)*.023)*(.65+.5*((celebration+fx/W)%1));ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(fx+Math.cos(ang)*r*.38,fy+Math.sin(ang)*r*.38);ctx.lineTo(fx+Math.cos(ang)*r,fy+Math.sin(ang)*r);ctx.stroke();ellipse(fx+Math.cos(ang)*r,fy+Math.sin(ang)*r,1.5,1.5,color)}}}}
 $('dismissResult').addEventListener('click',()=>{$('arenaResult').hidden=true;$('fullscreen').focus()});$('names').addEventListener('input',updateSelect);$('apply').addEventListener('click',prepare);$('start').addEventListener('click',start);$('arenaStart').addEventListener('click',start);$('pause').addEventListener('click',pause);$('arenaPause').addEventListener('click',pause);$('reset').addEventListener('click',reset);$('skip').addEventListener('click',()=>{if(prepared&&!finished)finish()});function toggleAuto(value){autoCamera=value;$('autoCamera').setAttribute('aria-pressed',String(value));text('autoCamera','Auto camera: '+(value?'on':'off'))}
