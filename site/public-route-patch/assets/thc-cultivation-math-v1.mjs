@@ -15,6 +15,27 @@ export function relativeHumidityForLeafVpd(airTempC,leafTempC,targetVpdKpa){cons
 export function dilutionStockVolume(stockConcentration,targetConcentration,finalVolume){const c1=positive(stockConcentration,'Stock concentration');const c2=nonnegative(targetConcentration,'Target concentration');const v2=positive(finalVolume,'Final volume');if(c2>c1)throw new RangeError('Target concentration cannot exceed stock concentration');return c2*v2/c1}
 export function serialDilution({initialConcentration,targetConcentration,stepFactor=10,finalVolume}){let current=positive(initialConcentration,'Initial concentration');const target=positive(targetConcentration,'Target concentration');const factor=positive(stepFactor,'Step factor');const volume=positive(finalVolume,'Final volume');if(factor<=1)throw new RangeError('Step factor must be greater than one');if(target>current)throw new RangeError('Target concentration cannot exceed initial concentration');const steps=[];let guard=0;while(current>target&&(guard++<100)){const next=Math.max(target,current/factor);const stockVolume=dilutionStockVolume(current,next,volume);steps.push({from:current,to:next,stockVolume,diluentVolume:volume-stockVolume,finalVolume:volume});current=next}return steps}
 
+// Build exactly the requested number of equal-ratio stages. Pin the last
+// concentration to the target instead of relying on repeated FP division.
+export function serialDilutionBySteps({initialConcentration,targetConcentration,steps,finalVolume}){
+  const initial=positive(initialConcentration,'Initial concentration');
+  const target=positive(targetConcentration,'Target concentration');
+  const count=positive(steps,'Serial steps');
+  const volume=positive(finalVolume,'Final volume');
+  if(!Number.isInteger(count)||count>100) throw new RangeError('Serial steps must be an integer from 1 to 100');
+  if(target>initial) throw new RangeError('Target concentration cannot exceed initial concentration');
+  if(target===initial) return [];
+  const start=Math.log(initial), end=Math.log(target);
+  let from=initial;
+  return Array.from({length:count},(_,i)=>{
+    const to=i===count-1?target:Math.max(target,Math.min(from,Math.exp(start+(end-start)*(i+1)/count)));
+    const stockVolume=(to/from)*volume;
+    const stage={from,to,stockVolume,diluentVolume:volume-stockVolume,finalVolume:volume};
+    from=to;
+    return stage;
+  });
+}
+
 export function dewPoint(tempC,relativeHumidity){const t=finite(tempC,'Temperature');const rh=humidity(relativeHumidity);const a=17.625,b=243.04,g=Math.log(rh/100)+(a*t)/(b+t);return b*g/(a-g)}
 export function airChangesPerHour(deliveredCfm,roomVolumeCubicFeet){return nonnegative(deliveredCfm,'Delivered airflow')*60/positive(roomVolumeCubicFeet,'Room volume')}
 export function deliveredCfmForAirChanges(targetAirChangesPerHour,roomVolumeCubicFeet){return nonnegative(targetAirChangesPerHour,'Target air changes per hour')*positive(roomVolumeCubicFeet,'Room volume')/60}
