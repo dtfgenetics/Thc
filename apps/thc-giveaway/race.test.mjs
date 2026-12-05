@@ -93,3 +93,14 @@ test('procedural mesh renderer preserves animated Canvas fallback',()=>{
  assert.match(html,/gl\.DEPTH_TEST/);
  assert.match(html,/data-character-renderer','canvas'/);
 });
+
+test('cinematic camera is continuous and honors reduced motion',()=>{
+ const body=html.slice(html.indexOf('function smoothstep'),html.indexOf('function selectCamera'));
+ const shot=new Function(body+';return cinematicCamera')();
+ for(let i=0;i<=1000;i++){const a=shot(i/1000,0,true,true),b=shot((i+1)/1000,0,true,true);
+  assert.ok(a.width>=.389&&a.width<=.431&&Number.isFinite(a.shift));
+  assert.ok(Math.abs(a.shift-b.shift)<.002&&Math.abs(a.width-b.width)<.002);
+ }
+ assert.deepEqual(shot(.7,1,true,false),{shift:0,width:.43});
+ assert.match(html,/id="sound"[^>]+aria-pressed="false"/);
+});
