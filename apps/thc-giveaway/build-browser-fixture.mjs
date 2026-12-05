@@ -33,6 +33,19 @@ const assertions=String.raw`<script>
    check(gl.getError()===gl.NO_ERROR&&opaque>500,'actual 3D mesh pixels rendered');
   }
   check($('start').disabled,'requires host preparation');
+  check(document.querySelector('[data-holiday-production="winter-gala-v1"]'),'holiday production renderer enabled');
+  if(new URLSearchParams(location.search).get('crowd')==='1'){
+   const names=Array.from({length:30},(_,i)=>'Racer '+(i+1));
+   $('names').value=names.join('\n');$('names').dispatchEvent(new Event('input',{bubbles:true}));$('gift').value='Racer 30';$('apply').click();
+   check(ducks.length===30,'all 30 racers accepted');
+   check(canvas.getAttribute('data-character-renderer')===expectedRenderer,'crowd renderer remains available');
+   if(expectedRenderer==='webgl')check(duck3D.surface.getAttribute('data-mesh-detail')==='crowd','crowd mesh optimization active');
+   $('arenaStart').click();advance(3000);advance(8000);advance(8000);advance(8000);advance(8000);
+   check($('arenaRecipient').textContent==='Racer 30','crowd result correct');
+   check(canvas.getAttribute('data-character-renderer')===expectedRenderer,'renderer survives crowd finish');
+   $('reset').click();advance(6000);check(!$('arenaStart').disabled,'crowd reset works');
+   root.dataset.raceQa='passed';return;
+  }
   $('names').value='Demo A\nDemo B\nDemo C';
   $('names').dispatchEvent(new Event('input',{bubbles:true}));
   $('gift').value='Demo B';$('apply').click();
@@ -47,7 +60,7 @@ const assertions=String.raw`<script>
   const frozen=duckPose(.3,1,false);
   check(frozen.wing===0&&frozen.left===0&&frozen.roll===0&&frozen.blink===1,'reduced-motion pose is static');
   check($('sector').textContent==='Frost bridge','sector changes');
-  if(new URLSearchParams(location.search).get('capture')==='1'){document.querySelector('.race').scrollIntoView({block:'start'});root.dataset.raceQa='passed';return;}
+  if(new URLSearchParams(location.search).get('capture')==='1'){const arena=document.querySelector('.race');document.body.replaceChildren(arena);document.body.style.cssText='margin:0;padding:16px;background:#081526';arena.style.cssText='max-width:1200px;margin:0 auto';render(elapsed/duration,finished?2.5:0);root.dataset.raceQa='passed';return;}
   $('arenaPause').click();const clock=$('clock').textContent;advance(4000);
   check($('clock').textContent===clock,'pause freezes clock');
   $('arenaPause').click();advance(24000);
@@ -56,7 +69,7 @@ const assertions=String.raw`<script>
   const card=$('arenaResult').getBoundingClientRect(),scene=canvas.getBoundingClientRect();
   check(card.width<scene.width&&card.height<scene.height,'finish card leaves race visible');
   check(card.top>=scene.top-1&&card.bottom<=scene.bottom+1,'finish card stays within arena');
-  if(new URLSearchParams(location.search).get('capture')==='finish'){advance(2500);document.querySelector('.race').scrollIntoView({block:'start'});root.dataset.raceQa='passed';return;}
+  if(new URLSearchParams(location.search).get('capture')==='finish'){advance(2500);const arena=document.querySelector('.race');document.body.replaceChildren(arena);document.body.style.cssText='margin:0;padding:16px;background:#081526';arena.style.cssText='max-width:1200px;margin:0 auto';render(elapsed/duration,finished?2.5:0);root.dataset.raceQa='passed';return;}
   advance(2500);$('dismissResult').click();$('reset').click();advance(6000);
   check($('arenaResult').hidden&&!$('arenaStart').disabled,'reset restores controls');
   check(document.querySelector('.exhibition-label').textContent.includes('preselected recipient'),'disclosure persists');
