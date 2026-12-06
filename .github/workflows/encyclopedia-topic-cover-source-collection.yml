@@ -23,7 +23,7 @@ jobs:
         run: |
           python3 -m venv /tmp/thc-cover-import
           /tmp/thc-cover-import/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
-          /tmp/thc-cover-import/bin/python scripts/collect-encyclopedia-topic-cover-images.py
+          /tmp/thc-cover-import/bin/python scripts/collect-encyclopedia-topic-cover-images.py --batch 02
       - name: Commit review candidates only
         run: |
           set -eu
@@ -31,6 +31,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- content/encyclopedia/visual-source-candidates/topic-covers/
           if ! git diff --cached --quiet; then
-            git commit -m "Stage first licensed topic-cover candidates and provenance"
+            git commit -m "Stage second licensed topic-cover candidates and provenance"
             git push origin HEAD:refs/heads/docs/encyclopedia-topic-cover-sources-01
           fi
