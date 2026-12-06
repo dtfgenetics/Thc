@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { approvedVisualInventory, uniqueApprovedVisuals } from './lib/encyclopedia-approved-visuals.mjs';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 
 const root=process.cwd();
@@ -17,11 +18,12 @@ if(!registry?.entries?.length) throw new Error('Missing controlled encyclopedia 
 const lessons=new Map(readCanonicalEncyclopediaLessons(root).map(lesson=>[lesson.id,{...lesson,_file:lesson.__path}]));
 const visualQueue=readJson(path.join(encRoot,'visual-production-queue-v1.json'));
 const visualBriefById=new Map(arr(visualQueue?.items).map(row=>[row.lessonId,row]));
+const approvedLedger=readJson(path.join(root,'data','encyclopedia-visual-approved-assets.json'));
+const verifiedVisuals=approvedVisualInventory(root,arr(approvedLedger?.assets));
 
 const termsOf=l=>arr(l.terms).length?arr(l.terms):arr(l.termsToKnow);
 const measuresOf=l=>arr(l.measureAndRecord).length?arr(l.measureAndRecord):arr(l.measurements);
 const sourcesOf=l=>arr(l.sourceNotes).length?arr(l.sourceNotes):arr(l.evidence);
-const visualsOf=l=>arr(l.visuals);
 const crossOf=l=>{
   if(typeof l.crossLinks==='string') return l.crossLinks.match(/THC-ENC-\d{3}/g)||[];
   if(Array.isArray(l.crossLinks)) return l.crossLinks;
@@ -39,7 +41,7 @@ const pairedMisconceptionCount=l=>misconceptionRows(l).filter(x=>{
   if(x&&typeof x==='object')return Boolean(txt(x.claim||x.misconception)&&txt(x.correction||x.explanation));
   const s=txt(x);return s.includes(':')&&txt(s.slice(s.indexOf(':')+1)).length>=12;
 }).length;
-const approvedVisual=l=>visualsOf(l).some(v=>v?.assetId&&v?.qaStatus==='approved')||Boolean(l.approvedVisualAssetId);
+const approvedVisualCount=id=>uniqueApprovedVisuals(verifiedVisuals.get(id)||[]).length;
 const sourceCopyIssue=l=>sourcesOf(l).some(s=>/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i.test(txt(s)));
 const placeholderIssue=l=>misconceptionRows(l).some(x=>/see the (controlled )?lesson evidence and context/i.test(typeof x==='string'?x:JSON.stringify(x)));
 
@@ -60,7 +62,8 @@ const rows=registry.entries.map(entry=>{
     pairedMisconceptions:exists?pairedMisconceptionCount(l):0,
     crossLinks:crossOf(l||{}).length,
     sources:sourcesOf(l||{}).length,
-    approvedVisual:exists?approvedVisual(l):false,
+    approvedVisual:exists&&approvedVisualCount(entry.id)>0,
+    approvedVisualCount:approvedVisualCount(entry.id),
     visualBriefReady:visualBriefById.has(entry.id),
     sourceCopyIssue:exists?sourceCopyIssue(l):false,
     placeholderIssue:exists?placeholderIssue(l):false
