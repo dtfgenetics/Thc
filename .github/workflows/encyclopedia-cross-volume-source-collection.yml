@@ -33,7 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- content/encyclopedia/visual-source-candidates/
           if ! git diff --cached --quiet; then
-            git commit -m "Stage third cross-volume scientific reference batch"
+            git commit -m "Stage third scientific reference batch with source-bound CDC attribution"
             git push origin HEAD:refs/heads/docs/encyclopedia-cross-volume-sources-03
           fi
       - name: Require successful collection
