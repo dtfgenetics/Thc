@@ -728,6 +728,7 @@ export async function bootPhotorealAtlas() {
   }
 
   function focusSystem(id) {
+    if (host.dataset.controlsReady !== 'true') return;
     if (id === 'whole') return resetView();
     const group = semantic.get(id);
     if (!group) return;
@@ -754,6 +755,7 @@ export async function bootPhotorealAtlas() {
   }
 
   function resetView() {
+    if (host.dataset.controlsReady !== 'true') return;
     selected = null;
     hovered = null;
     controls.autoRotate = !reducedMotion;
@@ -795,7 +797,8 @@ export async function bootPhotorealAtlas() {
     targetGoal = null;
   });
   canvas.addEventListener('pointerdown', (event) => {
-    pointerDown = { x: event.clientX, y: event.clientY };
+    if (!event.isPrimary || event.button !== 0) { pointerDown = null; return; }
+    pointerDown = { x: event.clientX, y: event.clientY, id: event.pointerId };
     controls.autoRotate = false;
     cameraGoal = null;
     targetGoal = null;
@@ -820,8 +823,9 @@ export async function bootPhotorealAtlas() {
     if (tooltip) tooltip.hidden = true;
     canvas.style.cursor = 'grab';
   });
+  canvas.addEventListener('pointercancel', () => { pointerDown = null; });
   canvas.addEventListener('pointerup', (event) => {
-    if (!pointerDown) return;
+    if (!pointerDown || pointerDown.id !== event.pointerId) return;
     const moved = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y);
     pointerDown = null;
     if (moved > 7) return;
@@ -838,6 +842,10 @@ export async function bootPhotorealAtlas() {
       resetView();
       return;
     }
+    if (!['ArrowLeft', 'ArrowRight', '+', '=', '-', '_'].includes(event.key)) return;
+    controls.autoRotate = false;
+    cameraGoal = null;
+    targetGoal = null;
     const offset = camera.position.clone().sub(controls.target);
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
@@ -846,10 +854,12 @@ export async function bootPhotorealAtlas() {
       controls.update();
     } else if (event.key === '+' || event.key === '=') {
       event.preventDefault();
-      camera.position.lerp(controls.target, 1 - zoomStep);
+      camera.position.copy(controls.target).add(offset.setLength(Math.max(controls.minDistance, offset.length() * zoomStep)));
+      controls.update();
     } else if (event.key === '-' || event.key === '_') {
       event.preventDefault();
-      camera.position.sub(controls.target).multiplyScalar(1 / zoomStep).add(controls.target);
+      camera.position.copy(controls.target).add(offset.setLength(Math.min(controls.maxDistance, offset.length() / zoomStep)));
+      controls.update();
     }
   });
 
@@ -873,20 +883,38 @@ export async function bootPhotorealAtlas() {
   host.dataset.renderState = 'ready';
   setStatus(`${specimen.label} · ${qualityTier} quality`, 'ready');
 
+  let contextLost = false;
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
+    contextLost = true;
+    pointerDown = null;
+    cameraGoal = null;
+    targetGoal = null;
+    controls.enabled = false;
     host.dataset.renderState = 'context-lost';
     host.dataset.controlsReady = 'false';
-    setStatus('3D graphics context interrupted · reload to restore', 'error');
+    if (fallback) fallback.hidden = false;
+    setStatus('3D graphics interrupted · anatomy reference remains available', 'error');
   });
   canvas.addEventListener('webglcontextrestored', () => {
+    if (disposed || !contextLost) return;
+    try {
+      renderer.render(scene, camera);
+    } catch (error) {
+      console.warn('[Plant Atlas V4] Graphics recovery failed.', error);
+      setStatus('3D recovery failed · reload to retry', 'error');
+      return;
+    }
+    contextLost = false;
+    controls.enabled = true;
+    if (fallback) fallback.hidden = true;
     host.dataset.controlsReady = 'true';
     host.dataset.renderState = 'ready';
     setStatus(`${specimen.label} · restored`, 'ready');
   });
 
   renderer.setAnimationLoop((time) => {
-    if (!active || disposed) return;
+    if (!active || disposed || contextLost) return;
     if (time - lastRenderAt < frameInterval) return;
     lastRenderAt = time;
     if (cameraGoal && targetGoal) {
