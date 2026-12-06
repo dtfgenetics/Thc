@@ -16,13 +16,13 @@ function page(id, content) {
     title: { raw: 'Lesson ' + id }, content: { raw: content }, excerpt: { raw: '' }, password: 'do-not-export' };
 }
 
-async function fixture(fetchImpl, run) {
+async function fixture(fetchImpl, run, writeSnapshot = writeFile) {
   const backupDir = await mkdtemp(path.join(os.tmpdir(), 'dtf-ency-rollback-'));
   try {
-    const api = vm.runInNewContext(source.slice(start, end) + '\n({upsertPage, request})', {
+    const api = vm.runInNewContext(source.slice(start, end) + '\n({upsertPage, request, backups})', {
       process: { env: { WP_WRITE_DELAY_MS: '0' } }, setTimeout: fn => fn(), AbortSignal, Response,
       fetch: fetchImpl, site: 'https://example.invalid', auth: 'fixture', console: { warn() {} },
-      backupDir, path, writeFile, preserveExistingLessonVisual: ({content}) => content
+      backupDir, path, writeFile: writeSnapshot, preserveExistingLessonVisual: ({content}) => content
     });
     await run(api, backupDir);
   } finally { await rm(backupDir, { recursive: true, force: true }); }
@@ -38,7 +38,7 @@ test('A succeeds, B fails once, and both originals are already durably written',
     if (id === 2) return Response.json({ code: 'db_update_error' }, { status: 500 });
     states.set(id, page(id, JSON.parse(options.body).content));
     return Response.json(states.get(id));
-  }, async ({upsertPage}, dir) => {
+  }, async ({upsertPage, backups}, dir) => {
     for (const id of [1, 2]) {
       const upsert = upsertPage({slug: 'lesson-' + id, title: 'Lesson ' + id, parent: 42, content: 'changed'});
       if (id === 1) await upsert;
@@ -49,6 +49,7 @@ test('A succeeds, B fails once, and both originals are already durably written',
       const snapshot = JSON.parse(await readFile(path.join(dir, 'pre-write-page-' + id + '.json'), 'utf8'));
       assert.equal(snapshot.content.raw, old);
       assert.equal(snapshot.password, undefined);
+      assert.deepEqual(JSON.parse(JSON.stringify(backups.find(entry => entry.id === id))), snapshot);
     }
     assert.equal(states.get(1).content.raw, 'changed');
   });
@@ -114,3 +115,16 @@ test('rendered-only edit values cannot be mistaken for an unchanged page', async
     });
   }
 });
+
+test('snapshot persistence failure prevents the POST', async () => {
+  const state = page(1, 'old');
+  let posts = 0;
+  await fixture(async (_url, options) => {
+    if (options.method === 'POST') posts++;
+    return Response.json([state]);
+  }, async ({upsertPage, backups}, dir) => {
+    await assert.rejects(upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'new'}), /snapshot disk failure/);
+    assert.equal(posts, 0);
+    assert.equal(backups.length, 0);
+    assert.deepEqual(await readdir(dir), []);
+  }, async () => { throw new Error('snapshot disk failure'); });
