@@ -16,7 +16,15 @@ if(!fs.existsSync(registryPath)){
 }
 
 const registry=readJson(registryPath);
-const resources=arr(registry.resources);
+if(!registry || !Array.isArray(registry.resources) || registry.resources.length===0){
+  console.error('Practical-resource registry must contain a nonempty resources array.');
+  process.exit(1);
+}
+if(registry.resources.some(resource=>!resource || typeof resource!=='object' || Array.isArray(resource))){
+  console.error('Practical-resource registry entries must be objects.');
+  process.exit(1);
+}
+const resources=registry.resources;
 const byId=new Map();
 
 for(const resource of resources){
@@ -27,6 +35,9 @@ for(const resource of resources){
   const validPath=typeof resource.path==='string' && resource.path.trim().length>0 && !path.isAbsolute(resource.path) && !resource.path.includes('\\') && path.resolve(root,resource.path).startsWith(path.resolve(encRoot,'downloads')+path.sep);
   if(!validPath) errors.push(`${resource.resourceId||'unknown'}: expected a relative path inside encyclopedia downloads.`);
   if(!arr(resource.lessonIds).length) errors.push(`${resource.resourceId||'unknown'} has no lessonIds.`);
+  if(arr(resource.lessonIds).some(id=>typeof id!=='string' || !/^THC-ENC-\d{3,}$/.test(id))) errors.push(`${resource.resourceId}: invalid lesson ID.`);
+  if(new Set(arr(resource.lessonIds)).size!==arr(resource.lessonIds).length) errors.push(`${resource.resourceId}: duplicate lessonIds.`);
+  if(typeof resource.publicationAuthorized!=='boolean') errors.push(`${resource.resourceId}: publicationAuthorized must be boolean.`);
   if(resource.publicationAuthorized===true && resource.status!=='approved') errors.push(`${resource.resourceId}: publicationAuthorized=true requires status=approved.`);
   if(resource.status==='approved' && resource.publicationAuthorized!==true) errors.push(`${resource.resourceId}: approved resource requires publicationAuthorized=true.`);
   if(resource.status==='approved' && (typeof resource.publicRoute!=='string' || !/^\/(?:[a-zA-Z0-9_-]+\/)+$/.test(resource.publicRoute))) errors.push(`${resource.resourceId}: approved resource requires a safe canonical publicRoute.`);
