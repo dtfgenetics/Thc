@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const scripts=path.dirname(fileURLToPath(import.meta.url));
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'thc-visual-review-binding-'));
+const lessonId='THC-ENC-001',visualRole='anatomy',visualOrdinal=1;
+const visualTaskId=lessonId+':anatomy:1';
+const targetRepositoryPath='site/wordpress/assets/infographics/'+lessonId+'_01_anatomy.png';
+const image=Buffer.from('89504e470d0a1a0a','hex');
+const hash=crypto.createHash('sha256').update(image).digest('hex');
+const checks=Object.fromEntries(['scienceAccuracy','labelingAccuracy','misconceptionSafety','accessibilityQuality','provenanceRights','responsiveLegibility'].map(key=>[key,true]));
+const candidate={lessonId,visualRole,visualOrdinal,visualTaskId,targetRepositoryPath,machinePreflightPassed:true,claimEvidenceCount:1};
+const item={...candidate,candidateSha256:hash,candidateAssetPaths:[targetRepositoryPath],evidence:{claimEvidenceCount:1},reviewInput:{decision:'approved',reviewerId:'fixture',reviewerName:'Synthetic fixture',reviewedAt:'2026-12-06T12:00:00Z',reviewNotes:'Synthetic regression fixture only; this is not an actual approval.',reviewedSha256:hash,...checks}};
+const write=(name,value)=>{const file=path.join(root,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value));};
+const read=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
+const packet=row=>write('review/encyclopedia-visuals/produced-review-001.json',{schemaVersion:'1.0.0',packetType:'existing-raster-independent-review-input',items:[row]});
+const execute=(name,expected=0)=>{const result=spawnSync(process.execPath,[path.join(scripts,name+'.mjs')],{cwd:root,encoding:'utf8'});assert.equal(result.status,expected,name+': '+result.stderr);};
+const ledger='data/encyclopedia-visual-review-ledger.json',promotion='data/encyclopedia-visual-promotion-manifest.json',approved='data/encyclopedia-visual-approved-assets.json';
+const validate='validate-encyclopedia-visual-review-packets',buildLedger='build-encyclopedia-visual-review-ledger',promote='build-encyclopedia-visual-promotion-manifest',buildAssets='build-encyclopedia-visual-approved-assets';
+try{
+  fs.mkdirSync(path.dirname(path.join(root,targetRepositoryPath)),{recursive:true});
+  fs.writeFileSync(path.join(root,targetRepositoryPath),image);
+  write('review/encyclopedia-visuals/index.json',{candidateCount:1,existingRasterReviewCount:1,productionBriefReviewCount:0,batches:[{itemCount:1}]});
+  write('data/encyclopedia-visual-machine-preflight.json',{candidates:[candidate]});
+  write('data/encyclopedia-independent-review-manifest.json',{lessons:[]});
+  write('content/encyclopedia/visual-production-queue-v1.json',{items:[{lessonId,canonicalAssetPaths:[targetRepositoryPath]}]});
+  packet(item);
+  execute(validate);execute(buildLedger);assert.equal(read(ledger).visualTasks[0].reviewedSha256,hash);
+  execute(promote);const validPromotion=read(promotion);assert.equal(validPromotion.items[0].promotionEligible,true);
+  execute(buildAssets);assert.equal(read(approved).assets[0].sha256,hash);
+  fs.writeFileSync(path.join(root,targetRepositoryPath),Buffer.concat([image,Buffer.from([1])]));
+  execute(validate,1);execute(buildLedger,1);execute(promote,1);
+  write(promotion,validPromotion);execute(buildAssets,1);
+  fs.writeFileSync(path.join(root,targetRepositoryPath),image);
+  packet({...item,reviewInput:{...item.reviewInput,reviewedSha256:null}});
+  execute(validate,1);execute(buildLedger,1);
+  packet({...item,reviewInput:{decision:null,reviewedSha256:null}});
+  execute(validate);execute(buildLedger);execute(promote);execute(buildAssets);
+  assert.equal(read(approved).assets.length,0);
+  console.log('Visual review hash-bound pipeline regression PASS');
+}finally{fs.rmSync(root,{recursive:true,force:true});}
