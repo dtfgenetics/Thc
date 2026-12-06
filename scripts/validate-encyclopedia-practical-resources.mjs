@@ -53,6 +53,9 @@ for(const resource of resources){
         continue;
       }
       if(data.resourceId!==resource.resourceId) errors.push(`${resource.resourceId}: file resourceId mismatch.`);
+      if(resource.publicationAuthorized===true && data.reviewControl?.publicationAuthorized!==true){
+        errors.push(`${resource.resourceId}: registry authorization requires explicit file publication authorization.`);
+      }
       if(data.reviewControl?.publicationAuthorized===true && resource.publicationAuthorized!==true){
         errors.push(`${resource.resourceId}: file is publication-authorized but registry is not.`);
       }
