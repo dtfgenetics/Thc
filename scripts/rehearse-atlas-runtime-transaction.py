@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the four-file Atlas transaction against a disposable WordPress stand-in.
+"""Exercise the five-file Atlas transaction against a disposable WordPress stand-in.
 
 This is not a publisher. It has no website, credential, or transaction-artifact
 inputs. The qualified review ZIP remains separate from this fixture archive.
@@ -36,15 +36,9 @@ def replace_once(source: str, pattern: str, replacement: str) -> str:
     return result
 
 
-def local_bridge(js: str) -> str:
-    # Use the real, hash-checked WordPress bridge callbacks, not a Python
-    # imitation of staging, atomic renames, or rollback.
-    php = re.findall(r"const snippetCode = String.raw`\n(.*?)\n`\.trim\(\);", js, re.S)
-    if len(php) != 1:
-        raise ValueError("Expected exactly one generated PHP bridge")
-    php = php[0].replace("${tokenLiteral}", "'fixture-token'").replace("${deploymentId}", ID)
-    if "${" in php:
-        raise ValueError("Bridge contains unknown JavaScript substitutions")
+def scope_bridge(php: str, purpose: str) -> str:
+    if not re.fullmatch(r"dtfseeds-atlas-runtime-patch-[a-z-]+", purpose):
+        raise ValueError("invalid Atlas transaction purpose")
     paths = "[" + ", ".join("'" + path + "'" for path in PATHS) + "]"
     for name, value in (("targets", paths), ("required", paths), ("exact_files", paths), ("prefixes", "[]")):
         php = replace_once(php, rf"^    \${name} = \[.*?\];", f"    ${name} = {value};")
@@ -54,9 +48,9 @@ def local_bridge(js: str) -> str:
     php = replace_once(php, r"^    \$max_file = .*?;", f"    $max_file = {atlas_package.MAX_PAYLOAD_FILE};")
     php = replace_once(php, r"^    \$max_manifest = .*?;", "    $max_manifest = 16 * 1024;")
     php = replace_once(php, r"^    \$max_files = .*?;", f"    $max_files = {len(PATHS)};")
-    php = replace_once(php, r"'dtfseeds-public-apps-only'", "'" + PURPOSE + "'")
+    php = replace_once(php, r"'dtfseeds-public-apps-only'", "'" + purpose + "'")
     # Reject directories and linked target/parent paths before the first swap.
-    # A nominally four-file archive must never move a tree or write outside root.
+    # A nominally five-file archive must never move a tree or write outside root.
     marker = r"^            \$current_bytes = 0; foreach \(\$targets as \$rel\).*?;$"
     preflight = """            $current_bytes = 0;
             foreach ($targets as $rel) {
@@ -72,6 +66,19 @@ def local_bridge(js: str) -> str:
                 $current_bytes += $dir_size($dst);
             }"""
     php = replace_once(php, marker, preflight)
+    return php
+
+
+def local_bridge(js: str) -> str:
+    # Use the real, hash-checked WordPress bridge callbacks, not a Python
+    # imitation of staging, atomic renames, or rollback.
+    php = re.findall(r"const snippetCode = String.raw`\n(.*?)\n`\.trim\(\);", js, re.S)
+    if len(php) != 1:
+        raise ValueError("Expected exactly one generated PHP bridge")
+    php = php[0].replace("${tokenLiteral}", "'fixture-token'").replace("${deploymentId}", ID)
+    if "${" in php:
+        raise ValueError("Bridge contains unknown JavaScript substitutions")
+    php = scope_bridge(php, PURPOSE)
     return "<?php\nnamespace DtfAtlasRehearsal;\nuse \\ZipArchive;\n" + php + "\n"
 
 

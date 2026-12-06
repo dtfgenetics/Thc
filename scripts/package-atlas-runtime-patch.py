@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a review-only four-file Atlas patch from an exact, canonical-mirrored commit."""
+"""Build a review-only five-file Atlas patch from an exact, canonical-mirrored commit."""
 from __future__ import annotations
 
 import argparse
@@ -13,10 +13,12 @@ import zipfile
 
 MIRROR_ROOT = "site/public-route-patch/"
 TOOLS_PIN = MIRROR_ROOT + "assets/release-source-revisions/tools.txt"
+V4_RENDERER = "atlas/atlas-3d-v4.js"
 ATLAS_SCRIPTS = (
     "atlas/atlas-3d-bootstrap.js",
     "atlas/atlas-3d.js",
     "atlas/atlas-anatomy-index-v1.js",
+    V4_RENDERER,
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAYLOAD_PATHS = (*ATLAS_SCRIPTS, SVG)
@@ -69,6 +71,9 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
         raise ValueError("candidate does not contain the repaired text inspector")
+    v4 = payload[V4_RENDERER]
+    if not all(marker in v4 for marker in (b"contextLost", b"webglcontextrestored", b"controls.minDistance")):
+        raise ValueError("candidate does not contain the V4 graphics recovery and bounded zoom")
     if not re.search(rb"<svg(?:\s|>)", payload[SVG][:1024]):
         raise ValueError("chlorosis illustration is not SVG")
     manifest = {
@@ -104,7 +109,7 @@ def write_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
 def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
     with zipfile.ZipFile(out) as archive:
         if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
-            raise ValueError("Atlas archive paths do not exactly match the four allowed files")
+            raise ValueError("Atlas archive paths do not exactly match the five allowed files")
         if archive.getinfo(MANIFEST).file_size > 16 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
             raise ValueError("Atlas archive provenance or checksums do not match")
         for path, expected in payload.items():
