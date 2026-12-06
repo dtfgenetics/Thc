@@ -72,7 +72,7 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, expected, result.stderr + result.stdout)
         return log.read_text().splitlines() if log.exists() else []
 
-    def test_repack_preserves_exact_five_bytes_and_excludes_wordpress_pages(self):
+    def test_repack_preserves_exact_payload_bytes_and_excludes_wordpress_pages(self):
         with zipfile.ZipFile(self.payload) as upload, zipfile.ZipFile(self.review) as review:
             self.assertCountEqual(upload.namelist(), (*paths, tx["MANIFEST"]))
             self.assertTrue(all(upload.read(p) == review.read(p) for p in paths))

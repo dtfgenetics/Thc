@@ -66,6 +66,20 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
+    def test_only_the_six_approved_paths_ship_including_the_guided_tour(self):
+        _, payload = self.prepare()
+        self.assertEqual(set(payload), {
+            "atlas/atlas-3d-bootstrap.js",
+            "atlas/atlas-3d.js",
+            "atlas/atlas-3d-v4.js",
+            "atlas/atlas-anatomy-index-v1.js",
+            "atlas/atlas-guided-tour-v1.js",
+            "assets/education/infographics/chlorosis-pattern-check.svg",
+        })
+        self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
+        with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):
+            self.prepare(self.commit(self.thc))
+
     def test_unreviewed_mirror_drift_is_rejected(self):
         self.put(self.thc, pack.MIRROR_ROOT + pack.ATLAS_SCRIPTS[0], "different mirror")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):

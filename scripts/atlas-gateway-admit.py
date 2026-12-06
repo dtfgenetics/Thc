@@ -22,7 +22,7 @@ def admit(review: dict, transaction: dict, public: dict, head: str) -> dict:
     require(bool(re.fullmatch(r"[0-9a-f]{40}", head)), "expected a full source SHA")
     require(all(receipt["sourceRevision"] == head for receipt in (review, transaction, public)),
             "Atlas receipt source mismatch")
-    require(len(PATHS) == 5 and set(review["files"]) == PATHS, "Atlas review is not exactly five files")
+    require(set(review["files"]) == PATHS, "Atlas review does not match the exact release scope")
     require(review["canonicalToolsRevision"] == public["canonicalToolsRevision"], "canonical Tools pin mismatch")
     review_sha, upload_sha = review["archiveSha256"], transaction["transactionSha256"]
     require(review_sha == transaction["reviewSha256"] == public["archiveSha256"], "Atlas review digest mismatch")
