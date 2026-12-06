@@ -95,6 +95,7 @@ jobs:
         run: |
           node --test scripts/test/encyclopedia-production-queue.test.mjs scripts/test/encyclopedia-publication-review.test.mjs
           node scripts/test-encyclopedia-readiness-regression.mjs
+          node scripts/test-encyclopedia-readiness-integrity.mjs
           node scripts/test-encyclopedia-learning-evidence.mjs
           node scripts/test-encyclopedia-crosslinks.mjs
           node scripts/test-encyclopedia-instructional-depth.mjs
