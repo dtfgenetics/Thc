@@ -19,6 +19,10 @@ on:
       - scripts/test-release-observability.mjs
       - configuration/release-observability-contract.json
       - .github/workflows/dtfseeds-production-gateway.yml
+      - .github/workflows/publish-atlas-runtime.yml
+      - scripts/stage-atlas-gateway-candidate.sh
+      - scripts/atlas-gateway-admit.py
+      - scripts/test-atlas-gateway.py
       - .github/workflows/dtfseeds-production-gateway-ci.yml
   workflow_dispatch:
 
@@ -48,6 +52,8 @@ jobs:
           node scripts/test-release-observability.mjs
           node -e "JSON.parse(require('fs').readFileSync('configuration/release-observability-contract.json','utf8'))"
           bash -n scripts/run-workflow-and-wait.sh
+          bash -n scripts/stage-atlas-gateway-candidate.sh
+          python3 scripts/test-atlas-gateway.py
           node -e "JSON.parse(require('fs').readFileSync('site/deployment/release-lanes.json','utf8'))"
           grep -Fq 'concurrency:' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'cancel-in-progress: false' .github/workflows/dtfseeds-production-gateway.yml
@@ -148,7 +154,7 @@ jobs:
           invalid_plan="$(mktemp)"
           rm "$invalid_plan"
           set +e
-          GITHUB_OUTPUT="$invalid_output" node scripts/plan-dtfseeds-release.mjs --mode=publicSuit --base="$base" --head=HEAD --plan-file="$invalid_plan"
+          GITHUB_OUTPUT="$invalid_output" node scripts/plan-dtfseeds-release.mjs --mode=atlasRuntime --base="$base" --head=HEAD --plan-file="$invalid_plan"
           status=$?
           set -e
           if [[ "$status" != 2 || -s "$invalid_output" || -e "$invalid_plan" ]]; then
