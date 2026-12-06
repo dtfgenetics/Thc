@@ -6,6 +6,10 @@ on:
       - '.github/workflows/atlas-runtime-patch-qualification.yml'
       - 'scripts/package-atlas-runtime-patch.py'
       - 'scripts/test-atlas-runtime-patch.py'
+      - 'scripts/rehearse-atlas-runtime-transaction.py'
+      - 'scripts/fixtures/atlas-runtime-transaction.php'
+      - 'scripts/assemble-wordpress-suite-v2.py'
+      - 'scripts/wordpress-suite-v2/**'
   workflow_dispatch:
     inputs:
       candidate_sha:
@@ -25,6 +29,14 @@ jobs:
         with:
           persist-credentials: false
       - run: python scripts/test-atlas-runtime-patch.py
+      - name: Rehearse the four-file commit and rollback offline
+        shell: bash
+        run: |
+          if ! php -r 'exit(class_exists("ZipArchive") ? 0 : 1);'; then
+            sudo apt-get update
+            sudo apt-get install -y "php$(php -r 'echo PHP_MAJOR_VERSION,".",PHP_MINOR_VERSION;')-zip"
+          fi
+          python scripts/rehearse-atlas-runtime-transaction.py
       - name: Build only the four verified Atlas files
         if: github.event_name == 'workflow_dispatch'
         env:
