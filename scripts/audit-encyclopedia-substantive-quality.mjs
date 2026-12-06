@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { prose, wordCount, uniqueInstructionalWords, repeatedCoreScience } from './lib/encyclopedia-instructional-depth.mjs';
 import { discoverEncyclopediaVolumes, readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 
@@ -12,7 +13,7 @@ const registry={entries:registryState.entries};
 const outPath=path.join(root,'data','encyclopedia-substantive-quality-audit.json');
 const arr=v=>Array.isArray(v)?v:[];
 const txt=v=>String(v??'').replace(/\s+/g,' ').trim();
-const words=v=>txt(v).split(/\s+/).filter(Boolean).length;
+const words=wordCount;
 const canonicalLessons=readCanonicalEncyclopediaLessons(root);
 const lessons=new Map(canonicalLessons.map(lesson=>[
   lesson.id,
@@ -88,6 +89,9 @@ const hasSourceAuthoritySignal=value=>{
   return false;
 };
 
+const repeatedPassages=repeatedCoreScience(canonicalLessons);
+const repeatedById=new Map();
+for(const group of repeatedPassages) for(const id of group.lessonIds) repeatedById.set(id,(repeatedById.get(id)||0)+1);
 const rows=(registry.entries||[]).map(entry=>{
   const l=lessons.get(entry.id)||{};
   const objective=txt(l.objective||arr(l.learningObjectives)[0]);
@@ -107,14 +111,18 @@ const rows=(registry.entries||[]).map(entry=>{
   if(src.length<2) issues.push('insufficient-sources');
   if(src.length>=2&&src.filter(x=>hasSourceAuthoritySignal(resolvedSourceText(l,x))).length<1) issues.push('weak-source-authority-signal');
   if(cross(l).length<2) issues.push('thin-cross-links');
-  const body=[objective,...core,...relevance,...measure,...misconception,...limits].map(x=>typeof x==='string'?x:JSON.stringify(x));
+  const body=[objective,...core,...relevance,...measure,...misconception,...limits].map(prose);
   if(body.filter(x=>generic.test(x)).length>=3) issues.push('generic-language');
   const totalWords=body.reduce((n,x)=>n+words(x),0);
+  const uniqueWords=uniqueInstructionalWords(body);
+  const qualityCandidates=[];
+  if(uniqueWords<140) qualityCandidates.push('low-unique-instructional-depth');
+  if(repeatedById.has(entry.id)) qualityCandidates.push('reused-core-science-passage');
   if(totalWords<140 && !(core.length>=3&&relevance.length>=1&&measure.length>=5&&misconception.length>=2&&limits.length>=1)) issues.push('low-instructional-depth');
   return {
     id:entry.id,number:entry.number,part:entry.part,title:entry.title,file:l.__file||null,
-    metrics:{objectiveWords:words(objective),coreScience:core.length,cultivationRelevance:relevance.length,measurements:measure.length,misconceptions:misconception.length,evidenceLimits:limits.length,sources:src.length,crossLinks:cross(l).length,storedChecks:checks(l).length,totalInstructionalWords:totalWords},
-    issues,issueCount:issues.length
+    metrics:{objectiveWords:words(objective),coreScience:core.length,cultivationRelevance:relevance.length,measurements:measure.length,misconceptions:misconception.length,evidenceLimits:limits.length,sources:src.length,crossLinks:cross(l).length,storedChecks:checks(l).length,totalInstructionalWords:totalWords,uniqueInstructionalWords:uniqueWords,repeatedCoreSciencePassages:repeatedById.get(entry.id)||0},
+    issues,issueCount:issues.length,qualityCandidates
   };
 });
 const issueCounts={};
@@ -124,7 +132,7 @@ const byPart=[...new Set(rows.map(x=>x.part))].map(part=>{
   const p=rows.filter(x=>x.part===part);
   return {part,count:p.length,lessonsWithIssues:p.filter(x=>x.issueCount).length,totalIssues:p.reduce((n,x)=>n+x.issueCount,0),averageInstructionalWords:Math.round(p.reduce((n,x)=>n+x.metrics.totalInstructionalWords,0)/p.length)};
 });
-const output={schemaVersion:1,generatedAt:new Date().toISOString(),lessonCount:rows.length,lessonsWithIssues:rows.filter(x=>x.issueCount).length,issueCounts,byPart,priority:ranked.slice(0,100),lessons:rows};
+const output={schemaVersion:1,generatedAt:new Date().toISOString(),lessonCount:rows.length,qualityCandidateLessonCount:rows.filter(x=>x.qualityCandidates.length).length,repeatedPassages,lessonsWithIssues:rows.filter(x=>x.issueCount).length,issueCounts,byPart,priority:ranked.slice(0,100),lessons:rows};
 fs.mkdirSync(path.dirname(outPath),{recursive:true});
 fs.writeFileSync(outPath,JSON.stringify(output,null,2)+'\n');
 console.log(`Substantive encyclopedia audit: ${rows.length} lessons; ${output.lessonsWithIssues} with one or more substantive findings.`);
