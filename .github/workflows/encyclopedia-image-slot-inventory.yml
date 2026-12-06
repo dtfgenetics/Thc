@@ -25,7 +25,7 @@ jobs:
           git worktree add --detach /tmp/thc-main origin/main
           mkdir -p /tmp/thc-main/docs /tmp/thc-main/content/encyclopedia/visual-source-candidates
           cp docs/encyclopedia-visual-placement-plan.json /tmp/thc-main/docs/
-          cp -r content/encyclopedia/visual-source-candidates/volume-01 /tmp/thc-main/content/encyclopedia/visual-source-candidates/
+          cp -r content/encyclopedia/visual-source-candidates/. /tmp/thc-main/content/encyclopedia/visual-source-candidates/
           cp scripts/inventory-encyclopedia-image-slots.py /tmp/thc-main/scripts/
           cd /tmp/thc-main
           python3 scripts/inventory-encyclopedia-image-slots.py
@@ -36,6 +36,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/encyclopedia-visual-gap-inventory.json
           if ! git diff --cached --quiet; then
-            git commit -m "Record exact role image gaps and verified candidate hashes"
+            git commit -m "Record complete chapter and topic candidate inventory"
             git push origin HEAD:refs/heads/docs/encyclopedia-visual-placement-plan
           fi
