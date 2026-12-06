@@ -18,20 +18,22 @@
   "coreScience": [
     "Climate normals summarize long-term observations, commonly over 30 years. They help compare sites and seasons, but an average monthly temperature or rainfall total does not show the timing, intensity, or sequence that plants experience. Two seasons with the same rainfall can differ biologically if one receives gentle weekly rain and the other receives one storm followed by drought.",
     "For outdoor cultivation, important variables include minimum and maximum temperature, frost dates, heat waves, rainfall intensity and duration, dew and leaf-wetness periods, solar radiation, wind speed and gusts, humidity, hail, smoke, and drought status. Percentiles and extremes are often more useful for risk planning than means. A site weather station adds local detail but must be installed, maintained, and interpreted correctly.",
-    "Weather records need metadata. Sensor height, shielding, calibration, nearby structures, vegetation growth, station movement, logging interval, missing data, and maintenance affect conclusions. Compare local sensors with a reliable reference station and preserve raw data before calculating summaries."
+    "Weather records need metadata. Sensor height, shielding, calibration, nearby structures, vegetation growth, station movement, logging interval, missing data, and maintenance affect conclusions. Compare local sensors with a reliable reference station and preserve raw data before calculating summaries.",
+    "A normal is a statistical summary of a reference period, not a forecast of individual events. Distributions with the same mean may have different variances, extremes and temporal patterns. The observation interval determines which short-duration events are represented, and the uncertainty of a summary depends partly on the completeness of its underlying record."
   ],
   "cultivationRelevance": [
-    "Create seasonal thresholds for preparation, warning, action, and recovery. Use forecasts for immediate decisions, normals for planning, and local observations to verify what the crop actually experienced."
+    "Create seasonal thresholds for preparation, warning, action, and recovery. Use forecasts for immediate decisions, normals for planning, and local observations to verify what the crop actually experienced.",
+    "When interpreting climate evidence, identify the reference period, station location, data coverage and aggregation method. Separate observations from predictions and distinguish an average from a percentile or extreme. A comparison of two stations may reflect different observation practices rather than a genuine climatic difference. Preserve missing values as missing observations instead of treating them as measurements of zero. These distinctions make summaries interpretable and reproducible."
   ],
   "measureAndRecord": [
     "Before evaluating climate normals and local weather records, record the site, crop, and measurement context, including Reference station and period, site sensors and positions, calibration/verification, hourly temperature/RH/dew point. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
     "During the observation period, track rainfall amount/intensity, wind/gust/direction, solar radiation or DLI, leaf wetness together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values.",
-    "At the decision point, document frost/hail/smoke events, missing data, actions and crop response.. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
+    "At the decision point, document frost/hail/smoke events, missing data, actions and crop response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
   ],
   "misconceptions": [
-    "A 30-year average predicts this year’s weather. This is too simple because outdoor crop response also depends on genotype, developmental stage, local microclimate, soil or root-zone condition, and the way the variable was measured.",
-    "Monthly rainfall totals describe root-zone water supply. A single observation cannot establish the mechanism or predict the whole block; use representative locations, repeated measurements, and crop-response data before generalizing.",
-    "A low-cost station is accurate because it reports many decimals. The statement should not be treated as a universal rule across sites, seasons, structures, cultivars, or management systems without local validation."
+    "A 30-year average predicts this year’s weather: A thirty-year normal describes a historical reference period. It is not a prediction of the precise sequence of future weather events.",
+    "Monthly rainfall totals describe root-zone water supply: Rainfall totals measure precipitation, not stored soil water; runoff, infiltration, evaporation and spatial differences affect the relationship.",
+    "A low-cost station is accurate because it reports many decimals: Displayed decimal places indicate resolution, not accuracy. Bias, exposure, calibration and uncertainty must be assessed separately."
   ],
   "evidenceLimits": [
     "Station records may not represent canopy, soil, slope, tunnel, or greenhouse microclimates. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
