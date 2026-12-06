@@ -7,7 +7,15 @@ const fields = [
   ['approvedVisual', 'missing_approved_visual', 55],
   ['visualBriefReady', 'missing_visual_brief', 25],
 ];
-export function buildProductionQueue(audit) {
+export function buildProductionQueue(audit, substantiveAudit = null) {
+  const substantiveById = new Map();
+  if (substantiveAudit !== null) {
+    if (!Array.isArray(substantiveAudit.lessons)) throw new Error('Invalid substantive audit lessons.');
+    for (const row of substantiveAudit.lessons) {
+      if (!row?.id || substantiveById.has(row.id)) throw new Error('Invalid or duplicate substantive lesson identity.');
+      substantiveById.set(row.id, row);
+    }
+  }
   if (!audit || !Array.isArray(audit.lessons) || !audit.lessons.length) {
     throw new Error('A non-empty encyclopedia learning-quality audit is required.');
   }
@@ -18,6 +26,9 @@ export function buildProductionQueue(audit) {
     }
     if (seenIds.has(row.id)) throw new Error('Duplicate encyclopedia lesson ID: ' + row.id);
     seenIds.add(row.id);
+  }
+  if (substantiveAudit !== null && (substantiveById.size !== seenIds.size || [...seenIds].some(id => !substantiveById.has(id)))) {
+    throw new Error('Substantive audit and learning-quality audit identities disagree.');
   }
   const rows = audit.lessons.map(row => {
     const gaps = fields.filter(([field, , , whenTrue]) => whenTrue ? row[field] === true : row[field] !== true)
@@ -34,10 +45,20 @@ export function buildProductionQueue(audit) {
       if (briefIndex >= 0) gaps.splice(briefIndex, 1);
     }
     // General lessons are assessed for educational substance, not certification exams or external approvals.
+    const substantive = substantiveById.get(row.id);
+    const editorialCandidates = Array.isArray(substantive?.qualityCandidates) ? [...new Set(substantive.qualityCandidates)] : [];
+    for (const code of editorialCandidates) {
+      if (code === 'low-unique-instructional-depth') gaps.push({code,weight:45});
+      if (code === 'reused-core-science-passage') gaps.push({code,weight:20});
+    }
+    for (const code of new Set(Array.isArray(substantive?.issues) ? substantive.issues : [])) {
+      if (typeof code === 'string' && code.trim()) gaps.push({code:'substantive:'+code,weight:35});
+    }
     const score = gaps.reduce((total, gap) => total + gap.weight, 0);
     return {lessonId:row.id, number:row.number, title:row.title, part:row.part,
       sourceFile:row.sourceFile ?? null, authorized:row.publicationAuthorized === true,
       completionRecorded:row.complete === true, priorityScore:score,
+      editorialCandidates,
       status:gaps.length ? 'needs_work' : 'audit_criteria_met',
       gaps:gaps.map(({code}) => code)};
   }).sort((a,b) => b.priorityScore-a.priorityScore ||
