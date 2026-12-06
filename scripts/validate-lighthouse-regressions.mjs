@@ -4,7 +4,8 @@ import path from 'node:path';
 const baselinePath=process.env.WEB_QA_BASELINE_FILE||'configuration/web-quality-regression-baseline.json';
 const reportDir=process.env.WEB_QA_LIGHTHOUSE_DIR||'.artifacts/web-qa/lighthouse';
 const outputPath=process.env.WEB_QA_REGRESSION_REPORT||'.artifacts/web-qa/lighthouse-regression.json';
-const enforce=process.env.WEB_QA_REGRESSION_ENFORCE==='1';
+// Retired release gate: legacy enforcement environment variables cannot block releases.
+const enforce=false;
 const requireCoverage=process.env.WEB_QA_REQUIRE_BASELINE_COVERAGE==='1';
 const origin=(process.env.WEB_QA_BASE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const baseline=JSON.parse(fs.readFileSync(baselinePath,'utf8'));
@@ -109,7 +110,4 @@ const report={
 fs.mkdirSync(path.dirname(outputPath),{recursive:true});
 fs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({measuredRoutes:report.measuredRoutes,comparedRoutes:report.comparedRoutes,findings:findings.length,enforce},null,2));
-if(enforce&&findings.length){
-  for(const finding of findings)console.error('WEB QUALITY REGRESSION',JSON.stringify(finding));
-  process.exit(1);
-}
+for(const finding of findings)console.warn('ADVISORY LIGHTHOUSE FINDING',JSON.stringify(finding));

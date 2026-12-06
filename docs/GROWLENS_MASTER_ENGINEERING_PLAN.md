@@ -17,7 +17,7 @@ Baseline: merged #2657, 198 passing tests; #2658 temporal correction pending fin
 - Production: unit/integration/browser/security checks, package qualification, deploy canonical workflow, verify live routes and rollback, update completion register.
 
 ## Execution contract
-Use separate scoped branches, inspect open PRs and ownership first, pin upstream revisions and preserve licenses. Do not vendor incomplete dependencies. Record exact commits and CI results; merge qualified changes only. Lighthouse advisory per existing owner authorization, restore enforcement after functional completion. No new mandatory formal review for general educational content. No grading outside certification.
+Use separate scoped branches, inspect open PRs and ownership first, pin upstream revisions and preserve licenses. Do not vendor incomplete dependencies. Record exact commits and CI results; merge qualified changes only. Lighthouse is not a CI, merge, or release requirement by owner authorization; functional and security checks remain required. No new mandatory formal review for general educational content. No grading outside certification.
 
 ## Acceptance
 Photo-only workflow, actual plant masks, specimen isolation, evidence-grounded hypotheses, meaningful verification and abstention, accessible mobile UI, privacy, measured accuracy and performance, verified deployment. Missing measurements are not passes. Dataset availability and live access remain blockers until demonstrated.

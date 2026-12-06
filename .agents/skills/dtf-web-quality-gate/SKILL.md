@@ -15,19 +15,18 @@ Detailed guidance migrated out of the certification repository is preserved here
 
 - `references/development-debugging.md` — root-cause web/runtime/route debugging and deterministic production verification.
 - `references/pixel-perfect-visual-qa.md` — approved-reference visual fidelity and responsive QA.
-- `references/lighthouse-site-auditor.md` — site-wide Lighthouse inventory, scoring, and regression policy.
+- `references/lighthouse-site-auditor.md` — optional, non-blocking manual measurement guidance.
 
 The canonical deterministic site-wide tooling lives in this production repository at:
 
 - `web-qa.config.mjs`
 - `scripts/discover-public-routes.mjs`
 - `scripts/check-public-route-health.mjs`
-- `lighthouserc.cjs`
 - `.github/workflows/web-quality.yml`
 
 ## Non-negotiable tooling rule
 
-Do not use Playwright in this skill or as an automatic fallback in any action. Browser validation must use direct browser inspection, deterministic application tests, HTTP/resource checks, Lighthouse or equivalent auditing, screenshot/image comparison, and targeted manual/agent interaction checks appropriate to the route.
+Do not use Playwright in this skill or as an automatic fallback in any action. Browser validation must use direct browser inspection, deterministic application tests, HTTP/resource checks, optional performance diagnostics, screenshot/image comparison, and targeted manual/agent interaction checks appropriate to the route.
 
 ## Required gate layers
 
@@ -38,7 +37,7 @@ Run the narrow changed-route checks first, then the release-scope crawl.
 3. **Interaction:** keyboard, mouse/pointer, and touch where applicable; visible focus; minimum practical touch targets; deterministic critical-flow assertions using application-level or integration tests rather than Playwright.
 4. **Visual:** stable screenshots at defined checkpoints, layout hierarchy, spacing, typography, image crop/quality, broken placeholders, modal/overlay stacking, and game HUD readability.
 5. **Accessibility:** semantic headings/landmarks, labels/names, contrast, focus order, keyboard reachability, reduced-motion behavior, forced-colors/high-contrast resilience where supported.
-6. **Performance:** Lighthouse/performance budget by route class, excessive JS/assets, layout shift, image sizing, blocking resources, and slow interaction readiness.
+6. **Performance:** performance diagnostics by route class, excessive JS/assets, layout shift, image sizing, blocking resources, and slow interaction readiness.
 7. **Content integrity:** broken links, missing images/downloads, stale route references, canonical/meta/description requirements where applicable.
 8. **Live parity:** after deployment, repeat the critical path against the visitor-facing URL and record the deployed release/commit evidence.
 
@@ -53,7 +52,7 @@ Use different acceptance profiles rather than one misleading score target:
 - account/networked/multiplayer runtime;
 - download/resource library.
 
-A 3D route may have a different Lighthouse performance budget from a text lesson, but it still must be responsive, accessible around the canvas, free of fatal errors, and usable on its supported devices.
+A 3D route has different performance characteristics from a text lesson, but it still must be responsive, accessible around the canvas, free of fatal errors, and usable on its supported devices.
 
 ## Visual regression contract
 
@@ -84,9 +83,9 @@ Classify before patching:
 
 Repair product bugs in product code. Repair stale tests only when the intended product behavior is confirmed. Prefer deterministic unit/integration coverage and direct browser verification over brittle browser automation.
 
-## Lighthouse contract
+## Optional performance diagnostics
 
-For every release-scope route, capture performance, accessibility, best-practices, and SEO where meaningful. Store the exact URL, run timestamp, release SHA/version, device profile, and major failing audits. Do not chase a cosmetic 100 score by removing required product capability; fix root causes and use route-class budgets.
+Lighthouse is not required for CI, merge, release, or completion. No Lighthouse score floor or regression threshold is a release gate. Manual measurements, if requested, must be reported truthfully. Preserve functional, accessibility, security, responsive, and live-route verification.
 
 ## Release rule
 
