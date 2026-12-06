@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/stage-dtf420-static-overlay.py'
+      - 'scripts/test-dtf420-overlay-source.py'
+      - 'site/deployment/dtf420-static-overlay-source.json'
       - 'scripts/apply-sitewide-header.mjs'
       - 'scripts/lib/sitewide-header-template.mjs'
       - 'scripts/lib/sitewide-header-template-v6.mjs'
@@ -23,6 +25,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/stage-dtf420-static-overlay.py'
+      - 'scripts/test-dtf420-overlay-source.py'
+      - 'site/deployment/dtf420-static-overlay-source.json'
       - 'scripts/apply-sitewide-header.mjs'
       - 'scripts/lib/sitewide-header-template.mjs'
       - 'scripts/lib/sitewide-header-template-v6.mjs'
@@ -58,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile scripts/stage-dtf420-static-overlay.py
+          python scripts/test-dtf420-overlay-source.py
           node scripts/validate-dtf420-overlay-game-eligibility.mjs
           node scripts/validate-learning-route-writer-boundaries.mjs
           node --check scripts/apply-sitewide-header.mjs

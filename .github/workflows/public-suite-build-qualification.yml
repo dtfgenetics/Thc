@@ -8,6 +8,9 @@ on:
       - games/**
       - site/public-route-patch/**
       - site/deployment/public-apps.json
+      - site/deployment/dtf420-static-overlay-source.json
+      - scripts/stage-dtf420-static-overlay.py
+      - scripts/package-public-suite-wordpress.py
       - data/public-navigation.json
       - .github/workflows/build-dtfseeds-public-suite.yml
       - .github/workflows/public-suite-build-qualification.yml
