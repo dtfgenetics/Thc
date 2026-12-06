@@ -10,6 +10,9 @@ on:
       - 'scripts/test-atlas-runtime-readback.py'
       - 'scripts/rehearse-atlas-runtime-transaction.py'
       - 'scripts/fixtures/atlas-runtime-transaction.php'
+      - 'scripts/prepare-atlas-wordpress-transaction.py'
+      - 'scripts/test-atlas-wordpress-transaction.py'
+      - 'scripts/fixtures/atlas-publisher-offline.mjs'
       - 'scripts/assemble-wordpress-suite-v2.py'
       - 'scripts/wordpress-suite-v2/**'
   workflow_dispatch:
@@ -45,6 +48,8 @@ jobs:
             sudo apt-get install -y "php$(php -r 'echo PHP_MAJOR_VERSION,".",PHP_MINOR_VERSION;')-zip"
           fi
           python scripts/rehearse-atlas-runtime-transaction.py
+      - name: Exercise the scoped publisher and finalization gate without network access
+        run: python scripts/test-atlas-wordpress-transaction.py
       - name: Build only the four verified Atlas files
         if: github.event_name == 'workflow_dispatch'
         env:
