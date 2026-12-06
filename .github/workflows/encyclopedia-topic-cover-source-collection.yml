@@ -1,29 +1,29 @@
 name: Collect first Encyclopedia topic-cover sources
 on:
   push:
-    branches: [docs/encyclopedia-topic-cover-sources-01]
+    branches: [docs/encyclopedia-topic-covers-08-21]
     paths: ['.github/workflows/encyclopedia-topic-cover-source-collection.yml']
 permissions:
   contents: read
 concurrency:
-  group: encyclopedia-topic-cover-source-collection-01
+  group: encyclopedia-topic-cover-source-collection-03
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/docs/encyclopedia-topic-cover-sources-01'
+    if: github.ref == 'refs/heads/docs/encyclopedia-topic-covers-08-21'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: docs/encyclopedia-topic-cover-sources-01
+          ref: docs/encyclopedia-topic-covers-08-21
       - name: Validate and import registered source files
         run: |
           python3 -m venv /tmp/thc-cover-import
           /tmp/thc-cover-import/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
-          /tmp/thc-cover-import/bin/python scripts/collect-encyclopedia-topic-cover-images.py --batch 02
+          /tmp/thc-cover-import/bin/python scripts/collect-encyclopedia-topic-cover-images.py --batch 03
       - name: Commit review candidates only
         run: |
           set -eu
@@ -31,6 +31,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- content/encyclopedia/visual-source-candidates/topic-covers/
           if ! git diff --cached --quiet; then
-            git commit -m "Stage second licensed topic-cover candidates and provenance"
-            git push origin HEAD:refs/heads/docs/encyclopedia-topic-cover-sources-01
+            git commit -m "Stage remaining licensed topic-cover candidates and provenance"
+            git push origin HEAD:refs/heads/docs/encyclopedia-topic-covers-08-21
           fi
