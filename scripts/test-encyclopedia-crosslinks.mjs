@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { inspectLessonCrossLinks } from './lib/encyclopedia-crosslinks.mjs';
+const registry = new Set(['THC-ENC-001','THC-ENC-002','THC-ENC-003','THC-ENC-004','THC-ENC-1000','THC-ENC-1001']);
+const inspect = (value,self) => inspectLessonCrossLinks(value,registry,self);
+assert.deepEqual(inspect('THC-ENC-001–004; THC-ENC-004','THC-ENC-002'),{ids:['THC-ENC-004','THC-ENC-001','THC-ENC-003'],errors:[]});
+assert.deepEqual(inspect({prerequisiteLessonIds:['THC-ENC-001'],relatedLessonIds:['THC-ENC-004'],toolIds:['THC-ENC-003']}),{ids:['THC-ENC-001','THC-ENC-004'],errors:[]});
+assert.deepEqual(inspect(['THC-ENC-1000—THC-ENC-1001','THC-ENC-1000']).ids,['THC-ENC-1000','THC-ENC-1001']);
+assert.equal(inspect('THC-ENC-001','THC-ENC-001').errors.length,1);
+assert.equal(inspect('THC-ENC-999').errors.length,1);
+assert.equal(inspect('THC-ENC-001–999').errors.length,1);
+assert.equal(inspect('THC-ENC-004–001').errors.length,1);
+assert.equal(inspect('THC-ENC-001–99999999999999999999').errors.length,1);
+assert.ok(inspect('THC-ENC-004–1000').errors.some(x=>x.includes('THC-ENC-005')));
+assert.deepEqual(inspect('THC-GROW-001; THC-DL-001'),{ids:[],errors:[]});
+assert.deepEqual(inspect(null),{ids:[],errors:[]});
+assert.deepEqual(inspect(['THC-ENC-002','THC-ENC-002']).ids,['THC-ENC-002']);
+console.log('Encyclopedia cross-link regression PASS: 12 assertions');
