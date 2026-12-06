@@ -242,7 +242,7 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
     }
     // Persist before sending the POST: later pages or the concluding read can fail.
     await writeFile(path.join(backupDir,`pre-write-page-${pageId}.json`),JSON.stringify(snapshot,null,2),{flag:'wx',flush:true});
-    backups.push(existing);
+    backups.push(snapshot);
   }
   const result=existing?await wp(`/pages/${existing.id}`,{method:'POST',body:payload}):await wp('/pages',{method:'POST',body:payload});
   if(writeDelayMs>0) await sleep(writeDelayMs);
