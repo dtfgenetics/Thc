@@ -6,21 +6,28 @@ const q=JSON.parse(fs.readFileSync(queuePath,'utf8'));
 const errors=[];
 const ids=new Set();
 const branches=new Map();
+const graph=new Map();
 const active=new Set(['claimed','in_progress','review','release','live_verification']);
 const validStates=new Set(['queued','claimed','in_progress','blocked','review','release','live_verification','done','failed','superseded']);
 const nowValue=process.env.PROJECT_OS_NOW||new Date().toISOString();
 const now=Date.parse(nowValue);
+const nonblank=value=>typeof value==='string'&&value.trim().length>0;
+const items=Array.isArray(q?.items)?q.items:[];
+if(!Array.isArray(q?.items)) errors.push('items must be an array');
 if(Number.isNaN(now)) errors.push('PROJECT_OS_NOW is not a valid ISO timestamp');
 
-for(const [i,x] of (q.items||[]).entries()){
+for(const [i,x] of items.entries()){
  const p='items['+i+']';
- if(!x.workItemId) errors.push(p+' missing workItemId');
+ if(!x||typeof x!=='object'||Array.isArray(x)){errors.push(p+' invalid work item');continue}
+ if(!nonblank(x.workItemId)) errors.push(p+' missing workItemId');
  if(ids.has(x.workItemId)) errors.push('duplicate workItemId '+x.workItemId);
  ids.add(x.workItemId);
  if(!x.project||!x.ownerRepo) errors.push(p+' missing project/ownerRepo');
  if(!validStates.has(x.state)) errors.push(p+' invalid state');
  if(!Array.isArray(x.dependencies)) errors.push(p+' missing dependencies');
- if(!Array.isArray(x.acceptanceCriteria)||!x.acceptanceCriteria.length) errors.push(p+' missing acceptanceCriteria');
+ else graph.set(x.workItemId,x.dependencies);
+ const criteria=Array.isArray(x.acceptanceCriteria)?x.acceptanceCriteria:[];
+ if(!criteria.length) errors.push(p+' missing acceptanceCriteria');
  if(active.has(x.state)&&x.branch){
   if(branches.has(x.branch)) errors.push('active branch collision '+x.branch);
   branches.set(x.branch,x.workItemId);
@@ -37,9 +44,38 @@ for(const [i,x] of (q.items||[]).entries()){
    }
   }
  }
- if(x.state==='done'&&(x.acceptanceCriteria||[]).some(a=>!['passed','waived'].includes(a.status))) errors.push(p+' done with unmet acceptance criteria');
+ if(x.state==='done'){
+  if(criteria.some(a=>!['passed','waived'].includes(a?.status))) errors.push(p+' done with unmet acceptance criteria');
+  if(criteria.some(a=>!nonblank(a?.evidence))) errors.push(p+' done without acceptance evidence');
+  if(x.lease) errors.push(p+' done with active lease');
+  if(x.blocker) errors.push(p+' done with unresolved blocker');
+  const d=x.deployment;
+  if(!(x.project==='platform'&&d?.state==='not_applicable')&&d?.state!=='verified_live') errors.push(p+' done without verified deployment');
+ }
+ if(x.deployment?.state==='verified_live'){
+  if(!nonblank(x.deployment.fingerprint)) errors.push(p+' verified deployment missing fingerprint');
+  const verified=nonblank(x.deployment.verifiedAt)?Date.parse(x.deployment.verifiedAt):NaN;
+  if(!Number.isFinite(verified)||verified>now) errors.push(p+' invalid deployment verification timestamp');
+ }
 }
-for(const x of q.items||[]) for(const dep of x.dependencies||[]) if(!ids.has(dep)) errors.push(x.workItemId+' missing dependency '+dep);
-if(q.schemaVersion!==1) errors.push('schemaVersion must be 1');
+for(const [id,deps] of graph){
+ const seen=new Set();
+ for(const dep of deps){
+  if(!nonblank(dep)||!ids.has(dep)) errors.push(id+' missing dependency '+String(dep));
+  if(seen.has(dep)) errors.push(id+' duplicate dependency '+String(dep));
+  seen.add(dep);
+ }
+}
+const visiting=new Set(),visited=new Set();
+function visit(id){
+ if(visiting.has(id)){errors.push('dependency cycle at '+id);return}
+ if(visited.has(id)||!graph.has(id)) return;
+ visiting.add(id);
+ for(const dep of graph.get(id)) visit(dep);
+ visiting.delete(id);
+ visited.add(id);
+}
+for(const id of graph.keys()) visit(id);
+if(q?.schemaVersion!==1) errors.push('schemaVersion must be 1');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
-console.log('Project OS work queue valid: '+q.items.length+' item(s)');
+console.log('Project OS work queue valid: '+items.length+' item(s)');
