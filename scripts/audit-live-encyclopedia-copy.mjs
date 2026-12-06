@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { visibleLessonText, canonicalContentDefects } from './lib/encyclopedia-live-copy.mjs';
 
 const BASE_URL=(process.env.DTF_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const OUT='live-encyclopedia-copy-audit.json';
@@ -30,52 +31,6 @@ const defects=[
   {id:'non-certification-assessment',re:/\bCheck your reasoning\b/i}
 ];
 
-const normalizeForCompare=value=>String(value??'')
-  .toLowerCase()
-  .replace(/[\u2018\u2019]/g,"'")
-  .replace(/[\u201c\u201d]/g,'"')
-  .replace(/[\u2013\u2014]/g,'-')
-  .replace(/\s+/g,' ')
-  .trim();
-
-function canonicalContentDefects(lesson,text){
-  if(!lesson) return [];
-  const haystack=normalizeForCompare(text);
-  const missing=[];
-  for(const [index,paragraph] of (lesson.coreScience||[]).entries()){
-    const needle=normalizeForCompare(paragraph);
-    if(needle && !haystack.includes(needle)) missing.push(`core-science-${index+1}-missing`);
-  }
-  for(const [index,row] of (lesson.misconceptions||[]).entries()){
-    const raw=typeof row==='string'?row:`${row?.claim||row?.misconception||''}: ${row?.correction||row?.explanation||''}`;
-    const parts=String(raw).split(':');
-    const claim=normalizeForCompare(parts.shift()||'');
-    const correction=normalizeForCompare(parts.join(':'));
-    if(claim && !haystack.includes(claim)) missing.push(`misconception-${index+1}-claim-missing`);
-    if(correction && !haystack.includes(correction)) missing.push(`misconception-${index+1}-correction-missing`);
-  }
-  return missing;
-}
-
-function decodeHtml(value=''){
-  return String(value)
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ')
-    .replace(/<[^>]+>/g,' ')
-    .replaceAll('&nbsp;',' ')
-    .replaceAll('&amp;','&')
-    .replaceAll('&quot;','"')
-    .replaceAll('&#39;',"'")
-    .replace(/&#(?:8216|8217);/g,"'")
-    .replace(/&#(?:8220|8221);/g,'"')
-    .replace(/&#(?:8211|8212);/g,'-')
-    .replace(/&#x(?:2018|2019);/gi,"'")
-    .replace(/&#x(?:201c|201d);/gi,'"')
-    .replace(/&#x(?:2013|2014);/gi,'-')
-    .replace(/\s+/g,' ')
-    .trim();
-}
-
 async function fetchRoute(id){
   const lesson=canonicalById.get(id);
   const expectedFingerprint=lesson?fingerprintOf(lesson):null;
@@ -99,7 +54,7 @@ async function fetchRoute(id){
         return {id,url,status:response.status,live:false,defects:['server-overload'],attempts:attempt,error:haltedReason,passed:false};
       }
       const body=await response.text();
-      const text=decodeHtml(body);
+      const text=visibleLessonText(body);
       const fingerprintMatch=body.match(/data-thc-source-fingerprint=["']([0-9a-f]{24})["']/i);
       const liveFingerprint=fingerprintMatch?.[1]||null;
       const structuredDataPassed=response.status!==200 || (
