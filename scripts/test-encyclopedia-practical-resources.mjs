@@ -59,6 +59,14 @@ try{
   for(const route of ['/\\external/', '/%2e%2e/','/a//b/','/a/%2f/b/']){
     check({...base,status:'approved',publicationAuthorized:true,publicRoute:route},/safe canonical publicRoute/);
   }
-  check({...base,status:'approved',publicationAuthorized:true,publicRoute:'/learn/workbook/'});
+  const approved={...base,status:'approved',publicationAuthorized:true,publicRoute:'/learn/workbook/'};
+  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:false}});
+  check(approved,/registry authorization requires explicit file publication authorization/);
+  put(relative,{resourceId:id});
+  check(approved,/registry authorization requires explicit file publication authorization/);
+  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:'true'}});
+  check(approved,/registry authorization requires explicit file publication authorization/);
+  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
+  check(approved);
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
