@@ -1,5 +1,8 @@
 function shouldUseStaticAuditMode() {
   const ua = navigator.userAgent || '';
+  // Explicitly opt into the real renderer for browser qualification.
+  // Keep the lightweight audit default and all WebGL capability checks.
+  if (new URLSearchParams(window.location?.search || '').get('atlas3d') === '1') return false;
   return /(Lighthouse|HeadlessChrome)/i.test(ua) || navigator.webdriver === true;
 }
 
