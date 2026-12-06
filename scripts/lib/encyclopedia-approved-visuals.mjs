@@ -3,27 +3,42 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 export function inspectApprovedVisual(root, asset) {
-  const relative = String(asset.repositoryPath || '');
-  const expected = `site/wordpress/assets/infographics/${asset.lessonId}_${String(asset.visualOrdinal).padStart(2,'0')}_${asset.visualRole}.png`;
-  const controlled = /^THC-ENC-\d{3,}$/.test(asset.lessonId || '') &&
-    Number.isInteger(asset.visualOrdinal) && asset.visualOrdinal >= 1 && asset.visualOrdinal <= 10 &&
-    /^[a-z0-9][a-z0-9_-]*$/i.test(asset.visualRole || '') && relative === expected;
-  const absolute = path.resolve(root, relative);
-  const exists = Boolean(controlled && fs.existsSync(absolute) && fs.statSync(absolute).isFile() &&
-    fs.realpathSync(absolute).startsWith(fs.realpathSync(root) + path.sep));
-  const bytes = exists ? fs.readFileSync(absolute) : null;
-  const digest = bytes ? crypto.createHash('sha256').update(bytes).digest('hex') : null;
-  const integrity = Boolean(bytes && /^[a-f0-9]{64}$/.test(asset.sha256 || '') && digest === asset.sha256 &&
-    bytes.length === asset.bytes && bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a');
-  return {...asset, controlled, exists, digest, integrity, approved: Boolean(asset.approvedAssetId) &&
-    asset.assetQaStatus === 'approved' && asset.publicationAuthorized === false && integrity};
+  const row = asset && typeof asset === 'object' && !Array.isArray(asset) ? asset : {};
+  const relative = row.repositoryPath;
+  const expected = `site/wordpress/assets/infographics/${row.lessonId}_${String(row.visualOrdinal).padStart(2,'0')}_${row.visualRole}.png`;
+  const controlled = /^THC-ENC-\d{3,}$/.test(row.lessonId || '') &&
+    Number.isInteger(row.visualOrdinal) && row.visualOrdinal >= 1 && row.visualOrdinal <= 10 &&
+    /^[a-z0-9][a-z0-9_-]*$/i.test(row.visualRole || '') && relative === expected;
+  let bytes = null;
+  let readError = null;
+  if (controlled) {
+    try {
+      const absolute = path.join(fs.realpathSync(root), relative);
+      if (!fs.lstatSync(absolute).isFile() || fs.realpathSync(absolute) !== absolute) {
+        readError = 'not a regular controlled file (symlink or non-file)';
+      } else {
+        bytes = fs.readFileSync(absolute);
+      }
+    } catch (error) {
+      readError = error.code === 'ENOENT' ? 'missing approved raster' : 'unreadable approved raster';
+    }
+  }
+  const exists = bytes !== null;
+  const digest = exists ? crypto.createHash('sha256').update(bytes).digest('hex') : null;
+  const byteCount = exists ? bytes.length : null;
+  const pngSignatureValid = exists && bytes.subarray(0,8).toString('hex') === '89504e470d0a1a0a';
+  const integrity = Boolean(exists && /^[a-f0-9]{64}$/.test(row.sha256 || '') && digest === row.sha256 &&
+    byteCount === row.bytes && pngSignatureValid);
+  return {...row, controlled, exists, digest, byteCount, pngSignatureValid, readError, integrity, approved: Boolean(row.approvedAssetId) &&
+    row.assetQaStatus === 'approved' && row.publicationAuthorized === false && integrity};
 }
 
 export function approvedVisualInventory(root, assets) {
   const groups = new Map();
   for (const asset of assets) {
-    if (!groups.has(asset.lessonId)) groups.set(asset.lessonId, []);
-    groups.get(asset.lessonId).push(inspectApprovedVisual(root, asset));
+    const record = inspectApprovedVisual(root, asset);
+    if (!groups.has(record.lessonId)) groups.set(record.lessonId, []);
+    groups.get(record.lessonId).push(record);
   }
   return groups;
 }
