@@ -29,7 +29,7 @@ for(const resource of resources){
   if(!arr(resource.lessonIds).length) errors.push(`${resource.resourceId||'unknown'} has no lessonIds.`);
   if(resource.publicationAuthorized===true && resource.status!=='approved') errors.push(`${resource.resourceId}: publicationAuthorized=true requires status=approved.`);
   if(resource.status==='approved' && resource.publicationAuthorized!==true) errors.push(`${resource.resourceId}: approved resource requires publicationAuthorized=true.`);
-  if(resource.status==='approved' && (!/^\/(?!\/)[^?#\s]*\/$/.test(resource.publicRoute||'') || String(resource.publicRoute).includes('..'))) errors.push(`${resource.resourceId}: approved resource requires a safe canonical publicRoute.`);
+  if(resource.status==='approved' && (typeof resource.publicRoute!=='string' || !/^\/(?:[a-zA-Z0-9_-]+\/)+$/.test(resource.publicRoute))) errors.push(`${resource.resourceId}: approved resource requires a safe canonical publicRoute.`);
   if(resource.status!=='approved' && resource.publicRoute) errors.push(`${resource.resourceId}: draft resource must not advertise a publicRoute.`);
   if(validPath){
     const file=path.resolve(root,resource.path);
