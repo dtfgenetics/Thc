@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { readinessErrors, queueErrors } from './lib/encyclopedia-readiness-integrity.mjs';
 
 const file='data/encyclopedia-production-readiness.json';
 if(!fs.existsSync(file)){
@@ -17,13 +18,13 @@ if(rows.length!==registryState.totalCount) errors.push(`Expected ${registryState
 const seen=new Set();
 for(let i=0;i<rows.length;i++){
   const row=rows[i];
+  if(!row || typeof row!=='object'){errors.push('Invalid readiness row at '+(i+1));continue;}
   const expected=registryState.entries[i]?.id;
   if(row.id!==expected) errors.push('Row '+(i+1)+' expected '+expected+'; found '+(row.id||'(missing)'));
   if(seen.has(row.id)) errors.push('Duplicate lesson '+row.id);
   seen.add(row.id);
   if(row.optionalLinks?.coursesRequired!==false) errors.push(row.id+': course membership must not be required');
-  if(!Array.isArray(row.blockers)) errors.push(row.id+': blockers must be an array');
-  if(row.state==='release_ready' && row.blockers.length) errors.push(row.id+': release_ready has blockers');
+  errors.push(...readinessErrors(row).map(error=>row.id+': '+error));
   if(row.state==='release_ready' && !row.publication?.authorized) errors.push(row.id+': release_ready without publication authorization');
   if(row.publication?.authorizationConflict && (row.publication.authorized || !row.blockers?.includes('publication_authorization_conflict'))) errors.push(row.id+': authorization conflict must block release');
   if(row.assessment?.requiredForRelease!==false || row.blockers?.includes('assessment_rationale_review_pending')) errors.push(row.id+': optional assessment review must not block reference lessons');
@@ -37,6 +38,7 @@ for(let i=0;i<rows.length;i++){
   if(row.assessment?.reviewed && !['approved','independent_review_complete'].includes(row.assessment.reviewState)) errors.push(row.id+': assessment review state mismatch');
 }
 
+errors.push(...queueErrors(rows.filter(Boolean),queue));
 const notReadyRows=rows.filter(x=>x.state!=='release_ready');
 if(queue.length!==notReadyRows.length) errors.push('Work queue length must equal non-release-ready lesson count.');
 const queuedIds=new Set(queue.map(x=>x.lessonId));
