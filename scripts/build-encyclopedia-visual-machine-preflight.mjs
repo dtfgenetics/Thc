@@ -1,22 +1,25 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { collectVisualPreflightCandidates } from './lib/encyclopedia-visual-review-candidates.mjs';
+import { isVisualBatchOutputFilename } from './lib/encyclopedia-visual-batch-identifiers.mjs';
 
 const root=process.cwd();
 const batchDir=path.join(root,'content','encyclopedia','visual-production-batches');
 const outPath=path.join(root,'data','encyclopedia-visual-machine-preflight.json');
-const files=fs.readdirSync(batchDir).filter(n=>/^batch-\d{3}\.json$/i.test(n)).sort();
+const files=fs.readdirSync(batchDir).filter(n=>isVisualBatchOutputFilename(n)&&/\.json$/i.test(n)).sort();
+const queue=JSON.parse(fs.readFileSync(path.join(root,'content','encyclopedia','visual-production-queue-v1.json'),'utf8'));
+const batches=files.map(file=>JSON.parse(fs.readFileSync(path.join(batchDir,file),'utf8')));
+const candidates=collectVisualPreflightCandidates(queue,batches);
 const rows=[];
 const errors=[];
 const evidencePath=path.join(root,'data','encyclopedia-evidence-tracking.json');
 const evidenceData=fs.existsSync(evidencePath)?JSON.parse(fs.readFileSync(evidencePath,'utf8')):{lessons:[]};
 const evidenceById=new Map((evidenceData.lessons||[]).map(x=>[x.id,x]));
 
-for(const file of files){
-  const batch=JSON.parse(fs.readFileSync(path.join(batchDir,file),'utf8'));
-  for(const item of batch.items||[]){
+for(const item of candidates){
     const checks={
-      lessonId:/^THC-ENC-\d{3}$/.test(item.lessonId||''),
+      lessonId:/^THC-ENC-\d{3,}$/.test(item.lessonId||''),
       targetPath:String(item.targetRepositoryPath||'').startsWith('site/wordpress/assets/infographics/') && /\.png$/i.test(item.targetRepositoryPath||''),
       altText:String(item.altTextDraft||'').trim().length>=40 && String(item.altTextDraft||'').trim().length<=320,
       caption:String(item.captionDraft||'').trim().length>=40,
@@ -33,7 +36,18 @@ for(const file of files){
       visualTaskId:item.visualTaskId||`${item.lessonId}:${item.visualRole||'legacy'}:${item.visualOrdinal||0}`,
       visualRole:item.visualRole||null,
       visualOrdinal:item.visualOrdinal||null,
-      batchId:batch.batchId,
+      batchId:item.batchId,
+      visualStatus:item.visualStatus,
+      candidateAssetPresent:item.candidateAssetPresent,
+      purpose:item.purpose,
+      teachingIntent:item.teachingIntent,
+      productionBrief:item.productionBrief,
+      altTextDraft:item.altTextDraft,
+      captionDraft:item.captionDraft,
+      requiredLabels:item.requiredLabels,
+      accuracyRequirements:item.accuracyRequirements,
+      misconceptionGuards:item.misconceptionGuards,
+      sourceAnchors:item.sourceAnchors,
       title:item.title,
       visualFamily:item.visualFamily,
       targetRepositoryPath:item.targetRepositoryPath,
@@ -47,7 +61,6 @@ for(const file of files){
       independentReviewDecision:null,
       publicationApproved:false
     });
-  }
 }
 
 const duplicateTargets=rows.map(x=>x.targetRepositoryPath).filter((v,i,a)=>a.indexOf(v)!==i);
@@ -60,6 +73,8 @@ const output={
   summary:{
     batchCount:files.length,
     candidateCount:rows.length,
+    existingRasterCandidates:rows.filter(x=>x.candidateAssetPresent).length,
+    artworkNeededCandidates:rows.filter(x=>!x.candidateAssetPresent).length,
     machinePreflightPassed:rows.filter(x=>x.machinePreflightPassed).length,
     machinePreflightFailed:rows.filter(x=>!x.machinePreflightPassed).length,
     evidenceMappingRequired:rows.filter(x=>x.evidenceMappingRequired).length,
