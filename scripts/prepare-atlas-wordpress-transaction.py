@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an exact five-file Atlas publish candidate. Never contact WordPress.
+"""Prepare an exact six-file Atlas publish candidate. Never contact WordPress.
 
 The generated launcher is for the protected release workflow, not this
 qualification job. It refuses to use credentials until its exact source and archive
@@ -152,7 +152,7 @@ let commitAttempted = false;
   }""")
     source = replace_once(source, r"^  await commitWithRecovery\(\);$", "  commitAttempted = true;\n  await commitWithRecovery();")
     # Require the existing bridge plugin. No install, plugin toggling or broad
-    # stale-snippet deletion is allowed as part of a five-file Atlas update.
+    # stale-snippet deletion is allowed as part of a six-file Atlas update.
     source = replace_once(
         source, r"^  const pre = await queryCodeSnippetsPlugin\(\);.*?(?=^  const created)",
         """  const api = await wpGetRetry('/wp-json/code-snippets/v1/snippets/schema', { allow: [404] });

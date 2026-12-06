@@ -9,20 +9,96 @@
     {id:'flower-anatomy',title:'5 · Flower anatomy',description:'Female inflorescences contain many individual flowers, bracts, sugar leaves, stigmas, and resinous surfaces that change through maturation.',question:'Which structure closely surrounds female reproductive tissues and is often resinous?',options:['Bract','Root cap','Cotyledon'],answer:0},
     {id:'trichomes-resin',title:'6 · Glandular trichomes',description:'Capitate-stalked trichomes contain secretory cells and a gland head where specialized metabolites accumulate. Their abundance and chemistry vary with tissue, stage, genetics, and environment.',question:'Does trichome appearance alone prove a specific terpene percentage?',options:['No — analytical measurement is required','Yes — appearance fixes chemistry','Yes — cultivar name is enough'],answer:0}
   ];
-  const copy=root.querySelector('[data-tour-copy]'),stepBox=root.querySelector('[data-tour-step]'),title=root.querySelector('[data-tour-title]'),description=root.querySelector('[data-tour-description]'),question=root.querySelector('[data-tour-question]'),options=root.querySelector('[data-tour-options]'),feedback=root.querySelector('[data-tour-feedback]'),progress=root.querySelector('[data-tour-progress]'),start=root.querySelector('[data-tour-start]'),prev=root.querySelector('[data-tour-prev]'),next=root.querySelector('[data-tour-next]'),end=root.querySelector('[data-tour-end]');
-  let index=-1;
-  const focus=id=>window.dispatchEvent(new CustomEvent('plant-atlas:focus',{detail:{id}}));
-  function render(){
-    const active=index>=0&&index<steps.length;
-    stepBox.hidden=!active;prev.hidden=!active;next.hidden=!active;end.hidden=!active;start.hidden=active;
-    if(!active){progress.textContent=steps.length+' stops';copy.hidden=false;return}
-    copy.hidden=true;
-    const step=steps[index];progress.textContent=(index+1)+' / '+steps.length;title.textContent=step.title;description.textContent=step.description;question.textContent=step.question;feedback.textContent='';options.innerHTML=step.options.map((label,i)=>'<button type="button" data-tour-answer="'+i+'">'+label+'</button>').join('');prev.disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';focus(step.id);
-    for(const button of options.querySelectorAll('[data-tour-answer]'))button.addEventListener('click',()=>{const chosen=Number(button.dataset.tourAnswer),correct=chosen===step.answer;for(const candidate of options.querySelectorAll('[data-tour-answer]'))candidate.dataset.state=Number(candidate.dataset.tourAnswer)===step.answer?'correct':candidate===button&&!correct?'incorrect':'';feedback.textContent=correct?'Correct. '+step.description:'Not quite. Review the focused structure and try again.'});
+  const find = name => root.querySelector(`[data-tour-${name}]`);
+  const [copy, stepBox, title, description, question, options, feedback, progress, start, prev, next, end] =
+    ['copy', 'step', 'title', 'description', 'question', 'options', 'feedback', 'progress', 'start', 'prev', 'next', 'end'].map(find);
+  if (![copy, stepBox, title, description, question, options, feedback, progress, start, prev, next, end].every(Boolean)) return;
+
+  // Let keyboard and screen reader users land on the newly revealed step,
+  // not on a hidden control or at the top of the page.
+  title.tabIndex = -1;
+  title.setAttribute('role', 'heading');
+  title.setAttribute('aria-level', '4');
+
+  const introduction = copy.textContent;
+  const startLabel = start.getAttribute('aria-label');
+  const choices = new Map();
+  let index = -1;
+
+  function showAnswer(step, buttons, chosen) {
+    for (const [choice, button] of buttons.entries()) {
+      const selected = choice === chosen;
+      button.setAttribute('aria-pressed', String(selected));
+      button.dataset.state = chosen === undefined ? ''
+        : choice === step.answer ? 'correct' : selected ? 'incorrect' : '';
+    }
+    feedback.textContent = chosen === undefined ? ''
+      : chosen === step.answer ? `Correct. ${step.description}`
+      : 'Not quite. Review the focused structure and try again.';
   }
-  start.addEventListener('click',()=>{index=0;render();document.querySelector('#interactive-plant')?.scrollIntoView({behavior:'smooth',block:'start'})});
-  prev.addEventListener('click',()=>{if(index>0){index--;render()}});
-  next.addEventListener('click',()=>{if(index<steps.length-1){index++;render()}else{index=-1;render()}});
-  end.addEventListener('click',()=>{index=-1;render()});
+
+  function render(moveFocus = false, completed = false) {
+    const active = index >= 0 && index < steps.length;
+    stepBox.hidden = prev.hidden = next.hidden = end.hidden = !active;
+    start.hidden = copy.hidden = active;
+
+    if (!active) {
+      progress.textContent = `${steps.length} stops`;
+      copy.textContent = completed ? 'Tour complete. You can explore a plant system or start the tour again.' : introduction;
+      if (completed) start.setAttribute('aria-label', 'Start tour again (tour complete)');
+      else if (startLabel === null) start.removeAttribute('aria-label');
+      else start.setAttribute('aria-label', startLabel);
+      options.replaceChildren();
+      feedback.textContent = '';
+      if (moveFocus) start.focus();
+      return;
+    }
+
+    const step = steps[index];
+    progress.textContent = `${index + 1} / ${steps.length}`;
+    title.textContent = step.title;
+    description.textContent = step.description;
+    question.textContent = step.question;
+    prev.disabled = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Finish' : 'Next';
+    const buttons = step.options.map((label, choice) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('data-tour-answer', String(choice));
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        if (steps[index] !== step) return;
+        choices.set(step.id, choice);
+        showAnswer(step, buttons, choice);
+      });
+      return button;
+    });
+    options.replaceChildren(...buttons);
+    showAnswer(step, buttons, choices.get(step.id));
+    window.dispatchEvent(new CustomEvent('plant-atlas:focus', { detail: { id: step.id } }));
+    if (moveFocus) title.focus();
+  }
+
+  start.addEventListener('click', () => {
+    choices.clear();
+    index = 0;
+    render(true);
+  });
+  prev.addEventListener('click', () => {
+    if (index > 0) {
+      index--;
+      render(true);
+    }
+  });
+  next.addEventListener('click', () => {
+    if (index < 0) return;
+    const completed = index === steps.length - 1;
+    index = completed ? -1 : index + 1;
+    render(true, completed);
+  });
+  end.addEventListener('click', () => {
+    index = -1;
+    render(true);
+  });
   render();
 })();

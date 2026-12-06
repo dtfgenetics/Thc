@@ -20,7 +20,7 @@ globalThis.fetch = async (url, options) => {
     if (!/^DTF Atlas Runtime V2 [a-f0-9]{24}$/.test(body.name) ||
         !body.code.includes('dtfseeds-atlas-runtime-patch-transaction') ||
         !body.code.includes('Atlas transaction does not match its exact archive')) {
-      throw new Error('Launcher must use the exact five-file bridge');
+      throw new Error('Launcher must use the exact scoped Atlas bridge');
     }
     return json({ id: 42 });
   }
