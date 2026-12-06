@@ -47,7 +47,7 @@ def normalized(s):
 
 def license_matches(expected,actual):
     a,e=normalized(actual),normalized(expected)
-    return a in {"publicdomain","pd","pdold","pdself"} if e=="publicdomain" else a==e or (e=="cc010" and a in {"cc0","cczero"})
+    return a in {"publicdomain","pd","pdold","pdself","publicdomainmark","pdm"} if e=="publicdomain" else a==e or (e=="cc010" and a in {"cc0","cczero"})
 
 def candidate_path(row):
     name=Path(row["proposedDestination"]).stem
@@ -98,16 +98,16 @@ def self_test():
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--self-test",action="store_true")
-    parser.add_argument("--batch",choices=["01","02"],default="01")
+    parser.add_argument("--batch",choices=["01","02","03"],default="01")
     args=parser.parse_args()
     self_test()
     if args.self_test:
         print("Source collector self-test passed")
         return
-    register_path=REGISTER if args.batch=="01" else REGISTER.with_name(REGISTER.name.replace("batch-01","batch-02"))
+    register_path=REGISTER if args.batch=="01" else REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
     register=json.loads(register_path.read_text())
     rows=register["candidates"]
-    expected={"01":12,"02":8}[args.batch]
+    expected={"01":12,"02":8,"03":5}[args.batch]
     if len(rows)!=expected or len({(r["lessonId"],r["slot"]) for r in rows})!=expected:
         raise ValueError("unexpected register scope")
     result=[]
@@ -124,7 +124,7 @@ def main():
         time.sleep(1.5)
     ROOT.mkdir(parents=True,exist_ok=True)
     report={"schemaVersion":1,"boundary":"Review candidates only. Not public, not independently approved.", "summary":{"registered":len(rows),"staged":sum(r["downloaded"] for r in result),"held":sum(r["status"].startswith("hold") for r in result),"blocked":sum(r["status"]=="blocked_import" for r in result)},"candidates":result}
-    (ROOT/("source-import-report.json" if args.batch=="01" else "source-import-report-batch-02.json")).write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    (ROOT/("source-import-report.json" if args.batch=="01" else f"source-import-report-batch-{args.batch}.json")).write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print(json.dumps(report["summary"]))
     if not report["summary"]["staged"]:
         raise SystemExit("No images staged; inspect blockers")
