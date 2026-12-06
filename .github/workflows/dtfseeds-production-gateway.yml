@@ -16,6 +16,11 @@ on:
           - wordpress
           - education
           - harvestOutdoor
+          - atlasRuntime
+      atlas_release_sha:
+        description: Exact main SHA for atlasRuntime only
+        required: false
+        type: string
   push:
     branches: [main]
     # Read-only database auditing and gateway-only repairs must not replay the production backlog.
@@ -24,6 +29,10 @@ on:
       - '.github/workflows/dtfseeds-production-gateway-ci.yml'
       - 'scripts/run-workflow-and-wait.sh'
       - 'scripts/test-workflow-observation.sh'
+      - '.github/workflows/publish-atlas-runtime.yml'
+      - 'scripts/stage-atlas-gateway-candidate.sh'
+      - 'scripts/atlas-gateway-admit.py'
+      - 'scripts/test-atlas-gateway.py'
       - '.github/workflows/hostinger-db-storage-audit.yml'
       - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
       - 'docs/operations/hostinger-db-audit-recipient.pem'
@@ -38,6 +47,7 @@ permissions:
 
 jobs:
   plan:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'atlasRuntime'
     name: Plan production release
     runs-on: ubuntu-latest
     outputs:
@@ -96,6 +106,18 @@ jobs:
             cat "$RUNNER_TEMP/dtfseeds-release-plan.json"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  atlas_runtime:
+    name: Publish only the verified Atlas runtime
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'atlasRuntime'
+    concurrency:
+      group: dtfseeds-production-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-atlas-runtime.yml
+    with:
+      release_sha: ${{ inputs.atlas_release_sha }}
 
   deploy:
     name: Publish planned lanes through one coordinator
