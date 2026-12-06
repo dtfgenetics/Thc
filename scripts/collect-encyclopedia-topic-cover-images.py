@@ -2,6 +2,9 @@
 """Import topic-cover candidates into private-to-publication review staging."""
 import argparse
 import hashlib
+import html
+import re
+from datetime import datetime, timezone
 import importlib.util
 import io
 import json
@@ -28,10 +31,15 @@ def destination(row, topics):
 def stage(row,topics):
     target=destination(row,topics)
     info,actual=collector.metadata(row)
-    if not collector.license_matches(row["license"],actual):
+    if not collector.license_matches(row["license"],actual) and not (row["license"]=="Public domain" and collector.normalized(actual) in {"pdm","publicdomainmark","publicdomainmark10"}):
         raise ValueError(f"license mismatch: {actual}")
-    if [info["width"],info["height"]]!=row["sourceDimensions"]:
+    if row.get("sourceDimensions") and [info["width"],info["height"]]!=row["sourceDimensions"]:
         raise ValueError("source dimensions changed")
+    artist=html.unescape(re.sub(r"<[^>]+>"," ",info.get("extmetadata",{}).get("Artist",{}).get("value",""))).strip()
+    artist=" ".join(artist.split())
+    if not artist:
+        raise ValueError("missing creator attribution")
+    row=dict(row,creator=row.get("creator") or artist,sourceCreatorStatement=artist,sourceDimensions=[info["width"],info["height"]],accessedOn=datetime.now(timezone.utc).date().isoformat())
     url=info["url"] if info["size"]<=collector.MAX_BYTES and info["width"]*info["height"]<=Image.MAX_IMAGE_PIXELS else info["thumburl"]
     raw=collector.fetch(url,collector.MAX_BYTES)
     with Image.open(io.BytesIO(raw)) as image:
@@ -58,13 +66,13 @@ def stage(row,topics):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--batch",choices=["01","02"],default="01")
+    parser.add_argument("--batch",choices=["01","02","03"],default="01")
     args=parser.parse_args()
     collector.self_test()
     topics={t["part"]:t for t in json.loads(PLAN.read_text())["topics"]}
     register=REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
     rows=json.loads(register.read_text())["candidates"]
-    expected={"01":[1,2,3],"02":[4,5,6,7]}[args.batch]
+    expected={"01":[1,2,3],"02":[4,5,6,7],"03":list(range(8,22))}[args.batch]
     if len(topics)!=21 or sorted(r["part"] for r in rows)!=expected:
         raise ValueError("unexpected topic batch scope")
     assert len({destination(r,topics) for r in rows})==len(expected)
