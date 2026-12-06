@@ -68,5 +68,15 @@ try{
   check(approved,/registry authorization requires explicit file publication authorization/);
   put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
   check(approved);
+  put(relative,{resourceId:id});
+  check({...base,publicationAuthorized:'false'},/publicationAuthorized must be boolean/);
+  check({...base,lessonIds:[lessonId,lessonId]},/duplicate lessonIds/);
+  check({...base,lessonIds:['wrong-001']},/invalid lesson ID/);
+  for(const registry of [{},{resources:{}},{resources:[]},{resources:[null]}]){
+    put('content/encyclopedia/downloads/registry.json',registry);
+    const result=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
+    assert.equal(result.status,1,result.stdout+result.stderr);
+    assert.match(result.stderr,/registry must contain a nonempty resources array|registry entries must be objects/);
+  }
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
