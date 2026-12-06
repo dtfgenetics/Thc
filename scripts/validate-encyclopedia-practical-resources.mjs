@@ -126,6 +126,16 @@ function walk(dir){
           if(link.path && link.path!==resource.path) errors.push(`${lesson.id}: ${link.resourceId} path differs from registry.`);
           if(!arr(resource.lessonIds).includes(lesson.id)) errors.push(`${lesson.id}: ${link.resourceId} does not list this lesson in registry lessonIds.`);
           if(link.status && link.status!==resource.status) errors.push(`${lesson.id}: ${link.resourceId} status differs from registry.`);
+          // The publisher renders a lesson's approved publicRoute directly.
+          // A lesson may not grant itself release authorization or substitute another URL.
+          if(link.publicRoute!==undefined){
+            if(resource.publicationAuthorized!==true || resource.status!=='approved' || link.status!=='approved'){
+              errors.push(`${lesson.id}: ${link.resourceId} publicRoute requires approved registry and lesson authorization.`);
+            }
+            if(typeof link.publicRoute!=='string' || link.publicRoute!==resource.publicRoute){
+              errors.push(`${lesson.id}: ${link.resourceId} publicRoute differs from registry.`);
+            }
+          }
         }
       }
     }

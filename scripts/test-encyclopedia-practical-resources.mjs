@@ -125,6 +125,14 @@ try{
   runFixture([{...base,status:undefined}],{id:lessonId,practicalResources:[{resourceId:id,path:relative}]},/resource status must be a nonempty string/);
   put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   runFixture([approved],{id:lessonId,practicalResources:[link]});
+  runFixture([approved],{id:lessonId,practicalResources:[{...link,publicRoute:'/learn/workbook/'}]});
+  runFixture([approved],{id:lessonId,practicalResources:[{...link,publicRoute:'https://example.invalid/'}]},/publicRoute differs from registry/);
+  runFixture([approved],{id:lessonId,practicalResources:[{...link,publicRoute:'/learn/another/'}]},/publicRoute differs from registry/);
+  runFixture([approved],{id:lessonId,practicalResources:[{...link,status:undefined,publicRoute:approved.publicRoute}]},/publicRoute requires approved registry and lesson authorization/);
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
+  runFixture([base],{id:lessonId,practicalResources:[{...link,status:'draft_for_review',publicRoute:'/learn/workbook/'}]},/publicRoute requires approved registry and lesson authorization/);
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]});
   // A reverse link must be present in the same canonical lesson scan, not a symlink.
   put('outside-lesson.json',{id:lessonId,practicalResources:[link]});
   fs.unlinkSync(path.join(root,lessonPath));
