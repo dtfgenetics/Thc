@@ -22,18 +22,23 @@ const candidateHash=item=>{
   return actual.exists&&actual.pngSignatureValid?actual.digest:null;
 };
 const preservedReviewInputByTask=new Map();
+const plannedFiles=new Map();
+const stage=(name,bytes)=>{if(plannedFiles.has(name))throw new Error('Duplicate review output '+name);plannedFiles.set(name,bytes);};
 for(const file of fs.readdirSync(outDir).filter(x=>/^(?:batch-\d{3,}|produced-review-\d{3,})\.json$/i.test(x))){
   const prior=JSON.parse(fs.readFileSync(path.join(outDir,file),'utf8'));
   for(const item of prior.items||[]){
     const reviewInput=item.reviewInput||{};
     const hasReviewerInput=Object.values(reviewInput).some(value=>value!==null&&value!=='');
-    if(hasReviewerInput) preservedReviewInputByTask.set(reviewKey(item),reviewInput);
+    if(hasReviewerInput){
+      const key=reviewKey(item);
+      if(preservedReviewInputByTask.has(key))throw new Error('Duplicate existing reviewer input '+key);
+      if(!preById.has(key))throw new Error('Existing reviewer input has no current task '+key+'; reconcile it before regeneration.');
+      preservedReviewInputByTask.set(key,reviewInput);
+    }
   }
 }
 
-for(const file of fs.readdirSync(outDir)) {
-  if(/^(?:batch-\d{3,}|produced-review-\d{3,})\.(?:json|md)$/i.test(file)) fs.unlinkSync(path.join(outDir,file));
-}
+const priorFiles=fs.readdirSync(outDir).filter(file=>/^(?:batch-\d{3,}|produced-review-\d{3,})\.(?:json|md)$/i.test(file));
 
 const batchFiles=fs.readdirSync(batchesDir).filter(x=>/^batch-\d{3,}\.json$/i.test(x)).sort();
 const index=[];
@@ -42,6 +47,7 @@ const covered=new Set();
 for(const file of batchFiles){
   const batch=JSON.parse(fs.readFileSync(path.join(batchesDir,file),'utf8'));
   const rows=(batch.items||[]).map(item=>{
+    if(covered.has(reviewKey(item)))throw new Error('Duplicate review task '+reviewKey(item));
     covered.add(reviewKey(item));
     const p=preById.get(reviewKey(item));
     if(!p) throw new Error('Missing preflight task '+reviewKey(item));
@@ -93,7 +99,7 @@ for(const file of batchFiles){
     items:rows
   };
   const num=String(batch.batchId).match(/(\d+)$/)?.[1]||'000';
-  fs.writeFileSync(path.join(outDir,`batch-${num}.json`),JSON.stringify(packet,null,2)+'\n');
+  stage(`batch-${num}.json`,JSON.stringify(packet,null,2)+'\n');
 
   const md=[
     `# ${batch.batchId} — Independent Visual Review Packet`,
@@ -127,7 +133,7 @@ for(const file of batchFiles){
       ''
     ])
   ].join('\n');
-  fs.writeFileSync(path.join(outDir,`batch-${num}.md`),md+'\n');
+  stage(`batch-${num}.md`,md+'\n');
   index.push({batchId:batch.batchId,json:`review/encyclopedia-visuals/batch-${num}.json`,markdown:`review/encyclopedia-visuals/batch-${num}.md`,itemCount:rows.length});
 }
 const producedRows=(pre.candidates||[]).filter(item=>item.candidateAssetPresent===true&&!covered.has(reviewKey(item))).map(item=>{
@@ -149,7 +155,7 @@ for(let start=0;start<producedRows.length;start+=reviewBatchSize){
   const num=String(Math.floor(start/reviewBatchSize)+1).padStart(3,'0');
   const packet={schemaVersion:'1.0.0',batchId:'ENC-VIS-PRODUCED-REVIEW-'+num,packetType:'existing-raster-independent-review-input',boundary:'These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.',decisionValues:['approved','changes_requested','rejected'],booleanReviewFields:['scienceAccuracy','labelingAccuracy','misconceptionSafety','accessibilityQuality','provenanceRights','responsiveLegibility'],items};
   const filename='produced-review-'+num;
-  fs.writeFileSync(path.join(outDir,filename+'.json'),JSON.stringify(packet,null,2)+'\n');
+  stage(filename+'.json',JSON.stringify(packet,null,2)+'\n');
   const md=['# Existing Raster Candidates — Independent Review Packet '+num,'','These assets are not publication-approved. Review each exact raster independently.','',...items.flatMap((row,i)=>[
     '## '+(i+1)+'. '+row.visualTaskId+' — '+row.title,'',
     '- Candidate: '+row.targetRepositoryPath,
@@ -163,10 +169,18 @@ for(let start=0;start<producedRows.length;start+=reviewBatchSize){
     '- Claim evidence records: '+row.evidence.claimEvidenceCount,
     '', 'Decision: approved / changes_requested / rejected','Reviewer ID:','Reviewer name:','Reviewed at (ISO 8601):','Review notes:',''
   ])].join('\n');
-  fs.writeFileSync(path.join(outDir,filename+'.md'),md+'\n');
+  stage(filename+'.md',md+'\n');
   index.push({batchId:packet.batchId,json:'review/encyclopedia-visuals/'+filename+'.json',markdown:'review/encyclopedia-visuals/'+filename+'.md',itemCount:items.length});
 }
 const total=index.reduce((n,x)=>n+x.itemCount,0);
 if(total!==(pre.candidates||[]).length)throw new Error('Review packet coverage differs from canonical preflight: '+total+' vs '+(pre.candidates||[]).length);
-fs.writeFileSync(path.join(outDir,'index.json'),JSON.stringify({schemaVersion:'1.0.0',batchCount:index.length,candidateCount:total,existingRasterReviewCount:producedRows.length,productionBriefReviewCount:total-producedRows.length,batches:index},null,2)+'\n');
+// Plan every packet before replacing existing reviewer records. A malformed
+// input or missing task must never erase previously recorded review evidence.
+const uniqueTasks=new Set([...covered,...producedRows.map(reviewKey)]);
+if(uniqueTasks.size!==total||uniqueTasks.size!==preById.size)throw new Error('Review packet identities do not match canonical preflight');
+for(const key of preservedReviewInputByTask.keys())if(!uniqueTasks.has(key))throw new Error('Reviewer input would be lost: '+key);
+stage('index.json',JSON.stringify({schemaVersion:'1.0.0',batchCount:index.length,candidateCount:total,existingRasterReviewCount:producedRows.length,productionBriefReviewCount:total-producedRows.length,batches:index},null,2)+'\n');
+for(const [name,bytes] of plannedFiles)fs.writeFileSync(path.join(outDir,name+'.tmp'),bytes);
+for(const name of plannedFiles.keys())fs.renameSync(path.join(outDir,name+'.tmp'),path.join(outDir,name));
+for(const name of priorFiles)if(!plannedFiles.has(name))fs.unlinkSync(path.join(outDir,name));
 console.log(`Built ${index.length} independent-review packets covering ${total} visual candidates/briefs, including ${producedRows.length} existing raster candidates; preserved reviewer input for ${preservedReviewInputByTask.size} visual task(s).`);
