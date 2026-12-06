@@ -110,3 +110,4 @@ if(process.exitCode) process.exit(process.exitCode);
 console.log('Project OS work queue fixture tests passed');
 await import('./test-project-os-queue-status.mjs');
 await import('./test-project-os-pr-observations.mjs');
+await import('./test-project-os-pr-overlap.mjs');

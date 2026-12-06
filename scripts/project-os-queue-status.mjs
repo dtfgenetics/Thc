@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {comparePRObservations} from './project-os-pr-observations.mjs';
+import {detectPROverlaps} from './project-os-pr-overlap.mjs';
 
 const ordered=(values)=>[...values].sort((a,b)=>a<b?-1:a>b?1:0);
 const normalize=value=>value.trim().replace(/\s+/g,' ').toLowerCase();
@@ -50,6 +51,7 @@ export function buildQueueReport(queue,snapshot){
  const report=summarizeQueue(queue);
  if(snapshot!==undefined){
   report.prObservations=comparePRObservations(queue,snapshot);
+  report.prOverlap=detectPROverlaps(queue,snapshot);
   report.observationScope='Caller-supplied snapshot; not independently fetched, authenticated or live verified.';
  }
  return report;
