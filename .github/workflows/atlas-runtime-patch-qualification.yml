@@ -6,6 +6,8 @@ on:
       - '.github/workflows/atlas-runtime-patch-qualification.yml'
       - 'scripts/package-atlas-runtime-patch.py'
       - 'scripts/test-atlas-runtime-patch.py'
+      - 'scripts/verify-atlas-runtime-readback.py'
+      - 'scripts/test-atlas-runtime-readback.py'
       - 'scripts/rehearse-atlas-runtime-transaction.py'
       - 'scripts/fixtures/atlas-runtime-transaction.php'
       - 'scripts/assemble-wordpress-suite-v2.py'
@@ -16,6 +18,11 @@ on:
         description: Exact THC commit to package for review, not publish
         required: true
         type: string
+      verify_live:
+        description: Compare the exact reviewed bytes with the public site (no writes)
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -29,6 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python scripts/test-atlas-runtime-patch.py
+      - run: python scripts/test-atlas-runtime-readback.py
       - name: Rehearse the four-file commit and rollback offline
         shell: bash
         run: |
@@ -53,7 +61,7 @@ jobs:
           git init -q "$tools"
           git -C "$tools" fetch --depth=1 --no-tags https://github.com/dtfgenetics/Tools.git "$tools_sha"
           test "$(git -C "$tools" rev-parse FETCH_HEAD)" = "$tools_sha"
-          python scripts/package-atlas-runtime-patch.py "$CANDIDATE_SHA" "$zip" --tools-repo "$tools" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/package-atlas-runtime-patch.py "$CANDIDATE_SHA" "$zip" --tools-repo "$tools" | tee "$RUNNER_TEMP/atlas-runtime-patch-receipt.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch'
         with:
@@ -61,3 +69,10 @@ jobs:
           path: ${{ runner.temp }}/atlas-runtime-patch.zip
           if-no-files-found: error
           retention-days: 14
+      - name: Read back the four files from dtfseeds.com
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_live
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["archiveSha256"])' "$RUNNER_TEMP/atlas-runtime-patch-receipt.json")"
+          python scripts/verify-atlas-runtime-readback.py "$RUNNER_TEMP/atlas-runtime-patch.zip" --archive-sha256 "$digest" | tee -a "$GITHUB_STEP_SUMMARY"
