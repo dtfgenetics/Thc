@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {buildProductionQueue} from './lib/encyclopedia-production-queue.mjs';
+const row=id=>({id,number:Number(id.slice(-3)),exists:true,individualCanonical:true,objective:true,approvedVisual:true,visualBriefReady:true,terms:3,coreScience:3,measurements:2,pairedMisconceptions:2,crossLinks:2,sources:2,complete:true});
+const a='THC-ENC-001',b='THC-ENC-002';
+const audit={lessons:[row(a),row(b)]};
+const substantive={lessons:[{id:a,issues:[],qualityCandidates:[]},{id:b,issues:['thin-core-science','thin-core-science'],qualityCandidates:['reused-core-science-passage','low-unique-instructional-depth','reused-core-science-passage']}]};
+const result=buildProductionQueue(audit,substantive);
+assert.equal(result.items[0].lessonId,b);
+assert.equal(result.items[0].priorityScore,100);
+assert.equal(result.items[0].gaps.length,3);
+assert.equal(result.summary.needsWork,1);
+assert.equal(result.summary.auditCriteriaMet,1);
+assert.throws(()=>buildProductionQueue(audit,{lessons:[{id:a}]}),/identities disagree/);
+assert.throws(()=>buildProductionQueue(audit,{lessons:[{id:a},{id:a}]}),/duplicate/);
+assert.throws(()=>buildProductionQueue(audit,{lessons:[{id:a},{id:'THC-ENC-003'}]}),/identities disagree/);
+assert.equal(buildProductionQueue(audit).summary.needsWork,0);
+console.log('9 remediation queue integration assertions passed');
