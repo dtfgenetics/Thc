@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T03:28:00Z",
+  "updatedAt": "2026-12-06T15:26:00Z",
   "items": [
     {
       "workItemId": "project-os.queue-contract-v1",
@@ -559,7 +559,7 @@
         "collisionRisk": 1,
         "score": 72
       },
-      "state": "review",
+      "state": "release",
       "dependencies": [
         "project-os.acceptance-manifests-v1"
       ],
@@ -596,9 +596,19 @@
       "lease": null,
       "tests": [
         {
-          "name": "exact-head CI",
-          "status": "running",
-          "evidence": "PR #2101"
+          "name": "Project OS Quality Gate",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853978"
+        },
+        {
+          "name": "Public Suite Build Qualification",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853737"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853700"
         }
       ],
       "deployment": {
@@ -606,15 +616,19 @@
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": "Exact-head CI is running.",
-      "lastAction": "Replayed release fingerprint/watchdog implementation on current main without queue collision.",
-      "nextAction": "Merge only after Project OS/build/deploy/security gates are green.",
+      "blocker": "Merged implementation and historical exact-head CI verified; current deployed fingerprint and watchdog behavior not independently verified.",
+      "lastAction": "PR #2101 merged as 3406d8e899f7aaf150f829c56dcf9cc95277a958; historical CI no longer running.",
+      "nextAction": "Release Gate: verify current deployment fingerprint and watchdog drift detection against the deployed bundle; reconcile acceptance criteria with exact evidence.",
       "evidence": [
-        "PR #2101"
+        "PR #2101",
+        "https://github.com/dtfgenetics/Thc/commit/3406d8e899f7aaf150f829c56dcf9cc95277a958",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853978",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853737",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853700"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:09:02Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T15:26:00Z",
         "completedAt": null
       }
     },
@@ -632,7 +646,7 @@
         "collisionRisk": 1,
         "score": 47
       },
-      "state": "review",
+      "state": "live_verification",
       "dependencies": [],
       "acceptanceCriteria": [
         {
@@ -654,32 +668,54 @@
           "evidence": null
         }
       ],
-      "branch": "work/games/pheno-hunter-core/20261006-r3",
-      "pullRequest": 2102,
-      "baseSha": "f7917aae3b6c1e58c472fd73fbd088c08e21a9ca",
-      "headSha": "91a48f8b0d010d368189c01c32f74937112b3f26",
+      "branch": "fix/pheno-hunter-mainline-20261009",
+      "pullRequest": 2362,
+      "baseSha": "0b1a915e1f748f900528b8beac0185da0bb22547",
+      "headSha": "588d724dfd46df60e07889de1f302bad23b8d7e8",
       "lease": null,
       "tests": [
         {
-          "name": "exact-head CI",
-          "status": "running",
-          "evidence": "PR #2102"
+          "name": "Pheno Hunter CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399674"
+        },
+        {
+          "name": "Game Portfolio Quality Gate",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399633"
+        },
+        {
+          "name": "Public Suite Build Qualification",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399671"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399672"
         }
       ],
       "deployment": {
-        "state": "not_deployed",
+        "state": "pending",
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": "Exact-head CI is queued.",
-      "lastAction": "Replayed project-contained Pheno Hunter core on latest main without stale shared registries.",
-      "nextAction": "Merge core only after exact-head gates pass; registry/release integration remains separate.",
+      "blocker": "Successor engine and runtime merged; current deployed identity and functional desktop/mobile play-through not established.",
+      "lastAction": "Closed unmerged #2102 replaced by merged #2357 (f25878e5119021bfda88e35633ae4f952188ce3f) and #2362 (6f3b6f7e27838a0efc7e9d09f84ab1d7e512c792).",
+      "nextAction": "Game engineering / independent QA: verify deployed fingerprint, controls, play-through, reset and mobile behavior before closing this existing package.",
       "evidence": [
-        "PR #2102"
+        "PR #2102",
+        "https://github.com/dtfgenetics/Thc/pull/2357",
+        "https://github.com/dtfgenetics/Thc/pull/2362",
+        "https://github.com/dtfgenetics/Thc/commit/6f3b6f7e27838a0efc7e9d09f84ab1d7e512c792",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399674",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399633",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399671",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399672"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:09:20Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T15:26:00Z",
         "completedAt": null
       }
     },
