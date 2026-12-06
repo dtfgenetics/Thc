@@ -37,7 +37,10 @@ def stage(row,chapters,roles,asset_root):
     artist=html.unescape(re.sub(r"<[^>]+>"," ",info.get("extmetadata",{}).get("Artist",{}).get("value","")))
     artist=" ".join(artist.split())
     if not artist:
-        raise ValueError("missing creator")
+        if not (row.get("creator") and row.get("creatorEvidence") and row.get("creatorEvidenceUrl")==row["sourcePage"] and row.get("sourceSha1")==info["sha1"]):
+            raise ValueError("missing creator")
+        artist=row["creator"]
+        row=dict(row,creatorMetadataFallback="Source-page credit bound to exact source SHA-1")
     row=dict(row,creator=artist,sourceCreatorStatement=artist,sourceDimensions=[info["width"],info["height"]],accessedOn=datetime.now(timezone.utc).date().isoformat())
     # Reuse tested download/encoding path, retaining its refusal to overwrite.
     original_root=collector.ROOT
@@ -52,9 +55,9 @@ def stage(row,chapters,roles,asset_root):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--batch",choices=["01","03"],default="01")
+    parser.add_argument("--batch",choices=["01","02","03"],default="01")
     args=parser.parse_args()
-    expected={"01":14,"03":6}[args.batch]
+    expected={"01":14,"02":6,"03":6}[args.batch]
     register=REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
     report_path=REPORT.with_name(REPORT.name.replace("batch-01","batch-"+args.batch))
     collector.self_test()
