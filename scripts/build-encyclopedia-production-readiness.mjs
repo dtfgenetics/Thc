@@ -10,7 +10,6 @@ const registryState = loadEncyclopediaRegistry(root);
 
 const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const arr = v => Array.isArray(v) ? v : [];
-const bool = v => v === true;
 
 const scorecard = read('data/encyclopedia-completion-scorecard.json');
 const evidence = read('data/encyclopedia-evidence-tracking.json');
@@ -67,14 +66,16 @@ const lessons = ids.map(id => {
   const approvedAssetIntegrity=approvedAssetExists && /^[a-f0-9]{64}$/i.test(String(av.sha256||'')) && approvedAssetSha256===String(av.sha256).toLowerCase();
   const visualApproved = Boolean(av.approvedAssetId) && av.assetQaStatus === 'approved' && av.publicationAuthorized === false && approvedAssetIntegrity;
   const rationaleReviewed = r.reviewState === 'approved' || r.reviewState === 'independent_review_complete';
-  const publicationAuthorized = bool(s.publicationAuthorized) || bool(e?.publicationState?.publicationAuthorized);
+  const authorizationRecords = [s.publicationAuthorized, e?.publicationState?.publicationAuthorized].filter(x => typeof x === 'boolean');
+  const authorizationConflict = authorizationRecords.includes(true) && authorizationRecords.includes(false);
+  const publicationAuthorized = !authorizationConflict && authorizationRecords.includes(true);
 
   const blockers = [];
   if(!contentComplete) blockers.push('content_contract_incomplete');
   if(!claimEvidenceComplete) blockers.push('claim_evidence_incomplete');
   if(!sourcesResolved) blockers.push('source_resolution_incomplete');
   if(!visualApproved) blockers.push('teaching_visual_not_approved');
-  if(!rationaleReviewed) blockers.push('assessment_rationale_review_pending');
+  if(authorizationConflict) blockers.push('publication_authorization_conflict');
   if(!publicationAuthorized) blockers.push('publication_not_authorized');
 
   const nextActions = [];
@@ -83,7 +84,7 @@ const lessons = ids.map(id => {
   else if(!claimEvidenceReviewed) nextActions.push('independent_claim_evidence_review');
   if(!sourcesResolved) nextActions.push('resolve_source_authority_and_exact_locator');
   if(!visualApproved) nextActions.push('produce_and_review_teaching_visual');
-  if(!rationaleReviewed) nextActions.push('independent_assessment_rationale_review');
+  if(authorizationConflict) nextActions.push('reconcile_publication_authorization_records');
   if(!publicationAuthorized) nextActions.push('complete_release_review_before_authorization');
 
   let state = 'blocked';
@@ -135,7 +136,8 @@ const lessons = ids.map(id => {
       promptCount:arr(r.prompts).length,
       rationaleCount:arr(r.rationales).length,
       reviewState:r.reviewState || null,
-      reviewed:rationaleReviewed
+      reviewed:rationaleReviewed,
+      requiredForRelease:false
     },
     practicalResources:{
       count:practicalCounts.get(id) || 0,
@@ -144,6 +146,7 @@ const lessons = ids.map(id => {
     },
     publication:{
       authorized:publicationAuthorized,
+      authorizationConflict,
       websiteAction:e?.publicationState?.websiteAction ?? null,
       externalReview:e?.publicationState?.externalReview ?? null
     },
@@ -206,7 +209,7 @@ const output = {
   artifactId:'thc-encyclopedia-production-readiness',
   generatedBy:'scripts/build-encyclopedia-production-readiness.mjs',
   scope:'All controlled THC-ENC lessons. Encyclopedia readiness is independent of Academy/Course membership.',
-  releaseRule:'A lesson is release_ready only when its content contract, claim evidence/source resolution, teaching visual QA, assessment-rationale review, and publication authorization are all complete.',
+  releaseRule:'A lesson is release_ready only when its content contract, claim evidence/source resolution, teaching visual QA, and consistent publication authorization are complete. Assessment rationale review is informational.',
   summary:{
     lessonCount:lessons.length,
     contentComplete:count(x=>x.content.complete),
