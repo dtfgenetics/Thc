@@ -98,6 +98,7 @@ jobs:
           node scripts/test-encyclopedia-readiness-integrity.mjs
           node scripts/test-encyclopedia-visual-review-candidates.mjs
           node scripts/test-encyclopedia-visual-review-binding.mjs
+          node scripts/test-encyclopedia-visual-review-projection.mjs
           node scripts/test-encyclopedia-learning-evidence.mjs
           node scripts/test-encyclopedia-crosslinks.mjs
           node scripts/test-encyclopedia-instructional-depth.mjs
@@ -152,6 +153,8 @@ jobs:
           node scripts/build-encyclopedia-visual-review-ledger.mjs
       - name: Build visual promotion manifest
         run: npm run build:encyclopedia-visual-promotion
+      - name: Build exact visual review work queue
+        run: node scripts/build-encyclopedia-visual-review-work-queue.mjs
       - name: Regression-test approved visual asset integrity
         run: node scripts/test-encyclopedia-approved-asset-integrity.mjs
       - name: Build exact approved visual asset ledger
@@ -246,6 +249,7 @@ jobs:
             data/encyclopedia-production-readiness.json
             data/encyclopedia-visual-machine-preflight.json
             data/encyclopedia-visual-promotion-manifest.json
+            data/encyclopedia-visual-review-work-queue.json
             data/encyclopedia-visual-approved-assets.json
             data/encyclopedia-approved-visual-repository-integrity.json
             data/encyclopedia-independent-review-manifest.json
