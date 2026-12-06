@@ -85,3 +85,32 @@ test('failure artifacts do not depend on the success report output', () => {
   assert.match(step, /BACKUP_ROOT.*pre-write-page-\*\.json/);
   assert.doesNotMatch(step, /steps\.publish\.outputs/);
 });
+
+test('write redirects are rejected before any replay and GET redirects remain supported', async () => {
+  const methods=[];
+  await fixture(async (_url, options) => {
+    methods.push([options.method,options.redirect]);
+    if(options.redirect==='error') throw new Error('redirect refused');
+    return Response.json({id:1});
+  }, async ({request}) => {
+    for(const method of ['POST','PATCH','PUT','DELETE']){
+      await assert.rejects(request('/pages/1',{method,body:{}}),/after 1 attempt.*redirect refused/);
+    }
+    assert.equal((await request('/pages/1')).data.id,1);
+  });
+  assert.deepEqual(methods,[['POST','error'],['PATCH','error'],['PUT','error'],['DELETE','error'],['GET','follow']]);
+});
+
+test('rendered-only edit values cannot be mistaken for an unchanged page', async () => {
+  for(const field of ['title','content','excerpt']){
+    const state=page(1,'same');
+    state[field]={rendered:state[field].raw};
+    await fixture(async (_url,options) => {
+      assert.equal(options.method,'GET');
+      return Response.json([state]);
+    }, async ({upsertPage},dir) => {
+      await assert.rejects(upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'same'}),new RegExp('Cannot snapshot raw '+field));
+      assert.deepEqual(await readdir(dir),[]);
+    });
+  }
+});

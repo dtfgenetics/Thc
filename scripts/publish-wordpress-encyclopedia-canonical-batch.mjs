@@ -165,7 +165,7 @@ async function request(endpoint,{method='GET',body}={}){
   for(let attempt=1;attempt<=maxAttempts;attempt++){
     let res;
     try{
-      res=await fetch(url,{method,headers:{Authorization:`Basic ${auth}`,'Content-Type':'application/json','Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60_000)});
+      res=await fetch(url,{method,redirect:canRetryRequest(method)?'follow':'error',headers:{Authorization:`Basic ${auth}`,'Content-Type':'application/json','Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60_000)});
     }catch(error){
       if(attempt===maxAttempts) throw new Error(`${method} ${endpoint} network failure after ${attempt} attempt(s): ${error?.message||error}`);
       const delay=retryDelayMs(attempt);
@@ -208,9 +208,13 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
   const payload={slug,title,status:'publish',parent,content,excerpt,comment_status:'closed'};
 
   if(existing){
-    const currentContent=String(existing.content?.raw??existing.content?.rendered??'');
-    const currentTitle=String(existing.title?.raw??existing.title?.rendered??'').replace(/<[^>]+>/g,'').trim();
-    const currentExcerpt=String(existing.excerpt?.raw??existing.excerpt?.rendered??'').replace(/<[^>]+>/g,'').trim();
+    // Rendered values are not authoritative for edit comparisons or rollback.
+    for(const field of ['title','content','excerpt']){
+      if(typeof existing[field]?.raw!=='string') throw new Error(`Cannot snapshot raw ${field} for WordPress page ${existing.id}.`);
+    }
+    const currentContent=existing.content.raw;
+    const currentTitle=String(existing.title.raw).replace(/<[^>]+>/g,'').trim();
+    const currentExcerpt=String(existing.excerpt.raw).replace(/<[^>]+>/g,'').trim();
     const desiredTitle=String(title).replace(/<[^>]+>/g,'').trim();
     const desiredExcerpt=String(excerpt).replace(/<[^>]+>/g,'').trim();
     const unchanged=
