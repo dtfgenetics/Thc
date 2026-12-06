@@ -150,7 +150,7 @@
     "verify:encyclopedia-worked-example-visuals": "node scripts/validate-encyclopedia-worked-example-visuals.mjs",
     "verify:encyclopedia-worked-example-visual-queue": "node scripts/validate-encyclopedia-worked-example-visual-queue.mjs",
     "verify:encyclopedia-worked-example-source-grounding": "node scripts/validate-encyclopedia-worked-example-source-grounding.mjs",
-    "audit:encyclopedia-substantive-quality": "node scripts/audit-encyclopedia-substantive-quality.mjs",
+    "audit:encyclopedia-substantive-quality": "node scripts/test-encyclopedia-instructional-depth.mjs && node scripts/audit-encyclopedia-substantive-quality.mjs",
     "audit:encyclopedia-consistency": "node scripts/audit-encyclopedia-consistency.mjs",
     "verify:encyclopedia-crosslinks": "node scripts/validate-encyclopedia-crosslinks.mjs",
     "verify:encyclopedia-answer-rationales": "node scripts/validate-encyclopedia-answer-rationales.mjs",
