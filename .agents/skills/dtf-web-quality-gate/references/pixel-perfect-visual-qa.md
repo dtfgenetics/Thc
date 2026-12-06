@@ -37,4 +37,4 @@ Baselines are test evidence, not decoration. Never update a baseline automatical
 When the same visual defect appears across multiple pages, fix the shared token/component/layout primitive and recheck affected consumers rather than patching every route separately.
 
 ## Routine-tool policy
-Routine QA uses deterministic source/build checks, route/asset validation, approved screenshot/reference inspection, image-diff tools when available, and Lighthouse. Do not add Playwright or another browser automation dependency as a normal completion gate.
+Routine QA uses deterministic source/build checks, route/asset validation, approved screenshot/reference inspection, and image-diff tools when available. Do not add Playwright or another browser automation dependency as a normal completion gate.

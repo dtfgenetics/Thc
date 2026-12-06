@@ -29,68 +29,68 @@ test('accepts a valid same-origin Lighthouse document',()=>{
   assert.deepEqual(report.findings,[]);
 });
 
-test('rejects off-origin Lighthouse redirect even with perfect scores',()=>{
+test('reports and excludes off-origin Lighthouse redirect even with perfect scores',()=>{
   const {run,report}=evaluate({finalUrl:'https://other.example/',categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='unexpected-origin'));
 });
 
-test('rejects Lighthouse runtime errors even with perfect scores',()=>{
+test('reports and excludes Lighthouse runtime errors even with perfect scores',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',runtimeError:{code:'ERRORED_DOCUMENT_REQUEST'},categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='runtime-error'));
 });
 
-test('rejects missing document URL',()=>{
+test('reports and excludes missing document URL',()=>{
   const {run,report}=evaluate({categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'));
 });
 
-test('rejects navigation failure warning even with numeric scores',()=>{
+test('reports and excludes navigation failure warning even with numeric scores',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',runWarnings:['ERRORED_DOCUMENT_REQUEST'],categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='navigation-warning'));
 });
 
-test('rejects same-origin looking URL on an untrusted host',()=>{
+test('reports and excludes same-origin looking URL on an untrusted host',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com.attacker.example/',categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='unexpected-origin'));
 });
 
-test('rejects HTTP 403 browser document even with perfect category scores',()=>{
+test('reports and excludes HTTP 403 browser document even with perfect category scores',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',responseCode:403,categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='http-error'));
 });
 
-test('rejects HTTP 500 browser document even with perfect category scores',()=>{
+test('reports and excludes HTTP 500 browser document even with perfect category scores',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',responseCode:500,categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.type==='invalid-document'&&x.reason==='http-error'));
 });
 
-test('fails enforced quality gate when no valid Lighthouse documents remain',()=>{
+test('reports no valid Lighthouse documents without blocking release',()=>{
   const {run,report}=evaluate({finalUrl:'https://other.example/',categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.equal(report.measuredRoutes,0);
   assert.ok(report.findings.some(x=>x.type==='no-valid-lighthouse-measurements'));
 });
 
-test('rejects a requested URL without a final document',()=>{
+test('reports and excludes a requested URL without a final document',()=>{
   const {run,report}=evaluate({requestedUrl:'https://dtfseeds.com/',categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.equal(report.measuredRoutes,0);
 });
-test('rejects off-origin final displayed document',()=>{
+test('reports and excludes off-origin final displayed document',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',finalDisplayedUrl:'https://other.example/',categories:scores});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.reason==='unexpected-origin'));
 });
-test('rejects HTTP error in final document network record',()=>{
+test('reports and excludes HTTP error in final document network record',()=>{
   const {run,report}=evaluate({finalUrl:'https://dtfseeds.com/',categories:scores,audits:{'network-requests':{details:{items:[{url:'https://dtfseeds.com/',resourceType:'Document',statusCode:403}]}}}});
-  assert.equal(run.status,1);
+  assert.equal(run.status,0,run.stderr);
   assert.ok(report.findings.some(x=>x.reason==='http-error'));
 });
 test('does not mistake a failed image for a failed main document',()=>{

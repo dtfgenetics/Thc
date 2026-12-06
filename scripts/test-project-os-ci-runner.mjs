@@ -25,3 +25,5 @@ const observerPlan=JSON.parse(observer.stdout);
 assert.ok(observerPlan.nodeChecks.some(args=>args.includes('scripts/project-context.test.mjs')));
 assert.ok(observerPlan.narrowChecks.includes('verify:project-os-core'));
 assert.deepEqual(observerPlan.broadChecks,[]);
+
+await import('./test-project-os-ci-execution.mjs');

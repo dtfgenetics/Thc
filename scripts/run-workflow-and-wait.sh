@@ -100,9 +100,62 @@ elif [[ -z "$run_id" ]]; then
   fi
 fi
 
+# Retry observations of an already-created run, never workflow dispatch or writes.
+# GitHub can return a run URL before run view/watch can read that run.
+read_run_metadata() {
+  local id="$1" metadata error_file status
+  error_file="$(mktemp)"
+  for attempt in $(seq 1 6); do
+    if metadata="$(gh run view "$id" --json status,conclusion,jobs 2>"$error_file")"; then
+      rm -f "$error_file"
+      if ! jq -e '(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "pending" or .status == "requested" or .status == "completed") and (.jobs | type == "array")' >/dev/null <<<"$metadata"; then
+        echo "Invalid observation for child run $id; refusing to infer completion." >&2
+        return 2
+      fi
+      printf '%s\n' "$metadata"
+      return 0
+    else
+      status=$?
+    fi
+    # A fresh known run may briefly be 404. Access/policy failures fail immediately.
+    if ! grep -Eqi 'HTTP (404|429|5[0-9]{2})|connection (reset|refused)|[Tt]imed? out|timeout|TLS handshake|unexpected EOF' "$error_file" || [[ "$attempt" -eq 6 ]]; then
+      cat "$error_file" >&2
+      rm -f "$error_file"
+      echo "Could not observe child run $id; no workflow was redispatched." >&2
+      return "$status"
+    fi
+    echo "Child run $id observation unavailable (attempt $attempt/6); retrying the same run." >&2
+    sleep 2
+  done
+}
+
+run_meta=""
+watch_child_run() {
+  local status
+  run_meta=""
+  for observation_attempt in $(seq 1 3); do
+    if gh run watch "$run_id" --exit-status; then
+      return 0
+    else
+      status=$?
+    fi
+    if ! run_meta="$(read_run_metadata "$run_id")"; then
+      return 2
+    fi
+    if [[ "$(jq -r '.status' <<<"$run_meta")" == "completed" ]]; then
+      [[ "$(jq -r '.conclusion // empty' <<<"$run_meta")" == "success" ]] && return 0
+      return "$status"
+    fi
+    echo "Child run $run_id is not completed; retrying its watcher ($observation_attempt/3), without dispatch." >&2
+    sleep 2
+  done
+  echo "Child run $run_id remains incomplete after bounded observation recovery." >&2
+  return 2
+}
+
 echo "Child workflow run: $run_id"
 set +e
-gh run watch "$run_id" --exit-status
+watch_child_run
 watch_status=$?
 set -e
 
@@ -116,7 +169,10 @@ fi
 # exists, return a dedicated retryable status so the owning gateway can enqueue
 # an exact-source recovery instead of either masking the loss or treating it as
 # an application failure.
-run_meta="$(gh run view "$run_id" --json conclusion,jobs)"
+if [[ -z "$run_meta" || "$(jq -r '.status' <<<"$run_meta")" != "completed" ]]; then
+  echo "No completed child-run observation; publication status remains unknown." >&2
+  exit 2
+fi
 run_conclusion="$(jq -r '.conclusion // empty' <<<"$run_meta")"
 run_job_count="$(jq '.jobs | length' <<<"$run_meta")"
 if [[ "$run_conclusion" == "cancelled" && "$run_job_count" -eq 0 ]]; then
@@ -133,14 +189,17 @@ if [[ "$run_conclusion" == "cancelled" && "$run_job_count" -eq 0 ]]; then
     echo "Child run $run_id was cancelled before jobs started; following superseding same-source run $superseding_id."
     run_id="$superseding_id"
     set +e
-    gh run watch "$run_id" --exit-status
+    watch_child_run
     watch_status=$?
     set -e
     if [[ "$watch_status" -eq 0 ]]; then
       echo "$run_id"
       exit 0
     fi
-    run_meta="$(gh run view "$run_id" --json conclusion,jobs)"
+    if [[ -z "$run_meta" || "$(jq -r '.status' <<<"$run_meta")" != "completed" ]]; then
+      echo "Replacement child-run completion is unknown; refusing to infer success." >&2
+      exit 2
+    fi
     run_conclusion="$(jq -r '.conclusion // empty' <<<"$run_meta")"
     run_job_count="$(jq '.jobs | length' <<<"$run_meta")"
   fi
@@ -153,7 +212,7 @@ fi
 
 # Reporting/ledger outages must never veto a successful publication. Any other
 # failed, cancelled, timed-out, stale, or startup-failed step is authoritative.
-details="$(gh run view "$run_id" --json jobs)"
+details="$run_meta"
 critical_failures="$(jq '[
   .jobs[].steps[]?
   | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out" or .conclusion == "action_required" or .conclusion == "startup_failure" or .conclusion == "stale")

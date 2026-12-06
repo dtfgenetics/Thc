@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Build a review-only five-file Atlas patch from an exact, canonical-mirrored commit."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import zipfile
+
+MIRROR_ROOT = "site/public-route-patch/"
+TOOLS_PIN = MIRROR_ROOT + "assets/release-source-revisions/tools.txt"
+V4_RENDERER = "atlas/atlas-3d-v4.js"
+ATLAS_SCRIPTS = (
+    "atlas/atlas-3d-bootstrap.js",
+    "atlas/atlas-3d.js",
+    "atlas/atlas-anatomy-index-v1.js",
+    V4_RENDERER,
+)
+SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, SVG)
+SHA = re.compile(r"[0-9a-f]{40}")
+MAX_PAYLOAD_FILE = 512 * 1024
+MANIFEST = ".dtf-atlas-patch.json"
+
+
+def git(repo: Path, *args: str) -> bytes:
+    return subprocess.check_output(["git", "-C", str(repo), *args])
+
+
+def exact_commit(repo: Path, revision: str) -> str:
+    if not SHA.fullmatch(revision):
+        raise ValueError("expected a full lowercase Git commit SHA")
+    if git(repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip() != revision:
+        raise ValueError("resolved commit identity mismatch")
+    return revision
+
+
+def tracked_file(repo: Path, revision: str, path: str) -> bytes:
+    records = git(repo, "ls-tree", "-z", revision, "--", path).split(b"\0")
+    if len(records) != 2 or not records[0]:
+        raise ValueError(f"expected exactly one tracked file: {path}")
+    entry, name = records[0].split(b"\t", 1)
+    mode, kind, blob = entry.split()
+    if name.decode() != path or mode != b"100644" or kind != b"blob":
+        raise ValueError(f"not a regular tracked file: {path}")
+    size = int(git(repo, "cat-file", "-s", blob.decode()))
+    if not 0 < size <= MAX_PAYLOAD_FILE:
+        raise ValueError(f"invalid file size: {path}")
+    return git(repo, "cat-file", "blob", blob.decode())
+
+
+def tools_pin(thc: Path, revision: str) -> str:
+    lines = tracked_file(thc, revision, TOOLS_PIN).decode().splitlines()
+    repos = [line.removeprefix("repository=") for line in lines if line.startswith("repository=")]
+    commits = [line.removeprefix("commit=") for line in lines if line.startswith("commit=")]
+    if repos != ["dtfgenetics/Tools"] or len(commits) != 1 or not SHA.fullmatch(commits[0]):
+        raise ValueError("invalid canonical Tools mirror pin")
+    return commits[0]
+
+
+def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, bytes]]:
+    revision = exact_commit(thc, revision)
+    canonical = exact_commit(tools, tools_pin(thc, revision))
+    payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
+    for path in ATLAS_SCRIPTS:
+        if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
+            raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
+    if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
+        raise ValueError("candidate does not contain the repaired text inspector")
+    v4 = payload[V4_RENDERER]
+    if not all(marker in v4 for marker in (b"contextLost", b"webglcontextrestored", b"controls.minDistance")):
+        raise ValueError("candidate does not contain the V4 graphics recovery and bounded zoom")
+    if not re.search(rb"<svg(?:\s|>)", payload[SVG][:1024]):
+        raise ValueError("chlorosis illustration is not SVG")
+    manifest = {
+        "schemaVersion": 1,
+        "purpose": "dtfseeds-atlas-runtime-patch-review",
+        "sourceRevision": revision,
+        "canonicalToolsRevision": canonical,
+        "files": {
+            path: {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            for path, data in sorted(payload.items())
+        },
+    }
+    return manifest, payload
+
+
+def write_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
+    if set(payload) != set(PAYLOAD_PATHS):
+        raise ValueError("Atlas patch has unexpected payload paths")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # Temporary output avoids leaving a partial archive if packaging fails.
+    with tempfile.NamedTemporaryFile(dir=out.parent, delete=False) as f:
+        temp = Path(f.name)
+    try:
+        with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_STORED) as archive:
+            for path in sorted(payload):
+                archive.writestr(zipfile.ZipInfo(path), payload[path])
+            archive.writestr(zipfile.ZipInfo(MANIFEST), json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+        temp.replace(out)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
+    with zipfile.ZipFile(out) as archive:
+        if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
+            raise ValueError("Atlas archive paths do not exactly match the five allowed files")
+        if archive.getinfo(MANIFEST).file_size > 16 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
+            raise ValueError("Atlas archive provenance or checksums do not match")
+        for path, expected in payload.items():
+            if archive.getinfo(path).file_size != len(expected) or archive.read(path) != expected:
+                raise ValueError(f"Atlas archive contents differ: {path}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("revision")
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--tools-repo", type=Path)
+    parser.add_argument("--print-tools-pin", action="store_true")
+    parser.add_argument("--verify-only", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.print_tools_pin:
+            print(tools_pin(args.repo, exact_commit(args.repo, args.revision)))
+            return
+        if not args.tools_repo:
+            parser.error("--tools-repo is required to verify the canonical scripts")
+        manifest, payload = prepare(args.repo, args.revision, args.tools_repo)
+        if not args.verify_only:
+            write_archive(args.archive, manifest, payload)
+        verify_archive(args.archive, manifest, payload)
+        with args.archive.open("rb") as f:
+            archive_sha = hashlib.file_digest(f, "sha256").hexdigest()
+        print(json.dumps({"archiveBytes": args.archive.stat().st_size, "archiveSha256": archive_sha, **manifest}, sort_keys=True))
+    except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
+        raise SystemExit(str(error)) from None
+
+
+if __name__ == "__main__":
+    main()

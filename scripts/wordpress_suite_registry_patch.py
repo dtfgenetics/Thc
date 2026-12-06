@@ -32,6 +32,7 @@ OVERLAY_PREFIX = "dtf-content-overlay/"
 ATLAS_TARGETS = ("atlas", "assets/images/atlas")
 ATLAS_PREFIXES = ("atlas/", "assets/images/atlas/")
 SHARED_EXACT_FILES = (
+    "assets/education/infographics/chlorosis-pattern-check.svg",
     "assets/.htaccess",
     "assets/project-os-release-fingerprint.json",
     "assets/thc-measurement-journal-v1.js",

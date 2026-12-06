@@ -4,7 +4,9 @@
   "defaultChecks": [
     "verify:project-os-queue"
   ],
-  "workspaceInstallChecks": ["verify:growlens"],
+  "workspaceInstallChecks": [
+    "verify:growlens"
+  ],
   "domains": [
     {
       "id": "portfolio-continuity",
@@ -42,7 +44,9 @@
         "docs/GITHUB_WORKER_ORCHESTRATOR.md",
         "scripts/install-orchestrator-worker.ps1",
         "scripts/orchestrator/labels.mjs",
-        "scripts/orchestrator-labels.test.mjs"
+        "scripts/orchestrator-labels.test.mjs",
+        "scripts/orchestrator/setup-recovery.mjs",
+        "scripts/orchestrator-setup-recovery.test.mjs"
       ],
       "checks": [
         "verify:project-os-core"
@@ -58,7 +62,8 @@
           "scripts/publish-orchestrator-candidate.test.mjs",
           "scripts/run-ready-orchestrator-job.test.mjs",
           "scripts/orchestrator-claim-scope.test.mjs",
-          "scripts/orchestrator-github-issues.test.mjs"
+          "scripts/orchestrator-github-issues.test.mjs",
+          "scripts/orchestrator-setup-recovery.test.mjs"
         ],
         [
           "scripts/test-worker-orchestrator.mjs"
@@ -70,12 +75,6 @@
       "id": "project-os",
       "paths": [
         "data/project-os/",
-        "scripts/project-os-",
-        "scripts/validate-project-os-",
-        "scripts/test-project-os-",
-        "scripts/build-project-os-",
-        "scripts/reconcile-project-os-",
-        "scripts/verify-project-os-",
         "package.json",
         "package-lock.json",
         "scripts/plan-project-os-ci.mjs",
@@ -92,6 +91,14 @@
       ],
       "broadChecks": [
         "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/project-os-",
+        "scripts/validate-project-os-",
+        "scripts/test-project-os-",
+        "scripts/build-project-os-",
+        "scripts/reconcile-project-os-",
+        "scripts/verify-project-os-"
       ]
     },
     {
@@ -171,9 +178,7 @@
     {
       "id": "growlens",
       "paths": [
-        "apps/growlens-web/",
-        "scripts/growlens-",
-        "scripts/validate-growlens-"
+        "apps/growlens-web/"
       ],
       "checks": [
         "validate:growlens-release-contract",
@@ -181,6 +186,10 @@
       ],
       "broadChecks": [
         "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/growlens-",
+        "scripts/validate-growlens-"
       ]
     },
     {
@@ -188,8 +197,6 @@
       "paths": [
         "site/deployment/",
         ".github/workflows/",
-        "scripts/package-public-suite-",
-        "scripts/assemble-wordpress-suite-",
         "scripts/public_suite_resource_ownership.py"
       ],
       "checks": [
@@ -202,14 +209,17 @@
       "excludePaths": [
         ".github/workflows/portfolio-continuity.yml",
         ".github/workflows/parallel-project-safety.yml"
+      ],
+      "pathPrefixes": [
+        "scripts/package-public-suite-",
+        "scripts/assemble-wordpress-suite-"
       ]
     },
     {
       "id": "shared-ui",
       "paths": [
         "site/design-system/",
-        "site/wordpress/assets/",
-        "scripts/lib/sitewide-"
+        "site/wordpress/assets/"
       ],
       "checks": [
         "verify:shared-ui-standard",
@@ -217,6 +227,9 @@
       ],
       "broadChecks": [
         "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/lib/sitewide-"
       ]
     }
   ],

@@ -1,0 +1,121 @@
+"""Regression fixtures for the exact Atlas release candidate package."""
+import importlib.util
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+import warnings
+import zipfile
+
+spec = importlib.util.spec_from_file_location("pack", Path(__file__).with_name("package-atlas-runtime-patch.py"))
+pack = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pack)
+
+
+class AtlasPatchTest(unittest.TestCase):
+    def git(self, repo, *args):
+        return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.PIPE).decode().strip()
+
+    def put(self, repo, path, data):
+        file = repo / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(data)
+        return file
+
+    def commit(self, repo):
+        self.git(repo, "add", "-A")
+        self.git(repo, "commit", "-m", "fixture")
+        return self.git(repo, "rev-parse", "HEAD")
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.thc, self.tools = [self.root / name for name in ("thc", "tools")]
+        for repo in (self.thc, self.tools):
+            repo.mkdir()
+            self.git(repo, "init", "-b", "main")
+            self.git(repo, "config", "user.name", "Atlas CI")
+            self.git(repo, "config", "user.email", "ci@example.invalid")
+            for path in pack.ATLAS_SCRIPTS:
+                self.put(repo, pack.MIRROR_ROOT + path,
+                         "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
+                         else "contextLost webglcontextrestored controls.minDistance\n")
+        pin = self.commit(self.tools)
+        self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
+        self.put(self.thc, pack.MIRROR_ROOT + pack.SVG, '<svg xmlns="http://www.w3.org/2000/svg"/>')
+        self.put(self.thc, pack.MIRROR_ROOT + "giveaway/index.html", "unrelated app")
+        self.put(self.thc, pack.MIRROR_ROOT + "atlas/lesson/index.html", "untouched lesson")
+        self.rev = self.commit(self.thc)
+        self.archive = self.root / "atlas.zip"
+
+    def prepare(self, rev=None):
+        return pack.prepare(self.thc, rev or self.rev, self.tools)
+
+    def test_exact_bytes_reproducible_after_main_and_worktree_advance(self):
+        self.put(self.tools, pack.MIRROR_ROOT + pack.ATLAS_SCRIPTS[0], "unqualified main")
+        self.commit(self.tools)
+        self.put(self.thc, pack.MIRROR_ROOT + pack.ATLAS_SCRIPTS[0], "uncommitted edit")
+        manifest, payload = self.prepare()
+        self.assertTrue(payload[pack.ATLAS_SCRIPTS[0]].startswith(b"const bindTextInspector"))
+        self.assertEqual(set(payload), set(pack.PAYLOAD_PATHS))
+        self.assertEqual(manifest["sourceRevision"], self.rev)
+        pack.write_archive(self.archive, manifest, payload)
+        second = self.root / "second.zip"
+        pack.write_archive(second, manifest, payload)
+        self.assertEqual(self.archive.read_bytes(), second.read_bytes())
+        pack.verify_archive(self.archive, manifest, payload)
+
+    def test_unreviewed_mirror_drift_is_rejected(self):
+        self.put(self.thc, pack.MIRROR_ROOT + pack.ATLAS_SCRIPTS[0], "different mirror")
+        with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):
+            self.prepare(self.commit(self.thc))
+
+    def test_byte_identical_old_runtime_is_not_a_repair(self):
+        path = pack.MIRROR_ROOT + pack.ATLAS_SCRIPTS[0]
+        for repo in (self.tools, self.thc):
+            self.put(repo, path, "const oldControls = true;")
+        pin = self.commit(self.tools)
+        self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
+        with self.assertRaisesRegex(ValueError, "does not contain the repaired text inspector"):
+            self.prepare(self.commit(self.thc))
+
+    def test_old_v4_renderer_cannot_ship_with_the_repaired_bootstrap(self):
+        for repo in (self.tools, self.thc):
+            self.put(repo, pack.MIRROR_ROOT + pack.V4_RENDERER, "webglcontextrestored")
+        pin = self.commit(self.tools)
+        self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
+        with self.assertRaisesRegex(ValueError, "V4 graphics recovery"):
+            self.prepare(self.commit(self.thc))
+
+    def test_moving_branch_symlink_and_non_svg_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "full lowercase"):
+            self.prepare("main")
+        svg = self.put(self.thc, pack.MIRROR_ROOT + pack.SVG, "not an illustration")
+        with self.assertRaisesRegex(ValueError, "not SVG"):
+            self.prepare(self.commit(self.thc))
+        svg.unlink()
+        svg.symlink_to("elsewhere.svg")
+        with self.assertRaisesRegex(ValueError, "not a regular tracked file"):
+            self.prepare(self.commit(self.thc))
+
+    def test_payload_change_duplicate_and_unrelated_paths_are_rejected(self):
+        manifest, payload = self.prepare()
+        for path in ("../escape.js", "giveaway/index.html", pack.PAYLOAD_PATHS[0]):
+            with self.subTest(path=path):
+                pack.write_archive(self.archive, manifest, payload)
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", UserWarning)
+                    with zipfile.ZipFile(self.archive, "a") as zf:
+                        zf.writestr(path, "unexpected payload")
+                with self.assertRaisesRegex(ValueError, "exactly match"):
+                    pack.verify_archive(self.archive, manifest, payload)
+        tampered = dict(payload)
+        tampered[pack.SVG] = b"x" * len(payload[pack.SVG])
+        pack.write_archive(self.archive, manifest, tampered)
+        with self.assertRaisesRegex(ValueError, "contents differ"):
+            pack.verify_archive(self.archive, manifest, payload)
+
+
+if __name__ == "__main__":
+    unittest.main()

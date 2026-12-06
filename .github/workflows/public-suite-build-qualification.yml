@@ -8,12 +8,14 @@ on:
       - games/**
       - site/public-route-patch/**
       - site/deployment/public-apps.json
+      - site/deployment/dtf420-static-overlay-source.json
+      - scripts/stage-dtf420-static-overlay.py
+      - scripts/package-public-suite-wordpress.py
       - data/public-navigation.json
       - .github/workflows/build-dtfseeds-public-suite.yml
       - .github/workflows/public-suite-build-qualification.yml
-      - lighthouserc.cjs
-      - scripts/summarize-candidate-lighthouse.mjs
-      - scripts/test/candidate-lighthouse-summary.test.mjs
+      - scripts/qualify-public-suite-build.py
+      - scripts/test-qualify-public-suite-build.py
 
 permissions:
   actions: write
@@ -29,52 +31,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
-      GH_TOKEN: ${{ github.token }}
       HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+      EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      - name: Restrict branch dispatch to this repository
+        shell: bash
+        run: |
+          if [[ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" ]]; then
+            echo 'Public Suite dispatch cannot qualify an external fork branch.' >&2
+            exit 1
+          fi
       - name: Checkout branch qualification source
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Test candidate Lighthouse diagnostics
-        run: node --test scripts/test/candidate-lighthouse-summary.test.mjs
+      - name: Test exact-build observation without dispatching
+        run: python3 scripts/test-qualify-public-suite-build.py
 
-      - name: Dispatch branch build and require success
+      - name: Reuse or observe the exact branch build
         id: build
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$HEAD_REF"
-          run_url="$(gh workflow run build-dtfseeds-public-suite.yml \
-            --repo "$GITHUB_REPOSITORY" \
-            --ref "$HEAD_REF")"
-          run_id="${run_url##*/}"
-          [[ "$run_id" =~ ^[0-9]+$ ]] || {
-            echo "Could not parse public-suite build run from: $run_url" >&2
-            exit 1
-          }
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          echo "Dispatched branch public-suite build: $run_url"
-          # A just-dispatched run can return 404 briefly while GitHub indexes it.
-          # Only wait for API visibility; never turn a real build failure green.
-          visible=0
-          for attempt in {1..20}; do
-            if gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json status >/dev/null 2>&1 && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=1" >/dev/null 2>&1; then
-              visible=1
-              break
-            fi
-            echo "Build run $run_id is not queryable yet (attempt $attempt/20)."
-            sleep 3
-          done
-          if [ "$visible" -ne 1 ]; then
-            echo "::error::Dispatched public-suite build $run_id never became queryable."
-            exit 1
-          fi
-          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/qualify-public-suite-build.py
 
       - name: Download qualified branch artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -82,6 +67,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/suite-download"
           gh run download "${{ steps.build.outputs.run_id }}" \
             --repo "$GITHUB_REPOSITORY" \
+            --name "dtfseeds-public-suite-$EXPECTED_HEAD_SHA" \
             --dir "$RUNNER_TEMP/suite-download"
           build_json="$(find "$RUNNER_TEMP/suite-download" -type f -name dtf-build.json -print -quit)"
           test -n "$build_json"
@@ -341,41 +327,6 @@ jobs:
           if size > limit:
               raise SystemExit(f'Production archive {size} bytes exceeds protected 64 MiB limit {limit}')
           PY
-
-      - name: Measure candidate VPD Lighthouse quality
-        shell: bash
-        env:
-          CHROME_PATH: ${{ steps.candidate-chrome.outputs.chrome-path }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/candidate-lhci" --no-save --package-lock=false @lhci/cli@0.15.1
-          python -m http.server 8765 --bind 127.0.0.1 --directory "$SUITE_ROOT" >"$RUNNER_TEMP/candidate-lh-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:8765/vpd-chart/ >/dev/null; then break; fi
-            sleep 1
-          done
-          curl --fail --silent http://127.0.0.1:8765/vpd-chart/ >/dev/null
-          export WEB_QA_BASE_URL=http://127.0.0.1:8765/vpd-chart/
-          export WEB_QA_ROUTE_FILE="$RUNNER_TEMP/candidate-lh-routes.json"
-          export WEB_QA_ARTIFACT_DIR="$RUNNER_TEMP/candidate-lighthouse"
-          export WEB_QA_ENFORCE=1
-          printf '{"routes":["%s"]}\n' "$WEB_QA_BASE_URL" > "$WEB_QA_ROUTE_FILE"
-          # Temporary owner-authorized advisory mode; package and browser checks remain mandatory.
-          "$RUNNER_TEMP/candidate-lhci/node_modules/.bin/lhci" autorun --config=lighthouserc.cjs || echo "::warning::Candidate Lighthouse measurement failed; advisory during tool completion"
-
-      - name: Summarize candidate Lighthouse measurements
-        if: always()
-        run: node scripts/summarize-candidate-lighthouse.mjs "$RUNNER_TEMP/candidate-lighthouse"
-
-      - name: Preserve candidate Lighthouse evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: candidate-vpd-lighthouse
-          path: ${{ runner.temp }}/candidate-lighthouse
-          if-no-files-found: warn
 
       - name: Report production package qualification
         if: success()

@@ -3,7 +3,7 @@
 
 The package intentionally excludes the WordPress-owned root and direct /learn/ routes so a
 static suite deployment cannot recreate the shadowing incident fixed on 2026-08-21.
-Dtf420 child routes are built from its current main branch, verified against a reviewed
+Dtf420 child routes are built from a pinned source revision, verified against a reviewed
 cross-repository ownership contract, and staged below /dtf-content-overlay/ for a later
 atomic promotion step. The transactional publisher therefore never receives direct
 ownership of /learn/, /community/, /games/, or the site root.
@@ -223,6 +223,7 @@ allowed = [
     "breeder-pedigree",
     "applied-learning",
     "assets/images/atlas",
+    "assets/education/infographics/chlorosis-pattern-check.svg",
     "assets/.htaccess",
     "assets/project-os-release-fingerprint.json",
     "assets/thc-measurement-journal-v1.js",
@@ -425,6 +426,7 @@ required = [
     "atlas/root-system/rhizosphere/index.html",
     "atlas/downloads/index.html",
     "assets/images/atlas/root-system/rhizosphere-microbe-interaction.svg",
+    "assets/education/infographics/chlorosis-pattern-check.svg",
     "assets/.htaccess",
     "assets/project-os-release-fingerprint.json",
     "assets/thc-measurement-journal-v1.js",

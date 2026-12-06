@@ -1248,7 +1248,7 @@ Preferred deterministic checks:
 - syntax checks
 - build checks
 - deterministic browser-runtime contract checks where possible without Playwright
-- Lighthouse for public page quality/performance
+- Optional performance diagnostics; no Lighthouse release requirement
 - direct live HTTP verification
 
 ## Required Contract Tests

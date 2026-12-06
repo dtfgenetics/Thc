@@ -13,7 +13,7 @@ Generated from canonical repository state on 2026-10-07 UTC.
 | GrowLens | **Integration verification** | PR #2090 merged the measured-context canonical observation producer to main; the public `/growlens/` route is reachable with the cultivation journal/measurement workflow. Exact deployed-fingerprint and registered live-behavior verification remain the closure gate. |
 | Release observability | **Merged** | #1911 adds release ledger, hashes, and artifact attestations |
 | Security | **Enabled** | CodeQL security-extended across canonical repos; Python coverage added to Thc and Academy |
-| Web quality | **Merged** | #1912 adds measured Lighthouse/accessibility regression gates |
+| Web quality | **Policy updated** | Historical #1912 measurement baseline retained; Lighthouse release enforcement retired by owner decision (2026-12-02). Functional and accessibility checks remain required. |
 | Grow Doc | **Evidence expansion** | #1880 live visual API verifier plus dataset evidence/reference work |
 | Academy | **Human validation pending** | Machine/course layer has no open PRs; pilot/SME/accessibility/assessment governance remain human gates |
 | Games | **Completion factory** | Live hub now reports 23 playable browser games and 2 multiplayer tables; High Land and Weedopolis public routes are serving runtime UIs. Continue browser/touch QA and candidate/multiplayer verification. |
