@@ -1,0 +1,41 @@
+name: Collect cross-volume Encyclopedia scientific references
+on:
+  push:
+    branches: [docs/encyclopedia-cross-volume-sources-01]
+    paths: ['.github/workflows/encyclopedia-cross-volume-source-collection.yml']
+permissions:
+  contents: read
+concurrency:
+  group: encyclopedia-cross-volume-sources-01
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/docs/encyclopedia-cross-volume-sources-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: docs/encyclopedia-cross-volume-sources-01
+      - name: Verify and import chapter-specific images
+        id: collect
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/thc-cross-volume
+          /tmp/thc-cross-volume/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
+          /tmp/thc-cross-volume/bin/python scripts/collect-encyclopedia-cross-volume-source-images.py
+      - name: Commit review files and provenance
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- content/encyclopedia/visual-source-candidates/
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage cross-volume scientific image candidates with corrected USDA license"
+            git push origin HEAD:refs/heads/docs/encyclopedia-cross-volume-sources-01
+          fi
+      - name: Require successful collection
+        if: steps.collect.outcome != 'success'
+        run: exit 1
