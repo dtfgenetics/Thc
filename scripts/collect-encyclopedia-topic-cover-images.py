@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Import topic-cover candidates into private-to-publication review staging."""
+import argparse
 import hashlib
 import importlib.util
 import io
@@ -56,12 +57,17 @@ def stage(row,topics):
     return dict(row,status="staged_pending_science_and_visual_review",downloaded=True,approved=False,publicationAuthorized=False,candidatePath=str(target),verifiedLicenseStatement=actual,downloadUrl=url,sourceRevisionSha1=info["sha1"],downloadSha256=hashlib.sha256(raw).hexdigest(),candidateSha256=hashlib.sha256(payload).hexdigest(),candidateBytes=len(payload),candidateDimensions=dimensions,modifications="EXIF orientation normalization, proportion-preserving resize and WebP encoding; no cropping or annotations.")
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--batch",choices=["01","02"],default="01")
+    args=parser.parse_args()
     collector.self_test()
     topics={t["part"]:t for t in json.loads(PLAN.read_text())["topics"]}
-    rows=json.loads(REGISTER.read_text())["candidates"]
-    if len(topics)!=21 or sorted(r["part"] for r in rows)!=[1,2,3]:
+    register=REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
+    rows=json.loads(register.read_text())["candidates"]
+    expected={"01":[1,2,3],"02":[4,5,6,7]}[args.batch]
+    if len(topics)!=21 or sorted(r["part"] for r in rows)!=expected:
         raise ValueError("unexpected topic batch scope")
-    assert len({destination(r,topics) for r in rows})==3
+    assert len({destination(r,topics) for r in rows})==len(expected)
     try:
         destination(dict(rows[0],slug="unrelated"),topics)
     except ValueError:
@@ -79,7 +85,7 @@ def main():
         time.sleep(1.5)
     ROOT.mkdir(parents=True,exist_ok=True)
     report={"schemaVersion":1,"boundary":"Topic review candidates only; public asset paths not modified.","summary":{"registered":len(rows),"staged":sum(r["downloaded"] for r in result),"blocked":sum(not r["downloaded"] for r in result)},"candidates":result}
-    (ROOT/"topic-cover-import-report-batch-01.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    (ROOT/f"topic-cover-import-report-batch-{args.batch}.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report["summary"]))
     if not report["summary"]["staged"]:
         raise SystemExit("No candidates staged")
