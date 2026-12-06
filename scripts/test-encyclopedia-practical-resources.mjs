@@ -113,5 +113,14 @@ try{
   runFixture([approved],{id:lessonId,route:'/learn/workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
   runFixture([approved],{id:lessonId,route:'/Learn/Workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
   runFixture([approved],{id:lessonId,route:'/learn/encyclopedia/thc-enc-001/',practicalResources:[link]});
+  // A reverse link must be present in the same canonical lesson scan, not a symlink.
+  put('outside-lesson.json',{id:lessonId,practicalResources:[link]});
+  fs.unlinkSync(path.join(root,lessonPath));
+  fs.symlinkSync(path.join(root,'outside-lesson.json'),path.join(root,lessonPath));
+  const linkedLesson=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
+  assert.equal(linkedLesson.status,1,linkedLesson.stdout+linkedLesson.stderr);
+  assert.match(linkedLesson.stderr,/expected lesson link missing/);
+  fs.unlinkSync(path.join(root,lessonPath));
+  runFixture([approved],{id:lessonId,practicalResources:[link]});
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
