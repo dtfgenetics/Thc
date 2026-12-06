@@ -1,0 +1,51 @@
+name: Qualify Atlas Runtime Patch
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/atlas-runtime-patch-qualification.yml'
+      - 'scripts/package-atlas-runtime-patch.py'
+      - 'scripts/test-atlas-runtime-patch.py'
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Exact THC commit to package for review, not publish
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/test-atlas-runtime-patch.py
+      - name: Build only the four verified Atlas files
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --depth=1 --no-tags origin "$CANDIDATE_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE_SHA"
+          zip="$RUNNER_TEMP/atlas-runtime-patch.zip"
+          tools_sha="$(python scripts/package-atlas-runtime-patch.py "$CANDIDATE_SHA" "$zip" --print-tools-pin)"
+          tools="$RUNNER_TEMP/canonical-tools"
+          git init -q "$tools"
+          git -C "$tools" fetch --depth=1 --no-tags https://github.com/dtfgenetics/Tools.git "$tools_sha"
+          test "$(git -C "$tools" rev-parse FETCH_HEAD)" = "$tools_sha"
+          python scripts/package-atlas-runtime-patch.py "$CANDIDATE_SHA" "$zip" --tools-repo "$tools" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: atlas-runtime-review-${{ inputs.candidate_sha }}
+          path: ${{ runner.temp }}/atlas-runtime-patch.zip
+          if-no-files-found: error
+          retention-days: 14
