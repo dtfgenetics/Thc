@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build and stage the approved Dtf420 static child-route overlay.
 
-The source application remains in dtfgenetics/Dtf420. This importer clones its
-current main branch, builds the explicit static export, requires the source
+The source application remains in dtfgenetics/Dtf420. This importer fetches a
+reviewed commit, builds the explicit static export, requires the source
 ownership manifest to exactly match this repository's production contract, and
 copies only approved child routes/shared assets under an isolated staging
 namespace. Nothing is written directly to WordPress-owned top-level routes.
@@ -38,6 +38,28 @@ def run(*args: str, cwd: Path | None = None) -> None:
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
+
+
+def load_source_pin(path: Path) -> str:
+    lock = load_json(path)
+    if not isinstance(lock, dict) or lock.get("repository") != "dtfgenetics/Dtf420":
+        raise SystemExit("Dtf420 source pin has an unexpected repository")
+    revision = lock.get("commit")
+    if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise SystemExit("Dtf420 source pin must be one full lowercase Git commit SHA")
+    return revision
+
+
+def checkout_source(destination: Path, revision: str) -> str:
+    # Never fall back to a moving branch, even if the pinned object is no longer available.
+    run("git", "init", "--quiet", str(destination))
+    run("git", "remote", "add", "origin", REPO_URL, cwd=destination)
+    run("git", "fetch", "--depth=1", "--no-tags", "origin", revision, cwd=destination)
+    run("git", "checkout", "--quiet", "--detach", "FETCH_HEAD", cwd=destination)
+    actual = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=destination, text=True).strip()
+    if actual != revision:
+        raise SystemExit(f"Dtf420 overlay source mismatch: expected {revision}, got {actual}")
+    return actual
 
 
 def copy_path(source_root: Path, destination_root: Path, rel: str) -> None:
@@ -99,6 +121,7 @@ def main() -> None:
 
     contract_path = repo_root / "site" / "deployment" / "dtf420-static-overlay.json"
     contract = load_json(contract_path)
+    requested_sha = load_source_pin(contract_path.with_name("dtf420-static-overlay-source.json"))
     if contract.get("canonicalOrigin") != "https://dtfseeds.com":
         raise SystemExit("production overlay contract has the wrong canonical origin")
 
@@ -120,14 +143,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="dtf420-overlay-") as tmp:
         source_repo = Path(tmp) / "Dtf420"
-        run("git", "clone", "--depth=1", "--branch", "main", REPO_URL, str(source_repo))
-        source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=source_repo, text=True).strip()
-        if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
-            raise SystemExit("could not resolve Dtf420 source revision")
-
-        run("npm", "ci", "--no-audit", "--no-fund", cwd=source_repo)
-        run("npm", "run", "build:static-overlay:search", cwd=source_repo)
-        run("npm", "run", "verify:static-overlay", cwd=source_repo)
+        source_sha = checkout_source(source_repo, requested_sha)
 
         source_contract = load_json(source_repo / "deployment" / "static-overlay.json")
         if source_contract != contract:
@@ -135,6 +151,10 @@ def main() -> None:
                 "Dtf420 overlay ownership manifest differs from the reviewed production contract; "
                 "update both repositories together before publishing"
             )
+
+        run("npm", "ci", "--no-audit", "--no-fund", cwd=source_repo)
+        run("npm", "run", "build:static-overlay:search", cwd=source_repo)
+        run("npm", "run", "verify:static-overlay", cwd=source_repo)
 
         source_out = source_repo / "out"
         staging_root = release_root / STAGING_NAME
