@@ -36,7 +36,15 @@ for(const resource of resources){
     if(!fs.existsSync(file)) errors.push(`${resource.resourceId}: missing file ${resource.path}`);
     else {
       let data;
-      try { data=readJson(file); } catch(error) {
+      try {
+        const downloads=path.join(fs.realpathSync(root),'content','encyclopedia','downloads');
+        const resolved=fs.realpathSync(file);
+        if(!resolved.startsWith(downloads+path.sep) || !fs.statSync(resolved).isFile()){
+          errors.push(`${resource.resourceId}: resource must resolve to a regular file inside encyclopedia downloads.`);
+          continue;
+        }
+        data=readJson(resolved);
+      } catch(error) {
         errors.push(`${resource.resourceId}: unreadable resource JSON (${error.message}).`);
         continue;
       }
