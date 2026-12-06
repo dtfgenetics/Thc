@@ -110,5 +110,8 @@ try{
   runFixture([approved],{id:lessonId,practicalResources:[link]},/file lessonIds differ from registry/);
   put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   runFixture([approved],{id:lessonId,practicalResources:[link]});
+  runFixture([approved],{id:lessonId,route:'/learn/workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
+  runFixture([approved],{id:lessonId,route:'/Learn/Workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
+  runFixture([approved],{id:lessonId,route:'/learn/encyclopedia/thc-enc-001/',practicalResources:[link]});
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
