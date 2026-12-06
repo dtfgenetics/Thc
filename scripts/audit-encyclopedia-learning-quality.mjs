@@ -5,6 +5,9 @@ import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-l
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 import { explainedMisconceptionCount, indexLearningLessons, publicationState } from './lib/encyclopedia-learning-evidence.mjs';
 
+import { inspectLessonCrossLinks } from './lib/encyclopedia-crosslinks.mjs';
+import { prose } from './lib/encyclopedia-instructional-depth.mjs';
+
 const root=process.cwd();
 const strict=process.argv.includes('--strict');
 const encRoot=path.join(root,'content','encyclopedia');
@@ -27,22 +30,12 @@ const verifiedVisuals=approvedVisualInventory(root,arr(approvedLedger?.assets));
 const termsOf=l=>arr(l.terms).length?arr(l.terms):arr(l.termsToKnow);
 const measuresOf=l=>arr(l.measureAndRecord).length?arr(l.measureAndRecord):arr(l.measurements);
 const sourcesOf=l=>arr(l.sourceNotes).length?arr(l.sourceNotes):arr(l.evidence);
-const crossOf=l=>{
-  if(typeof l.crossLinks==='string') return l.crossLinks.match(/THC-ENC-\d{3}/g)||[];
-  if(Array.isArray(l.crossLinks)) return l.crossLinks;
-  if(l.crossLinks&&typeof l.crossLinks==='object') return [
-    ...arr(l.crossLinks.prerequisiteLessonIds),
-    ...arr(l.crossLinks.relatedLessonIds),
-    ...arr(l.crossLinks.toolIds),
-    ...arr(l.crossLinks.sopIds),
-    ...arr(l.crossLinks.downloadIds)
-  ];
-  return [];
-};
+const validIds=new Set(registry.entries.map(entry=>entry.id));
+const crossOf=l=>inspectLessonCrossLinks(l.crossLinks,validIds,l.id);
 const misconceptionRows=l=>arr(l.misconceptions);
 const pairedMisconceptionCount=l=>explainedMisconceptionCount(misconceptionRows(l));
 const approvedVisualCount=id=>uniqueApprovedVisuals(verifiedVisuals.get(id)||[]).length;
-const sourceCopyIssue=l=>sourcesOf(l).some(s=>/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i.test(txt(s)));
+const sourceCopyIssue=l=>sourcesOf(l).some(s=>/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i.test(prose(s)));
 const placeholderIssue=l=>misconceptionRows(l).some(x=>/see the (controlled )?lesson evidence and context/i.test(typeof x==='string'?x:JSON.stringify(x)));
 
 const rows=registry.entries.map(entry=>{
@@ -52,16 +45,18 @@ const rows=registry.entries.map(entry=>{
   const individualCanonical=Boolean(l?._file?.replaceAll('\\','/').includes('/lessons/'));
   const publication=publicationState(l);
   const publicationAuthorized=publication.authorized;
+  const links=crossOf(l||{});
   const record={
     id:entry.id,number:entry.number,part:entry.part,title:entry.title,
     exists,sourceFile:l?._file||null,individualCanonical,publicationAuthorized,publicationAuthorizationConflict:publication.conflict,
-    objective:Boolean(txt(l?.objective||arr(l?.learningObjectives)[0]).length>=24),
+    objective:Boolean(prose(l?.objective||arr(l?.learningObjectives)[0]).length>=24),
     terms:termsOf(l||{}).length,
     coreScience:arr(l?.coreScience).length,
     measurements:measuresOf(l||{}).length,
     misconceptions:misconceptionCount,
     pairedMisconceptions:exists?pairedMisconceptionCount(l):0,
-    crossLinks:crossOf(l||{}).length,
+    crossLinks:links.ids.length,
+    crossLinkErrors:links.errors,
     sources:sourcesOf(l||{}).length,
     approvedVisual:exists&&approvedVisualCount(entry.id)>0,
     approvedVisualCount:approvedVisualCount(entry.id),
@@ -72,7 +67,7 @@ const rows=registry.entries.map(entry=>{
   record.complete=Boolean(
     record.exists&&record.objective&&record.terms>=3&&record.coreScience>=2&&record.measurements>=2&&
     record.misconceptions>=2&&record.pairedMisconceptions>=2&&record.crossLinks>=2&&record.sources>=2&&
-    record.approvedVisual&&!record.sourceCopyIssue&&!record.placeholderIssue
+    record.approvedVisual&&!record.sourceCopyIssue&&!record.placeholderIssue&&!record.crossLinkErrors.length&&!record.publicationAuthorizationConflict
   );
   return record;
 });
