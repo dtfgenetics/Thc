@@ -25,7 +25,7 @@ function check(resource, expected){
   if(expected) assert.match(result.stderr,expected);
 }
 try{
-  put(relative,{resourceId:id});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
   check(base);
   check({...base,path:undefined},/expected a relative path/);
   check({...base,path:'/etc/passwd'},/expected a relative path/);
@@ -37,18 +37,18 @@ try{
   check(base,/unreadable resource JSON/);
   put(relative,null);
   check(base,/resource JSON must be an object/);
-  put(relative,{resourceId:'wrong'});
+  put(relative,{resourceId:'wrong',status:'draft_for_review',lessonIds:[lessonId]});
   check(base,/file resourceId mismatch/);
-  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   check(base,/file is publication-authorized but registry is not/);
-  put(relative,{resourceId:id});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
   check(base);
   put('outside.json',{resourceId:id});
   fs.unlinkSync(path.join(root,relative));
   fs.symlinkSync(path.join(root,'outside.json'),path.join(root,relative));
   check(base,/resource must resolve to a regular file inside encyclopedia downloads/);
   fs.unlinkSync(path.join(root,relative));
-  put(relative,{resourceId:id});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
   check(base);
   put('external-dir/example.json',{resourceId:id});
   const linked='content/encyclopedia/downloads/linked';
@@ -60,15 +60,15 @@ try{
     check({...base,status:'approved',publicationAuthorized:true,publicRoute:route},/safe canonical publicRoute/);
   }
   const approved={...base,status:'approved',publicationAuthorized:true,publicRoute:'/learn/workbook/'};
-  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:false}});
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:false}});
   check(approved,/registry authorization requires explicit file publication authorization/);
-  put(relative,{resourceId:id});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
   check(approved,/registry authorization requires explicit file publication authorization/);
-  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:'true'}});
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:'true'}});
   check(approved,/registry authorization requires explicit file publication authorization/);
-  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   check(approved);
-  put(relative,{resourceId:id});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId]});
   check({...base,publicationAuthorized:'false'},/publicationAuthorized must be boolean/);
   check({...base,lessonIds:[lessonId,lessonId]},/duplicate lessonIds/);
   check({...base,lessonIds:['wrong-001']},/invalid lesson ID/);
@@ -84,8 +84,8 @@ try{
   const secondPath='content/encyclopedia/downloads/second.json';
   const link={resourceId:id,path:relative,status:'approved'};
   const second={...approved,resourceId:secondId,path:secondPath,publicRoute:'/Learn/Workbook/'};
-  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
-  put(secondPath,{resourceId:secondId,reviewControl:{publicationAuthorized:true}});
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
+  put(secondPath,{resourceId:secondId,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   const secondLink={resourceId:secondId,path:secondPath,status:'approved'};
   function runFixture(resources,lesson,expected){
     put(registryPath,{resources});
@@ -99,6 +99,16 @@ try{
   runFixture([approved,{...second,publicRoute:'/learn/second/'}],{id:lessonId,practicalResources:[link,secondLink]});
   runFixture([approved],{id:lessonId,practicalResources:[link,link]},/duplicate practical resource link/);
   runFixture([approved],{id:lessonId,practicalResources:[null,link]},/practical resource link must be an object/);
+  runFixture([approved],{id:lessonId,practicalResources:[link]});
+  put(relative,{resourceId:id,status:'draft_for_review',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]},/file status differs from registry/);
+  put(relative,{resourceId:id,status:'approved',lessonIds:['THC-ENC-002'],reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]},/file lessonIds differ from registry/);
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId,lessonId],reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]},/file lessonIds differ from registry/);
+  put(relative,{resourceId:id,status:'approved',reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]},/file lessonIds differ from registry/);
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   runFixture([approved],{id:lessonId,practicalResources:[link]});
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
