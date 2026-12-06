@@ -78,5 +78,27 @@ try{
     assert.equal(result.status,1,result.stdout+result.stderr);
     assert.match(result.stderr,/registry must contain a nonempty resources array|registry entries must be objects/);
   }
+  const lessonPath='content/encyclopedia/volume-01/lessons/thc-enc-001.json';
+  const registryPath='content/encyclopedia/downloads/registry.json';
+  const secondId='THC-DL-TEST-002';
+  const secondPath='content/encyclopedia/downloads/second.json';
+  const link={resourceId:id,path:relative,status:'approved'};
+  const second={...approved,resourceId:secondId,path:secondPath,publicRoute:'/Learn/Workbook/'};
+  put(relative,{resourceId:id,reviewControl:{publicationAuthorized:true}});
+  put(secondPath,{resourceId:secondId,reviewControl:{publicationAuthorized:true}});
+  const secondLink={resourceId:secondId,path:secondPath,status:'approved'};
+  function runFixture(resources,lesson,expected){
+    put(registryPath,{resources});
+    put(lessonPath,lesson);
+    const result=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
+    if(result.error) throw result.error;
+    assert.equal(result.status,expected?1:0,result.stdout+result.stderr);
+    if(expected) assert.match(result.stderr,expected);
+  }
+  runFixture([approved,second],{id:lessonId,practicalResources:[link,secondLink]},/duplicate publicRoute/);
+  runFixture([approved,{...second,publicRoute:'/learn/second/'}],{id:lessonId,practicalResources:[link,secondLink]});
+  runFixture([approved],{id:lessonId,practicalResources:[link,link]},/duplicate practical resource link/);
+  runFixture([approved],{id:lessonId,practicalResources:[null,link]},/practical resource link must be an object/);
+  runFixture([approved],{id:lessonId,practicalResources:[link]});
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
