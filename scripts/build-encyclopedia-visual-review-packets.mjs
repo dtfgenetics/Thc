@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectApprovedVisual } from './lib/encyclopedia-approved-visuals.mjs';
 
 const root=process.cwd();
 const batchesDir=path.join(root,'content','encyclopedia','visual-production-batches');
@@ -16,6 +17,10 @@ const promoById=new Map((promo.items||[]).map(x=>[x.visualTaskId,x]));
 fs.mkdirSync(outDir,{recursive:true});
 
 const reviewKey=item=>item.visualTaskId||(item.lessonId&&item.visualRole&&item.visualOrdinal?`${item.lessonId}:${item.visualRole}:${item.visualOrdinal}`:item.targetRepositoryPath||`${item.lessonId}:legacy:0`);
+const candidateHash=item=>{
+  const actual=inspectApprovedVisual(root,{...item,repositoryPath:item.targetRepositoryPath});
+  return actual.exists&&actual.pngSignatureValid?actual.digest:null;
+};
 const preservedReviewInputByTask=new Map();
 for(const file of fs.readdirSync(outDir).filter(x=>/^(?:batch-\d{3,}|produced-review-\d{3,})\.json$/i.test(x))){
   const prior=JSON.parse(fs.readFileSync(path.join(outDir,file),'utf8'));
@@ -51,6 +56,7 @@ for(const file of batchFiles){
       visualFamily:item.visualFamily,
       purpose:item.purpose,
       targetRepositoryPath:item.targetRepositoryPath,
+      candidateSha256:candidateHash(item),
       machineChecks:p.machineChecks||{},
       machinePreflightPassed:Boolean(p.machinePreflightPassed),
       evidence:{
@@ -61,6 +67,7 @@ for(const file of batchFiles){
       },
       reviewInput:preservedReviewInputByTask.get(reviewKey(item))||{
         decision:null,
+        reviewedSha256:null,
         reviewerId:null,
         reviewerName:null,
         reviewedAt:null,
@@ -128,11 +135,11 @@ const producedRows=(pre.candidates||[]).filter(item=>item.candidateAssetPresent=
   const promotion=promoById.get(reviewKey(item))||{};
   return {
     lessonId:item.lessonId,visualTaskId:reviewKey(item),visualRole:item.visualRole,visualOrdinal:item.visualOrdinal,title:item.title,visualFamily:item.visualFamily,purpose:item.productionBrief||item.purpose,
-    targetRepositoryPath:item.targetRepositoryPath,candidateAssetPaths:[item.targetRepositoryPath],candidateCount:1,
+    targetRepositoryPath:item.targetRepositoryPath,candidateSha256:candidateHash(item),candidateAssetPaths:[item.targetRepositoryPath],candidateCount:1,
     machineChecks:item.machineChecks||{},machinePreflightPassed:Boolean(item.machinePreflightPassed),
     teachingIntent:item.teachingIntent,altTextDraft:item.altTextDraft,captionDraft:item.captionDraft,requiredLabels:item.requiredLabels,accuracyRequirements:item.accuracyRequirements,misconceptionGuards:item.misconceptionGuards,sourceAnchors:item.sourceAnchors,
     evidence:{claimEvidenceCount:Number(ev.evidence?.claimEvidenceCount||0),authoritativeSourceIds:ev.evidence?.authoritativeSourceIds||[],claimEvidenceIds:ev.evidence?.claimEvidenceIds||[],reviewState:ev.evidence?.reviewState||null},
-    reviewInput:preservedReviewInputByTask.get(reviewKey(item))||{decision:null,reviewerId:null,reviewerName:null,reviewedAt:null,reviewNotes:null,scienceAccuracy:null,labelingAccuracy:null,misconceptionSafety:null,accessibilityQuality:null,provenanceRights:null,responsiveLegibility:null},
+    reviewInput:preservedReviewInputByTask.get(reviewKey(item))||{decision:null,reviewedSha256:null,reviewerId:null,reviewerName:null,reviewedAt:null,reviewNotes:null,scienceAccuracy:null,labelingAccuracy:null,misconceptionSafety:null,accessibilityQuality:null,provenanceRights:null,responsiveLegibility:null},
     currentPromotionEligible:Boolean(promotion.promotionEligible)
   };
 });
@@ -146,6 +153,8 @@ for(let start=0;start<producedRows.length;start+=reviewBatchSize){
   const md=['# Existing Raster Candidates — Independent Review Packet '+num,'','These assets are not publication-approved. Review each exact raster independently.','',...items.flatMap((row,i)=>[
     '## '+(i+1)+'. '+row.visualTaskId+' — '+row.title,'',
     '- Candidate: '+row.targetRepositoryPath,
+    '- Candidate SHA-256: '+(row.candidateSha256||'(not available)'),
+    'Reviewer must explicitly record the reviewed SHA-256 in reviewInput.reviewedSha256.',
     '- Machine preflight: '+(row.machinePreflightPassed?'PASS':'FAIL'),
     '- Teaching intent: '+(row.teachingIntent||''),
     '- Alt text: '+(row.altTextDraft||''),
