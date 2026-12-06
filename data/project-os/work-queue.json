@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T15:26:00Z",
+  "updatedAt": "2026-12-06T19:21:06Z",
   "items": [
     {
       "workItemId": "project-os.queue-contract-v1",
@@ -763,8 +763,8 @@
       "tests": [
         {
           "name": "Dtf420 Verify",
-          "status": "running",
-          "evidence": "Dtf420 PR #290"
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Dtf420/actions/runs/37448172923"
         }
       ],
       "deployment": {
@@ -773,16 +773,19 @@
         "verifiedAt": null
       },
       "blocker": "Dtf420 still has migration-pending routes, Dtf420-owned overlay-live routes, and review-and-port-unique migration lanes.",
-      "lastAction": "Opened PR #290 to make archival readiness fail closed and machine-readable.",
-      "nextAction": "Complete migrations before repository archive; do not archive yet.",
+      "lastAction": "Archive-readiness guard merged via Dtf420 #290 at 2ac0c0b65ea02730c12231d35cc68a8f7345d08b; exact head ff3851607b66796631bd4c715ed02e88c05ec98a Verify passed.",
+      "nextAction": "Legacy migration owner: reconcile the current route/migration manifests and demonstrate independent integration before archive; do not archive while any migration or live overlay remains.",
       "evidence": [
         "dtfgenetics/Dtf420#290",
         "docs/CONSOLIDATION_MIGRATION_QUEUE.json",
-        "configuration/route-ownership.json"
+        "configuration/route-ownership.json",
+        "https://github.com/dtfgenetics/Dtf420/pull/290",
+        "https://github.com/dtfgenetics/Dtf420/commit/2ac0c0b65ea02730c12231d35cc68a8f7345d08b",
+        "https://github.com/dtfgenetics/Dtf420/actions/runs/37448172923"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:11:54Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
         "completedAt": null
       }
     },
@@ -867,7 +870,7 @@
         "collisionRisk": 2,
         "score": 76
       },
-      "state": "queued",
+      "state": "review",
       "dependencies": [],
       "acceptanceCriteria": [
         {
@@ -889,28 +892,49 @@
           "evidence": null
         }
       ],
-      "branch": null,
-      "pullRequest": null,
-      "baseSha": null,
-      "headSha": null,
+      "branch": "dot/wordpress-v4-stop-write-retries-20261203",
+      "pullRequest": 2734,
+      "baseSha": "95a04e61d4bff15bc63badd3c67d933e4137c766",
+      "headSha": "b7afe7b5610bd07f4e948ff27eb513754f683454",
       "lease": null,
-      "tests": [],
+      "tests": [
+        {
+          "name": "Project OS Change-Aware CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757618"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757522"
+        },
+        {
+          "name": "Publishability Contract CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757568"
+        }
+      ],
       "deployment": {
         "state": "not_verified",
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": null,
-      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
-      "nextAction": "Infrastructure / Release Gate: Continue #2734 and #2735 as disjoint source changes under one owner; reconcile before extracting shared publisher code.",
+      "blocker": "Safe unpublished save/read-back and one-page canary not established; cross-publisher cleanup/coordinator retry policy remains unresolved.",
+      "lastAction": "Idempotency #2735 merged at 90c4a8ec79285de27c0240eae7ef8952661832b2; #2734 remains the open write-safety PR at its recorded exact head.",
+      "nextAction": "Infrastructure / Release Gate: verify database write recovery and one unpublished save/read-back, then a narrow qualified canary; reconcile coordinator/cleanup retries before any bulk publication.",
       "evidence": [
         "https://github.com/dtfgenetics/Thc/pull/2734",
         "https://github.com/dtfgenetics/Thc/pull/2735",
-        "https://github.com/dtfgenetics/Thc/actions/runs/47010648367"
+        "https://github.com/dtfgenetics/Thc/actions/runs/47010648367",
+        "https://github.com/dtfgenetics/Thc/commit/90c4a8ec79285de27c0240eae7ef8952661832b2",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47328958943",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757618",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757522",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757568"
       ],
       "timestamps": {
         "createdAt": "2026-12-03T03:28:00Z",
-        "updatedAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
         "completedAt": null
       }
     },
@@ -1034,15 +1058,20 @@
         "verifiedAt": null
       },
       "blocker": null,
-      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
-      "nextAction": "Completion Dashboard / QA: Reconcile open defects to their existing GitHub issues and canonical queue IDs before claiming new work.",
+      "lastAction": "CI runner diagnostics #2755 merged at 158d12c52721bcd4fec6c8c97a9374f6b5eae069; exact head 2bfffa7fcfe1d8acb07ff5dbcbc0e150a9172c2a Project OS CI and CodeQL passed. This is partial infrastructure evidence only.",
+      "nextAction": "Completion Dashboard / QA: integrate existing queue validation, exact-head ownership and deduplicated blockers through #2736; Release Gate must verify production-neutral rollout.",
       "evidence": [
         "https://github.com/dtfgenetics/Thc/pull/2176",
-        "data/project-os/definitions-of-done.json"
+        "data/project-os/definitions-of-done.json",
+        "https://github.com/dtfgenetics/Thc/pull/2755",
+        "https://github.com/dtfgenetics/Thc/commit/158d12c52721bcd4fec6c8c97a9374f6b5eae069",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47666149099",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47666149098",
+        "https://github.com/dtfgenetics/Thc/pull/2736"
       ],
       "timestamps": {
         "createdAt": "2026-12-03T03:28:00Z",
-        "updatedAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
         "completedAt": null
       }
     },
@@ -1060,7 +1089,7 @@
         "collisionRisk": 2,
         "score": 46
       },
-      "state": "queued",
+      "state": "blocked",
       "dependencies": [],
       "acceptanceCriteria": [
         {
@@ -1099,17 +1128,21 @@
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": null,
-      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
-      "nextAction": "Infrastructure with application owners: Fix the missing Plant Atlas visual's deployment route and reuse #2733 for responsive homepage delivery.",
+      "blocker": "Atlas exact-content verifier #2770 reports the qualification ZIP mismatches live files: three JS lengths differ and SVG is 404. Current deployed parity not established.",
+      "lastAction": "Merged read-only Atlas verifier #2770 at 4b5185a57122b755980c83f5cc658b40932674ea; exact head e8401f45ae5f4f1e60bdc4a293a11863094b5462 qualification and CodeQL succeeded. PR-reported readback failure is not live acceptance.",
+      "nextAction": "Release Gate / Atlas owner: use the existing four-file qualification and exact readback gate after a protected release; homepage responsive artwork remains under #2733.",
       "evidence": [
         "https://github.com/dtfgenetics/Thc/pull/2733",
         "https://github.com/dtfgenetics/Thc/issues/2308",
-        "https://github.com/dtfgenetics/Thc/pull/2726"
+        "https://github.com/dtfgenetics/Thc/pull/2726",
+        "https://github.com/dtfgenetics/Thc/pull/2770",
+        "https://github.com/dtfgenetics/Thc/commit/4b5185a57122b755980c83f5cc658b40932674ea",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47671100999",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47671101225"
       ],
       "timestamps": {
         "createdAt": "2026-12-03T03:28:00Z",
-        "updatedAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
         "completedAt": null
       }
     },
