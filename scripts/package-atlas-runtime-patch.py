@@ -131,7 +131,9 @@ def main() -> None:
         if not args.verify_only:
             write_archive(args.archive, manifest, payload)
         verify_archive(args.archive, manifest, payload)
-        print(json.dumps({"archiveBytes": args.archive.stat().st_size, **manifest}, sort_keys=True))
+        with args.archive.open("rb") as f:
+            archive_sha = hashlib.file_digest(f, "sha256").hexdigest()
+        print(json.dumps({"archiveBytes": args.archive.stat().st_size, "archiveSha256": archive_sha, **manifest}, sort_keys=True))
     except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
         raise SystemExit(str(error)) from None
 
