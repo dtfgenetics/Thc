@@ -108,3 +108,4 @@ run('done with completed dependency',q=>{done(q);addB(q).dependencies=['a']},tru
 run('queued work may have unfinished dependency',q=>{addB(q).dependencies=['a']},true);
 if(process.exitCode) process.exit(process.exitCode);
 console.log('Project OS work queue fixture tests passed');
+await import('./test-project-os-queue-status.mjs');
