@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { approvedVisualInventory, uniqueApprovedVisuals } from './lib/encyclopedia-approved-visuals.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { indexArtifact } from './lib/encyclopedia-readiness-integrity.mjs';
 
 const root = process.cwd();
 const outPath = path.join(root,'data','encyclopedia-production-readiness.json');
@@ -26,14 +27,14 @@ const practicalRegistry = fs.existsSync(path.join(root,'content','encyclopedia',
   ? read('content/encyclopedia/downloads/registry.json')
   : { resources: [] };
 
-const byId = rows => new Map(arr(rows).map(row => [row.id || row.lessonId, row]));
-const scoreById = byId(scorecard.lessons);
-const evidenceById = byId(evidence.lessons);
-const rationaleById = byId(rationales.lessons);
-const visualById = byId(visuals.items);
+const byId = (rows,label,requireAll=false) => indexArtifact(rows,registryState.entries,label,requireAll);
+const scoreById = byId(scorecard.lessons,'completion scorecard',true);
+const evidenceById = byId(evidence.lessons,'evidence tracking');
+const rationaleById = byId(rationales.lessons,'assessment rationale');
+const visualById = byId(visuals.items,'visual briefs');
 const approvedVisualById = approvedVisualInventory(root, arr(approvedVisuals.assets));
-const sourceById = byId(sourceQueue.lessons || sourceQueue.items || []);
-const priorityById = byId(evidencePriority.lessons || []);
+const sourceById = byId(sourceQueue.lessons || sourceQueue.items || [],'source resolution');
+const priorityById = byId(evidencePriority.lessons || [],'evidence priority');
 
 const practicalCounts = new Map();
 for (const resource of arr(practicalRegistry.resources)) {
@@ -42,7 +43,7 @@ for (const resource of arr(practicalRegistry.resources)) {
   }
 }
 
-const ids = [...scoreById.keys()].sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));
+const ids = registryState.entries.map(entry=>entry.id);
 
 const lessons = ids.map(id => {
   const s = scoreById.get(id) || {};
