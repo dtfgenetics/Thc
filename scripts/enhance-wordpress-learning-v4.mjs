@@ -158,8 +158,7 @@ async function writePage(page, next, tag) {
   if (isUnchangedPublishedPage(page, next)) return 'unchanged';
   await request(`/wp-json/wp/v2/pages/${page.id}`, { method: 'POST', body: JSON.stringify({ content: next, status: 'publish' }) });
   const fresh = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
-  const body = rendered(fresh.content);
-  if (!body.includes(styleId) || !body.includes('data-dtf-learning-v4=')) throw new Error(`${tag}: V4 learning layer did not persist`);
+  if (fresh?.id !== page.id || !isUnchangedPublishedPage(fresh, next)) throw new Error(`${tag}: published content failed read-back verification; stopping publisher`);
   return 'updated';
 }
 
