@@ -18,20 +18,22 @@
   "coreScience": [
     "An irrigation schedule answers when to irrigate and how much to apply. It should combine root-zone water storage, crop size, weather demand, rainfall, system capacity, drainage, salinity, and product goals. Plant appearance alone is a late and ambiguous signal, while a fixed calendar ignores changing weather and root depth.",
     "Distribution uniformity describes how evenly water reaches the managed area. Clogged emitters, pressure loss, elevation, line length, manufacturing variation, leaks, root intrusion, and damaged tubing create dry and wet zones. An average system flow can hide individual plant failure. Surface and subsurface drip alter evaporation, weeds, wetting geometry, inspection, and maintenance; one method is not universally superior.",
-    "Measure applied volume and wetting patterns. Compare emitter flows or catch-can depths at representative high, low, near, far, and pressure-risk positions. Irrigate to a defined soil or media target and verify the result at multiple depths. Rainfall may not recharge the effective root zone uniformly, particularly under dense canopies or plastic."
+    "Measure applied volume and wetting patterns. Compare emitter flows or catch-can depths at representative high, low, near, far, and pressure-risk positions. Irrigate to a defined soil or media target and verify the result at multiple depths. Rainfall may not recharge the effective root zone uniformly, particularly under dense canopies or plastic.",
+    "A distribution measurement describes how a quantity varies among observations, whereas a total or mean summarizes only one feature of the population. Identical totals can coexist with substantially different distributions. Measurements of water delivery and measurements of water stored in a porous medium also describe distinct physical quantities and should not be conflated."
   ],
   "cultivationRelevance": [
-    "Create irrigation zones that match soil, slope, crop size, and hardware. Use warning limits for pressure, emitter flow, soil moisture, runoff, and drainage, and document corrective actions."
+    "Create irrigation zones that match soil, slope, crop size, and hardware. Use warning limits for pressure, emitter flow, soil moisture, runoff, and drainage, and document corrective actions.",
+    "When comparing distribution studies, identify the sampling locations, observation interval, units and calculation used. A statistic from one measurement design may not be directly comparable to a statistic from another. Distinguish the observed distribution of supplied water from inferences about its subsequent movement or storage. Report missing observations and potential measurement bias rather than treating a system-wide mean as evidence of uniform conditions."
   ],
   "measureAndRecord": [
     "Before evaluating irrigation scheduling and distribution uniformity, record the site, crop, and measurement context, including Zone/plant/soil, weather and ET source, rainfall, root depth, pre/post moisture by depth. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
     "During the observation period, track system pressure, emitter specification and measured flow, run time, applied volume/depth together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values.",
-    "At the decision point, document distribution metric, drainage/runoff, salinity, maintenance and crop response.. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
+    "At the decision point, document distribution metric, drainage/runoff, salinity, maintenance and crop response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken."
   ],
   "misconceptions": [
-    "The same runtime gives the same water to every plant. This is too simple because outdoor crop response also depends on genotype, developmental stage, local microclimate, soil or root-zone condition, and the way the variable was measured.",
-    "Rainfall means irrigation can always be skipped. A single observation cannot establish the mechanism or predict the whole block; use representative locations, repeated measurements, and crop-response data before generalizing.",
-    "Subsurface drip cannot clog because it is protected. The statement should not be treated as a universal rule across sites, seasons, structures, cultivars, or management systems without local validation."
+    "The same runtime gives the same water to every plant: Runtime is a duration, not a measured quantity of delivered water. Differences in flow can produce unequal volumes over the same interval.",
+    "Rainfall means irrigation can always be skipped: Precipitation is an atmospheric input; it does not establish how much water is stored in the relevant soil volume.",
+    "Subsurface drip cannot clog because it is protected: Burial does not eliminate physical obstruction, mineral deposits or biological intrusion. The absence of visible damage is not evidence of unrestricted flow."
   ],
   "evidenceLimits": [
     "Water use and crop coefficients are system-, climate-, canopy-, genotype-, stage-, and method-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
