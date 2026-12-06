@@ -56,5 +56,9 @@ try{
   check({...base,path:linked+'/example.json'},/resource must resolve to a regular file inside encyclopedia downloads/);
   fs.mkdirSync(path.join(root,'content/encyclopedia/downloads/folder.json'));
   check({...base,path:'content/encyclopedia/downloads/folder.json'},/resource must resolve to a regular file inside encyclopedia downloads/);
+  for(const route of ['/\\external/', '/%2e%2e/','/a//b/','/a/%2f/b/']){
+    check({...base,status:'approved',publicationAuthorized:true,publicRoute:route},/safe canonical publicRoute/);
+  }
+  check({...base,status:'approved',publicationAuthorized:true,publicRoute:'/learn/workbook/'});
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
