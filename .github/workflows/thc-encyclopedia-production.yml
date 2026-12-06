@@ -111,6 +111,7 @@ jobs:
           node scripts/test-encyclopedia-instructional-depth.mjs
           node scripts/test-encyclopedia-substantive-remediation.mjs
           node scripts/test-encyclopedia-live-copy.mjs
+          node scripts/test-encyclopedia-source-parity.mjs
           node scripts/test-encyclopedia-live-fingerprint.mjs
           node scripts/test-encyclopedia-007-assessment-rationale.mjs
       - name: Enforce scientific depth on changed canonical lessons
