@@ -8,6 +8,9 @@ const ids=new Set();
 const branches=new Map();
 const activePRs=new Map();
 const graph=new Map();
+const statesById=new Map();
+const testStates=new Set(['pending','queued','running','passed','failed','skipped','cancelled','unknown','not_run']);
+const criterionStates=new Set(['pending','passed','failed','waived']);
 const active=new Set(['claimed','in_progress','review','release','live_verification']);
 const validStates=new Set(['queued','claimed','in_progress','blocked','review','release','live_verification','done','failed','superseded']);
 const nowValue=process.env.PROJECT_OS_NOW||new Date().toISOString();
@@ -23,6 +26,7 @@ for(const [i,x] of items.entries()){
  if(!nonblank(x.workItemId)) errors.push(p+' missing workItemId');
  if(ids.has(x.workItemId)) errors.push('duplicate workItemId '+x.workItemId);
  ids.add(x.workItemId);
+ statesById.set(x.workItemId,x.state);
  if(!x.project||!x.ownerRepo) errors.push(p+' missing project/ownerRepo');
  if(!validStates.has(x.state)) errors.push(p+' invalid state');
  if(!Array.isArray(x.dependencies)) errors.push(p+' missing dependencies');
@@ -31,6 +35,7 @@ for(const [i,x] of items.entries()){
  if(!criteria.length) errors.push(p+' missing acceptanceCriteria');
  const criterionIds=new Set();
  for(const a of criteria){
+  if(!criterionStates.has(a?.status)) errors.push(p+' invalid acceptance criterion status');
   if(!nonblank(a?.id)) errors.push(p+' missing acceptance criterion id');
   if(criterionIds.has(a?.id)) errors.push(p+' duplicate acceptance criterion '+a?.id);
   criterionIds.add(a?.id);
@@ -60,7 +65,19 @@ for(const [i,x] of items.entries()){
     else if(!Number.isNaN(now)&&expires<=now) errors.push(p+' active state has expired lease');
    }
  }
+ const tests=Array.isArray(x.tests)?x.tests:[];
+ if(x.tests!=null&&!Array.isArray(x.tests)) errors.push(p+' tests must be an array');
+ const testNames=new Set();
+ for(const t of tests){
+  if(!nonblank(t?.name)) errors.push(p+' missing test name');
+  if(testNames.has(t?.name)) errors.push(p+' duplicate test name '+t?.name);
+  testNames.add(t?.name);
+  if(!testStates.has(t?.status)) errors.push(p+' invalid test status');
+  if(t?.status==='passed'&&!nonblank(t.evidence)) errors.push(p+' passed test without evidence');
+ }
  if(x.state==='done'){
+  if(!tests.some(t=>t?.status==='passed')) errors.push(p+' done without passing test evidence');
+  if(tests.some(t=>!['passed','skipped'].includes(t?.status))) errors.push(p+' done with unresolved test result');
   if(criteria.some(a=>!['passed','waived'].includes(a?.status))) errors.push(p+' done with unmet acceptance criteria');
   if(criteria.some(a=>!nonblank(a?.evidence))) errors.push(p+' done without acceptance evidence');
   if(x.lease) errors.push(p+' done with active lease');
@@ -78,6 +95,7 @@ for(const [id,deps] of graph){
  const seen=new Set();
  for(const dep of deps){
   if(!nonblank(dep)||!ids.has(dep)) errors.push(id+' missing dependency '+String(dep));
+  if(statesById.get(id)==='done'&&ids.has(dep)&&statesById.get(dep)!=='done') errors.push(id+' done with unfinished dependency '+dep);
   if(seen.has(dep)) errors.push(id+' duplicate dependency '+String(dep));
   seen.add(dep);
  }

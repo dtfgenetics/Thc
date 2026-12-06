@@ -29,6 +29,7 @@ function done(q,project='platform'){
  const a=q.items[0];a.state='done';a.project=project;
  a.acceptanceCriteria=[{id:'x',status:'passed',evidence:'functional test evidence'}];
  a.deployment={state:'not_applicable',fingerprint:null,verifiedAt:null};
+ a.tests=[{name:'functional',status:'passed',evidence:'test run 123'}];
  return a;
 }
 function deployed(q){
@@ -81,5 +82,19 @@ run('partial acceptance without evidence',q=>{q.items[0].acceptanceCriteria[0].s
 run('expired review lease',q=>{q.items[0].state='review';q.items[0].lease={worker:'a',expiresAt:'2026-10-06T02:29:00Z'}},false,'expired lease');
 run('queued item with lease',q=>{q.items[0].lease={worker:'a',expiresAt:'2026-10-06T03:30:00Z'}},false,'inactive state has lease');
 run('blank lease worker',q=>{q.items[0].state='claimed';q.items[0].lease={worker:' ',expiresAt:'2026-10-06T03:30:00Z'}},false,'lease missing worker');
+run('invalid criterion status',q=>{q.items[0].acceptanceCriteria[0].status='typo'},false,'invalid acceptance criterion status');
+run('invalid test collection',q=>{q.items[0].tests={}},false,'tests must be an array');
+run('invalid test status',q=>{q.items[0].tests=[{name:'CI',status:'success'}]},false,'invalid test status');
+run('missing test name',q=>{q.items[0].tests=[{status:'pending'}]},false,'missing test name');
+run('duplicate test names',q=>{done(q).tests.push({name:'functional',status:'pending'})},false,'duplicate test name');
+run('passed test without evidence',q=>{done(q).tests[0].evidence=' '},false,'passed test without evidence');
+run('done without tests',q=>{done(q).tests=[]},false,'done without passing test evidence');
+run('skipped test alone cannot prove completion',q=>{done(q).tests[0].status='skipped'},false,'done without passing test evidence');
+run('optional skipped test with passing evidence',q=>{done(q).tests.push({name:'optional',status:'skipped'})},true);
+run('done with failed test',q=>{done(q).tests.push({name:'security',status:'failed'})},false,'done with unresolved test result');
+run('done with running test',q=>{done(q).tests.push({name:'security',status:'running'})},false,'done with unresolved test result');
+run('done with unfinished dependency',q=>{const b=addB(q);done(q).dependencies=['b'];b.state='queued'},false,'done with unfinished dependency');
+run('done with completed dependency',q=>{done(q);addB(q).dependencies=['a']},true);
+run('queued work may have unfinished dependency',q=>{addB(q).dependencies=['a']},true);
 if(process.exitCode) process.exit(process.exitCode);
 console.log('Project OS work queue fixture tests passed');
