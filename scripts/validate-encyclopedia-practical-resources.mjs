@@ -70,6 +70,11 @@ for(const resource of resources){
         continue;
       }
       if(data.resourceId!==resource.resourceId) errors.push(`${resource.resourceId}: file resourceId mismatch.`);
+      if(data.status!==resource.status) errors.push(`${resource.resourceId}: file status differs from registry.`);
+      const expectedLessonIds=arr(resource.lessonIds);
+      if(!Array.isArray(data.lessonIds) || data.lessonIds.length!==expectedLessonIds.length || new Set(data.lessonIds).size!==data.lessonIds.length || data.lessonIds.some(id=>typeof id!=='string' || !expectedLessonIds.includes(id))){
+        errors.push(`${resource.resourceId}: file lessonIds differ from registry.`);
+      }
       if(resource.publicationAuthorized===true && data.reviewControl?.publicationAuthorized!==true){
         errors.push(`${resource.resourceId}: registry authorization requires explicit file publication authorization.`);
       }
