@@ -85,6 +85,7 @@ for(const resource of resources){
   }
 }
 
+const scannedLessons=new Map();
 function walk(dir){
   if(!fs.existsSync(dir)) return;
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
@@ -92,6 +93,7 @@ function walk(dir){
     if(entry.isDirectory()) walk(file);
     else if(entry.isFile() && /^thc-enc-\d+\.json$/i.test(entry.name)){
       const lesson=readJson(file);
+      scannedLessons.set(file,lesson);
       if(typeof lesson.route==='string'){
         const routeKey=lesson.route.toLowerCase();
         if(byPublicRoute.has(routeKey)) errors.push(`${byPublicRoute.get(routeKey)}: publicRoute collides with lesson route ${lesson.route} (${lesson.id}).`);
@@ -125,8 +127,8 @@ for(const resource of resources){
     if(number>0){
       const volume=String(Math.ceil(number/20)).padStart(2,'0');
       const file=path.join(encRoot,`volume-${volume}`,'lessons',`thc-enc-${String(number).padStart(3,'0')}.json`);
-      if(fs.existsSync(file)){
-        const lesson=readJson(file);
+      const lesson=scannedLessons.get(file);
+      if(lesson){
         found=lesson.id===lessonId && arr(lesson.practicalResources).some(x=>x?.resourceId===resource.resourceId);
       }
     }
