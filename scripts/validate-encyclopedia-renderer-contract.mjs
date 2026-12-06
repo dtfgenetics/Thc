@@ -41,7 +41,11 @@ const required=[
   ['tablet breakpoint','@media(max-width:900px)'],
   ['horizontal table overflow','overflow-x:auto'],
   ['print/offline reading support','@media print'],
-  ['stable lesson visual anchor','<!-- THC-ENC-VISUAL-ANCHOR -->']
+  ['stable lesson visual anchor','<!-- THC-ENC-VISUAL-ANCHOR -->'],
+  ['direct lesson reading navigation','href="#core-science">Read lesson'],
+  ['mobile touch target','.thc-nav .thc-btn{min-height:44px'],
+  ['responsive teaching figure images','.thc-main figure img{max-width:100%;height:auto}'],
+  ['readable figure captions','.thc-main figcaption{font-size:.9rem;line-height:1.55']
 ];
 for(const [label,needle] of required)if(!src.includes(needle))errors.push('renderer missing '+label);
 for(const [label,needle] of [['durable lesson visual preservation marker','data-thc-lesson-visual-id='],['durable lesson visual figure fallback','lessonVisualFigurePattern']])if(!visualHelper.includes(needle))errors.push('visual preservation helper missing '+label);
@@ -58,6 +62,7 @@ if((preserved.match(/data-thc-lesson-visual-id=/g)||[]).length!==1)errors.push('
 const alreadyRendered=preserveExistingLessonVisual({slug:'thc-enc-041',existingRaw:visualFixture,content:freshFixture.replace('<!-- THC-ENC-VISUAL-ANCHOR -->',visualFixture+'<!-- THC-ENC-VISUAL-ANCHOR -->')});
 if((alreadyRendered.match(/data-thc-lesson-visual-id=/g)||[]).length!==1)errors.push('renderer must not duplicate a visual already present in new content');
 
+if((src.match(/\$\{esc\(a\.objective\)\}/g)||[]).length!==1) errors.push('Renderer must display the lesson objective exactly once.');
 if(errors.length){
   console.error('Encyclopedia renderer validation failed:');
   errors.forEach(e=>console.error(' - '+e));
