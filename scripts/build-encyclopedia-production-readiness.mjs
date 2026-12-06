@@ -31,7 +31,21 @@ const scoreById = byId(scorecard.lessons);
 const evidenceById = byId(evidence.lessons);
 const rationaleById = byId(rationales.lessons);
 const visualById = byId(visuals.items);
-const approvedVisualById = byId(approvedVisuals.assets);
+const approvedVisualById = new Map();
+for (const asset of arr(approvedVisuals.assets)) {
+  const id = asset.lessonId || asset.id;
+  if (!approvedVisualById.has(id)) approvedVisualById.set(id, []);
+  approvedVisualById.get(id).push(asset);
+}
+function inspectVisual(asset) {
+  const relative = String(asset.repositoryPath || '');
+  const absolute = path.resolve(root, relative);
+  const inside = relative && absolute.startsWith(root + path.sep);
+  const exists = Boolean(inside && fs.existsSync(absolute) && fs.statSync(absolute).isFile() && fs.realpathSync(absolute).startsWith(fs.realpathSync(root) + path.sep));
+  const digest = exists ? crypto.createHash('sha256').update(fs.readFileSync(absolute)).digest('hex') : null;
+  const integrity = exists && /^[a-f0-9]{64}$/i.test(String(asset.sha256 || '')) && digest === String(asset.sha256).toLowerCase();
+  return {...asset, exists, digest, integrity, approved: Boolean(asset.approvedAssetId) && asset.assetQaStatus === 'approved' && asset.publicationAuthorized === false && integrity};
+}
 const sourceById = byId(sourceQueue.lessons || sourceQueue.items || []);
 const priorityById = byId(evidencePriority.lessons || []);
 
@@ -49,7 +63,10 @@ const lessons = ids.map(id => {
   const e = evidenceById.get(id) || {};
   const r = rationaleById.get(id) || {};
   const v = visualById.get(id) || {};
-  const av = approvedVisualById.get(id) || {};
+  const visualAssets = (approvedVisualById.get(id) || []).map(inspectVisual);
+  const validAssets = visualAssets.filter(asset => asset.approved);
+  const uniqueAssets = [...new Map(validAssets.map(asset => [asset.repositoryPath, asset])).values()];
+  const av = uniqueAssets[0] || visualAssets[0] || {};
   const q = sourceById.get(id) || {};
   const p = priorityById.get(id) || {};
 
@@ -59,12 +76,10 @@ const lessons = ids.map(id => {
   const claimEvidenceReviewed = ['independent_science_review_complete','approved'].includes(claimEvidenceReviewState);
   const claimEvidenceComplete = claimEvidenceMapped && claimEvidenceReviewed;
   const sourcesResolved = q.resolutionState === 'authority_links_available_claim_review_pending' || q.resolutionState === 'source_traceable_authority_review_pending';
-  const approvedAssetPath=String(av.repositoryPath||'');
-  const approvedAssetAbs=approvedAssetPath?path.join(root,approvedAssetPath):null;
-  const approvedAssetExists=Boolean(approvedAssetAbs)&&fs.existsSync(approvedAssetAbs);
-  const approvedAssetSha256=approvedAssetExists?crypto.createHash('sha256').update(fs.readFileSync(approvedAssetAbs)).digest('hex'):null;
-  const approvedAssetIntegrity=approvedAssetExists && /^[a-f0-9]{64}$/i.test(String(av.sha256||'')) && approvedAssetSha256===String(av.sha256).toLowerCase();
-  const visualApproved = Boolean(av.approvedAssetId) && av.assetQaStatus === 'approved' && av.publicationAuthorized === false && approvedAssetIntegrity;
+  const approvedAssetExists = av.exists === true;
+  const approvedAssetSha256 = av.digest || null;
+  const approvedAssetIntegrity = av.integrity === true;
+  const visualApproved = uniqueAssets.length > 0;
   const rationaleReviewed = r.reviewState === 'approved' || r.reviewState === 'independent_review_complete';
   const authorizationRecords = [s.publicationAuthorized, e?.publicationState?.publicationAuthorized].filter(x => typeof x === 'boolean');
   const authorizationConflict = authorizationRecords.includes(true) && authorizationRecords.includes(false);
@@ -121,11 +136,14 @@ const lessons = ids.map(id => {
     visual:{
       briefReady:Boolean(v.queueId),
       approved:visualApproved,
+      approvedAssetCount:uniqueAssets.length,
+      assetRecordCount:visualAssets.length,
+      approvedAssetIds:uniqueAssets.map(asset => asset.approvedAssetId),
       approvedAssetId:av.approvedAssetId || null,
       approvedRepositoryPath:av.repositoryPath || null,
       approvedAssetExists,
       approvedAssetIntegrity,
-      approvedAssetSha256:av.sha256 || null,
+      approvedAssetSha256:av.sha256 ? String(av.sha256).toLowerCase() : null,
       currentAssetSha256:approvedAssetSha256,
       approvedAssetBytes:Number(av.bytes || 0) || null,
       accuracyReview:v.accuracyReview || null,
