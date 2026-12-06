@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Qualify exact source and read the five public Atlas paths. No credentials or writes.
+# Qualify exact source and read the exact public Atlas paths. No credentials or writes.
 set -euo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$repo"

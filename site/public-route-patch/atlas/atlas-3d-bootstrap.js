@@ -41,6 +41,11 @@ function bindTextInspector(host) {
   const link = document.querySelector('[data-inspector-link]');
   if (!title || !copy || !kicker || !link) return;
 
+  const resetButton = document.querySelector('[data-plant-reset]');
+  const initial = {
+    title: title.textContent, copy: copy.textContent, kicker: kicker.textContent,
+    href: link.getAttribute('href'), linkText: link.textContent
+  };
   let data;
   let selection = 0;
   const describe = async (id) => {
@@ -78,6 +83,18 @@ function bindTextInspector(host) {
   for (const button of document.querySelectorAll('[data-plant-focus]')) {
     button.addEventListener('click', () => describe(button.dataset.plantFocus));
   }
+  resetButton?.addEventListener('click', () => {
+    // Invalidate an in-flight text selection even if graphics just regained
+    // control. The active renderer is responsible for its own reset.
+    selection++;
+    if (host.dataset.controlsReady === 'true') return;
+    title.textContent = initial.title;
+    copy.textContent = initial.copy;
+    kicker.textContent = initial.kicker;
+    if (initial.href === null) link.removeAttribute('href');
+    else link.setAttribute('href', initial.href);
+    link.textContent = initial.linkText;
+  });
   window.addEventListener('plant-atlas:focus', event => describe(event.detail?.id));
 }
 

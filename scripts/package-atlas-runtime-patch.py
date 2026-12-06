@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a review-only five-file Atlas patch from an exact, canonical-mirrored commit."""
+"""Build a review-only six-file Atlas patch from an exact, canonical-mirrored commit."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,7 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-3d-bootstrap.js",
     "atlas/atlas-3d.js",
     "atlas/atlas-anatomy-index-v1.js",
+    "atlas/atlas-guided-tour-v1.js",
     V4_RENDERER,
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
@@ -109,7 +110,7 @@ def write_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
 def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None:
     with zipfile.ZipFile(out) as archive:
         if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
-            raise ValueError("Atlas archive paths do not exactly match the five allowed files")
+            raise ValueError("Atlas archive paths do not exactly match the exact Atlas release scope")
         if archive.getinfo(MANIFEST).file_size > 16 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
             raise ValueError("Atlas archive provenance or checksums do not match")
         for path, expected in payload.items():

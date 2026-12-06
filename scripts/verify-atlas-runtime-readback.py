@@ -48,7 +48,7 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
         raise ValueError("qualification ZIP size or SHA-256 does not match")
     with zipfile.ZipFile(BytesIO(raw)) as z:
         if sorted(z.namelist()) != sorted((*PATHS, MANIFEST)):
-            raise ValueError("archive must contain exactly the five Atlas files and the review manifest")
+            raise ValueError("archive must contain exactly the allowed Atlas files and the review manifest")
         if not 0 < z.getinfo(MANIFEST).file_size <= MAX_MANIFEST:
             raise ValueError("review manifest size is outside limits")
         manifest = json.loads(z.read(MANIFEST))
