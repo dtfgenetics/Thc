@@ -39,18 +39,19 @@ for(let i=0;i<rows.length;i++){
 }
 
 errors.push(...queueErrors(rows.filter(Boolean),queue));
-const notReadyRows=rows.filter(x=>x.state!=='release_ready');
+const notReadyRows=rows.filter(x=>x&&typeof x==='object'&&x.state!=='release_ready');
 if(queue.length!==notReadyRows.length) errors.push('Work queue length must equal non-release-ready lesson count.');
-const queuedIds=new Set(queue.map(x=>x.lessonId));
+const queuedIds=new Set(queue.filter(Boolean).map(x=>x.lessonId));
 for(const row of notReadyRows) if(!queuedIds.has(row.id)) errors.push(row.id+': missing from work queue');
 for(let i=1;i<queue.length;i++){
   const a=queue[i-1], b=queue[i];
+  if(!a||!b)continue;
   if(Number(a.evidencePriorityScore||0)<Number(b.evidencePriorityScore||0)) errors.push('Work queue evidence priority is not descending at rank '+(i+1));
 }
 
 const strict=process.argv.includes('--strict');
 if(strict){
-  const notReady=rows.filter(x=>x.state!=='release_ready');
+  const notReady=rows.filter(x=>!x||x.state!=='release_ready');
   if(notReady.length) errors.push(notReady.length+' lesson(s) are not release_ready');
 }
 
