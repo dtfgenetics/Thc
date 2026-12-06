@@ -77,6 +77,12 @@ on:
 permissions:
   contents: read
 
+# Superseded PR heads do not need to consume another complete corpus run.
+# Main and manual release evidence runs remain independent and uncancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   encyclopedia:
     name: Validate 420+ encyclopedia production system
