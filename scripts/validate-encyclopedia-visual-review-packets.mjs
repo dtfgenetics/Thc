@@ -1,18 +1,20 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectApprovedVisual } from './lib/encyclopedia-approved-visuals.mjs';
+import { reviewBindingError } from './lib/encyclopedia-visual-review-binding.mjs';
 
 const root=process.cwd();
 const reviewDir=path.join(root,'review','encyclopedia-visuals');
 const errors=[];
 const decisions=new Set(['approved','changes_requested','rejected']);
 const booleanFields=['scienceAccuracy','labelingAccuracy','misconceptionSafety','accessibilityQuality','provenanceRights','responsiveLegibility'];
-const files=fs.existsSync(reviewDir)?fs.readdirSync(reviewDir).filter(x=>/^(?:batch-\d{3}|produced-review-\d{3})\.json$/i.test(x)).sort():[];
+const files=fs.existsSync(reviewDir)?fs.readdirSync(reviewDir).filter(x=>/^(?:batch-\d{3,}|produced-review-\d{3,})\.json$/i.test(x)).sort():[];
 const indexPath=path.join(reviewDir,'index.json');
 const hasIndex=fs.existsSync(indexPath);
 if(!hasIndex) errors.push('Visual review index.json is required, including for empty queues.');
 const index=hasIndex?JSON.parse(fs.readFileSync(indexPath,'utf8')):{batches:[]};
-const packetFiles=fs.existsSync(reviewDir)?fs.readdirSync(reviewDir).filter(x=>/^(?:batch-\d{3}|produced-review-\d{3})\.(?:json|md)$/i.test(x)):[];
+const packetFiles=fs.existsSync(reviewDir)?fs.readdirSync(reviewDir).filter(x=>/^(?:batch-\d{3,}|produced-review-\d{3,})\.(?:json|md)$/i.test(x)):[];
 let rows=0, productionBriefRows=0, existingRasterRows=0, completed=0, approved=0;
 for(const file of files){
   const packet=JSON.parse(fs.readFileSync(path.join(reviewDir,file),'utf8'));
@@ -34,6 +36,9 @@ for(const file of files){
     for(const key of booleanFields) if(typeof r[key]!=='boolean') errors.push(`${item.lessonId}: ${key} must be true/false for completed review`);
     if(r.decision==='approved'){
       approved++;
+      const actual=inspectApprovedVisual(root,{...item,repositoryPath:item.targetRepositoryPath});
+      const bindingError=reviewBindingError(item,actual.pngSignatureValid?actual.digest:null);
+      if(bindingError)errors.push(item.lessonId+': '+bindingError);
       for(const key of booleanFields) if(r[key]!==true) errors.push(`${item.lessonId}: approved review requires ${key}=true`);
       if(!existingRaster&&!item.machinePreflightPassed) errors.push(`${item.lessonId}: cannot approve with failed machine preflight`);
       if(existingRaster&&(!Array.isArray(item.candidateAssetPaths)||item.candidateAssetPaths.length<1)) errors.push(`${item.lessonId}: existing raster approval requires candidateAssetPaths`);
