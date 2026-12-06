@@ -38,6 +38,7 @@ for(const resource of resources){
   if(!arr(resource.lessonIds).length) errors.push(`${resource.resourceId||'unknown'} has no lessonIds.`);
   if(arr(resource.lessonIds).some(id=>typeof id!=='string' || !/^THC-ENC-\d{3,}$/.test(id))) errors.push(`${resource.resourceId}: invalid lesson ID.`);
   if(new Set(arr(resource.lessonIds)).size!==arr(resource.lessonIds).length) errors.push(`${resource.resourceId}: duplicate lessonIds.`);
+  if(typeof resource.status!=='string' || !resource.status.trim()) errors.push(`${resource.resourceId}: resource status must be a nonempty string.`);
   if(typeof resource.publicationAuthorized!=='boolean') errors.push(`${resource.resourceId}: publicationAuthorized must be boolean.`);
   if(resource.publicationAuthorized===true && resource.status!=='approved') errors.push(`${resource.resourceId}: publicationAuthorized=true requires status=approved.`);
   if(resource.status==='approved' && resource.publicationAuthorized!==true) errors.push(`${resource.resourceId}: approved resource requires publicationAuthorized=true.`);
@@ -92,10 +93,22 @@ function walk(dir){
     const file=path.join(dir,entry.name);
     if(entry.isDirectory()) walk(file);
     else if(entry.isFile() && /^thc-enc-\d+\.json$/i.test(entry.name)){
-      const lesson=readJson(file);
+      let lesson;
+      try { lesson=readJson(file); }
+      catch(error) {
+        errors.push(`${file}: unreadable lesson JSON (${error.message}).`);
+        continue;
+      }
+      if(!lesson || typeof lesson!=='object' || Array.isArray(lesson)){
+        errors.push(`${file}: lesson JSON must be an object.`);
+        continue;
+      }
+      if(lesson.practicalResources!==undefined && !Array.isArray(lesson.practicalResources)){
+        errors.push(`${lesson.id||file}: practicalResources must be an array.`);
+      }
       scannedLessons.set(file,lesson);
       if(typeof lesson.route==='string'){
-        const routeKey=lesson.route.toLowerCase();
+        const routeKey=lesson.route.toLowerCase().replace(/\/+$/,'')+'/';
         if(byPublicRoute.has(routeKey)) errors.push(`${byPublicRoute.get(routeKey)}: publicRoute collides with lesson route ${lesson.route} (${lesson.id}).`);
       }
       const seenLinks=new Set();

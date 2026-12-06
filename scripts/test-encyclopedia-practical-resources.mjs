@@ -113,6 +113,18 @@ try{
   runFixture([approved],{id:lessonId,route:'/learn/workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
   runFixture([approved],{id:lessonId,route:'/Learn/Workbook/',practicalResources:[link]},/publicRoute collides with lesson route/);
   runFixture([approved],{id:lessonId,route:'/learn/encyclopedia/thc-enc-001/',practicalResources:[link]});
+  runFixture([approved],{id:lessonId,route:'/learn/workbook',practicalResources:[link]},/publicRoute collides with lesson route/);
+  runFixture([approved],{id:lessonId,practicalResources:{resourceId:id}},/practicalResources must be an array/);
+  runFixture([approved],null,/lesson JSON must be an object/);
+  runFixture([approved],[],/lesson JSON must be an object/);
+  put(lessonPath,'{broken',true);
+  const brokenLesson=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
+  assert.equal(brokenLesson.status,1,brokenLesson.stdout+brokenLesson.stderr);
+  assert.match(brokenLesson.stderr,/unreadable lesson JSON/);
+  put(relative,{resourceId:id,lessonIds:[lessonId]});
+  runFixture([{...base,status:undefined}],{id:lessonId,practicalResources:[{resourceId:id,path:relative}]},/resource status must be a nonempty string/);
+  put(relative,{resourceId:id,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
+  runFixture([approved],{id:lessonId,practicalResources:[link]});
   // A reverse link must be present in the same canonical lesson scan, not a symlink.
   put('outside-lesson.json',{id:lessonId,practicalResources:[link]});
   fs.unlinkSync(path.join(root,lessonPath));
