@@ -1,3 +1,5 @@
+import { inspectLessonCrossLinks } from './lib/encyclopedia-crosslinks.mjs';
+import { splitMisconceptionPair } from './lib/encyclopedia-copy-pair.mjs';
 import { displaySourceNote } from './lib/encyclopedia-source-note-display.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -106,17 +108,7 @@ const sourceNotesHtml=a=>{
     return '<li>'+linked+'</li>';
   }).join('')+'</ol>';
 };
-const relatedIds=a=>{
-  const raw=Array.isArray(a?.crossLinks)?a.crossLinks.join(' '):String(a?.crossLinks||'');
-  const out=[];
-  const seen=new Set();
-  for(const m of raw.matchAll(/THC-ENC-(\d{3,})/g)){
-    const id='THC-ENC-'+m[1];
-    if(id===a.id||seen.has(id)||!registryById.has(id)) continue;
-    seen.add(id);out.push(id);
-  }
-  return out.slice(0,8);
-};
+const relatedIds=a=>inspectLessonCrossLinks(a?.crossLinks,registryById,a?.id).ids.slice(0,8);
 const relatedLessonsHtml=a=>{
   const ids=relatedIds(a);
   if(!ids.length) return '<p class="thc-empty-state">No directly mapped related lessons are available for this entry yet.</p>';
@@ -135,7 +127,7 @@ const downloadsHtml=a=>{
   return '<section class="thc-downloads"><h2 id="downloads">Downloads</h2><div class="thc-tools">'+approved.map(x=>`<a href="${esc(x.publicRoute)}" download>${esc(x.title||x.resourceId||'Download')}<span>↓</span></a>`).join('')+'</div></section>';
 };
 const records=a=>`<div class="thc-records">${(a||[]).map((x,i)=>{if(x&&typeof x==='object')return `<article><h3>${esc(x.field||`Record ${i+1}`)}</h3><p>${esc(x.requirement||x.description||'')}</p></article>`;return `<article><h3>Record ${i+1}</h3><p>${esc(x)}</p></article>`}).join('')}</div>`;
-const misconceptionPairs=a=>(a||[]).map(x=>{if(x&&typeof x==='object'){return [String(x.claim||x.misconception||'').trim(),String(x.correction||x.explanation||'').trim()]};const s=String(x);const i=s.indexOf(':');return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:[s.trim(),''];}).filter(([claim])=>claim);
+const misconceptionPairs=a=>(a||[]).map(x=>{if(x&&typeof x==='object'){return [String(x.claim||x.misconception||'').trim(),String(x.correction||x.explanation||'').trim()]};const s=String(x);const pair=splitMisconceptionPair(s);return pair?[pair.claim,pair.correction]:[s.trim(),''];}).filter(([claim])=>claim);
 const paired=a=>`<ol class="thc-paired" aria-label="Misconceptions and scientific corrections">${a.map(([claim,correction])=>`<li><p><strong>Misconception:</strong> ${esc(claim)}</p>${correction?`<p><strong>Correction:</strong> ${esc(correction)}</p>`:''}</li>`).join('')}</ol>`;
 const evidence=a=>Array.isArray(a)?a:[a].filter(Boolean);
 const sourceNotes=a=>Array.isArray(a)?a:[];
