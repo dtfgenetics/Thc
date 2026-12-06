@@ -247,10 +247,16 @@ activate() {
   backup="$backup_root/$backup_id"
   manifest="$backup/manifest.tsv"
 
-  rm -rf "$stage"
-  mkdir -p "$stage" "$backup"
-  tar -xzf "$incoming" -C "$stage"
-  validate_stage "$stage" "$source_sha"
+  # Validate before creating a backup. A rejected or truncated archive must
+  # not leave a full extracted staging tree on the hosting filesystem.
+  (
+    trap 'rm -rf -- "$stage"' EXIT
+    mkdir -- "$stage"
+    tar -xzf "$incoming" -C "$stage"
+    validate_stage "$stage" "$source_sha"
+    trap - EXIT
+  )
+  mkdir -p "$backup"
   backup_metadata "$public_root" "$backup"
   printf '%s\n' "$scope" > "$backup/scope"
   printf '%s\n' "$source_sha" > "$backup/source-sha"
@@ -323,6 +329,27 @@ rollback() {
   [[ -s "$backup/manifest.tsv" ]] || die "backup manifest is missing"
   [[ -s "$backup/scope" ]] || die "backup scope marker is missing"
   [[ "$(cat "$backup/scope")" == "$scope" ]] || die "rollback scope does not match backup scope"
+
+  # Rollback consumes saved route trees. Reject replay or an older snapshot
+  # before moving any live path, and check the entire manifest first.
+  [[ ! -e "$backup/rolled-back-at" ]] || die "backup has already been rolled back"
+  [[ -f "$public_root/.dtf-last-backup" && ! -L "$public_root/.dtf-last-backup" ]] || die "current rollback marker is missing"
+  [[ "$(cat "$public_root/.dtf-last-backup")" == "$backup_id" ]] || die "backup is not the current rollback"
+  scope_items "$scope"
+  local item had_old extra allowed candidate
+  local -A seen=()
+  while IFS=$'\t' read -r item had_old extra; do
+    allowed=0
+    for candidate in "${ITEMS[@]}"; do
+      if [[ "$item" == "$candidate" ]]; then allowed=1; break; fi
+    done
+    [[ "$allowed" == 1 && "$had_old" =~ ^[01]$ && -z "$extra" ]] || die "invalid rollback manifest row"
+    [[ ! ${seen[$item]+present} ]] || die "duplicate rollback manifest item: $item"
+    seen[$item]=1
+    if [[ "$had_old" == 1 ]]; then
+      [[ -e "$backup/$item" || -L "$backup/$item" ]] || die "backup is missing previous item: $item"
+    fi
+  done < "$backup/manifest.tsv"
 
   failed="$backup/failed-release-$(date -u +%Y%m%dT%H%M%SZ)"
   restore_manifest "$public_root" "$backup" "$failed"
