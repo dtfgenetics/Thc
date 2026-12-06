@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { approvedVisualInventory, uniqueApprovedVisuals } from './lib/encyclopedia-approved-visuals.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 
 const root = process.cwd();
@@ -31,21 +31,7 @@ const scoreById = byId(scorecard.lessons);
 const evidenceById = byId(evidence.lessons);
 const rationaleById = byId(rationales.lessons);
 const visualById = byId(visuals.items);
-const approvedVisualById = new Map();
-for (const asset of arr(approvedVisuals.assets)) {
-  const id = asset.lessonId || asset.id;
-  if (!approvedVisualById.has(id)) approvedVisualById.set(id, []);
-  approvedVisualById.get(id).push(asset);
-}
-function inspectVisual(asset) {
-  const relative = String(asset.repositoryPath || '');
-  const absolute = path.resolve(root, relative);
-  const inside = relative && absolute.startsWith(root + path.sep);
-  const exists = Boolean(inside && fs.existsSync(absolute) && fs.statSync(absolute).isFile() && fs.realpathSync(absolute).startsWith(fs.realpathSync(root) + path.sep));
-  const digest = exists ? crypto.createHash('sha256').update(fs.readFileSync(absolute)).digest('hex') : null;
-  const integrity = exists && /^[a-f0-9]{64}$/i.test(String(asset.sha256 || '')) && digest === String(asset.sha256).toLowerCase();
-  return {...asset, exists, digest, integrity, approved: Boolean(asset.approvedAssetId) && asset.assetQaStatus === 'approved' && asset.publicationAuthorized === false && integrity};
-}
+const approvedVisualById = approvedVisualInventory(root, arr(approvedVisuals.assets));
 const sourceById = byId(sourceQueue.lessons || sourceQueue.items || []);
 const priorityById = byId(evidencePriority.lessons || []);
 
@@ -63,9 +49,8 @@ const lessons = ids.map(id => {
   const e = evidenceById.get(id) || {};
   const r = rationaleById.get(id) || {};
   const v = visualById.get(id) || {};
-  const visualAssets = (approvedVisualById.get(id) || []).map(inspectVisual);
-  const validAssets = visualAssets.filter(asset => asset.approved);
-  const uniqueAssets = [...new Map(validAssets.map(asset => [asset.repositoryPath, asset])).values()];
+  const visualAssets = approvedVisualById.get(id) || [];
+  const uniqueAssets = uniqueApprovedVisuals(visualAssets);
   const av = uniqueAssets[0] || visualAssets[0] || {};
   const q = sourceById.get(id) || {};
   const p = priorityById.get(id) || {};
