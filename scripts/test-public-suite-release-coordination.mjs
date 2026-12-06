@@ -79,3 +79,17 @@ test('the checked-in release guard refuses stale, wrong-ref, wrong-SHA and unrea
   git('-C', 'checkout', 'remote', 'set-url', 'origin', '../missing');
   assert.match(check({}).stderr, /could not verify current main/);
 });
+
+test('legacy game recovery validates pushes but only mutates on an exact manual main dispatch', () => {
+  const recovery = workflow('deploy-games-suite-lock-recovery');
+  assert.match(recovery, /^  push:/m);
+  assert.match(recovery, /^  validate-hardened-publisher:/m);
+  const deploy = recovery.split('  deploy-current-games-suite:')[1];
+  assert.match(deploy, /if: github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main'/);
+  assert.match(deploy, /ref: \$\{\{ github\.sha \}\}/);
+  assert.match(deploy, /artifact_sha.*gh run view/);
+  assert.match(deploy, /\.master !== process\.env\.GITHUB_SHA/);
+  assert.equal(deploy.match(/bash scripts\/verify-public-suite-release-source\.sh/g).length, 2);
+  assert.ok(deploy.indexOf('Recheck exact recovery source before any WordPress mutation') <
+    deploy.indexOf('Recover stale transactions and temporary bridges'));
+});
