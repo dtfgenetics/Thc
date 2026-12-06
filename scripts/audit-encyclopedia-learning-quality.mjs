@@ -110,6 +110,7 @@ if(summary.placeholderIssues)hardErrors.push(summary.placeholderIssues+' lesson(
 if(strict){
   if(summary.individualCanonical!==rows.length)hardErrors.push((rows.length-summary.individualCanonical)+' lesson(s) are not individual canonical files.');
   if(summary.visualComplete!==rows.length)hardErrors.push((rows.length-summary.visualComplete)+' lesson(s) lack an approved teaching visual.');
+  if(summary.fullyComplete!==rows.length)hardErrors.push((rows.length-summary.fullyComplete)+' lesson(s) fail the complete learning-quality contract.');
 }
 if(hardErrors.length){
   for(const e of hardErrors)console.error('ERROR: '+e);
