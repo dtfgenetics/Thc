@@ -144,12 +144,13 @@ jobs:
         run: npm run build:encyclopedia-visual-preflight
       - name: Regression-test visual promotion target safety
         run: node scripts/test-encyclopedia-visual-promotion-target-safety.mjs
-      - name: Build visual promotion manifest
-        run: npm run build:encyclopedia-visual-promotion
       - name: Build and validate visual reviewer handoff
         run: |
           node scripts/build-encyclopedia-visual-review-packets.mjs
           node scripts/validate-encyclopedia-visual-review-packets.mjs
+          node scripts/build-encyclopedia-visual-review-ledger.mjs
+      - name: Build visual promotion manifest
+        run: npm run build:encyclopedia-visual-promotion
       - name: Regression-test approved visual asset integrity
         run: node scripts/test-encyclopedia-approved-asset-integrity.mjs
       - name: Build exact approved visual asset ledger
