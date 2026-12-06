@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Stage a fixed cross-volume collection, never promote public images."""
+import argparse
 import hashlib
 import html
 import importlib.util
@@ -50,14 +51,20 @@ def stage(row,chapters,roles,asset_root):
     return result
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--batch",choices=["01","03"],default="01")
+    args=parser.parse_args()
+    expected={"01":14,"03":6}[args.batch]
+    register=REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
+    report_path=REPORT.with_name(REPORT.name.replace("batch-01","batch-"+args.batch))
     collector.self_test()
     plan=json.loads(PLAN.read_text())
     chapters={c["id"]:c for c in plan["chapters"]}
-    rows=json.loads(REGISTER.read_text())["candidates"]
-    if len(chapters)!=420 or len(rows)!=14:
+    rows=json.loads(register.read_text())["candidates"]
+    if len(chapters)!=420 or len(rows)!=expected:
         raise ValueError("unexpected collection scope")
     paths=[validate(r,chapters,plan["roles"],plan["chapterAssetRoot"]) for r in rows]
-    if len(set(paths))!=14 or len({r["sourcePage"] for r in rows})!=14:
+    if len(set(paths))!=expected or len({r["sourcePage"] for r in rows})!=expected:
         raise ValueError("duplicate candidate")
     try:
         validate(dict(rows[0],slot=1),chapters,plan["roles"],plan["chapterAssetRoot"])
@@ -76,7 +83,7 @@ def main():
         time.sleep(1.5)
     ROOT.mkdir(parents=True,exist_ok=True)
     report={"schemaVersion":1,"boundary":"Staged candidates; no public promotion or approval.","summary":{"registered":len(rows),"staged":sum(r["downloaded"] for r in results),"blocked":sum(not r["downloaded"] for r in results)},"candidates":results}
-    REPORT.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    report_path.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print(json.dumps(report["summary"]))
     if not report["summary"]["staged"]:
         raise SystemExit("No source files staged")
