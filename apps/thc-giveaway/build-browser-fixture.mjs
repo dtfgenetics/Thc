@@ -33,6 +33,9 @@ const assertions=String.raw`<script>
    check(gl.getError()===gl.NO_ERROR&&opaque>500,'actual 3D mesh pixels rendered');
   }
   check($('start').disabled,'requires host preparation');
+  check(document.querySelector('[data-broadcast-engine="opening-v1"]'),'broadcast engine enabled');
+  $('broadcast').click();check(document.querySelector('.race').classList.contains('broadcast-mode'),'broadcast presentation enabled');
+  check(root.scrollWidth<=width+1,'broadcast layout fits viewport');$('broadcast').click();
   check(document.querySelector('[data-duck-model="sculpted-v2"]'),'sculpted model active');
   check(document.querySelector('[data-finale-engine="spark-trails-v1"]'),'finale renderer enabled');
   check($('sound').getAttribute('aria-pressed')==='false'&&!soundOn&&audio===null,'sound starts muted without autoplay');
@@ -55,8 +58,8 @@ const assertions=String.raw`<script>
   $('gift').value='Demo B';$('apply').click();
   check(!$('arenaStart').disabled,'prepare enables start');
   const before=canvas.toDataURL();$('arenaStart').click();
-  check($('countdown').textContent==='3','countdown starts');
-  advance(3000);advance(8000);
+  check($('countdown').textContent==='3','countdown starts');check(!$('openingTitle').hidden,'opening title visible');
+  advance(3000);check($('openingTitle').hidden,'opening title clears at race start');advance(8000);
   check(canvas.toDataURL()!==before,'animated scene changes');
   check(document.querySelector('[data-duck-animation="paddle-rig-v1"]'),'articulated character renderer enabled');
   const poseA=duckPose(.1,1,true),poseB=duckPose(.3,1,true);
