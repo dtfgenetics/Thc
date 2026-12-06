@@ -68,5 +68,18 @@ run('missing verification time',q=>{deployed(q).deployment.verifiedAt=null},fals
 run('future verification time',q=>{deployed(q).deployment.verifiedAt='2026-10-07T00:00:00Z'},false,'invalid deployment verification timestamp');
 run('unresolved completion blocker',q=>{done(q).blocker='unresolved'},false,'unresolved blocker');
 run('completed item with lease',q=>{done(q).lease={worker:'a',expiresAt:'2026-10-07T00:00:00Z'}},false,'done with active lease');
+function pr(a){a.pullRequest=123;a.headSha='a'.repeat(40);a.state='review';return a}
+run('active PR collision',q=>{pr(q.items[0]);addB(q)},false,'active pull request collision');
+run('same PR number across repositories',q=>{pr(q.items[0]);addB(q).ownerRepo='dtfgenetics/Tools'},true);
+run('historical PR reuse',q=>{const a=pr(q.items[0]);const b=addB(q);b.state='superseded'},true);
+run('invalid PR number',q=>{pr(q.items[0]).pullRequest=0},false,'invalid pull request number');
+run('short head SHA',q=>{pr(q.items[0]).headSha='abc123'},false,'missing exact head SHA');
+run('missing head SHA',q=>{pr(q.items[0]).headSha=null},false,'missing exact head SHA');
+run('duplicate criterion ID',q=>{q.items[0].acceptanceCriteria.push({id:'x',status:'pending'})},false,'duplicate acceptance criterion');
+run('missing criterion ID',q=>{delete q.items[0].acceptanceCriteria[0].id},false,'missing acceptance criterion id');
+run('partial acceptance without evidence',q=>{q.items[0].acceptanceCriteria[0].status='passed'},false,'accepted criterion without evidence');
+run('expired review lease',q=>{q.items[0].state='review';q.items[0].lease={worker:'a',expiresAt:'2026-10-06T02:29:00Z'}},false,'expired lease');
+run('queued item with lease',q=>{q.items[0].lease={worker:'a',expiresAt:'2026-10-06T03:30:00Z'}},false,'inactive state has lease');
+run('blank lease worker',q=>{q.items[0].state='claimed';q.items[0].lease={worker:' ',expiresAt:'2026-10-06T03:30:00Z'}},false,'lease missing worker');
 if(process.exitCode) process.exit(process.exitCode);
 console.log('Project OS work queue fixture tests passed');

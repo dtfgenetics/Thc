@@ -6,6 +6,7 @@ const q=JSON.parse(fs.readFileSync(queuePath,'utf8'));
 const errors=[];
 const ids=new Set();
 const branches=new Map();
+const activePRs=new Map();
 const graph=new Map();
 const active=new Set(['claimed','in_progress','review','release','live_verification']);
 const validStates=new Set(['queued','claimed','in_progress','blocked','review','release','live_verification','done','failed','superseded']);
@@ -28,21 +29,36 @@ for(const [i,x] of items.entries()){
  else graph.set(x.workItemId,x.dependencies);
  const criteria=Array.isArray(x.acceptanceCriteria)?x.acceptanceCriteria:[];
  if(!criteria.length) errors.push(p+' missing acceptanceCriteria');
+ const criterionIds=new Set();
+ for(const a of criteria){
+  if(!nonblank(a?.id)) errors.push(p+' missing acceptance criterion id');
+  if(criterionIds.has(a?.id)) errors.push(p+' duplicate acceptance criterion '+a?.id);
+  criterionIds.add(a?.id);
+  if(['passed','waived'].includes(a?.status)&&!nonblank(a.evidence)) errors.push(p+' accepted criterion without evidence');
+ }
+ if(x.pullRequest!=null){
+  if(!Number.isSafeInteger(x.pullRequest)||x.pullRequest<=0) errors.push(p+' invalid pull request number');
+  if(!/^[0-9a-f]{40}$/i.test(x.headSha||'')) errors.push(p+' pull request missing exact head SHA');
+  if(active.has(x.state)){
+   const key=String(x.ownerRepo).toLowerCase()+'#'+x.pullRequest;
+   if(activePRs.has(key)) errors.push('active pull request collision '+key);
+   activePRs.set(key,x.workItemId);
+  }
+ }
  if(active.has(x.state)&&x.branch){
   if(branches.has(x.branch)) errors.push('active branch collision '+x.branch);
   branches.set(x.branch,x.workItemId);
  }
- if(['claimed','in_progress'].includes(x.state)){
-  if(!x.lease) errors.push(p+' active state requires lease');
-  else {
-   if(!x.lease.worker) errors.push(p+' lease missing worker');
+ if(['claimed','in_progress'].includes(x.state)&&!x.lease) errors.push(p+' active state requires lease');
+ if(x.lease){
+   if(!active.has(x.state)) errors.push(p+' inactive state has lease');
+   if(!nonblank(x.lease.worker)) errors.push(p+' lease missing worker');
    if(!x.lease.expiresAt) errors.push(p+' lease missing expiresAt');
    else {
     const expires=Date.parse(x.lease.expiresAt);
     if(Number.isNaN(expires)) errors.push(p+' lease expiresAt invalid');
     else if(!Number.isNaN(now)&&expires<=now) errors.push(p+' active state has expired lease');
    }
-  }
  }
  if(x.state==='done'){
   if(criteria.some(a=>!['passed','waived'].includes(a?.status))) errors.push(p+' done with unmet acceptance criteria');
