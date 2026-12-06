@@ -26,6 +26,7 @@ if(registry.resources.some(resource=>!resource || typeof resource!=='object' || 
 }
 const resources=registry.resources;
 const byId=new Map();
+const byPublicRoute=new Map();
 
 for(const resource of resources){
   if(!resource.resourceId) errors.push('Resource is missing resourceId.');
@@ -41,6 +42,11 @@ for(const resource of resources){
   if(resource.publicationAuthorized===true && resource.status!=='approved') errors.push(`${resource.resourceId}: publicationAuthorized=true requires status=approved.`);
   if(resource.status==='approved' && resource.publicationAuthorized!==true) errors.push(`${resource.resourceId}: approved resource requires publicationAuthorized=true.`);
   if(resource.status==='approved' && (typeof resource.publicRoute!=='string' || !/^\/(?:[a-zA-Z0-9_-]+\/)+$/.test(resource.publicRoute))) errors.push(`${resource.resourceId}: approved resource requires a safe canonical publicRoute.`);
+  if(resource.status==='approved' && typeof resource.publicRoute==='string'){
+    const routeKey=resource.publicRoute.toLowerCase();
+    if(byPublicRoute.has(routeKey)) errors.push(`${resource.resourceId}: duplicate publicRoute ${resource.publicRoute} (also ${byPublicRoute.get(routeKey)}).`);
+    else byPublicRoute.set(routeKey,resource.resourceId);
+  }
   if(resource.status!=='approved' && resource.publicRoute) errors.push(`${resource.resourceId}: draft resource must not advertise a publicRoute.`);
   if(validPath){
     const file=path.resolve(root,resource.path);
@@ -81,7 +87,14 @@ function walk(dir){
     if(entry.isDirectory()) walk(file);
     else if(entry.isFile() && /^thc-enc-\d+\.json$/i.test(entry.name)){
       const lesson=readJson(file);
+      const seenLinks=new Set();
       for(const link of arr(lesson.practicalResources)){
+        if(!link || typeof link!=='object' || Array.isArray(link)){
+          errors.push(`${lesson.id}: practical resource link must be an object.`);
+          continue;
+        }
+        if(seenLinks.has(link.resourceId)) errors.push(`${lesson.id}: duplicate practical resource link ${link.resourceId}.`);
+        seenLinks.add(link.resourceId);
         if(!link.resourceId) errors.push(`${lesson.id}: practical resource is missing resourceId.`);
         else if(!byId.has(link.resourceId)) errors.push(`${lesson.id}: unknown practical resource ${link.resourceId}.`);
         else {
@@ -105,7 +118,7 @@ for(const resource of resources){
       const file=path.join(encRoot,`volume-${volume}`,'lessons',`thc-enc-${String(number).padStart(3,'0')}.json`);
       if(fs.existsSync(file)){
         const lesson=readJson(file);
-        found=arr(lesson.practicalResources).some(x=>x.resourceId===resource.resourceId);
+        found=lesson.id===lessonId && arr(lesson.practicalResources).some(x=>x?.resourceId===resource.resourceId);
       }
     }
     if(!found) errors.push(`${resource.resourceId}: expected lesson link missing from ${lessonId}.`);
