@@ -23,7 +23,8 @@
     "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
   ],
   "cultivationRelevance": [
-    "Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria."
+    "Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria.",
+    "A verification result answers whether a defined requirement was met, whereas calibration supplies a relationship between an instrument indication and reference values. When reviewing a measurement record, look for the conditions, uncertainty and scope of the reference comparison. A failed check raises a question about the period over which earlier measurements remain trustworthy. Do not assume an adjustment retrospectively validates those measurements."
   ],
   "measureAndRecord": [
     "Record instrument ID, model, serial number, firmware where relevant, measurand, range, calibration or verification procedure, reference standard ID, lot, assigned value, uncertainty, expiry, and environmental conditions.",
@@ -31,9 +32,9 @@
     "When a check fails, document the affected date range and data, assess whether prior measurements may be invalid, record corrective action, and obtain review approval before closing the event."
   ],
   "misconceptions": [
-    "A calibration sticker proves every result is traceable and fit for purpose. Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
-    "Calibration and verification are the same activity. Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement.",
-    "A failed check affects only the measurement taken immediately before it. The period of questionable data can extend back to the last known acceptable verification unless additional evidence narrows the interval."
+    "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+    "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement.",
+    "A failed check affects only the measurement taken immediately before it: The period of questionable data can extend back to the last known acceptable verification unless additional evidence narrows the interval."
   ],
   "evidenceLimits": [
     "Calibration evidence does not compensate for nonrepresentative samples, unsuitable methods, uncontrolled environmental effects, or incorrect data handling.",
