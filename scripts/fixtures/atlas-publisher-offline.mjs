@@ -17,7 +17,8 @@ globalThis.fetch = async (url, options) => {
   if (pathname === '/wp-json/code-snippets/v1/snippets/schema') return json({ schema: true });
   if (pathname === '/wp-json/code-snippets/v1/snippets' && options.method === 'POST') {
     log('create-snippet');
-    if (!body.code.includes('dtfseeds-atlas-runtime-patch-transaction') ||
+    if (!/^DTF Atlas Runtime V2 [a-f0-9]{24}$/.test(body.name) ||
+        !body.code.includes('dtfseeds-atlas-runtime-patch-transaction') ||
         !body.code.includes('Atlas transaction does not match its exact archive')) {
       throw new Error('Launcher must use the exact five-file bridge');
     }

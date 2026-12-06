@@ -159,6 +159,20 @@ let commitAttempted = false;
   if (!api.ok) throw new Error('Existing Code Snippets REST API is required.');
 \n""",
     )
+    # Broad-suite stale-snippet cleanup must not remove a retained Atlas
+    # recovery endpoint. Use a distinct name tied to its transaction ID.
+    source = replace_once(
+        source, r"^    name: \`DTF Public Suite Deploy V2 .*?,$",
+        "    name: `DTF Atlas Runtime V2 ${deploymentId}`,",
+    )
+    source = replace_once(
+        source, r"^    desc: 'Temporary authenticated transactional bridge.*?,$",
+        "    desc: 'Temporary authenticated bridge for an exact Atlas runtime update.',",
+    )
+    source = replace_once(
+        source, r"^    console.error\('Rollback failed; temporary recovery snippet is intentionally left active\.'\);$",
+        "    console.error(`Atlas transaction ${deploymentId} has uncertain recovery or cleanup; its bridge remains active.`);",
+    )
     source = replace_once(
         source, r"^  async function restoreFinalizeBridge\(\).*?(?=^  await uploadArchive\(\);)",
         """  async function finalizeWithBridgeRecovery() {
