@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {comparePRObservations} from './project-os-pr-observations.mjs';
 
 const ordered=(values)=>[...values].sort((a,b)=>a<b?-1:a>b?1:0);
 const normalize=value=>value.trim().replace(/\s+/g,' ').toLowerCase();
@@ -45,10 +46,20 @@ export function summarizeQueue(queue){
   evidenceScope:'Recorded queue evidence only; not fresh GitHub, deployment or functional verification.'};
 }
 
+export function buildQueueReport(queue,snapshot){
+ const report=summarizeQueue(queue);
+ if(snapshot!==undefined){
+  report.prObservations=comparePRObservations(queue,snapshot);
+  report.observationScope='Caller-supplied snapshot; not independently fetched, authenticated or live verified.';
+ }
+ return report;
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const queuePath=process.argv[2]||'data/project-os/work-queue.json';
  const validator=fileURLToPath(new URL('./validate-project-os-work-queue.mjs',import.meta.url));
  const result=spawnSync(process.execPath,[validator,queuePath],{encoding:'utf8'});
  if(result.status!==0){console.error(result.stderr||String(result.error||'Queue validation failed'));process.exit(result.status??1)}
- console.log(JSON.stringify(summarizeQueue(JSON.parse(readFileSync(queuePath,'utf8'))),null,2));
+ const snapshot=process.argv[3]?JSON.parse(readFileSync(process.argv[3],'utf8')):undefined;
+ console.log(JSON.stringify(buildQueueReport(JSON.parse(readFileSync(queuePath,'utf8')),snapshot),null,2));
 }
