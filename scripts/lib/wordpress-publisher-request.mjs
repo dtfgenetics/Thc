@@ -8,7 +8,7 @@ export function wordpressPublisherRequest({ site, headers, timeout = 60_000, fet
       let text;
       try {
         response = await fetchImpl(site + path, {
-          ...options, method, redirect: 'follow', signal: AbortSignal.timeout(timeout),
+          ...options, method, redirect: ['GET', 'HEAD'].includes(method) ? 'follow' : 'error', signal: AbortSignal.timeout(timeout),
           headers: { ...headers, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
         });
         text = await response.text();

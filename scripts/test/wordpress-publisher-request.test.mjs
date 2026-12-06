@@ -63,3 +63,22 @@ test('refresh owned style and markup in place without moving another publisherâ€
   assert.equal(apply(updated), updated);
   assert.equal(updateOwnedLayer('<section>hero</section>', style, block, '', '', () => 'rebuilt'), 'rebuilt');
 });
+
+// Redirects can replay POST/PATCH bodies even with a single application-level attempt.
+test('mutations reject redirects while read requests may follow them', async () => {
+  const policies = [];
+  const request = wordpressPublisherRequest({
+    site: 'https://example.invalid', headers: {},
+    sleep: async () => assert.fail('unexpected retry'),
+    fetchImpl: async (_url, options) => {
+      policies.push([options.method, options.redirect]);
+      if (options.redirect === 'error') throw new Error('redirect disallowed');
+      return new Response('{}', { status: 200 });
+    }
+  });
+  for (const method of ['POST', 'PATCH', 'PUT', 'DELETE']) {
+    await assert.rejects(request('/pages/1', { method, redirect: 'follow' }), /redirect disallowed/);
+  }
+  for (const method of ['GET', 'HEAD']) await request('/pages/1', { method });
+  assert.deepEqual(policies, [['POST', 'error'], ['PATCH', 'error'], ['PUT', 'error'], ['DELETE', 'error'], ['GET', 'follow'], ['HEAD', 'follow']]);
+});
