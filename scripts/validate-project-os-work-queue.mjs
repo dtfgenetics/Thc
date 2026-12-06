@@ -27,7 +27,7 @@ for(const [i,x] of items.entries()){
  if(ids.has(x.workItemId)) errors.push('duplicate workItemId '+x.workItemId);
  ids.add(x.workItemId);
  statesById.set(x.workItemId,x.state);
- if(!x.project||!x.ownerRepo) errors.push(p+' missing project/ownerRepo');
+ if(!nonblank(x.project)||!nonblank(x.ownerRepo)||!/^\S+\/\S+$/.test(x.ownerRepo)||x.ownerRepo.split('/').length!==2) errors.push(p+' invalid project/ownerRepo');
  if(!validStates.has(x.state)) errors.push(p+' invalid state');
  if(!Array.isArray(x.dependencies)) errors.push(p+' missing dependencies');
  else graph.set(x.workItemId,x.dependencies);
@@ -50,12 +50,16 @@ for(const [i,x] of items.entries()){
    activePRs.set(key,x.workItemId);
   }
  }
- if(active.has(x.state)&&x.branch){
-  if(branches.has(x.branch)) errors.push('active branch collision '+x.branch);
-  branches.set(x.branch,x.workItemId);
+ if(x.branch!=null&&!nonblank(x.branch)) errors.push(p+' invalid branch');
+ if(active.has(x.state)&&nonblank(x.branch)){
+  // Git branches are repository-local, unlike a global work item ID.
+  const key=String(x.ownerRepo).toLowerCase()+'#'+x.branch;
+  if(branches.has(key)) errors.push('active branch collision '+key);
+  branches.set(key,x.workItemId);
  }
  if(['claimed','in_progress'].includes(x.state)&&!x.lease) errors.push(p+' active state requires lease');
- if(x.lease){
+ if(x.lease!=null&&(typeof x.lease!=='object'||Array.isArray(x.lease))) errors.push(p+' lease must be an object');
+ if(x.lease&&typeof x.lease==='object'&&!Array.isArray(x.lease)){
    if(!active.has(x.state)) errors.push(p+' inactive state has lease');
    if(!nonblank(x.lease.worker)) errors.push(p+' lease missing worker');
    if(!x.lease.expiresAt) errors.push(p+' lease missing expiresAt');

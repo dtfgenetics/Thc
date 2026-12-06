@@ -43,6 +43,16 @@ run('duplicate work ids',q=>q.items.push(structuredClone(q.items[0])),false,'dup
 run('active branch collision',q=>{
  q.items[0].state='review'; q.items[0].branch='work/x';addB(q);
 },false,'active branch collision');
+run('same branch across repositories',q=>{
+ q.items[0].state='review';q.items[0].branch='work/x';addB(q).ownerRepo='dtfgenetics/Tools';
+},true);
+run('same branch across owner repository case variants',q=>{
+ q.items[0].state='review';q.items[0].branch='work/x';addB(q).ownerRepo='DTFGENETICS/thc';
+},false,'active branch collision');
+run('invalid owner repository',q=>{q.items[0].ownerRepo='Thc'},false,'invalid project/ownerRepo');
+run('invalid branch value',q=>{q.items[0].branch=123},false,'invalid branch');
+run('malformed lease',q=>{q.items[0].state='claimed';q.items[0].lease=[]},false,'lease must be an object');
+run('false lease cannot count as absent',q=>{q.items[0].lease=false},false,'lease must be an object');
 run('expired active lease',q=>{
  q.items[0].state='in_progress'; q.items[0].branch='work/a';
  q.items[0].lease={worker:'agent-a',expiresAt:'2026-10-06T02:29:59Z'};
