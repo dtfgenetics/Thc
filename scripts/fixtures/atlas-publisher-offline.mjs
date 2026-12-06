@@ -19,7 +19,7 @@ globalThis.fetch = async (url, options) => {
     log('create-snippet');
     if (!body.code.includes('dtfseeds-atlas-runtime-patch-transaction') ||
         !body.code.includes('Atlas transaction does not match its exact archive')) {
-      throw new Error('Launcher must use the exact four-file bridge');
+      throw new Error('Launcher must use the exact five-file bridge');
     }
     return json({ id: 42 });
   }

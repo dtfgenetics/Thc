@@ -38,7 +38,9 @@ class AtlasPatchTest(unittest.TestCase):
             self.git(repo, "config", "user.name", "Atlas CI")
             self.git(repo, "config", "user.email", "ci@example.invalid")
             for path in pack.ATLAS_SCRIPTS:
-                self.put(repo, pack.MIRROR_ROOT + path, "const bindTextInspector = true;\n")
+                self.put(repo, pack.MIRROR_ROOT + path,
+                         "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
+                         else "contextLost webglcontextrestored controls.minDistance\n")
         pin = self.commit(self.tools)
         self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
         self.put(self.thc, pack.MIRROR_ROOT + pack.SVG, '<svg xmlns="http://www.w3.org/2000/svg"/>')
@@ -76,6 +78,14 @@ class AtlasPatchTest(unittest.TestCase):
         pin = self.commit(self.tools)
         self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
         with self.assertRaisesRegex(ValueError, "does not contain the repaired text inspector"):
+            self.prepare(self.commit(self.thc))
+
+    def test_old_v4_renderer_cannot_ship_with_the_repaired_bootstrap(self):
+        for repo in (self.tools, self.thc):
+            self.put(repo, pack.MIRROR_ROOT + pack.V4_RENDERER, "webglcontextrestored")
+        pin = self.commit(self.tools)
+        self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
+        with self.assertRaisesRegex(ValueError, "V4 graphics recovery"):
             self.prepare(self.commit(self.thc))
 
     def test_moving_branch_symlink_and_non_svg_are_rejected(self):

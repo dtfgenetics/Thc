@@ -39,9 +39,9 @@ function rename(string $src, string $dst): bool {
     if (
         $GLOBALS['scenario'] === 'interrupted' &&
         str_contains($src, '/stage/') &&
-        $dst === ABSPATH . $GLOBALS['paths'][2]
+        $dst === ABSPATH . $GLOBALS['interrupted_target']
     ) {
-        throw new SimulatedInterruption('Simulated process exit before placing third file');
+        throw new SimulatedInterruption('Simulated process exit before placing the V4 renderer');
     }
     return \rename($src, $dst);
 }
@@ -75,9 +75,10 @@ $GLOBALS['options'] = [];
 $GLOBALS['callbacks'] = [];
 $GLOBALS['scenario'] = $scenario;
 $paths = json_decode($paths_json, true, flags: JSON_THROW_ON_ERROR);
-$GLOBALS['paths'] = $paths;
+$GLOBALS['interrupted_target'] = 'atlas/atlas-3d-v4.js';
+$svg = $paths[count($paths) - 1];
 $old = [];
-foreach (array_slice($paths, 0, 3) as $rel) {
+foreach (array_slice($paths, 0, -1) as $rel) {
     $old[$rel] = "original: $rel\n";
     seed_file(ABSPATH . $rel, $old[$rel]);
 }
@@ -90,11 +91,11 @@ $unrelated = [
 foreach ($unrelated as $rel => $contents) seed_file(ABSPATH . $rel, $contents);
 if ($scenario === 'linked-parent') {
     seed_file($fixture . '/outside/keep.svg', 'outside site');
-    wp_mkdir_p(dirname(dirname(ABSPATH . $paths[3])));
-    symlink($fixture . '/outside', dirname(ABSPATH . $paths[3]));
+    wp_mkdir_p(dirname(dirname(ABSPATH . $svg)));
+    symlink($fixture . '/outside', dirname(ABSPATH . $svg));
 }
 if ($scenario === 'directory-target') {
-    seed_file(ABSPATH . $paths[3] . '/keep', 'not an Atlas asset');
+    seed_file(ABSPATH . $svg . '/keep', 'not an Atlas asset');
 }
 
 require $bridge;
@@ -137,7 +138,7 @@ try {
 } catch (SimulatedInterruption $error) {
     require_true($scenario === 'interrupted', 'Unexpected interruption');
     require_true(read_file(ABSPATH . $paths[0]) === "candidate: $paths[0]\n", 'Earlier swap did not occur');
-    require_true(!file_exists(ABSPATH . $paths[2]), 'Third file should be in backup');
+    require_true(!file_exists(ABSPATH . $GLOBALS['interrupted_target']), 'V4 renderer should be in backup');
     require_true(call_route('/finalize')->code === 'dtf_finalize_state', 'Interrupted transaction was finalized');
     check_status(call_route('/rollback'), 'rolled_back');
     check_status(call_route('/finalize'), 'finalized');
@@ -145,13 +146,13 @@ try {
 
 if ($scenario !== 'finalize') {
     foreach ($old as $rel => $contents) require_true(read_file(ABSPATH . $rel) === $contents, "Original not preserved: $rel");
-    require_true(!is_file(ABSPATH . $paths[3]), 'Fresh SVG was not removed');
+    require_true(!is_file(ABSPATH . $svg), 'Fresh SVG was not removed');
 }
 if ($scenario === 'linked-parent') {
     require_true(read_file($fixture . '/outside/keep.svg') === 'outside site', 'Outside path was touched');
-    require_true(!file_exists($fixture . '/outside/' . basename($paths[3])), 'SVG escaped the fixture site root');
+    require_true(!file_exists($fixture . '/outside/' . basename($svg)), 'SVG escaped the fixture site root');
 }
-if ($scenario === 'directory-target') require_true(read_file(ABSPATH . $paths[3] . '/keep') === 'not an Atlas asset', 'Existing directory was replaced');
+if ($scenario === 'directory-target') require_true(read_file(ABSPATH . $svg . '/keep') === 'not an Atlas asset', 'Existing directory was replaced');
 foreach ($unrelated as $rel => $contents) require_true(read_file(ABSPATH . $rel) === $contents, "Unrelated file changed: $rel");
 require_true($GLOBALS['options'] === [], 'Transaction left state or lock');
 require_true(!file_exists(ABSPATH . '.dtf-suite-work/' . str_repeat('a', 24)), 'Transaction left its work directory');

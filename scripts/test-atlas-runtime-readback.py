@@ -81,7 +81,7 @@ class ReadbackTests(unittest.TestCase):
         self.addCleanup(self.server.shutdown)
         self.origin = f"http://127.0.0.1:{self.server.server_port}"
 
-    def test_exact_four_matching_responses_pass(self):
+    def test_exact_five_matching_responses_pass(self):
         results = gate["verify_public"](manifest, self.origin)
         self.assertTrue(all(row["ok"] for row in results))
         self.assertCountEqual([h[0] for h in self.server.hits], ["/" + p for p in paths])
@@ -120,7 +120,7 @@ class ArchiveTests(unittest.TestCase):
     def test_extra_zip_path_is_rejected_even_with_matching_archive_digest(self):
         with zipfile.ZipFile(self.archive, "a") as z:
             z.writestr("games/index.html", b"unrelated")
-        with self.assertRaisesRegex(ValueError, "exactly the four"):
+        with self.assertRaisesRegex(ValueError, "exactly the five"):
             gate["qualified_manifest"](self.archive, self.digest())
 
     def test_wrong_member_bytes_are_rejected(self):

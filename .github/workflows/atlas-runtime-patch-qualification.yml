@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - run: python scripts/test-atlas-runtime-patch.py
       - run: python scripts/test-atlas-runtime-readback.py
-      - name: Rehearse the four-file commit and rollback offline
+      - name: Rehearse the five-file commit and rollback offline
         shell: bash
         run: |
           if ! php -r 'exit(class_exists("ZipArchive") ? 0 : 1);'; then
@@ -50,7 +50,7 @@ jobs:
           python scripts/rehearse-atlas-runtime-transaction.py
       - name: Exercise the scoped publisher and finalization gate without network access
         run: python scripts/test-atlas-wordpress-transaction.py
-      - name: Build only the four verified Atlas files
+      - name: Build only the five verified Atlas files
         if: github.event_name == 'workflow_dispatch'
         env:
           CANDIDATE_SHA: ${{ inputs.candidate_sha }}
@@ -74,7 +74,7 @@ jobs:
           path: ${{ runner.temp }}/atlas-runtime-patch.zip
           if-no-files-found: error
           retention-days: 14
-      - name: Read back the four files from dtfseeds.com
+      - name: Read back the five files from dtfseeds.com
         if: github.event_name == 'workflow_dispatch' && inputs.verify_live
         shell: bash
         run: |
