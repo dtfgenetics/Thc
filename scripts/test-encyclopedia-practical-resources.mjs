@@ -43,5 +43,18 @@ try{
   check(base,/file is publication-authorized but registry is not/);
   put(relative,{resourceId:id});
   check(base);
+  put('outside.json',{resourceId:id});
+  fs.unlinkSync(path.join(root,relative));
+  fs.symlinkSync(path.join(root,'outside.json'),path.join(root,relative));
+  check(base,/resource must resolve to a regular file inside encyclopedia downloads/);
+  fs.unlinkSync(path.join(root,relative));
+  put(relative,{resourceId:id});
+  check(base);
+  put('external-dir/example.json',{resourceId:id});
+  const linked='content/encyclopedia/downloads/linked';
+  fs.symlinkSync(path.join(root,'external-dir'),path.join(root,linked),'dir');
+  check({...base,path:linked+'/example.json'},/resource must resolve to a regular file inside encyclopedia downloads/);
+  fs.mkdirSync(path.join(root,'content/encyclopedia/downloads/folder.json'));
+  check({...base,path:'content/encyclopedia/downloads/folder.json'},/resource must resolve to a regular file inside encyclopedia downloads/);
 }finally{fs.rmSync(root,{recursive:true,force:true});}
 console.log('Practical resource validator regression PASS');
