@@ -92,6 +92,10 @@ function walk(dir){
     if(entry.isDirectory()) walk(file);
     else if(entry.isFile() && /^thc-enc-\d+\.json$/i.test(entry.name)){
       const lesson=readJson(file);
+      if(typeof lesson.route==='string'){
+        const routeKey=lesson.route.toLowerCase();
+        if(byPublicRoute.has(routeKey)) errors.push(`${byPublicRoute.get(routeKey)}: publicRoute collides with lesson route ${lesson.route} (${lesson.id}).`);
+      }
       const seenLinks=new Set();
       for(const link of arr(lesson.practicalResources)){
         if(!link || typeof link!=='object' || Array.isArray(link)){
