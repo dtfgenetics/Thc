@@ -25,6 +25,11 @@ for(let i=0;i<rows.length;i++){
   if(!Array.isArray(row.blockers)) errors.push(row.id+': blockers must be an array');
   if(row.state==='release_ready' && row.blockers.length) errors.push(row.id+': release_ready has blockers');
   if(row.state==='release_ready' && !row.publication?.authorized) errors.push(row.id+': release_ready without publication authorization');
+  if(row.publication?.authorizationConflict && (row.publication.authorized || !row.blockers?.includes('publication_authorization_conflict'))) errors.push(row.id+': authorization conflict must block release');
+  if(row.assessment?.requiredForRelease!==false || row.blockers?.includes('assessment_rationale_review_pending')) errors.push(row.id+': optional assessment review must not block reference lessons');
+  if(!Number.isInteger(row.visual?.approvedAssetCount) || row.visual.approvedAssetCount<0 || row.visual.approvedAssetCount>row.visual.assetRecordCount) errors.push(row.id+': invalid approved visual count');
+  if(row.visual?.approved !== (row.visual?.approvedAssetCount>0)) errors.push(row.id+': visual approval and asset count disagree');
+  if(!Array.isArray(row.visual?.approvedAssetIds) || row.visual.approvedAssetIds.length!==row.visual.approvedAssetCount) errors.push(row.id+': approved asset ID count mismatch');
   if(row.visual?.approved && !row.visual?.approvedAssetId) errors.push(row.id+': approved visual missing asset id');
   if(row.visual?.approved && row.visual?.approvedAssetExists!==true) errors.push(row.id+': approved visual raster is missing');
   if(row.visual?.approved && row.visual?.approvedAssetIntegrity!==true) errors.push(row.id+': approved visual hash integrity failed');
