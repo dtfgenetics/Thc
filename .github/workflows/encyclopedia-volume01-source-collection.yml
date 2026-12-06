@@ -30,7 +30,7 @@ jobs:
       - name: Import only registered Wikimedia files
         id: collect
         continue-on-error: true
-        run: /tmp/thc-image-import/bin/python scripts/collect-encyclopedia-volume01-source-images.py
+        run: /tmp/thc-image-import/bin/python scripts/collect-encyclopedia-volume01-source-images.py --batch 02
       - name: Save review files and provenance to this branch only
         run: |
           set -eu
@@ -38,7 +38,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- content/encyclopedia/visual-source-candidates/volume-01/
           if ! git diff --cached --quiet; then
-            git commit -m "Stage Volume 01 source image candidates with attribution"
+            git commit -m "Stage Volume 01 batch 02 source image candidates with attribution"
             git push origin HEAD:refs/heads/docs/encyclopedia-visual-placement-plan
           fi
       - name: Require at least one staged image
