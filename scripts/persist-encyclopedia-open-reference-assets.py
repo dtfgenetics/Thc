@@ -10,7 +10,7 @@ from PIL import Image
 ROOT = Path.cwd()
 STAGED = ROOT / "build/encyclopedia-open-references/review-derivatives"
 RECORDS = ROOT / "content/encyclopedia/visual-placement-candidates"
-DEST = ROOT / "review/encyclopedia-open-references"
+DEST = ROOT / "content/encyclopedia/review/open-references"
 INDEX = DEST / "placement-index.json"
 
 def sha(data):

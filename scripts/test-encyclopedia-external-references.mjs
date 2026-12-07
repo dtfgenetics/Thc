@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {validateReference,renderCoreScienceWithReferences,paragraphNumber,requiredReferenceChecks,loadApprovedReferences} from './lib/encyclopedia-external-references.mjs';
 const id='THC-ENC-017-FIG01';
-const asset={id,lessonId:'THC-ENC-017',file:id+'.webp',repositoryPath:'review/encyclopedia-open-references/assets/THC-ENC-017/'+id+'.webp',sha256:'a'.repeat(64),bytes:100,decodeVerified:true,width:100,height:50,source:'https://commons.wikimedia.org/wiki/File:Example.jpg',credit:'A & B',caption:'<script>bad</script>',alt:'Plant',modifications:'Resized',license:'CC BY 4.0',placement:'after coreScience paragraph 1'};
+const asset={id,lessonId:'THC-ENC-017',file:id+'.webp',repositoryPath:'content/encyclopedia/review/open-references/assets/THC-ENC-017/'+id+'.webp',sha256:'a'.repeat(64),bytes:100,decodeVerified:true,width:100,height:50,source:'https://commons.wikimedia.org/wiki/File:Example.jpg',credit:'A & B',caption:'<script>bad</script>',alt:'Plant',modifications:'Resized',license:'CC BY 4.0',placement:'after coreScience paragraph 1'};
 const approved={id,sha256:asset.sha256,decision:'approved',publicationAuthorized:true,reviewerId:'fixture-only',reviewedAt:'2026-12-07T12:00:00Z',reviewNotes:'Fixture demonstrates complete evidence, not a real approval.',checks:Object.fromEntries(requiredReferenceChecks.map(k=>[k,true]))};
 assert.equal(validateReference(asset,{decision:'pending'}),null);
 assert.equal(validateReference(asset,undefined),null);
@@ -23,6 +25,31 @@ assert.ok(html.includes('&lt;script&gt;bad&lt;/script&gt;')&&!html.includes('<sc
 assert.ok(html.includes('A &amp; B')&&html.includes('https://creativecommons.org/licenses/by/4.0/'));
 assert.ok(html.includes('/site/wordpress/assets/infographics/external-references/'));
 assert.throws(()=>renderCoreScienceWithReferences(lesson,new Map([[lesson.id,[{...row,paragraph:3}]]])),/outside/);
+const index=JSON.parse(fs.readFileSync('content/encyclopedia/review/open-references/placement-index.json','utf8'));
+const ledger=JSON.parse(fs.readFileSync('content/encyclopedia/review/open-references/independent-review.json','utf8'));
+const decisions=new Map(ledger.items.map(d=>[d.id,d]));
 const current=loadApprovedReferences();
-assert.equal(current.size,0,'Current pending review must not render public images');
-console.log('External reference rendering and review gate fixtures passed; all current assets remain held.');
+let checked=0;
+for(const a of index.assets){
+ const bytes=fs.readFileSync(a.repositoryPath);
+ assert.equal(bytes.length,a.bytes,a.id+' bytes');
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),a.sha256,a.id+' hash');
+ assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+ assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+ const record=JSON.parse(fs.readFileSync(a.placementRecord,'utf8'));
+ const fig=record.figures.find(f=>f.id===a.id);
+ assert.equal(record.lessonId,a.lessonId);
+ assert.equal(fig.candidateRepositoryPath,a.repositoryPath);
+ assert.equal(fig.candidateAssetSha256,a.sha256);
+ const number=Number(a.lessonId.slice(-3));
+ const volume=String(Math.ceil(number/20)).padStart(2,'0');
+ const lesson=JSON.parse(fs.readFileSync('content/encyclopedia/volume-'+volume+'/lessons/'+a.lessonId.toLowerCase()+'.json','utf8'));
+ assert.equal(lesson.id,a.lessonId);
+ assert.ok(paragraphNumber(a.placement)<=lesson.coreScience.length,a.id+' placement');
+ const decision=decisions.get(a.id);
+ assert.equal(decision?.sha256,a.sha256,a.id+' decision hash');
+ const visible=(current.get(a.lessonId)||[]).some(r=>r.id===a.id);
+ assert.equal(visible,decision.decision==='approved',a.id+' review gate');
+ checked++;
+}
+console.log('External reference rendering fixtures passed; verified '+checked+' repository asset hashes, placement records, lesson paragraph anchors and review decisions.');

@@ -17,7 +17,7 @@ export function paragraphNumber(placement){
 }
 export function validateReference(asset,decision){
   if(!/^THC-ENC-\d{3}-FIG\d{2}$/.test(asset.id)||asset.lessonId!==asset.id.split('-FIG')[0]||asset.file!==asset.id+'.webp') throw new Error('Invalid figure identity');
-  if(asset.repositoryPath!=='review/encyclopedia-open-references/assets/'+asset.lessonId+'/'+asset.file) throw new Error('Invalid review asset location');
+  if(asset.repositoryPath!=='content/encyclopedia/review/open-references/assets/'+asset.lessonId+'/'+asset.file) throw new Error('Invalid review asset location');
   if(!/^[a-f0-9]{64}$/.test(asset.sha256)||asset.decodeVerified!==true||!Number.isSafeInteger(asset.bytes)||asset.bytes<1||!Number.isInteger(asset.width)||!Number.isInteger(asset.height)||asset.width<1||asset.height<1||asset.width>1800||asset.height>1800) throw new Error('Invalid image evidence');
   if(!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^<>\s]+$/.test(asset.source)||!String(asset.credit||'').trim()||!String(asset.caption||'').trim()||!String(asset.alt||'').trim()||!String(asset.modifications||'').trim()) throw new Error('Incomplete reference provenance');
   if(asset.license!=='Public domain'&&!Object.hasOwn(licenses,asset.license)) throw new Error('Unsupported reference license');
@@ -27,8 +27,8 @@ export function validateReference(asset,decision){
   return {...asset,paragraph,canonicalPath:base+'/'+asset.lessonId+'/'+asset.file,licenseHref:licenses[asset.license]||null};
 }
 export function loadApprovedReferences(root=process.cwd(),{promote=false}={}){
-  const indexPath=path.join(root,'review/encyclopedia-open-references/placement-index.json');
-  const reviewPath=path.join(root,'review/encyclopedia-open-references/independent-review.json');
+  const indexPath=path.join(root,'content/encyclopedia/review/open-references/placement-index.json');
+  const reviewPath=path.join(root,'content/encyclopedia/review/open-references/independent-review.json');
   if(!fs.existsSync(indexPath)&&!fs.existsSync(reviewPath))return new Map();
   const index=JSON.parse(fs.readFileSync(indexPath,'utf8'));
   const review=JSON.parse(fs.readFileSync(reviewPath,'utf8'));

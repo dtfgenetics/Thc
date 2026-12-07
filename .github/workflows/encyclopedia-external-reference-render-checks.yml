@@ -2,7 +2,8 @@ name: Encyclopedia external reference render checks
 on:
   pull_request:
     paths:
-      - 'review/encyclopedia-open-references/**'
+      - 'content/encyclopedia/review/open-references/**'
+      - 'content/encyclopedia/visual-placement-candidates/**'
       - 'scripts/lib/encyclopedia-external-references.mjs'
       - 'scripts/test-encyclopedia-external-references.mjs'
       - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
