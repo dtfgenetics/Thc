@@ -23,6 +23,25 @@ def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+def normalized_license(value):
+    aliases = {
+        "Public domain (author dedication)": "Public domain",
+        "https://creativecommons.org/publicdomain/zero/1.0/": "CC0",
+        "https://creativecommons.org/licenses/by/4.0/": "CC BY 4.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/": "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/4.0/": "CC BY-SA 4.0",
+    }
+    return aliases.get(value, value)
+
+def assert_placement_match(asset, fig):
+    for key in ("source", "credit", "caption", "alt", "placement"):
+        if asset.get(key) != fig.get(key):
+            raise ValueError(f"Source or placement mismatch: {asset['id']} field={key}")
+    if normalized_license(asset.get("license")) != normalized_license(fig.get("license")):
+        raise ValueError(f"License mismatch: {asset['id']}")
+    if normalized_license(asset.get("license")) not in ("Public domain", "CC0", "CC BY 4.0", "CC BY-SA 3.0", "CC BY-SA 4.0"):
+        raise ValueError(f"License is not permitted: {asset['id']}")
+
 def place():
     if DEST.exists():
         raise RuntimeError("Refusing to overwrite an existing reference review batch")
@@ -49,8 +68,7 @@ def place():
         path, record, fig = candidates[fid]
         if record["lessonId"] != lesson or asset["file"] != fid + ".webp":
             raise ValueError("Lesson/file mismatch: " + fid)
-        if any(asset.get(k) != fig.get(k) for k in ("source", "credit", "license", "caption", "alt", "placement")):
-            raise ValueError("Source or placement mismatch: " + fid)
+        assert_placement_match(asset, fig)
         if asset.get("decodeVerified") is not True or asset.get("publicationAuthorized") is not False or asset.get("scientificAccuracyApproved") is not False:
             raise ValueError("Unverified or falsely approved asset: " + fid)
         if not asset.get("licenseUrl") and asset["license"] != "Public domain":

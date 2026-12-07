@@ -29,6 +29,8 @@ jobs:
           path: build/encyclopedia-open-references/review-derivatives
       - name: Install raster verifier
         run: python -m pip install --disable-pip-version-check Pillow
+      - name: Test placement provenance checks
+        run: python scripts/test-encyclopedia-open-reference-placement.py
       - name: Persist verified assets to lesson review paths
         run: python scripts/persist-encyclopedia-open-reference-assets.py
       - name: Commit only review assets and placement records
