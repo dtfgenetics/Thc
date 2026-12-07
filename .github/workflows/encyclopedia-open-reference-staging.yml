@@ -1,0 +1,31 @@
+name: Encyclopedia open-reference staging
+on:
+  push:
+    branches:
+      - 'work/encyclopedia/open-reference-visuals/20261207-1134'
+    paths:
+      - 'scripts/import-encyclopedia-commons-references.mjs'
+      - '.github/workflows/encyclopedia-open-reference-staging.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/import-encyclopedia-commons-references.mjs --self-test
+      - run: node scripts/import-encyclopedia-commons-references.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: encyclopedia-open-reference-candidates
+          path: build/encyclopedia-open-references/commons-017-068/
+          if-no-files-found: warn
+          retention-days: 7

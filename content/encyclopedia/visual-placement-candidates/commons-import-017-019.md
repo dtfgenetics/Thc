@@ -1,10 +1,10 @@
-# Commons open reference import
+# Commons reference staging
 
-Run in the THC repository root with Node 20+ and network access:
+Run Node 20+ from repository root:
 
 ```sh
 node scripts/import-encyclopedia-commons-references.mjs --self-test
 node scripts/import-encyclopedia-commons-references.mjs
 ```
 
-Downloads four photographs into a fresh build staging directory, verifies the source filename and exact declared license, validates host, MIME metadata, byte and dimension limits and JPEG boundary signatures, and records SHA-256, attribution and placement. This is not full image decoding or scientific review. Review the decoded images, optimize derivatives, and use the existing visual promotion gate. No production writes. Five remaining research figures require separate figure-specific permissions and extraction. A failed retrieval does not leave a completed batch.
+The importer covers 13 Commons candidates across lessons 017–068. It stores original JPEG/PNG rasters and Commons-rendered PNGs of SVG diagrams; no untrusted SVG is rendered locally. It checks exact file identity and license, download-host allowlist, metadata bounds, raster signatures and PNG dimensions. It records attribution, license, modification disclosure and SHA-256. Failures are isolated by item and reported in the manifest; a partial batch exits nonzero. Raster signatures do not replace full decoding or scientific review. The workflow produces review artifacts only; no production writes or automatic approvals. Five journal figures still need separate acquisition and rights review.

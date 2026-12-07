@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Staging only: no scientific or publication approval.
+// Staging only; SVG originals are never executed or embedded.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -31,6 +31,69 @@ const sources=[
     "Public domain",
     "Psychonaught",
     "trichome-classes-thc-enc-019.json"
+  ],
+  [
+    "THC-ENC-061-FIG01",
+    "File:Elodea cells under microscope.jpg",
+    "CC BY-SA 4.0",
+    "~delta",
+    "plant-cells-thc-enc-061.json"
+  ],
+  [
+    "THC-ENC-062-FIG01",
+    "File:Chloroplast in leaf of Anemone sp TEM 12000x.png",
+    "CC BY-SA 3.0",
+    "and3k and caper437",
+    "chloroplasts-thc-enc-062.json"
+  ],
+  [
+    "THC-ENC-062-FIG02",
+    "File:Chloroplast in leaf of Anemone sp TEM 85000x.png",
+    "CC BY-SA 3.0",
+    "and3k and caper437",
+    "chloroplasts-thc-enc-062.json"
+  ],
+  [
+    "THC-ENC-063-FIG01",
+    "File:Light reaction.png",
+    "CC BY-SA 4.0",
+    "ELaurent (EunLau)",
+    "light-reactions-thc-enc-063.json"
+  ],
+  [
+    "THC-ENC-064-FIG01",
+    "File:Calvin cycle.svg",
+    "CC BY-SA 3.0",
+    "Yikrazuul",
+    "calvin-cycle-thc-enc-064.json"
+  ],
+  [
+    "THC-ENC-066-FIG01",
+    "File:Simplified photorespiration diagram.svg",
+    "CC BY-SA 3.0",
+    "Rachel Purdon; vectorized by GKFX",
+    "photorespiration-thc-enc-066.json"
+  ],
+  [
+    "THC-ENC-067-FIG01",
+    "File:Mitochondrial ETC.svg",
+    "CC0",
+    "CheckNineEight",
+    "cellular-respiration-thc-enc-067.json"
+  ],
+  [
+    "THC-ENC-068-FIG01",
+    "File:Stomata labeled image.png",
+    "CC0",
+    "Zero5043",
+    "stomata-thc-enc-068.json"
+  ],
+  [
+    "THC-ENC-068-FIG02",
+    "File:Stoma with Accompanying Guard Cells.jpg",
+    "CC BY-SA 3.0",
+    "Charles Tschirhart",
+    "stomata-thc-enc-068.json"
   ]
 ];
 function selectImage(body,title,license){
@@ -38,25 +101,42 @@ function selectImage(body,title,license){
  if(!Array.isArray(pages)||pages.length!==1||pages[0].missing||pages[0].title!==title)throw Error("Unexpected file identity");
  const i=pages[0].imageinfo?.[0];
  if(!i||i.extmetadata?.LicenseShortName?.value!==license)throw Error("License mismatch");
+ if(!["Public domain","CC0","CC BY-SA 3.0","CC BY-SA 4.0","CC BY 4.0"].includes(license))throw Error("Disallowed license");
  if(typeof i.url!=="string"||!/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z0-9_.%()-]+$/.test(i.url))throw Error("Unexpected download URL");
- if(i.mime!=="image/jpeg"||!Number.isSafeInteger(i.size)||i.size<5||i.size>8*1024*1024||!Number.isSafeInteger(i.width)||!Number.isSafeInteger(i.height)||i.width<1||i.height<1||i.width*i.height>25000000)throw Error("Invalid image metadata");
+ const mime=title.toLowerCase().endsWith(".svg")?"image/svg+xml":title.toLowerCase().endsWith(".png")?"image/png":"image/jpeg";
+ if(i.mime!==mime||!Number.isSafeInteger(i.size)||i.size<5||i.size>8*1024*1024||!Number.isSafeInteger(i.width)||!Number.isSafeInteger(i.height)||i.width<1||i.height<1||i.width*i.height>25000000)throw Error("Invalid image metadata");
+ if(mime==="image/svg+xml"&&(!i.thumburl||!/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z0-9_.%()-]+\/[A-Za-z0-9_.%()-]+\.png$/.test(i.thumburl)))throw Error("Missing trusted raster preview");
  return i;
 }
-function validateBytes(bytes,size){
- if(bytes.length!==size||bytes.length<5||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw Error("JPEG signature or byte count mismatch");
+function validateRaster(bytes,mime,size){
+ if((size!==undefined&&bytes.length!==size)||bytes.length<5)throw Error("Byte count mismatch");
+ if(mime==="image/jpeg"){
+  if(bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)throw Error("JPEG signature mismatch");
+ }else if(mime==="image/png"){
+  const sig=[137,80,78,71,13,10,26,10],end=[0,0,0,0,73,69,78,68,174,66,96,130];
+  if(bytes.length<45||!sig.every((v,i)=>bytes[i]===v)||!end.every((v,i)=>bytes[bytes.length-12+i]===v)||String.fromCharCode(...bytes.slice(12,16))!=="IHDR")throw Error("PNG signature mismatch");
+  const width=bytes[16]*16777216+bytes[17]*65536+bytes[18]*256+bytes[19],height=bytes[20]*16777216+bytes[21]*65536+bytes[22]*256+bytes[23];
+  if(width<1||height<1||width*height>25000000)throw Error("PNG dimensions exceed limit");
+ }else throw Error("Unsupported raster");
 }
 function test(){
+ let passed=0;const ok=x=>{if(!x)throw Error("Assertion failed");passed++};const rejects=f=>{let caught=false;try{f()}catch{caught=true}ok(caught)};
  const title="File:test.jpg",license="CC0";
- const fixture=()=>({query:{pages:[{title,imageinfo:[{url:"https://upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg",mime:"image/jpeg",size:5,width:5,height:5,extmetadata:{LicenseShortName:{value:license}}}]}]}});
- let passed=0;const ok=v=>{if(!v)throw Error("Assertion failed");passed++};
- const rejects=f=>{let caught=false;try{f()}catch{caught=true}ok(caught)};
+ const fixture=(name=title,mime="image/jpeg")=>({query:{pages:[{title:name,imageinfo:[{url:"https://upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg",mime,size:5,width:5,height:5,extmetadata:{LicenseShortName:{value:license}}}]}]}});
  ok(selectImage(fixture(),title,license).size===5);
  for(const [key,value] of [["url","https://evil.example/image.jpg"],["url","http://upload.wikimedia.org/wikipedia/commons/a/ab/a.jpg"],["url","https://upload.wikimedia.org:444/wikipedia/commons/a/ab/a.jpg"],["mime","text/html"],["size",9000000],["width",0],["height",99999999],["extmetadata",{LicenseShortName:{value:"CC BY-NC"}}]]){const j=fixture();j.query.pages[0].imageinfo[0][key]=value;rejects(()=>selectImage(j,title,license))}
  const j=fixture();j.query.pages[0].title="File:wrong.jpg";rejects(()=>selectImage(j,title,license));
- validateBytes(Uint8Array.from([255,216,255,255,217]),5);ok(true);
- rejects(()=>validateBytes(Uint8Array.from([255,216,255,255,217]),6));
- rejects(()=>validateBytes(Uint8Array.from([0,216,255,255,217]),5));
- rejects(()=>validateBytes(Uint8Array.from([255,216,255,255,0]),5));
+ validateRaster(Uint8Array.from([255,216,255,255,217]),"image/jpeg",5);ok(true);
+ rejects(()=>validateRaster(Uint8Array.from([255,216,255,255,217]),"image/jpeg",6));
+ rejects(()=>validateRaster(Uint8Array.from([0,216,255,255,217]),"image/jpeg",5));
+ rejects(()=>validateRaster(Uint8Array.from([255,216,255,255,0]),"image/jpeg",5));
+ const png=Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,0,1,0,0,0,1,8,2,0,0,0,0,0,0,0,0,0,0,0,73,69,78,68,174,66,96,130]);
+ validateRaster(png,"image/png",png.length);ok(true);
+ const bad=png.slice();bad[16]=255;rejects(()=>validateRaster(bad,"image/png"));
+ rejects(()=>validateRaster(png.slice(0,-1),"image/png"));
+ const s=fixture("File:test.svg","image/svg+xml");rejects(()=>selectImage(s,"File:test.svg",license));s.query.pages[0].imageinfo[0].thumburl="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/test.svg/1280px-test.svg.png";ok(selectImage(s,"File:test.svg",license).mime==="image/svg+xml");
+ s.query.pages[0].imageinfo[0].thumburl="https://evil.example/test.png";rejects(()=>selectImage(s,"File:test.svg",license));
+ ok(selectImage(fixture("File:test.png","image/png"),"File:test.png",license).mime==="image/png");
  return passed;
 }
 async function retrieve(url,max,accept){
@@ -67,24 +147,30 @@ async function retrieve(url,max,accept){
  finally{await reader.cancel().catch(()=>{});}
  return Buffer.concat(chunks);
 }
+
 async function main(){
  if(process.argv.includes('--self-test')){console.log(test()+' fixture assertions passed');return;}
- const root=process.cwd(),parent=path.join(root,'build','encyclopedia-open-references'),target=path.join(parent,'commons-017-019');
- await fs.mkdir(parent,{recursive:true});const stage=await fs.mkdtemp(path.join(parent,'.import-'));const rows=[];
+ const root=process.cwd(),parent=path.join(root,'build','encyclopedia-open-references'),target=path.join(parent,'commons-017-068');
+ await fs.mkdir(parent,{recursive:true});const stage=await fs.mkdtemp(path.join(parent,'.import-'));const rows=[],failures=[];
  try{
   for(const [id,title,license,credit,recordName] of sources){
-   const record=JSON.parse(await fs.readFile(path.join(root,'content','encyclopedia','visual-placement-candidates',recordName),'utf8'));
-   const fig=record.figures.find(f=>f.id===id);
-   if(!fig||fig.credit!==credit||record.lessonId!==id.split('-FIG')[0])throw Error('Placement mismatch: '+id);
-   const api=new URL('https://commons.wikimedia.org/w/api.php');
-   api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',titles:title});
-   const info=selectImage(JSON.parse(await retrieve(api,1024*1024,'application/json')),title,license);
-   const bytes=await retrieve(info.url,8*1024*1024,'image/jpeg');validateBytes(bytes,info.size);
-   const name=id+'.jpg';await fs.writeFile(path.join(stage,name),bytes,{flag:'wx'});
-   rows.push({id,file:name,source:fig.source,downloadUrl:info.url,credit,license,licenseUrl:info.extmetadata?.LicenseUrl?.value||null,bytes:bytes.length,width:info.width,height:info.height,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),caption:fig.caption,alt:fig.alt,placement:fig.placement,scientificAccuracyApproved:false,publicationAuthorized:false});
+   try{
+    const record=JSON.parse(await fs.readFile(path.join(root,'content','encyclopedia','visual-placement-candidates',recordName),'utf8'));
+    const fig=record.figures.find(f=>f.id===id);
+    if(!fig||fig.credit!==credit||record.lessonId!==id.split('-FIG')[0]||(fig.commonsFile&&fig.commonsFile!==title))throw Error('Placement mismatch: '+id);
+    const api=new URL('https://commons.wikimedia.org/w/api.php');
+    api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280',titles:title});
+    const info=selectImage(JSON.parse(await retrieve(api,1024*1024,'application/json')),title,license);
+    const vector=info.mime==='image/svg+xml',mime=vector?'image/png':info.mime;
+    const downloadUrl=vector?info.thumburl:info.url;
+    const bytes=await retrieve(downloadUrl,8*1024*1024,mime);validateRaster(bytes,mime,vector?undefined:info.size);
+    const name=id+(mime==='image/png'?'.png':'.jpg');await fs.writeFile(path.join(stage,name),bytes,{flag:'wx'});
+    rows.push({id,file:name,source:fig.source,originalUrl:info.url,downloadUrl,credit,license,licenseUrl:fig.licenseUrl||info.extmetadata?.LicenseUrl?.value||null,bytes:bytes.length,sourceWidth:info.width,sourceHeight:info.height,sha256:crypto.createHash('sha256').update(bytes).digest('hex'),modifications:vector?'Commons raster rendering of source SVG; adaptation retains source license':'None; original raster',caption:fig.caption,alt:fig.alt,placement:fig.placement,scientificAccuracyApproved:false,publicationAuthorized:false});
+   }catch(e){failures.push({id,error:String(e.message||e)});}
   }
-  await fs.writeFile(path.join(stage,'manifest.json'),JSON.stringify({schemaVersion:1,stage:'external-reference-candidate',publicationAuthorized:false,assets:rows},null,2)+'\n',{flag:'wx'});
-  await fs.rename(stage,target);console.log('Staged '+rows.length+' source images in '+target);
+  await fs.writeFile(path.join(stage,'manifest.json'),JSON.stringify({schemaVersion:1,stage:'external-reference-candidate',publicationAuthorized:false,complete:failures.length===0,assets:rows,failures},null,2)+'\n',{flag:'wx'});
+  await fs.rename(stage,target);console.log('Staged '+rows.length+' references; '+failures.length+' failures in '+target);
+  if(failures.length)process.exitCode=1;
  }catch(e){await fs.rm(stage,{recursive:true,force:true});throw e;}
 }
 await main();
