@@ -6,12 +6,35 @@ const namedEntities = {
   lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…',minus:'−',
   times:'×',micro:'µ',deg:'°',middot:'·',thinsp:' ',ensp:' ',emsp:' '
 };
+// This extracts plain text for comparison only; it is not an HTML sanitizer.
+// Tokenize the original input once rather than deleting substrings that can
+// join into a new tag. Never interpret decoded entity text as markup.
+const blockTags=new Set('address article aside blockquote br dd div dl dt figcaption figure footer h1 h2 h3 h4 h5 h6 header hr li main nav ol p section table td th tr ul'.split(' '));
+const hiddenTags=new Set(['script','style','template']);
 export function visibleLessonText(html) {
-  return String(html??'')
-    .replace(/<!--[\s\S]*?-->/g,' ')
-    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
-    .replace(/<\/?(?:address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|section|table|td|th|tr|ul)\b[^>]*>/gi,' ')
-    .replace(/<[^>]+>/g,'')
+  const input=String(html??'');
+  const parts=[];
+  const hidden=[];
+  const tokens=/<!--[\s\S]*?(?:-->|$)|<![^>]*>|<\/?[a-z][a-z0-9:-]*(?:\s+(?:"[^"]*"|'[^']*'|[^"'<>])*)?\s*\/?>|[^<]+|</gi;
+  for(const match of input.matchAll(tokens)){
+    const token=match[0];
+    if(token.startsWith('<!--')||token.startsWith('<!')) continue;
+    const tag=/^<(\/?)([a-z][a-z0-9:-]*)(?=[\s/>])/i.exec(token);
+    if(tag){
+      const name=tag[2].toLowerCase(),closing=tag[1]==='/';
+      if(hidden.length){
+        const current=hidden.at(-1);
+        if(closing&&name===current){hidden.pop();if(!hidden.length)parts.push(' ');}
+        else if(!closing&&current==='template'&&hiddenTags.has(name))hidden.push(name);
+        continue;
+      }
+      if(!closing&&hiddenTags.has(name)){hidden.push(name);parts.push(' ');continue;}
+      if(blockTags.has(name))parts.push(' ');
+      continue;
+    }
+    if(!hidden.length)parts.push(token);
+  }
+  return parts.join('')
     .replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z][a-z0-9]*);/gi,(whole,entity)=>{
       if(entity[0]!=='#')return Object.hasOwn(namedEntities,entity)?namedEntities[entity]:whole;
       const hex=entity[1].toLowerCase()==='x';

@@ -12,15 +12,24 @@ export function inspectApprovedVisual(root, asset) {
   let bytes = null;
   let readError = null;
   if (controlled) {
+    let fd;
     try {
       const absolute = path.join(fs.realpathSync(root), relative);
-      if (!fs.lstatSync(absolute).isFile() || fs.realpathSync(absolute) !== absolute) {
+      // Open the file without following its final component, then validate and
+      // read the same descriptor. Linux procfs also verifies ancestor resolution.
+      if (process.platform !== 'linux' || !fs.constants.O_NOFOLLOW || !fs.constants.O_NONBLOCK) {
+        throw new Error('controlled raster verification requires Linux descriptor checks');
+      }
+      fd = fs.openSync(absolute, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
+      if (!fs.fstatSync(fd).isFile() || fs.realpathSync(`/proc/self/fd/${fd}`) !== absolute) {
         readError = 'not a regular controlled file (symlink or non-file)';
       } else {
-        bytes = fs.readFileSync(absolute);
+        bytes = fs.readFileSync(fd);
       }
     } catch (error) {
       readError = error.code === 'ENOENT' ? 'missing approved raster' : 'unreadable approved raster';
+    } finally {
+      if (fd !== undefined) fs.closeSync(fd);
     }
   }
   const exists = bytes !== null;

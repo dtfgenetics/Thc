@@ -14,4 +14,9 @@ assert.deepEqual(canonicalContentDefects(lesson,visibleLessonText(html.replace('
 assert.deepEqual(canonicalContentDefects(lesson,visibleLessonText(html.replace('A THC:CBD ratio proves identity','Different claim'))),['misconception-1-claim-missing']);
 assert.deepEqual(canonicalContentDefects({misconceptions:['Broken unpaired claim']},'Broken unpaired claim'),['misconception-1-invalid-pair']);
 assert.deepEqual(canonicalContentDefects(lesson,visibleLessonText(html.replace('<p>Temperature is 20 &deg;C.</p>','<script>Temperature is 20 °C.</script>'))),['core-science-1-missing']);
-console.log('11 live lesson copy comparison assertions passed');
+assert.equal(visibleLessonText('<p data-x=">">Visible</p><SCRIPT>Hidden</SCRIPT>'),'Visible');
+assert.equal(visibleLessonText('<template><template>Hidden</template>Still hidden</template>Visible'),'Visible');
+assert.equal(visibleLessonText('<p>Visible</p><script>not visible'),'Visible');
+assert.equal(visibleLessonText('A<!-- <script>hidden</script> -->B'),'AB');
+assert.equal(visibleLessonText('&lt;script&gt;literal&lt;/script&gt;'),' <script>literal</script>'.trim());
+console.log('16 live lesson copy comparison assertions passed');

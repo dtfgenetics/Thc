@@ -57,6 +57,14 @@ try{
   fs.symlinkSync(path.join(root,'sample.png'),file);
   rejects('inside-root symlink with matching bytes',[asset]);
   fs.unlinkSync(file);
+  // A symlinked ancestor must not authorize an otherwise matching raster.
+  const parent=path.dirname(file), moved=parent+'-real';
+  fs.renameSync(parent,moved);
+  fs.writeFileSync(path.join(moved,path.basename(file)),sample);
+  fs.symlinkSync(moved,parent);
+  rejects('symlinked ancestor with matching bytes',[asset]);
+  fs.unlinkSync(parent);
+  fs.renameSync(moved,parent);
   fs.writeFileSync(file,sample);
   const approved={...asset,approvedAssetId:'fixture-approved',assetQaStatus:'approved',publicationAuthorized:false};
   assert.equal(inspectApprovedVisual(root,approved).approved,true);
