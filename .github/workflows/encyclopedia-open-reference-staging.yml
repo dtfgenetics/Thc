@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   stage:
     runs-on: ubuntu-latest
@@ -21,7 +22,13 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/import-encyclopedia-commons-references.mjs --self-test
-      - run: node scripts/import-encyclopedia-commons-references.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: encyclopedia-open-reference-candidates
+          run-id: 47884182395
+          github-token: ${{ github.token }}
+          path: build/encyclopedia-open-references/prior
+      - run: node scripts/import-encyclopedia-commons-references.mjs --resume=build/encyclopedia-open-references/prior
       - name: Decode and verify staged rasters
         if: always()
         run: |
@@ -32,5 +39,12 @@ jobs:
         with:
           name: encyclopedia-open-reference-candidates
           path: build/encyclopedia-open-references/commons-017-068/
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: encyclopedia-open-reference-review-derivatives
+          path: build/encyclopedia-open-references/review-derivatives/
           if-no-files-found: warn
           retention-days: 7

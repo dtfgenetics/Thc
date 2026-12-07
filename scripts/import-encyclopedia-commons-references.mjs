@@ -198,19 +198,33 @@ function test(){
  ok(canonicalMediaUrl("File:Arabidopsis root hairs.jpg")==="https://upload.wikimedia.org/wikipedia/commons/0/03/Arabidopsis_root_hairs.jpg");
  return passed;
 }
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function retrieve(url,max,accept){
  const host=new URL(url).hostname;
- let r;
- try {r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(45000),headers:{'User-Agent':'DTFSeeds-Education-Reference-Importer/1.0 (https://dtfseeds.com/)',Accept:accept}});} catch(e){throw Error('Request to '+host+' failed: '+(e.cause?.code||e.name||'unknown'));}
- if(!r.ok||!r.body)throw Error(host+' HTTP '+r.status);
- const reader=r.body.getReader(),chunks=[];let n=0;
- try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>max)throw Error('Response exceeds byte limit');chunks.push(value);}}
- finally{await reader.cancel().catch(()=>{});}
- return Buffer.concat(chunks);
+ for(let attempt=0;attempt<4;attempt++){
+  await delay(1000);
+  let r;
+  try {r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(45000),headers:{'User-Agent':'DTFSeeds-Education-Reference-Importer/1.0 (https://dtfseeds.com/)',Accept:accept}});} catch(e){throw Error('Request to '+host+' failed: '+(e.cause?.code||e.name||'unknown'));}
+  if(r.status===429||r.status===503){
+   const raw=r.headers.get('retry-after');
+   const ms=raw&&/^\d+$/.test(raw)?Number(raw)*1000:raw?Math.max(0,Date.parse(raw)-Date.now()):10000*2**attempt;
+   await r.body?.cancel().catch(()=>{});
+   if(attempt===3||!Number.isFinite(ms)||ms>120000)throw Error(host+' HTTP '+r.status+' (retry deferred)');
+   await delay(Math.max(10000,ms));continue;
+  }
+  if(!r.ok||!r.body)throw Error(host+' HTTP '+r.status);
+  const reader=r.body.getReader(),chunks=[];let n=0;
+  try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>max)throw Error('Response exceeds byte limit');chunks.push(value);}}
+  finally{await reader.cancel().catch(()=>{});}
+  return Buffer.concat(chunks);
+ }
+ throw Error('Retry budget exhausted');
 }
-
 async function main(){
  if(process.argv.includes('--self-test')){console.log(test()+' fixture assertions passed');return;}
+ const resumeArg=process.argv.find(x=>x.startsWith('--resume='));
+ const resume=resumeArg?path.resolve(resumeArg.slice(9)):null;
+ const previous=resume?JSON.parse(await fs.readFile(path.join(resume,'manifest.json'),'utf8')):null;
  const root=process.cwd(),parent=path.join(root,'build','encyclopedia-open-references'),target=path.join(parent,'commons-017-068');
  await fs.mkdir(parent,{recursive:true});const stage=await fs.mkdtemp(path.join(parent,'.import-'));const rows=[],failures=[];
  try{
@@ -219,6 +233,16 @@ async function main(){
     const record=JSON.parse(await fs.readFile(path.join(root,'content','encyclopedia','visual-placement-candidates',recordName),'utf8'));
     const fig=record.figures.find(f=>f.id===id);
     if(!fig||fig.credit!==credit||record.lessonId!==id.split('-FIG')[0]||(fig.commonsFile&&fig.commonsFile!==title))throw Error('Placement mismatch: '+id);
+    const prior=previous?.assets?.find(x=>x.id===id);
+    if(prior&&prior.source===fig.source&&prior.credit===credit&&prior.license===license&&prior.originalUrl===canonicalMediaUrl(title)&&prior.file===id+(title.toLowerCase().endsWith('.jpg')||title.toLowerCase().endsWith('.jpeg')?'.jpg':'.png')){
+     const bytes=await fs.readFile(path.join(resume,prior.file));
+     if(bytes.length===prior.bytes&&bytes.length<=8*1024*1024&&crypto.createHash('sha256').update(bytes).digest('hex')===prior.sha256){
+      validateRaster(bytes,prior.file.endsWith('.jpg')?'image/jpeg':'image/png',prior.bytes);
+      await fs.writeFile(path.join(stage,prior.file),bytes,{flag:'wx'});
+      rows.push({...prior,caption:fig.caption,alt:fig.alt,placement:fig.placement,scientificAccuracyApproved:false,publicationAuthorized:false});
+      console.log('Reused hash-verified source '+id);continue;
+     }
+    }
     const api=new URL('https://commons.wikimedia.org/w/api.php');
     api.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280',titles:title});
     const metadata=JSON.parse(await retrieve(api,1024*1024,'application/json'));
