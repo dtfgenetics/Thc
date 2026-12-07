@@ -131,17 +131,31 @@ const sources=[
     "stem-vascular-thc-enc-010.json"
   ]
 ];
+function normalizeMediaUrl(raw,thumbnail=false){
+ if(typeof raw!=="string"||!raw.trim()||/[\x00-\x20\\]/.test(raw))throw Error("Malformed Commons media URL");
+ const value=raw.startsWith("//")?"https:"+raw:raw;
+ const u=new URL(value);
+ const allowed=thumbnail?["upload.wikimedia.org","thumb.wikimedia.org"]:["upload.wikimedia.org"];
+ if(u.protocol!=="https:"||!allowed.includes(u.hostname)||u.username||u.password||u.port||u.search||u.hash)throw Error("Untrusted Commons media origin: "+u.hostname);
+ const prefix=thumbnail?"/wikipedia/commons/thumb/":"/wikipedia/commons/";
+ if(!u.pathname.startsWith(prefix))throw Error("Unexpected Commons media path: "+u.pathname.split("/").slice(0,4).join("/"));
+ const parts=u.pathname.slice(prefix.length).split("/");
+ if(parts.length!==(thumbnail?4:3)||!parts[0]||!parts[1])throw Error("Unexpected Commons path shape");
+ for(const part of parts){const decoded=decodeURIComponent(part);if(!decoded||decoded==="."||decoded===".."||/[\/\\\x00-\x1f]/.test(decoded))throw Error("Unsafe Commons path segment");}
+ if(thumbnail&&!parts.at(-1).toLowerCase().endsWith(".png"))throw Error("Expected PNG preview");
+ return u.href;
+}
 function selectImage(body,title,license){
  const pages=body?.query?.pages;
  if(!Array.isArray(pages)||pages.length!==1||pages[0].missing||pages[0].title!==title)throw Error("Unexpected file identity");
  const i=pages[0].imageinfo?.[0];
  if(!i||i.extmetadata?.LicenseShortName?.value!==license)throw Error('License mismatch: expected '+license+'; received '+String(i?.extmetadata?.LicenseShortName?.value||'missing').slice(0,80));
  if(!["Public domain","CC0","CC BY-SA 3.0","CC BY-SA 4.0","CC BY 4.0"].includes(license))throw Error("Disallowed license");
- if(typeof i.url!=="string"||!/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z0-9_.%()-]+$/.test(i.url))throw Error("Unexpected download URL");
+ const originalUrl=normalizeMediaUrl(i.url);
  const mime=title.toLowerCase().endsWith(".svg")?"image/svg+xml":title.toLowerCase().endsWith(".png")?"image/png":"image/jpeg";
  if(i.mime!==mime||!Number.isSafeInteger(i.size)||i.size<5||i.size>8*1024*1024||!Number.isSafeInteger(i.width)||!Number.isSafeInteger(i.height)||i.width<1||i.height<1||i.width*i.height>25000000)throw Error("Invalid image metadata");
- if(mime==="image/svg+xml"&&(!i.thumburl||!/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z0-9_.%()-]+\/[A-Za-z0-9_.%()-]+\.png$/.test(i.thumburl)))throw Error("Missing trusted raster preview");
- return i;
+ const thumburl=mime==="image/svg+xml"?normalizeMediaUrl(i.thumburl,true):i.thumburl;
+ return {...i,url:originalUrl,thumburl};
 }
 function validateRaster(bytes,mime,size){
  if((size!==undefined&&bytes.length!==size)||bytes.length<5)throw Error("Byte count mismatch");
@@ -172,6 +186,14 @@ function test(){
  const s=fixture("File:test.svg","image/svg+xml");rejects(()=>selectImage(s,"File:test.svg",license));s.query.pages[0].imageinfo[0].thumburl="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/test.svg/1280px-test.svg.png";ok(selectImage(s,"File:test.svg",license).mime==="image/svg+xml");
  s.query.pages[0].imageinfo[0].thumburl="https://evil.example/test.png";rejects(()=>selectImage(s,"File:test.svg",license));
  ok(selectImage(fixture("File:test.png","image/png"),"File:test.png",license).mime==="image/png");
+ ok(normalizeMediaUrl("//upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg")==="https://upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg");
+ ok(normalizeMediaUrl("https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/test.svg/1280px-test.svg.png",true).startsWith("https://thumb.wikimedia.org/"));
+ rejects(()=>normalizeMediaUrl("https://thumb.wikimedia.org/wikipedia/commons/a/ab/test.jpg"));
+ rejects(()=>normalizeMediaUrl("https://upload.wikimedia.org.evil.example/wikipedia/commons/a/ab/test.jpg"));
+ rejects(()=>normalizeMediaUrl("https://upload.wikimedia.org/wikipedia/commons/a/ab/a%2fb.jpg"));
+ rejects(()=>normalizeMediaUrl("https://upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg?redirect=evil"));
+ rejects(()=>normalizeMediaUrl("https://user@upload.wikimedia.org/wikipedia/commons/a/ab/test.jpg"));
+ ok(normalizeMediaUrl("https://upload.wikimedia.org/wikipedia/commons/a/ab/a%2Cb.jpg").endsWith("a%2Cb.jpg"));
  return passed;
 }
 async function retrieve(url,max,accept){

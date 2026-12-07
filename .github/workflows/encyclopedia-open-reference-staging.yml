@@ -22,6 +22,11 @@ jobs:
           node-version: '22'
       - run: node scripts/import-encyclopedia-commons-references.mjs --self-test
       - run: node scripts/import-encyclopedia-commons-references.mjs
+      - name: Decode and verify staged rasters
+        if: always()
+        run: |
+          python -m pip install --disable-pip-version-check Pillow
+          python scripts/verify-encyclopedia-staged-reference-images.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
