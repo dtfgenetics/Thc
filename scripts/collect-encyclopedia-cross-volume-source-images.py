@@ -55,9 +55,9 @@ def stage(row,chapters,roles,asset_root):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("--batch",choices=["01","02","03","04"],default="01")
+    parser.add_argument("--batch",choices=["01","02","03","04","05"],default="01")
     args=parser.parse_args()
-    expected={"01":14,"02":6,"03":6,"04":5}[args.batch]
+    expected={"01":14,"02":6,"03":6,"04":5,"05":12}[args.batch]
     register=REGISTER.with_name(REGISTER.name.replace("batch-01","batch-"+args.batch))
     report_path=REPORT.with_name(REPORT.name.replace("batch-01","batch-"+args.batch))
     collector.self_test()
