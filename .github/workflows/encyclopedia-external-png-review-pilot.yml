@@ -1,0 +1,37 @@
+name: Prepare Encyclopedia external PNG review pilot
+on:
+  push:
+    branches: [docs/encyclopedia-source-review-gallery]
+    paths: ['.github/workflows/encyclopedia-external-png-review-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: encyclopedia-external-png-review-pilot
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/docs/encyclopedia-source-review-gallery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: docs/encyclopedia-source-review-gallery
+      - name: Test converter and verify all source files
+        run: |
+          python3 -m venv /tmp/thc-png-review
+          /tmp/thc-png-review/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
+          /tmp/thc-png-review/bin/python scripts/prepare-encyclopedia-external-png-candidates.py
+      - name: Check review-only scope and commit
+        run: |
+          set -eu
+          git diff --exit-code -- site/wordpress/
+          git add -- review/encyclopedia-external-sources/png-candidates/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage exact PNG candidates for independent visual review"
+            git push origin HEAD:refs/heads/docs/encyclopedia-source-review-gallery
+          fi
