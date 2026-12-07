@@ -1,0 +1,24 @@
+name: Encyclopedia external reference render checks
+on:
+  pull_request:
+    paths:
+      - 'review/encyclopedia-open-references/**'
+      - 'scripts/lib/encyclopedia-external-references.mjs'
+      - 'scripts/test-encyclopedia-external-references.mjs'
+      - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
+      - '.github/workflows/encyclopedia-external-reference-render-checks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-encyclopedia-external-references.mjs
+      - run: node --check scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
