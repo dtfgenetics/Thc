@@ -11,3 +11,7 @@ The 18 Wikimedia rasters are stored beneath `assets/<lesson-id>/<figure-id>.webp
 - Use the existing serialized production release process; verify the rendered lesson and image URLs. Do not bulk republish to force image changes.
 
 The one-time write-enabled placement workflow was retired after successful asset persistence. Its history remains available in Git. The acquisition and review scripts are retained. This batch is not yet authorized for live publication.
+
+## Browser review gallery
+
+Run `node scripts/build-encyclopedia-external-reference-gallery.mjs` from the repository root, then open `content/encyclopedia/review/open-references/gallery.html` locally. The CI workflow packages the gallery with the real image files and ledgers for offline inspection. The generator validates every image's SHA-256 and paragraph anchor. It never creates reviewer approval or performs WordPress writes.

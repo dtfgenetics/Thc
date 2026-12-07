@@ -6,6 +6,7 @@ on:
       - 'content/encyclopedia/visual-placement-candidates/**'
       - 'scripts/lib/encyclopedia-external-references.mjs'
       - 'scripts/test-encyclopedia-external-references.mjs'
+      - 'scripts/build-encyclopedia-external-reference-gallery.mjs'
       - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
       - '.github/workflows/encyclopedia-external-reference-render-checks.yml'
 permissions:
@@ -23,3 +24,15 @@ jobs:
           node-version: '22'
       - run: node scripts/test-encyclopedia-external-references.mjs
       - run: node --check scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
+      - run: node scripts/build-encyclopedia-external-reference-gallery.mjs
+      - run: node scripts/build-encyclopedia-external-reference-gallery.mjs --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encyclopedia-reference-review-gallery
+          path: |
+            content/encyclopedia/review/open-references/gallery.html
+            content/encyclopedia/review/open-references/assets/
+            content/encyclopedia/review/open-references/placement-index.json
+            content/encyclopedia/review/open-references/independent-review.json
+          if-no-files-found: error
+          retention-days: 30
