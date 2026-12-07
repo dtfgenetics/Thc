@@ -1,7 +1,7 @@
 # External scientific image review gallery
 
-74 collected images. These are review candidates, not approved public assets.
-Each page shows the repository image, credit, exact hash, scientific limitations and intended placement. Record decisions in [review-packet-001.json](review-packet-001.json); the reviewer must independently verify the image and its source.
+128 collected image candidates across two review packets (103 chapter references, 21 topic cover placements and 4 alternative covers). These are review candidates, not approved public assets.
+Each page shows the repository image, credit, exact hash, scientific limitations and intended placement. Record decisions in the matching packet: [original 74 records](review-packet-001.json) or [54 supplemental records](review-packet-002.json). Reviewers must independently verify each exact image and its source.
 
 | Batch | Images | First – last |
 |---|---:|---|
@@ -12,6 +12,10 @@ Each page shows the repository image, credit, exact hash, scientific limitations
 | [Review batch 05](gallery-05.md) | 12 | THC-ENC-409:7 – topic:17 |
 | [Review batch 06](gallery-06.md) | 12 | topic:18 – topic:7 |
 | [Review batch 07](gallery-07.md) | 2 | topic:8 – topic:9 |
+
+## Supplemental collection
+
+[Review gallery 002 — 54 additional chapter references](gallery-supplement-002.md). The supplemental records preserve the original review packet unchanged; all new review fields are intentionally blank. Draft captions and alt text must be checked against the actual images.
 
 ## Review requirements
 
