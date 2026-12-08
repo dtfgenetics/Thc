@@ -31,13 +31,15 @@
     "Useful audits combine leading indicators such as inspection completion, quarantine compliance, sanitation verification, trap servicing, training, and response time with lagging indicators such as pest incidence, disease severity, crop loss, repeat events, and treatment frequency.",
     "Trend analysis requires comparable denominators and methods. Counts from different room sizes, trap densities, scouting routes, crop stages, or sampling effort should not be compared as though they were equivalent.",
     "Repeated failures can reveal structural causes such as intake risk, blind spots in scouting, sanitation breakdowns, environmental instability, training gaps, ineffective thresholds, or incompatible control programs.",
-    "Continuous improvement closes the loop by converting audit findings into prioritized actions, assigning owners, verifying completion, and checking whether outcomes improve in subsequent cycles."
+    "Continuous improvement closes the loop by converting audit findings into prioritized actions, assigning owners, verifying completion, and checking whether outcomes improve in subsequent cycles.",
+    "An audit finding describes a difference between observed evidence and an established criterion. A useful finding identifies the criterion, the observation, its scope and the uncertainty surrounding it. Process indicators and outcome indicators provide different information: a process can be performed consistently without producing the intended result, and an apparently favorable outcome can occur despite a weak process. Neither type of evidence should be interpreted without the other."
   ],
   "cultivationRelevance": [
     "Audit IPM at a defined cadence and after major incidents or crop cycles rather than only when severe problems occur.",
     "Review records across zones and time so one clean room or successful treatment does not hide system-wide weaknesses.",
     "Track both process compliance and biological outcome; strong paperwork with worsening pest trends is not a successful program.",
-    "Use findings to update scouting routes, quarantine, sanitation, thresholds, training, environmental controls, vendor controls, and CAPA priorities."
+    "Use findings to update scouting routes, quarantine, sanitation, thresholds, training, environmental controls, vendor controls, and CAPA priorities.",
+    "Distinguish verified nonconformities from recommendations and unresolved data gaps. Prioritize findings by documented consequence and confidence rather than the number of observations alone."
   ],
   "measureAndRecord": [
     {
@@ -59,17 +61,22 @@
     {
       "field": "Improvement loop",
       "requirement": "Record actions, owners, deadlines, effectiveness measures, and the next review date."
+    },
+    {
+      "field": "Interpretation and evidence quality",
+      "requirement": "For each indicator record its numerator, denominator, observation window, definition, missing-data policy and the basis for comparison. Preserve the original records used to support findings."
     }
   ],
   "misconceptions": [
-    "An IPM audit is the same as checking whether pesticides were applied correctly.",
-    "More completed forms always mean the IPM program is improving.",
-    "Raw trap counts can be compared across any room or time period.",
-    "A crop cycle without a major outbreak proves prevention is adequate.",
-    "Continuous improvement means changing procedures frequently even without evidence."
+    "An IPM audit is the same as checking whether pesticides were applied correctly: An IPM audit examines prevention, monitoring, identification, decisions and outcome verification. Application compliance addresses only one possible component of that broader system.",
+    "More completed forms always mean the IPM program is improving: Form completion measures documentation activity, not necessarily biological performance or implementation quality. Outcomes and evidence quality must be evaluated separately.",
+    "Raw trap counts can be compared across any room or time period: Trap counts reflect sampling effort and catchability as well as target abundance. Comparisons need consistent units, exposure periods, methods and relevant contextual information.",
+    "A crop cycle without a major outbreak proves prevention is adequate: A favorable crop cycle can reflect several influences, including low initial exposure. Evidence about preventive effectiveness requires attention to implementation and comparable observations over time.",
+    "Continuous improvement means changing procedures frequently even without evidence: Continuous improvement uses evidence to identify meaningful changes and assess their effects. Frequent changes without a clear rationale can make outcomes harder to interpret."
   ],
   "evidenceLimits": [
-    "Audit metrics are only as reliable as the underlying sampling, denominators, definitions, and record quality. Benchmarks should be interpreted within the crop, facility, season, and management system rather than treated as universal Cannabis standards."
+    "Audit metrics are only as reliable as the underlying sampling, denominators, definitions, and record quality. Benchmarks should be interpreted within the crop, facility, season, and management system rather than treated as universal Cannabis standards.",
+    "An audit cannot establish performance outside its sampling scope; a favorable result is not proof that unobserved failures are absent."
   ],
   "crossLinks": "THC-ENC-321 for IPM architecture; THC-ENC-331–333 for monitoring and decisions; THC-ENC-339 for CAPA; THC-ENC-401–420 future measurement/data/quality layer.",
   "sourceNotes": [
