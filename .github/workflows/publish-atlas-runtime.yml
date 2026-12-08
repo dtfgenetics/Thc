@@ -39,6 +39,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Qualify candidate and detect an unchanged site
         id: qualify
         run: bash scripts/stage-atlas-gateway-candidate.sh "$RUNNER_TEMP/atlas-preflight"

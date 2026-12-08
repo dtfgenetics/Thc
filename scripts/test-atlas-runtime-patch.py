@@ -41,6 +41,12 @@ class AtlasPatchTest(unittest.TestCase):
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
                          else "contextLost webglcontextrestored controls.minDistance\n")
+        for rel in pack.SHELL_FILES:
+            self.put(self.thc, rel, (Path(__file__).resolve().parents[1] / rel).read_text())
+        script = (self.thc / (pack.MIRROR_ROOT + pack.INDEX)).read_bytes()
+        _, versioned = pack.index_urls(script)
+        for repo in (self.thc, self.tools):
+            self.put(repo, pack.MIRROR_ROOT + pack.PAGE, '<!doctype html><html><head><title>Atlas</title></head><body><main>Lesson</main><script type="module" ' + versioned.decode() + '></script></body></html>')
         pin = self.commit(self.tools)
         self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
         self.put(self.thc, pack.MIRROR_ROOT + pack.SVG, '<svg xmlns="http://www.w3.org/2000/svg"/>')
@@ -66,7 +72,7 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
-    def test_only_the_six_approved_paths_ship_including_the_guided_tour(self):
+    def test_only_the_seven_approved_paths_ship_including_the_landing(self):
         _, payload = self.prepare()
         self.assertEqual(set(payload), {
             "atlas/atlas-3d-bootstrap.js",
@@ -74,10 +80,28 @@ class AtlasPatchTest(unittest.TestCase):
             "atlas/atlas-3d-v4.js",
             "atlas/atlas-anatomy-index-v1.js",
             "atlas/atlas-guided-tour-v1.js",
+            "atlas/index.html",
             "assets/education/infographics/chlorosis-pattern-check.svg",
         })
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):
+            self.prepare(self.commit(self.thc))
+
+    def test_landing_keeps_standard_shell_and_refuses_a_stale_index_reference(self):
+        manifest, payload = self.prepare()
+        page = payload[pack.PAGE]
+        self.assertIn(b'data-dtf-shell="header-v6"', page)
+        self.assertIn(b'data-dtf-shell="footer-v6"', page)
+        self.assertIn(b'<main>Lesson</main>', page)
+        self.assertRegex(manifest["files"][pack.PAGE]["previousSha256"], r"[a-f0-9]{64}")
+        for repo in (self.thc, self.tools):
+            page_path = repo / (pack.MIRROR_ROOT + pack.PAGE)
+            raw = page_path.read_bytes()
+            bare, versioned = pack.index_urls(payload[pack.INDEX])
+            page_path.write_bytes(raw.replace(versioned, bare))
+        pin = self.commit(self.tools)
+        self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
+        with self.assertRaisesRegex(ValueError, "exact versioned Anatomy Index"):
             self.prepare(self.commit(self.thc))
 
     def test_unreviewed_mirror_drift_is_rejected(self):

@@ -10,6 +10,7 @@ import sys
 
 pack = run_path(str(Path(__file__).with_name("package-atlas-runtime-patch.py")))
 PATHS = set(pack["PAYLOAD_PATHS"])
+PAGE = pack["PAGE"]
 SVG = pack["SVG"]
 
 
@@ -40,6 +41,13 @@ def admit(review: dict, transaction: dict, public: dict, head: str) -> dict:
             continue
         require(row.get("ok") is False, f"missing validation outcome: {path}")
         reason = row.get("reason")
+        if path == PAGE:
+            previous = review["files"][PAGE].get("previousSha256")
+            require(reason == "known-unversioned-landing" and isinstance(previous, str)
+                    and re.fullmatch(r"[0-9a-f]{64}", previous) and row.get("sha256") == previous,
+                    "Atlas landing differs beyond the versioned script reference; refusing to publish")
+            changed = True
+            continue
         require(reason in ("size-mismatch", "sha256-mismatch") or
                 (path == SVG and reason == "http-status" and row.get("status") == 404),
                 f"readback is inconclusive; refusing to publish {path}: {reason}")

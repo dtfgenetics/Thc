@@ -55,6 +55,17 @@ class AdmissionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "inconclusive"):
                     self.run_admission()
 
+    def test_html_only_admitted_at_the_exact_prior_digest(self):
+        page = policy["PAGE"]
+        self.review["files"][page]["previousSha256"] = "f" * 64
+        self.miss(page, "known-unversioned-landing")
+        row = next(row for row in self.public["responses"] if row["path"] == "/" + page)
+        row["sha256"] = "f" * 64
+        self.assertEqual(self.run_admission()["changed"], "true")
+        row["sha256"] = "e" * 64
+        with self.assertRaisesRegex(ValueError, "landing differs beyond"):
+            self.run_admission()
+
     def test_receipts_bind_source_pin_and_archive(self):
         for key, value in [("archiveSha256", "0" * 64), ("sourceRevision", "0" * 40),
                            ("canonicalToolsRevision", "0" * 40)]:
