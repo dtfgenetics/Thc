@@ -7,6 +7,8 @@ on:
       - 'scripts/lib/encyclopedia-external-references.mjs'
       - 'scripts/test-encyclopedia-external-references.mjs'
       - 'scripts/build-encyclopedia-external-reference-gallery.mjs'
+      - 'scripts/audit-encyclopedia-external-references-live.mjs'
+      - 'scripts/test-encyclopedia-external-reference-live-audit.mjs'
       - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
       - '.github/workflows/encyclopedia-external-reference-render-checks.yml'
 permissions:
@@ -24,6 +26,8 @@ jobs:
           node-version: '22'
       - run: node scripts/test-encyclopedia-external-references.mjs
       - run: node --check scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
+      - run: node scripts/test-encyclopedia-external-reference-live-audit.mjs
+      - run: node scripts/audit-encyclopedia-external-references-live.mjs
       - run: node scripts/build-encyclopedia-external-reference-gallery.mjs
       - run: node scripts/build-encyclopedia-external-reference-gallery.mjs --check
       - uses: actions/upload-artifact@v4

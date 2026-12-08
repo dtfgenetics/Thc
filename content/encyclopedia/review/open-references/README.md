@@ -15,3 +15,7 @@ The one-time write-enabled placement workflow was retired after successful asset
 ## Browser review gallery
 
 Run `node scripts/build-encyclopedia-external-reference-gallery.mjs` from the repository root, then open `content/encyclopedia/review/open-references/gallery.html` locally. The CI workflow packages the gallery with the real image files and ledgers for offline inspection. The generator validates every image's SHA-256 and paragraph anchor. It never creates reviewer approval or performs WordPress writes.
+
+## Live reference verification
+
+`node scripts/audit-encyclopedia-external-references-live.mjs` is a read-only, offline release plan. After approved canonical assets and their lesson pages are deployed, run it with `--live` from the exact release checkout. The audit checks canonical lesson identity, a single figure marker, image URL, alt text, source/credit/license, and live WebP SHA-256. With no approved assets it reports held, not a live success. No WordPress writes or automatic retries are made.
