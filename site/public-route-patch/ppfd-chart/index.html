@@ -38,6 +38,21 @@
 <div class="workspace" id="measureWorkspace">
 <section class="panel"><h2>Light reading</h2><div class="fields"><div class="field"><label for="ppfd">PPFD (µmol·m⁻²·s⁻¹)</label><input id="ppfd" type="number" min="0" max="3000" step="1" value="700" inputmode="numeric"></div><div class="field"><label for="hours">Light hours</label><input id="hours" type="number" min="1" max="24" step="0.25" value="12" inputmode="decimal"></div><div class="field"><label for="stage">Plant stage</label><select id="stage"><option value="seedling">Seedling / young plant</option><option value="earlyveg">Early vegetative</option><option value="veg">Established vegetative</option><option value="transition">Transition</option><option value="flower" selected>Flowering</option><option value="finish">Late flower / finish</option></select></div><div class="field"><label for="method">Measurement method</label><select id="method"><option value="quantum">Quantum PAR meter</option><option value="epar">ePAR meter</option><option value="phone">Calibrated phone app</option><option value="map">Manufacturer PPFD map</option><option value="estimate">Estimate / unknown</option></select></div><div class="field"><label for="targetMin">Your target low (optional)</label><input id="targetMin" type="number" min="0" max="3000" step="1" placeholder="e.g. 600" inputmode="numeric"></div><div class="field"><label for="targetMax">Your target high (optional)</label><input id="targetMax" type="number" min="0" max="3000" step="1" placeholder="e.g. 1000" inputmode="numeric"></div></div><div class="result" id="readingOut" aria-live="polite"></div><div class="gauge"><div class="track"><span class="pointer" id="pointer"></span></div><div class="labels"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000+</span></div></div><div class="learnline"><strong>PPFD is intensity now. DLI is exposure over time.</strong><span id="methodNote">A calibrated quantum sensor gives the strongest direct measurement context.</span></div></section>
 <section class="panel"><h2>Daily light exposure</h2><div class="clock" aria-label="Photoperiod visualization"><div class="clockfill" id="clockfill"></div></div><p class="muted"><span id="hoursLabel">12</span> hours light in a 24-hour day</p><div class="fields"><div class="field"><label for="targetDli">Target DLI (optional)</label><input id="targetDli" type="number" min="0" max="150" step=".1" placeholder="e.g. 30" inputmode="decimal"></div><div class="field"><label for="lightPattern">Light pattern</label><select id="lightPattern"><option value="constant">Stable electric-light output</option><option value="variable">Sunlight / variable output</option></select></div></div><div class="metrics"><div class="metric"><b id="dliValue">30.2</b><span>Calculated DLI</span></div><div class="metric"><b id="requiredPpfd">—</b><span>PPFD for your target DLI</span></div><div class="metric"><b id="stageContext">—</b><span>Stage context</span></div><div class="metric"><b id="confidence">—</b><span>Measurement context</span></div></div><div class="learnline"><strong>Why it changes</strong><span id="dliCaution">At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes PPFD is stable while the lights are on; variable sunlight or dimming schedules require integrated measurements over time.</span></div></section>
+<section class="panel" id="phone-light-meter" aria-labelledby="phoneLightTitle">
+<h2 id="phoneLightTitle">Phone light meter (experimental)</h2>
+<p class="muted">Use a supported ambient-light sensor or enter lux from a separate meter. A phone camera image is not a calibrated light reading. Lux measures visible brightness; PPFD requires a reference measurement under the same spectrum and sensor setup.</p>
+<div class="fields">
+<div class="field full"><label for="phoneLightSource">Lux source</label><select id="phoneLightSource"><option value="manual">Manual lux reading</option><option value="sensor">Phone ambient-light sensor (if available)</option></select></div>
+<div class="field"><label for="phoneLux">Current lux</label><input id="phoneLux" type="number" min="0" step="any" inputmode="decimal" placeholder="Measured lux"></div>
+<div class="field"><label for="phoneReferenceLux">Reference lux (same device/setup)</label><input id="phoneReferenceLux" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Measured alongside PPFD"></div>
+<div class="field"><label for="phoneReferencePpfd">Reference PPFD (400–700 nm)</label><input id="phoneReferencePpfd" type="number" min="0.01" max="3000" step="any" inputmode="decimal" placeholder="Calibrated quantum meter"></div>
+<div class="field"><label for="phoneReferenceContext">Device, fixture and setup</label><input id="phoneReferenceContext" maxlength="100" placeholder="Same sensor, spectrum and geometry"></div>
+</div>
+<div class="toolbar"><button class="toolbtn" type="button" id="startPhoneLux" disabled>Start phone sensor</button><button class="toolbtn" type="button" id="stopPhoneLux" disabled>Stop sensor</button><button class="toolbtn primary" type="button" id="applyPhoneLux" disabled>Use current PPFD estimate</button></div>
+<div class="metrics"><div class="metric"><b id="phoneLuxOut">—</b><span>lux</span></div><div class="metric"><b id="phoneFcOut">—</b><span>foot-candles</span></div><div class="metric"><b id="phonePpfdOut">—</b><span>estimated PPFD</span></div><div class="metric"><b id="phoneDliOut">—</b><span>estimated DLI (constant light)</span></div></div>
+<p class="session-status" id="phoneLightStatus" role="status" aria-live="polite">Enter lux and a paired reference to estimate PPFD.</p>
+<div class="learnline"><strong>Calibration is specific to your setup.</strong> Keep the same sensor orientation, diffuser (if used), fixture spectrum and geometry. One-point conversion assumes linear response and is not a verified accuracy range. Estimates beyond half to twice the reference lux cannot be transferred. Check against a quantum meter at multiple intensities; phone sensors may saturate. Browser support varies; no image capture or upload occurs.</div>
+</section>
 <section class="panel"><h2>Variable-light DLI schedule</h2><p class="muted">Use this when PPFD changes during the light period. Add each stable time block; the tool integrates photon exposure across the schedule instead of pretending one reading represents the whole day.</p><div id="scheduleRows" class="schedule" aria-live="polite"></div><div class="toolbar"><button class="toolbtn" id="addScheduleRow" type="button">Add time block</button><button class="toolbtn" id="loadScheduleExample" type="button">Load ramp example</button><button class="toolbtn" id="clearSchedule" type="button">Clear schedule</button></div><div class="schedule-summary"><strong id="scheduleDli">0.0 mol·m⁻²·day⁻¹</strong><div id="scheduleHours" class="muted">0.0 scheduled hours</div><div id="scheduleNote" class="muted">DLI = Σ(PPFD × hours × 0.0036) for each block.</div></div><div class="learnline"><strong>Use blocks only when output is reasonably stable inside each block.</strong><span>For sunlight, cloud-driven changes, or frequent dimming, use a logger that records PPFD repeatedly and integrate the time series.</span></div></section>
 </div>
 
@@ -113,6 +128,61 @@ function renderReading(){
 }
 
 [ppfd,hours,targetMin,targetMax,targetDli].forEach(x=>x.addEventListener('input',renderReading));[stage,method,lightPattern].forEach(x=>x.addEventListener('change',renderReading));
+
+
+function estimatePhoneLight(lux,referenceLux,referencePpfd,hours){
+  const parse=v=>typeof v==="number"&&Number.isFinite(v)?v:null;
+  const l=parse(lux),r=parse(referenceLux),p=parse(referencePpfd),h=parse(hours);
+  if(l===null||l<0||r===null||r<=0||p===null||p<=0||p>3000)return null;
+  const ratio=l/r,value=ratio*p;
+  if(!Number.isFinite(value)||value>3000)return null;
+  return {ppfd:value,withinRange:ratio>=0.5&&ratio<=2,dli:h!==null&&h>=1&&h<=24?calculateStableLight({ppfd:value,hours:h}).dli:null};
+}
+const phoneSource=$('phoneLightSource'),phoneLux=$('phoneLux'),phoneReferenceLux=$('phoneReferenceLux'),phoneReferencePpfd=$('phoneReferencePpfd'),phoneContext=$('phoneReferenceContext'),phoneStatus=$('phoneLightStatus');
+let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneError='';
+function phoneNumber(el){const raw=el.value.trim();return raw===''?null:Number.isFinite(Number(raw))?Number(raw):null}
+function currentPhoneLux(){if(phoneSource.value==='sensor'&&(!phoneSensor||phoneReadingAt===null||performance.now()-phoneReadingAt>5000))return null;const l=phoneNumber(phoneLux);return l!==null&&l>=0?l:null}
+function renderPhoneLight(){
+ const l=currentPhoneLux(),estimate=estimatePhoneLight(l,phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ $('phoneLuxOut').textContent=l===null?'—':l.toLocaleString(undefined,{maximumFractionDigits:1});
+ $('phoneFcOut').textContent=l===null?'—':(l/10.76391041671).toLocaleString(undefined,{maximumFractionDigits:1});
+ $('phonePpfdOut').textContent=estimate&&estimate.withinRange?Math.round(estimate.ppfd)+' est.':'—';
+ $('phoneDliOut').textContent=estimate&&estimate.withinRange&&estimate.dli!==null?estimate.dli.toFixed(1):'—';
+ const usable=!!estimate&&estimate.withinRange&&!!phoneContext.value.trim();
+ $('applyPhoneLux').disabled=!usable;
+ const message=phoneError||(phoneSource.value==='sensor'&&l===null?'No fresh sensor reading. Start the sensor or switch to manual lux.':l===null?'Enter a valid measured lux value.':!estimate?'Enter a valid paired lux/PPFD reference. Estimates above the supported PPFD range are rejected.':!estimate.withinRange?'Reading is outside the transfer range. Measure another reference at this intensity.':!phoneContext.value.trim()?'Record the sensor and fixture setup before transferring.':'Experimental estimate only; verify against a quantum meter. Transfer explicitly to use this reading.');
+ if(phoneStatus.textContent!==message)phoneStatus.textContent=message;
+}
+function stopPhoneSensor(){
+ const active=phoneSensor;phoneSensor=null;if(active){try{active.stop()}catch{}}
+ if(phoneTimer!==null){clearInterval(phoneTimer);phoneTimer=null}phoneReadingAt=null;
+ if(phoneSource.value==='sensor')phoneLux.value='';
+ $('startPhoneLux').disabled=phoneSource.value!=='sensor';$('stopPhoneLux').disabled=true;renderPhoneLight();
+}
+phoneSource.addEventListener('change',()=>{phoneError='';stopPhoneSensor();phoneLux.value='';phoneReferenceLux.value='';phoneReferencePpfd.value='';phoneContext.value='';phoneLux.readOnly=phoneSource.value==='sensor';renderPhoneLight()});
+[phoneLux,phoneReferenceLux,phoneReferencePpfd,phoneContext,hours].forEach(el=>el.addEventListener('input',renderPhoneLight));
+$('startPhoneLux').addEventListener('click',()=>{
+ if(phoneSource.value!=='sensor'||phoneSensor)return;
+ phoneError='';
+ if(!window.isSecureContext||typeof window.AmbientLightSensor!=='function'){phoneError='This browser does not expose an ambient-light sensor. Switch to manual lux; no simulated reading is provided.';renderPhoneLight();return}
+ try{
+  const active=new window.AmbientLightSensor({frequency:2});phoneSensor=active;
+  active.addEventListener('reading',()=>{if(phoneSensor!==active)return;const v=active.illuminance;phoneReadingAt=typeof v==='number'&&Number.isFinite(v)&&v>=0?performance.now():null;phoneLux.value=phoneReadingAt===null?'':String(v);renderPhoneLight()});
+  active.addEventListener('error',()=>{if(phoneSensor!==active)return;phoneError='Sensor access failed or was denied. Switch to manual lux.';stopPhoneSensor()});
+  active.start();$('startPhoneLux').disabled=true;$('stopPhoneLux').disabled=false;phoneTimer=setInterval(renderPhoneLight,1000);renderPhoneLight();
+ }catch{phoneError='Ambient sensor is unavailable. Switch to manual lux.';stopPhoneSensor()}
+});
+$('stopPhoneLux').addEventListener('click',()=>{phoneError='';stopPhoneSensor()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phoneSensor)stopPhoneSensor()});
+window.addEventListener('pagehide',()=>{if(phoneSensor)stopPhoneSensor()});
+$('applyPhoneLux').addEventListener('click',()=>{
+ const estimate=estimatePhoneLight(currentPhoneLux(),phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ if(!estimate||!estimate.withinRange||!phoneContext.value.trim()){renderPhoneLight();return}
+ ppfd.value=String(Math.round(estimate.ppfd));method.value=phoneSource.value==='sensor'?'phone':'estimate';
+ logMeasurementType.value='ppfd';logMeasurementType.dispatchEvent(new Event('change'));sensorModel.value=('Lux estimate: '+phoneContext.value.trim()).slice(0,100);
+ ppfd.dispatchEvent(new Event('input'));phoneStatus.textContent='Estimated PPFD transferred. This is not an ePAR or direct quantum measurement.';
+});
+renderPhoneLight();
 
 const LIGHT_LOG_KEY='thc-light-lab-time-log-v1',logMeasurementType=$('logMeasurementType'),logNote=$('logNote'),autoLogSeconds=$('autoLogSeconds'),lightLogRows=$('lightLogRows'),lightLogStatus=$('lightLogStatus');let lightAutoTimer=null;
 function readLightLog(){const rows=THC.load(LIGHT_LOG_KEY,[]);return (Array.isArray(rows)?rows:[]).filter(x=>{if(!x||typeof x.at!=='string'||!Number.isFinite(Date.parse(x.at))||!(x.basis==='ppfd'||x.basis==='epar'))return false;const raw=x.value;if(raw===null||raw===undefined||typeof raw==='boolean'||String(raw).trim()==='')return false;const value=Number(raw);return Number.isFinite(value)&&value>=0&&value<=3000}).slice(-2000)}
