@@ -15,6 +15,11 @@ gate = run_path(str(SCRIPT))
 paths = gate["PATHS"]
 package = gate["package"]
 bodies = {path: f"test asset {path}\n".encode() for path in paths}
+page = package["PAGE"]
+index = package["INDEX"]
+bare, versioned = package["index_urls"](bodies[index])
+bodies[page] = b'<html><script ' + versioned + b'></script></html>'
+old_page = bodies[page].replace(versioned, bare)
 manifest = {
     "schemaVersion": 1,
     "purpose": gate["PURPOSE"],
@@ -26,6 +31,8 @@ manifest = {
     },
 }
 
+manifest["files"][page]["previousSha256"] = hashlib.sha256(old_page).hexdigest()
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -34,7 +41,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         self.server.hits.append((url.path, url.query, self.headers.get("Cache-Control")))
-        data = bodies.get(url.path.removeprefix("/"))
+        data = bodies.get(page if url.path == "/atlas/" else url.path.removeprefix("/"))
         if data is None:
             self.send_error(404)
             return
@@ -54,7 +61,12 @@ class Handler(BaseHTTPRequestHandler):
                 data += b"X" * 32768
             case "truncated":
                 data = data[:-1]
-        mime = "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
+        if url.path == "/atlas/":
+            if self.server.case == "old-page":
+                data = old_page
+            elif self.server.case == "other-page":
+                data = old_page + b"site drift"
+        mime = "text/html" if url.path == "/atlas/" else "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
         if case == "html":
             mime = "text/html"
         self.send_response(200)
@@ -84,8 +96,18 @@ class ReadbackTests(unittest.TestCase):
     def test_exact_matching_responses_pass(self):
         results = gate["verify_public"](manifest, self.origin)
         self.assertTrue(all(row["ok"] for row in results))
-        self.assertCountEqual([h[0] for h in self.server.hits], ["/" + p for p in paths])
-        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits))
+        self.assertCountEqual([h[0] for h in self.server.hits], ["/atlas/" if p == page else "/" + p for p in paths])
+        self.assertIn(("/" + index, "v=" + hashlib.sha256(bodies[index]).hexdigest()[:16], "no-cache"), self.server.hits)
+        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits if h[0] != "/" + index))
+
+    def test_landing_recognizes_only_the_exact_prior_document(self):
+        self.server.case = "old-page"
+        old = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + page)
+        self.assertEqual(old["reason"], "known-unversioned-landing")
+        self.assertEqual(old["sha256"], manifest["files"][page]["previousSha256"])
+        self.server.case = "other-page"
+        other = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + page)
+        self.assertEqual(other["reason"], "unexpected-landing-bytes")
 
     def test_200_with_stale_same_size_js_is_rejected(self):
         self.server.case = "stale"

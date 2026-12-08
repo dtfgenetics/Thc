@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the five public Atlas responses against a trusted qualification ZIP.
+"""Verify the scoped public Atlas responses against a trusted qualification ZIP.
 
 Exit 0 is affirmative byte evidence for the caller's exact archive. This does
 not authorize a deployment or finalize a transaction. It sends only public GETs.
@@ -24,6 +24,8 @@ import zipfile
 
 package = run_path(str(Path(__file__).with_name("package-atlas-runtime-patch.py")))
 PATHS = package["PAYLOAD_PATHS"]
+PAGE = package["PAGE"]
+INDEX = package["INDEX"]
 MANIFEST = package["MANIFEST"]
 MAX_FILE = package["MAX_PAYLOAD_FILE"]
 MAX_MANIFEST = 16 * 1024
@@ -72,12 +74,21 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
                 or hashlib.sha256(z.read(path)).hexdigest() != meta.get("sha256")
             ):
                 raise ValueError(f"qualification archive member does not match its manifest: {path}")
+        index = z.read(INDEX)
+        bare, versioned = package["index_urls"](index)
+        page = z.read(PAGE)
+        if (page.count(versioned) != 1 or page.count(b'src="/' + INDEX.encode()) != 1
+                or hashlib.sha256(page.replace(versioned, bare, 1)).hexdigest()
+                != manifest["files"][PAGE].get("previousSha256")):
+            raise ValueError("Atlas landing does not bind its exact prior bytes and script version")
         return manifest
 
 
 def check_response(origin: str, path: str, expected: dict, token: str, timeout: float = 8.0) -> dict:
     result = {"path": "/" + path, "ok": False}
-    url = f"{origin}/{path}?dtf_atlas_verify={token}"
+    public_path = "atlas/" if path == PAGE else path
+    query = "v=" + expected["sha256"][:16] if path == INDEX else "dtf_atlas_verify=" + token
+    url = f"{origin}/{public_path}?{query}"
     request = Request(url, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     started = monotonic()
     try:
@@ -85,9 +96,28 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             if response.status != 200 or response.geturl() != url:
                 return {**result, "reason": "unexpected-response", "status": response.status}
             mime = response.headers.get_content_type()
-            allowed = {"image/svg+xml"} if path == package["SVG"] else JAVASCRIPT
+            allowed = {"text/html"} if path == PAGE else ({"image/svg+xml"} if path == package["SVG"] else JAVASCRIPT)
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
+            if path == PAGE:
+                digest = hashlib.sha256()
+                size = 0
+                while size <= MAX_FILE:
+                    if monotonic() - started > timeout:
+                        return {**result, "reason": "timeout"}
+                    chunk = response.read1(min(16384, MAX_FILE + 1 - size))
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    digest.update(chunk)
+                if size > MAX_FILE:
+                    return {**result, "reason": "size-mismatch"}
+                observed = digest.hexdigest()
+                if size == expected["size"] and observed == expected["sha256"]:
+                    return {**result, "ok": True, "size": size, "sha256": observed}
+                if observed == expected.get("previousSha256"):
+                    return {**result, "reason": "known-unversioned-landing", "sha256": observed}
+                return {**result, "reason": "unexpected-landing-bytes", "sha256": observed}
             declared = response.headers.get_all("Content-Length", [])
             if declared and (len(declared) != 1 or declared[0] != str(expected["size"])):
                 return {**result, "reason": "size-mismatch"}
