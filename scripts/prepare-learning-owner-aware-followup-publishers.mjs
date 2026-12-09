@@ -8,11 +8,17 @@ const visualOutputPath = process.env.LEARNING_VISUAL_OWNER_AWARE_PUBLISHER || '/
 let v4 = await readFile(v4SourcePath, 'utf8');
 const v4Pattern = /if \(apply\) \{\n  await request\(`\/wp-json\/wp\/v2\/pages\/\$\{page\.id\}`,[\s\S]*?if \(!verified\) throw new Error\('Live Learn page did not expose the canonical Learning V3 \+ connected Learning V4 map after publication\.'\);\n\}/;
 const v4Replacement = `if (apply) {
-  await request(\`/wp-json/wp/v2/pages/\${page.id}\`, { method: 'POST', body: JSON.stringify({ content, status: 'publish' }) });
+  if (typeof page?.content?.raw !== 'string') throw new Error('Learn V4 requires authoritative raw content before mutation.');
+  if (page.content.raw !== content) {
+    await request(\`/wp-json/wp/v2/pages/\${page.id}\`, { method: 'POST', body: JSON.stringify({ content, status: 'publish' }) });
+  } else {
+    console.log('Learn V4 already matches canonical connected map; skipping redundant mutation.');
+  }
   const storedPage = await request(\`/wp-json/wp/v2/pages/\${page.id}?context=edit\`);
   const storedContent = raw(storedPage?.content);
   const storedRequirements = ['data-dtf-layout="learn-v3"', styleId, 'data-dtf-learning-map="v4"', goalHeading, mapHeading, foundationHeading];
   const storedMissing = storedRequirements.filter(marker => !storedContent.includes(marker));
+  if (typeof storedPage?.content?.raw !== 'string' || storedPage.content.raw !== content) throw new Error('Learn V4 stored content differs from the canonical connected map.');
   if (Number(storedPage?.id || 0) !== Number(page.id) || storedPage?.status !== 'publish' || storedMissing.length) {
     throw new Error(\`Stored Learn V4 owner verification failed: id=\${storedPage?.id || 0} status=\${storedPage?.status || 'missing'} missing=\${storedMissing.join(',')}\`);
   }
