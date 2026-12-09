@@ -145,6 +145,15 @@ add_action('rest_api_init', function () {
     };
 
     $root = trailingslashit(wp_normalize_path(WPMU_PLUGIN_DIR));
+    // Serialize mutations even if a client loses an apply response while PHP is still working.
+    $locked = static function ($callback) use ($root) {
+        return static function ($request) use ($callback, $root) {
+            $lock = @fopen($root . '.dtf-learning-search.lock', 'c');
+            if (!$lock) { return new WP_Error('dtf_learning_search_lock', 'Unable to open deployment lock.', ['status' => 503]); }
+            if (!flock($lock, LOCK_EX | LOCK_NB)) { fclose($lock); return new WP_Error('dtf_learning_search_busy', 'Another runtime mutation is still running.', ['status' => 409]); }
+            try { return $callback($request); } finally { flock($lock, LOCK_UN); fclose($lock); }
+        };
+    };
 
     $rollback = static function ($state) use ($root, $state_key) {
         if (($state['phase'] ?? '') === 'committed') { return false; }
@@ -157,7 +166,17 @@ add_action('rest_api_init', function () {
             $backup = $target . '.dtf-learning-search-backup';
             if (!empty($record['had_existing'])) {
                 // Never remove a serving file before establishing a valid rollback source.
-                if (!is_file($backup) || !@rename($backup, $target)) { return false; }
+                $original = (string)($record['original_sha256'] ?? '');
+                if (!preg_match('/^[a-f0-9]{64}$/', $original) || !is_file($backup) ||
+                    !hash_equals($original, (string)hash_file('sha256', $backup))) { return false; }
+                // Do not overwrite an unrelated modification made since apply.
+                if (is_file($target)) {
+                    $current = (string)hash_file('sha256', $target);
+                    if (!hash_equals($original, $current) && !hash_equals((string)$record['sha256'], $current)) { return false; }
+                }
+                $restore = $target . '.dtf-learning-search-restore';
+                if (!@copy($backup, $restore) || !hash_equals($original, (string)hash_file('sha256', $restore)) ||
+                    !@rename($restore, $target)) { @unlink($restore); return false; }
             } else {
                 if (is_file($target) && !hash_equals((string)$record['sha256'], (string)hash_file('sha256', $target))) { return false; }
                 if (is_file($target) && !@unlink($target)) { return false; }
@@ -165,6 +184,7 @@ add_action('rest_api_init', function () {
             $state['records'][$i]['changed'] = false;
             update_option($state_key, $state, false);
             if (get_option($state_key) !== $state) { return false; }
+            if (!empty($record['had_existing']) && is_file($backup) && !@unlink($backup)) { return false; }
         }
         delete_option($state_key);
         if (function_exists('wp_cache_flush')) { wp_cache_flush(); }
@@ -181,7 +201,7 @@ add_action('rest_api_init', function () {
     register_rest_route($namespace, '/apply', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($payloads, $allowed, $root, $state_key, $rollback) {
+        'callback' => $locked(static function () use ($payloads, $allowed, $root, $state_key, $rollback) {
             if (!is_dir($root) && !wp_mkdir_p($root)) {
                 return new WP_Error('dtf_learning_search_dir', 'Unable to create MU-plugin directory.', ['status' => 500]);
             }
@@ -229,6 +249,7 @@ add_action('rest_api_init', function () {
                 if (is_file($target) && hash_equals($expected, (string)hash_file('sha256', $target))) {
                     $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => false, 'had_existing' => true];
                     update_option($state_key, $state, false);
+                    if (get_option($state_key) !== $state) { return new WP_Error('dtf_learning_search_state_write', 'Unable to persist unchanged runtime record.', ['status' => 500]); }
                     continue;
                 }
 
@@ -240,12 +261,14 @@ add_action('rest_api_init', function () {
                 }
 
                 $had_existing = is_file($target);
-                if ($had_existing && !@copy($target, $backup)) {
+                $original_sha256 = $had_existing ? (string)hash_file('sha256', $target) : '';
+                if ($had_existing && (!preg_match('/^[a-f0-9]{64}$/', $original_sha256) || !@copy($target, $backup) ||
+                    !hash_equals($original_sha256, (string)hash_file('sha256', $backup)))) {
                     $rollback($state);
                     return new WP_Error('dtf_learning_search_backup', 'Unable to back up current runtime file.', ['status' => 500, 'path' => $rel]);
                 }
 
-                $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => true, 'had_existing' => $had_existing];
+                $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => true, 'had_existing' => $had_existing, 'original_sha256' => $original_sha256];
                 update_option($state_key, $state, false);
                 if (get_option($state_key) !== $state) {
                     // Serving file remains intact; never write without durable rollback state.
@@ -270,13 +293,13 @@ add_action('rest_api_init', function () {
             if (function_exists('wp_cache_flush')) { wp_cache_flush(); }
             do_action('litespeed_purge_all');
             return rest_ensure_response(['ok' => true, 'records' => $state['records']]);
-        }
+        })
     ]);
 
     register_rest_route($namespace, '/rollback', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($state_key, $rollback) {
+        'callback' => $locked(static function () use ($state_key, $rollback) {
             $state = get_option($state_key, []);
             if (!is_array($state) || !$state) {
                 return rest_ensure_response(['ok' => true, 'rolledBack' => false, 'reason' => 'no-state']);
@@ -285,19 +308,24 @@ add_action('rest_api_init', function () {
                 return new WP_Error('dtf_learning_search_rollback', 'Unable to restore one or more runtime backups.', ['status' => 500]);
             }
             return rest_ensure_response(['ok' => true, 'rolledBack' => true]);
-        }
+        })
     ]);
 
     register_rest_route($namespace, '/finalize', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($root, $state_key) {
+        'callback' => $locked(static function () use ($root, $state_key, $payloads) {
             $state = get_option($state_key, []);
             if (!is_array($state) || !is_array($state['records'] ?? null)) {
                 return new WP_Error('dtf_learning_search_state', 'Deployment state is missing.', ['status' => 409]);
             }
             if (($state['phase'] ?? '') !== 'applying') {
                 return new WP_Error('dtf_learning_search_phase', 'Deployment is not in applying phase.', ['status' => 409]);
+            }
+            $expected_records = array_column($payloads, 'sha256', 'rel');
+            $actual_records = array_column($state['records'], 'sha256', 'rel');
+            if (count($state['records']) !== count($payloads) || $actual_records !== $expected_records) {
+                return new WP_Error('dtf_learning_search_incomplete', 'Deployment state does not cover every expected runtime file.', ['status' => 409]);
             }
             // Validate the complete set before changing any rollback backup.
             foreach ($state['records'] as $record) {
@@ -324,7 +352,7 @@ add_action('rest_api_init', function () {
             }
             if (!$retained) { delete_option($state_key); }
             return rest_ensure_response(['ok' => true, 'finalized' => true, 'retainedBackups' => $retained]);
-        }
+        })
     ]);
 });
 `.trim();
@@ -440,15 +468,19 @@ try{
     serverVerified:true
   },null,2));
 }finally{
+  let recoveryConfirmed=true;
   if(applied&&!bridgeFinalized){
     try{
-      await request(`/wp-json/${namespace}/rollback`,{
+      const recovery=await request(`/wp-json/${namespace}/rollback`,{
         method:'POST',
         headers:{'X-DTF-Learning-Search-Token':token}
       },2);
+      recoveryConfirmed=recovery.body?.ok===true&&(recovery.body?.rolledBack===true||recovery.body?.reason==='no-state');
     }catch(error){
+      recoveryConfirmed=false;
       console.error('Scoped deployment rollback did not confirm success; preserve backups for administrator recovery:',error.message);
     }
   }
-  await cleanup();
+  if(recoveryConfirmed)await cleanup();
+  else console.error('Temporary administrator-only recovery bridge retained; snippet ID:',snippetId);
 }
