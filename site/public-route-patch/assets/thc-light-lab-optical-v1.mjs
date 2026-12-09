@@ -1,4 +1,5 @@
-// Browser-only processed image diagnostics. Never a physical light measurement.
+// Processed image diagnostics and session-scoped empirical reference estimates.
+// No universal camera coefficients or absolute accuracy claims.
 // Narrow JPEG EXIF reader: only exposure time, aperture and ISO; no GPS, strings or image decoding.
 export function readExposureMetadata(buffer){
  if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<4||buffer.byteLength>32*1024*1024)return null;
@@ -83,4 +84,68 @@ export function summarizeOpticalWindow(frames){
  if(frames.some(f=>f.nearBlackFraction>.1))reasons.push('dark-pixels');
  if(cv===null||cv>.03)reasons.push('unstable-image-brightness');
  return {mean,cv,durationMs,frameCount:frames.length,reasons,passesProvisionalQuality:reasons.length===0,status:'relative-diagnostic-only-not-calibrated'};
+}
+
+// This profile is valid only in one uninterrupted capture session with the same
+// reported settings. Processed pixels are fitted empirically; never normalize
+// them by ISO/shutter or apply a universal RGB-to-lux conversion.
+export function cameraSettingsKey(s){
+ if(!s||typeof s.deviceId!=='string'||!s.deviceId||s.exposureMode!=='manual'||s.whiteBalanceMode!=='manual')return null;
+ const keys=['exposureTime','iso','colorTemperature','width','height'];
+ if(!keys.every(k=>Number.isFinite(s[k])&&s[k]>0))return null;
+ return JSON.stringify([s.deviceId,...keys.map(k=>s[k]),s.exposureMode,s.whiteBalanceMode]);
+}
+
+export function createCameraReferenceSession(settingsKey,setup){
+ if(typeof settingsKey!=='string'||!settingsKey||!setup||!['diffuser','spectrum','geometry','reference'].every(k=>typeof setup[k]==='string'&&setup[k].trim()&&setup[k].length<=160))return null;
+ const identity=JSON.stringify(setup),fit=[],holdout=[];
+ let phase='fit',lastEnd=-1,score=null;
+ function signal(frames,key,now){
+  if(key!==settingsKey||!Number.isFinite(now))return null;
+  const s=summarizeOpticalWindow(frames);
+  if(!s?.passesProvisionalQuality||frames[0].timeMs<=lastEnd||now<frames.at(-1).timeMs||now-frames.at(-1).timeMs>1500)return null;
+  return s.mean;
+ }
+ function interpolate(x){
+  const points=[...fit].sort((a,b)=>a.signal-b.signal);
+  if(x<points[0].signal||x>points.at(-1).signal)return null;
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i];
+   if(x<=b.signal)return a.reference+(b.reference-a.reference)*(x-a.signal)/(b.signal-a.signal);
+  }
+  return null;
+ }
+ const state=()=>({phase,fitCount:fit.length,holdoutCount:holdout.length,score:score?{...score}:null});
+ return {
+  state,
+  matches:(key,currentSetup)=>key===settingsKey&&JSON.stringify(currentSetup)===identity,
+  capture(frames,key,now,reference){
+   if(phase==='ready')return {ok:false,reason:'already-screened'};
+   const x=signal(frames,key,now);
+   if(x===null||!Number.isFinite(reference)||reference<=0||reference>3000)return {ok:false,reason:'invalid-reference-or-fresh-window'};
+   if(fit.length+holdout.length>=80)return {ok:false,reason:'capture-limit'};
+   if(phase==='fit'){
+    const points=[...fit,{signal:x,reference}].sort((a,b)=>a.signal-b.signal);
+    if(points.some((p,i)=>i&&(p.signal<=points[i-1].signal||p.reference<=points[i-1].reference)))return {ok:false,reason:'distinct-monotonic-points-required'};
+   }
+   (phase==='fit'?fit:holdout).push({signal:x,reference});lastEnd=frames.at(-1).timeMs;
+   return {ok:true};
+  },
+  beginValidation(){
+   if(phase!=='fit'||fit.length<3||Math.max(...fit.map(p=>p.signal))/Math.min(...fit.map(p=>p.signal))<1.5)return false;
+   phase='holdout';return true;
+  },
+  validate(){
+   if(phase!=='holdout'||holdout.length<5||new Set(holdout.map(p=>p.signal)).size<3)return false;
+   const errors=holdout.map(p=>{const v=interpolate(p.signal);return v===null?Infinity:100*Math.abs(v-p.reference)/p.reference}).sort((a,b)=>a-b);
+   score={mape:errors.reduce((a,b)=>a+b,0)/errors.length,p95:errors[Math.ceil(.95*errors.length)-1]};
+   if(score.mape>10||score.p95>15)return false;
+   phase='ready';return true;
+  },
+  measure(frames,key,now){
+   if(phase!=='ready')return null;
+   const x=signal(frames,key,now),value=x===null?null:interpolate(x);
+   return value===null?null:{value,basis:'ppfd',status:'experimental-camera-reference-estimate',capturedAt:frames.at(-1).timeMs};
+  }
+ };
 }
