@@ -49,7 +49,8 @@ export function createWebExternalMeter({bluetooth,onReading=()=>{},onStatus=()=>
   if(!packet){
    onReading(null);status('invalid-or-stale-reading');
   }else{
-   onReading(packet);status('instrument-reported');
+   const receivedAt=now();
+   onReading(packet,{receivedAt,sampledAt:receivedAt-packet.ageMillis-elapsed,expiresAt:receivedAt+remainingMillis(packet,elapsed),instrumentLabel:session.device?.name||'THC protocol instrument'});status('instrument-reported');
    if(active===session)session.expiry=schedule(()=>{if(active===session){session.expiry=null;onReading(null);status('reading-expired')}},remainingMillis(packet,elapsed));
   }
  }

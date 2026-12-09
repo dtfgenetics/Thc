@@ -60,6 +60,7 @@ SHARED_EXACT_FILES = (
     "assets/thc-light-lab-guided-map-v1.mjs",
     "assets/thc-light-lab-guided-map-ui-v1.mjs",
     "assets/thc-light-lab-history-db-v1.mjs",
+    "assets/thc-light-lab-reading-v1.mjs",
     "assets/thc-native-light-import-v1.mjs",
     "assets/thc-live-data-core-v1.mjs",
     "assets/thc-live-tool-adapter-v1.mjs",
