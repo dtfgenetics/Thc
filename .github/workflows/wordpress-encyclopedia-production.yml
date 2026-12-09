@@ -330,15 +330,6 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Upload failure-path encyclopedia rollback snapshots
-        if: always() && steps.publish.outcome == 'failure'
-        uses: actions/upload-artifact@v4
-        with:
-          name: thc-encyclopedia-partial-rollback-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.BACKUP_ROOT }}/*/pre-write-page-*.json
-          if-no-files-found: ignore
-          retention-days: 30
-
       - name: Upload topic-organization rollback package
         if: always() && steps.organize.outputs.backup_dir != ''
         uses: actions/upload-artifact@v4
@@ -346,6 +337,15 @@ jobs:
           name: thc-encyclopedia-topics-${{ github.run_id }}
           path: ${{ steps.organize.outputs.backup_dir }}
           if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload failure-path encyclopedia rollback snapshots
+        if: always() && steps.publish.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thc-encyclopedia-partial-rollback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.BACKUP_ROOT }}/*/pre-write-page-*.json
+          if-no-files-found: ignore
           retention-days: 30
 
       - name: Report production result to issue 46
