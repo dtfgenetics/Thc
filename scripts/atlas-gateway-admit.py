@@ -11,6 +11,7 @@ import sys
 pack = run_path(str(Path(__file__).with_name("package-atlas-runtime-patch.py")))
 PATHS = set(pack["PAYLOAD_PATHS"])
 PAGE = pack["PAGE"]
+SYSTEMS = pack["SYSTEMS"]
 SVG = pack["SVG"]
 
 
@@ -43,9 +44,16 @@ def admit(review: dict, transaction: dict, public: dict, head: str) -> dict:
         reason = row.get("reason")
         if path == PAGE:
             previous = review["files"][PAGE].get("previousSha256")
-            require(reason == "known-unversioned-landing" and isinstance(previous, str)
-                    and re.fullmatch(r"[0-9a-f]{64}", previous) and row.get("sha256") == previous,
-                    "Atlas landing differs beyond the versioned script reference; refusing to publish")
+            require(reason == "known-unversioned-landing" and previous == pack["PRIOR_PAGE_SHA256"]
+                    and row.get("sha256") == previous,
+                    "Atlas landing differs beyond its qualified predecessor; refusing to publish")
+            changed = True
+            continue
+        if path == SYSTEMS:
+            previous = review["files"][SYSTEMS].get("previousSha256")
+            require(reason == "known-prior-v3" and previous == pack["PRIOR_SYSTEMS_SHA256"]
+                    and row.get("sha256") == previous,
+                    "Atlas v3 differs beyond its qualified predecessor; refusing to publish")
             changed = True
             continue
         require(reason in ("size-mismatch", "sha256-mismatch") or

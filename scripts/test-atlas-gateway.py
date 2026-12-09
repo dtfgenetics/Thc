@@ -57,13 +57,27 @@ class AdmissionTests(unittest.TestCase):
 
     def test_html_only_admitted_at_the_exact_prior_digest(self):
         page = policy["PAGE"]
-        self.review["files"][page]["previousSha256"] = "f" * 64
+        previous = policy["pack"]["PRIOR_PAGE_SHA256"]
+        self.review["files"][page]["previousSha256"] = previous
         self.miss(page, "known-unversioned-landing")
         row = next(row for row in self.public["responses"] if row["path"] == "/" + page)
-        row["sha256"] = "f" * 64
+        row["sha256"] = previous
         self.assertEqual(self.run_admission()["changed"], "true")
         row["sha256"] = "e" * 64
         with self.assertRaisesRegex(ValueError, "landing differs beyond"):
+            self.run_admission()
+
+    def test_v3_only_admitted_at_the_exact_prior_digest(self):
+        v3 = "atlas/atlas-v3.js"
+        self.assertIn(v3, self.review["files"])
+        previous = policy["pack"]["PRIOR_SYSTEMS_SHA256"]
+        self.review["files"][v3]["previousSha256"] = previous
+        self.miss(v3, "known-prior-v3")
+        row = next(row for row in self.public["responses"] if row["path"] == "/" + v3)
+        row["sha256"] = previous
+        self.assertEqual(self.run_admission()["changed"], "true")
+        row["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "v3 differs beyond"):
             self.run_admission()
 
     def test_receipts_bind_source_pin_and_archive(self):

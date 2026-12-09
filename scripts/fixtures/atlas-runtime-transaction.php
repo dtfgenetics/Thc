@@ -78,9 +78,15 @@ $paths = json_decode($paths_json, true, flags: JSON_THROW_ON_ERROR);
 $GLOBALS['interrupted_target'] = 'atlas/atlas-3d-v4.js';
 $svg = $paths[count($paths) - 1];
 $old = [];
-foreach (($scenario === 'only-landing' ? $paths : array_slice($paths, 0, -1)) as $rel) {
-    $old[$rel] = $scenario === 'only-landing' && $rel !== 'atlas/index.html' ? "candidate: $rel\n" : "original: $rel\n";
+$only_changed = match($scenario) {
+    'only-landing' => ['atlas/index.html'],
+    'landing-and-v3' => ['atlas/atlas-v3.js', 'atlas/index.html'],
+    default => [],
+};
+foreach (($only_changed ? $paths : array_slice($paths, 0, -1)) as $rel) {
+    $old[$rel] = $only_changed && !in_array($rel, $only_changed, true) ? "candidate: $rel\n" : "original: $rel\n";
     if ($scenario === 'landing-drift' && $rel === 'atlas/index.html') $old[$rel] = "unreviewed newer landing";
+    if ($scenario === 'v3-drift' && $rel === 'atlas/atlas-v3.js') $old[$rel] = "unreviewed newer script";
     seed_file(ABSPATH . $rel, $old[$rel]);
 }
 $unrelated = [
@@ -120,6 +126,7 @@ $rejections = [
     'linked-parent' => 'dtf_atlas_target_parent',
     'directory-target' => 'dtf_atlas_target_type',
     'landing-drift' => 'dtf_atlas_landing_changed',
+    'v3-drift' => 'dtf_atlas_v3_changed',
 ];
 try {
     $result = call_route('/commit');
@@ -131,11 +138,11 @@ try {
         check_status($result, 'deployed');
         require_true($result['targets'] === $paths, 'Commit touched unexpected paths');
         foreach ($paths as $rel) require_true(read_file(ABSPATH . $rel) === "candidate: $rel\n", "Candidate bytes not placed: $rel");
-        if ($scenario === 'only-landing') {
+        if ($only_changed) {
             $applied = get_option('dtf_suite_state_' . str_repeat('a', 24), []);
-            require_true(array_column($applied['applied'], 'rel') === ['atlas/index.html'], 'Unchanged files were swapped');
+            require_true(array_column($applied['applied'], 'rel') === $only_changed, 'Unchanged files were swapped or the landing was exposed before v3');
         }
-        if (in_array($scenario, ['rollback', 'only-landing'], true)) {
+        if ($scenario === 'rollback' || $only_changed) {
             check_status(call_route('/rollback'), 'rolled_back');
             check_status(call_route('/rollback'), 'rolled_back');
         }
@@ -152,7 +159,7 @@ try {
 
 if ($scenario !== 'finalize') {
     foreach ($old as $rel => $contents) require_true(read_file(ABSPATH . $rel) === $contents, "Original not preserved: $rel");
-    if ($scenario !== 'only-landing') require_true(!is_file(ABSPATH . $svg), 'Fresh SVG was not removed');
+    if (!$only_changed) require_true(!is_file(ABSPATH . $svg), 'Fresh SVG was not removed');
 }
 if ($scenario === 'linked-parent') {
     require_true(read_file($fixture . '/outside/keep.svg') === 'outside site', 'Outside path was touched');
