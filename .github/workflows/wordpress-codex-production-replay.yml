@@ -1,21 +1,14 @@
 name: Recreate Codex WordPress Production Path
 
+# Historical full-site recovery must not compete with the dedicated publishers.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/wordpress-codex-production-replay.yml'
-      - 'scripts/apply-wordpress-public-content-rest.mjs'
-      - 'scripts/repair-wordpress-presentation-rest.mjs'
-      - 'scripts/rebuild-wordpress-visual-site.mjs'
-      - 'scripts/rebuild-wordpress-infographic-gallery.mjs'
-      - 'scripts/lib/sitewide-header-template-v6.mjs'
-      - 'scripts/rebuild-wordpress-shared-shell-v3.mjs'
-      - 'scripts/verify-sitewide-header-v6-live.mjs'
-      - 'site/wordpress/pages/**'
-      - 'site/wordpress/assets/infographics/**'
-      - 'site/wordpress/assets/brand/**'
+    inputs:
+      confirm_recovery:
+        description: "Explicitly request legacy full-site REST recovery after checking rollback evidence"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +20,7 @@ concurrency:
 jobs:
   publish:
     name: Replay proven Codex REST-only production deployment
+    if: ${{ inputs.confirm_recovery == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     environment: production
@@ -143,7 +137,7 @@ jobs:
 
           check_rest_page home 'Genetics first. Cultivation science behind it.'
           check_rest_page learn 'Learn the plant as a connected system.'
-          check_rest_page infographics 'Visual plant science and cultivation library.'
+          check_rest_page infographics 'Visual plant science library.'
 
       - name: Verify visitor-facing routes and canonical V6 shell
         id: liveverify
@@ -195,7 +189,7 @@ jobs:
 
           check_live '/' 'Genetics first. Cultivation science behind it.'
           check_live '/learn/' 'Learn the plant as a connected system.'
-          check_live '/learn/infographics/' 'Visual plant science and cultivation library.'
+          check_live '/learn/infographics/' 'Visual plant science library.'
           node scripts/verify-sitewide-header-v6-live.mjs
 
       - name: Upload rollback evidence
@@ -233,5 +227,5 @@ jobs:
             echo "WordPress REST verification: **${REST_VERIFY:-not-run}**"
             echo "Visitor-facing V6 verification: **${LIVE_VERIFY:-not-run}**"
             echo
-            echo 'This REST-only production path finishes every visual/content mutation by restoring and verifying the canonical V6 Genetics / Learn / Tools / Games / Community / Shop shell.'
+            echo 'This REST-only production path finishes every visual/content mutation by restoring and verifying the canonical V6 Home / Seeds / Learn / Courses / Tools / Games / Community shell; this historical recovery is explicitly manual.'
           } >> "$GITHUB_STEP_SUMMARY"
