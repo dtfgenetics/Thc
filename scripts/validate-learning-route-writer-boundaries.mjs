@@ -75,6 +75,15 @@ const bridge=fs.readFileSync('scripts/deploy-wordpress-learning-search-runtime-v
 if(!bridge.includes('response.body?.version===runtimeVersion')||!bridge.includes("const runtimeVersion=pluginSource.match(")) errors.push('REST installer must validate the canonical runtime version');
 if(!bridge.includes("'/ready'")||!bridge.includes("const maxAttempts=method==='GET'?attempts:1;")) errors.push('REST installer readiness must remain read-only and mutations must not replay');
 
+// A failed finalization must not remove a valid serving runtime.
+const rollback=bridge.slice(bridge.indexOf('$rollback = static function'),bridge.indexOf("register_rest_route($namespace, '/ready'"));
+const finalize=bridge.slice(bridge.indexOf("register_rest_route($namespace, '/finalize'"),bridge.indexOf('async function cleanup'));
+if(!rollback.includes("=== 'committed'")||!rollback.includes('!is_file($backup) || !@rename($backup, $target)')) errors.push('REST rollback must protect committed files and require a backup before restoration');
+if(rollback.indexOf('!is_file($backup) || !@rename($backup, $target)')>rollback.indexOf('!@unlink($target)')) errors.push('REST rollback must not unlink a serving file before checking its backup');
+if(!finalize.includes("$state['phase'] = 'committed'")||finalize.indexOf("$state['phase'] = 'committed'")>finalize.indexOf('!@unlink($backup)')) errors.push('REST finalization must durably mark verified commit before removing backups');
+if(!bridge.includes('!@copy($target, $backup)')||!bridge.includes('!add_option($state_key, $state')) errors.push('REST installer must retain serving file while preparing rollback and reject duplicate deployment state');
+if(!bridge.includes("current_user_can('manage_options') &&")) errors.push('REST installer must retain administrator authorization');
+ 
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
