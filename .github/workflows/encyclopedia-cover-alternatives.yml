@@ -1,0 +1,41 @@
+name: Collect Encyclopedia cover alternatives
+on:
+  push:
+    branches: [docs/encyclopedia-cover-alternatives-01]
+    paths: ['.github/workflows/encyclopedia-cover-alternatives.yml']
+permissions:
+  contents: read
+concurrency:
+  group: encyclopedia-cover-alternatives-01
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/docs/encyclopedia-cover-alternatives-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: docs/encyclopedia-cover-alternatives-01
+      - name: Verify and import alternate covers
+        id: collect
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/thc-cover-alternatives
+          /tmp/thc-cover-alternatives/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
+          /tmp/thc-cover-alternatives/bin/python scripts/collect-encyclopedia-cover-alternatives.py
+      - name: Commit alternate review files and provenance
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- content/encyclopedia/visual-source-candidates/topic-cover-alternatives/batch-01/
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage alternate topic cover images"
+            git push origin HEAD:refs/heads/docs/encyclopedia-cover-alternatives-01
+          fi
+      - name: Require successful collection
+        if: steps.collect.outcome != 'success'
+        run: exit 1

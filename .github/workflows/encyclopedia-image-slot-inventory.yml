@@ -1,0 +1,41 @@
+name: Encyclopedia image slot inventory
+on:
+  push:
+    branches: [docs/encyclopedia-visual-placement-plan]
+    paths: ['.github/workflows/encyclopedia-image-slot-inventory.yml']
+permissions:
+  contents: read
+concurrency:
+  group: encyclopedia-image-slot-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/docs/encyclopedia-visual-placement-plan'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: docs/encyclopedia-visual-placement-plan
+      - name: Include current main assets in inventory without altering the branch
+        run: |
+          git fetch origin main --depth=1
+          git worktree add --detach /tmp/thc-main origin/main
+          mkdir -p /tmp/thc-main/docs /tmp/thc-main/content/encyclopedia/visual-source-candidates
+          cp docs/encyclopedia-visual-placement-plan.json /tmp/thc-main/docs/
+          cp -r content/encyclopedia/visual-source-candidates/. /tmp/thc-main/content/encyclopedia/visual-source-candidates/
+          cp scripts/inventory-encyclopedia-image-slots.py /tmp/thc-main/scripts/
+          cd /tmp/thc-main
+          python3 scripts/inventory-encyclopedia-image-slots.py
+      - name: Commit verified inventory only
+        run: |
+          cp /tmp/thc-main/docs/encyclopedia-visual-gap-inventory.json docs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/encyclopedia-visual-gap-inventory.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record complete chapter and topic candidate inventory"
+            git push origin HEAD:refs/heads/docs/encyclopedia-visual-placement-plan
+          fi

@@ -1,0 +1,46 @@
+name: Collect Volume 01 review source images
+on:
+  push:
+    branches:
+      - docs/encyclopedia-source-batch-03
+    paths:
+      - .github/workflows/encyclopedia-volume01-source-collection.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: encyclopedia-volume01-source-collection-batch03
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/docs/encyclopedia-source-batch-03'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: docs/encyclopedia-source-batch-03
+      - name: Install image decoder and run focused tests
+        run: |
+          python3 -m venv /tmp/thc-image-import
+          /tmp/thc-image-import/bin/pip install --disable-pip-version-check 'Pillow==12.0.0'
+          /tmp/thc-image-import/bin/python scripts/collect-encyclopedia-volume01-source-images.py --self-test
+      - name: Import only registered Wikimedia files
+        id: collect
+        continue-on-error: true
+        run: /tmp/thc-image-import/bin/python scripts/collect-encyclopedia-volume01-source-images.py --batch 03
+      - name: Save review files and provenance to this branch only
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- content/encyclopedia/visual-source-candidates/volume-01/
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage Volume 01 batch 03 source image candidates with attribution"
+            git push origin HEAD:refs/heads/docs/encyclopedia-source-batch-03
+          fi
+      - name: Require at least one staged image
+        if: steps.collect.outcome != 'success'
+        run: exit 1
