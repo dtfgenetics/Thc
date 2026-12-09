@@ -120,3 +120,4 @@ test('snapshot persistence failure prevents the POST', async () => {
     assert.equal(backups.length, 0);
     assert.deepEqual(await readdir(dir), []);
   }, async () => { throw new Error('snapshot disk failure'); });
+});
