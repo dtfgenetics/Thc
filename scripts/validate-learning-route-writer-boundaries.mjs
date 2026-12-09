@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 
 const overlay=JSON.parse(fs.readFileSync('site/deployment/dtf420-static-overlay.json','utf8'));
 const generic=fs.readFileSync('scripts/publish-wordpress-learning-center-pages.mjs','utf8');
@@ -84,6 +86,44 @@ if(!finalize.includes("$state['phase'] = 'committed'")||finalize.indexOf("$state
 if(!bridge.includes('!@copy($target, $backup)')||!bridge.includes('!add_option($state_key, $state')) errors.push('REST installer must retain serving file while preparing rollback and reject duplicate deployment state');
 if(!bridge.includes("current_user_can('manage_options') &&")) errors.push('REST installer must retain administrator authorization');
  
+// Exercise the actual transport without credentials or network access.
+const requestSource=bridge.slice(bridge.indexOf('async function request('),bridge.indexOf('function pluginEndpoint('));
+async function transportFixture(outcomes,method='GET'){
+  const calls=[];
+  const context={
+    site:'https://example.invalid',auth:'Basic fixture',
+    AbortSignal:{timeout:ms=>ms},sleep:async()=>{},
+    fetch:async(url,options)=>{
+      calls.push({url,options});
+      const status=outcomes.shift();
+      if(status===undefined)throw Error('Unexpected request');
+      if(status==='network')throw Error('Network unavailable');
+      return {ok:status>=200&&status<300,status,text:async()=>JSON.stringify({ok:status===200})};
+    }
+  };
+  runInNewContext(requestSource,context);
+  let error=null,result=null;
+  try{result=await context.request('/fixture',{method});}catch(e){error=e;}
+  return {calls,error,result};
+}
+for(const status of [400,401,403,404,409,500]){
+  const t=await transportFixture([status,200]);
+  assert.equal(t.calls.length,1,'Permanent HTTP failure must not retry: '+status);
+  assert.equal(t.error.httpStatus,status);
+}
+const recovered=await transportFixture([503,200]);
+assert.equal(recovered.calls.length,2);
+assert.equal(recovered.result.ok,true);
+assert.equal(recovered.calls[0].options.redirect,'error');
+assert.equal(recovered.calls[0].options.signal,30000);
+const exhausted=await transportFixture(['network','network','network',200]);
+assert.equal(exhausted.calls.length,3);
+assert.ok(exhausted.error);
+const mutation=await transportFixture([503,200],'POST');
+assert.equal(mutation.calls.length,1);
+assert.equal(mutation.error.httpStatus,503);
+console.log('Learning REST transport: bounded reads, permanent errors, no redirects and no mutation replay verified.');
+
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
