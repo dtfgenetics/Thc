@@ -20,8 +20,6 @@ const stamp=new Date().toISOString().replace(/[-:.]/g,'').replace('Z','Z');
 const backupDir=join(backupRoot,`infographic-gallery-${stamp}`);
 await mkdir(backupDir,{recursive:true});
 
-function rendered(v){if(typeof v==='string')return v;if(v&&typeof v==='object')return v.rendered||v.raw||'';return'';}
-function strip(v=''){return String(v).replace(/<[^>]+>/g,' ').replace(/&[^;]+;/g,' ').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();}
 function esc(v=''){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');}
 async function request(path,options={}){const r=await fetch(`${siteUrl}${path}`,{...options,headers:{...headers,...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})},redirect:'follow',signal:AbortSignal.timeout(60000)});const t=await r.text();let b=null;try{b=t?JSON.parse(t):null}catch{b=t}if(!r.ok)throw new Error(`${options.method||'GET'} ${path} failed (${r.status}): ${typeof b==='string'?b.slice(0,400):JSON.stringify(b).slice(0,400)}`);return b;}
 async function approvedMediaInventory(registry){
@@ -36,7 +34,6 @@ async function approvedMediaInventory(registry){
   return rows;
 }
 async function getPage(){const rows=await request('/wp-json/wp/v2/pages?slug=infographics&context=edit&per_page=10');if(!Array.isArray(rows)||rows.length!==1)throw new Error(`Expected one infographics page, found ${Array.isArray(rows)?rows.length:'invalid'}`);return rows[0];}
-function mediaText(m){return `${m.slug||''} ${strip(rendered(m.title))} ${strip(rendered(m.caption))} ${strip(rendered(m.description))} ${strip(m.alt_text||'')} ${m.source_url||''}`.toLowerCase();}
 
 const [policy,visualPlan,placements]=await Promise.all([
   readFile(policyPath,'utf8').then(JSON.parse),
@@ -45,10 +42,7 @@ const [policy,visualPlan,placements]=await Promise.all([
 ]);
 if(Number(visualPlan?.schemaVersion||0)<2||!visualPlan?.topics)throw new Error('Visual reference plan v2+ is required');
 const approvedPrefixes=Array.isArray(policy.approvedMediaSlugPrefixes)?policy.approvedMediaSlugPrefixes.map(v=>String(v).toLowerCase()):[];
-const bannedPrefixes=Array.isArray(policy?.bannedMedia?.slugPrefixes)?policy.bannedMedia.slugPrefixes.map(v=>String(v).toLowerCase()):[];
-const bannedUrls=Array.isArray(policy?.bannedMedia?.urlContains)?policy.bannedMedia.urlContains.map(v=>String(v).toLowerCase()):[];
 if(policy.mode!=='quarantine'||!approvedPrefixes.includes('dtf-approved-visual-'))throw new Error('Visual quality policy is missing the approved-learning quarantine contract');
-function isApproved(m){const slug=String(m.slug||'').toLowerCase();const url=String(m.source_url||'').toLowerCase();if(!m.source_url)return false;if(bannedPrefixes.some(prefix=>slug.startsWith(prefix)))return false;if(bannedUrls.some(part=>url.includes(part)))return false;return approvedPrefixes.some(prefix=>slug.startsWith(prefix));}
 
 const categories=[
  {id:'plant-biology',title:'Plant Biology & Anatomy',planId:'plant-biology',match:['anatom','cell','root','stem','leaf','flower','trichome','photosynth','gas exchange','transpir','whole plant']},
@@ -65,16 +59,6 @@ const categories=[
  {id:'evidence-measurement',title:'Evidence & Measurement',planId:'evidence-measurement',match:['evidence','measurement','claim','observation','replication','classification','audit','framework','calibration','record','sampling']},
  {id:'general',title:'General Cultivation Reference',planId:null,match:[]}
 ];
-function categoryFor(m){const v=mediaText(m);return categories.find(c=>c.id!=='general'&&c.match.some(k=>v.includes(k)))||categories.at(-1);}
-function cleanTitle(v=''){return strip(v)
- .replace(/\bDTF\s+Approved\s+(?:Public\s+)?Visual\b/gi,' ')
- .replace(/\b(?:THC|DTF)[\s_-]*(?:ENC|C)?[\s_-]*\d{2,4}\b/gi,' ')
- .replace(/\bEVID[\s_-]*\d{1,3}\b/gi,' ')
- .replace(/\b(?:infographic|full[\s-]*sheet|production[\s-]*visual)\b/gi,' ')
- .replace(/\s+/g,' ').trim();}
-function titleFor(m){const candidates=[rendered(m.caption),rendered(m.title),m.alt_text,m.slug];for(const candidate of candidates){const cleaned=cleanTitle(candidate);if(cleaned&&cleaned.length>=4)return cleaned;}return'Teaching Healthy Cultivation visual';}
-function titleKey(m){return titleFor(m).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
-function dedupeApproved(items){const urls=new Set();const titles=new Set();const out=[];for(const m of items){const url=String(m.source_url||'').toLowerCase();const key=titleKey(m);if(!url||urls.has(url)||(key&&titles.has(key)))continue;urls.add(url);if(key)titles.add(key);out.push(m);}return out;}
 function card(m){const url=esc(m.source_url||m.guid?.rendered||'');const title=esc(m.approvedTitle);const alt=esc(m.approvedAlt);return `<figure class="dtf-vlib-card"><a class="dtf-vlib-image" href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${alt}" loading="lazy" decoding="async"></a><figcaption><strong>${title}</strong><p>${esc(m.approvedCaption)}</p><a href="${url}" target="_blank" rel="noopener">Open full size <span aria-hidden="true">→</span></a></figcaption></figure>`;}
 
 const all=await approvedMediaInventory(placements);
