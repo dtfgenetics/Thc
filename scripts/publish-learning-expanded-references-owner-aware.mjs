@@ -13,30 +13,33 @@ const headers = { Authorization: auth, Accept: 'application/json', 'User-Agent':
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function request(path, options = {}) {
-  let lastError;
-  for (let attempt = 1; attempt <= 6; attempt += 1) {
+  const method = options.method || 'GET';
+  const attempts = method === 'GET' ? 3 : 1;
+  const transient = new Set([408, 425, 429, 502, 503, 504]);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response, text;
     try {
-      const response = await fetch(`${siteUrl}${path}`, {
+      response = await fetch(`${siteUrl}${path}`, {
         ...options,
         headers: { ...headers, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60_000)
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000)
       });
-      const text = await response.text();
-      let body = null;
-      try { body = text ? JSON.parse(text) : null; } catch { body = text; }
-      if ((response.status === 429 || response.status >= 500) && attempt < 6) {
-        await sleep(attempt * 1800);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status})`);
-      return body;
+      text = await response.text();
     } catch (error) {
-      lastError = error;
-      if (attempt < 6) await sleep(attempt * 1800);
+      if (attempt === attempts) throw error;
+      await sleep(900 * attempt);
+      continue;
     }
+    let body = null;
+    try { body = text ? JSON.parse(text) : null; } catch { body = text; }
+    if (response.ok) return body;
+    if (!transient.has(response.status) || attempt === attempts) {
+      throw new Error(`${method} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 700) : JSON.stringify(body).slice(0, 700)}`);
+    }
+    await sleep(900 * attempt);
   }
-  throw lastError;
+  throw new Error('Learning V4 request exhausted its attempt budget.');
 }
 
 function raw(value) {
@@ -52,7 +55,7 @@ function stripMarked(content, start, end) {
     if (first < 0) return next;
     const last = next.indexOf(end, first + start.length);
     if (last < 0) throw new Error(`Found ${start} without matching ${end}`);
-    next = `${next.slice(0, first)}${next.slice(last + end.length)}`;
+    next = `${next.slice(0, first).trimEnd()}\n${next.slice(last + end.length).trimStart()}`;
   }
 }
 
@@ -74,7 +77,8 @@ const pages = await request('/wp-json/wp/v2/pages?slug=learn&context=edit&status
 const roots = (Array.isArray(pages) ? pages : []).filter(page => Number(page.parent || 0) === 0);
 if (roots.length !== 1) throw new Error(`Expected exactly one published root Learn page, found ${roots.length}`);
 const page = roots[0];
-let content = raw(page.content);
+if (typeof page?.content?.raw !== 'string') throw new Error('Expanded references require authoritative raw Learn content.');
+let content = page.content.raw;
 if (!content.includes('data-dtf-layout="learn-v3"') || !content.includes('data-dtf-learning-map="v4"')) {
   throw new Error('Canonical Learning V3 + connected V4 markers are required before expanded references can publish.');
 }
@@ -82,18 +86,25 @@ content = stripMarked(content, start, end);
 const anchor = content.indexOf(mapEnd);
 if (anchor < 0) throw new Error('Connected Learning V4 end marker was not found.');
 const insertAt = anchor + mapEnd.length;
-content = `${content.slice(0, insertAt)}\n${section}\n${content.slice(insertAt)}`;
+content = `${content.slice(0, insertAt)}\n${section}\n${content.slice(insertAt).trimStart()}`;
 
 const required = ['data-dtf-layout="learn-v3"', 'data-dtf-learning-map="v4"', 'data-dtf-learning-expanded-reference="v1"', heading, ownershipPhrase, ...routes.map(([href]) => href)];
 for (const marker of required) if (!content.includes(marker)) throw new Error(`Expanded Learn output is missing ${marker}`);
 
 const backupDir = join(backupRoot, `expanded-reference-${new Date().toISOString().replace(/[-:.]/g, '')}`);
 await mkdir(backupDir, { recursive: true });
-await writeFile(join(backupDir, `learn-page-${page.id}-before.json`), `${JSON.stringify(page, null, 2)}\n`);
-await request(`/wp-json/wp/v2/pages/${page.id}`, { method: 'POST', body: JSON.stringify({ content, status: 'publish' }) });
+const changed = page.content.raw !== content;
+if (changed) {
+  const snapshot = {id:page.id,slug:page.slug,status:page.status,parent:page.parent,content:{raw:page.content.raw}};
+  await writeFile(join(backupDir, `learn-page-${page.id}-before.json`), `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
+  await request(`/wp-json/wp/v2/pages/${page.id}`, { method: 'POST', body: JSON.stringify({ content, status: 'publish' }) });
+} else {
+  console.log('Expanded references already match canonical content; skipping redundant WordPress mutation.');
+}
 
 const storedPage = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
-const storedContent = raw(storedPage?.content);
+const storedContent = storedPage?.content?.raw;
+if (typeof storedContent !== 'string' || storedContent !== content) throw new Error('Stored expanded Learn content does not match the canonical payload.');
 const missing = required.filter(marker => !storedContent.includes(marker));
 if (Number(storedPage?.id || 0) !== Number(page.id) || storedPage?.status !== 'publish' || missing.length) {
   throw new Error(`Stored expanded Learn owner verification failed: id=${storedPage?.id || 0} status=${storedPage?.status || 'missing'} missing=${missing.join(',')}`);
@@ -106,6 +117,7 @@ const report = {
   presentation: 'compact-reference-list',
   routes: routes.map(([href]) => href),
   storageVerification: 'success',
+  writePerformed: changed,
   backupDir
 };
 await writeFile(join(backupDir, 'expanded-reference-report.json'), `${JSON.stringify(report, null, 2)}\n`);

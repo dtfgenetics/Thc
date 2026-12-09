@@ -64,7 +64,7 @@ function stripMarked(content, start, end) {
     if (first < 0) return next;
     const last = next.indexOf(end, first + start.length);
     if (last < 0) throw new Error(`Found ${start} without matching ${end}`);
-    next = `${next.slice(0, first)}${next.slice(last + end.length)}`;
+    next = `${next.slice(0, first).trimEnd()}\n${next.slice(last + end.length).trimStart()}`;
   }
 }
 
@@ -144,7 +144,7 @@ if (foundationAt < 0) throw new Error(`Foundation section was not found: ${found
 const foundationSectionStart = content.lastIndexOf('<section', foundationAt);
 if (foundationSectionStart < goalSectionEndExclusive) throw new Error('Foundation section resolved before the goal chooser ended.');
 
-content = `${styles}\n${content.slice(0, goalSectionEndExclusive)}\n${mapMarkup}\n${content.slice(goalSectionEndExclusive)}`;
+content = `${styles}\n${content.slice(0, goalSectionEndExclusive)}\n${mapMarkup}\n${content.slice(goalSectionEndExclusive).trimStart()}`;
 
 for (const required of [styleId, 'data-dtf-learning-map="v4"', goalHeading, mapHeading, foundationHeading, '/learn/plant-biology/', '/learn/environment-vpd/', '/learn/water-ph-ec/', '/learn/training-canopy/', '/learn/ipm/', '/learn/harvest-postharvest/']) {
   if (!content.includes(required)) throw new Error(`Learning V4 build is missing required marker: ${required}`);
