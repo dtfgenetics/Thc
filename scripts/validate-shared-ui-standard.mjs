@@ -122,6 +122,56 @@ else {
   }
 }
 
+// A real disclosure runtime must retain usable navigation without JS and
+// synchronize keyboard, pointer and responsive dismissal when JS initializes.
+for (const token of [
+  'grid-template-columns:minmax(0,1fr) auto auto!important',
+  '.dtf-global-header:not([data-dtf-menu-ready]) .dtf-global-nav{display:grid!important}',
+  '.dtf-global-header:not([data-dtf-menu-ready]) .dtf-global-menu{display:none!important}',
+  'max-height:calc(100dvh - 110px);overflow-y:auto',
+]) requireToken(header, token, 'mobile disclosure fallback');
+if (header.includes('.dtf-global-actions__icons .dtf-global-icon:nth-child(2){display:none!important}')) failures.push('mobile header must retain the account utility');
+if (scriptMatch) {
+  try {
+    const listeners = {};
+    const attrs = new Map();
+    const menuAttrs = new Map();
+    const classes = new Set();
+    let focused = false;
+    const bind = prefix => (name, fn) => { listeners[prefix + ':' + name] = fn; };
+    const inside = {};
+    const outside = {};
+    const menu = {dataset:{}, addEventListener:bind('menu'), setAttribute:(key,value)=>menuAttrs.set(key,value), focus:()=>{focused=true;}};
+    const nav = {addEventListener:bind('nav'),classList:{contains:key=>classes.has(key),toggle:(key,on)=>on?classes.add(key):classes.delete(key)}};
+    const shell = {querySelector:selector=>selector==='.dtf-global-menu'?menu:nav,querySelectorAll:()=>[],contains:node=>node===inside||node===menu||node===nav,addEventListener:bind('header'),setAttribute:(key,value)=>attrs.set(key,value)};
+    const document = {readyState:'complete',querySelector:selector=>selector==='[data-dtf-shell="header-v6"]'?shell:null,addEventListener:bind('document')};
+    const window = {innerWidth:390,addEventListener:bind('window')};
+    const check = (condition,message)=>{if(!condition)failures.push(message);};
+    const opened = ()=>classes.has('is-open')&&menuAttrs.get('aria-expanded')==='true';
+    const closed = ()=>!classes.has('is-open')&&menuAttrs.get('aria-expanded')==='false';
+    vm.runInNewContext(scriptMatch[1],{document,window,location:{pathname:'/learn/'}},{timeout:1000});
+    check(attrs.get('data-dtf-menu-ready')==='true'&&closed(),'mobile menu initializes closed only after binding');
+    listeners['menu:click']();
+    check(opened(),'mobile menu opens with correct expanded state');
+    listeners['document:click']({target:inside});
+    check(opened(),'inside pointer click must not dismiss menu');
+    listeners['document:keydown']({key:'Escape'});
+    check(closed()&&focused,'Escape closes menu and restores button focus');
+    listeners['menu:click']();
+    listeners['document:click']({target:outside});
+    check(closed(),'outside click dismisses menu');
+    listeners['menu:click']();
+    listeners['header:focusout']({relatedTarget:inside});
+    check(opened(),'focus within header must not dismiss menu');
+    listeners['header:focusout']({relatedTarget:outside});
+    check(closed(),'focus leaving header dismisses menu');
+    listeners['menu:click']();
+    window.innerWidth=1280;
+    listeners['window:resize']();
+    check(closed(),'desktop resize clears mobile open state');
+  } catch(error) { failures.push('mobile navigation runtime: '+error.message); }
+}
+
 if (failures.length) {
   console.error('Shared UI production standard verification failed:');
   for (const failure of failures) console.error(`- ${failure}`);
