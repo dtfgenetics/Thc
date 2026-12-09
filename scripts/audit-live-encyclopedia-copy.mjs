@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
-import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 import { visibleLessonText, canonicalContentDefects } from './lib/encyclopedia-live-copy.mjs';
 
@@ -20,7 +19,7 @@ const registryState=loadEncyclopediaRegistry(process.cwd());
 const entries=registryState.entries;
 const canonical=readCanonicalEncyclopediaLessons(process.cwd());
 const canonicalById=new Map(canonical.map(lesson=>[lesson.id,lesson]));
-const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({id:a.id,title:a.title,objective:a.objective,terms:a.terms,coreScience:a.coreScience,cultivationRelevance:a.cultivationRelevance,measureAndRecord:a.measureAndRecord,misconceptions:a.misconceptions,evidenceLimits:a.evidenceLimits,crossLinks:a.crossLinks,sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts})).digest('hex').slice(0,24);
+
 if(registryState.coreCount!==420) throw new Error(`Expected protected 420-entry core; found ${registryState.coreCount}`);
 if(canonical.length!==registryState.totalCount) throw new Error(`Expected ${registryState.totalCount} registered canonical lessons; found ${canonical.length}`);
 

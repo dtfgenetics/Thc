@@ -4,7 +4,7 @@ import { prose } from './lib/encyclopedia-instructional-depth.mjs';
 import { displaySourceNote } from './lib/encyclopedia-source-note-display.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import { learnerFacingWorkedExampleFor } from './lib/encyclopedia-worked-examples.mjs';
 import { encyclopediaStructuredDataHtml } from './lib/encyclopedia-structured-data.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
@@ -86,7 +86,7 @@ for(const file of batch.lessonFiles){
 }
 
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({id:a.id,title:a.title,objective:a.objective,terms:a.terms,coreScience:a.coreScience,cultivationRelevance:a.cultivationRelevance,measureAndRecord:a.measureAndRecord,misconceptions:a.misconceptions,evidenceLimits:a.evidenceLimits,crossLinks:a.crossLinks,sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts})).digest('hex').slice(0,24);
+
 const stableSlug=id=>id.toLowerCase();
 const list=a=>`<ul class="thc-list">${(Array.isArray(a)?a:[]).map(x=>`<li>${esc(prose(x))}</li>`).join('')}</ul>`;
 const glossaryHref=term=>'/learn/glossary/?term='+encodeURIComponent(String(term||'').trim());
