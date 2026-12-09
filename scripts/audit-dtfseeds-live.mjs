@@ -1,11 +1,14 @@
 import { setDefaultResultOrder } from 'node:dns';
 import { writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
 
 setDefaultResultOrder('ipv4first');
 
 const BASE_URL = 'https://dtfseeds.com';
 const JSON_REPORT = 'live-site-audit.json';
 const MARKDOWN_REPORT = 'live-site-audit.md';
+// Keep cache-bypassing probes gentle on the shared production host.
+const MAX_ROUTE_CONCURRENCY = 3;
 
 const bannedPublicPhrases = [
   'being rebuilt',
@@ -22,13 +25,13 @@ const routes = [
   {
     key: 'home', path: '/', minimumText: 900,
     requiredText: ['Genetics first. Learn the plant behind the pack.', 'Blue Mango', 'Blue Bubblegum', 'Teaching Healthy Cultivation'],
-    requiredLinks: ['/seeds/', '/learn/', '/tools/', '/games/', '/community/', '/shop/'],
+    requiredLinks: ['/seeds/', '/learn/', '/courses/', '/tools/', '/games/', '/community/'],
     forbiddenLinks: ['/product/10-regular-f2-blue-mango-seeds/', '/product/10-feminized-f2-blue-mango-x/', '/product/10-reg-f1-blueberry-bubblegum/']
   },
   {
     key: 'seeds', path: '/seeds/', minimumText: 650,
     requiredText: ['DTF Genetics library', 'Blue Mango', 'Blue Bubblegum', 'Mango Bubbles'],
-    requiredLinks: ['/seeds/blue-mango/', '/seeds/blue-bubblegum/', '/shop/']
+    requiredLinks: ['/seeds/blue-mango/', '/seeds/blue-bubblegum/']
   },
   {
     key: 'learn', path: '/learn/', minimumText: 1200,
@@ -48,13 +51,13 @@ const routes = [
   },
   {
     key: 'tools', path: '/tools/', minimumText: 600,
-    requiredText: ['Two primary workflows. One connected tool suite.', 'THC GrowLens', 'THC Grow Doc'],
-    requiredLinks: ['/seeds/', '/shop/', '/growlens/', '/thc-grow-doc/']
+    requiredText: ['Find a tool', 'THC GrowLens', 'THC Grow Doc'],
+    requiredLinks: ['/seeds/', '/growlens/', '/thc-grow-doc/', '/ppfd-chart/', '/atlas/', '/terpene-atlas/']
   },
   {
     key: 'games', path: '/games/', minimumText: 900,
     requiredText: ['Pick what is playable. See what is coming next.', 'High IQ', 'High Land', 'Burn Buds'],
-    requiredLinks: ['/seeds/', '/shop/', '/games/high-iq/', '/games/high-land/', '/games/protect-the-plants/']
+    requiredLinks: ['/seeds/', '/games/high-iq/', '/games/high-land/', '/games/protect-the-plants/']
   },
   {
     key: 'community', path: '/community/', minimumText: 300,
@@ -63,6 +66,11 @@ const routes = [
   { key: 'gallery', path: '/gallery/', minimumText: 250,
     requiredText: ['data-dtf-gallery-visual-v3="true"', 'data-dtf-gallery-media-policy="approved-only"', 'See the genetics first. Explore the science behind them.', 'Blue Mango F2 Regular DTF Genetics strain card'],
     requiredLinks: ['/seeds/blue-mango/', '/seeds/blue-bubblegum/'] },
+  { key: 'education-search', path: '/learn/search/', minimumText: 120, titleMustInclude: 'Search' },
+  { key: 'encyclopedia', path: '/learn/encyclopedia/', minimumText: 500, titleMustInclude: 'Encyclopedia', requiredLinks: ['/learn/'] },
+  { key: 'light-lab', path: '/ppfd-chart/', minimumText: 500, titleMustInclude: 'Light Lab', requiredText: ['PPFD', 'DLI'] },
+  { key: 'plant-atlas', path: '/atlas/', minimumText: 200, titleMustInclude: 'Plant Atlas' },
+  { key: 'terpene-atlas', path: '/terpene-atlas/', minimumText: 200, titleMustInclude: 'Terpene Atlas' },
   { key: 'about', path: '/about/', minimumText: 300 },
   { key: 'contact', path: '/contact/', minimumText: 250, requiredText: ['Discord'] },
   {
@@ -340,10 +348,51 @@ function renderMarkdown(report) {
   return `${lines.join('\n')}\n`;
 }
 
-const [results, indexability] = await Promise.all([
-  Promise.all(routes.map(auditRoute)),
-  auditIndexability()
-]);
+async function mapWithLimit(items, limit, mapper) {
+  if (!Number.isInteger(limit) || limit < 1) throw new RangeError('Invalid concurrency limit');
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < items.length) {
+      const index = cursor++;
+      results[index] = await mapper(items[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
+async function selfTest() {
+  let active = 0;
+  let peak = 0;
+  const values = await mapWithLimit([0, 1, 2, 3, 4, 5, 6], 3, async value => {
+    active++;
+    peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, (7 - value) * 2));
+    active--;
+    return value * 2;
+  });
+  assert.deepEqual(values, [0, 2, 4, 6, 8, 10, 12]);
+  assert.equal(peak, 3);
+  assert.deepEqual(await mapWithLimit([], 3, async value => value), []);
+  await assert.rejects(mapWithLimit([1], 0, async value => value), RangeError);
+  assert.equal(new Set(routes.map(route => route.path)).size, routes.length);
+  for (const path of ['/learn/search/', '/learn/encyclopedia/', '/ppfd-chart/', '/atlas/', '/terpene-atlas/']) {
+    assert.ok(routes.some(route => route.path === path), 'Missing audit route: ' + path);
+  }
+  assert.ok(routes.some(route => route.path === '/shop/' && route.forbiddenLinks.length > 0));
+  for (const path of ['/', '/seeds/', '/tools/', '/games/']) {
+    assert.ok(!routes.find(route => route.path === path).requiredLinks.includes('/shop/'));
+  }
+  console.log('Live-site audit deterministic self-tests passed');
+}
+
+if (process.argv.includes('--self-test')) {
+  await selfTest();
+} else {
+// Run indexability probes after page probes so total in-flight requests stay bounded.
+const results = await mapWithLimit(routes, MAX_ROUTE_CONCURRENCY, auditRoute);
+const indexability = await auditIndexability();
 addDuplicateTitleIssues(results);
 
 const report = {
@@ -367,3 +416,4 @@ await Promise.all([
 
 console.log(renderMarkdown(report));
 if (!report.passed) process.exitCode = 1;
+}
