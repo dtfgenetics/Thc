@@ -68,4 +68,4 @@ jobs:
             if (value && html.includes(String(value).toLowerCase())) throw new Error('Quarantined media present: ' + value);
           }
           NODE
-          echo 'Gallery verified read-only against the delegated approved-visual publisher. No content was written.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Gallery is verified read-only against the delegated approved-visual publisher. No content was written.' >> "$GITHUB_STEP_SUMMARY"
