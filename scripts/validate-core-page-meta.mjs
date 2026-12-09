@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const path = process.env.CORE_META_PATH || 'site/wordpress/seo/core-page-meta.json';
 const manifest = JSON.parse(fs.readFileSync(path, 'utf8'));
 const errors = [];
-const expectedSlugs = ['home','learn','courses','community','gallery','about','contact'];
+const expectedSlugs = ['home','learn','courses','community','gallery','about','contact','search','encyclopedia'];
 
 if (!Array.isArray(manifest.pages)) errors.push('pages must be an array');
 const pages = Array.isArray(manifest.pages) ? manifest.pages : [];
@@ -22,7 +22,7 @@ for (const page of pages) {
     errors.push('every metadata record requires slug, route, title, and description');
     continue;
   }
-  const expectedRoute = page.slug === 'home' ? '/' : '/' + page.slug + '/';
+  const expectedRoute = page.slug === 'home' ? '/' : ['search','encyclopedia'].includes(page.slug) ? '/learn/' + page.slug + '/' : '/' + page.slug + '/';
   if (page.route !== expectedRoute) errors.push(page.slug + ': route must be ' + expectedRoute);
   if (page.title.length > 60) errors.push(page.slug + ': title too long (' + page.title.length + ')');
   if (page.description.length < 80 || page.description.length > 160) {
