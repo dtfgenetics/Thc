@@ -17,9 +17,11 @@ package = gate["package"]
 bodies = {path: f"test asset {path}\n".encode() for path in paths}
 page = package["PAGE"]
 index = package["INDEX"]
-bare, versioned = package["index_urls"](bodies[index])
-bodies[page] = b'<html><script ' + versioned + b'></script></html>'
-old_page = bodies[page].replace(versioned, bare)
+v3 = package["SYSTEMS"]
+bare, versioned = package["versioned_urls"](index, bodies[index])
+v3_bare, v3_version = package["versioned_urls"](v3, bodies[v3])
+bodies[page] = b'<html><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
+old_page = bodies[page].replace(versioned, bare).replace(v3_version, v3_bare)
 manifest = {
     "schemaVersion": 1,
     "purpose": gate["PURPOSE"],
@@ -31,7 +33,10 @@ manifest = {
     },
 }
 
-manifest["files"][page]["previousSha256"] = hashlib.sha256(old_page).hexdigest()
+manifest["files"][page]["previousSha256"] = package["PRIOR_PAGE_SHA256"]
+
+
+manifest["files"][v3]["previousSha256"] = package["PRIOR_SYSTEMS_SHA256"]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -61,6 +66,8 @@ class Handler(BaseHTTPRequestHandler):
                 data += b"X" * 32768
             case "truncated":
                 data = data[:-1]
+        if url.path == "/" + v3 and self.server.case == "other-v3":
+            data = b"X" + data
         if url.path == "/atlas/":
             if self.server.case == "old-page":
                 data = old_page
@@ -98,16 +105,25 @@ class ReadbackTests(unittest.TestCase):
         self.assertTrue(all(row["ok"] for row in results))
         self.assertCountEqual([h[0] for h in self.server.hits], ["/atlas/" if p == page else "/" + p for p in paths])
         self.assertIn(("/" + index, "v=" + hashlib.sha256(bodies[index]).hexdigest()[:16], "no-cache"), self.server.hits)
-        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits if h[0] != "/" + index))
+        self.assertIn(("/" + v3, "v=" + hashlib.sha256(bodies[v3]).hexdigest()[:16], "no-cache"), self.server.hits)
+        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits if h[0] not in ("/" + index, "/" + v3)))
 
     def test_landing_recognizes_only_the_exact_prior_document(self):
         self.server.case = "old-page"
-        old = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + page)
+        observed_manifest = {**manifest, "files": {**manifest["files"], page: {**manifest["files"][page], "previousSha256": hashlib.sha256(old_page).hexdigest()}}}
+        old = next(row for row in gate["verify_public"](observed_manifest, self.origin) if row["path"] == "/" + page)
         self.assertEqual(old["reason"], "known-unversioned-landing")
-        self.assertEqual(old["sha256"], manifest["files"][page]["previousSha256"])
+        self.assertEqual(old["sha256"], observed_manifest["files"][page]["previousSha256"])
         self.server.case = "other-page"
         other = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + page)
         self.assertEqual(other["reason"], "unexpected-landing-bytes")
+
+    def test_unexpected_v3_has_its_observed_digest_and_is_not_qualified(self):
+        self.server.case = "other-v3"
+        row = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + v3)
+        self.assertFalse(row["ok"])
+        self.assertEqual(row["reason"], "unexpected-v3-bytes")
+        self.assertEqual(row["sha256"], hashlib.sha256(b"X" + bodies[v3]).hexdigest())
 
     def test_200_with_stale_same_size_js_is_rejected(self):
         self.server.case = "stale"

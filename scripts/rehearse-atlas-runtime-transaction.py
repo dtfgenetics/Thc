@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the seven-file Atlas transaction against a disposable WordPress stand-in.
+"""Exercise the eight-file Atlas transaction against a disposable WordPress stand-in.
 
 This is not a publisher. It has no website, credential, or transaction-artifact
 inputs. The qualified review ZIP remains separate from this fixture archive.
@@ -50,7 +50,7 @@ def scope_bridge(php: str, purpose: str) -> str:
     php = replace_once(php, r"^    \$max_files = .*?;", f"    $max_files = {len(PATHS)};")
     php = replace_once(php, r"'dtfseeds-public-apps-only'", "'" + purpose + "'")
     # Reject directories and linked target/parent paths before the first swap.
-    # A nominally seven-file archive must never move a tree or write outside root.
+    # A nominally eight-file archive must never move a tree or write outside root.
     marker = r"^            \$current_bytes = 0; foreach \(\$targets as \$rel\).*?;$"
     preflight = """            $current_bytes = 0;
             foreach ($targets as $rel) {
@@ -63,12 +63,12 @@ def scope_bridge(php: str, purpose: str) -> str:
                         return new WP_Error('dtf_atlas_target_parent', 'Atlas parent must be a directory or absent.', ['status'=>409,'path'=>$rel]);
                     }
                 }
-                if ($rel === 'atlas/index.html') {
+                if (in_array($rel, ['atlas/index.html','atlas/atlas-v3.js'], true)) {
                     $actual = is_file($dst) ? hash_file('sha256', $dst) : false;
                     $before = $manifest['files'][$rel]['previousSha256'] ?? null;
                     $after = $manifest['files'][$rel]['sha256'] ?? null;
                     if (!$actual || ($actual !== $before && $actual !== $after)) {
-                        return new WP_Error('dtf_atlas_landing_changed', 'Atlas landing changed since approval.', ['status'=>409,'path'=>$rel]);
+                        return new WP_Error($rel === 'atlas/index.html' ? 'dtf_atlas_landing_changed' : 'dtf_atlas_v3_changed', 'Atlas file changed since approval.', ['status'=>409,'path'=>$rel]);
                     }
                 }
                 $current_bytes += $dir_size($dst);
@@ -108,8 +108,9 @@ def build_zip(path: Path, scenario: str) -> None:
         "fileCount": len(data),
         "files": {rel: {"size": len(blob), "sha256": hashlib.sha256(blob).hexdigest()} for rel, blob in data.items()},
     }
-    if atlas_package.PAGE in manifest["files"]:
-        manifest["files"][atlas_package.PAGE]["previousSha256"] = hashlib.sha256(f"original: {atlas_package.PAGE}\n".encode()).hexdigest()
+    for rel in (atlas_package.PAGE, atlas_package.SYSTEMS):
+        if rel in manifest["files"]:
+            manifest["files"][rel]["previousSha256"] = hashlib.sha256(f"original: {rel}\n".encode()).hexdigest()
     if scenario == "corrupt":
         data[PATHS[1]] = b"stale build bytes"
     with zipfile.ZipFile(path, "w") as archive:
@@ -131,7 +132,7 @@ def main() -> None:
         bridge = root / "bridge.php"
         bridge.write_text(local_bridge(js.read_text()), encoding="utf-8")
         subprocess.run([*php, "-l", str(bridge)], check=True)
-        for scenario in ("finalize", "rollback", "interrupted", "unrelated", "missing", "corrupt", "review", "linked-parent", "directory-target", "landing-drift", "only-landing"):
+        for scenario in ("finalize", "rollback", "interrupted", "unrelated", "missing", "corrupt", "review", "linked-parent", "directory-target", "landing-drift", "v3-drift", "only-landing", "landing-and-v3"):
             fixture = root / scenario
             fixture.mkdir()
             archive = fixture / "fixture.zip"

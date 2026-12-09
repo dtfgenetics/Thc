@@ -44,9 +44,10 @@ class AtlasPatchTest(unittest.TestCase):
         for rel in pack.SHELL_FILES:
             self.put(self.thc, rel, (Path(__file__).resolve().parents[1] / rel).read_text())
         script = (self.thc / (pack.MIRROR_ROOT + pack.INDEX)).read_bytes()
-        _, versioned = pack.index_urls(script)
+        _, versioned = pack.versioned_urls(pack.INDEX, script)
+        _, systems_version = pack.versioned_urls(pack.SYSTEMS, (self.thc / (pack.MIRROR_ROOT + pack.SYSTEMS)).read_bytes())
         for repo in (self.thc, self.tools):
-            self.put(repo, pack.MIRROR_ROOT + pack.PAGE, '<!doctype html><html><head><title>Atlas</title></head><body><main>Lesson</main><script type="module" ' + versioned.decode() + '></script></body></html>')
+            self.put(repo, pack.MIRROR_ROOT + pack.PAGE, '<!doctype html><html><head><title>Atlas</title></head><body><main>Lesson</main><script type="module" ' + versioned.decode() + '></script><script ' + systems_version.decode() + '></script></body></html>')
         pin = self.commit(self.tools)
         self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")
         self.put(self.thc, pack.MIRROR_ROOT + pack.SVG, '<svg xmlns="http://www.w3.org/2000/svg"/>')
@@ -72,7 +73,7 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
-    def test_only_the_seven_approved_paths_ship_including_the_landing(self):
+    def test_only_the_eight_approved_paths_ship_including_the_landing(self):
         _, payload = self.prepare()
         self.assertEqual(set(payload), {
             "atlas/atlas-3d-bootstrap.js",
@@ -81,6 +82,7 @@ class AtlasPatchTest(unittest.TestCase):
             "atlas/atlas-anatomy-index-v1.js",
             "atlas/atlas-guided-tour-v1.js",
             "atlas/index.html",
+            "atlas/atlas-v3.js",
             "assets/education/infographics/chlorosis-pattern-check.svg",
         })
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
@@ -93,11 +95,11 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertIn(b'data-dtf-shell="header-v6"', page)
         self.assertIn(b'data-dtf-shell="footer-v6"', page)
         self.assertIn(b'<main>Lesson</main>', page)
-        self.assertRegex(manifest["files"][pack.PAGE]["previousSha256"], r"[a-f0-9]{64}")
+        self.assertEqual(manifest["files"][pack.PAGE]["previousSha256"], pack.PRIOR_PAGE_SHA256)
         for repo in (self.thc, self.tools):
             page_path = repo / (pack.MIRROR_ROOT + pack.PAGE)
             raw = page_path.read_bytes()
-            bare, versioned = pack.index_urls(payload[pack.INDEX])
+            bare, versioned = pack.versioned_urls(pack.INDEX, payload[pack.INDEX])
             page_path.write_bytes(raw.replace(versioned, bare))
         pin = self.commit(self.tools)
         self.put(self.thc, pack.TOOLS_PIN, f"repository=dtfgenetics/Tools\ncommit={pin}\n")

@@ -44,14 +44,16 @@ class LauncherTests(unittest.TestCase):
         data = {p: f"candidate {p}\n".encode() for p in paths}
         pack = readback["package"]
         page = pack["PAGE"]
-        bare, versioned = pack["index_urls"](data[pack["INDEX"]])
-        data[page] = b'<html><script ' + versioned + b'></script></html>'
+        _, versioned = pack["versioned_urls"](pack["INDEX"], data[pack["INDEX"]])
+        _, v3_version = pack["versioned_urls"](pack["SYSTEMS"], data[pack["SYSTEMS"]])
+        data[page] = b'<html><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
         manifest = {
             "schemaVersion": 1, "purpose": readback["PURPOSE"],
             "sourceRevision": cls.release, "canonicalToolsRevision": "b" * 40,
             "files": {p: {"size": len(b), "sha256": hashlib.sha256(b).hexdigest()} for p, b in data.items()},
         }
-        manifest["files"][page]["previousSha256"] = hashlib.sha256(data[page].replace(versioned, bare)).hexdigest()
+        manifest["files"][page]["previousSha256"] = pack["PRIOR_PAGE_SHA256"]
+        manifest["files"][pack["SYSTEMS"]]["previousSha256"] = pack["PRIOR_SYSTEMS_SHA256"]
         cls.review = cls.work / "review.zip"
         readback["package"]["write_archive"](cls.review, manifest, data)
         cls.digest = hashlib.sha256(cls.review.read_bytes()).hexdigest()

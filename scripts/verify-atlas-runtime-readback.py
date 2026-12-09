@@ -26,6 +26,7 @@ package = run_path(str(Path(__file__).with_name("package-atlas-runtime-patch.py"
 PATHS = package["PAYLOAD_PATHS"]
 PAGE = package["PAGE"]
 INDEX = package["INDEX"]
+SYSTEMS = package["SYSTEMS"]
 MANIFEST = package["MANIFEST"]
 MAX_FILE = package["MAX_PAYLOAD_FILE"]
 MAX_MANIFEST = 16 * 1024
@@ -74,20 +75,18 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
                 or hashlib.sha256(z.read(path)).hexdigest() != meta.get("sha256")
             ):
                 raise ValueError(f"qualification archive member does not match its manifest: {path}")
-        index = z.read(INDEX)
-        bare, versioned = package["index_urls"](index)
-        page = z.read(PAGE)
-        if (page.count(versioned) != 1 or page.count(b'src="/' + INDEX.encode()) != 1
-                or hashlib.sha256(page.replace(versioned, bare, 1)).hexdigest()
-                != manifest["files"][PAGE].get("previousSha256")):
-            raise ValueError("Atlas landing does not bind its exact prior bytes and script version")
+        package["require_versioned_landing"](z.read(PAGE), {path: z.read(path) for path in (INDEX, SYSTEMS)})
+        if manifest["files"][PAGE].get("previousSha256") != package["PRIOR_PAGE_SHA256"]:
+            raise ValueError("Unexpected Atlas landing predecessor")
+        if manifest["files"][SYSTEMS].get("previousSha256") != package["PRIOR_SYSTEMS_SHA256"]:
+            raise ValueError("Unexpected Systems script predecessor")
         return manifest
 
 
 def check_response(origin: str, path: str, expected: dict, token: str, timeout: float = 8.0) -> dict:
     result = {"path": "/" + path, "ok": False}
     public_path = "atlas/" if path == PAGE else path
-    query = "v=" + expected["sha256"][:16] if path == INDEX else "dtf_atlas_verify=" + token
+    query = "v=" + expected["sha256"][:16] if path in (INDEX, SYSTEMS) else "dtf_atlas_verify=" + token
     url = f"{origin}/{public_path}?{query}"
     request = Request(url, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     started = monotonic()
@@ -99,7 +98,7 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             allowed = {"text/html"} if path == PAGE else ({"image/svg+xml"} if path == package["SVG"] else JAVASCRIPT)
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
-            if path == PAGE:
+            if path in (PAGE, SYSTEMS):
                 digest = hashlib.sha256()
                 size = 0
                 while size <= MAX_FILE:
@@ -116,8 +115,10 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
                 if size == expected["size"] and observed == expected["sha256"]:
                     return {**result, "ok": True, "size": size, "sha256": observed}
                 if observed == expected.get("previousSha256"):
-                    return {**result, "reason": "known-unversioned-landing", "sha256": observed}
-                return {**result, "reason": "unexpected-landing-bytes", "sha256": observed}
+                    reason = "known-unversioned-landing" if path == PAGE else "known-prior-v3"
+                    return {**result, "reason": reason, "sha256": observed}
+                reason = "unexpected-landing-bytes" if path == PAGE else "unexpected-v3-bytes"
+                return {**result, "reason": reason, "sha256": observed}
             declared = response.headers.get_all("Content-Length", [])
             if declared and (len(declared) != 1 or declared[0] != str(expected["size"])):
                 return {**result, "reason": "size-mismatch"}
