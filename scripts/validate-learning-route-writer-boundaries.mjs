@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const overlay=JSON.parse(fs.readFileSync('site/deployment/dtf420-static-overlay.json','utf8'));
 const generic=fs.readFileSync('scripts/publish-wordpress-learning-center-pages.mjs','utf8');
@@ -59,6 +63,77 @@ if(!generic.includes("const retrySafe = method === 'GET'")||!generic.includes("/
 const academy=(overlay.legacyCompatibilityRoutes||[]).find(x=>x.prefix==='learn/academy');
 if(!academy) errors.push('/learn/academy/ must remain explicitly classified as legacy compatibility while staged');
 if(genericSlugs.has('academy')) errors.push('generic WordPress learning publisher must not recreate legacy /learn/academy/');
+
+// Keep runtime deployment, health and version checks aligned with canonical source.
+const runtimeSource=fs.readFileSync('site/wordpress/mu-plugins/dtf-learning-search.php','utf8');
+const runtimeVersion=runtimeSource.match(/const DTF_LEARNING_SEARCH_VERSION\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*;/)?.[1];
+const pluginVersion=runtimeSource.match(/^\s*\*\s*Version:\s*(\S+)/m)?.[1];
+if(!runtimeVersion||runtimeVersion!==pluginVersion) errors.push('Learning runtime constant and plugin header must agree');
+for(const path of ['.github/workflows/deploy-thc-learning-centers.yml','.github/workflows/wordpress-encyclopedia-production.yml']){
+  const source=fs.readFileSync(path,'utf8');
+  if(!source.includes('h.version!==expected')||!source.includes('DTF_LEARNING_SEARCH_VERSION')) errors.push(path+' must verify canonical runtime version');
+  if(!source.includes('cmp "site/wordpress/mu-plugins/dtf-learning-search/$asset" "$live" || return 1')) errors.push(path+' must fail on every runtime asset mismatch');
+  if(!source.includes('group: dtfseeds-learning-runtime-production')) errors.push(path+' must share the education production concurrency group');
+}
+const bridge=fs.readFileSync('scripts/deploy-wordpress-learning-search-runtime-via-rest.mjs','utf8');
+if(!bridge.includes('response.body?.version===runtimeVersion')||!bridge.includes("const runtimeVersion=pluginSource.match(")) errors.push('REST installer must validate the canonical runtime version');
+if(!bridge.includes("'/ready'")||!bridge.includes("const maxAttempts=method==='GET'?attempts:1;")) errors.push('REST installer readiness must remain read-only and mutations must not replay');
+
+// A failed finalization must not remove a valid serving runtime.
+const rollback=bridge.slice(bridge.indexOf('$rollback = static function'),bridge.indexOf("register_rest_route($namespace, '/ready'"));
+const finalize=bridge.slice(bridge.indexOf("register_rest_route($namespace, '/finalize'"),bridge.indexOf('async function cleanup'));
+if(!rollback.includes("=== 'committed'")||!rollback.includes("hash_equals($original, (string)hash_file('sha256', $backup))")||!rollback.includes('!@rename($restore, $target)')) errors.push('REST rollback must protect committed files and verify the original backup before restoration');
+if(rollback.indexOf('!@rename($restore, $target)')>rollback.indexOf('!@unlink($target)')) errors.push('REST rollback must restore safely before removing newly created files');
+if(!finalize.includes("$state['phase'] = 'committed'")||finalize.indexOf("$state['phase'] = 'committed'")>finalize.indexOf('!@unlink($backup)')) errors.push('REST finalization must durably mark verified commit before removing backups');
+if(!bridge.includes('!@copy($target, $backup)')||!bridge.includes('!add_option($state_key, $state')) errors.push('REST installer must retain serving file while preparing rollback and reject duplicate deployment state');
+if(!bridge.includes("current_user_can('manage_options') &&")) errors.push('REST installer must retain administrator authorization');
+ 
+// Exercise the actual transport without credentials or network access.
+const requestSource=bridge.slice(bridge.indexOf('async function request('),bridge.indexOf('function pluginEndpoint('));
+async function transportFixture(outcomes,method='GET'){
+  const calls=[];
+  const context={
+    site:'https://example.invalid',auth:'Basic fixture',
+    AbortSignal:{timeout:ms=>ms},sleep:async()=>{},
+    fetch:async(url,options)=>{
+      calls.push({url,options});
+      const status=outcomes.shift();
+      if(status===undefined)throw Error('Unexpected request');
+      if(status==='network')throw Error('Network unavailable');
+      return {ok:status>=200&&status<300,status,text:async()=>JSON.stringify({ok:status===200})};
+    }
+  };
+  runInNewContext(requestSource,context);
+  let error=null,result=null;
+  try{result=await context.request('/fixture',{method});}catch(e){error=e;}
+  return {calls,error,result};
+}
+for(const status of [400,401,403,404,409,500]){
+  const t=await transportFixture([status,200]);
+  assert.equal(t.calls.length,1,'Permanent HTTP failure must not retry: '+status);
+  assert.equal(t.error.httpStatus,status);
+}
+const recovered=await transportFixture([503,200]);
+assert.equal(recovered.calls.length,2);
+assert.equal(recovered.result.ok,true);
+assert.equal(recovered.calls[0].options.redirect,'error');
+assert.equal(recovered.calls[0].options.signal,30000);
+const exhausted=await transportFixture(['network','network','network',200]);
+assert.equal(exhausted.calls.length,3);
+assert.ok(exhausted.error);
+const mutation=await transportFixture([503,200],'POST');
+assert.equal(mutation.calls.length,1);
+assert.equal(mutation.error.httpStatus,503);
+console.log('Learning REST transport: bounded reads, permanent errors, no redirects and no mutation replay verified.');
+
+// Execute the generated PHP bridge with real temporary files, no live network or credentials.
+const desired="<?php /* DTF Learning Search Runtime */ const DTF_LEARNING_SEARCH_VERSION = '1.0.2';";
+const payloads=[{rel:'dtf-learning-search.php',sha256:createHash('sha256').update(desired).digest('hex'),contentB64:Buffer.from(desired).toString('base64')}];
+const expression=bridge.slice(bridge.indexOf('const bridgeCode=')+'const bridgeCode='.length,bridge.indexOf('async function cleanup')).trim().replace(/;\s*$/,'');
+const php=runInNewContext(expression,{token:'fixture-token',namespace:'fixture/v1',stateKey:'fixture-state',allowed:payloads.map(p=>p.rel),payloadJson:JSON.stringify(payloads),runtimeVersion:'1.0.2'});
+const bridgeTest=spawnSync('php',['scripts/test-learning-runtime-bridge.php'],{input:php,encoding:'utf8',timeout:30000});
+assert.equal(bridgeTest.status,0,bridgeTest.error?.message||bridgeTest.stderr||bridgeTest.stdout);
+console.log(bridgeTest.stdout.trim());
 
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);

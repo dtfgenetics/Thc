@@ -38,11 +38,12 @@ permissions:
   issues: write
 
 concurrency:
-  group: dtfseeds-thc-learning-centers
+  group: dtfseeds-learning-runtime-production
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: production
@@ -62,7 +63,7 @@ jobs:
       - name: Checkout canonical site repo
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -83,6 +84,7 @@ jobs:
           node scripts/validate-learning-route-writer-boundaries.mjs
           bash -n scripts/deploy/wordpress-learning-search-runtime.sh
           php -l site/wordpress/mu-plugins/dtf-learning-search.php
+          php scripts/test-learning-search-option-storage.php
           # Search runtime JS is generated from current encyclopedia/education data.
           # Materialize it before verification so source-data changes cannot fail on
           # stale committed build output that this release would replace anyway.
@@ -136,27 +138,38 @@ jobs:
           set -euo pipefail
 
           verify_live_runtime() {
-            local health="$RUNNER_TEMP/learning-search-health-pre-index.json"
-            curl -4 --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 3 \
+            health="$RUNNER_TEMP/learning-search-health.json"
+            if ! curl -4 --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 \
               --connect-timeout 15 --max-time 60 \
               -H 'Cache-Control: no-cache, no-store, max-age=0' \
-              "$WP_SITE_URL/wp-json/dtf-learning/v1/health?dtf_runtime=${GITHUB_RUN_ID}" -o "$health"
-            HEALTH_PATH="$health" node --input-type=module <<'NODE'
+              "$WP_SITE_URL/wp-json/dtf-learning/v1/health?dtf_runtime=$GITHUB_RUN_ID" -o "$health"; then
+              return 1
+            fi
+            if ! HEALTH_PATH="$health" node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const h=JSON.parse(fs.readFileSync(process.env.HEALTH_PATH,'utf8'));
-          if(h.ok!==true || h.version!=='1.0.0') throw new Error('Learning search MU-plugin health endpoint is not active at the required runtime version.');
+          const source=fs.readFileSync('site/wordpress/mu-plugins/dtf-learning-search.php','utf8');
+          const expected=source.match(/const DTF_LEARNING_SEARCH_VERSION\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*;/)?.[1];
+          if(!expected || h.ok!==true || h.version!==expected) {
+            console.error('Learning runtime version mismatch:', {expected, observed:h.version});
+            process.exit(1);
+          }
           console.log('Learning search runtime active:', h);
           NODE
-
+            then
+              return 1
+            fi
             for asset in search-v1.js encyclopedia-v1.js thc-search-explain-v1.js fuse-7.1.0.min.js; do
-              local live="$RUNNER_TEMP/live-$asset"
-              curl -4 --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 \
+              live="$RUNNER_TEMP/live-$asset"
+              if ! curl -4 --fail --silent --show-error --location --retry 3 --retry-all-errors --retry-delay 2 \
                 --connect-timeout 15 --max-time 60 \
                 -H 'Cache-Control: no-cache, no-store, max-age=0' \
-                "$WP_SITE_URL/wp-content/mu-plugins/dtf-learning-search/$asset?dtf_runtime=${GITHUB_RUN_ID}" -o "$live"
-              test -s "$live"
-              cmp "site/wordpress/mu-plugins/dtf-learning-search/$asset" "$live"
+                "$WP_SITE_URL/wp-content/mu-plugins/dtf-learning-search/$asset?dtf_runtime=$GITHUB_RUN_ID" -o "$live"; then
+                return 1
+              fi
+              cmp "site/wordpress/mu-plugins/dtf-learning-search/$asset" "$live" || return 1
             done
+            return 0
           }
 
           ssh_ready=true
