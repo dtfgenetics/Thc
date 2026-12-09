@@ -18,7 +18,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: dtfseeds-aioseo-core-meta
@@ -85,22 +84,26 @@ jobs:
             fi
           fi
 
-      - name: Purge Hostinger LiteSpeed cache
+      - name: Attempt Hostinger LiteSpeed cache purge
+        id: cache
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
           node scripts/flush-hostinger-litespeed-mcp.mjs
 
-      - name: Verify public metadata after cache purge
+      - name: Verify ordinary and cache-busted public metadata
+        id: verify
         shell: bash
         run: |
           set -euo pipefail
           node - <<'NODE'
           const fs = require('node:fs');
           const manifest = JSON.parse(fs.readFileSync('site/wordpress/seo/core-page-meta.json', 'utf8'));
-          const attr = (tag, name) => tag.match(new RegExp(name + "=[\\\"']([^\\\"']*)[\\\"']", "i"))?.[1] || '';
+          const decode = value => String(value || '').replace(/&(?:amp|quot|apos|lt|gt|#39|#038|#34|#8211|#8212);/gi, entity => ({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&#39;':"'",'&#038;':'&','&#34;':'"','&#8211;':'–','&#8212;':'—'})[entity.toLowerCase()] || entity);
+          const attr = (tag, name) => decode(tag.match(new RegExp(name + "=[\\\"']([^\\\"']*)[\\\"']", "i"))?.[1] || '');
           const meta = (html) => {
-            const out = { description: '', ogDescription: '', twitterDescription: '' };
+            const out = { title: decode(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]).trim(), description: '', ogDescription: '', twitterDescription: '' };
             for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
               const name = attr(tag, 'name').toLowerCase();
               const property = attr(tag, 'property').toLowerCase();
@@ -113,45 +116,41 @@ jobs:
           };
           (async () => {
             for (const page of manifest.pages) {
-              let last = null;
-              for (let attempt = 1; attempt <= 8; attempt += 1) {
-                const response = await fetch('https://dtfseeds.com' + page.route + '?dtf_core_seo=' + Date.now() + '-' + attempt, {
-                  headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache', 'User-Agent': 'DTFSeeds-Core-SEO-Verify/1.1' },
-                  redirect: 'follow'
-                });
-                const html = await response.text();
-                const observed = meta(html);
-                last = { status: response.status, ...observed };
-                if (response.ok && observed.description === page.description && observed.ogDescription === page.description && observed.twitterDescription === page.description) {
-                  console.log('Verified ' + page.route + ' metadata; descriptionLength=' + page.description.length + '; attempt=' + attempt);
-                  last = null;
-                  break;
+              for (const mode of ['cache-busted', 'ordinary']) {
+                let last = null;
+                for (let attempt = 1; attempt <= 5; attempt += 1) {
+                  const url = 'https://dtfseeds.com' + page.route + (mode === 'cache-busted' ? '?dtf_core_seo=' + Date.now() + '-' + attempt : '');
+                  const headers = { 'User-Agent': 'DTFSeeds-Core-SEO-Verify/1.2' };
+                  if (mode === 'cache-busted') Object.assign(headers, { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache' });
+                  try {
+                    const response = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+                    const observed = meta(await response.text());
+                    last = { status: response.status, ...observed };
+                    if (response.ok && observed.title === page.title && observed.description === page.description && observed.ogDescription === page.description && observed.twitterDescription === page.description) {
+                      console.log('Verified ' + page.route + ' (' + mode + '); descriptionLength=' + page.description.length);
+                      last = null;
+                      break;
+                    }
+                  } catch (error) { last = { error: error.message }; }
+                  if (attempt < 5) await new Promise(resolve => setTimeout(resolve, 4000));
                 }
-                await new Promise((resolve) => setTimeout(resolve, 4000));
+                if (last) throw new Error(page.route + ' ' + mode + ' metadata did not converge: ' + JSON.stringify(last));
               }
-              if (last) throw new Error(page.route + ' metadata did not converge: ' + JSON.stringify(last));
             }
           })().catch((error) => { console.error(error); process.exit(1); });
           NODE
 
       - name: Report core SEO reconciliation
         if: always()
-        uses: actions/github-script@v7
+        shell: bash
         env:
           STATUS: ${{ job.status }}
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: 1748,
-              body: [
-                '## Core SEO metadata reconciliation',
-                '',
-                `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-                `Commit: \`${context.sha}\``,
-                `Result: **${process.env.STATUS}**`,
-                '',
-                'Source-controls concise metadata for Home, Learn, Courses, Community, Gallery, About, and Contact; round-trips existing AIOSEO records, rolls back on unrelated critical-field drift, purges LiteSpeed, and verifies visitor-facing description/social tags.'
-              ].join('\n')
-            });
+          CACHE: ${{ steps.cache.outcome }}
+          VERIFY: ${{ steps.verify.outcome }}
+        run: |
+          {
+            echo '## Core SEO metadata reconciliation'
+            echo "Result: **$STATUS**"
+            echo "Cache purge attempt: **$CACHE**"
+            echo "Ordinary and cache-busted visitor verification: **$VERIFY**"
+          } >> "$GITHUB_STEP_SUMMARY"
