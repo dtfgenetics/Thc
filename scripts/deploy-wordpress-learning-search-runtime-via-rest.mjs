@@ -26,6 +26,10 @@ for(const [rel,sourcePath] of sources){
   });
 }
 
+const pluginSource=Buffer.from(payloads[0].contentB64,'base64').toString('utf8');
+const runtimeVersion=pluginSource.match(/const DTF_LEARNING_SEARCH_VERSION\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*;/)?.[1];
+if(!runtimeVersion)throw new Error('Canonical learning runtime version missing.');
+
 const auth=`Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const token=crypto.randomBytes(32).toString('hex');
 const namespace=`dtf-learning-search-deploy/v1-${crypto.randomBytes(8).toString('hex')}`;
@@ -195,7 +199,7 @@ add_action('rest_api_init', function () {
 
                 if ($rel === 'dtf-learning-search.php' &&
                     (strpos($desired, 'DTF Learning Search Runtime') === false ||
-                     strpos($desired, "DTF_LEARNING_SEARCH_VERSION = '1.0.0'") === false)) {
+                     strpos($desired, "DTF_LEARNING_SEARCH_VERSION = '${runtimeVersion}'") === false)) {
                     $rollback($state);
                     return new WP_Error('dtf_learning_search_marker', 'Main MU-plugin marker validation failed.', ['status' => 400]);
                 }
@@ -316,7 +320,7 @@ async function verifyPublic(){
       headers:{'Cache-Control':'no-cache, no-store, max-age=0',Pragma:'no-cache'},
       allow:[404]
     },2);
-    if(response.ok&&response.body?.ok===true&&response.body?.version==='1.0.0'){
+    if(response.ok&&response.body?.ok===true&&response.body?.version===runtimeVersion){
       health=response.body;
       break;
     }
