@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const read = path => fs.readFileSync(path, 'utf8');
 const responsive = read('site/wordpress/assets/responsive-layout-v1.css');
@@ -73,6 +74,52 @@ if (header.includes('>Diagnostic</a>') || footer.includes('>Diagnostic</a>')) {
 }
 if (header.includes('data-dtf-nav-group="diagnostic"')) {
   failures.push('canonical header still contains obsolete diagnostic nav-group');
+}
+
+// Execute the actual shared header runtime with a minimal DOM fixture.
+const scriptMatch = header.match(/const SITEWIDE_HEADER_SCRIPT=String\.raw`([^\x60]*)`;/);
+if (!scriptMatch) failures.push('Unable to locate shared header runtime');
+else {
+  const links = [
+    ['/', 'home'], ['/seeds/', ''], ['/learn/', 'learn'], ['/courses/', 'courses'],
+    ['/tools/', 'tools'], ['/games/', ''], ['/community/', 'community'],
+  ];
+  const cases = [
+    ['/', '/'], ['/seeds/blue-mango/', '/seeds/'], ['/learn/search/', '/learn/'],
+    ['/learn/encyclopedia/topic/', '/learn/'], ['/learn/learning-hub/', '/courses/'],
+    ['/learn/learning-hub/technician-i/lesson/', '/courses/'],
+    ['/courses/', '/courses/'], ['/games/high-land/', '/games/'],
+    ['/gallery/', '/community/'], ['/shop/', null], ['/cart/', null],
+    ['/checkout/', null], ['/my-account/', null], ['/unknown/', null],
+    ...publicNav.tools.filter(item => item.route).map(item => [item.route, '/tools/']),
+    ['/science-labs/', '/tools/'], ['/anatomy-explorer/', '/tools/'],
+  ];
+  for (const [pathname, expected] of cases) {
+    const anchors = links.map(([href, group]) => {
+      const attrs = new Map();
+      return { href, attrs, dataset: { dtfNavGroup: group },
+        getAttribute: key => key === 'href' ? href : attrs.get(key),
+        setAttribute: (key, value) => attrs.set(key, value),
+        removeAttribute: key => attrs.delete(key),
+        classList: { toggle: (key, active) => attrs.set(key, active) },
+      };
+    });
+    const document = { readyState: 'complete',
+      querySelector: selector => selector === '[data-dtf-shell="header-v6"]'
+        ? { querySelector: () => null, querySelectorAll: () => anchors } : null,
+    };
+    try {
+      vm.runInNewContext(scriptMatch[1], { document, location: { pathname } }, { timeout: 1000 });
+      const active = anchors.filter(anchor => anchor.attrs.get('is-active')).map(anchor => anchor.href);
+      const current = anchors.filter(anchor => anchor.attrs.get('aria-current') === 'page').map(anchor => anchor.href);
+      const target = expected ? [expected] : [];
+      if (JSON.stringify(active) !== JSON.stringify(target) || JSON.stringify(current) !== JSON.stringify(target)) {
+        failures.push(`Header route ${pathname}: expected ${JSON.stringify(target)}, active ${JSON.stringify(active)}, aria-current ${JSON.stringify(current)}`);
+      }
+    } catch (error) {
+      failures.push(`Header runtime ${pathname}: ${error.message}`);
+    }
+  }
 }
 
 if (failures.length) {
