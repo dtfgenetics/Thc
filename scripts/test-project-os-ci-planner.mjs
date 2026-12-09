@@ -103,4 +103,14 @@ for (const [file, domain, check] of [
 const unrelated=run('scripts/unrelated-growlens-example.mjs');
 assert.ok(!unrelated.affectedDomains.some(d=>d.id==='growlens'));
 
+// Index transport is independently testable; content changes still require strict editorial gates.
+const indexPublisher=run('scripts/publish-wordpress-learning-search-indexes.mjs');
+assert.ok(indexPublisher.affectedDomains.some(d=>d.id==='learning-index-transport'));
+assert.ok(indexPublisher.nodeChecks.some(args=>args.includes('scripts/publish-wordpress-learning-search-indexes.mjs')&&args.includes('--self-test')));
+assert.ok(indexPublisher.narrowChecks.includes('verify:project-os-release-proof'));
+assert.ok(!indexPublisher.narrowChecks.includes('verify:project-os-editorial'));
+const indexWithContent=run('scripts/publish-wordpress-learning-search-indexes.mjs,content/encyclopedia/volume-08/lessons/thc-enc-141.json');
+assert.ok(indexWithContent.narrowChecks.includes('verify:encyclopedia-crosslinks'));
+assert.ok(indexWithContent.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(indexWithContent.nodeChecks.some(args=>args.includes('scripts/publish-wordpress-learning-search-indexes.mjs')));
 console.log('Project OS CI planner tests passed');
