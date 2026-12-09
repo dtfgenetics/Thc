@@ -35,7 +35,6 @@ on:
       - 'site/wordpress/education/tech1-courses-public-v1.json'
       - 'site/wordpress/education/tech2-courses-public-v1.json'
       - 'scripts/build-thc-education-search-index.mjs'
-      - 'scripts/publish-wordpress-learning-search-indexes.mjs'
       - 'scripts/validate-thc-education-search.mjs'
       - '.agents/skills/thc-encyclopedia-production/**'
       - '.github/workflows/thc-encyclopedia-production.yml'
@@ -51,7 +50,6 @@ on:
       - 'site/wordpress/mu-plugins/dtf-learning-search.php'
       - 'scripts/build-wordpress-learning-search-runtime.mjs'
       - 'scripts/build-thc-education-search-index.mjs'
-      - 'scripts/publish-wordpress-learning-search-indexes.mjs'
       - 'scripts/validate-thc-education-search.mjs'
       - 'content/encyclopedia/**'
       - 'content/encyclopedia/evidence/**'
@@ -93,8 +91,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Regression-test learning index publication without production credentials
-        run: node scripts/publish-wordpress-learning-search-indexes.mjs --self-test
       - name: Regression-test production queue and independent review reporting
         run: |
           node --test scripts/test/encyclopedia-production-queue.test.mjs scripts/test/encyclopedia-publication-review.test.mjs
