@@ -50,10 +50,30 @@ if(!errors.length){
      const result=vm.runInNewContext(selection+';visibleDocs()',ctx);
      if(result.length!==1||result[0].id!=='tool-1') errors.push('resource filter must precede ranked result cap');
      ctx.activeType='all';
-     if(vm.runInNewContext(selection+';visibleDocs()',ctx).length!==80) errors.push('global query display cap must remain 80');
+     if(vm.runInNewContext(selection+';visibleDocs()',ctx).length!==91) errors.push('global search must retain every ranked match for progressive display');
      ctx.input.value='';
      if(vm.runInNewContext(selection+';visibleDocs()',ctx).length!==91) errors.push('unfiltered directory must remain complete');
    } catch(error){errors.push('search selection regression: '+error.message);}
+ }
+ // Exercise the actual renderer and filter handler with a large fixture.
+ const renderer=runtime.match(/function render\(\)\{[\s\S]*?\n\}/)?.[0];
+ const selector=runtime.match(/function selectType\(type\)\{[\s\S]*?\n\}/)?.[0];
+ if(!renderer||!selector)errors.push('search pagination or filter handler missing');
+ else {
+   try {
+     const rows=Array.from({length:91},(_,i)=>({id:'row-'+i,type:i<90?'Encyclopedia':'Tool',title:'Resource '+i,route:'/resource/'+i+'/',summary:'Example',keywords:[]}));
+     const buttons=['all','Encyclopedia','Tool'].map(type=>({dataset:{searchFilter:type},pressed:null,setAttribute(key,value){if(key==='aria-pressed')this.pressed=value;}}));
+     const context={PAGE_SIZE:30,shown:30,ready:true,activeType:'all',input:{value:'light'},status:{},results:{},more:{},filterHost:{querySelectorAll:()=>buttons},normalize:v=>String(v).toLowerCase(),syncUrl:()=>{},esc:String,explainSearchMatch:()=>null,visibleDocs:()=>rows.filter(r=>context.activeType==='all'||r.type===context.activeType)};
+     vm.runInNewContext(renderer+';'+selector+';render()',context);
+     if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==30||context.more.hidden||!context.status.textContent.includes('91 results')||!context.status.textContent.includes('showing 30 of 91'))errors.push('initial search pagination or total result count incorrect');
+     context.shown=120;
+     vm.runInNewContext(renderer+';render()',context);
+     if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==91||!context.more.hidden)errors.push('all ranked matches must be reachable');
+     vm.runInNewContext(renderer+';'+selector+';selectType("Tool")',context);
+     if(context.shown!==30||buttons[2].pressed!=='true'||buttons[0].pressed!=='false'||!context.more.hidden)errors.push('tool filter must reset pagination and pressed state');
+     vm.runInNewContext(renderer+';'+selector+';selectType("all")',context);
+     if(buttons[0].pressed!=='true'||buttons[2].pressed!=='false'||context.more.hidden)errors.push('All filter must clear previous category pressed state');
+   }catch(error){errors.push('search pagination/filter regression: '+error.message);}
  }
  if(!runtime.includes("../encyclopedia/encyclopedia-index.json")) errors.push('global education search must merge the complete encyclopedia index');
  if(!runtime.includes("name:'aliases'")||!runtime.includes('history.replaceState')) errors.push('global search missing alias/deep-link contract');
