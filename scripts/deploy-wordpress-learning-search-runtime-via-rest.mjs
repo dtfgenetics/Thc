@@ -45,15 +45,15 @@ let activatedByRun=false;
 let snippetId=0;
 let bridgeFinalized=false;
 
-async function request(path,{method='GET',json,headers={},allow=[],authenticated=true}={},attempts=method==='GET'?6:2){
+async function request(path,{method='GET',json,headers={},allow=[],authenticated=true}={},attempts=method==='GET'?3:1){
   let lastError;
   const maxAttempts=method==='GET'?attempts:1;
   for(let attempt=1;attempt<=maxAttempts;attempt+=1){
     try{
       const response=await fetch(`${site}${path}`,{
         method,
-        redirect:'follow',
-        signal:AbortSignal.timeout(60_000),
+        redirect:'error',
+        signal:AbortSignal.timeout(30_000),
         headers:{
           Accept:'application/json, text/plain;q=0.9, */*;q=0.8',
           ...(authenticated?{Authorization:auth}:{}),
@@ -67,12 +67,15 @@ async function request(path,{method='GET',json,headers={},allow=[],authenticated
       try{body=text?JSON.parse(text):null}catch{}
       if(!response.ok&&!allow.includes(response.status)){
         const detail=typeof body==='string'?body.slice(0,1200):JSON.stringify(body).slice(0,1200);
-        throw new Error(`${method} ${path} failed (${response.status}): ${detail}`);
+        const failure=new Error(`${method} ${path} failed (${response.status}): ${detail}`);
+        failure.httpStatus=response.status;
+        throw failure;
       }
       return {ok:response.ok,status:response.status,body,text};
     }catch(error){
       lastError=error;
-      if(attempt<maxAttempts) await sleep(Math.min(7000,900*attempt));
+      if(error.httpStatus&&!([429,502,503,504].includes(error.httpStatus)))throw error;
+      if(attempt<maxAttempts) await sleep(Math.min(3000,900*attempt));
     }
   }
   throw lastError;
