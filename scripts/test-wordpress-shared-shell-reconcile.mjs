@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import {
   assertCanonicalHeaderAssets,
+  assertPublicHeaderNavigation,
+  PUBLIC_HEADER_NAV,
   replaceShell,
 } from './lib/wordpress-shared-shell-reconcile.mjs';
 import { getWordPressSafeInlineScriptTag } from './lib/wordpress-safe-inline-script.mjs';
-import { SITEWIDE_HEADER_SCRIPT_TAG, SITEWIDE_HEADER_STYLE_TAG, SITEWIDE_MOBILE_POLISH_STYLE_TAG } from './lib/sitewide-header-template-v6.mjs';
+import { getWordPressSitewideHeaderBlock, SITEWIDE_HEADER_SCRIPT_TAG, SITEWIDE_HEADER_STYLE_TAG, SITEWIDE_MOBILE_POLISH_STYLE_TAG } from './lib/sitewide-header-template-v6.mjs';
 
 const original=`
 <style id="dtf-commerce-archive-style">.shop{display:grid}</style>
@@ -64,3 +66,12 @@ for(const id of ['dtf-sitewide-header-v6-script','dtf-content-density-v1-script'
 }
 
 console.log(JSON.stringify({ok:true,scenarios:['bare-header-with-corrupted-owned-scripts','wordpress-safe-inline-script','sitewide-header-44px-touch-targets']}));
+
+const generatedHeader=getWordPressSitewideHeaderBlock();
+assert.deepEqual(assertPublicHeaderNavigation(generatedHeader),PUBLIC_HEADER_NAV);
+assertCanonicalHeaderAssets(generatedHeader);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('</nav>','<a href="/shop/">Shop</a></nav>')),/Unexpected canonical primary navigation/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('href="/my-account/"','href="/?add-to-cart=123"')),/Sales-hold header/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('>Courses</a>','>Learn</a>')),/Unexpected canonical primary navigation/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('aria-label="Account"','aria-label="Cart"')),/Cart utility/);
+console.log('Actual generated WordPress header and suspended-commerce navigation regression checks passed.');
