@@ -20,10 +20,12 @@
   "coreScience": [
     "The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
     "Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
-    "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run."
+    "Design should precede data collection. Define primary and secondary outcomes, measurement positions, timing, sample-size rationale, exclusion rules, missing-data handling, stopping criteria, and analysis. Pilot studies estimate feasibility and variation but should not be presented as definitive confirmation. Repeating the experiment across cycles, rooms, seasons, or sites tests robustness more effectively than adding technical repeats to one run.",
+    "The number of independent experimental units determines which sources of variation can be estimated. Subsampling can improve precision within an experimental unit without providing independent replication of the assigned treatment."
   ],
   "cultivationRelevance": [
-    "Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits."
+    "Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits.",
+    "Use a classroom example involving four independently assigned containers of inert test material, with several measurements taken from each container. Ask learners to count experimental units and observations separately. Then change the example so that all containers share one treatment source. The apparent number of measurements remains unchanged, but the design supports a different inference. Learners should explain this difference before selecting a statistical analysis or reporting a sample size."
   ],
   "measureAndRecord": [
     "State the question or hypothesis, biological material, experimental unit, treatment and dose definitions, control, allocation method, randomization, blocking factors, and sample-size rationale before collecting outcome data.",
@@ -31,9 +33,9 @@
     "Record endpoints, measurement methods, planned exclusions, missing data, protocol deviations, analysis plan, and repeat cycles. When one shared system receives a treatment, treat that shared system—not each plant inside it—as the experimental unit unless the design supports otherwise."
   ],
   "misconceptions": [
-    "Every plant is an independent replicate even when one shared system receives the treatment. Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
-    "Random placement eliminates the need to record room position. Position should still be recorded because gradients and implementation failures can remain after randomization.",
-    "A large number of measurements can compensate for having one treatment unit. Technical depth cannot replace independent treatment replication for estimating treatment-to-treatment variability."
+    "Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+    "Random placement eliminates the need to record room position: Position should still be recorded because gradients and implementation failures can remain after randomization.",
+    "A large number of measurements can compensate for having one treatment unit: Technical depth cannot replace independent treatment replication for estimating treatment-to-treatment variability."
   ],
   "evidenceLimits": [
     "A strong design supports inference for the defined material, treatments, and environment; external validity still requires replication across relevant genetics, systems, and conditions.",
@@ -49,7 +51,7 @@
   "knowledgeCheck": [
     "For \"Experimental Design, Controls, and Replication\", explain the mechanism behind this objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
     "A learner claims, \"Every plant is an independent replicate even when one shared system receives the treatment.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
-    "Applied case — Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits. Build a verification plan using the lesson's record set (Question/hypothesis; biological material; experimental unit; treatments and doses; control; allocation/randomization; blocks; independent replication; subsamples; endpoints; measurement method; sample-size rationale; exclusions; analysis; protocol deviations; repeat cycles.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+    "Applied case — Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits. Build a verification plan using the lesson's record set (Question/hypothesis; biological material; experimental unit; treatments and doses; control; allocation/randomization; blocks; independent replication; subsamples; endpoints; measurement method; sample-size rationale; exclusions; analysis; protocol deviations; repeat cycles). What would you compare before and after the action, and what result would make you revise the original interpretation?"
   ],
   "assessmentStatus": "Draft questions only. Answer rationale and independent assessment review are pending.",
   "publicationAuthorized": true,

@@ -23,17 +23,19 @@
     "Rules such as one point beyond a limit, several points on one side, or a sustained trend are prompts for investigation, not proof of a specific cause. Multiple simultaneous charts increase false alarms. Biological growth and seasonal outdoor data may have deliberate trends, so detrending, stage-specific baselines, or model-based residuals may be needed. Preserve raw data and annotate irrigation, maintenance, treatment, weather, and crop-stage events."
   ],
   "cultivationRelevance": [
-    "Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows."
+    "Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows.",
+    "Compare a fictional process that is stable but consistently outside its specification with another that is unstable while remaining within its specification. Learners should explain why the first needs a change in process performance and the second needs investigation of variation. Neither classification establishes a specific cause. This exercise helps distinguish statistical evidence about process behavior from the independent criteria used to judge whether a result is acceptable."
   ],
   "measureAndRecord": [
     "Define the process, measurand, data source, sampling or subgroup rule, time base, chart type, reference period, center-line method, and control-limit calculation before interpreting signals.",
     "Keep specification, alert, and action limits separate from statistical control limits. Record missing-data rules, outlier handling, maintenance or process annotations, and any known changes in measurement systems.",
-    "For each signal, document the rule triggered, investigation, suspected and confirmed causes, action taken, and whether subsequent data demonstrate recovery or a new stable process."
+    "For each signal, document the rule triggered, investigation, suspected and confirmed causes, action taken, and whether subsequent data demonstrate recovery or a new stable process.",
+    "Retain the historical limit calculation and identify the date and rationale for any approved revision."
   ],
   "misconceptions": [
-    "A point inside control limits is automatically acceptable. Statistical control describes process behavior, while acceptability depends on specifications or biological requirements.",
-    "Specification limits should be used as control limits. Specifications define allowed outcomes; control limits are estimated from process variation and serve a different purpose.",
-    "Every visible trend proves a causal process change. Apparent trends can arise from chance, autocorrelation, seasonality, sampling changes, or measurement drift."
+    "A point inside control limits is automatically acceptable: Statistical control describes process behavior, while acceptability depends on specifications or biological requirements.",
+    "Specification limits should be used as control limits: Specifications define allowed outcomes; control limits are estimated from process variation and serve a different purpose.",
+    "Every visible trend proves a causal process change: Apparent trends can arise from chance, autocorrelation, seasonality, sampling changes, or measurement drift."
   ],
   "evidenceLimits": [
     "Control-chart validity depends on an appropriate process model, stable measurement, meaningful subgrouping, and treatment of autocorrelation or nonstationarity.",
@@ -50,7 +52,7 @@
   "knowledgeCheck": [
     "For \"Control Charts, Trends, and Alert Limits\", explain the mechanism behind this objective: Use time-series graphics and control charts to distinguish expected variation, unusual signals, drift, and decision limits. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
     "A learner claims, \"A point inside control limits is automatically acceptable.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
-    "Applied case — Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows. Build a verification plan using the lesson's record set (Process and measurand; data source; sampling/subgroup rule; time base; chart type; center and limit method; reference period; specification/alert/action limits; missing/outlier rule; annotations; signal; investigation; action; effectiveness.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+    "Applied case — Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows. Build a verification plan using the lesson's record set (Process and measurand; data source; sampling/subgroup rule; time base; chart type; center and limit method; reference period; specification/alert/action limits; missing/outlier rule; annotations; signal; investigation; action; effectiveness). What would you compare before and after the action, and what result would make you revise the original interpretation?"
   ],
   "assessmentStatus": "Draft questions only. Answer rationale and independent assessment review are pending.",
   "publicationAuthorized": true,

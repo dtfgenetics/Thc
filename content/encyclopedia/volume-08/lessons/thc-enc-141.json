@@ -24,11 +24,13 @@
   "coreScience": [
     "DNA is organized into chromosomes, but only part of the sequence consists of protein-coding genes. Promoters, other regulatory regions, transposable elements, repeated sequences, and noncoding RNAs also influence genome function. A gene is therefore not a detachable instruction for an entire named trait; it operates within a genomic, developmental, and environmental network.",
     "A diploid cannabis plant usually carries two homologous copies of each autosome, one inherited through each gamete, plus a pair of sex chromosomes in commonly studied dioecious material. The two copies at a locus may carry the same allele or different alleles. Sequence differences range from single-nucleotide variants to insertions, deletions, copy-number differences, inversions, and larger rearrangements.",
-    "Genotype assays observe selected sequence features. They can confirm a match to a reference sample or detect an allele, but they do not directly measure vigor, aroma, potency, flowering time, disease status, or crop quality. Those outcomes require correctly defined phenotypes and, often, replicated trials."
+    "Genotype assays observe selected sequence features. They can confirm a match to a reference sample or detect an allele, but they do not directly measure vigor, aroma, potency, flowering time, disease status, or crop quality. Those outcomes require correctly defined phenotypes and, often, replicated trials.",
+    "A marker is a position or sequence feature used as a signpost. Two samples can have the same allele at that signpost and differ elsewhere in the genome. A match at one locus is therefore evidence about that locus, not proof that the samples have the same genetic identity."
   ],
   "cultivationRelevance": [
     "Identity control starts with an unambiguous plant or lot ID connected to the sampled tissue, source, propagation history, and assay. A leaf tube without chain of custody cannot validate the plant later sold under the same name.",
-    "Breeding decisions improve when markers are treated as evidence about inheritance rather than as marketing labels. A favorable allele can be ineffective in a different genetic background or environment."
+    "Breeding decisions improve when markers are treated as evidence about inheritance rather than as marketing labels. A favorable allele can be ineffective in a different genetic background or environment.",
+    "When evaluating a lab report, keep the identity claim separate from claims about observed performance. A marker match answers only the question the panel was designed to assess."
   ],
   "measureAndRecord": [
     {
@@ -41,7 +43,7 @@
     },
     {
       "field": "Genotype call",
-      "requirement": "Alleles, read depth or signal quality, missing data, heterozygosity rule, and confidence."
+      "requirement": "Alleles, read depth or signal quality, missing data, heterozygosity rule, and confidence. For each reported locus, record the reference assembly, chromosome coordinate, reference and alternate alleles, and whether a missing call was treated separately from a reference call."
     },
     {
       "field": "Phenotype link",
@@ -58,9 +60,9 @@
     "Two allele copies are always identical: Diploid individuals can be homozygous or heterozygous at each locus."
   ],
   "evidenceLimits": [
-    "Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits."
+    "Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits. A no-call is not evidence that an alternate allele is absent. It indicates that the available signal did not support a call under the stated criteria."
   ],
-  "crossLinks": "THC-ENC-002-005, THC-ENC-141-160, THC-ENC-181-200, and THC-GROW-030.",
+  "crossLinks": "THC-ENC-002-005, THC-ENC-142-160, THC-ENC-181-200, and THC-GROW-030.",
   "sourceNotes": [
     "van Bakel H. et al. (2011). The draft genome and transcriptome of Cannabis sativa. Genome Biology 12:R102.",
     "Grassa C.J. et al. (2021). A new Cannabis genome assembly associates elevated CBD with hemp introgressed into marijuana. New Phytologist 230:1665-1679.",

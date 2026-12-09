@@ -20,10 +20,12 @@
   "coreScience": [
     "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
     "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
-    "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+    "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates.",
+    "Missing observations are not equivalent to zero readings. A time series should distinguish unavailable measurements from measured zero values and retain the reason for each gap."
   ],
   "cultivationRelevance": [
-    "Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup."
+    "Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup.",
+    "Consider two fictional temperature loggers that report the same daily mean. One remains close to that mean, while the other alternates between substantially higher and lower readings. Learners should compare the distributions, duration of excursions and completeness of the records rather than conclude that the environments were identical. A separate exercise can introduce a clock offset and ask learners to identify why apparent relationships between recorded events might be misleading."
   ],
   "measureAndRecord": [
     "Record channel and sensor ID, quantity, unit, location, height, orientation, calibration or verification state, logger or controller ID, firmware, logging interval, timestamp convention, and time zone.",
@@ -31,9 +33,9 @@
     "For every aggregation such as hourly mean, daily maximum, DLI, or VPD summary, record the source interval, calculation method, missing-data rule, and alarm or action threshold so the summary can be reproduced."
   ],
   "misconceptions": [
-    "More frequent logging automatically creates more independent information. High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
-    "A daily mean proves the crop never exceeded a limit. A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically.",
-    "A wireless dashboard preserves raw data permanently. Dashboards may resample, overwrite, smooth, or lose data unless raw retention and backup are explicitly configured."
+    "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+    "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically.",
+    "A wireless dashboard preserves raw data permanently: Dashboards may resample, overwrite, smooth, or lose data unless raw retention and backup are explicitly configured."
   ],
   "evidenceLimits": [
     "Logged values represent the sensor's exposure and method, not every leaf, flower, root zone, worker, or location in the room.",
@@ -50,7 +52,7 @@
   "knowledgeCheck": [
     "For \"Environmental Data Logging\", explain the mechanism behind this objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
     "A learner claims, \"More frequent logging automatically creates more independent information.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
-    "Applied case — Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup. Build a verification plan using the lesson's record set (Channel and sensor ID; quantity/unit; location/height/orientation; calibration/verification; logger/controller/firmware; interval; timestamp/time zone; raw value; validity flag; missing-data reason; aggregation equation; alarm/action; maintenance/change record.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+    "Applied case — Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup. Build a verification plan using the lesson's record set (Channel and sensor ID; quantity/unit; location/height/orientation; calibration/verification; logger/controller/firmware; interval; timestamp/time zone; raw value; validity flag; missing-data reason; aggregation equation; alarm/action; maintenance/change record). What would you compare before and after the action, and what result would make you revise the original interpretation?"
   ],
   "assessmentStatus": "Draft questions only. Answer rationale and independent assessment review are pending.",
   "publicationAuthorized": true,
