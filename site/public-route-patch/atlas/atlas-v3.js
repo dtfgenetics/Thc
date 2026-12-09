@@ -9,6 +9,10 @@
   const compareA = document.querySelector('[data-compare-system-a]');
   const compareB = document.querySelector('[data-compare-system-b]');
   const compareGrid = document.querySelector('[data-system-compare]');
+  if (!grid || !empty) return;
+  const hasCompare = Boolean(compareA && compareB && compareGrid);
+  const defaults = { a: 'root-system', b: 'leaf-module' };
+  let compared = defaults;
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
   const norm = (value) => String(value || '').toLowerCase().trim();
@@ -98,46 +102,63 @@
     compareGrid.innerHTML = compareCard(a) + compareCard(b);
   }
 
+  function setComparison(a, b, changed) {
+    const ids = state.systems.map(system => system.id);
+    if (!ids.includes(a)) a = ids.includes(defaults.a) ? defaults.a : ids[0];
+    if (!ids.includes(b)) b = ids.includes(defaults.b) ? defaults.b : ids[1];
+    if (a === b) {
+      if (changed === compareB) a = compared.b !== b ? compared.b : ids.find(id => id !== b);
+      else b = changed === compareA && compared.a !== a ? compared.a : ids.find(id => id !== a);
+    }
+    compareA.value = a;
+    compareB.value = b;
+    compared = { a, b };
+    renderCompare();
+  }
+
   function populateCompare() {
-    if (!compareA || !compareB) return;
+    if (!hasCompare) return;
     const options = state.systems.map((system) => '<option value="'+esc(system.id)+'">'+esc(system.title)+'</option>').join('');
     compareA.innerHTML = options;
     compareB.innerHTML = options;
-    const params = new URLSearchParams(location.search);
-    const requestedA = params.get('compareA');
-    const requestedB = params.get('compareB');
-    compareA.value = state.systems.some((system) => system.id === requestedA) ? requestedA : 'root-system';
-    compareB.value = state.systems.some((system) => system.id === requestedB) ? requestedB : 'leaf-module';
-    if (compareA.value === compareB.value && state.systems.length > 1) compareB.value = state.systems.find((system) => system.id !== compareA.value)?.id || compareB.value;
     for (const select of [compareA, compareB]) select.addEventListener('change', () => {
-      renderCompare();
+      setComparison(compareA.value, compareB.value, select);
       syncUrl();
     });
-    renderCompare();
+  }
+
+  function setCategory(category) {
+    state.category = category;
+    for (const button of filters) {
+      const selected = button.dataset.category === category;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    }
   }
 
   function applyUrlState() {
     const params = new URLSearchParams(location.search);
-    const query = params.get('q');
     const category = params.get('category');
-    if (query) {
-      state.query = query;
-      if (search) search.value = query;
-    }
-    if (category && filters.some((button) => button.dataset.category === category)) {
-      state.category = category;
-      filters.forEach((button) => button.classList.toggle('active', button.dataset.category === category));
-    }
+    state.query = params.get('q') ?? '';
+    if (search) search.value = state.query;
+    setCategory(filters.some((button) => button.dataset.category === category) ? category : 'All');
+    if (hasCompare) setComparison(params.get('compareA'), params.get('compareB'));
+    render();
   }
 
   function syncUrl() {
-    const params = new URLSearchParams();
-    if (state.query) params.set('q', state.query);
-    if (state.category !== 'All') params.set('category', state.category);
-    if (compareA?.value) params.set('compareA', compareA.value);
-    if (compareB?.value) params.set('compareB', compareB.value);
-    const next = params.toString() ? `${location.pathname}?${params}` : location.pathname;
-    history.replaceState(null, '', next);
+    const url = new URL(location.href);
+    const values = [['q', state.query.trim()], ['category', state.category === 'All' ? '' : state.category]];
+    if (hasCompare) values.push(
+      ['compareA', compared.a === defaults.a ? '' : compared.a],
+      ['compareB', compared.b === defaults.b ? '' : compared.b]
+    );
+    for (const [key, value] of values) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    // The anatomy index and 3D renderer keep independent state in the same URL.
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
 
   async function boot() {
@@ -147,9 +168,9 @@
       const data = await response.json();
       if (!Array.isArray(data.systems) || data.systems.length < 16) throw new Error('Atlas system data is incomplete.');
       state.systems = data.systems;
-      applyUrlState();
-      render();
       populateCompare();
+      applyUrlState();
+      window.addEventListener('popstate', applyUrlState);
       renderSystemTree();
 
       if (search) {
@@ -161,8 +182,7 @@
       }
 
       filters.forEach((button) => button.addEventListener('click', () => {
-        state.category = button.dataset.category;
-        filters.forEach((item) => item.classList.toggle('active', item === button));
+        setCategory(button.dataset.category);
         render();
         syncUrl();
       }));
