@@ -2,14 +2,14 @@
 /**
  * Plugin Name: DTF Learning Search Runtime
  * Description: Serves and boots the THC Learning Center search runtime outside post-content sanitization.
- * Version: 1.0.1
+ * Version: 1.0.2
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-const DTF_LEARNING_SEARCH_VERSION = '1.0.1';
+const DTF_LEARNING_SEARCH_VERSION = '1.0.2';
 const DTF_LEARNING_SEARCH_NAMESPACE = 'dtf-learning/v1';
 
 function dtf_learning_search_option_key(string $kind): string {
@@ -58,7 +58,17 @@ function dtf_learning_search_write_index(WP_REST_Request $request) {
         return new WP_Error('dtf_learning_search_encode_failed', 'Search index JSON encoding failed.', ['status' => 500]);
     }
 
-    update_option(dtf_learning_search_option_key($kind), $json, false);
+    $key = dtf_learning_search_option_key($kind);
+    $changed = get_option($key, '') !== $json;
+    if ($changed) {
+        update_option($key, $json, false);
+    }
+    // update_option can return false for both unchanged data and failure.
+    // Read back the option before acknowledging a successful publication.
+    if (get_option($key, '') !== $json) {
+        return new WP_Error('dtf_learning_search_storage_failed', 'Saved search index does not match the requested payload.', ['status' => 503]);
+    }
+    if ($changed) {
     update_option(
         'dtf_learning_search_meta_v1',
         wp_json_encode([
@@ -68,11 +78,13 @@ function dtf_learning_search_write_index(WP_REST_Request $request) {
             'sha256' => hash('sha256', $json),
         ]),
         false
-    );
+        );
+    }
 
     return [
         'ok' => true,
         'kind' => $kind,
+        'changed' => $changed,
         'bytes' => strlen($json),
         'sha256' => hash('sha256', $json),
     ];
@@ -86,7 +98,7 @@ function dtf_learning_search_get_index(WP_REST_Request $request) {
     }
 
     $response = new WP_REST_Response($payload, 200);
-    $response->header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+    $response->header('Cache-Control', current_user_can('manage_options') ? 'private, no-store, max-age=0' : 'public, max-age=300, stale-while-revalidate=600');
     return $response;
 }
 
