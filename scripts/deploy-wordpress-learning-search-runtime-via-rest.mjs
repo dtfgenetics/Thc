@@ -43,7 +43,8 @@ let bridgeFinalized=false;
 
 async function request(path,{method='GET',json,headers={},allow=[],authenticated=true}={},attempts=method==='GET'?6:2){
   let lastError;
-  for(let attempt=1;attempt<=attempts;attempt+=1){
+  const maxAttempts=method==='GET'?attempts:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt+=1){
     try{
       const response=await fetch(`${site}${path}`,{
         method,
@@ -67,7 +68,7 @@ async function request(path,{method='GET',json,headers={},allow=[],authenticated
       return {ok:response.ok,status:response.status,body,text};
     }catch(error){
       lastError=error;
-      if(attempt<attempts) await sleep(Math.min(7000,900*attempt));
+      if(attempt<maxAttempts) await sleep(Math.min(7000,900*attempt));
     }
   }
   throw lastError;
@@ -158,6 +159,12 @@ add_action('rest_api_init', function () {
         do_action('litespeed_purge_all');
         return true;
     };
+
+    register_rest_route($namespace, '/ready', [
+        'methods' => 'GET',
+        'permission_callback' => $permission,
+        'callback' => static function () { return rest_ensure_response(['ok' => true]); }
+    ]);
 
     register_rest_route($namespace, '/apply', [
         'methods' => 'POST',
@@ -352,12 +359,13 @@ async function ensureBridge(){
   await request(`/wp-json/code-snippets/v1/snippets/${snippetId}/activate`,{method:'POST'});
 
   for(let attempt=1;attempt<=10;attempt+=1){
-    const probe=await request(`/wp-json/${namespace}/apply`,{
-      method:'POST',
+    const probe=await request(`/wp-json/${namespace}/ready`,{
       headers:{'X-DTF-Learning-Search-Token':token},
-      allow:[404]
-    },1).catch(()=>null);
-    if(probe?.ok) return probe.body;
+      allow:[401,403,404,500,502,503,504]
+    },1);
+    console.log('Learning Search bridge readiness HTTP '+probe.status+' (attempt '+attempt+')');
+    if(probe.status===401||probe.status===403) throw new Error('Learning Search bridge authentication or administrator authorization rejected.');
+    if(probe.ok&&probe.body?.ok===true) return;
     await sleep(700+attempt*350);
   }
   throw new Error('Temporary Learning Search deployment bridge did not become available.');
@@ -365,21 +373,20 @@ async function ensureBridge(){
 
 let applied=false;
 try{
-  const result=await ensureBridge();
+  await ensureBridge();
+  applied=true; // A lost POST response must still attempt the scoped rollback.
+  const deployment=await request(`/wp-json/${namespace}/apply`,{
+    method:'POST',headers:{'X-DTF-Learning-Search-Token':token}
+  },1);
+  const result=deployment.body;
   if(result?.ok!==true||!Array.isArray(result.records)||result.records.length!==payloads.length){
     throw new Error('Learning Search deployment bridge did not confirm all protected runtime files.');
   }
-  applied=true;
-
   let health;
   try{
     health=await verifyPublic();
   }catch(error){
-    await request(`/wp-json/${namespace}/rollback`,{
-      method:'POST',
-      headers:{'X-DTF-Learning-Search-Token':token}
-    },2).catch(()=>null);
-    applied=false;
+    // The finally block owns rollback, including ambiguous POST outcomes.
     throw error;
   }
 
