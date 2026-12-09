@@ -89,6 +89,7 @@ el('luxCalUse').addEventListener('click',()=>{
  el('logMeasurementType').value='ppfd';el('logMeasurementType').dispatchEvent(new Event('change'));
  el('sensorModel').value='Experimental multipoint ambient-lux reference estimate';
  el('ppfd').dispatchEvent(new Event('input',{bubbles:true}));
+ document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:'ambient-'+lastResult.at,source:'ambient-lux',basis:'ppfd',value:lastResult.value,label:'Multipoint ambient-lux reference',receivedAt:lastResult.at,expiresAt:lastResult.at+5000,capturedAt:new Date(Date.now()-(now()-lastResult.at)).toISOString()}}));
  clearResult();say('Experimental PPFD transferred. Not a direct quantum measurement.');render();
 });
 el('luxCalSave').addEventListener('click',()=>{
