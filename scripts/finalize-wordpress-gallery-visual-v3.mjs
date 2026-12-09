@@ -1,6 +1,32 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
+import assert from 'node:assert/strict';
+
+function shouldRetry(method,status,attempt){
+  return method==='GET'&&attempt<6&&(status===null||status===429||status>=500);
+}
+function needsGalleryWrite(page,content){
+  const current=typeof page?.content?.raw==='string'?page.content.raw:null;
+  const title=typeof page?.title==='string'?page.title:page?.title?.raw;
+  return current===null||current.trim()!==content.trim()||title!=='Gallery'||page.status!=='publish';
+}
+if(process.argv.includes('--self-test')){
+  const page={content:{raw:'<main>Gallery</main>\n'},title:{raw:'Gallery'},status:'publish'};
+  assert.equal(needsGalleryWrite(page,'<main>Gallery</main>'),false);
+  assert.equal(needsGalleryWrite(page,'<main>Changed</main>'),true);
+  assert.equal(needsGalleryWrite({...page,status:'draft'},'<main>Gallery</main>'),true);
+  assert.equal(needsGalleryWrite({...page,content:{rendered:'<main>Gallery</main>'}},'<main>Gallery</main>'),true);
+  assert.equal(needsGalleryWrite({...page,title:{raw:'Old'}},'<main>Gallery</main>'),true);
+  for(const status of [null,429,500,503]){
+    assert.equal(shouldRetry('GET',status,1),true);
+    assert.equal(shouldRetry('POST',status,1),false);
+    assert.equal(shouldRetry('GET',status,6),false);
+  }
+  for(const status of [400,401,403,404])assert.equal(shouldRetry('GET',status,1),false);
+  console.log('Gallery write safety self-tests passed');
+  process.exit(0);
+}
 
 const siteUrl=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const username=process.env.WP_API_USERNAME||'';
@@ -18,7 +44,28 @@ const stamp=new Date().toISOString().replace(/[-:.]/g,'');
 const backupDir=join(backupRoot,`gallery-visual-v3-${stamp}`);
 await mkdir(backupDir,{recursive:true});
 
-async function request(path,options={}){let last;for(let attempt=1;attempt<=6;attempt+=1){try{const response=await fetch(`${siteUrl}${path}`,{...options,redirect:'follow',signal:AbortSignal.timeout(60000),headers:{Authorization:auth,Accept:'application/json','User-Agent':'DTFSeeds-Gallery-Approved-Visuals/4.0',...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});const text=await response.text();let body=null;try{body=text?JSON.parse(text):null}catch{body=text}if((response.status===429||response.status>=500)&&attempt<6){await sleep(attempt*1500);continue}if(!response.ok)throw new Error(`${options.method||'GET'} ${path} failed (${response.status}): ${typeof body==='string'?body.slice(0,600):JSON.stringify(body).slice(0,600)}`);return body}catch(error){last=error;if(attempt<6){await sleep(attempt*1500);continue}}}throw last}
+async function request(path,options={}){
+  const method=String(options.method||'GET').toUpperCase();
+  for(let attempt=1;attempt<=6;attempt+=1){
+    let response,text;
+    try{
+      response=await fetch(`${siteUrl}${path}`,{...options,redirect:'follow',signal:AbortSignal.timeout(60000),headers:{Authorization:auth,Accept:'application/json','User-Agent':'DTFSeeds-Gallery-Approved-Visuals/4.1',...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
+      text=await response.text();
+    }catch(error){
+      if(!shouldRetry(method,null,attempt))throw error;
+      await sleep(attempt*1500);
+      continue;
+    }
+    let body=null;try{body=text?JSON.parse(text):null}catch{body=text}
+    if(response.ok)return body;
+    if(shouldRetry(method,response.status,attempt)){
+      await sleep(attempt*1500);
+      continue;
+    }
+    throw new Error(`${method} ${path} failed (${response.status}): ${typeof body==='string'?body.slice(0,600):JSON.stringify(body).slice(0,600)}`);
+  }
+  throw new Error(`${method} ${path} exhausted request attempts`);
+}
 async function allMedia(){const out=[];for(let page=1;page<=8;page+=1){let batch;try{batch=await request(`/wp-json/wp/v2/media?context=edit&per_page=100&page=${page}`)}catch(error){if(/400|invalid_page_number/i.test(error.message))break;throw error}if(!Array.isArray(batch)||!batch.length)break;out.push(...batch);if(batch.length<100)break}return out}
 function newest(media,prefix){return media.filter(x=>String(x?.slug||'').startsWith(prefix)&&x?.source_url).sort((a,b)=>Number(b.id||0)-Number(a.id||0))[0]||null}
 function mediaText(item){return `${item?.slug||''} ${plain(rendered(item?.title))} ${plain(rendered(item?.caption))} ${plain(rendered(item?.description))} ${plain(item?.alt_text||'')} ${item?.source_url||''}`.toLowerCase()}
@@ -61,14 +108,22 @@ const content=`${css}<div class="dtf-gallery-v3" data-dtf-gallery-visual-v3="tru
 <section class="section soft" id="thc-visual-gallery"><div class="wrap"><div class="heading"><h2>Approved plant-science visuals.</h2><p>${educational.length?`${educational.length} role-approved educational visual${educational.length===1?' is':'s are'} currently available.`:'The quality gate is intentionally stricter than an image-count target.'}</p></div>${eduSection}</div></section>
 <section class="section dark"><div class="wrap"><div class="heading"><h2>Move from the image to the full system.</h2><p>The Gallery is a visual index, not a substitute for the genetics catalog, education library, diagnostic workflow, or game hub.</p></div><div class="collection-list"><article class="collection"><h3>Genetics</h3><p>Lineage, generation, project context, and current seed releases.</p><a href="/seeds/">Open Seeds →</a></article><article class="collection"><h3>Learning</h3><p>Plant biology, environment, roots, nutrition, IPM, training, harvest, and evidence.</p><a href="/learn/">Open Learn →</a></article><article class="collection"><h3>Diagnostic</h3><p>Photo-first plant observation and differential support.</p><a href="/growlens/">Open Diagnostic →</a></article><article class="collection"><h3>Games</h3><p>Interactive DTFSeeds experiences and community play.</p><a href="/games/">Open Games →</a></article></div></div></section></div>`;
 
-if(apply)await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({title:'Gallery',content,status:'publish'})});
-const check=apply?await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`):{content:{raw:content}};
-const saved=rendered(check.content);
 const required=['data-dtf-gallery-visual-v3="true"','data-dtf-gallery-media-policy="approved-only"','See the genetics first. Explore the science behind them.','Education graphics do not stand in for cultivar artwork here.','Blue Mango F2 Regular DTF Genetics strain card','Blue Mango F2 Feminized DTF Genetics strain card','Blue Bubblegum F1 Regular DTF Genetics strain card','Mango Bubbles F1 Regular DTF Genetics strain card'];
-for(const marker of required)if(!saved.includes(marker))throw new Error(`Gallery V3 did not persist: ${marker}`);
-for(const banned of [...bannedPrefixes,...bannedUrls])if(banned&&saved.toLowerCase().includes(banned))throw new Error(`Gallery V3 still contains quarantined visual identity: ${banned}`);
-const imageCount=(saved.match(/<img\b/gi)||[]).length;if(imageCount<4)throw new Error(`Gallery V3 persisted only ${imageCount} images; four reviewed genetics images are required.`);
-const report={generatedAt:new Date().toISOString(),apply,pageId:page.id,policyMode:policy.mode,geneticsImages:4,approvedEducationImages:educational.length,totalImages:imageCount,backupDir};
+function validateGallery(saved){
+  for(const marker of required)if(!saved.includes(marker))throw new Error(`Gallery V3 did not persist: ${marker}`);
+  for(const banned of [...bannedPrefixes,...bannedUrls])if(banned&&saved.toLowerCase().includes(banned))throw new Error(`Gallery V3 still contains quarantined visual identity: ${banned}`);
+  const imageCount=(saved.match(/<img\b/gi)||[]).length;
+  if(imageCount<4)throw new Error(`Gallery V3 persisted only ${imageCount} images; four reviewed genetics images are required.`);
+  return imageCount;
+}
+// Validate before a write; do not retry an ambiguous POST.
+validateGallery(content);
+const changed=needsGalleryWrite(page,content);
+if(apply&&changed)await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({title:'Gallery',content,status:'publish'})});
+const check=apply&&changed?await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`):apply?page:{content:{raw:content}};
+const saved=rendered(check.content);
+const imageCount=validateGallery(saved);
+const report={generatedAt:new Date().toISOString(),apply,changed,writePerformed:apply&&changed,pageId:page.id,policyMode:policy.mode,geneticsImages:4,approvedEducationImages:educational.length,totalImages:imageCount,backupDir};
 await writeFile(join(backupDir,'gallery-report.json'),`${JSON.stringify(report,null,2)}\n`);
 await writeFile(join(backupRoot,'gallery-visual-v3-backup-path.txt'),`${backupDir}\n`);
 console.log(JSON.stringify(report,null,2));

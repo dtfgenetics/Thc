@@ -28,6 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           node --check scripts/finalize-wordpress-gallery-visual-v3.mjs
+          node scripts/finalize-wordpress-gallery-visual-v3.mjs --self-test
           grep -Fq 'data-dtf-gallery-visual-v3="true"' scripts/finalize-wordpress-gallery-visual-v3.mjs
           grep -Fq 'data-dtf-gallery-media-policy="approved-only"' scripts/finalize-wordpress-gallery-visual-v3.mjs
           grep -Fq 'See the genetics first. Explore the science behind them.' scripts/finalize-wordpress-gallery-visual-v3.mjs
