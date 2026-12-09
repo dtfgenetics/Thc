@@ -43,6 +43,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: production
@@ -62,7 +63,7 @@ jobs:
       - name: Checkout canonical site repo
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -83,6 +84,7 @@ jobs:
           node scripts/validate-learning-route-writer-boundaries.mjs
           bash -n scripts/deploy/wordpress-learning-search-runtime.sh
           php -l site/wordpress/mu-plugins/dtf-learning-search.php
+          php scripts/test-learning-search-option-storage.php
           # Search runtime JS is generated from current encyclopedia/education data.
           # Materialize it before verification so source-data changes cannot fail on
           # stale committed build output that this release would replace anyway.
