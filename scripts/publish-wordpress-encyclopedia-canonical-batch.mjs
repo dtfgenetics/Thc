@@ -2,7 +2,7 @@ import { inspectLessonCrossLinks } from './lib/encyclopedia-crosslinks.mjs';
 import { splitMisconceptionPair } from './lib/encyclopedia-copy-pair.mjs';
 import { prose } from './lib/encyclopedia-instructional-depth.mjs';
 import { displaySourceNote } from './lib/encyclopedia-source-note-display.mjs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import { learnerFacingWorkedExampleFor } from './lib/encyclopedia-worked-examples.mjs';
@@ -142,10 +142,10 @@ const workedExampleHtml=a=>{
 };
 
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const requestAttempts=Math.max(1,Number(process.env.WP_API_RETRY_ATTEMPTS||6));
+const requestAttempts=Math.max(1,Math.min(3,Math.trunc(Number(process.env.WP_API_RETRY_ATTEMPTS)||3)));
 const writeDelayMs=Math.max(0,Number(process.env.WP_WRITE_DELAY_MS||600));
-const retryableStatus=status=>status===403||status===408||status===425||status===429||status>=500;
-const canRetryRequest=(endpoint,method)=>method==='GET'||(method==='POST'&&/^\/(?:pages|media)\/\d+(?:\?|$)/.test(endpoint));
+const retryableStatus=status=>[408,425,429,502,503,504].includes(status);
+const canRetryRequest=(method)=>method==='GET';
 const retryDelayMs=(attempt,retryAfter)=>{
   const retryAfterSeconds=Number(retryAfter||0);
   if(Number.isFinite(retryAfterSeconds)&&retryAfterSeconds>0) return Math.min(60000,retryAfterSeconds*1000);
@@ -153,11 +153,11 @@ const retryDelayMs=(attempt,retryAfter)=>{
 };
 async function request(endpoint,{method='GET',body}={}){
   const url=`${site}/wp-json/wp/v2${endpoint}`;
-  const maxAttempts=canRetryRequest(endpoint,method)?requestAttempts:1;
+  const maxAttempts=canRetryRequest(method)?requestAttempts:1;
   for(let attempt=1;attempt<=maxAttempts;attempt++){
     let res;
     try{
-      res=await fetch(url,{method,headers:{Authorization:`Basic ${auth}`,'Content-Type':'application/json','Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(60_000)});
+      res=await fetch(url,{method,redirect:'error',headers:{Authorization:`Basic ${auth}`,'Content-Type':'application/json','Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30_000)});
     }catch(error){
       if(attempt===maxAttempts) throw new Error(`${method} ${endpoint} network failure after ${attempt} attempt(s): ${error?.message||error}`);
       const delay=retryDelayMs(attempt);
@@ -196,14 +196,17 @@ async function allChildren(parent){
 const backups=[];
 async function upsertPage({slug,title,parent,content,excerpt=''}){
   const existing=await findPage(slug,parent);
-  if(existing) backups.push(existing);
   content=preserveExistingLessonVisual({slug,existingRaw:String(existing?.content?.raw||''),content});
   const payload={slug,title,status:'publish',parent,content,excerpt,comment_status:'closed'};
 
   if(existing){
-    const currentContent=String(existing.content?.raw??existing.content?.rendered??'');
-    const currentTitle=String(existing.title?.raw??existing.title?.rendered??'').replace(/<[^>]+>/g,'').trim();
-    const currentExcerpt=String(existing.excerpt?.raw??existing.excerpt?.rendered??'').replace(/<[^>]+>/g,'').trim();
+    // Rendered values are not authoritative for edit comparisons or rollback.
+    for(const field of ['title','content','excerpt']){
+      if(typeof existing[field]?.raw!=='string') throw new Error(`Cannot snapshot raw ${field} for WordPress page ${existing.id}.`);
+    }
+    const currentContent=existing.content.raw;
+    const currentTitle=String(existing.title.raw).replace(/<[^>]+>/g,'').trim();
+    const currentExcerpt=String(existing.excerpt.raw).replace(/<[^>]+>/g,'').trim();
     const desiredTitle=String(title).replace(/<[^>]+>/g,'').trim();
     const desiredExcerpt=String(excerpt).replace(/<[^>]+>/g,'').trim();
     const unchanged=
@@ -219,6 +222,20 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
     }
   }
 
+  if(existing){
+    const pageId=Number(existing.id);
+    if(!Number.isSafeInteger(pageId)||pageId<=0) throw new Error('Cannot snapshot an invalid WordPress page ID.');
+    // Snapshot only fields this publisher overwrites. Do not copy edit-only metadata
+    // (such as passwords) into the failure artifact.
+    const snapshot={id:pageId,slug:existing.slug,status:existing.status,parent:existing.parent,comment_status:existing.comment_status};
+    for(const field of ['title','content','excerpt']){
+      if(typeof existing[field]?.raw!=='string') throw new Error(`Cannot snapshot raw ${field} for WordPress page ${pageId}.`);
+      snapshot[field]={raw:existing[field].raw};
+    }
+    // Persist before sending the POST: later pages or the concluding read can fail.
+    await writeFile(path.join(backupDir,`pre-write-page-${pageId}.json`),JSON.stringify(snapshot,null,2),{flag:'wx',flush:true});
+    backups.push(snapshot);
+  }
   const result=existing?await wp(`/pages/${existing.id}`,{method:'POST',body:payload}):await wp('/pages',{method:'POST',body:payload});
   if(writeDelayMs>0) await sleep(writeDelayMs);
   return result;
@@ -273,24 +290,18 @@ function articleHtml(a){
 }
 
 const now=new Date().toISOString().replace(/[:.]/g,'-');
-const backupDir=path.join(backupRoot,now);await mkdir(backupDir,{recursive:true});
+await mkdir(backupRoot,{recursive:true});
+const backupDir=await mkdtemp(path.join(backupRoot,`${now}-`));
 const learn=await findPage('learn');if(!learn) throw new Error('Canonical /learn/ WordPress page not found.');
 const encyclopedia=await findPage('encyclopedia',learn.id);
 if(!encyclopedia) throw new Error('Canonical /learn/encyclopedia/ page not found. The Learning Center publisher owns and must create the searchable encyclopedia root before lesson publication.');
 const published=[];
-const publishConcurrency=Math.max(1,Math.min(6,Number(process.env.WP_PUBLISH_CONCURRENCY||1)));
-let publishCursor=0;
-async function publishWorker(){
-  while(true){
-    const index=publishCursor++;
-    if(index>=lessons.length) return;
-    const lesson=lessons[index];
-    const slug=stableSlug(lesson.id);
-    const page=await upsertPage({slug,title:`${lesson.id} — ${lesson.title}`,parent:encyclopedia.id,content:articleHtml(lesson),excerpt:lesson.objective});
-    published[index]={id:lesson.id,title:lesson.title,slug,pageId:page.id,link:page.link,sourceFile:lesson._sourceFile,sourceFingerprint:fingerprintOf(lesson)};
-  }
+// Serialize lesson mutations; on failure no later lesson starts.
+for(const [index,lesson] of lessons.entries()){
+  const slug=stableSlug(lesson.id);
+  const page=await upsertPage({slug,title:`${lesson.id} — ${lesson.title}`,parent:encyclopedia.id,content:articleHtml(lesson),excerpt:lesson.objective});
+  published[index]={id:lesson.id,title:lesson.title,slug,pageId:page.id,link:page.link,sourceFile:lesson._sourceFile,sourceFingerprint:fingerprintOf(lesson)};
 }
-await Promise.all(Array.from({length:Math.min(publishConcurrency,lessons.length)},()=>publishWorker()));
 const children=await allChildren(encyclopedia.id);
 await writeFile(path.join(backupDir,'pre-write-pages.json'),JSON.stringify(backups,null,2));
 const report={batch:batch.batch,source:batch.source,index:{pageId:encyclopedia.id,link:encyclopedia.link,rootOwner:'learning-center-publisher',rootPreserved:true,listedLessons:children.filter(p=>/^thc-enc-\d{3,}$/.test(p.slug)).length},published,backupDir,generatedAt:new Date().toISOString()};
