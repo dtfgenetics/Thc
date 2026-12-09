@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const overlay=JSON.parse(fs.readFileSync('site/deployment/dtf420-static-overlay.json','utf8'));
 const generic=fs.readFileSync('scripts/publish-wordpress-learning-center-pages.mjs','utf8');
@@ -80,8 +82,8 @@ if(!bridge.includes("'/ready'")||!bridge.includes("const maxAttempts=method==='G
 // A failed finalization must not remove a valid serving runtime.
 const rollback=bridge.slice(bridge.indexOf('$rollback = static function'),bridge.indexOf("register_rest_route($namespace, '/ready'"));
 const finalize=bridge.slice(bridge.indexOf("register_rest_route($namespace, '/finalize'"),bridge.indexOf('async function cleanup'));
-if(!rollback.includes("=== 'committed'")||!rollback.includes('!is_file($backup) || !@rename($backup, $target)')) errors.push('REST rollback must protect committed files and require a backup before restoration');
-if(rollback.indexOf('!is_file($backup) || !@rename($backup, $target)')>rollback.indexOf('!@unlink($target)')) errors.push('REST rollback must not unlink a serving file before checking its backup');
+if(!rollback.includes("=== 'committed'")||!rollback.includes("hash_equals($original, (string)hash_file('sha256', $backup))")||!rollback.includes('!@rename($restore, $target)')) errors.push('REST rollback must protect committed files and verify the original backup before restoration');
+if(rollback.indexOf('!@rename($restore, $target)')>rollback.indexOf('!@unlink($target)')) errors.push('REST rollback must restore safely before removing newly created files');
 if(!finalize.includes("$state['phase'] = 'committed'")||finalize.indexOf("$state['phase'] = 'committed'")>finalize.indexOf('!@unlink($backup)')) errors.push('REST finalization must durably mark verified commit before removing backups');
 if(!bridge.includes('!@copy($target, $backup)')||!bridge.includes('!add_option($state_key, $state')) errors.push('REST installer must retain serving file while preparing rollback and reject duplicate deployment state');
 if(!bridge.includes("current_user_can('manage_options') &&")) errors.push('REST installer must retain administrator authorization');
@@ -123,6 +125,15 @@ const mutation=await transportFixture([503,200],'POST');
 assert.equal(mutation.calls.length,1);
 assert.equal(mutation.error.httpStatus,503);
 console.log('Learning REST transport: bounded reads, permanent errors, no redirects and no mutation replay verified.');
+
+// Execute the generated PHP bridge with real temporary files, no live network or credentials.
+const desired="<?php /* DTF Learning Search Runtime */ const DTF_LEARNING_SEARCH_VERSION = '1.0.2';";
+const payloads=[{rel:'dtf-learning-search.php',sha256:createHash('sha256').update(desired).digest('hex'),contentB64:Buffer.from(desired).toString('base64')}];
+const expression=bridge.slice(bridge.indexOf('const bridgeCode=')+'const bridgeCode='.length,bridge.indexOf('async function cleanup')).trim().replace(/;\s*$/,'');
+const php=runInNewContext(expression,{token:'fixture-token',namespace:'fixture/v1',stateKey:'fixture-state',allowed:payloads.map(p=>p.rel),payloadJson:JSON.stringify(payloads),runtimeVersion:'1.0.2'});
+const bridgeTest=spawnSync('php',['scripts/test-learning-runtime-bridge.php'],{input:php,encoding:'utf8',timeout:30000});
+assert.equal(bridgeTest.status,0,bridgeTest.error?.message||bridgeTest.stderr||bridgeTest.stdout);
+console.log(bridgeTest.stdout.trim());
 
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
