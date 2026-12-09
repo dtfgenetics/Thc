@@ -141,6 +141,23 @@
       ]
     },
     {
+      "id": "learning-index-transport",
+      "paths": [
+        "scripts/publish-wordpress-learning-search-indexes.mjs"
+      ],
+      "checks": [
+        "verify:project-os-release-proof",
+        "validate:public-suite-qualification-workflow"
+      ],
+      "nodeChecks": [
+        [
+          "scripts/publish-wordpress-learning-search-indexes.mjs",
+          "--self-test"
+        ]
+      ],
+      "broadChecks": []
+    },
+    {
       "id": "tools",
       "paths": [
         "site/public-route-patch/tools/",
