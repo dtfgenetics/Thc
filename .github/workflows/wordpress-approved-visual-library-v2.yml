@@ -2,10 +2,18 @@ name: Publish Approved THC Visual Library
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/rebuild-wordpress-infographic-gallery.mjs'
+      - 'scripts/lib/visual-library-search.mjs'
+      - 'scripts/lib/wordpress-safe-inline-script.mjs'
+      - '.github/workflows/wordpress-approved-visual-library-v2.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/rebuild-wordpress-infographic-gallery.mjs'
+      - 'scripts/lib/visual-library-search.mjs'
+      - 'scripts/lib/wordpress-safe-inline-script.mjs'
       - 'site/wordpress/visual-quality-policy.json'
       - 'site/wordpress/education/visual-reference-plan-v2.json'
       - 'site/wordpress/education/approved-visual-placements-v1.json'
@@ -16,14 +24,26 @@ permissions:
 
 concurrency:
   group: dtfseeds-approved-visual-library-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   WP_SITE_URL: https://dtfseeds.com
   NODE_OPTIONS: --dns-result-order=ipv4first
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --check scripts/rebuild-wordpress-infographic-gallery.mjs
+          node scripts/rebuild-wordpress-infographic-gallery.mjs --self-test
   publish:
+    if: github.event_name != 'pull_request'
+    needs: validate
     name: Publish approved-only visual library
     runs-on: ubuntu-latest
     timeout-minutes: 20
