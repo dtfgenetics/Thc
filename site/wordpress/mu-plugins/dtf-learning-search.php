@@ -2,7 +2,7 @@
 /**
  * Plugin Name: DTF Learning Search Runtime
  * Description: Serves and boots the THC Learning Center search runtime outside post-content sanitization.
- * Version: 1.0.0
+ * Version: 1.0.1
  */
 
 if (!defined('ABSPATH')) {
