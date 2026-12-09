@@ -28,6 +28,8 @@ on:
       - 'scripts/*encyclopedia*.mjs'
       - 'scripts/lib/encyclopedia-*.mjs'
       - 'scripts/test/encyclopedia-production-queue.test.mjs'
+      - 'scripts/test/encyclopedia-publisher-rollback.test.mjs'
+      - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
       - 'scripts/test/encyclopedia-publication-review.test.mjs'
       - 'scripts/*evidence*.mjs'
       - 'site/wordpress/education/academy-deployment-target.json'
@@ -66,6 +68,8 @@ on:
       - 'scripts/*encyclopedia*.mjs'
       - 'scripts/lib/encyclopedia-*.mjs'
       - 'scripts/test/encyclopedia-production-queue.test.mjs'
+      - 'scripts/test/encyclopedia-publisher-rollback.test.mjs'
+      - 'scripts/publish-wordpress-encyclopedia-canonical-batch.mjs'
       - 'scripts/test/encyclopedia-publication-review.test.mjs'
       - 'scripts/*evidence*.mjs'
       - '.agents/skills/thc-encyclopedia-production/**'
@@ -202,6 +206,9 @@ jobs:
           npm run verify:wordpress-learning-search
       - name: Validate search relevance benchmark
         run: node scripts/validate-encyclopedia-search-benchmark.mjs
+      - name: Exercise publication rollback snapshots and bounded retries
+        run: node --test scripts/test/encyclopedia-publisher-rollback.test.mjs
+
       - name: Validate lesson renderer contract
         run: npm run verify:encyclopedia-renderer
       - name: Validate lesson structured data
