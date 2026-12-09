@@ -18,20 +18,22 @@
   "coreScience": [
     "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
     "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
-    "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+    "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material.",
+    "Airflow through a loaded space follows pressure differences and paths of varying resistance. Obstacles can cause recirculation, sheltered regions and uneven velocities, and the velocity at one point does not determine the distribution throughout a space. Transfer of heat and vapor at a material surface depends on local conditions rather than a fan's nominal setting alone. Material dimensions, surface exposure and internal moisture transport introduce further variation. Statistical uniformity is also distinct from an average: samples with different measured values can share the same mean as a uniform collection. The distribution, sampling frame and measurement uncertainty determine how strongly a set of observations supports a conclusion about uniformity."
   ],
   "cultivationRelevance": [
-    "Map air movement and product mass/aW across rack levels, corners, center, supply, and return locations under the actual load. Revalidate after layout, fan, filter, or crop-geometry changes."
+    "Map air movement and product mass/aW across rack levels, corners, center, supply, and return locations under the actual load. Revalidate after layout, fan, filter, or crop-geometry changes.",
+    "When reviewing measurements from different locations, retain the spatial identity of each observation instead of replacing all observations with a room average. Distinguish measured local air conditions from inferred material properties. Compare results obtained with consistent definitions and account for missing samples or changes in observation method. Identify limits on the representativeness of the observations before drawing conclusions about the whole batch."
   ],
   "measureAndRecord": [
     "Before evaluating airflow, loading density, and drying uniformity, record the starting context and identifiers, including Room/rack map, load mass and spacing, fan/HVAC/filters. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
     "During the process, track airspeed method, temperature/RH, sample mass curves, along with time, location, material state, and any intervention or environmental change that could alter the response. Preserve raw observations instead of recording only a final pass/fail judgment.",
-    "At the decision point, document final moisture/aW by location, quality and microbial results.. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
+    "At the decision point, document final moisture/aW by location, quality and microbial results. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
   ],
   "misconceptions": [
-    "More fan speed always creates more uniform drying. This oversimplifies the system because the observed outcome also depends on material condition, spatial variation, process history, and the measurement method used.",
-    "Equal rack spacing guarantees equal airflow. A visible or single-number result does not establish the mechanism by itself; compare representative samples, process conditions, and the relevant quality endpoint before drawing that conclusion.",
-    "An average final water activity clears every location. The claim cannot be generalized across cultivars, loads, rooms, packages, or laboratories without controlled comparison and documented uncertainty."
+    "More fan speed always creates more uniform drying: Air movement and uniformity are distinct properties. Geometry and flow resistance can redistribute air unevenly, so increased fan speed does not demonstrate uniform exposure.",
+    "Equal rack spacing guarantees equal airflow: Equal spacing does not establish equal flow because obstacles, pressure differences and material geometry affect air movement. Actual spatial variation requires observation.",
+    "An average final water activity clears every location: A mean value can conceal samples with substantially different water activity. Representative sampling and applicable acceptance criteria are necessary before drawing conclusions about a batch."
   ],
   "evidenceLimits": [
     "There is no universal airspeed or loading-density target for every room and flower form. Numerical targets and response magnitudes should therefore be treated as system-specific unless the cited evidence directly matches the cultivar or material form, process geometry, measurement method, environmental conditions, and product objective being evaluated.",
