@@ -18,30 +18,33 @@ await mkdir(backupDir, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function request(path, options = {}) {
-  let lastError;
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
+  const method = options.method || 'GET';
+  const attempts = method === 'GET' ? 3 : 1;
+  const transient = new Set([408, 425, 429, 502, 503, 504]);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response, text;
     try {
-      const response = await fetch(`${siteUrl}${path}`, {
+      response = await fetch(`${siteUrl}${path}`, {
         ...options,
         headers: { ...headers, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60_000)
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000)
       });
-      const text = await response.text();
-      let body = null;
-      try { body = text ? JSON.parse(text) : null; } catch { body = text; }
-      if ((response.status === 429 || response.status >= 500) && attempt < 5) {
-        await sleep(1800 * attempt);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 700) : JSON.stringify(body).slice(0, 700)}`);
-      return body;
+      text = await response.text();
     } catch (error) {
-      lastError = error;
-      if (attempt < 5) await sleep(1800 * attempt);
+      if (attempt === attempts) throw error;
+      await sleep(900 * attempt);
+      continue;
     }
+    let body = null;
+    try { body = text ? JSON.parse(text) : null; } catch { body = text; }
+    if (response.ok) return body;
+    if (!transient.has(response.status) || attempt === attempts) {
+      throw new Error(`${method} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 700) : JSON.stringify(body).slice(0, 700)}`);
+    }
+    await sleep(900 * attempt);
   }
-  throw lastError;
+  throw new Error('Learning V4 request exhausted its attempt budget.');
 }
 
 function raw(value) {

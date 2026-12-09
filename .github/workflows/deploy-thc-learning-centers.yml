@@ -131,6 +131,14 @@ jobs:
           test -s site/public-route-patch/learn/wave3-learning-routes.json
           echo "route_count=${#routes[@]}" >> "$GITHUB_OUTPUT"
 
+      - name: Verify canonical Learn root ownership
+        id: navigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/update-wordpress-learn-learning-center.mjs | tee "$RUNNER_TEMP/learn-root-guard.json"
+          echo "outcome=read-only-success" >> "$GITHUB_OUTPUT"
+
       - name: Deploy or verify WordPress learning search runtime
         id: search_runtime
         shell: bash
@@ -231,14 +239,6 @@ jobs:
           set -euo pipefail
           node scripts/publish-wordpress-learning-center-pages.mjs | tee "$RUNNER_TEMP/learning-pages.json"
           echo "outcome=success" >> "$GITHUB_OUTPUT"
-
-      - name: Verify canonical Learn root ownership
-        id: navigation
-        shell: bash
-        run: |
-          set -euo pipefail
-          node scripts/update-wordpress-learn-learning-center.mjs | tee "$RUNNER_TEMP/learn-root-guard.json"
-          echo "outcome=read-only-success" >> "$GITHUB_OUTPUT"
 
       - name: Verify live learning centers and Learn navigation
         id: live

@@ -135,6 +135,31 @@ const bridgeTest=spawnSync('php',['scripts/test-learning-runtime-bridge.php'],{i
 assert.equal(bridgeTest.status,0,bridgeTest.error?.message||bridgeTest.stderr||bridgeTest.stdout);
 console.log(bridgeTest.stdout.trim());
 
+// Exercise V4 transport and ensure root ownership is checked before mutations.
+const learningWorkflow=fs.readFileSync('.github/workflows/deploy-thc-learning-centers.yml','utf8');
+const rootGate=learningWorkflow.indexOf('name: Verify canonical Learn root ownership');
+assert.ok(rootGate>=0&&rootGate<learningWorkflow.indexOf('name: Deploy or verify WordPress learning search runtime'));
+assert.ok(rootGate<learningWorkflow.indexOf('name: Create or update WordPress learning-center pages'));
+const v4Source=fs.readFileSync('scripts/improve-wordpress-learning-v4.mjs','utf8');
+const v4Transport=v4Source.slice(v4Source.indexOf('async function request('),v4Source.indexOf('function raw('));
+async function v4Fixture(statuses,method='GET'){
+ let calls=0;
+ const context={siteUrl:'https://example.invalid',headers:{},sleep:async()=>{},AbortSignal:{timeout:ms=>ms},fetch:async(url,options)=>{
+   calls++;assert.equal(options.redirect,'error');assert.equal(options.signal,30000);
+   const status=statuses.shift();return {ok:status===200,status,text:async()=>'{}'};
+ }};
+ runInNewContext(v4Transport,context);
+ let error=null;try{await context.request('/fixture',{method});}catch(e){error=e;}
+ return {calls,error};
+}
+assert.equal((await v4Fixture([503,200],'POST')).calls,1);
+assert.equal((await v4Fixture([403,200])).calls,1);
+assert.equal((await v4Fixture([503,200])).calls,2);
+assert.equal((await v4Fixture([503,503,503,200])).calls,3);
+const followup=fs.readFileSync('scripts/prepare-learning-owner-aware-followup-publishers.mjs','utf8');
+assert.ok(followup.includes("page.content.raw !== content")&&followup.includes("storedPage.content.raw !== content"));
+console.log('Learn root preflight, V4 mutation protection and exact stored-content verification passed.');
+
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
