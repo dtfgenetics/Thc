@@ -12,6 +12,8 @@ on:
       - scripts/lib/sitewide-visual-repair-v2.mjs
       - scripts/apply-sitewide-header.mjs
       - scripts/rebuild-wordpress-shared-shell-v3.mjs
+      - scripts/lib/wordpress-shared-shell-reconcile.mjs
+      - scripts/test-wordpress-shared-shell-reconcile.mjs
       - scripts/verify-sitewide-header-v6-live.mjs
       - scripts/verify-responsive-layout-live.mjs
       - scripts/verify-content-density-v1.mjs
@@ -27,6 +29,8 @@ on:
       - scripts/lib/sitewide-visual-repair-v2.mjs
       - scripts/apply-sitewide-header.mjs
       - scripts/rebuild-wordpress-shared-shell-v3.mjs
+      - scripts/lib/wordpress-shared-shell-reconcile.mjs
+      - scripts/test-wordpress-shared-shell-reconcile.mjs
       - scripts/verify-sitewide-header-v6-live.mjs
       - scripts/verify-responsive-layout-live.mjs
       - scripts/verify-content-density-v1.mjs
@@ -67,6 +71,7 @@ jobs:
           node --check scripts/lib/sitewide-visual-repair-v2.mjs
           node --check scripts/apply-sitewide-header.mjs
           node --check scripts/rebuild-wordpress-shared-shell-v3.mjs
+          node scripts/test-wordpress-shared-shell-reconcile.mjs
           node --check scripts/verify-sitewide-header-v6-live.mjs
           node --check scripts/verify-responsive-layout-live.mjs
           node --check scripts/verify-content-density-v1.mjs
@@ -209,7 +214,7 @@ jobs:
             if(visibleLower.includes(phrase.toLowerCase())) throw new Error(`Retired helper copy remains visibly rendered on ${route}: ${phrase}`);
           }
           if(route==='/gallery/'){
-            if(!visibleHtml.includes('Approved visuals only.')) throw new Error('Current Gallery ownership marker missing');
+            if(!/data-dtf-gallery-visual-v3=["']true["']/i.test(visibleHtml)||!/data-dtf-gallery-media-policy=["']approved-only["']/i.test(visibleHtml)) throw new Error('Current Gallery ownership or approved-only marker missing');
             for(const retired of ['Cannabis plant anatomy educational infographic','Nutrient uptake and root-zone chemistry infographic','Beneficial insects and biological controls infographic','Deficiency versus toxicity cannabis diagnostic infographic','Cannabis plant life cycle infographic']){
               if(visibleLower.includes(retired.toLowerCase())) throw new Error(`Retired Gallery visual remains visibly rendered: ${retired}`);
             }

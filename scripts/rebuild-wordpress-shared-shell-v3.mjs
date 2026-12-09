@@ -13,6 +13,8 @@ import {
 } from './lib/sitewide-footer-template-v6.mjs';
 import {
   assertCanonicalHeaderAssets,
+  assertPublicHeaderNavigation,
+  PUBLIC_HEADER_NAV,
   replaceShell,
 } from './lib/wordpress-shared-shell-reconcile.mjs';
 
@@ -33,14 +35,15 @@ const rendered=v=>typeof v==='string'?v:(v?.raw||v?.rendered||'');
 
 async function request(path,options={}){
   let lastError;
-  for(let attempt=1;attempt<=5;attempt++){
+  const maxAttempts=String(options.method||'GET').toUpperCase()==='GET'?5:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt++){
     try{
       const response=await fetch(`${siteUrl}${path}`,{...options,headers:{...headers,...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})},redirect:'follow',signal:AbortSignal.timeout(60_000)});
       const text=await response.text();let body=text;try{body=text?JSON.parse(text):null}catch{}
-      if((response.status>=500||response.status===429)&&attempt<5){await new Promise(r=>setTimeout(r,attempt*1400));continue}
+      if((response.status>=500||response.status===429)&&attempt<maxAttempts){await new Promise(r=>setTimeout(r,attempt*1400));continue}
       if(!response.ok) throw new Error(`${options.method||'GET'} ${path} failed (${response.status}): ${typeof body==='string'?body.slice(0,600):JSON.stringify(body).slice(0,600)}`);
       return body;
-    }catch(error){lastError=error;if(attempt<5) await new Promise(r=>setTimeout(r,attempt*1400));}
+    }catch(error){lastError=error;if(attempt<maxAttempts) await new Promise(r=>setTimeout(r,attempt*1400));}
   }
   throw lastError;
 }
@@ -64,9 +67,11 @@ const responsiveLayoutStyle=`<style id="dtf-responsive-layout-v1">${responsiveLa
 const uxPolishStyle=`<style id="dtf-sitewide-ux-polish-v1">${uxPolishCss}</style>`;
 
 const header=getWordPressSitewideHeaderBlock(`${responsiveLayoutStyle}${uxPolishStyle}${SITEWIDE_FOOTER_STYLE_TAG}`);
-for(const token of [SITEWIDE_HEADER_MARKER,'overflow-x:auto','canonical-five-v1','>Seeds</a>','>Learn</a>','>Tools</a>','>Games</a>','>Shop</a>']){
+for(const token of [SITEWIDE_HEADER_MARKER,'overflow-x:auto','canonical-five-v1']){
   if(!header.includes(token)) throw new Error(`Generated shared header is missing required compatibility token: ${token}`);
 }
+assertPublicHeaderNavigation(header);
+assertCanonicalHeaderAssets(header);
 const footer=getWordPressSitewideFooterBlock({brandImageUrl:brand.source_url});
 
 const parts=await request('/wp-json/wp/v2/template-parts?context=edit&per_page=100');
@@ -77,12 +82,15 @@ for(const part of targets){
   const original=rendered(part.content);
   await writeFile(join(backupDir,`template-part-${String(part.id).replaceAll('/','_')}-before.json`),`${JSON.stringify(part,null,2)}\n`);
   const next=replaceShell(original,part.slug==='header'?'header':'footer',part.slug==='header'?header:footer);
-  if(part.slug==='header') assertCanonicalHeaderAssets(next);
-  if(apply&&next!==original) await request(`/wp-json/wp/v2/template-parts/${encodeURIComponent(part.id)}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
-  results.push({id:part.id,slug:part.slug,changed:next!==original,preservedCommerceStyle:next.includes('dtf-commerce-archive-style')||!original.includes('dtf-commerce-archive-style')});
+  if(part.slug==='header') {assertCanonicalHeaderAssets(next);assertPublicHeaderNavigation(next);}
   if(original.includes('dtf-commerce-archive-style')&&!next.includes('dtf-commerce-archive-style')) throw new Error('Shared shell update would remove WooCommerce archive styling');
+  if(apply&&next!==original) {
+    const saved=await request(`/wp-json/wp/v2/template-parts/${encodeURIComponent(part.id)}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
+    if(part.slug==='header'){assertCanonicalHeaderAssets(rendered(saved.content));assertPublicHeaderNavigation(rendered(saved.content));}
+  }
+  results.push({id:part.id,slug:part.slug,changed:next!==original,preservedCommerceStyle:next.includes('dtf-commerce-archive-style')||!original.includes('dtf-commerce-archive-style')});
 }
-const report={generatedAt:new Date().toISOString(),siteUrl,apply,backupDir,headerVersion:SITEWIDE_HEADER_VERSION,footerVersion:'v6',responsiveLayout:'v1',sitewideUxPolish:'v1',reference:SITEWIDE_HEADER_REFERENCE,canonicalNav:['Home','Seeds','Learn','Courses','Tools','Games','Community','Shop'],targets:results};
+const report={generatedAt:new Date().toISOString(),siteUrl,apply,backupDir,headerVersion:SITEWIDE_HEADER_VERSION,footerVersion:'v6',responsiveLayout:'v1',sitewideUxPolish:'v1',reference:SITEWIDE_HEADER_REFERENCE,canonicalNav:PUBLIC_HEADER_NAV.map(([,label])=>label),targets:results};
 await writeFile(join(backupDir,'shared-shell-v6-report.json'),`${JSON.stringify(report,null,2)}\n`);
 await writeFile(join(backupRoot,'shared-shell-v6-backup-path.txt'),`${backupDir}\n`);
 console.log(JSON.stringify(report,null,2));
