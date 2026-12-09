@@ -20,7 +20,8 @@ const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 // layers so production polishers do not fight each other. The approved marker
 // is derived from each canonical page's H1 so ordinary copy changes cannot leave
 // a stale hard-coded production assertion behind.
-const targetSlugs=['community','gallery','about','contact'];
+// Gallery owns its own theme-title suppression in the dedicated Visual V3 publisher.
+const targetSlugs=['community','about','contact'];
 
 function textFromHtml(value){
   return String(value||'')
@@ -60,14 +61,16 @@ body.page .entry-header:has(> h1.entry-title:only-child){margin:0!important;padd
 
 async function request(path,options={}){
   let last;
-  for(let attempt=1;attempt<=6;attempt+=1){
+  const method=String(options.method||'GET').toUpperCase();
+  const maxAttempts=method==='GET'?6:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt+=1){
     try{
       const response=await fetch(`${siteUrl}${path}`,{...options,redirect:'follow',signal:AbortSignal.timeout(60000),headers:{Authorization:auth,Accept:'application/json','User-Agent':'DTFSeeds-Premium-Title-Normalizer/3.0',...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
       const text=await response.text();let body=null;try{body=text?JSON.parse(text):null;}catch{body=text;}
-      if((response.status>=500||response.status===429)&&attempt<6){await sleep(attempt*1800);continue;}
+      if((response.status>=500||response.status===429)&&attempt<maxAttempts){await sleep(attempt*1800);continue;}
       if(!response.ok) throw new Error(`${options.method||'GET'} ${path} failed (${response.status}): ${typeof body==='string'?body.slice(0,500):JSON.stringify(body).slice(0,500)}`);
       return body;
-    }catch(error){last=error;if(attempt<6){await sleep(attempt*1800);continue;}}
+    }catch(error){last=error;if(attempt<maxAttempts){await sleep(attempt*1800);continue;}}
   }
   throw last;
 }
@@ -95,6 +98,7 @@ for(const target of targets){
   if(!ownedLayout(before,target)) throw new Error(`${target.slug}: live page is missing a DTF-owned ${target.slug}-visual layout marker; refusing title normalization.`);
   const beforeH1=customH1(before);
   if(!beforeH1) throw new Error(`${target.slug}: no custom H1 found; refusing to hide the theme title.`);
+  if(beforeH1!==target.marker) throw new Error(`${target.slug}: live hero differs from canonical source; refusing stale content rewrite.`);
   const after=normalizeThemeTitle(before);
 
   await writeFile(join(backupDir,`page-${page.id}-${target.slug}-before.json`),`${JSON.stringify(page,null,2)}\n`);
