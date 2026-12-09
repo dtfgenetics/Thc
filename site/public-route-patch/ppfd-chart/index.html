@@ -42,28 +42,16 @@
 <a id="learnMode" href="#more" data-light-nav="more">More</a>
 </nav></div></section>
 <main class="shell" id="mainContent" tabindex="-1"><section class="print-summary" aria-hidden="true"><h2>THC Light Lab — Survey Report</h2><div class="print-grid" id="printSummaryGrid"></div></section>
-<div id="meter" class="lightlab-view" data-light-view="meter" aria-labelledby="meterViewTitle"><h2 id="meterViewTitle" class="lightlab-view-title" tabindex="-1">Meter</h2><div class="workspace" id="measureWorkspace">
+<div id="meter" class="lightlab-view" data-light-view="meter" aria-labelledby="meterViewTitle"><h2 id="meterViewTitle" class="lightlab-view-title" tabindex="-1">Meter</h2>
+<nav class="lightlab-source-links" aria-label="Reading sources">
+<a class="toolbtn primary" href="#ppfd">Enter PPFD</a>
+<a class="toolbtn" href="#externalMeterPanel">Connect meter</a>
+<a class="toolbtn" href="#phone-light-meter">Phone options</a>
+</nav>
+<div class="workspace" id="measureWorkspace">
 <section class="panel"><h2>Enter a PPFD reading</h2><p class="muted">Use a measured value from your meter or an explicitly labeled estimate.</p><div class="fields"><div class="field"><label for="ppfd">PPFD (µmol·m⁻²·s⁻¹)</label><input id="ppfd" type="number" min="0" max="3000" step="1" placeholder="Enter PPFD" inputmode="numeric"></div><div class="field"><label for="hours">Light hours</label><input id="hours" type="number" min="1" max="24" step="0.25" value="12" inputmode="decimal"></div><div class="field"><label for="method">Measurement method</label><select id="method"><option value="quantum">Quantum PAR meter</option><option value="epar">ePAR meter</option><option value="phone">Calibrated phone app</option><option value="map">Manufacturer PPFD map</option><option value="estimate" selected>Estimate / unknown</option></select></div></div><div class="result" id="readingOut" aria-live="polite"></div><button class="toolbtn primary lightlab-save" id="meterSaveReading" type="button">Save reading</button><p class="session-status" id="meterSaveStatus" role="status"></p><div class="gauge"><div class="track"><span class="pointer" id="pointer"></span></div><div class="labels"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000+</span></div></div><details class="lightlab-disclosure"><summary>Targets and plant stage</summary><div class="lightlab-disclosure-body"><div class="fields"><div class="field"><label for="stage">Plant stage</label><select id="stage"><option value="seedling">Seedling / young plant</option><option value="earlyveg">Early vegetative</option><option value="veg">Established vegetative</option><option value="transition">Transition</option><option value="flower" selected>Flowering</option><option value="finish">Late flower / finish</option></select></div><div class="field"><label for="targetMin">Your target low (optional)</label><input id="targetMin" type="number" min="0" max="3000" step="1" placeholder="e.g. 600" inputmode="numeric"></div><div class="field"><label for="targetMax">Your target high (optional)</label><input id="targetMax" type="number" min="0" max="3000" step="1" placeholder="e.g. 1000" inputmode="numeric"></div></div></div></details><div class="learnline"><strong>PPFD is intensity now. DLI is exposure over time.</strong><span id="methodNote">Select your actual measurement source; no sensor reading is assumed.</span></div></section>
 <section class="panel"><h2>Daily light exposure</h2><div class="clock" aria-label="Photoperiod visualization"><div class="clockfill" id="clockfill"></div></div><p class="muted"><span id="hoursLabel">12</span> hours light in a 24-hour day</p><div class="metrics lightlab-dli-primary"><div class="metric"><b id="dliValue">—</b><span>Calculated DLI · mol/m²/day</span></div></div><details class="lightlab-disclosure"><summary>DLI targets and light pattern</summary><div class="lightlab-disclosure-body"><div class="fields"><div class="field"><label for="targetDli">Target DLI (optional)</label><input id="targetDli" type="number" min="0" max="150" step=".1" placeholder="e.g. 30" inputmode="decimal"></div><div class="field"><label for="lightPattern">Light pattern</label><select id="lightPattern"><option value="constant">Stable electric-light output</option><option value="variable">Sunlight / variable output</option></select></div></div><div class="metrics"><div class="metric"><b id="requiredPpfd">—</b><span>PPFD for your target DLI</span></div><div class="metric"><b id="stageContext">—</b><span>Stage context</span></div><div class="metric"><b id="confidence">—</b><span>Measurement context</span></div></div></div></details><div class="learnline"><strong>Why it changes</strong><span id="dliCaution">At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes PPFD is stable while the lights are on; variable sunlight or dimming schedules require integrated measurements over time.</span></div></section></div><details class="lightlab-disclosure" id="phoneOptions"><summary>Use your phone · experimental</summary><div class="lightlab-disclosure-body"><section class="panel" id="phone-light-meter" aria-labelledby="phoneLightTitle">
-<h2 id="phoneLightTitle">Use your phone (experimental)</h2>
-<div class="learnline" style="margin-top:0"><strong>Camera mode · no app installation</strong> Check image brightness and near-white clipping. Automatic exposure and processing can change the result independently of light intensity. This mode does not measure lux or PPFD.</div>
-<div class="field"><label for="phoneCameraFacing">Camera</label><select id="phoneCameraFacing"><option value="environment">Rear camera (preferred)</option><option value="user">Front camera (preferred)</option></select></div>
-<div class="toolbar"><button class="toolbtn primary" type="button" id="startPhoneCamera">Start phone camera</button><button class="toolbtn" type="button" id="stopPhoneCamera" disabled>Stop camera</button></div>
-<video id="phoneCameraPreview" aria-label="Local camera preview" muted playsinline hidden style="width:100%;max-height:220px;object-fit:contain;margin-top:12px;border-radius:12px;background:#07170f"></video>
-<div class="metrics"><div class="metric"><b id="cameraBrightness">—</b><span>Image brightness (0–255)</span></div><div class="metric"><b id="cameraClipping">—</b><span>Near-white pixels</span></div></div>
-<p class="session-status" id="cameraQuality" role="status">Start camera to check frame quality.</p>
-<details id="cameraControls" style="margin-top:12px"><summary>Camera exposure controls (advanced)</summary>
-<p class="muted" id="cameraExposureStatus" role="status">Start the camera to check available controls.</p>
-<div class="toolbar"><button class="toolbtn" type="button" id="lockCameraExposure" disabled>Hold current exposure and ISO</button><button class="toolbtn" type="button" id="unlockCameraExposure" disabled>Return to automatic exposure</button></div>
-<p class="muted">A reported exposure lock is not a calibrated reading. White balance, tone mapping and sensor response may still vary.</p></details>
-<p class="session-status" id="phoneCameraStatus" role="status" aria-live="polite">Camera off. No images are saved or uploaded.</p>
-<details id="cameraPhotoDiagnostics" class="lightlab-disclosure"><summary>Inspect photo exposure metadata (optional)</summary><div class="lightlab-disclosure-body">
-<p class="muted">Choose an original JPEG photograph. ISO, shutter and aperture are read locally, not uploaded. These values are not a light measurement. HEIC and missing metadata are not supported here.</p>
-<div class="field"><label for="cameraPhotoFile">Original JPEG</label><input type="file" id="cameraPhotoFile" accept="image/jpeg,.jpg,.jpeg"></div>
-<p id="cameraPhotoMetadata" class="muted" role="status">No photo selected.</p>
-<button id="cameraPhotoClear" type="button" class="toolbtn">Clear photo metadata</button>
-</div></details>
-<h3 style="margin-top:20px">Lux / PPFD reference mode</h3>
+<h2 id="phoneLightTitle">Estimate PPFD from lux</h2><p class="session-status" id="phoneCapabilityStatus" role="status">Checking available browser measurement sources…</p>
 <p class="muted">Use a supported ambient-light sensor or enter lux from a separate meter. A phone camera image is not a calibrated light reading. Lux measures visible brightness; PPFD requires a reference measurement under the same spectrum and sensor setup.</p>
 <div class="fields">
 <div class="field full"><label for="phoneLightSource">Lux source</label><select id="phoneLightSource"><option value="manual">Manual lux reading</option><option value="sensor">Phone ambient-light sensor (if available)</option></select></div>
@@ -74,7 +62,7 @@
 </div>
 <div class="toolbar"><button class="toolbtn" type="button" id="startPhoneLux" disabled>Start phone sensor</button><button class="toolbtn" type="button" id="stopPhoneLux" disabled>Stop sensor</button><button class="toolbtn primary" type="button" id="applyPhoneLux" disabled>Use current PPFD estimate</button></div>
 <div class="metrics"><div class="metric"><b id="phoneLuxOut">—</b><span>lux</span></div><div class="metric"><b id="phoneFcOut">—</b><span>foot-candles</span></div><div class="metric"><b id="phonePpfdOut">—</b><span>estimated PPFD</span></div><div class="metric"><b id="phoneDliOut">—</b><span>estimated DLI (constant light)</span></div></div>
-<p class="session-status" id="phoneLightStatus" role="status" aria-live="polite">Enter lux and a paired reference to estimate PPFD.</p>
+<p class="session-status" id="phoneLightStatus" role="status" aria-live="polite">Enter lux and a paired reference to estimate PPFD.</p><p class="muted" id="phoneStabilityStatus">Phone sensor estimates require five fresh, stable readings. Manual lux remains available.</p>
 <details id="luxCalibrationWizard" class="lightlab-disclosure"><summary>Multipoint sensor calibration (optional)</summary><div class="lightlab-disclosure-body">
 <p class="muted">Requires a supported phone ambient sensor and a calibrated quantum reference meter. Keep the same phone, diffuser, spectrum and measurement plane. Camera-only phones cannot use this wizard.</p>
 <div class="fields" id="luxCalSetup">
@@ -91,9 +79,60 @@
 <p id="luxCalResult" class="muted">No experimental measurement.</p><div class="toolbar"><button id="luxCalSave" class="toolbtn" type="button" disabled>Save calibration evidence</button><button id="luxCalDelete" class="toolbtn" type="button">Delete saved evidence</button></div>
 <p id="luxCalArchiveStatus" class="muted">Saved evidence is not a live calibration after reload.</p>
 </div></details>
-<div class="learnline"><strong>Calibration is specific to your setup.</strong> Keep the same sensor orientation, diffuser (if used), fixture spectrum and geometry. One-point conversion assumes linear response and is not a verified accuracy range. Estimates beyond half to twice the reference lux cannot be transferred. Check against a quantum meter at multiple intensities; phone sensors may saturate. Ambient sensor support varies; this lux mode does not capture images. Camera mode above processes frames only on this device.</div>
+<div class="learnline"><strong>Calibration is specific to your setup.</strong> Keep the same sensor orientation, diffuser (if used), fixture spectrum and geometry. One-point conversion assumes linear response and is not a verified accuracy range. Estimates beyond half to twice the reference lux cannot be transferred. Check against a quantum meter at multiple intensities; phone sensors may saturate. Ambient sensor support varies.</div>
+<details id="phoneCameraDiagnostics" class="lightlab-disclosure"><summary>Camera diagnostics</summary><div class="lightlab-disclosure-body">
+<div class="learnline" style="margin-top:0"><strong>Image brightness and clipping</strong> Check image brightness and near-white clipping. Automatic exposure and processing can change the result independently of light intensity. A PPFD estimate requires the reference calibration below and verified manual camera controls.</div>
+<div class="field"><label for="phoneCameraFacing">Camera</label><select id="phoneCameraFacing"><option value="environment">Rear camera (preferred)</option><option value="user">Front camera (preferred)</option></select></div>
+<div class="toolbar"><button class="toolbtn primary" type="button" id="startPhoneCamera">Start phone camera</button><button class="toolbtn" type="button" id="stopPhoneCamera" disabled>Stop camera</button></div>
+<div id="phoneCameraDeviceOptions" hidden><div class="field"><label for="phoneCameraDevice">Specific camera (optional)</label><select id="phoneCameraDevice"><option value="">Automatic camera preference</option></select></div><p class="muted">Camera names are provided by the browser after permission. A named camera is not a calibrated sensor.</p></div>
+<video id="phoneCameraPreview" aria-label="Local camera preview" muted playsinline hidden style="width:100%;max-height:220px;object-fit:contain;margin-top:12px;border-radius:12px;background:#07170f"></video>
+<div class="metrics"><div class="metric"><b id="cameraBrightness">—</b><span>Image brightness (0–255)</span></div><div class="metric"><b id="cameraClipping">—</b><span>Near-white pixels</span></div></div>
+<p class="session-status" id="cameraQuality" role="status">Start camera to check frame quality.</p>
+<details id="cameraControls" style="margin-top:12px"><summary>Camera exposure controls (advanced)</summary>
+<p class="muted" id="cameraExposureStatus" role="status">Start the camera to check available controls.</p>
+<div class="toolbar"><button class="toolbtn" type="button" id="lockCameraExposure" disabled>Hold current exposure and ISO</button><button class="toolbtn" type="button" id="unlockCameraExposure" disabled>Return to automatic exposure</button></div>
+<p class="muted">A reported exposure lock is not a calibrated reading. White balance, tone mapping and sensor response may still vary.</p></details>
+<p class="session-status" id="phoneCameraStatus" role="status" aria-live="polite">Camera off. No images are saved or uploaded.</p>
+<section class="panel" aria-labelledby="cameraReferenceTitle">
+<h3 id="cameraReferenceTitle">Measure with a reference-calibrated camera · experimental</h3>
+<p class="muted">Requires this browser to report fixed exposure, ISO and white balance. Use a fixed diffuser, unchanged light spectrum and geometry, and a calibrated PAR reference meter. Fit at least three intensities, then collect five new validation readings spanning the fitted range. Keep the same settings throughout. Calibration lasts only until camera settings or setup change, the camera stops, or this page closes.</p>
+<div class="fields">
+<div class="field"><label for="cameraCalDiffuser">Diffuser identity</label><input id="cameraCalDiffuser" maxlength="160" placeholder="Exact diffuser and attachment"></div>
+<div class="field"><label for="cameraCalSpectrum">Light source / spectrum</label><input id="cameraCalSpectrum" maxlength="160" placeholder="Fixture and spectrum setting"></div>
+<div class="field"><label for="cameraCalGeometry">Measurement geometry</label><input id="cameraCalGeometry" maxlength="160" placeholder="Sensor plane and orientation"></div>
+<div class="field"><label for="cameraCalInstrument">Reference meter and calibration record</label><input id="cameraCalInstrument" maxlength="160"></div>
+<div class="field"><label for="cameraCalReference">Reference PPFD (400–700 nm)</label><input id="cameraCalReference" type="number" min="0.01" max="3000" step="any" inputmode="decimal"></div>
+</div>
+<label><input id="cameraCalConfirm" type="checkbox"> I confirm the diffuser, spectrum and geometry are unchanged for this capture.</label>
+<div class="toolbar">
+<button id="cameraCalBegin" class="toolbtn" type="button" disabled>Fix camera settings and begin</button>
+<button id="cameraCalCapture" class="toolbtn" type="button" disabled>Capture paired reference</button>
+<button id="cameraCalHoldout" class="toolbtn" type="button" disabled>Begin independent validation</button>
+<button id="cameraCalValidate" class="toolbtn" type="button" disabled>Check validation</button>
+<button id="cameraCalUse" class="toolbtn primary" type="button" disabled>Use camera PPFD estimate</button>
+<button id="cameraCalReset" class="toolbtn" type="button">Reset camera calibration</button>
+</div>
+<p id="cameraCalProgress" class="muted">Fit 0 / 3 · Validation 0 / 5</p>
+<p id="cameraCalStatus" role="status">Start the camera to check measurement support.</p>
+<div id="cameraCalResult" class="result" role="status">No camera PPFD estimate.</div>
+</section>
+<details id="cameraPhotoDiagnostics" class="lightlab-disclosure"><summary>Inspect photo exposure metadata (optional)</summary><div class="lightlab-disclosure-body">
+<p class="muted">Choose an original JPEG photograph. ISO, shutter and aperture are read locally, not uploaded. These values are not a light measurement. HEIC and missing metadata are not supported here.</p>
+<div class="field"><label for="cameraPhotoFile">Original JPEG</label><input type="file" id="cameraPhotoFile" accept="image/jpeg,.jpg,.jpeg"></div>
+<p id="cameraPhotoMetadata" class="muted" role="status">No photo selected.</p>
+<button id="cameraPhotoClear" type="button" class="toolbtn">Clear photo metadata</button>
+</div></details>
+</div></details>
 </section></div></details><details class="lightlab-disclosure" id="scheduleOptions"><summary>Variable-light DLI schedule</summary><div class="lightlab-disclosure-body"><section class="panel"><h2>Variable-light DLI schedule</h2><p class="muted">Use this when PPFD changes during the light period. Add each stable time block; the tool integrates photon exposure across the schedule instead of pretending one reading represents the whole day.</p><div id="scheduleRows" class="schedule" aria-live="polite"></div><div class="toolbar"><button class="toolbtn" id="addScheduleRow" type="button">Add time block</button><button class="toolbtn" id="loadScheduleExample" type="button">Load ramp example</button><button class="toolbtn" id="clearSchedule" type="button">Clear schedule</button></div><div class="schedule-summary"><strong id="scheduleDli">0.0 mol·m⁻²·day⁻¹</strong><div id="scheduleHours" class="muted">0.0 scheduled hours</div><div id="scheduleNote" class="muted">DLI = Σ(PPFD × hours × 0.0036) for each block.</div></div><div class="learnline"><strong>Use blocks only when output is reasonably stable inside each block.</strong><span>For sunlight, cloud-driven changes, or frequent dimming, use a logger that records PPFD repeatedly and integrate the time series.</span></div></section></div></details></div>
-<div id="map" class="lightlab-view" data-light-view="map" aria-labelledby="mapViewTitle"><h2 id="mapViewTitle" class="lightlab-view-title" tabindex="-1">Map</h2><section class="section" id="mapper"><div class="sectionhead"><div><p class="eyebrow">Canopy mapper</p><h2>One center reading is not a canopy.</h2></div><p>Enter a grid of readings to expose hotspots, weak corners and uneven coverage. The map keeps every numeric value visible so color is never the only information.</p></div><div class="mapper"><section class="panel"><h2>Map setup</h2><div class="fields"><div class="field"><label for="rows">Rows</label><select id="rows"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label for="cols">Columns</label><select id="cols"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label id="widthLabel" for="width">Grow width (ft)</label><input id="width" type="number" min="1" max="20" step=".5" value="4"></div><div class="field"><label id="depthLabel" for="depth">Grow depth (ft)</label><input id="depth" type="number" min="1" max="20" step=".5" value="4"></div></div><p class="muted">Measure at the same canopy plane. Keep fixture height, power and room conditions consistent while mapping.</p><div class="toolbar"><button id="sampleMap" class="toolbtn" type="button">Load teaching example</button><button id="fillReading" class="toolbtn" type="button">Fill grid with current PPFD</button><button id="clearMap" class="toolbtn" type="button">Clear map</button></div></section><section class="panel gridwrap" tabindex="0" aria-describedby="gridScrollHint"><h2>PPFD heatmap</h2><p id="gridScrollHint" class="visually-hidden">On small screens, this measurement grid can be scrolled horizontally.</p><div id="ppfdGrid" class="ppfdgrid" aria-label="PPFD canopy measurement grid"></div><div class="legend" aria-label="Heatmap color legend"><div class="legendbar"></div><div class="legendlabels"><span>&lt;300</span><span>300–699</span><span>700–1099</span><span>1100+</span></div></div><p class="muted">Delta view: green = ≥25 PPFD higher than baseline, red = ≥25 lower, gold = within ±24, gray = missing paired reading.</p><div class="mapmeta"><span id="mapProgress">0 of 16 points mapped</span><span>Colors are visual aids; numeric readings remain authoritative.</span></div></section></div><div class="metrics" style="margin-top:16px"><div class="metric"><b id="avg">—</b><span>Average PPFD</span></div><div class="metric"><b id="median">—</b><span>Median PPFD</span></div><div class="metric"><b id="minv">—</b><span>Minimum</span></div><div class="metric"><b id="maxv">—</b><span>Maximum</span></div><div class="metric"><b id="uniformity">—</b><span>Min ÷ average (legacy)</span></div><div class="metric"><b id="cv">—</b><span>Coefficient of variation</span></div><div class="metric"><b id="within10">—</b><span>Within ±10% of average</span></div><div class="metric"><b id="within20">—</b><span>Within ±20% of average</span></div><div class="metric"><b id="edgeCenter">—</b><span>Perimeter ÷ center average</span></div><div class="metric"><b id="pointSpacing">—</b><span>Approx. point spacing</span></div><div class="metric"><b id="inRange">—</b><span>Inside your target range</span></div><div class="metric"><b id="dliRange">—</b><span>DLI range across map</span></div><div class="metric"><b id="spread">—</b><span>Max ÷ min spread</span></div><div class="metric"><b id="completed">—</b><span>Points mapped</span></div></div><div class="learnline"><strong>Repeatable mapping protocol</strong><span>Warm the fixture, lock dimming and mounting height, measure on one canopy plane with the sensor level and unobstructed, include edges/corners, and repeat the same grid after any lighting change.</span></div><div class="evidence-note"><strong>How to read uniformity</strong><p>Min ÷ average is kept because growers and fixture maps commonly use it, but it can be distorted by one unusually low point. Also review coefficient of variation, the share of readings within ±10% and ±20% of the average, and perimeter-vs-center exposure.</p></div></section>
+<div id="map" class="lightlab-view" data-light-view="map" aria-labelledby="mapViewTitle"><h2 id="mapViewTitle" class="lightlab-view-title" tabindex="-1">Map</h2><section class="section" id="mapper"><div class="sectionhead"><div><p class="eyebrow">Canopy mapper</p><h2>One center reading is not a canopy.</h2></div><p>Enter a grid of readings to expose hotspots, weak corners and uneven coverage. The map keeps every numeric value visible so color is never the only information.</p></div><div class="mapper"><section class="panel"><h2>Map setup</h2><div class="fields"><div class="field"><label for="rows">Rows</label><select id="rows"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label for="cols">Columns</label><select id="cols"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label id="widthLabel" for="width">Grow width (ft)</label><input id="width" type="number" min="1" max="20" step=".5" value="4"></div><div class="field"><label id="depthLabel" for="depth">Grow depth (ft)</label><input id="depth" type="number" min="1" max="20" step=".5" value="4"></div></div><p class="muted">Measure at the same canopy plane. Keep fixture height, power and room conditions consistent while mapping.</p><div class="toolbar"><button id="sampleMap" class="toolbtn" type="button">Load teaching example</button><button id="fillReading" class="toolbtn" type="button">Fill grid with current PPFD</button><button id="clearMap" class="toolbtn" type="button">Clear map</button></div>
+<details class="lightlab-disclosure" id="guidedMapOptions"><summary>Guided point-by-point survey</summary><div class="lightlab-disclosure-body">
+<p class="muted">Start with an empty map. Move to each indicated location and enter a fresh PPFD reading from the same instrument or experimental estimate method. No automatic phone readings are assumed.</p>
+<div class="fields"><div class="field"><label for="guidedMapSource">Reading source (400–700 nm)</label><select id="guidedMapSource"><option value="quantum">Quantum meter</option><option value="estimate">Experimental PPFD estimate</option></select></div><div class="field"><label for="guidedMapInstrument">Instrument / estimate setup</label><input id="guidedMapInstrument" maxlength="100"></div></div>
+<div class="toolbar"><button id="guidedMapBegin" type="button" class="toolbtn primary">Start guided survey</button><button id="guidedMapStop" type="button" class="toolbtn" disabled>End guidance</button></div>
+<p id="guidedMapPosition" class="session-status" role="status" aria-live="polite">Choose a grid and start a survey.</p>
+<div class="fields"><div class="field"><label for="guidedMapReading">New point PPFD</label><input id="guidedMapReading" type="number" min="0" max="3000" step="any" inputmode="decimal" disabled></div><div class="field full"><label><input id="guidedMapConfirm" type="checkbox" disabled> Fresh reading at this point, same setup and source</label></div></div>
+<div class="toolbar"><button id="guidedMapCapture" type="button" class="toolbtn primary" disabled>Record point &amp; advance</button><button id="guidedMapUndo" type="button" class="toolbtn" disabled>Undo last point</button></div>
+<p id="guidedMapStatus" class="muted" role="status">Measurements are entered explicitly; unmeasured cells stay blank.</p></div></details></section><section class="panel gridwrap" tabindex="0" aria-describedby="gridScrollHint"><h2>PPFD heatmap</h2><p id="gridScrollHint" class="visually-hidden">On small screens, this measurement grid can be scrolled horizontally.</p><div id="ppfdGrid" class="ppfdgrid" aria-label="PPFD canopy measurement grid"></div><div class="legend" aria-label="Heatmap color legend"><div class="legendbar"></div><div class="legendlabels"><span>&lt;300</span><span>300–699</span><span>700–1099</span><span>1100+</span></div></div><p class="muted">Delta view: green = ≥25 PPFD higher than baseline, red = ≥25 lower, gold = within ±24, gray = missing paired reading.</p><div class="mapmeta"><span id="mapProgress">0 of 16 points mapped</span><span>Colors are visual aids; numeric readings remain authoritative.</span></div></section></div><div class="metrics" style="margin-top:16px"><div class="metric"><b id="avg">—</b><span>Average PPFD</span></div><div class="metric"><b id="median">—</b><span>Median PPFD</span></div><div class="metric"><b id="minv">—</b><span>Minimum</span></div><div class="metric"><b id="maxv">—</b><span>Maximum</span></div><div class="metric"><b id="uniformity">—</b><span>Min ÷ average (legacy)</span></div><div class="metric"><b id="cv">—</b><span>Coefficient of variation</span></div><div class="metric"><b id="within10">—</b><span>Within ±10% of average</span></div><div class="metric"><b id="within20">—</b><span>Within ±20% of average</span></div><div class="metric"><b id="edgeCenter">—</b><span>Perimeter ÷ center average</span></div><div class="metric"><b id="pointSpacing">—</b><span>Approx. point spacing</span></div><div class="metric"><b id="inRange">—</b><span>Inside your target range</span></div><div class="metric"><b id="dliRange">—</b><span>DLI range across map</span></div><div class="metric"><b id="spread">—</b><span>Max ÷ min spread</span></div><div class="metric"><b id="completed">—</b><span>Points mapped</span></div></div><div class="learnline"><strong>Repeatable mapping protocol</strong><span>Warm the fixture, lock dimming and mounting height, measure on one canopy plane with the sensor level and unobstructed, include edges/corners, and repeat the same grid after any lighting change.</span></div><div class="evidence-note"><strong>How to read uniformity</strong><p>Min ÷ average is kept because growers and fixture maps commonly use it, but it can be distorted by one unusually low point. Also review coefficient of variation, the share of readings within ±10% and ±20% of the average, and perimeter-vs-center exposure.</p></div></section>
 
 <details class="lightlab-disclosure" id="surveyOptions"><summary>Survey details, save and compare</summary><div class="lightlab-disclosure-body"><section class="section" id="survey"><div class="sectionhead"><div><p class="eyebrow">Survey record</p><h2>Preserve the conditions behind the map.</h2></div><p>A PPFD map is only comparable when fixture, sensor, height, power and canopy-plane context are recorded with it.</p></div><section class="panel"><div class="fields"><div class="field"><label for="sessionName">Survey name</label><input id="sessionName" type="text" maxlength="80" placeholder="Flower room — week 3"></div><div class="field"><label for="measurementDate">Measurement date</label><input id="measurementDate" type="date"></div><div class="field"><label for="unitSystem">Measurement units</label><select id="unitSystem"><option value="imperial" selected>Imperial (ft / in)</option><option value="metric">Metric (m / cm)</option></select></div><div class="field"><label for="fixtureModel">Fixture model</label><input id="fixtureModel" type="text" maxlength="100" placeholder="Manufacturer / model"></div><div class="field"><label for="fixtureCount">Fixture count</label><input id="fixtureCount" type="number" min="1" max="100" step="1" value="1"></div><div class="field"><label id="mountHeightLabel" for="mountHeight">Fixture-to-canopy height (in)</label><input id="mountHeight" type="number" min="0" max="120" step=".25" placeholder="e.g. 18"></div><div class="field"><label for="dimmer">Dimmer / output (%)</label><input id="dimmer" type="number" min="0" max="100" step="1" placeholder="e.g. 80"></div><div class="field"><label for="sensorModel">Sensor / app</label><input id="sensorModel" type="text" maxlength="100" placeholder="Meter, sensor, phone/app"></div><div class="field"><label for="sensorCheckDate">Sensor calibration / check date</label><input id="sensorCheckDate" type="date"></div><div class="field"><label for="savedSessions">Saved surveys</label><select id="savedSessions"><option value="">No saved survey selected</option></select></div><div class="field full"><label for="surveyNotes">Notes</label><textarea id="surveyNotes" class="notes" maxlength="800" placeholder="Canopy height, fixture arrangement, recent changes, measurement caveats..."></textarea></div></div><div class="toolbar"><button class="toolbtn primary" id="saveSession" type="button">Save survey</button><button class="toolbtn" id="loadSession" type="button">Load selected</button><button class="toolbtn" id="deleteSession" type="button">Delete selected</button><button class="toolbtn" id="exportCsv" type="button">Export map CSV</button><button class="toolbtn" id="importCsv" type="button">Import map CSV</button><button class="toolbtn" id="exportJson" type="button">Export full survey</button><button class="toolbtn" id="importJson" type="button">Import full survey</button><button class="toolbtn" id="copySummary" type="button">Copy summary</button><button class="toolbtn" id="printReport" type="button">Print / Save report</button><button class="toolbtn" id="saveLightGrowLens" type="button">Save current to GrowLens</button><button class="toolbtn" id="backupLightWorkspace" type="button">Backup workspace</button><button class="toolbtn" id="restoreLightWorkspace" type="button">Restore workspace</button><input id="csvFile" type="file" accept=".csv,text/csv" hidden><input id="jsonFile" type="file" accept=".json,application/json" hidden><input id="lightWorkspaceJson" type="file" accept=".json,application/json" hidden></div><div class="session-status" id="sessionStatus" aria-live="polite">Survey data stays in this browser unless you export it.</div><div class="evidence-note"><strong>Repeatability record</strong><p>For comparisons, keep fixture model/count, dimmer setting, fixture-to-canopy height, sensor mode, sensor identity, canopy plane, and measurement geometry consistent. Record the most recent calibration or verification date when known.</p></div><div class="comparison"><label for="compareSession"><b>Compare with a saved survey</b></label><select id="compareSession" style="margin-top:8px;width:100%;min-height:44px;padding:8px;border:1px solid #bfcfc3;border-radius:10px"><option value="">Choose a baseline survey</option></select><div id="comparisonOut" class="muted" style="margin-top:8px">Save at least two surveys to compare average PPFD, uniformity and variability.</div><div class="comparison-tools"><button class="toolbtn" id="showCurrentMap" type="button" aria-pressed="true">Current map</button><button class="toolbtn" id="showDeltaMap" type="button" aria-pressed="false">Delta vs baseline</button></div><div id="comparisonWarning" class="comparison-warning hidden" role="status"></div></div></section></section>
 
@@ -180,25 +219,51 @@ function estimatePhoneLight(lux,referenceLux,referencePpfd,hours){
   return {ppfd:value,withinRange:ratio>=0.5&&ratio<=2,dli:h!==null&&h>=1&&h<=24?calculateStableLight({ppfd:value,hours:h}).dli:null};
 }
 const phoneSource=$('phoneLightSource'),phoneLux=$('phoneLux'),phoneReferenceLux=$('phoneReferenceLux'),phoneReferencePpfd=$('phoneReferencePpfd'),phoneContext=$('phoneReferenceContext'),phoneStatus=$('phoneLightStatus');
-let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneError='';
+let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneError='',phoneSamples=[];
+const PHONE_WINDOW_COUNT=5,PHONE_MAX_GAP=1500,PHONE_MIN_SPAN=1000;
+function phoneSampleWindow(lux,at){
+ if(!Number.isFinite(lux)||lux<=0||lux>200000||!Number.isFinite(at)){phoneSamples=[];return;}
+ const last=phoneSamples.at(-1);
+ if(last&&at<=last.at){phoneSamples=[];return;}
+ if(last&&at-last.at>PHONE_MAX_GAP)phoneSamples=[];
+ phoneSamples.push({lux,at});if(phoneSamples.length>PHONE_WINDOW_COUNT)phoneSamples.shift();
+}
+function phoneStableWindow(now){
+ const samples=phoneSamples;
+ if(samples.length!==PHONE_WINDOW_COUNT||now<samples.at(-1).at||now-samples.at(-1).at>PHONE_MAX_GAP||samples.at(-1).at-samples[0].at<PHONE_MIN_SPAN)return null;
+ const mean=samples.reduce((s,x)=>s+x.lux/PHONE_WINDOW_COUNT,0);
+ const cv=Math.sqrt(samples.reduce((s,x)=>s+(x.lux-mean)**2,0)/(PHONE_WINDOW_COUNT-1))/mean;
+ return Number.isFinite(cv)&&cv<=.03?{lux:mean,cv}:null;
+}
+function transferablePhoneLux(){return phoneSource.value==='sensor'?(currentPhoneLux()===null?null:phoneStableWindow(performance.now())?.lux??null):currentPhoneLux();}
 function phoneNumber(el){const raw=el.value.trim();return raw===''?null:Number.isFinite(Number(raw))?Number(raw):null}
 function currentPhoneLux(){if(phoneSource.value==='sensor'&&(!phoneSensor||phoneReadingAt===null||performance.now()-phoneReadingAt>5000))return null;const l=phoneNumber(phoneLux);return l!==null&&l>=0?l:null}
+function phoneCapabilityMessage(){
+ if(!window.isSecureContext)return 'Manual lux available. Open the HTTPS site to use supported phone sensors.';
+ if(typeof window.AmbientLightSensor!=='function')return 'Manual lux recommended: this browser does not expose the ambient-light sensor. Camera diagnostics are not a light measurement.';
+ if(phoneSensor)return 'Phone ambient sensor started; access and stability depend on incoming readings. Manual lux is also available.';
+ return 'Ambient-light API detected; permission and hardware support are not yet verified. Start the sensor or enter measured lux manually.';
+}
 function renderPhoneLight(){
- const l=currentPhoneLux(),estimate=estimatePhoneLight(l,phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const capability=phoneCapabilityMessage();
+ if($('phoneCapabilityStatus').textContent!==capability)$('phoneCapabilityStatus').textContent=capability;
+ const l=currentPhoneLux(),stable=phoneSource.value==='sensor'?phoneStableWindow(performance.now()):null,transferLux=transferablePhoneLux(),estimate=estimatePhoneLight(transferLux,phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const stability=phoneSource.value!=='sensor'?'Manual lux: no phone-sensor stability check.':stable&&l!==null?'Stable window · mean '+stable.lux.toLocaleString(undefined,{maximumFractionDigits:1})+' lux · '+(stable.cv*100).toFixed(1)+'% CV.':l===null?'Waiting for fresh sensor readings.':phoneSamples.length<PHONE_WINDOW_COUNT?'Collecting fresh readings: '+phoneSamples.length+' / '+PHONE_WINDOW_COUNT+'. Hold still.':'Waiting for a fresh, stable five-reading window. Hold the phone still or use manual lux.';
+ if($('phoneStabilityStatus').textContent!==stability)$('phoneStabilityStatus').textContent=stability;
  $('phoneLuxOut').textContent=l===null?'—':l.toLocaleString(undefined,{maximumFractionDigits:1});
  $('phoneFcOut').textContent=l===null?'—':(l/10.76391041671).toLocaleString(undefined,{maximumFractionDigits:1});
  $('phonePpfdOut').textContent=estimate&&estimate.withinRange?Math.round(estimate.ppfd)+' est.':'—';
  $('phoneDliOut').textContent=estimate&&estimate.withinRange&&estimate.dli!==null?estimate.dli.toFixed(1):'—';
  const usable=!!estimate&&estimate.withinRange&&!!phoneContext.value.trim();
  $('applyPhoneLux').disabled=!usable;
- const message=phoneError||(phoneSource.value==='sensor'&&l===null?'No fresh sensor reading. Start the sensor or switch to manual lux.':l===null?'Enter a valid measured lux value.':!estimate?'Enter a valid paired lux/PPFD reference. Estimates above the supported PPFD range are rejected.':!estimate.withinRange?'Reading is outside the transfer range. Measure another reference at this intensity.':!phoneContext.value.trim()?'Record the sensor and fixture setup before transferring.':'Experimental estimate only; verify against a quantum meter. Transfer explicitly to use this reading.');
+ const message=phoneError||(phoneSource.value==='sensor'&&l===null?'No fresh sensor reading. Start the sensor or switch to manual lux.':l===null?'Enter a valid measured lux value.':transferLux===null?'PPFD transfer unavailable until sensor readings stabilize.':!estimate?'Enter a valid paired lux/PPFD reference. Estimates above the supported PPFD range are rejected.':!estimate.withinRange?'Reading is outside the transfer range. Measure another reference at this intensity.':!phoneContext.value.trim()?'Record the sensor and fixture setup before transferring.':'Experimental estimate only; verify against a quantum meter. Transfer explicitly to use this reading.');
  if(phoneStatus.textContent!==message)phoneStatus.textContent=message;
 }
 function stopPhoneSensor(){
  const active=phoneSensor;phoneSensor=null;if(active){try{active.stop()}catch{}}
  if(typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('lightlab:lux-stop'));
- if(phoneTimer!==null){clearInterval(phoneTimer);phoneTimer=null}phoneReadingAt=null;
- if(phoneSource.value==='sensor')phoneLux.value='';
+ if(phoneTimer!==null){clearInterval(phoneTimer);phoneTimer=null}phoneReadingAt=null;phoneSamples=[];
+ if(phoneSource.value==='sensor'){phoneLux.value='';phoneReferenceLux.value='';phoneReferencePpfd.value='';phoneContext.value='';}
  $('startPhoneLux').disabled=phoneSource.value!=='sensor';$('stopPhoneLux').disabled=true;renderPhoneLight();
 }
 phoneSource.addEventListener('change',()=>{phoneError='';stopPhoneSensor();phoneLux.value='';phoneReferenceLux.value='';phoneReferencePpfd.value='';phoneContext.value='';phoneLux.readOnly=phoneSource.value==='sensor';renderPhoneLight()});
@@ -212,13 +277,14 @@ $('startPhoneLux').addEventListener('click',()=>{
   active.addEventListener('reading',()=>{if(phoneSensor!==active)return;
    const lux=active.illuminance;
    const valid=typeof lux==='number'&&Number.isFinite(lux)&&lux>=0;
-   phoneReadingAt=valid?performance.now():null;
+   const at=performance.now();phoneReadingAt=valid?at:null;
+   phoneSampleWindow(valid?lux:null,at);
    phoneLux.value=valid?String(lux):'';
    renderPhoneLight();
    if(valid&&typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('lightlab:lux-reading',{detail:{lux}}))});
   active.addEventListener('error',()=>{if(phoneSensor!==active)return;phoneError='Sensor access failed or was denied. Switch to manual lux.';stopPhoneSensor()});
   active.start();if(phoneSensor!==active)return;
-  $('startPhoneLux').disabled=true;$('stopPhoneLux').disabled=false;phoneTimer=setInterval(renderPhoneLight,1000);renderPhoneLight();
+  $('startPhoneLux').disabled=true;$('stopPhoneLux').disabled=false;phoneTimer=setInterval(renderPhoneLight,250);renderPhoneLight();
  }catch{phoneError='Ambient sensor is unavailable. Switch to manual lux.';stopPhoneSensor()}
 });
 $('stopPhoneLux').addEventListener('click',()=>{phoneError='';stopPhoneSensor()});
@@ -227,10 +293,10 @@ window.addEventListener('pagehide',()=>{if(phoneSensor)stopPhoneSensor()});
 $('phoneOptions').addEventListener('toggle',event=>{if(!event.target.open&&phoneSensor)stopPhoneSensor()});
 document.addEventListener('lightlab:viewchange',event=>{if(event.detail?.view!=='meter'&&phoneSensor)stopPhoneSensor()});
 $('applyPhoneLux').addEventListener('click',()=>{
- const estimate=estimatePhoneLight(currentPhoneLux(),phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const estimate=estimatePhoneLight(transferablePhoneLux(),phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
  if(!estimate||!estimate.withinRange||!phoneContext.value.trim()){renderPhoneLight();return}
  ppfd.value=String(Math.round(estimate.ppfd));method.value=phoneSource.value==='sensor'?'phone':'estimate';
- logMeasurementType.value='ppfd';logMeasurementType.dispatchEvent(new Event('change'));sensorModel.value=('Lux estimate: '+phoneContext.value.trim()).slice(0,100);
+ logMeasurementType.value='ppfd';logMeasurementType.dispatchEvent(new Event('change'));sensorModel.value=((phoneSource.value==='sensor'?'Stable-window lux estimate: ':'Manual lux estimate: ')+phoneContext.value.trim()).slice(0,100);
  ppfd.dispatchEvent(new Event('input'));phoneStatus.textContent='Estimated PPFD transferred. This is not an ePAR or direct quantum measurement.';
 });
 renderPhoneLight();
@@ -444,12 +510,51 @@ diary.addEventListener('click',()=>{
 });
 </script>
 <script type="module">
-import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/assets/thc-light-lab-optical-v1.mjs';
+import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSettingsKey,createCameraReferenceSession} from '/assets/thc-light-lab-optical-v1.mjs';
 (() => {
   const el=id=>document.getElementById(id);
   const start=el('startPhoneCamera'),stop=el('stopPhoneCamera'),video=el('phoneCameraPreview'),
     brightness=el('cameraBrightness'),clipping=el('cameraClipping'),status=el('phoneCameraStatus');
   const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;
+  /*
+   * Camera enumeration and exact device selection pattern adapted from:
+   * WebRTC samples, src/content/devices/input-output/js/main.js
+   * Upstream source blob c6fe5fc046287c69532bc5f2ec3633b56ef405b0.
+   * Copyright (c) 2015 The WebRTC project authors. All Rights Reserved.
+   * Modifications: video only, permission-first, generation guards, no stored device IDs.
+   *
+   * Copyright (c) 2014, The WebRTC project authors. All rights reserved.
+   * 
+   * Redistribution and use in source and binary forms, with or without
+   * modification, are permitted provided that the following conditions are
+   * met:
+   * 
+   *   * Redistributions of source code must retain the above copyright
+   *     notice, this list of conditions and the following disclaimer.
+   * 
+   *   * Redistributions in binary form must reproduce the above copyright
+   *     notice, this list of conditions and the following disclaimer in
+   *     the documentation and/or other materials provided with the
+   *     distribution.
+   * 
+   *   * Neither the name of Google nor the names of its contributors may
+   *     be used to endorse or promote products derived from this software
+   *     without specific prior written permission.
+   * 
+   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+   * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+   * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+   * A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+   * HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+   * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+   * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+   * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+   * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+   * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+   * 
+   */
+  const deviceOptions=el('phoneCameraDeviceOptions'),deviceChoice=el('phoneCameraDevice');
   const facing=el('phoneCameraFacing'),quality=el('cameraQuality'),photo=el('cameraPhotoFile'),metadata=el('cameraPhotoMetadata');
   let frames=[],photoGeneration=0;
   const qualityText=message=>{if(quality.textContent!==message)quality.textContent=message};
@@ -492,10 +597,84 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
     });
   }
   const track=()=>stream?.getVideoTracks()[0];
+  function clearCameraDevices(){
+    deviceChoice.replaceChildren(new Option('Automatic camera preference',''));
+    deviceOptions.hidden=true;
+  }
+  async function refreshCameraDevices(request){
+    const active=stream;
+    if(!active||typeof navigator.mediaDevices?.enumerateDevices!=='function')return;
+    try{
+      const devices=await navigator.mediaDevices.enumerateDevices();
+      if(request!==generation||stream!==active)return;
+      const cameras=devices.filter(d=>d.kind==='videoinput'&&typeof d.deviceId==='string'&&d.deviceId);
+      const unique=[...new Map(cameras.map(d=>[d.deviceId,d])).values()];
+      const current=track()?.getSettings?.().deviceId;
+      deviceChoice.replaceChildren(new Option('Automatic camera preference',''));
+      for(const [i,d] of unique.entries())deviceChoice.add(new Option(d.label||'Camera '+(i+1),d.deviceId));
+      deviceChoice.value=unique.some(d=>d.deviceId===current)?current:'';
+      deviceOptions.hidden=unique.length===0;
+    }catch{if(request===generation&&stream===active)clearCameraDevices()}
+  }
   const sayExposure=message=>{if(exposureStatus.textContent!==message)exposureStatus.textContent=message};
   function exposureInfo(t){
     try{return {capabilities:t?.getCapabilities?.()||{},settings:t?.getSettings?.()||{}}}catch{return {capabilities:{},settings:{}}}
   }
+
+  let cameraCalibration=null,cameraEstimate=null,calibrationBusy=false;
+  const setup=()=>({diffuser:el('cameraCalDiffuser').value.trim(),spectrum:el('cameraCalSpectrum').value.trim(),geometry:el('cameraCalGeometry').value.trim(),reference:el('cameraCalInstrument').value.trim()});
+  const calibrationStatus=message=>{el('cameraCalStatus').textContent=message};
+  function resetCameraCalibration(message){cameraCalibration=null;cameraEstimate=null;el('cameraCalConfirm').checked=false;if(message)calibrationStatus(message);renderCameraCalibration()}
+  function renderCameraCalibration(){
+    const key=cameraSettingsKey(exposureInfo(track()).settings);
+    if(cameraCalibration&&!cameraCalibration.matches(key,setup())){cameraCalibration=null;cameraEstimate=null;calibrationStatus('Camera settings or setup changed. Repeat reference calibration.');}
+    const s=cameraCalibration?.state();
+    el('cameraCalBegin').disabled=!track()||calibrationBusy||!!s;
+    el('cameraCalCapture').disabled=!s||s.phase==='ready'||!el('cameraCalConfirm').checked;
+    el('cameraCalHoldout').disabled=s?.phase!=='fit'||s.fitCount<3;
+    el('cameraCalValidate').disabled=s?.phase!=='holdout'||s.holdoutCount<5;
+    el('cameraCalProgress').textContent='Fit '+(s?.fitCount||0)+' / 3 · Validation '+(s?.holdoutCount||0)+' / 5'+(s?.phase==='ready'?' · screened':'');
+    if(!s||!cameraEstimate||performance.now()-cameraEstimate.capturedAt>1500)cameraEstimate=null;
+    el('cameraCalUse').disabled=!cameraEstimate||!el('cameraCalConfirm').checked;
+    el('cameraCalResult').textContent=cameraEstimate?cameraEstimate.value.toFixed(1)+' µmol/m²/s · experimental camera reference estimate, not certified':'No camera PPFD estimate.';
+  }
+  el('cameraCalBegin').addEventListener('click',async()=>{
+    const t=track(),g=generation;if(!t||calibrationBusy||cameraCalibration)return;
+    const {capabilities:c,settings:s}=exposureInfo(t),plan=exposurePlan(c,s);
+    if(!plan||!c.whiteBalanceMode?.includes('manual')||!Number.isFinite(s.colorTemperature)||s.colorTemperature<=0){calibrationStatus('This camera/browser does not expose the manual controls required for measurement. No PPFD is produced.');return}
+    if(Object.values(setup()).some(v=>!v)){calibrationStatus('Complete all four setup fields first.');return}
+    calibrationBusy=true;clear();renderCameraCalibration();
+    try{
+      const controls={...plan,whiteBalanceMode:'manual',colorTemperature:s.colorTemperature};
+      await t.applyConstraints({advanced:[controls]});
+      if(track()!==t||g!==generation)return;
+      const after=exposureInfo(t).settings,key=cameraSettingsKey(after);
+      if(!key||!exposureMatches(plan,after)||after.colorTemperature!==s.colorTemperature)throw new Error('Camera did not confirm fixed settings.');
+      heldExposure=plan;frames=[];cameraCalibration=createCameraReferenceSession(key,setup());
+      calibrationStatus('Collect three distinct stable paired readings across the intended intensity range. Camera processing can still vary; validation is required.');
+    }catch{if(track()===t&&g===generation)calibrationStatus('Unable to verify fixed camera settings. No PPFD is produced.');}
+    finally{if(g===generation){calibrationBusy=false;renderCameraCalibration()}}
+  });
+  el('cameraCalCapture').addEventListener('click',()=>{
+    renderCameraCalibration();if(!cameraCalibration||!el('cameraCalConfirm').checked)return;
+    const raw=el('cameraCalReference').value.trim(),r=cameraCalibration.capture(frames,cameraSettingsKey(exposureInfo(track()).settings),performance.now(),raw===''?null:Number(raw));
+    calibrationStatus(r.ok?'Reference captured. Change intensity and wait for a new stable window.':'Capture rejected: '+r.reason+'.');
+    if(r.ok){frames=[];el('cameraCalReference').value='';el('cameraCalConfirm').checked=false;}renderCameraCalibration();
+  });
+  el('cameraCalHoldout').addEventListener('click',()=>{if(!cameraCalibration)return;const ok=cameraCalibration.beginValidation();frames=[];el('cameraCalConfirm').checked=false;calibrationStatus(ok?'Collect five new validation readings in a separate reference test sequence, at three or more intensities inside the fitted range.':'Fit needs three monotonic points spanning at least 1.5× image signal.');renderCameraCalibration()});
+  el('cameraCalValidate').addEventListener('click',()=>{if(!cameraCalibration)return;const ok=cameraCalibration.validate();frames=[];const score=cameraCalibration.state().score;calibrationStatus(ok?'Screening passed. Collect a fresh stable camera window. This is an empirical estimate, not certified accuracy.':'Validation failed or incomplete. Reset and recalibrate.'+(score?' MAPE '+score.mape.toFixed(1)+'%, P95 '+score.p95.toFixed(1)+'%.':''));renderCameraCalibration()});
+  el('cameraCalReset').addEventListener('click',()=>resetCameraCalibration('Camera calibration reset.'));
+  for(const id of ['cameraCalDiffuser','cameraCalSpectrum','cameraCalGeometry','cameraCalInstrument'])el(id).addEventListener('input',()=>renderCameraCalibration());
+  el('cameraCalConfirm').addEventListener('change',renderCameraCalibration);
+  el('cameraCalUse').addEventListener('click',()=>{
+    renderCameraCalibration();if(!cameraEstimate||!el('cameraCalConfirm').checked){calibrationStatus('Confirm unchanged setup before using a fresh estimate.');return}
+    el('ppfd').value=String(Math.round(cameraEstimate.value));el('method').value='estimate';el('logMeasurementType').value='ppfd';el('logMeasurementType').dispatchEvent(new Event('change'));
+    el('sensorModel').value=('Experimental camera reference: '+setup().reference).slice(0,100);
+    el('ppfd').dispatchEvent(new Event('input',{bubbles:true}));
+    el('logNote').value='Camera reference estimate; snapshot, not continuous measurement';
+    calibrationStatus('Camera estimate copied to DLI as a snapshot. Measure again for a new position or time.');
+  });
+
   function refreshExposure(){
     const t=track(),{capabilities,settings}=exposureInfo(t);
     if(heldExposure&&!exposureMatches(heldExposure,settings)){heldExposure=null;resetQuality();exposureFault='Exposure changed or could not be verified; no lock is claimed.'}
@@ -523,14 +702,16 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
   lock.addEventListener('click',()=>changeExposure(true));
   unlock.addEventListener('click',()=>changeExposure(false));
   const say=message=>{if(status.textContent!==message)status.textContent=message};
-  const clear=()=>{brightness.textContent='—';clipping.textContent='—';resetQuality()};
+  const clear=()=>{brightness.textContent='—';clipping.textContent='—';resetQuality();cameraEstimate=null;renderCameraCalibration()};
   const release=s=>{if(s)for(const track of s.getTracks())track.stop()};
   function end(message='Camera off. No images are saved or uploaded.'){
     generation++;
+    calibrationBusy=false;cameraCalibration=null;cameraEstimate=null;
+    el('cameraCalConfirm').checked=false;calibrationStatus('Camera stopped. Calibration cleared.');
     if(timer!==null){clearInterval(timer);timer=null}
     if(frameCallback!==null){video.cancelVideoFrameCallback(frameCallback);frameCallback=null}
     presentedFrame=null;
-    const old=stream;stream=null;release(old);
+    const old=stream;stream=null;release(old);clearCameraDevices();
     video.pause();video.srcObject=null;video.hidden=true;
     lastFrame=null;lastFrameAt=0;clear();
     heldExposure=null;exposureBusy=false;exposureFault='';refreshExposure();
@@ -543,7 +724,7 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
     const now=performance.now();
     const frame=tracksPresentedFrames?presentedFrame:video.currentTime;
     if(video.readyState<2||!video.videoWidth||!video.videoHeight||frame===null||frame===lastFrame){
-      if(now-lastFrameAt>2000){clear();say('Waiting for a fresh camera frame. No reading available.')}
+      if(now-lastFrameAt>1500){cameraEstimate=null;renderCameraCalibration();clear();say('Waiting for a fresh camera frame. No reading available.')}
       return;
     }
     lastFrame=frame;lastFrameAt=now;
@@ -558,12 +739,14 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
       frames.push({...diagnostic,timeMs:now});if(frames.length>8)frames.shift();
       brightness.textContent=diagnostic.mean.toFixed(1);
       clipping.textContent=(100*diagnostic.nearWhiteFraction).toFixed(1)+'%';
+      renderCameraCalibration();
+      cameraEstimate=cameraCalibration?.measure(frames,cameraSettingsKey(exposureInfo(track()).settings),now)||null;renderCameraCalibration();
       const summary=summarizeOpticalWindow(frames);
       qualityText(!summary?'Collecting fresh frames for image diagnostics.':summary.passesProvisionalQuality?'Image quality screening passed; not a calibrated light measurement.':'Image quality flags: '+summary.reasons.map(x=>x.replaceAll('-',' ')).join(', ')+'; not a calibrated light measurement.');
-      say('Camera active. Processed image diagnostic only; not lux or PPFD.');
+      say('Camera active. Image diagnostics are not lux or PPFD; use the reference calibration section for an experimental PPFD estimate.');
     }catch{end('Camera frames could not be processed. Use manual lux or a compatible sensor.')}
   }
-  async function begin(){
+  async function begin(deviceId=''){
     if(start.disabled)return;
     if(!window.isSecureContext||!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){
       say('Camera access is unavailable here. Open the HTTPS site in your phone browser or use manual lux.');return;
@@ -571,21 +754,27 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
     const request=++generation;start.disabled=true;stop.disabled=false;clear();
     say('Allow camera access when prompted.');
     try{
-      const acquired=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing.value},width:{ideal:640},height:{ideal:480}}});
+      const videoConstraints={width:{ideal:640},height:{ideal:480},...(deviceId?{deviceId:{exact:deviceId}}:{facingMode:{ideal:facing.value}})};
+      const acquired=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints});
       if(request!==generation||document.hidden){release(acquired);if(request===generation)end();return}
-      stream=acquired;refreshExposure();
+      if(deviceId&&acquired.getVideoTracks()[0]?.getSettings?.().deviceId!==deviceId){release(acquired);end('The requested camera could not be verified. Choose automatic camera preference and retry.');return}
+      stream=acquired;refreshExposure();renderCameraCalibration();
       for(const track of acquired.getVideoTracks())track.addEventListener('ended',()=>{if(stream===acquired)end('Camera disconnected. Start again or use manual lux.')},{once:true});
       video.srcObject=acquired;video.hidden=false;
       await video.play();
       if(request!==generation)return;
       if(tracksPresentedFrames)watchFrame(request);
-      lastFrameAt=performance.now();sample();if(stream===acquired)timer=setInterval(sample,500);
+      lastFrameAt=performance.now();sample();if(stream===acquired){timer=setInterval(sample,500);void refreshCameraDevices(request)}
     }catch(error){
       if(request!==generation)return;
       end(error?.name==='NotAllowedError'?'Camera permission denied. You can retry or use manual lux.':'Camera unavailable. Try your phone browser or use manual lux.');
     }
   }
-  start.addEventListener('click',begin);
+  start.addEventListener('click',()=>begin());
+  deviceChoice.addEventListener('change',()=>{
+    if(!stream)return;
+    const selected=deviceChoice.value;end('Switching camera…');void begin(selected);
+  });
   facing.addEventListener('change',()=>{
     if(start.disabled){end('Switching camera…');void begin()}
   });
@@ -594,10 +783,13 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata} from '/
   document.addEventListener('visibilitychange',()=>{if(document.hidden)endAll()});
   window.addEventListener('pagehide',endAll);
   document.addEventListener('lightlab:viewchange',event=>{if(event.detail.view!=='meter')endAll()});
-  el('phoneOptions').addEventListener('toggle',event=>{if(!event.target.open)endAll()});
+  for(const id of ['phoneOptions','phoneCameraDiagnostics']){
+    el(id).addEventListener('toggle',event=>{if(!event.target.open)endAll()});
+  }
 })();
 </script>
 <script type="module" src="/assets/thc-light-lab-calibration-ui-v1.mjs"></script>
 <script type="module" src="/assets/thc-light-lab-external-meter-ui-v1.mjs"></script>
+<script type="module" src="/assets/thc-light-lab-guided-map-ui-v1.mjs"></script>
 <script type="module" src="/assets/thc-light-lab-navigation-v1.mjs"></script>
 </body></html>

@@ -13,6 +13,8 @@
 .lightlab-view{min-width:0}
 .lightlab-view[hidden]{display:none!important}
 .lightlab-view-title{font-size:1.35rem;line-height:1.25;margin:0 0 10px;letter-spacing:-.015em}
+.lightlab-source-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.lightlab-source-links .toolbtn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;text-align:center;text-decoration:none;white-space:normal}
 .lightlab-app .workspace,.lightlab-app .mapper{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 0 12px}
 .lightlab-app .workspace>.panel,.lightlab-app .mapper>.panel{min-width:0}
 .lightlab-app .panel{padding:16px;box-shadow:none;border-radius:14px}
