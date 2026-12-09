@@ -1,5 +1,6 @@
 import { setDefaultResultOrder } from 'node:dns';
 import { writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
 
 setDefaultResultOrder('ipv4first');
 
@@ -12,7 +13,7 @@ const routes = [
     key: 'home',
     path: '/',
     pageType: 'landing',
-    requiredMarkers: ['Genetics first. Learn the plant behind the pack.', 'Current releases', 'Use the knowledge'],
+    requiredMarkers: ['Genetics first. Learn the plant behind the pack.', 'Four clear paths.', 'Learn by goal, not by hunting through pages.'],
     requiredLinks: ['/seeds/', '/learn/', '/tools/', '/games/', '/community/'],
     minSections: 5,
     minImages: 3,
@@ -24,7 +25,7 @@ const routes = [
     path: '/seeds/',
     pageType: 'catalog',
     requiredMarkers: ['DTF Genetics library', 'Blue Mango', 'Blue Bubblegum'],
-    requiredLinks: ['/shop/'],
+    requiredLinks: ['/seeds/mango-bubbles/'],
     minSections: 3,
     minImages: 2,
     minCtas: 5,
@@ -34,8 +35,8 @@ const routes = [
     key: 'learn',
     path: '/learn/',
     pageType: 'education',
-    requiredMarkers: ['Learn in a sequence that makes the plant easier to understand.', 'Plant Biology & Anatomy', 'Environment & VPD'],
-    requiredLinks: ['/learn/start-here/', '/learn/academy/', '/learn/encyclopedia/', '/learn/infographics/'],
+    requiredMarkers: ['Learn the plant as one connected system.', 'What are you trying to do?', 'Six systems connect most cultivation decisions.'],
+    requiredLinks: ['/learn/start-here/', '/courses/', '/learn/encyclopedia/', '/learn/infographics/'],
     minSections: 5,
     minImages: 3,
     minCtas: 10,
@@ -77,28 +78,27 @@ const routes = [
 ];
 
 function decodeHtml(value = '') {
-  return String(value)
-    .replaceAll('&nbsp;', ' ')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+  const named={nbsp:' ',amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'};
+  return String(value).replace(/&(#x[0-9a-f]+|#\d+|nbsp|amp|quot|apos|lt|gt);/gi,(entity,key)=>{
+    if(key[0]!=='#')return named[key.toLowerCase()]??entity;
+    const code=key[1].toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));
+    return Number.isInteger(code)&&code>0&&code<=0x10ffff&&!(code>=0xd800&&code<=0xdfff)?String.fromCodePoint(code):'\ufffd';
+  });
 }
-
+function markup(html = '') {
+  return String(html)
+    .replace(/<!--[\s\S]*?-->/g,' ')
+    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+}
 function stripHtml(html = '') {
-  return decodeHtml(html)
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return decodeHtml(markup(html).replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
 }
-
-function attr(tag, name) {
-  return decodeHtml(tag.match(new RegExp(`${name}=["']([^"']*)["']`, 'i'))?.[1] || '').trim();
+function rawAttr(tag,name) {
+  return tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\\x27([^\\x27]*)\\x27|([^\\s"\\x27=<>]+))','i'));
+}
+function attr(tag,name) {
+  const match=rawAttr(tag,name);
+  return match?decodeHtml(match[1]??match[2]??match[3]??'').trim():'';
 }
 
 function count(pattern, html) {
@@ -134,8 +134,8 @@ function imageStats(html) {
   images.forEach((tag, index) => {
     const src = attr(tag, 'src');
     const alt = attr(tag, 'alt');
-    if (!/\salt=/i.test(tag)) missingAlt.push({ index, src });
-    if (/\salt=["']["']/i.test(tag) && !/role=["']presentation["']|aria-hidden=["']true["']/i.test(tag)) unlabeledDecorative.push({ index, src });
+    if (!rawAttr(tag,'alt')) missingAlt.push({ index, src });
+    // An explicit empty alt is valid for decorative imagery; role is optional.
   });
 
   return { total: images.length, lazyCount, eagerCount, missingAlt, unlabeledDecorative };
@@ -143,14 +143,13 @@ function imageStats(html) {
 
 async function fetchHtml(path) {
   const url = new URL(path, BASE_URL);
-  url.searchParams.set('dtf_visual_audit', `${Date.now()}`);
+  // Ordinary visitor URLs preserve cache behavior and avoid unnecessary origin load.
   const startedAt = Date.now();
   const response = await fetch(url.href, {
     redirect: 'follow',
     signal: AbortSignal.timeout(30_000),
     headers: {
       'user-agent': 'DTFSeeds-Visual-Structure-Audit/1.0 (+https://dtfseeds.com/)',
-      'cache-control': 'no-cache',
       accept: 'text/html,*/*'
     }
   });
@@ -190,7 +189,7 @@ async function auditRoute(route) {
     };
   }
 
-  const html = fetched.body;
+  const html = markup(fetched.body);
   const text = stripHtml(html);
   const title = extractTitle(html);
   const h1 = headingText(html, 1);
@@ -224,7 +223,8 @@ async function auditRoute(route) {
     if (!textLower.includes(normalized) && !htmlLower.includes(normalized)) issues.push(`Missing required visual/content marker: “${marker}”`);
   }
   for (const required of route.requiredLinks || []) {
-    if (!html.includes(required)) issues.push(`Missing required navigation/CTA target: “${required}”`);
+    const expected = new URL(required,BASE_URL);
+    if (!links.some(link=>{try{return new URL(link,BASE_URL).href===expected.href;}catch{return false;}})) issues.push(`Missing required navigation/CTA target: “${required}”`);
   }
 
   const result = {
@@ -285,7 +285,23 @@ function renderMarkdown(report) {
   return `${lines.join('\n')}\n`;
 }
 
-const results = await Promise.all(routes.map(auditRoute));
+if(process.argv.includes('--self-test')){
+  const fixture='<h1>Actual heading</h1><script>const sample="<h1>Fake</h1><img src=bad>";</script><template><a href="/shop/">Shop</a></template><img data-src="wrong" src = "real" alt = ""><img data-alt="not an alt" src="missing"><a data-href="/wrong/" href="/learn/">Learn</a>';
+  const visible=markup(fixture);
+  assert.deepEqual(headingText(visible,1),['Actual heading']);
+  assert.deepEqual(uniqueLinks(visible),['/learn/']);
+  assert.deepEqual(imageStats(visible).missingAlt,[{index:1,src:'missing'}]);
+  assert.equal(imageStats(visible).total,2);
+  assert.equal(attr('<img data-src="wrong" src = "real">','src'),'real');
+  assert.equal(stripHtml('&lt;example&gt; &amp;lt; &#99999999;'),'<example> &lt; \ufffd');
+  assert.ok(!routes.find(route=>route.key==='seeds').requiredLinks.includes('/shop/'));
+  console.log('Visual audit parsing, actual links, alt attributes and sales-hold fixtures passed.');
+  process.exit(0);
+}
+const results=[];
+for(let offset=0;offset<routes.length;offset+=3){
+  results.push(...await Promise.all(routes.slice(offset,offset+3).map(auditRoute)));
+}
 const report = {
   generatedAt: new Date().toISOString(),
   baseUrl: BASE_URL,
