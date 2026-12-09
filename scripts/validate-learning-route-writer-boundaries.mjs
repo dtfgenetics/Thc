@@ -60,6 +60,21 @@ const academy=(overlay.legacyCompatibilityRoutes||[]).find(x=>x.prefix==='learn/
 if(!academy) errors.push('/learn/academy/ must remain explicitly classified as legacy compatibility while staged');
 if(genericSlugs.has('academy')) errors.push('generic WordPress learning publisher must not recreate legacy /learn/academy/');
 
+// Keep runtime deployment, health and version checks aligned with canonical source.
+const runtimeSource=fs.readFileSync('site/wordpress/mu-plugins/dtf-learning-search.php','utf8');
+const runtimeVersion=runtimeSource.match(/const DTF_LEARNING_SEARCH_VERSION\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*;/)?.[1];
+const pluginVersion=runtimeSource.match(/^\s*\*\s*Version:\s*(\S+)/m)?.[1];
+if(!runtimeVersion||runtimeVersion!==pluginVersion) errors.push('Learning runtime constant and plugin header must agree');
+for(const path of ['.github/workflows/deploy-thc-learning-centers.yml','.github/workflows/wordpress-encyclopedia-production.yml']){
+  const source=fs.readFileSync(path,'utf8');
+  if(!source.includes('h.version!==expected')||!source.includes('DTF_LEARNING_SEARCH_VERSION')) errors.push(path+' must verify canonical runtime version');
+  if(!source.includes('cmp "site/wordpress/mu-plugins/dtf-learning-search/$asset" "$live" || return 1')) errors.push(path+' must fail on every runtime asset mismatch');
+  if(!source.includes('group: dtfseeds-learning-runtime-production')) errors.push(path+' must share the education production concurrency group');
+}
+const bridge=fs.readFileSync('scripts/deploy-wordpress-learning-search-runtime-via-rest.mjs','utf8');
+if(!bridge.includes('response.body?.version===runtimeVersion')||!bridge.includes("const runtimeVersion=pluginSource.match(")) errors.push('REST installer must validate the canonical runtime version');
+if(!bridge.includes("'/ready'")||!bridge.includes("const maxAttempts=method==='GET'?attempts:1;")) errors.push('REST installer readiness must remain read-only and mutations must not replay');
+
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
