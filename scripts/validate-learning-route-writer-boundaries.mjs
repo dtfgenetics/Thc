@@ -160,6 +160,33 @@ const followup=fs.readFileSync('scripts/prepare-learning-owner-aware-followup-pu
 assert.ok(followup.includes("page.content.raw !== content")&&followup.includes("storedPage.content.raw !== content"));
 console.log('Learn root preflight, V4 mutation protection and exact stored-content verification passed.');
 
+// Execute the real V4 and expanded-reference composers twice on the same content.
+const expansionSource=fs.readFileSync('scripts/publish-learning-expanded-references-owner-aware.mjs','utf8');
+function composeMap(html){
+  const helpers=v4Source.slice(v4Source.indexOf('function raw('),v4Source.indexOf('const pages = await request'));
+  const composer=v4Source.slice(v4Source.indexOf('let content = raw(page.content);'),v4Source.indexOf('\nif (apply) {',v4Source.indexOf('let content = raw(page.content);')));
+  return runInNewContext(helpers+'\n'+composer+'\ncontent',{page:{content:{raw:html}}});
+}
+function composeReferences(html){
+  const helpers=expansionSource.slice(expansionSource.indexOf('function raw('),expansionSource.indexOf('const pages = await request'));
+  const composer=expansionSource.slice(expansionSource.indexOf("if (typeof page?.content?.raw !== 'string')"),expansionSource.indexOf('const backupDir = join(backupRoot'));
+  return runInNewContext(helpers+'\n'+composer+'\ncontent',{page:{content:{raw:html}}});
+}
+const sample='<style id="dtf-learning-v3-style">.v3{color:inherit}</style>\n<div class="v3" data-dtf-layout="learn-v3"><section><h2>Start with the question you are trying to answer.</h2><p>Choose your goal</p><div class="path-grid"><a href="/learn/start-here/">Start</a><a href="/thc-grow-doc/">Grow Doc</a></div></section>\n<section><h2>Three systems explain most downstream decisions.</h2></section></div>';
+const mapOnce=composeMap(sample);
+assert.equal(composeMap(mapOnce),mapOnce,'Connected map must be byte-idempotent');
+const expandedOnce=composeReferences(mapOnce);
+assert.equal(composeReferences(expandedOnce),expandedOnce,'Expanded references must be byte-idempotent');
+assert.equal(composeReferences(composeMap(expandedOnce)),expandedOnce,'Combined owner followups must be byte-idempotent');
+assert.equal((expandedOnce.match(/id="expanded-reference-systems"/g)||[]).length,1);
+assert.equal((expandedOnce.match(/id="learning-map"/g)||[]).length,1);
+assert.throws(()=>composeReferences(sample),/connected V4 markers/);
+assert.throws(()=>composeReferences(expandedOnce.replace('<!-- DTF-LEARN-EXPANDED-REFERENCE-V1-END -->','')),/without matching/);
+const expTransport=expansionSource.slice(expansionSource.indexOf('async function request('),expansionSource.indexOf('function raw('));
+assert.equal(expTransport,v4Transport,'Both owner followups must retain identical safe transport');
+assert.ok(expansionSource.includes("const changed = page.content.raw !== content;")&&expansionSource.includes("storedContent !== content"));
+console.log('Connected map and expanded-reference composition are repeatable without duplicate markup or whitespace drift.');
+
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
