@@ -77,6 +77,12 @@ on:
 permissions:
   contents: read
 
+# Superseded PR heads do not need to consume another complete corpus run.
+# Main and manual release evidence runs remain independent and uncancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   encyclopedia:
     name: Validate 420+ encyclopedia production system
@@ -94,6 +100,18 @@ jobs:
       - name: Regression-test production queue and independent review reporting
         run: |
           node --test scripts/test/encyclopedia-production-queue.test.mjs scripts/test/encyclopedia-publication-review.test.mjs
+          node scripts/test-encyclopedia-readiness-regression.mjs
+          node scripts/test-encyclopedia-readiness-integrity.mjs
+          node scripts/test-encyclopedia-visual-review-candidates.mjs
+          node scripts/test-encyclopedia-visual-review-binding.mjs
+          node scripts/test-encyclopedia-visual-review-projection.mjs
+          node scripts/test-encyclopedia-visual-review-preservation.mjs
+          node scripts/test-encyclopedia-learning-evidence.mjs
+          node scripts/test-encyclopedia-crosslinks.mjs
+          node scripts/test-encyclopedia-instructional-depth.mjs
+          node scripts/test-encyclopedia-substantive-remediation.mjs
+          node scripts/test-encyclopedia-live-copy.mjs
+          node scripts/test-encyclopedia-source-parity.mjs
           node scripts/test-encyclopedia-live-fingerprint.mjs
           node scripts/test-encyclopedia-007-assessment-rationale.mjs
       - name: Enforce scientific depth on changed canonical lessons
@@ -137,8 +155,15 @@ jobs:
         run: npm run build:encyclopedia-visual-preflight
       - name: Regression-test visual promotion target safety
         run: node scripts/test-encyclopedia-visual-promotion-target-safety.mjs
+      - name: Build and validate visual reviewer handoff
+        run: |
+          node scripts/build-encyclopedia-visual-review-packets.mjs
+          node scripts/validate-encyclopedia-visual-review-packets.mjs
+          node scripts/build-encyclopedia-visual-review-ledger.mjs
       - name: Build visual promotion manifest
         run: npm run build:encyclopedia-visual-promotion
+      - name: Build exact visual review work queue
+        run: node scripts/build-encyclopedia-visual-review-work-queue.mjs
       - name: Regression-test approved visual asset integrity
         run: node scripts/test-encyclopedia-approved-asset-integrity.mjs
       - name: Build exact approved visual asset ledger
@@ -161,6 +186,8 @@ jobs:
         run: npm run audit:encyclopedia-learning-quality
       - name: Audit substantive lesson quality
         run: npm run audit:encyclopedia-substantive-quality:strict
+      - name: Build combined lesson remediation queue
+        run: node scripts/build-encyclopedia-production-queue.mjs
       - name: Audit cross-corpus consistency
         run: npm run audit:encyclopedia-consistency
       - name: Build rich discovery index
@@ -231,6 +258,7 @@ jobs:
             data/encyclopedia-production-readiness.json
             data/encyclopedia-visual-machine-preflight.json
             data/encyclopedia-visual-promotion-manifest.json
+            data/encyclopedia-visual-review-work-queue.json
             data/encyclopedia-visual-approved-assets.json
             data/encyclopedia-approved-visual-repository-integrity.json
             data/encyclopedia-independent-review-manifest.json
@@ -243,6 +271,7 @@ jobs:
             content/encyclopedia/visual-production-queue-v1.json
             data/encyclopedia-learning-quality-audit.json
             data/encyclopedia-substantive-quality-audit.json
+            data/encyclopedia-production-work-queue.json
             data/encyclopedia-consistency-audit.json
             data/encyclopedia-lifecycle-audit.json
             data/encyclopedia-experience-readiness.json

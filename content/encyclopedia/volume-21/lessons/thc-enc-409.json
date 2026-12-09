@@ -19,20 +19,22 @@
   "coreScience": [
     "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
     "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
-    "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+    "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity.",
+    "An observation becomes a quantitative measurement only when the property, method and units are specified. Different definitions of the same descriptive word can produce incompatible results."
   ],
   "cultivationRelevance": [
-    "Publish a controlled phenotype dictionary before collecting trial data. Train observers using examples and counterexamples, then retain raw measurements and images."
+    "Publish a controlled phenotype dictionary before collecting trial data. Train observers using examples and counterexamples, then retain raw measurements and images.",
+    "Consider two photographs of an object taken at different distances. Apparent size in pixels may change while actual dimensions remain identical. An independently known scale and a defined viewing geometry are needed to interpret the image quantitatively. In scientific reports, distinguish direct dimensions from derived estimates and subjective scores. Check which observations belong to the same individual before interpreting the reported number of samples."
   ],
   "measureAndRecord": [
     "Define each trait anatomically before measurement, including reference points, plant position, developmental stage, date and time, units, instrument, and observer.",
     "Record plant, genotype, treatment, and environment IDs with repeated measurements, images that include scale and standardized viewpoint, and rules for damaged, missing, or unmeasurable organs.",
-    "For mass or yield traits, record fresh or dry basis, trimmed or untrimmed fraction, moisture method, rejected material, and the denominator used. Keep repeated observations on one plant distinct from independent plant replication."
+    "For mass or yield traits, record fresh or dry basis, trimmed or untrimmed fraction, moisture method, rejected material, and the denominator used. Keep repeated observations on one plant distinct from independent plant replication. Record the measurement definition and any deviation from the stated method."
   ],
   "misconceptions": [
-    "Tall, bushy, frosty, and dense are complete phenotype measurements. These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
-    "A photograph is objective without a scale and standardized viewpoint. Perspective, lighting, distance, stage, and camera settings can change apparent morphology.",
-    "Repeated measurements on one plant increase the biological sample size. They improve temporal or technical resolution for that plant but do not create new independent plants."
+    "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+    "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology.",
+    "Repeated measurements on one plant increase the biological sample size: They improve temporal or technical resolution for that plant but do not create new independent plants."
   ],
   "evidenceLimits": [
     "Phenotypes reflect genetics, environment, management, developmental stage, observer, and measurement method; trait measurements alone do not identify the cause of a difference.",

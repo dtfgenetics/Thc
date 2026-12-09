@@ -18,20 +18,22 @@
   "coreScience": [
     "Water-activity instruments estimate equilibrium vapor pressure above a sample using a defined sensor and chamber. Sample temperature, equilibration, chamber cleanliness, volatile interference, sample depth, and instrument range affect results.",
     "Verification with appropriate standards checks performance at relevant points. Calibration changes the instrument relationship when permitted. Traceability does not guarantee fitness for purpose unless uncertainty is small enough for the decision.",
-    "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification."
+    "Grinding can improve sample averaging but alters structure and exposed area; intact-flower tests preserve geometry but can miss internal variability. The method must match the specification.",
+    "Metrological terminology separates resolution, repeatability, trueness and measurement uncertainty. A display increment is a property of the instrument readout rather than a complete description of uncertainty. Repeat readings may agree while sharing a systematic bias. Verification checks whether an instrument meets stated criteria, whereas calibration establishes a relationship between indications and reference values under defined conditions. Reference materials also have assigned values and associated uncertainty. A product specimen may respond differently from a reference because of its structure, composition and equilibration behavior. The total uncertainty of a result therefore includes contributions from the instrument, method and sample, rather than only the number of digits shown."
   ],
   "cultivationRelevance": [
-    "Use a written method, clean chamber, temperature controls, standards, duplicate/replicate plan, outlier rule, and sample map. Hold results when checks fail."
+    "Use a written method, clean chamber, temperature controls, standards, duplicate/replicate plan, outlier rule, and sample map. Hold results when checks fail.",
+    "Interpret instrument records by distinguishing a successful reference check from the validity of an individual product result. Examine the reported uncertainty, reference traceability and scope of the measurement method. A decision based on a limit requires an explicit decision rule and evidence that the method is suitable for that purpose. Do not treat extra displayed digits as evidence of improved accuracy."
   ],
   "measureAndRecord": [
     "Before evaluating water-activity measurement and instrument control, record the starting context and identifiers, including Instrument/model/serial/firmware, method, standards/lot/expected/observed. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
     "During the process, track sample/position/preparation/mass, temperature/equilibration, duplicates along with time, location, material state, and any intervention or environmental change that could alter the response. Preserve raw observations instead of recording only a final pass/fail judgment.",
-    "At the decision point, document uncertainty, maintenance and disposition.. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
+    "At the decision point, document uncertainty, maintenance and disposition. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
   ],
   "misconceptions": [
-    "A new water-activity meter is automatically accurate. This oversimplifies the system because the observed outcome also depends on material condition, spatial variation, process history, and the measurement method used.",
-    "One decimal place proves the result is precise enough for release. A visible or single-number result does not establish the mechanism by itself; compare representative samples, process conditions, and the relevant quality endpoint before drawing that conclusion.",
-    "A check standard and product sample require identical equilibration behavior. The claim cannot be generalized across cultivars, loads, rooms, packages, or laboratories without controlled comparison and documented uncertainty."
+    "A new water-activity meter is automatically accurate: A new instrument can have bias or other performance limitations. Suitability requires evidence from relevant verification and measurement records.",
+    "One decimal place proves the result is precise enough for release: Display resolution is not measurement uncertainty. A result near a decision limit cannot be interpreted reliably from its displayed digits alone.",
+    "A check standard and product sample require identical equilibration behavior: Reference materials and heterogeneous specimens may have different response times and physical interactions. A successful standard check does not establish identical sample behavior."
   ],
   "evidenceLimits": [
     "Instrument and standard instructions are current-device controls. Acceptance criteria require laboratory validation. Numerical targets and response magnitudes should therefore be treated as system-specific unless the cited evidence directly matches the cultivar or material form, process geometry, measurement method, environmental conditions, and product objective being evaluated.",

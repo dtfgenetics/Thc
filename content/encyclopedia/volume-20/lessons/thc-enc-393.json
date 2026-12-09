@@ -18,10 +18,12 @@
   "coreScience": [
     "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
     "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
-    "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+    "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability.",
+    "Statistical independence depends on the structure of an experiment. Observations that share an experimental unit may be correlated, so counting them as independent can understate uncertainty."
   ],
   "cultivationRelevance": [
-    "Use a written trial protocol and analysis plan before planting. Define the experimental unit, replication, blocks, randomization, checks, exclusions, and primary outcomes."
+    "Use a written trial protocol and analysis plan before planting. Define the experimental unit, replication, blocks, randomization, checks, exclusions, and primary outcomes.",
+    "Interpret trial results by identifying what constitutes an experimental unit and what constitutes a repeated observation. Measurements can be nested within individuals, and individuals can share environmental conditions. The number of measurements is therefore not necessarily the number of independent units. A reported confidence interval depends on the analysis accounting for this structure. Conclusions should describe the tested population and conditions rather than imply unrestricted transferability."
   ],
   "measureAndRecord": [
     "Record trial ID and version, genotype or family IDs, true experimental units, number of replicates, blocking factors, randomization procedure, check entries, and the environment or room map before the trial begins.",
@@ -29,9 +31,9 @@
     "At analysis, document the statistical model, fixed and random effects, contrasts or comparisons planned in advance, effect estimates, uncertainty intervals, and the population of environments to which conclusions are intended to apply."
   ],
   "misconceptions": [
-    "Ten measurements from one plant are ten replicates. Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
-    "Clones eliminate environmental variation. Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences.",
-    "A significant result from one room proves broad adaptation. A result is only directly supported for the tested genotypes and environment unless additional environments establish transferability."
+    "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+    "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences.",
+    "A significant result from one room proves broad adaptation: A result is only directly supported for the tested genotypes and environment unless additional environments establish transferability."
   ],
   "evidenceLimits": [
     "Valid inference depends on the experimental unit, randomization, replication, missing-data mechanism, model assumptions, and the environments actually sampled.",

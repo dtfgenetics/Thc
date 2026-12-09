@@ -20,10 +20,12 @@
   "coreScience": [
     "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
     "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
-    "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+    "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates.",
+    "A time series is a sequence of observations ordered in time. Adjacent measurements may share information because the underlying process and the instrument response have temporal structure."
   ],
   "cultivationRelevance": [
-    "Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup."
+    "Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup.",
+    "Consider a sensor reporting a mean of 20 across several observations. That mean could describe a nearly constant series or one containing a brief extreme. A graph of the original observations and a summary of their spread answer different questions. Identify time-zone conventions, sampling intervals, and missing observations before comparing two series. Distinguish a value that was actually measured from one created by aggregation or interpolation."
   ],
   "measureAndRecord": [
     "Record channel and sensor ID, quantity, unit, location, height, orientation, calibration or verification state, logger or controller ID, firmware, logging interval, timestamp convention, and time zone.",
@@ -31,9 +33,9 @@
     "For every aggregation such as hourly mean, daily maximum, DLI, or VPD summary, record the source interval, calculation method, missing-data rule, and alarm or action threshold so the summary can be reproduced."
   ],
   "misconceptions": [
-    "More frequent logging automatically creates more independent information. High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
-    "A daily mean proves the crop never exceeded a limit. A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically.",
-    "A wireless dashboard preserves raw data permanently. Dashboards may resample, overwrite, smooth, or lose data unless raw retention and backup are explicitly configured."
+    "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+    "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically.",
+    "A wireless dashboard preserves raw data permanently: Dashboards may resample, overwrite, smooth, or lose data unless raw retention and backup are explicitly configured."
   ],
   "evidenceLimits": [
     "Logged values represent the sensor's exposure and method, not every leaf, flower, root zone, worker, or location in the room.",

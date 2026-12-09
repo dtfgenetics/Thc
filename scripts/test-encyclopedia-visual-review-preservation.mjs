@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'thc-review-preservation-'));
+const script=fileURLToPath(new URL('./build-encyclopedia-visual-review-packets.mjs',import.meta.url));
+const lessonId='THC-ENC-001',visualRole='anatomy',visualOrdinal=1,visualTaskId=lessonId+':anatomy:1';
+const targetRepositoryPath='site/wordpress/assets/infographics/'+lessonId+'_01_anatomy.png';
+const candidate={lessonId,visualRole,visualOrdinal,visualTaskId,targetRepositoryPath,candidateAssetPresent:true,machinePreflightPassed:true,title:'Fixture',visualFamily:'anatomy'};
+const pre='data/encyclopedia-visual-machine-preflight.json',packet='review/encyclopedia-visuals/produced-review-001.json',duplicate='review/encyclopedia-visuals/produced-review-002.json';
+const write=(name,value)=>{const p=path.join(root,name);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(value));};
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const run=()=>spawnSync(process.execPath,[script],{cwd:root,encoding:'utf8'});
+const reject=(pattern,original)=>{const result=run();assert.notEqual(result.status,0);assert.match(result.stderr,pattern);assert.equal(read(packet),original);};
+try{
+  fs.mkdirSync(path.join(root,'content/encyclopedia/visual-production-batches'),{recursive:true});
+  fs.mkdirSync(path.dirname(path.join(root,targetRepositoryPath)),{recursive:true});
+  fs.writeFileSync(path.join(root,targetRepositoryPath),Buffer.from('89504e470d0a1a0a','hex'));
+  write(pre,{candidates:[candidate]});
+  write('data/encyclopedia-evidence-tracking.json',{lessons:[]});
+  assert.equal(run().status,0);
+  const generated=JSON.parse(read(packet));
+  generated.items[0].reviewInput={decision:'changes_requested',reviewerId:'fixture'};
+  write(packet,generated);
+  assert.equal(run().status,0);
+  const preserved=read(packet);
+  assert.equal(JSON.parse(preserved).items[0].reviewInput.reviewerId,'fixture');
+  write(pre,{candidates:[]});
+  reject(/no current task/,preserved);
+  write(pre,{candidates:[candidate]});write(duplicate,generated);
+  reject(/Duplicate existing reviewer input/,preserved);
+  fs.unlinkSync(path.join(root,duplicate));
+  write(pre,{candidates:[candidate,{...candidate,visualTaskId:lessonId+':overview:2',candidateAssetPresent:false}]});
+  reject(/coverage differs/,preserved);
+  write(pre,{candidates:[candidate,candidate]});
+  reject(/identities do not match/,preserved);
+  write(pre,{candidates:[candidate]});assert.equal(run().status,0);
+  assert.equal(read(packet),preserved);
+  assert.ok(fs.readdirSync(path.join(root,'review/encyclopedia-visuals')).every(name=>!name.endsWith('.tmp')));
+  console.log('Visual review packet preservation regression PASS');
+}finally{fs.rmSync(root,{recursive:true,force:true});}

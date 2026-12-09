@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { inspectApprovedVisual } from './lib/encyclopedia-approved-visuals.mjs';
 
 const root=process.cwd();
 const ledgerFile=path.join(root,'data/encyclopedia-visual-approved-assets.json');
@@ -12,25 +12,18 @@ const failures=[];
 const results=[];
 const seen=new Set();
 for(const asset of ledger.assets){
-  const rel=asset.repositoryPath;
-  const identity=`${asset.lessonId}:${asset.visualRole}:${asset.visualOrdinal}`;
-  const expected=`site/wordpress/assets/infographics/${asset.lessonId}_${String(asset.visualOrdinal).padStart(2,'0')}_${asset.visualRole}.png`;
-  if(!/^THC-ENC-\d{3,}$/.test(asset.lessonId||'') || !Number.isInteger(asset.visualOrdinal) || asset.visualOrdinal<1 || asset.visualOrdinal>10 || !/^[a-z0-9][a-z0-9_-]*$/i.test(asset.visualRole||'') || rel!==expected){
-    failures.push(`${identity}: invalid controlled path`);
-    continue;
-  }
+  const inspected=inspectApprovedVisual(root,asset);
+  const identity=`${inspected.lessonId}:${inspected.visualRole}:${inspected.visualOrdinal}`;
+  if(!inspected.controlled){failures.push(`${identity}: invalid controlled path`);continue;}
   if(seen.has(identity)){failures.push(`${identity}: duplicate approved identity`);continue;}
   seen.add(identity);
-  const file=path.join(root,rel);
-  if(!fs.existsSync(file)){failures.push(`${identity}: missing approved raster`);continue;}
-  const data=fs.readFileSync(file);
-  const actual=crypto.createHash('sha256').update(data).digest('hex');
-  if(!/^[a-f0-9]{64}$/.test(asset.sha256||'') || actual!==asset.sha256) failures.push(`${identity}: approved SHA-256 differs from repository asset`);
-  if(data.length!==asset.bytes) failures.push(`${identity}: approved byte count differs from repository asset`);
-  if(data.subarray(0,8).toString('hex')!=='89504e470d0a1a0a') failures.push(`${identity}: PNG signature invalid`);
-  results.push({lessonId:asset.lessonId,visualTaskId:identity,repositoryPath:rel,expectedSha256:asset.sha256,actualSha256:actual,byteCount:data.length,repositoryMatch:actual===asset.sha256&&data.length===asset.bytes});
+  if(!inspected.exists){failures.push(`${identity}: ${inspected.readError}`);continue;}
+  if(!/^[a-f0-9]{64}$/.test(inspected.sha256||'') || inspected.digest!==inspected.sha256) failures.push(`${identity}: approved SHA-256 differs from repository asset`);
+  if(inspected.byteCount!==inspected.bytes) failures.push(`${identity}: approved byte count differs from repository asset`);
+  if(!inspected.pngSignatureValid) failures.push(`${identity}: PNG signature invalid`);
+  results.push({lessonId:inspected.lessonId,visualTaskId:identity,repositoryPath:inspected.repositoryPath,expectedSha256:inspected.sha256,actualSha256:inspected.digest,byteCount:inspected.byteCount,pngSignatureValid:inspected.pngSignatureValid,repositoryMatch:inspected.integrity});
 }
-const report={schemaVersion:'1.0.0',artifactId:'encyclopedia-approved-visual-repository-integrity',scope:'repository-byte-integrity-only',boundary:'This validates canonical repository rasters against approved asset ledger hashes. It does not verify WordPress/CDN public bytes, scientific approval, or live publication.',summary:{approvedAssets:ledger.assets.length,checked:results.length,failures:failures.length},failures,items:results};
+const report={schemaVersion:'1.0.0',artifactId:'encyclopedia-approved-visual-repository-integrity',scope:'repository-byte-integrity-only',boundary:'This validates canonical repository rasters against approved asset ledger hashes and PNG signatures. It does not verify PNG decoding, WordPress/CDN public bytes, scientific approval, or live publication.',summary:{approvedAssets:ledger.assets.length,checked:results.length,failures:failures.length},failures,items:results};
 const output=path.join(root,'data/encyclopedia-approved-visual-repository-integrity.json');
 fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 if(failures.length){console.error(failures.join('\n'));process.exit(1);}

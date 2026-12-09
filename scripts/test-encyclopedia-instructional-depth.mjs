@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {prose,wordCount,uniqueInstructionalWords,repeatedCoreScience} from './lib/encyclopedia-instructional-depth.mjs';
+assert.equal(prose({field:'Leaf',requirement:'Record length'}),'Leaf Record length');
+assert.equal(wordCount({longMetadataKey:'one two'}),2);
+assert.equal(wordCount('water-use efficiency'),2);
+assert.equal(uniqueInstructionalWords(['A leaf grows.','a LEAF grows!','Roots grow']),5);
+const p='A detailed scientific explanation about plant anatomy and the relationship between cell structure and the transport of water and dissolved minerals.';
+assert.equal(repeatedCoreScience([{id:'A',coreScience:[p,p]}]).length,0);
+assert.deepEqual(repeatedCoreScience([{id:'B',coreScience:[p]},{id:'A',coreScience:[p.toUpperCase()]}])[0].lessonIds,['A','B']);
+assert.equal(repeatedCoreScience([{id:'A',coreScience:['short']},{id:'B',coreScience:['short']}]).length,0);
+console.log('7 instructional depth assertions passed');

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectApprovedVisual } from './lib/encyclopedia-approved-visuals.mjs';
+import { exactReviewHash } from './lib/encyclopedia-visual-review-binding.mjs';
 
 const root=process.cwd();
 const preflightPath=path.join(root,'data','encyclopedia-visual-machine-preflight.json');
@@ -12,7 +14,13 @@ if(!fs.existsSync(reviewPath)) throw new Error('Missing independent review manif
 
 const preflight=JSON.parse(fs.readFileSync(preflightPath,'utf8'));
 const review=JSON.parse(fs.readFileSync(reviewPath,'utf8'));
-const reviewById=new Map((review.lessons||[]).map(x=>[x.lessonId,x]));
+const ledgerPath=path.join(root,'data','encyclopedia-visual-review-ledger.json');
+const ledger=fs.existsSync(ledgerPath)?JSON.parse(fs.readFileSync(ledgerPath,'utf8')):{visualTasks:[]};
+const reviewsByTask=new Map();
+for(const row of ledger.visualTasks||[]){
+  if(!row.visualTaskId||reviewsByTask.has(row.visualTaskId))throw new Error('Invalid or duplicate visual review task');
+  reviewsByTask.set(row.visualTaskId,row);
+}
 const rows=[];
 const errors=[];
 const seenTasks=new Set();
@@ -26,26 +34,27 @@ const visualQueue=fs.existsSync(visualQueuePath)?JSON.parse(fs.readFileSync(visu
 const visualById=new Map((visualQueue.items||[]).map(x=>[x.lessonId,x]));
 
 for(const candidate of preflight.candidates||[]){
-  const external=reviewById.get(candidate.lessonId);
-  const visualReviewRoot=external?.reviewTasks?.teachingVisual||{};
   const candidateTaskId=candidate.visualTaskId||`${candidate.lessonId}:${candidate.visualRole||'legacy'}:${candidate.visualOrdinal||0}`;
   if(seenTasks.has(candidateTaskId)) errors.push(`${candidateTaskId}: duplicate preflight visual task`);
   seenTasks.add(candidateTaskId);
-  const visualTask=visualReviewRoot.visualReviews?.[candidateTaskId]||{};
+  const visualTask=reviewsByTask.get(candidateTaskId)||{};
   const decision=visualTask.decision;
   const reviewerId=visualTask.reviewerId;
   const reviewedAt=visualTask.reviewedAt;
   const reviewNotes=visualTask.reviewNotes;
-  const reviewChecks=visualTask.reviewChecks||{};
+  const reviewChecks=visualTask.checks||{};
   const controlledChecksComplete=['scienceAccuracy','labelingAccuracy','misconceptionSafety','accessibilityQuality','provenanceRights','responsiveLegibility'].every(key=>reviewChecks[key]===true);
-  const reviewerEvidenceComplete=decision==='approved' && Boolean(reviewerId) && Boolean(reviewedAt) && Boolean(reviewNotes) && controlledChecksComplete;
+  const reviewerEvidenceComplete=decision==='approved' && Boolean(reviewerId) && Boolean(visualTask.reviewerName) && Boolean(reviewedAt) && String(reviewNotes||'').trim().length>=40 && controlledChecksComplete;
   const queueRow=visualById.get(candidate.lessonId)||{};
   const assetPaths=Array.isArray(queueRow.canonicalAssetPaths)?queueRow.canonicalAssetPaths:[];
   const expectedTarget=String(candidate.targetRepositoryPath||'');
   const safeTarget=controlledTarget(candidate);
   if(!safeTarget) errors.push(`${candidateTaskId}: target must match controlled lesson ID, role, and ordinal filename`);
-  const assetPresent=safeTarget && assetPaths.includes(expectedTarget) && fs.existsSync(path.join(root,expectedTarget));
-  const eligible=Boolean(candidate.machinePreflightPassed) && reviewerEvidenceComplete && assetPresent;
+  const actual=inspectApprovedVisual(root,{...candidate,repositoryPath:expectedTarget});
+  const assetPresent=safeTarget && assetPaths.includes(expectedTarget) && actual.exists && actual.pngSignatureValid;
+  const hashMatched=assetPresent && visualTask.targetRepositoryPath===expectedTarget && exactReviewHash(visualTask,actual.digest);
+  const eligible=Boolean(candidate.machinePreflightPassed) && reviewerEvidenceComplete && hashMatched && Number(candidate.claimEvidenceCount)>0;
+  if(decision==='approved'&&!hashMatched)errors.push(candidateTaskId+': approved review SHA-256 or target differs from current raster');
   if(decision==='approved'&&!reviewerEvidenceComplete) errors.push(`${candidateTaskId}: approval is incomplete without reviewer identity, date, notes, and all six controlled review checks`);
   rows.push({
     lessonId:candidate.lessonId,
@@ -63,7 +72,9 @@ for(const candidate of preflight.candidates||[]){
       reviewedAt:reviewedAt??null,
       reviewNotes:reviewNotes??null,
       reviewChecks,
-      evidenceComplete:reviewerEvidenceComplete
+      reviewedSha256:visualTask.reviewedSha256??null,
+      hashMatched,
+      evidenceComplete:reviewerEvidenceComplete&&hashMatched
     },
     promotionEligible:eligible,
     publicationEffect:'none'

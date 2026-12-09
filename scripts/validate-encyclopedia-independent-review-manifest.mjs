@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { projectVisualReviews } from './lib/encyclopedia-visual-review-projection.mjs';
 
 const file='data/encyclopedia-independent-review-manifest.json';
 if(!fs.existsSync(file)){
@@ -16,7 +17,7 @@ const visualLedgerFile='data/encyclopedia-visual-review-ledger.json';
 const visualLedger=fs.existsSync(visualLedgerFile)
   ? JSON.parse(fs.readFileSync(visualLedgerFile,'utf8'))
   : {lessons:[]};
-const visualLedgerById=new Map((Array.isArray(visualLedger.lessons)?visualLedger.lessons:[]).map(row=>[row.lessonId,row]));
+const visualLedgerById=projectVisualReviews(visualLedger,new Set(registryState.entries.map(entry=>entry.id)));
 
 const sameJson=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
 const hasReviewerEvidence=task=>
@@ -43,27 +44,11 @@ for(let i=0;i<rows.length;i++){
       continue;
     }
 
-    const ledgerRow=visualLedgerById.get(row.lessonId)||null;
-    const manifestHasEvidence=hasReviewerEvidence(task);
-    const ledgerHasEvidence=Boolean(ledgerRow?.decision);
-
-    if(manifestHasEvidence&&!ledgerHasEvidence){
-      errors.push(row.lessonId+': teachingVisual reviewer evidence is present without a validated visual-review ledger decision.');
-      continue;
-    }
-    if(!manifestHasEvidence&&ledgerHasEvidence){
-      errors.push(row.lessonId+': validated visual-review ledger decision was not projected into the independent-review manifest.');
-      continue;
-    }
-    if(manifestHasEvidence&&ledgerHasEvidence){
-      if(task.reviewerDecision!==ledgerRow.decision) errors.push(row.lessonId+': visual reviewerDecision does not match visual-review ledger.');
-      if(task.reviewerId!==ledgerRow.reviewerId) errors.push(row.lessonId+': visual reviewerId does not match visual-review ledger.');
-      if(task.reviewerName!==ledgerRow.reviewerName) errors.push(row.lessonId+': visual reviewerName does not match visual-review ledger.');
-      if(task.reviewedAt!==ledgerRow.reviewedAt) errors.push(row.lessonId+': visual reviewedAt does not match visual-review ledger.');
-      if(task.reviewNotes!==ledgerRow.reviewNotes) errors.push(row.lessonId+': visual reviewNotes do not match visual-review ledger.');
-      if(task.reviewSourcePacket!==ledgerRow.sourcePacket) errors.push(row.lessonId+': visual reviewSourcePacket does not match visual-review ledger.');
-      if(!sameJson(task.reviewChecks,ledgerRow.checks)) errors.push(row.lessonId+': visual reviewChecks do not match visual-review ledger.');
-    }
+    if(hasReviewerEvidence(task))errors.push(row.lessonId+': lesson-level visual approval is prohibited.');
+    const expectedReviews=visualLedgerById.get(row.lessonId)||{};
+    const actualReviews=task.visualReviews||{};
+    if(!sameJson(Object.keys(actualReviews).sort(),Object.keys(expectedReviews).sort()))errors.push(row.lessonId+': exact visual-review identities differ from ledger.');
+    for(const key of Object.keys(expectedReviews))if(!sameJson(actualReviews[key],expectedReviews[key]))errors.push(key+': projected review differs from ledger.');
   }
 
   if(row.reviewTasks?.assessmentRationales?.required!==true) errors.push(row.lessonId+': rationale independent review must remain required.');
@@ -72,10 +57,10 @@ for(let i=0;i<rows.length;i++){
 }
 
 const summary=data.summary||{};
-const importedVisualDecisions=rows.filter(x=>Boolean(x.reviewTasks?.teachingVisual?.reviewerDecision)).length;
-const importedVisualApprovals=rows.filter(x=>x.reviewTasks?.teachingVisual?.reviewerDecision==='approved').length;
-const ledgerDecisions=[...visualLedgerById.values()].filter(x=>Boolean(x.decision)).length;
-const ledgerApprovals=[...visualLedgerById.values()].filter(x=>x.decision==='approved').length;
+const importedVisualDecisions=rows.reduce((sum,x)=>sum+Object.keys(x.reviewTasks?.teachingVisual?.visualReviews||{}).length,0);
+const importedVisualApprovals=rows.reduce((sum,x)=>sum+Object.values(x.reviewTasks?.teachingVisual?.visualReviews||{}).filter(v=>v.decision==='approved').length,0);
+const ledgerDecisions=[...visualLedgerById.values()].flatMap(Object.values).length;
+const ledgerApprovals=[...visualLedgerById.values()].flatMap(Object.values).filter(x=>x.decision==='approved').length;
 
 if(Number(summary.generatedReviewerDecisions)!==0) errors.push('Generated reviewer decision count must remain zero.');
 if(Number(summary.lessonCount)!==rows.length) errors.push('Summary lessonCount mismatch.');

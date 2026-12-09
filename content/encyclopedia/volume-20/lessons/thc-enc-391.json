@@ -18,10 +18,12 @@
   "coreScience": [
     "Qualitative traits form discrete classes under a sufficiently clear model, such as presence of a validated resistance allele or major chemotype category in a defined cross. Quantitative traits form continuous distributions because many genes, environment, development, and measurement contribute. Plant height, yield, flowering time, total cannabinoid concentration, volatile abundance, and disease severity are commonly quantitative even when breeders apply pass/fail thresholds.",
     "A trait can have both major-gene and quantitative components. Cannabinoid ratio can show Mendelian-like classes while absolute concentration remains polygenic and environmentally sensitive. Powdery mildew response can involve major resistance or susceptibility loci plus smaller loci, pathogen isolate, leaf stage, and environment. A visual category may hide a continuous measurement.",
-    "Qualitative selection can be efficient when class definitions are accurate and the phenotype or marker has high penetrance. Quantitative selection requires replicated measurements, family information, environmental sampling, and statistical estimates. Converting every trait to a score does not make it objective; scale construction, observer training, repeatability, and missing values matter. Selection thresholds should be set before looking at preferred individuals."
+    "Qualitative selection can be efficient when class definitions are accurate and the phenotype or marker has high penetrance. Quantitative selection requires replicated measurements, family information, environmental sampling, and statistical estimates. Converting every trait to a score does not make it objective; scale construction, observer training, repeatability, and missing values matter. Selection thresholds should be set before looking at preferred individuals.",
+    "Discrete classifications may arise when a continuous underlying variable is divided by a threshold. The observed number of classes is therefore not sufficient to infer the number of contributing loci."
   ],
   "cultivationRelevance": [
-    "Write the biological model, measurement scale, unit, and decision rule for every selected trait. Preserve raw values even when a pass/fail decision is required."
+    "Write the biological model, measurement scale, unit, and decision rule for every selected trait. Preserve raw values even when a pass/fail decision is required.",
+    "Interpret a trait classification by examining the scale and the observations used to construct it. Nominal categories have no inherent order, ordinal categories have an order but not necessarily equal intervals, and continuous measurements retain numerical distances. The statistical interpretation depends on that distinction. A score derived from an observer's judgment should not be treated as an instrument measurement without evidence of agreement, repeatability and an appropriate definition of the scale."
   ],
   "measureAndRecord": [
     "Define the trait before selection: state whether it is categorical, ordinal, continuous, or thresholded; record the unit or class definition, observer or instrument, developmental stage, and the population in which the trait is being evaluated.",
@@ -29,9 +31,9 @@
     "At selection, document the threshold or ranking rule, why it was chosen, how much of the population was retained, and whether the decision depends on a qualitative major-effect trait, a quantitative distribution, or both."
   ],
   "misconceptions": [
-    "A trait with three visible classes must be controlled by one gene. Discrete-looking classes can arise from thresholds, epistasis, multiple loci, environment, or scoring conventions.",
-    "A numeric score is automatically quantitative and reliable. Numbers can still represent subjective ordinal ratings; repeatability, calibration, and biological meaning must be established.",
-    "Major-gene resistance eliminates environmental effects. Even a major resistance allele can show background, isolate, developmental, or environmental dependence."
+    "A trait with three visible classes must be controlled by one gene: Discrete-looking classes can arise from thresholds, epistasis, multiple loci, environment, or scoring conventions.",
+    "A numeric score is automatically quantitative and reliable: Numbers can still represent subjective ordinal ratings; repeatability, calibration, and biological meaning must be established.",
+    "Major-gene resistance eliminates environmental effects: Even a major resistance allele can show background, isolate, developmental, or environmental dependence."
   ],
   "evidenceLimits": [
     "Whether a trait behaves as qualitative or quantitative depends on genetic architecture, measurement resolution, population, environment, and the decision being made.",
