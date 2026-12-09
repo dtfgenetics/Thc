@@ -118,7 +118,7 @@ jobs:
             echo 'No WordPress write performed; no cache mutation requested.'
           fi
 
-      - name: Verify origin and ordinary visitor approved-only library
+      - name: Verify public approved-only library at origin and ordinary visitor URLs
         id: verify
         shell: bash
         run: |
