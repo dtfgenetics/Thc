@@ -4,7 +4,18 @@ import {explainSearchMatch} from './thc-search-explain-v1.js';
 const input=document.querySelector('[data-search-input]');
 const results=document.querySelector('[data-search-results]');
 const status=document.querySelector('[data-search-status]');
-const filters=[...document.querySelectorAll('[data-search-filter]')];
+const filterHost=document.querySelector('[data-search-filters]');
+const PAGE_SIZE=30;
+let shown=PAGE_SIZE;
+let ready=false;
+const more=document.createElement('button');
+more.type='button';
+more.className='search-load-more';
+more.textContent='Show more resources';
+more.hidden=true;
+more.setAttribute('aria-label','Show more education resources');
+results.after(more);
+more.addEventListener('click',()=>{shown+=PAGE_SIZE;render()});
 let documents=[];
 let fuse=null;
 let activeType='all';
@@ -54,15 +65,21 @@ function visibleDocs(){
   // cannot crowd out matches in the selected category.
   const base=q&&fuse?fuse.search(q).map(row=>row.item):documents;
   const filtered=activeType==='all'?base:base.filter(item=>normalize(item.type)===normalize(activeType));
-  return q?filtered.slice(0,80):filtered;
+  return filtered;
 }
 
 function render(){
-  const rows=visibleDocs();
+  if(!ready)return;
+  const matches=visibleDocs();
+  const rows=matches.slice(0,shown);
   const q=input.value.trim();
+  const count=matches.length;
   status.textContent=q
-    ? `${rows.length} result${rows.length===1?'':'s'} for “${q}”`
-    : `${rows.length} education resource${rows.length===1?'':'s'} available`;
+    ? `${count} result${count===1?'':'s'} for “${q}”`
+    : `${count} education resource${count===1?'':'s'} available`;
+  if(rows.length<count)status.textContent+=` · showing ${rows.length} of ${count}`;
+  more.hidden=rows.length>=count;
+  more.textContent=`Show more resources (${Math.max(0,count-rows.length)} remaining)`;
   results.innerHTML=rows.length?rows.map(item=>{const match=q?explainSearchMatch(item,q):null;return `
     <article class="search-card">
       <div class="search-meta"><span>${esc(item.type)}</span><code>${esc(item.id)}</code></div>
@@ -75,14 +92,20 @@ function render(){
     : '<div class="empty"><strong>No matching resource found.</strong><span>Try a broader term such as roots, VPD, pests, lighting, cloning, pH, EC, trichomes or breeding.</span></div>';
 }
 
-for(const button of filters){
-  button.addEventListener('click',()=>{
-    activeType=button.dataset.searchFilter;
-    filters.forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
-    syncUrl();render();
+function selectType(type){
+  activeType=type;
+  shown=PAGE_SIZE;
+  filterHost.querySelectorAll('[data-search-filter]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(normalize(button.dataset.searchFilter)===normalize(activeType)));
   });
+  syncUrl();
+  render();
 }
-input.addEventListener('input',()=>{syncUrl();render()});
+filterHost.addEventListener('click',event=>{
+  const button=event.target.closest('[data-search-filter]');
+  if(button&&filterHost.contains(button))selectType(button.dataset.searchFilter);
+});
+input.addEventListener('input',()=>{shown=PAGE_SIZE;syncUrl();render()});
 
 const loadPayload=(embedded,url,label)=>embedded
   ? Promise.resolve(embedded)
@@ -122,21 +145,14 @@ Promise.all([
     const requestedType=params.get('type');
     if(requestedQuery)input.value=requestedQuery;
     const types=[...new Set(documents.map(x=>x.type).filter(Boolean))].sort();
-    const filterHost=document.querySelector('[data-search-filters]');
     for(const type of types){
       const b=document.createElement('button');
       b.type='button'; b.dataset.searchFilter=type; b.setAttribute('aria-pressed','false'); b.textContent=type;
-      b.addEventListener('click',()=>{
-        activeType=type;
-        [...filterHost.querySelectorAll('[data-search-filter]')].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-        syncUrl();render();
-      });
       filterHost.append(b);
     }
-    if(requestedType&&types.some(type=>normalize(type)===normalize(requestedType)))activeType=requestedType;
-    const requestedButton=[...filterHost.querySelectorAll('[data-search-filter]')].find(x=>normalize(x.dataset.searchFilter)===normalize(activeType));
-    if(requestedButton)[...filterHost.querySelectorAll('[data-search-filter]')].forEach(x=>x.setAttribute('aria-pressed',String(x===requestedButton)));
-    render();
+    const requested=types.find(type=>normalize(type)===normalize(requestedType));
+    ready=true;
+    selectType(requested||'all');
     document.querySelectorAll('[data-static-fallback]').forEach(node=>node.hidden=true);
   })
   .catch(error=>{
