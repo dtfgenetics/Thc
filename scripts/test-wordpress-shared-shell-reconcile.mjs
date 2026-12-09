@@ -53,7 +53,7 @@ new Function(wrapper);
 new Function(Buffer.from(payload,'base64').toString('utf8'));
 
 for(const token of ['.dtf-global-icon{width:44px!important;height:44px!important', '.dtf-global-menu{min-width:44px!important;height:44px!important']){
-  assert.match(`${SITEWIDE_HEADER_STYLE_TAG}${SITEWIDE_MOBILE_POLISH_STYLE_TAG}`, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g,'\\for(const id of ['dtf-sitewide-header-v6-script','dtf-content-density-v1-script','dtf-sitewide-visual-repair-v2-script']){')));
+  assert.ok(`${SITEWIDE_HEADER_STYLE_TAG}${SITEWIDE_MOBILE_POLISH_STYLE_TAG}`.includes(token), `Missing touch target: ${token}`);
 }
 assert.doesNotMatch(SITEWIDE_MOBILE_POLISH_STYLE_TAG,/\.dtf-global-icon\{width:(?:3[0-9]|4[0-3])px!important/);
 assert.doesNotMatch(SITEWIDE_MOBILE_POLISH_STYLE_TAG,/\.dtf-global-menu\{min-width:(?:3[0-9]|4[0-3])px!important/);
