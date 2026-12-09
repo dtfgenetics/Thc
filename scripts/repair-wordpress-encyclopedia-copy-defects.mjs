@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 import { writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import path from 'node:path';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
-import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME||'';
@@ -21,12 +20,7 @@ const orphanCitationLabel=/\\s{2,}(?:Open source|Publisher record)\\s*$/i;
 const refreshCitationDisplay=process.env.ENC_COPY_REPAIR_REFRESH_CITATION_DISPLAY==='true';
 const genericMisconceptionPlaceholder=/Correction:\s*See the (?:controlled )?lesson evidence and context\.?/i;
 const joinedClaimBoundary=/[.!?](?:Claim|Misconception|Correction):/i;
-const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({
-  id:a.id,title:a.title,objective:a.objective,terms:a.terms,coreScience:a.coreScience,
-  cultivationRelevance:a.cultivationRelevance,measureAndRecord:a.measureAndRecord,
-  misconceptions:a.misconceptions,evidenceLimits:a.evidenceLimits,crossLinks:a.crossLinks,
-  sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts
-})).digest('hex').slice(0,24);
+
 const hasStructuredData=(html,id)=>String(html||'').includes('application/ld+json') &&
   String(html||'').includes('"LearningResource"') &&
   String(html||'').includes('"Article"') &&
