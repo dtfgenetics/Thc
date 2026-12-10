@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {publishVerifiedPage,wordpressPageMatches,assessRecovery,restoreVerifiedPage} from '../lib/wordpress-verified-page.mjs';
@@ -47,3 +48,33 @@ const rollbackFixture = async mode => {
 
 };
 for(const [mode,status,writes,records,error] of rollbackCases){test('rollback '+mode,async()=>{const v=await rollbackFixture(mode);assert.deepEqual(v,{status,writes,records:records?records.split(','):[],error,locked:false});});}
+
+const canonical = {slug:'thc-enc-001',title:'Title',status:'publish',parent:7,
+  content:'new',excerpt:'Excerpt',comment_status:'closed'};
+const sha256 = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+
+for(const field of ['title','excerpt']){
+  test('rejects markup-only raw '+field+' read-back without replaying the write',async()=>{
+    const saved={...recoveryPage,[field]:{raw:'<strong>'+canonical[field]+'</strong>'}};
+    assert.equal(wordpressPageMatches(saved,canonical,42),true,'legacy no-op remains unchanged');
+    const journal={};
+    let writes=0;
+    await assert.rejects(publishVerifiedPage({payload:canonical,existingId:42,
+      write:async()=>{writes++;return {id:42}},read:async()=>saved,
+      record:async(stage,{pageId})=>{journal[stage]={...prepared,stage,pageId,desiredSha256:sha256(canonical)}}
+    }),/read-back mismatch/);
+    assert.equal(writes,1);
+    assert.deepEqual(Object.keys(journal),['prepared','acknowledged']);
+    assert.equal(assessRecovery({...journal,candidates:[saved],hashPayload:sha256}).status,'diverged-or-normalized');
+  });
+}
+
+test('verified raw fields and recovery agree on the identical saved response',async()=>{
+  const journal={};
+  const saved=await publishVerifiedPage({payload:canonical,existingId:42,write:async()=>({id:42}),
+    read:async()=>recoveryPage,record:async(stage,{pageId})=>{
+      journal[stage]={...prepared,stage,pageId,desiredSha256:sha256(canonical)};
+    }});
+  assert.ok(journal.verified);
+  assert.equal(assessRecovery({...journal,candidates:[saved],hashPayload:sha256}).status,'applied');
+});

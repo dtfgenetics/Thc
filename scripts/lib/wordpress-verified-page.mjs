@@ -1,4 +1,4 @@
-// Single-operation publishing protocol. No mutation retries; caller persists pre-write backup.
+// Legacy no-op policy avoids rewriting existing pages for title/excerpt markup alone.
 export function wordpressPageMatches(page,payload,expectedId){
   const normalized=value=>String(value).replace(/<[^>]+>/g,'').trim();
   return Number.isSafeInteger(expectedId)&&expectedId>0&&Number(page?.id)===expectedId&&
@@ -9,6 +9,15 @@ export function wordpressPageMatches(page,payload,expectedId){
     normalized(page.excerpt.raw)===normalized(payload.excerpt);
 }
 
+// Use the same edit-context fields for write verification and journal recovery.
+function rawPagePayload(page){
+  if(!['title','content','excerpt'].every(k=>typeof page?.[k]?.raw==='string'))return null;
+  // Keep the canonical publisher's field order for the journal SHA-256.
+  return {slug:page.slug,title:page.title.raw,status:page.status,parent:Number(page.parent),
+    content:page.content.raw,excerpt:page.excerpt.raw,comment_status:page.comment_status};
+}
+
+// Single-operation publishing protocol. No mutation retries; caller persists pre-write backup.
 export async function publishVerifiedPage({payload,existingId=null,write,read,record,wait=async()=>{}}){
   if(existingId!==null&&(!Number.isSafeInteger(existingId)||existingId<=0))throw new Error('Invalid existing WordPress page ID');
   await record('prepared',{pageId:existingId});
@@ -20,7 +29,8 @@ export async function publishVerifiedPage({payload,existingId=null,write,read,re
   await record('acknowledged',{pageId:id});
   await wait();
   const saved=await read(id);
-  if(!wordpressPageMatches(saved,payload,id))
+  const observed=rawPagePayload(saved);
+  if(saved?.id!==id||!observed||!Object.entries(observed).every(([field,value])=>value===payload[field]))
     throw new Error(`WordPress read-back mismatch for ${payload.slug} (page ${id}); batch halted`);
   await record('verified',{pageId:id});
   return saved;
@@ -40,9 +50,8 @@ export function assessRecovery({prepared,acknowledged=null,verified=null,candida
   if(candidates.length!==1)return result(candidates.length===0?'not-observed':'ambiguous-identity',id);
   const p=candidates[0];
   if(!validId(p?.id)||(id!==null&&p.id!==id)||p.slug!==prepared.slug||Number(p.parent)!==prepared.parent)return result('identity-conflict',id);
-  const raw=['title','content','excerpt'].every(k=>typeof p[k]?.raw==='string');
-  if(!raw)return result('missing-raw-fields',p.id);
-  const payload={slug:p.slug,title:p.title.raw,status:p.status,parent:Number(p.parent),content:p.content.raw,excerpt:p.excerpt.raw,comment_status:p.comment_status};
+  const payload=rawPagePayload(p);
+  if(!payload)return result('missing-raw-fields',p.id);
   if(hashPayload(payload)===prepared.desiredSha256)return result('applied',p.id);
   if(snapshot&&snapshot.id===p.id&&snapshot.slug===p.slug&&snapshot.status===p.status&&Number(snapshot.parent)===Number(p.parent)&&snapshot.comment_status===p.comment_status&&['title','content','excerpt'].every(k=>typeof snapshot[k]?.raw==='string'&&snapshot[k].raw===p[k].raw))return result('matches-pre-write',p.id);
   return result('diverged-or-normalized',p.id);
