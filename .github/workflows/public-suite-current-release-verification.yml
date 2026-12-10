@@ -52,7 +52,7 @@ jobs:
         id: atlas_runtime
         run: node scripts/verify-atlas-runtime-live.mjs
       - name: Verify current public game releases and required runtime assets
-        if: steps.atlas_runtime.outcome == 'success' || steps.atlas_runtime.outcome == 'failure'
+        if: ${{ !cancelled() && (steps.atlas_runtime.outcome == 'success' || steps.atlas_runtime.outcome == 'failure') }}
         env:
           DTF_SITE_URL: https://dtfseeds.com
           DTF_LIVE_VERIFY_ATTEMPTS: '8'
