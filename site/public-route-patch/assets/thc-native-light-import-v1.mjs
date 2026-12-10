@@ -1,5 +1,6 @@
 import {createCultivationRecord} from './thc-cultivation-data-core-v1.mjs';
 import {loadCultivationData,collectCultivationRecord} from './thc-cultivation-data-store-v1.mjs';
+import {normalizeLightReading} from './thc-light-lab-reading-v1.mjs';
 
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const label=(v,max=200)=>typeof v==='string'&&v.trim().length>0&&v.length<=max;
@@ -75,6 +76,29 @@ function iosEvidenceVerifier(corpus){
   const value=interpolate(c.signal);
   return value===null?null:{value,start:c.start,end:c.end};
  };
+}
+
+// Native companion adapter: recompute from original evidence, never accept a
+// native caller's claimed PPFD. Wall-clock freshness is checked separately by
+// the host; native monotonic timestamps remain local to the capture session.
+export function evaluateNativeCameraCapture(corpus,capture){
+ if(corpus?.basis!=='ppfd')return null;
+ const result=iosEvidenceVerifier(corpus)?.(capture);
+ return result&&result.value>=0&&result.value<=3000?
+  Object.freeze({...result,basis:'ppfd',verification:'experimental-reference-estimate'}):null;
+}
+
+export function nativeCameraReading(packet,{wallNow=Date.now(),now=performance.now()}={}){
+ if(!packet||packet.schema!=='thc-native-camera-reading@1'||!label(packet.id,160)||
+    !dateMs(packet.capturedAtEpochMs)||!Number.isFinite(wallNow)||
+    packet.capturedAtEpochMs>wallNow||wallNow-packet.capturedAtEpochMs>=1500)return null;
+ const result=evaluateNativeCameraCapture(packet.calibrationEvidence,packet.capture);
+ if(!result)return null;
+ const age=wallNow-packet.capturedAtEpochMs;
+ return normalizeLightReading({id:packet.id,source:'camera',basis:'ppfd',value:result.value,
+  label:('Native camera reference: '+packet.calibrationEvidence.referenceInstrument).slice(0,160),
+  capturedAt:new Date(packet.capturedAtEpochMs).toISOString(),receivedAt:now,
+  expiresAt:now+1500-age},now);
 }
 
 function gridSummary(x){

@@ -5,21 +5,27 @@ const value=id=>el(id).value;
 const setupIds=['rows','cols','width','depth','unitSystem','fixtureModel','fixtureCount','mountHeight','dimmer','sensorModel','method'];
 const setup=()=>JSON.stringify(setupIds.map(value));
 const source=()=>value('guidedMapSource');
-let session=null,writing=false;
+let session=null,writing=false,paused=false;
 const say=message=>{el('guidedMapStatus').textContent=message};
 function render(){
- const s=session?.state(),active=!!s,ready=active&&!s.complete;
+ const s=session?.state(),active=!!s,ready=active&&!paused&&!s.complete;
  el('guidedMapBegin').disabled=active;
  el('guidedMapStop').disabled=!active;
  el('guidedMapSource').disabled=active;el('guidedMapInstrument').disabled=active;
  el('guidedMapReading').disabled=!ready;el('guidedMapConfirm').disabled=!ready;
  el('guidedMapCapture').disabled=!ready||!el('guidedMapConfirm').checked||value('guidedMapReading').trim()==='';
- el('guidedMapUndo').disabled=!active||!s.count;
- el('guidedMapPosition').textContent=!s?'Choose a grid and start a survey.':s.complete?'Complete: '+s.count+' of '+s.total+' points recorded. Save your survey below.':'Point '+(s.count+1)+' of '+s.total+' · Row '+s.next.row+', column '+s.next.col;
+ el('guidedMapUndo').disabled=!active||paused||!s.count;
+ el('guidedMapPosition').textContent=!s?'Choose a grid and start a survey.':paused?'Survey paused · '+s.count+' of '+s.total+' points recorded. Return to Map and reopen this panel to continue.':s.complete?'Complete: '+s.count+' of '+s.total+' points recorded. Save your survey below.':'Point '+(s.count+1)+' of '+s.total+' · Row '+s.next.row+', column '+s.next.col;
  cells().forEach((input,i)=>{if(ready&&i===s.next.index)input.setAttribute('aria-current','step');else input.removeAttribute('aria-current')});
 }
 function resetInput(){el('guidedMapReading').value='';el('guidedMapConfirm').checked=false}
-function end(message){session=null;resetInput();say(message);render()}
+function end(message){session=null;paused=false;resetInput();say(message);render()}
+function updateVisibility(){
+ if(!session)return;
+ const visible=!el('map').hidden&&el('guidedMapOptions').open;
+ if(!visible&&!paused){paused=true;resetInput();say('Survey paused. Recorded points are retained; enter a fresh reading when you return.');render();}
+ else if(visible&&paused&&validate()){paused=false;resetInput();say('Survey resumed. Confirm a fresh reading at the indicated point.');render();}
+}
 function matches(){
  const s=session?.state(),inputs=cells();
  return s&&setup()===s.setup&&inputs.length===s.total&&inputs.every((x,i)=>s.values[i]===null?x.value==='':x.value!==''&&Number(x.value)===s.values[i]);
@@ -31,6 +37,7 @@ function put(index,value){
 }
 el('guidedMapBegin').addEventListener('click',()=>{
  if(session)return;
+ paused=false;
  const instrument=value('guidedMapInstrument').trim();
  if(!instrument){say('Identify the instrument or experimental estimate setup.');return}
  if(cells().some(x=>x.value!=='')){say('Start with an empty grid; existing readings were not changed.');return}
@@ -45,7 +52,7 @@ el('guidedMapBegin').addEventListener('click',()=>{
 });
 el('guidedMapReading').addEventListener('input',render);el('guidedMapConfirm').addEventListener('change',render);
 el('guidedMapCapture').addEventListener('click',()=>{
- if(!validate())return;
+ if(paused||!validate())return;
  const s=session.state(),raw=value('guidedMapReading').trim();
  if(!s.next||!raw)return;
  const result=session.capture({index:s.next.index,value:Number(raw),confirmed:el('guidedMapConfirm').checked,source:source(),setup:setup()});
@@ -54,7 +61,7 @@ el('guidedMapCapture').addEventListener('click',()=>{
  resetInput();say(result.complete?'Survey complete. Save or export the map using the existing survey tools.':'Reading recorded. Move to the next point before entering a fresh reading.');render();
 });
 el('guidedMapUndo').addEventListener('click',()=>{
- if(!validate())return;
+ if(paused||!validate())return;
  const result=session.undo();if(!result)return;
  if(!put(result.next.index,null)){end('Grid changed before undo.');return}
  resetInput();say('Last point removed. Measure it again.');render();
@@ -63,6 +70,6 @@ el('guidedMapStop').addEventListener('click',()=>end('Guidance ended. Recorded v
 for(const id of setupIds)for(const event of ['input','change'])el(id).addEventListener(event,()=>{if(!writing&&session)validate()});
 el('ppfdGrid').addEventListener('input',()=>{if(!writing&&session)validate()});
 new MutationObserver(()=>{if(!writing&&session){if(validate())render()}}).observe(el('ppfdGrid'),{childList:true});
-document.addEventListener('lightlab:viewchange',event=>{if(session&&event.detail?.view!=='map')end('Guidance ended when leaving Map. Recorded values remain.');});
-el('guidedMapOptions').addEventListener('toggle',()=>{if(session&&!el('guidedMapOptions').open)end('Guidance ended. Recorded values remain.');});
+document.addEventListener('lightlab:viewchange',updateVisibility);
+el('guidedMapOptions').addEventListener('toggle',updateVisibility);
 render();
