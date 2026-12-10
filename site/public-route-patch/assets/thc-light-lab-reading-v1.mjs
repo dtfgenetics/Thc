@@ -9,7 +9,7 @@ export function normalizeLightReading(input,now){
     typeof input.capturedAt!=='string'||!Number.isFinite(Date.parse(input.capturedAt)))return null;
  return Object.freeze({id:input.id,source:input.source,basis:input.basis,value:input.value,
   label:input.label,capturedAt:input.capturedAt,receivedAt:input.receivedAt,expiresAt:input.expiresAt,
-  verification:input.source==='bluetooth'?'instrument-reported-unverified':input.source==='ambient-lux'&&input.model==='spectrum'?'spectrum-estimate-unverified':'experimental-reference-estimate'});
+  verification:input.source==='bluetooth'?'instrument-reported-unverified':(input.source==='ambient-lux'||input.source==='manual-lux')&&input.model==='spectrum'?'spectrum-estimate-unverified':'experimental-reference-estimate'});
 }
 export const loggerBasis=reading=>reading.basis;
 export function snapshotLogFields(reading){
