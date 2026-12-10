@@ -47,3 +47,29 @@ export function assessRecovery({prepared,acknowledged=null,verified=null,candida
   if(snapshot&&snapshot.id===p.id&&snapshot.slug===p.slug&&snapshot.status===p.status&&Number(snapshot.parent)===Number(p.parent)&&snapshot.comment_status===p.comment_status&&['title','content','excerpt'].every(k=>typeof snapshot[k]?.raw==='string'&&snapshot[k].raw===p[k].raw))return result('matches-pre-write',p.id);
   return result('diverged-or-normalized',p.id);
 }
+
+// Guarded existing-page rollback; live callers must supply a qualified writer lock.
+export function rollbackPayload({prepared,acknowledged,verified,current,snapshot,hashPayload}){
+ const result=assessRecovery({prepared,acknowledged,verified,candidates:current?[current]:[],snapshot,hashPayload});
+ if(prepared.operation!=='update'||!snapshot||snapshot.id!==prepared.pageId||snapshot.slug!==prepared.slug||Number(snapshot.parent)!==prepared.parent)throw Error('Rollback requires matching existing-page snapshot');
+ if(!['publish','draft','private','pending','future'].includes(snapshot.status)||!['open','closed'].includes(snapshot.comment_status)||!['title','content','excerpt'].every(k=>typeof snapshot[k]?.raw==='string'))throw Error('Invalid rollback snapshot');
+ if(result.status==='matches-pre-write')return {status:'already-restored',pageId:snapshot.id};
+ if(result.status!=='applied')throw Error('Rollback refused: '+result.status);
+ return {status:'ready',pageId:snapshot.id,payload:{slug:snapshot.slug,title:snapshot.title.raw,status:snapshot.status,parent:Number(snapshot.parent),content:snapshot.content.raw,excerpt:snapshot.excerpt.raw,comment_status:snapshot.comment_status}};
+}
+
+export async function restoreVerifiedPage({prepared,acknowledged,verified,snapshot,hashPayload,withWriterLock,read,write,record,wait}){
+ if(typeof withWriterLock!=='function')throw Error('Exclusive writer lock required for rollback');
+ return withWriterLock(async()=>{
+   if(prepared?.operation!=='update'||!Number.isSafeInteger(prepared.pageId)||prepared.pageId<=0)throw Error('Rollback does not automatically delete created pages');
+   const current=await read(prepared.pageId);
+   const plan=rollbackPayload({prepared,acknowledged,verified,current,snapshot,hashPayload});
+   if(plan.status==='already-restored')return plan;
+   await publishVerifiedPage({payload:plan.payload,existingId:plan.pageId,write:()=>write(plan.pageId,plan.payload),read:async id=>{
+     const saved=await read(id);
+     if(!['title','content','excerpt'].every(k=>saved?.[k]?.raw===snapshot[k].raw))throw Error('Rollback raw field mismatch');
+     return saved;
+   },record,wait});
+   return {status:'restored',pageId:plan.pageId};
+ });
+}
