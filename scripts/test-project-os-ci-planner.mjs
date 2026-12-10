@@ -102,6 +102,22 @@ for (const [file, domain, check] of [
 }
 const unrelated=run('scripts/unrelated-growlens-example.mjs');
 assert.ok(!unrelated.affectedDomains.some(d=>d.id==='growlens'));
+assert.equal(unrelated.fullValidation,true);
+assert.deepEqual(unrelated.unclassifiedFiles,['scripts/unrelated-growlens-example.mjs']);
+assert.ok(unrelated.broadChecks.includes('verify:project-os-software'));
+for(const file of ['apps/unknown-app/src/main.ts','site/public-route-patch/new-tool/index.html','scripts/lib/unclassified.mjs','configuration/new-runtime.json','docs/unclassified.md']){
+ const plan=run(file);
+ assert.deepEqual(plan.unclassifiedFiles,[file]);
+ assert.equal(plan.fullValidation,true,file);
+ assert.ok(plan.broadChecks.includes('verify:project-os-software'),file);
+}
+const mixedUnknown=run('content/encyclopedia/catalog.json,scripts/lib/unclassified.mjs,scripts/lib/unclassified.mjs');
+assert.deepEqual(mixedUnknown.unclassifiedFiles,['scripts/lib/unclassified.mjs']);
+assert.ok(mixedUnknown.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(mixedUnknown.broadChecks.includes('verify:project-os-software'));
+assert.deepEqual(observer.unclassifiedFiles,[]);
+assert.deepEqual(run('scripts/publish-wordpress-learning-search-indexes.mjs').unclassifiedFiles,[]);
+
 
 // Index transport is independently testable; content changes still require strict editorial gates.
 const indexPublisher=run('scripts/publish-wordpress-learning-search-indexes.mjs');
