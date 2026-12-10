@@ -246,7 +246,17 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
   }
   const result=existing?await wp(`/pages/${existing.id}`,{method:'POST',body:payload}):await wp('/pages',{method:'POST',body:payload});
   if(writeDelayMs>0) await sleep(writeDelayMs);
-  return result;
+  const writtenId=result?.id;
+  if(!Number.isSafeInteger(writtenId)||writtenId<=0||(existing&&writtenId!==existing.id)){
+    throw new Error('WordPress mutation returned an invalid or unexpected page ID; do not replay.');
+  }
+  const fresh=await wp(`/pages/${writtenId}?context=edit`);
+  const verified=fresh?.id===writtenId&&fresh.slug===payload.slug&&
+    fresh.status===payload.status&&fresh.parent===payload.parent&&
+    fresh.comment_status===payload.comment_status&&
+    ['title','content','excerpt'].every(field=>fresh[field]?.raw===payload[field]);
+  if(!verified) throw new Error(`WordPress stored page ${writtenId} differs from intended payload; do not replay.`);
+  return fresh;
 }
 
 const toolLinksFor=(a)=>{

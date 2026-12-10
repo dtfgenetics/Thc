@@ -32,8 +32,8 @@ test('A succeeds, B fails once, and both originals are already durably written',
   const states = new Map([[1, page(1, 'original A')], [2, page(2, 'original B')]]);
   const posts = [];
   await fixture(async (url, options) => {
-    const id = Number(url.match(/lesson-(\d+)/)?.[1] ?? url.split('/').at(-1));
-    if (options.method === 'GET') return Response.json([states.get(id)]);
+    const id = Number(url.match(/lesson-(\d+)/)?.[1] ?? url.split('?')[0].split('/').at(-1));
+    if (options.method === 'GET') return Response.json(url.includes('slug=') ? [states.get(id)] : states.get(id));
     posts.push(id);
     if (id === 2) return Response.json({ code: 'db_update_error' }, { status: 500 });
     states.set(id, page(id, JSON.parse(options.body).content));
@@ -128,3 +128,39 @@ test('snapshot persistence failure prevents the POST', async () => {
     assert.equal(backups.length, 0);
     assert.deepEqual(await readdir(dir), []);
   }, async () => { throw new Error('snapshot disk failure'); });
+});
+
+for (const mode of ['exact','wrong-id','wrong-read-id','wrong-content','wrong-title','wrong-excerpt','wrong-parent','wrong-status','wrong-slug','wrong-comments','rendered-only','new-exact','new-invalid-id','read-fails','post-fails']) {
+  test('authoritative read-back: '+mode, async () => {
+    let posts=0, reads=0;
+    const original=page(1,'old'), desired=page(1,'new');
+    await fixture(async (url, options) => {
+      if(options.method==='POST'){
+        posts++;
+        if(mode==='post-fails') return Response.json({}, {status:500});
+        return Response.json({id:mode==='wrong-id'?2:mode==='new-invalid-id'?null:1});
+      }
+      reads++;
+      if(url.includes('slug=')) return Response.json(mode.startsWith('new-')?[]:[original]);
+      if(mode==='read-fails') return Response.json({}, {status:400});
+      const fresh=JSON.parse(JSON.stringify(desired));
+      if(mode==='wrong-read-id') fresh.id=2;
+      if(mode==='wrong-content') fresh.content.raw='old';
+      if(mode==='wrong-title') fresh.title.raw='wrong';
+      if(mode==='wrong-excerpt') fresh.excerpt.raw='wrong';
+      if(mode==='wrong-parent') fresh.parent=43;
+      if(mode==='wrong-status') fresh.status='draft';
+      if(mode==='wrong-slug') fresh.slug='other';
+      if(mode==='wrong-comments') fresh.comment_status='open';
+      if(mode==='rendered-only') fresh.content={rendered:'new'};
+      return Response.json(fresh);
+    },async ({upsertPage},dir)=>{
+      const op=upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'new'});
+      if(mode==='exact'||mode==='new-exact') assert.equal((await op).content.raw,'new');
+      else await assert.rejects(op,/do not replay|failed 400|failed 500/);
+      assert.equal(posts,1);
+      assert.equal(reads,['wrong-id','new-invalid-id','post-fails'].includes(mode)?1:2);
+      assert.equal((await readdir(dir)).length,mode.startsWith('new-')?0:1);
+    });
+  });
+}
