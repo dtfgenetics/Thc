@@ -125,7 +125,29 @@ jobs:
           console.log('Atlas lesson text-preservation gate passed.');
           NODE
 
+      # Skip only scheduled no-ops after checking the complete canonical file inventory.
+      # Explicit dispatch/manual runs still take the normal reconciliation path.
+      - name: Verify scheduled mirror before copying
+        id: preflight
+        shell: bash
+        env:
+          SYNC_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          canonical_sha="$(git -C /tmp/tools rev-parse HEAD)"
+          pinned_sha="$(sed -n 's/^commit=//p' site/public-route-patch/assets/release-source-revisions/tools.txt || true)"
+          if [ "$SYNC_EVENT" = schedule ] &&
+             [[ "$canonical_sha" =~ ^[0-9a-f]{40}$ ]] &&
+             [ "$pinned_sha" = "$canonical_sha" ] &&
+             TOOLS_REPO_DIR=/tmp/tools npm run verify:cultivation-reference-tools; then
+            echo "repair=false" >> "$GITHUB_OUTPUT"
+            echo "Scheduled sync: canonical SHA and full byte parity verified; no copying or branch update needed."
+          else
+            echo "repair=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Synchronize canonical tool routes and shared assets
+        if: steps.preflight.outputs.repair == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -163,12 +185,15 @@ jobs:
             > site/public-route-patch/assets/release-source-revisions/tools.txt
 
       - name: Run deterministic tool validation
+        if: steps.preflight.outputs.repair == 'true'
         run: TOOLS_REPO_DIR=/tmp/tools npm run verify:cultivation-reference-tools
 
       - name: Validate canonical sync branch lease contract
+        if: steps.preflight.outputs.repair == 'true'
         run: node --test scripts/test/sync-canonical-tools-lease.test.mjs
 
       - name: Commit mirror update when changed
+        if: steps.preflight.outputs.repair == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
