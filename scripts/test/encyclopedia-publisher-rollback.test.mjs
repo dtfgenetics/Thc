@@ -4,6 +4,8 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+import { publishVerifiedPage, wordpressPageMatches } from '../lib/wordpress-verified-page.mjs';
 
 const source = await readFile(new URL('../publish-wordpress-encyclopedia-canonical-batch.mjs', import.meta.url), 'utf8');
 const start = source.indexOf('const sleep=');
@@ -21,7 +23,8 @@ async function fixture(fetchImpl, run, writeSnapshot = writeFile) {
     const api = vm.runInNewContext(source.slice(start, end) + '\n({upsertPage, request, backups})', {
       process: { env: { WP_WRITE_DELAY_MS: '0' } }, setTimeout: fn => fn(), AbortSignal, Response,
       fetch: fetchImpl, site: 'https://example.invalid', auth: 'fixture', console: { warn() {} },
-      backupDir, path, writeFile: writeSnapshot, preserveExistingLessonVisual: ({content}) => content
+      backupDir, path, writeFile: writeSnapshot, createHash, publishVerifiedPage, wordpressPageMatches,
+      preserveExistingLessonVisual: ({content}) => content
     });
     await run(api, backupDir);
   } finally { await rm(backupDir, { recursive: true, force: true }); }
@@ -31,8 +34,9 @@ test('A succeeds, B fails once, and both originals are already durably written',
   const states = new Map([[1, page(1, 'original A')], [2, page(2, 'original B')]]);
   const posts = [];
   await fixture(async (url, options) => {
-    const id = Number(url.match(/lesson-(\d+)/)?.[1] ?? url.split('/').at(-1));
-    if (options.method === 'GET') return Response.json([states.get(id)]);
+    const parsed = new URL(url);
+    const id = Number(parsed.searchParams.get('slug')?.match(/lesson-(\d+)/)?.[1] ?? parsed.pathname.split('/').at(-1));
+    if (options.method === 'GET') return Response.json(parsed.searchParams.has('slug') ? [states.get(id)] : states.get(id));
     posts.push(id);
     if (id === 2) return Response.json({ code: 'db_update_error' }, { status: 500 });
     states.set(id, page(id, JSON.parse(options.body).content));
@@ -51,6 +55,15 @@ test('A succeeds, B fails once, and both originals are already durably written',
       assert.deepEqual(JSON.parse(JSON.stringify(backups.find(entry => entry.id === id))), snapshot);
     }
     assert.equal(states.get(1).content.raw, 'changed');
+    for (const [slug, stages] of [['lesson-1',['prepared','acknowledged','verified']],['lesson-2',['prepared']]]) {
+      for (const stage of stages) {
+        const journal = JSON.parse(await readFile(path.join(dir, `operation-${slug}-${stage}.json`), 'utf8'));
+        assert.equal(journal.stage, stage);
+        assert.equal(journal.slug, slug);
+        assert.match(journal.desiredSha256, /^[a-f0-9]{64}$/);
+      }
+    }
+    assert.ok(!(await readdir(dir)).includes('operation-lesson-2-acknowledged.json'));
   });
 });
 
@@ -121,3 +134,40 @@ test('snapshot persistence failure prevents the POST', async () => {
     assert.deepEqual(await readdir(dir), []);
   }, async () => { throw new Error('snapshot disk failure'); });
 });
+
+
+test('a successful POST with divergent stored content cannot advance the journal', async () => {
+  const state = page(1, 'old');
+  let posts = 0, reads = 0;
+  await fixture(async (url, options) => {
+    if (options.method === 'POST') { posts++; return Response.json(page(1, 'new')); }
+    reads++;
+    return Response.json(new URL(url).searchParams.has('slug') ? [state] : state);
+  }, async ({upsertPage}, dir) => {
+    await assert.rejects(upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'new'}), /read-back mismatch/);
+    assert.equal(posts, 1);
+    assert.equal(reads, 2);
+    const files = await readdir(dir);
+    assert.ok(files.includes('operation-lesson-1-prepared.json'));
+    assert.ok(files.includes('operation-lesson-1-acknowledged.json'));
+    assert.ok(!files.includes('operation-lesson-1-verified.json'));
+  });
+});
+
+for(const [name,rows,error] of [
+  ['duplicate identities',[page(1,'old'),{...page(1,'old'),id:2}],/Ambiguous WordPress page identity/],
+  ['existing draft',[{...page(1,'old'),status:'draft'}],/Unpublished WordPress page/],
+  ['malformed lookup',{unexpected:true},/Uncertain WordPress page lookup/],
+  ['truncated lookup',Array.from({length:100},()=>page(1,'old')), /Uncertain WordPress page lookup/]
+]){
+  test('no writes after '+name,async()=>{
+    await fixture(async(url,options)=>{
+      assert.equal(options.method,'GET');
+      assert.equal(new URL(url).searchParams.get('status'),'any');
+      return Response.json(rows);
+    },async({upsertPage},dir)=>{
+      await assert.rejects(upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'new'}),error);
+      assert.deepEqual(await readdir(dir),[]);
+    });
+  });
+}

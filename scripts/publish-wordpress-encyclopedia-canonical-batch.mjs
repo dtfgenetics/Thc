@@ -4,6 +4,8 @@ import { prose } from './lib/encyclopedia-instructional-depth.mjs';
 import { displaySourceNote } from './lib/encyclopedia-source-note-display.mjs';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { publishVerifiedPage, wordpressPageMatches } from './lib/wordpress-verified-page.mjs';
 import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 import { learnerFacingWorkedExampleFor } from './lib/encyclopedia-worked-examples.mjs';
 import { encyclopediaStructuredDataHtml } from './lib/encyclopedia-structured-data.mjs';
@@ -180,8 +182,15 @@ async function request(endpoint,{method='GET',body}={}){
 }
 async function wp(endpoint,opts){return (await request(endpoint,opts)).data;}
 async function findPage(slug,parent=null){
-  const rows=await wp(`/pages?slug=${encodeURIComponent(slug)}&context=edit&status=publish&per_page=100`);
-  return rows.find(x=>parent===null||Number(x.parent)===Number(parent))||null;
+  // Include unpublished pages so an existing draft is not mistaken for an absent route.
+  const parentFilter=parent===null?'':`&parent=${encodeURIComponent(parent)}`;
+  const rows=await wp(`/pages?slug=${encodeURIComponent(slug)}&context=edit&status=any&per_page=100${parentFilter}`);
+  if(!Array.isArray(rows)||rows.length>=100) throw new Error(`Uncertain WordPress page lookup for ${slug}`);
+  const matches=rows.filter(x=>x?.slug===slug&&(parent===null||Number(x.parent)===Number(parent)));
+  if(matches.length>1) throw new Error(`Ambiguous WordPress page identity for ${slug}`);
+  const page=matches[0]||null;
+  if(page&&page.status!=='publish') throw new Error(`Unpublished WordPress page already occupies ${slug}; manual review required`);
+  return page;
 }
 async function allChildren(parent){
   const out=[];
@@ -204,20 +213,7 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
     for(const field of ['title','content','excerpt']){
       if(typeof existing[field]?.raw!=='string') throw new Error(`Cannot snapshot raw ${field} for WordPress page ${existing.id}.`);
     }
-    const currentContent=existing.content.raw;
-    const currentTitle=String(existing.title.raw).replace(/<[^>]+>/g,'').trim();
-    const currentExcerpt=String(existing.excerpt.raw).replace(/<[^>]+>/g,'').trim();
-    const desiredTitle=String(title).replace(/<[^>]+>/g,'').trim();
-    const desiredExcerpt=String(excerpt).replace(/<[^>]+>/g,'').trim();
-    const unchanged=
-      currentContent===String(content) &&
-      currentTitle===desiredTitle &&
-      currentExcerpt===desiredExcerpt &&
-      String(existing.status||'')==='publish' &&
-      Number(existing.parent||0)===Number(parent||0) &&
-      String(existing.comment_status||'closed')==='closed';
-
-    if(unchanged){
+    if(wordpressPageMatches(existing,payload,Number(existing.id))){
       return existing;
     }
   }
@@ -236,9 +232,18 @@ async function upsertPage({slug,title,parent,content,excerpt=''}){
     await writeFile(path.join(backupDir,`pre-write-page-${pageId}.json`),JSON.stringify(snapshot,null,2),{flag:'wx',flush:true});
     backups.push(snapshot);
   }
-  const result=existing?await wp(`/pages/${existing.id}`,{method:'POST',body:payload}):await wp('/pages',{method:'POST',body:payload});
-  if(writeDelayMs>0) await sleep(writeDelayMs);
-  return result;
+  // Durable, append-only operation evidence. Never include credentials or edit-only metadata.
+  const desiredSha256=createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  const record=async(stage,{pageId})=>{
+    const entry={schemaVersion:1,stage,slug,parent,pageId,operation:existing?'update':'create',desiredSha256,sourceRevision:process.env.GITHUB_SHA||null,recordedAt:new Date().toISOString()};
+    await writeFile(path.join(backupDir,`operation-${slug}-${stage}.json`),JSON.stringify(entry,null,2),{flag:'wx',flush:true});
+  };
+  return publishVerifiedPage({
+    payload,existingId:existing?Number(existing.id):null,record,
+    write:()=>existing?wp(`/pages/${existing.id}`,{method:'POST',body:payload}):wp('/pages',{method:'POST',body:payload}),
+    read:id=>wp(`/pages/${id}?context=edit&dtf_verify=${Date.now()}`),
+    wait:()=>writeDelayMs>0?sleep(writeDelayMs):Promise.resolve()
+  });
 }
 
 const toolLinksFor=(a)=>{

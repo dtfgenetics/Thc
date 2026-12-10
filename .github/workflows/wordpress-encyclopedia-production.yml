@@ -63,6 +63,8 @@ jobs:
         run: |
           set -euo pipefail
           node --check scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
+          node --check scripts/reconcile-wordpress-publisher-journal.mjs
+          node --test scripts/test/wordpress-verified-page.test.mjs
           node --check scripts/organize-wordpress-encyclopedia-topics.mjs
           node --check scripts/validate-encyclopedia-release-control.mjs
           node --check scripts/validate-encyclopedia-production-pointer.mjs
@@ -350,7 +352,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: thc-encyclopedia-partial-rollback-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.BACKUP_ROOT }}/*/pre-write-page-*.json
+          path: |
+            ${{ env.BACKUP_ROOT }}/*/pre-write-page-*.json
+            ${{ env.BACKUP_ROOT }}/*/operation-*.json
           if-no-files-found: ignore
           retention-days: 30
 

@@ -18,9 +18,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: dtfseeds-encyclopedia-production
-  # Repair runs are idempotent and retry-hardened; a newer repair supersedes an older stuck repair.
-  cancel-in-progress: true
+  group: dtfseeds-learning-runtime-production
+  # Never cancel an active learning/encyclopedia writer mid-mutation.
+  cancel-in-progress: false
 
 jobs:
   repair:
@@ -77,7 +77,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: thc-encyclopedia-repair-rollback-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/dtf-encyclopedia-repair/**/pre-write-page-*.json
+          path: |
+            /tmp/dtf-encyclopedia-repair/**/pre-write-page-*.json
+            /tmp/dtf-encyclopedia-repair/**/operation-*.json
           if-no-files-found: ignore
           retention-days: 30
 
