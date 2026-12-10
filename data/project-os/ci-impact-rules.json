@@ -141,6 +141,24 @@
       ]
     },
     {
+      "id": "wordpress-verified-page-transport",
+      "paths": [
+        "scripts/lib/wordpress-verified-page.mjs",
+        "scripts/test/wordpress-verified-page.test.mjs",
+        "scripts/publish-wordpress-encyclopedia-canonical-batch.mjs"
+      ],
+      "checks": [
+        "verify:project-os-release-proof"
+      ],
+      "nodeChecks": [
+        [
+          "--test",
+          "scripts/test/wordpress-verified-page.test.mjs"
+        ]
+      ],
+      "broadChecks": []
+    },
+    {
       "id": "learning-index-transport",
       "paths": [
         "scripts/publish-wordpress-learning-search-indexes.mjs"
