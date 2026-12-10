@@ -55,7 +55,7 @@
 <p class="muted">Use a supported ambient-light sensor or enter lux from a separate meter. A phone camera image is not a calibrated light reading. Lux measures visible brightness; PPFD requires a reference measurement under the same spectrum and sensor setup.</p>
 <div class="fields">
 <div class="field full"><label for="phoneLightSource">Lux source</label><select id="phoneLightSource"><option value="manual">Manual lux reading</option><option value="sensor">Phone ambient-light sensor (if available)</option></select></div>
-<div class="field full"><label for="phoneLightType">Light type</label><select id="phoneLightType"><option value="reference">Reference-calibrated setup</option><option value="led-warm">White LED — warm</option><option value="led-neutral">White LED — neutral</option><option value="led-cool">White LED — cool</option><option value="sun">Sunlight / daylight</option><option value="hps">HPS / sodium</option><option value="fluorescent">Fluorescent (cool white)</option><option value="red-blue">Red/blue LED — reference calibration needed</option><option value="other">Other — reference calibration needed</option></select><p class="muted">For automatic estimates, choose your light type and start the phone sensor. Spectrum presets do not calibrate phone accuracy. White LED presets use CIE representative spectra; they are not red-enriched grow-light profiles. <a href="https://doi.org/10.25039/CIE.DS.dhcw57sd">CIE 2018 spectrum data</a>, adapted into conversion factors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div>
+<div class="field full"><label for="phoneLightType">Light type</label><select id="phoneLightType"><option value="reference">Reference-calibrated setup</option><option value="led-warm">White LED — warm</option><option value="led-neutral">White LED — neutral</option><option value="led-cool">White LED — cool</option><option value="sun">Sunlight / daylight</option><option value="hps">HPS / sodium</option><option value="fluorescent">Fluorescent (cool white)</option><option value="red-blue">Red/blue LED — reference calibration needed</option><option value="other">Other — reference calibration needed</option></select><p class="muted">Choose your light type and start the phone sensor, or enter a measured lux value and transfer the estimate manually. Spectrum presets do not calibrate phone accuracy. White LED presets use CIE representative spectra; they are not red-enriched grow-light profiles. <a href="https://doi.org/10.25039/CIE.DS.dhcw57sd">CIE 2018 spectrum data</a>, adapted into conversion factors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div>
 <div class="field"><label for="phoneLux">Current lux</label><input id="phoneLux" type="number" min="0" step="any" inputmode="decimal" placeholder="Measured lux"></div>
 <div class="field"><label for="phoneReferenceLux">Reference lux (same device/setup)</label><input id="phoneReferenceLux" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Measured alongside PPFD"></div>
 <div class="field"><label for="phoneReferencePpfd">Reference PPFD (400–700 nm)</label><input id="phoneReferencePpfd" type="number" min="0.01" max="3000" step="any" inputmode="decimal" placeholder="Calibrated quantum meter"></div>
@@ -176,7 +176,7 @@ import {calibrationAgeDays,interpolateCalibration as interpolateSharedCalibratio
 import {timeSeriesStats,integrateTimeSeries} from '/assets/thc-timeseries-core-v1.mjs';
 import {renderTimeSeriesChart} from '/assets/thc-timeseries-chart-v1.mjs';
 import {csvTable} from '/assets/thc-history-core-v1.mjs';
-import {normalizeLightReading,loggerBasis,snapshotLogFields} from '/assets/thc-light-lab-reading-v1.mjs?v=d990aee7b40214b9';
+import {normalizeLightReading,loggerBasis,snapshotLogFields} from '/assets/thc-light-lab-reading-v1.mjs?v=08f61c30d824d3bc';
 const THC=window.THC,$=id=>document.getElementById(id);
 const ppfd=$('ppfd'),hours=$('hours'),stage=$('stage'),method=$('method'),targetMin=$('targetMin'),targetMax=$('targetMax'),targetDli=$('targetDli'),lightPattern=$('lightPattern'),readingOut=$('readingOut'),pointer=$('pointer'),clockfill=$('clockfill');
 let activeSnapshot=null,applyingSnapshot=false;
@@ -205,7 +205,7 @@ function renderReading(){
  $('requiredPpfd').textContent=lightPattern.value==='variable'?'use schedule':light&&light.requiredPpfd!==null?Math.round(light.requiredPpfd):'—';
  $('stageContext').textContent=stageNotes[stage.value];
  $('confidence').textContent=methods[method.value][0];
- $('methodNote').textContent=activeSnapshot?(activeSnapshot.verification==='instrument-reported-unverified'?'Instrument-reported snapshot; calibration and physical accuracy are not independently verified.':activeSnapshot.verification==='spectrum-estimate-unverified'?'Spectrum-based phone estimate; sensor accuracy and the selected light spectrum are unverified.':'Experimental reference-calibrated snapshot; verify the setup and reference meter.'):methods[method.value][1];
+ $('methodNote').textContent=activeSnapshot?(activeSnapshot.verification==='instrument-reported-unverified'?'Instrument-reported snapshot; calibration and physical accuracy are not independently verified.':activeSnapshot.verification==='spectrum-estimate-unverified'?'Spectrum-based lux estimate; meter accuracy and the selected light spectrum are unverified.':'Experimental reference-calibrated snapshot; verify the setup and reference meter.'):methods[method.value][1];
  $('dliCaution').textContent=lightPattern.value==='constant'?'At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes output remains reasonably constant while the lights are on.':'The displayed DLI comes from your time-block schedule. Use a logger for sunlight, clouds, or output that changes too often to represent with stable blocks.';
  renderMapStats();
 }
@@ -237,8 +237,8 @@ function selectedPhoneEstimate(lux){
  const ppfd=lux*spec[0];if(ppfd>3000)return null;
  return {ppfd,withinRange:true,dli:phoneNumber(hours)>=1&&phoneNumber(hours)<=24?calculateStableLight({ppfd,hours:phoneNumber(hours)}).dli:null};
 }
-let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneError='',phoneSamples=[];
-const PHONE_WINDOW_COUNT=5,PHONE_MAX_GAP=1500,PHONE_MIN_SPAN=1000;
+let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneLastValidAt=null,phoneError='',phoneSamples=[];
+const PHONE_WINDOW_COUNT=5,PHONE_MAX_GAP=1500,PHONE_MIN_SPAN=1000,PHONE_STALL_MS=10000;
 function phoneSampleWindow(lux,at){
  if(!Number.isFinite(lux)||lux<=0||lux>200000||!Number.isFinite(at)){phoneSamples=[];return;}
  const last=phoneSamples.at(-1);
@@ -277,8 +277,8 @@ function renderPhoneLight(){
  const message=phoneError||(phoneSource.value==='sensor'&&l===null?'No fresh sensor reading. Start the sensor or switch to manual lux.':l===null?'Enter a valid measured lux value.':transferLux===null?'PPFD transfer unavailable until sensor readings stabilize.':!estimate?'Enter a valid paired lux/PPFD reference. Estimates above the supported PPFD range are rejected.':!estimate.withinRange?'Reading is outside the transfer range. Measure another reference at this intensity.':!phoneContext.value.trim()?'Record the sensor and fixture setup before transferring.':'Experimental estimate only; verify against a quantum meter. Transfer explicitly to use this reading.');
  if(phoneStatus.textContent!==message)phoneStatus.textContent=message;
  if(spectrumMode()){
-  $('applyPhoneLux').disabled=true;
-  phoneStatus.textContent=phoneError||(!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.');
+  $('applyPhoneLux').disabled=phoneSource.value==='sensor'||!usable;
+  phoneStatus.textContent=phoneError||(!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':phoneSource.value==='manual'?(!usable?'Enter a valid measured lux value within the supported range.':'Spectrum-based estimate; accuracy unverified. Use current PPFD estimate to transfer to Meter and DLI.'):!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.');
   if(phoneSource.value==='sensor'&&usable&&phoneReadingAt!==lastSpectrumAt){
    lastSpectrumAt=phoneReadingAt;lastSpectrumId='spectrum-'+phoneReadingAt;
    document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1],receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
@@ -292,7 +292,7 @@ phoneLightType.addEventListener('change',()=>{lastSpectrumAt=null;for(const el o
 function stopPhoneSensor(){
  const active=phoneSensor;phoneSensor=null;if(active){try{active.stop()}catch{}}
  if(typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('lightlab:lux-stop'));
- if(phoneTimer!==null){clearInterval(phoneTimer);phoneTimer=null}phoneReadingAt=null;phoneSamples=[];
+ if(phoneTimer!==null){clearInterval(phoneTimer);phoneTimer=null}phoneReadingAt=null;phoneLastValidAt=null;phoneSamples=[];
  if(phoneSource.value==='sensor'){phoneLux.value='';phoneReferenceLux.value='';phoneReferencePpfd.value='';phoneContext.value='';}
  $('startPhoneLux').disabled=phoneSource.value!=='sensor';$('stopPhoneLux').disabled=true;renderPhoneLight();
 }
@@ -303,18 +303,23 @@ $('startPhoneLux').addEventListener('click',()=>{
  phoneError='';
  if(!window.isSecureContext||typeof window.AmbientLightSensor!=='function'){phoneError='This browser does not expose an ambient-light sensor. Switch to manual lux; no simulated reading is provided.';renderPhoneLight();return}
  try{
-  const active=new window.AmbientLightSensor({frequency:2});phoneSensor=active;
+  const active=new window.AmbientLightSensor({frequency:2});phoneSensor=active;phoneLastValidAt=performance.now();
   active.addEventListener('reading',()=>{if(phoneSensor!==active)return;
    const lux=active.illuminance;
    const valid=typeof lux==='number'&&Number.isFinite(lux)&&lux>=0;
-   const at=performance.now();phoneReadingAt=valid?at:null;
+   const at=performance.now();phoneReadingAt=valid?at:null;if(valid)phoneLastValidAt=at;
    phoneSampleWindow(valid?lux:null,at);
    phoneLux.value=valid?String(lux):'';
    renderPhoneLight();
    if(valid&&typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('lightlab:lux-reading',{detail:{lux}}))});
   active.addEventListener('error',()=>{if(phoneSensor!==active)return;phoneError='Sensor access failed or was denied. Switch to manual lux.';stopPhoneSensor()});
   active.start();if(phoneSensor!==active)return;
-  $('startPhoneLux').disabled=true;$('stopPhoneLux').disabled=false;phoneTimer=setInterval(renderPhoneLight,250);renderPhoneLight();
+  $('startPhoneLux').disabled=true;$('stopPhoneLux').disabled=false;
+  phoneTimer=setInterval(()=>{
+   if(phoneSensor!==active)return;
+   if(performance.now()-phoneLastValidAt>=PHONE_STALL_MS){phoneError='No valid sensor readings for 10 seconds. Retry or switch to manual lux.';stopPhoneSensor();return}
+   renderPhoneLight();
+  },250);renderPhoneLight();
  }catch{phoneError='Ambient sensor is unavailable. Switch to manual lux.';stopPhoneSensor()}
 });
 $('stopPhoneLux').addEventListener('click',()=>{phoneError='';stopPhoneSensor()});
@@ -324,7 +329,12 @@ $('phoneOptions').addEventListener('toggle',event=>{if(!event.target.open&&phone
 document.addEventListener('lightlab:viewchange',event=>{if(event.detail?.view!=='meter'&&phoneSensor)stopPhoneSensor()});
 $('applyPhoneLux').addEventListener('click',()=>{
  const estimate=selectedPhoneEstimate(transferablePhoneLux());
- if(spectrumMode()){renderPhoneLight();return}
+ if(spectrumMode()){
+  if(phoneSource.value!=='manual'||!estimate||!estimate.withinRange){renderPhoneLight();return}
+  const at=performance.now(),label='Manual lux spectrum estimate: '+spectrumTypes[phoneLightType.value][1];
+  document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:'manual-spectrum-'+at,source:'manual-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label,receivedAt:at,expiresAt:at+1500,capturedAt:new Date().toISOString()}}));
+  return;
+ }
  if(!estimate||!estimate.withinRange||!phoneContext.value.trim()){renderPhoneLight();return}
  ppfd.value=String(Math.round(estimate.ppfd));method.value=phoneSource.value==='sensor'?'phone':'estimate';
  logMeasurementType.value='ppfd';logMeasurementType.dispatchEvent(new Event('change'));sensorModel.value=((phoneSource.value==='sensor'?'Stable-window lux estimate: ':'Manual lux estimate: ')+phoneContext.value.trim()).slice(0,100);
@@ -663,7 +673,12 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
   const lock=el('lockCameraExposure'),unlock=el('unlockCameraExposure'),exposureStatus=el('cameraExposureStatus');
   let generation=0,stream=null,timer=null,lastFrame=null,lastFrameAt=0,heldExposure=null,exposureBusy=false,exposureFault='';
   const tracksPresentedFrames=typeof video.requestVideoFrameCallback==='function'&&typeof video.cancelVideoFrameCallback==='function';
-  let frameCallback=null,presentedFrame=null;
+  let frameCallback=null,presentedFrame=null,startupTimer=null;
+  function clearStartupTimer(){if(startupTimer!==null){clearTimeout(startupTimer);startupTimer=null}}
+  function armStartupTimer(request,delay,message){
+    clearStartupTimer();
+    startupTimer=setTimeout(()=>{if(request===generation)end(message)},delay);
+  }
   function watchFrame(request){
     frameCallback=video.requestVideoFrameCallback((_,metadata)=>{
       if(request!==generation||!stream)return;
@@ -782,6 +797,7 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
   const release=s=>{if(s)for(const track of s.getTracks())track.stop()};
   function end(message='Camera off. No images are saved or uploaded.'){
     generation++;
+    clearStartupTimer();
     calibrationBusy=false;cameraCalibration=null;cameraEstimate=null;
     el('cameraCalConfirm').checked=false;calibrationStatus('Camera stopped. Calibration cleared.');
     if(timer!==null){clearInterval(timer);timer=null}
@@ -829,21 +845,24 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
     }
     const request=++generation;start.disabled=true;stop.disabled=false;clear();
     say('Allow camera access when prompted.');
+    armStartupTimer(request,30000,'Camera permission request timed out. Check site permissions, dismiss any old prompt and retry.');
     try{
       const videoConstraints={width:{ideal:640},height:{ideal:480},...(deviceId?{deviceId:{exact:deviceId}}:{facingMode:{ideal:facing.value}})};
       const acquired=await navigator.mediaDevices.getUserMedia({audio:false,video:videoConstraints});
       if(request!==generation||document.hidden){release(acquired);if(request===generation)end();return}
       if(deviceId&&acquired.getVideoTracks()[0]?.getSettings?.().deviceId!==deviceId){release(acquired);end('The requested camera could not be verified. Choose automatic camera preference and retry.');return}
-      stream=acquired;refreshExposure();renderCameraCalibration();
+      stream=acquired;armStartupTimer(request,15000,'Camera preview did not start. Close other camera apps and retry.');refreshExposure();renderCameraCalibration();
       for(const track of acquired.getVideoTracks())track.addEventListener('ended',()=>{if(stream===acquired)end('Camera disconnected. Start again or use manual lux.')},{once:true});
       video.srcObject=acquired;video.hidden=false;
       await video.play();
       if(request!==generation)return;
+      clearStartupTimer();
       if(tracksPresentedFrames)watchFrame(request);
       lastFrameAt=performance.now();sample();if(stream===acquired){timer=setInterval(sample,500);void refreshCameraDevices(request)}
     }catch(error){
       if(request!==generation)return;
-      end(error?.name==='NotAllowedError'?'Camera permission denied. You can retry or use manual lux.':'Camera unavailable. Try your phone browser or use manual lux.');
+      const reasons={NotAllowedError:'Camera permission denied or blocked. Check site permissions and retry.',NotFoundError:'No available camera was found. Try a different device.',NotReadableError:'Camera is busy or could not be opened. Close other camera apps and retry.',OverconstrainedError:'Requested camera settings are unavailable. Select automatic camera preference and retry.',SecurityError:'Camera access is blocked by browser or site security settings.',AbortError:'Camera startup was interrupted. Retry.'};
+      end(reasons[error?.name]||'Camera unavailable. Try your phone browser or use manual lux.');
     }
   }
   start.addEventListener('click',()=>begin());
