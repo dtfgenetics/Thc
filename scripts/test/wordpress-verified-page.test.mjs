@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publishVerifiedPage,wordpressPageMatches,assessRecovery} from '../lib/wordpress-verified-page.mjs';
+import {publishVerifiedPage,wordpressPageMatches,assessRecovery,restoreVerifiedPage} from '../lib/wordpress-verified-page.mjs';
 const payload={"slug":"test-lesson","status":"publish","parent":7,"comment_status":"closed","title":"Title","content":"<p>Content</p>","excerpt":"Excerpt"};
 const page={"id":42,"slug":"test-lesson","status":"publish","parent":7,"comment_status":"closed","title":{"raw":"Title"},"content":{"raw":"<p>Content</p>"},"excerpt":{"raw":"Excerpt"},"link":"https://example.invalid/test-lesson/"};
 async function fixture(mode,existingId=42){
@@ -32,3 +32,18 @@ function checkWriterGroup(source){
 }
 const writerWorkflows=["deploy-thc-learning-centers.yml","wordpress-encyclopedia-production.yml","wordpress-encyclopedia-visuals-production.yml","wordpress-encyclopedia-copy-repair.yml","wordpress-encyclopedia-repair-production.yml"];
 for(const name of writerWorkflows){test('shared production writer lane '+name,()=>assert.equal(checkWriterGroup(readFileSync(new URL('../../.github/workflows/'+name,import.meta.url),'utf8')),true));}
+
+const rollbackCases=[["success","restored",1,"prepared,acknowledged,verified",false],["already","already-restored",0,"",false],["diverged",null,0,"",true],["bad-snapshot",null,0,"",true],["no-lock",null,0,"",true],["create",null,0,"",true],["ambiguous",null,1,"prepared",true],["mismatch",null,1,"prepared,acknowledged",true]];
+const rollbackFixture = async mode => {
+  const p={"id":42,"slug":"thc-enc-001","status":"publish","parent":7,"comment_status":"closed","title":{"raw":"Title"},"content":{"raw":"new"},"excerpt":{"raw":"Excerpt"}};
+  const snapshot={...p,content:{raw:'old'}};
+  const acknowledged={...prepared,stage:'acknowledged'},verified={...prepared,stage:'verified'};
+  
+ let current=mode==='already'?JSON.parse(JSON.stringify(snapshot)):mode==='diverged'?{...p,content:{raw:'third-party'}}:JSON.parse(JSON.stringify(p));
+ let locked=false,writes=0,records=[],error=null,result;
+ const withWriterLock=mode==='no-lock'?undefined:async fn=>{locked=true;try{return await fn()}finally{locked=false}};
+ try{result=await restoreVerifiedPage({prepared:mode==='create'?{...prepared,operation:'create',pageId:null}:prepared,acknowledged,verified,snapshot:mode==='bad-snapshot'?{...snapshot,id:99}:snapshot,hashPayload,withWriterLock,read:async()=>{if(!locked)throw Error('read outside lock');return current},write:async(id,payload)=>{if(!locked)throw Error('write outside lock');writes++;if(mode==='ambiguous')throw Error('write response lost');if(mode!=='mismatch'){current={id,slug:payload.slug,parent:payload.parent,status:payload.status,comment_status:payload.comment_status,title:{raw:payload.title},content:{raw:payload.content},excerpt:{raw:payload.excerpt}};}return {id}},record:async(stage)=>records.push(stage)})}catch(e){error=e.message}
+ return {status:result?.status??null,writes,records,error:!!error,locked};
+
+};
+for(const [mode,status,writes,records,error] of rollbackCases){test('rollback '+mode,async()=>{const v=await rollbackFixture(mode);assert.deepEqual(v,{status,writes,records:records?records.split(','):[],error,locked:false});});}
