@@ -151,7 +151,8 @@
         ".github/workflows/wordpress-encyclopedia-copy-repair.yml",
         ".github/workflows/wordpress-encyclopedia-repair-production.yml",
         "scripts/test/wordpress-verified-page.test.mjs",
-        "scripts/publish-wordpress-encyclopedia-canonical-batch.mjs"
+        "scripts/publish-wordpress-encyclopedia-canonical-batch.mjs",
+        "scripts/test/encyclopedia-publisher-rollback.test.mjs"
       ],
       "checks": [
         "verify:project-os-release-proof"
@@ -159,7 +160,8 @@
       "nodeChecks": [
         [
           "--test",
-          "scripts/test/wordpress-verified-page.test.mjs"
+          "scripts/test/wordpress-verified-page.test.mjs",
+          "scripts/test/encyclopedia-publisher-rollback.test.mjs"
         ]
       ],
       "broadChecks": []
