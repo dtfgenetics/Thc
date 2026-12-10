@@ -12,8 +12,10 @@ if(arg('--files')) files=arg('--files').split(',').map(norm).filter(Boolean);
 else{
   const base=arg('--base')||process.env.GITHUB_BASE_SHA;
   const head=arg('--head')||process.env.GITHUB_SHA||'HEAD';
-  const diff=base?execFileSync('git',['diff','--name-only',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--name-only',head],{encoding:'utf8'});
-  files=diff.split(/\r?\n/).map(norm).filter(Boolean);
+  // Treat renames as removal plus addition so both ownership domains are checked.
+  // NUL delimiters keep Git from quoting or splitting unusual filenames.
+  const diff=base?execFileSync('git',['diff','--no-renames','--name-only','-z',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--no-renames','--name-only','-z',head],{encoding:'utf8'});
+  files=diff.split('\0').filter(Boolean);
 }
 const affected=[];
 const forceFull=argv.includes('--full');
