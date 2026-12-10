@@ -278,7 +278,7 @@ function renderPhoneLight(){
  if(phoneStatus.textContent!==message)phoneStatus.textContent=message;
  if(spectrumMode()){
   $('applyPhoneLux').disabled=true;
-  phoneStatus.textContent=!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.';
+  phoneStatus.textContent=phoneError||(!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.');
   if(phoneSource.value==='sensor'&&usable&&phoneReadingAt!==lastSpectrumAt){
    lastSpectrumAt=phoneReadingAt;lastSpectrumId='spectrum-'+phoneReadingAt;
    document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1],receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
