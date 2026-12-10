@@ -168,7 +168,7 @@
 <p>Related tools: <a href="/atlas/">Plant Atlas</a> · <a href="/terpene-atlas/">Terpene Atlas</a> · <a href="/vpd-chart/">VPD</a> · <a href="/tds-meter/">TDS / EC</a> · <a href="/ph-meter/">pH</a></p><p><a href="/learn/lighting/">Lighting lesson</a> · <a href="/learn/sops/">Measurement SOPs</a></p></div></details></div>
 </main>
 <script src="/assets/thc-tool-suite-v1.js"></script>
-<script src="/assets/thc-light-lab-native-ambient-v1.js"></script>
+<script src="/assets/thc-light-lab-native-ambient-v1.js?v=deaaf081858aa006"></script>
 <script src="/assets/vendor/uplot-1.6.32.min.js"></script>
 <script type="module">
 import {collectManualCultivationMeasurement} from '/assets/thc-cultivation-data-ui-v1.mjs';
@@ -258,7 +258,7 @@ function transferablePhoneLux(){return phoneSource.value==='sensor'?(currentPhon
 function phoneNumber(el){const raw=el.value.trim();return raw===''?null:Number.isFinite(Number(raw))?Number(raw):null}
 function currentPhoneLux(){if(phoneSource.value==='sensor'&&(!phoneSensor||phoneReadingAt===null||performance.now()-phoneReadingAt>5000))return null;const l=phoneNumber(phoneLux);return l!==null&&l>=0?l:null}
 function phoneCapabilityMessage(){
- if(typeof window.LightLabNativeAmbientSensor==='function')return 'Android hardware light sensor connected through the Light Lab companion. Choose light type and start; phone accuracy remains unverified.';
+ if(typeof window.LightLabNativeAmbientSensor==='function')return 'Android light-sensor state connected through the companion. Stable state observations can estimate PPFD; they are not independent quantum measurements. Choose light type and start.';
  if(!window.isSecureContext)return 'Manual lux available. Open the HTTPS site to use supported phone sensors.';
  if(typeof window.AmbientLightSensor!=='function')return 'Manual lux recommended: this browser does not expose the ambient-light sensor. Camera diagnostics are not a light measurement.';
  if(phoneSensor)return 'Phone ambient sensor started; access and stability depend on incoming readings. Manual lux is also available.';
@@ -283,7 +283,7 @@ function renderPhoneLight(){
   phoneStatus.textContent=phoneError||(!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':phoneSource.value==='manual'?(!usable?'Enter a valid measured lux value within the supported range.':'Spectrum-based estimate; accuracy unverified. Use current PPFD estimate to transfer to Meter and DLI.'):!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.');
   if(phoneSource.value==='sensor'&&usable&&phoneReadingAt!==lastSpectrumAt){
    lastSpectrumAt=phoneReadingAt;lastSpectrumId='spectrum-'+phoneReadingAt;
-   document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1],receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
+   document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1]+(window.LightLabNativeAmbientSensor&&phoneSensor instanceof window.LightLabNativeAmbientSensor?' (Android sensor state)':''),receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
   }
  }
  if(typeof activeSnapshot!=='undefined'&&activeSnapshot?.id===lastSpectrumId&&(!spectrumMode()||!usable||phoneSource.value!=='sensor')){
