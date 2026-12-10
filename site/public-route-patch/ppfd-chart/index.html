@@ -498,7 +498,7 @@ document.getElementById('refreshLightProviders').onclick=()=>{void refreshProvid
 mountLiveToolAdapter({container:document.getElementById('liveToolAdapter'),tool:'ppfd',title:'Live PPFD sensor adapter'});
 </script>
 <script type="module">
-import {normalizeNativeLightExport,importNativeLightExport,nativeLightDiarySummary,nativeCameraReading} from '/assets/thc-native-light-import-v1.mjs';
+import {normalizeNativeLightExport,importNativeLightExport,nativeLightDiarySummary,nativeCameraReading} from '/assets/thc-native-light-import-v1.mjs?v=4efff100e45bb5c3';
 // Same-document native companion lane. No cross-origin postMessage receiver.
 // The companion supplies original evidence; a claimed scalar cannot unlock PPFD.
 let lastNativeEnd=-1,lastNativeIdentity=null;
