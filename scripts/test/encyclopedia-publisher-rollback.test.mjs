@@ -153,3 +153,21 @@ test('a successful POST with divergent stored content cannot advance the journal
     assert.ok(!files.includes('operation-lesson-1-verified.json'));
   });
 });
+
+for(const [name,rows,error] of [
+  ['duplicate identities',[page(1,'old'),{...page(1,'old'),id:2}],/Ambiguous WordPress page identity/],
+  ['existing draft',[{...page(1,'old'),status:'draft'}],/Unpublished WordPress page/],
+  ['malformed lookup',{unexpected:true},/Uncertain WordPress page lookup/],
+  ['truncated lookup',Array.from({length:100},()=>page(1,'old')), /Uncertain WordPress page lookup/]
+]){
+  test('no writes after '+name,async()=>{
+    await fixture(async(url,options)=>{
+      assert.equal(options.method,'GET');
+      assert.equal(new URL(url).searchParams.get('status'),'any');
+      return Response.json(rows);
+    },async({upsertPage},dir)=>{
+      await assert.rejects(upsertPage({slug:'lesson-1',title:'Lesson 1',parent:42,content:'new'}),error);
+      assert.deepEqual(await readdir(dir),[]);
+    });
+  });
+}
