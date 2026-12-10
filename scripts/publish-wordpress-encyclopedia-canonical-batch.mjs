@@ -182,8 +182,15 @@ async function request(endpoint,{method='GET',body}={}){
 }
 async function wp(endpoint,opts){return (await request(endpoint,opts)).data;}
 async function findPage(slug,parent=null){
-  const rows=await wp(`/pages?slug=${encodeURIComponent(slug)}&context=edit&status=publish&per_page=100`);
-  return rows.find(x=>parent===null||Number(x.parent)===Number(parent))||null;
+  // Include unpublished pages so an existing draft is not mistaken for an absent route.
+  const parentFilter=parent===null?'':`&parent=${encodeURIComponent(parent)}`;
+  const rows=await wp(`/pages?slug=${encodeURIComponent(slug)}&context=edit&status=any&per_page=100${parentFilter}`);
+  if(!Array.isArray(rows)||rows.length>=100) throw new Error(`Uncertain WordPress page lookup for ${slug}`);
+  const matches=rows.filter(x=>x?.slug===slug&&(parent===null||Number(x.parent)===Number(parent)));
+  if(matches.length>1) throw new Error(`Ambiguous WordPress page identity for ${slug}`);
+  const page=matches[0]||null;
+  if(page&&page.status!=='publish') throw new Error(`Unpublished WordPress page already occupies ${slug}; manual review required`);
+  return page;
 }
 async function allChildren(parent){
   const out=[];
