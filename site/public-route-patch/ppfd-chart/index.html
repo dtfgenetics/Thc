@@ -168,6 +168,7 @@
 <p>Related tools: <a href="/atlas/">Plant Atlas</a> · <a href="/terpene-atlas/">Terpene Atlas</a> · <a href="/vpd-chart/">VPD</a> · <a href="/tds-meter/">TDS / EC</a> · <a href="/ph-meter/">pH</a></p><p><a href="/learn/lighting/">Lighting lesson</a> · <a href="/learn/sops/">Measurement SOPs</a></p></div></details></div>
 </main>
 <script src="/assets/thc-tool-suite-v1.js"></script>
+<script src="/assets/thc-light-lab-native-ambient-v1.js"></script>
 <script src="/assets/vendor/uplot-1.6.32.min.js"></script>
 <script type="module">
 import {collectManualCultivationMeasurement} from '/assets/thc-cultivation-data-ui-v1.mjs';
@@ -257,6 +258,7 @@ function transferablePhoneLux(){return phoneSource.value==='sensor'?(currentPhon
 function phoneNumber(el){const raw=el.value.trim();return raw===''?null:Number.isFinite(Number(raw))?Number(raw):null}
 function currentPhoneLux(){if(phoneSource.value==='sensor'&&(!phoneSensor||phoneReadingAt===null||performance.now()-phoneReadingAt>5000))return null;const l=phoneNumber(phoneLux);return l!==null&&l>=0?l:null}
 function phoneCapabilityMessage(){
+ if(typeof window.LightLabNativeAmbientSensor==='function')return 'Android hardware light sensor connected through the Light Lab companion. Choose light type and start; phone accuracy remains unverified.';
  if(!window.isSecureContext)return 'Manual lux available. Open the HTTPS site to use supported phone sensors.';
  if(typeof window.AmbientLightSensor!=='function')return 'Manual lux recommended: this browser does not expose the ambient-light sensor. Camera diagnostics are not a light measurement.';
  if(phoneSensor)return 'Phone ambient sensor started; access and stability depend on incoming readings. Manual lux is also available.';
@@ -301,13 +303,15 @@ phoneSource.addEventListener('change',()=>{phoneError='';stopPhoneSensor();phone
 $('startPhoneLux').addEventListener('click',()=>{
  if(phoneSource.value!=='sensor'||phoneSensor)return;
  phoneError='';
- if(!window.isSecureContext||typeof window.AmbientLightSensor!=='function'){phoneError='This browser does not expose an ambient-light sensor. Switch to manual lux; no simulated reading is provided.';renderPhoneLight();return}
+ const SensorClass=window.LightLabNativeAmbientSensor||window.AmbientLightSensor;
+ if(!window.isSecureContext||typeof SensorClass!=='function'){phoneError='This browser does not expose an ambient-light sensor. Switch to manual lux; no simulated reading is provided.';renderPhoneLight();return}
  try{
-  const active=new window.AmbientLightSensor({frequency:2});phoneSensor=active;phoneLastValidAt=performance.now();
+  const active=new SensorClass({frequency:2});phoneSensor=active;phoneLastValidAt=performance.now();
   active.addEventListener('reading',()=>{if(phoneSensor!==active)return;
    const lux=active.illuminance;
    const valid=typeof lux==='number'&&Number.isFinite(lux)&&lux>=0;
-   const at=performance.now();phoneReadingAt=valid?at:null;if(valid)phoneLastValidAt=at;
+   const at=typeof window.LightLabNativeAmbientSensor==='function'&&active instanceof window.LightLabNativeAmbientSensor?active.timestamp:performance.now();
+   phoneReadingAt=valid?at:null;if(valid)phoneLastValidAt=at;
    phoneSampleWindow(valid?lux:null,at);
    phoneLux.value=valid?String(lux):'';
    renderPhoneLight();
