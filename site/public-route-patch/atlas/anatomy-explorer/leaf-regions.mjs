@@ -10,5 +10,5 @@ const definitions=[
  ['lower-epidermis','Lower epidermis','A protective lower surface containing stomatal complexes.',[rect(20,174,400,23),stoma]],
  ['stoma','Stoma','A pore regulated by guard cells, involved in gas exchange and water-vapor loss.',[stoma]]
 ];
-export const leafRegions=Object.freeze(definitions.map(([id,label,description,rings])=>Object.freeze({id,label,description,region:createAnnotationRegion(rings.map(norm))})));
+export const leafRegions=Object.freeze(definitions.map(([id,label,description,rings])=>{const normalized=Object.freeze(rings.map(r=>Object.freeze(norm(r).map(p=>Object.freeze(p)))));return Object.freeze({id,label,description,rings:normalized,region:createAnnotationRegion(normalized)});}));
 export function pickLeafRegion(x,y){return leafRegions.findLast(r=>r.region.contains(x,y))||null;}
