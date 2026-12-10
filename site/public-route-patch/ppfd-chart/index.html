@@ -55,6 +55,7 @@
 <p class="muted">Use a supported ambient-light sensor or enter lux from a separate meter. A phone camera image is not a calibrated light reading. Lux measures visible brightness; PPFD requires a reference measurement under the same spectrum and sensor setup.</p>
 <div class="fields">
 <div class="field full"><label for="phoneLightSource">Lux source</label><select id="phoneLightSource"><option value="manual">Manual lux reading</option><option value="sensor">Phone ambient-light sensor (if available)</option></select></div>
+<div class="field full"><label for="phoneLightType">Light type</label><select id="phoneLightType"><option value="reference">Reference-calibrated setup</option><option value="led-warm">White LED — warm</option><option value="led-neutral">White LED — neutral</option><option value="led-cool">White LED — cool</option><option value="sun">Sunlight / daylight</option><option value="hps">HPS / sodium</option><option value="fluorescent">Fluorescent (cool white)</option><option value="red-blue">Red/blue LED — reference calibration needed</option><option value="other">Other — reference calibration needed</option></select><p class="muted">For automatic estimates, choose your light type and start the phone sensor. Spectrum presets do not calibrate phone accuracy. White LED presets use CIE representative spectra; they are not red-enriched grow-light profiles. <a href="https://doi.org/10.25039/CIE.DS.dhcw57sd">CIE 2018 spectrum data</a>, adapted into conversion factors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div>
 <div class="field"><label for="phoneLux">Current lux</label><input id="phoneLux" type="number" min="0" step="any" inputmode="decimal" placeholder="Measured lux"></div>
 <div class="field"><label for="phoneReferenceLux">Reference lux (same device/setup)</label><input id="phoneReferenceLux" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Measured alongside PPFD"></div>
 <div class="field"><label for="phoneReferencePpfd">Reference PPFD (400–700 nm)</label><input id="phoneReferencePpfd" type="number" min="0.01" max="3000" step="any" inputmode="decimal" placeholder="Calibrated quantum meter"></div>
@@ -175,7 +176,7 @@ import {calibrationAgeDays,interpolateCalibration as interpolateSharedCalibratio
 import {timeSeriesStats,integrateTimeSeries} from '/assets/thc-timeseries-core-v1.mjs';
 import {renderTimeSeriesChart} from '/assets/thc-timeseries-chart-v1.mjs';
 import {csvTable} from '/assets/thc-history-core-v1.mjs';
-import {normalizeLightReading,loggerBasis,snapshotLogFields} from '/assets/thc-light-lab-reading-v1.mjs';
+import {normalizeLightReading,loggerBasis,snapshotLogFields} from '/assets/thc-light-lab-reading-v1.mjs?v=d990aee7b40214b9';
 const THC=window.THC,$=id=>document.getElementById(id);
 const ppfd=$('ppfd'),hours=$('hours'),stage=$('stage'),method=$('method'),targetMin=$('targetMin'),targetMax=$('targetMax'),targetDli=$('targetDli'),lightPattern=$('lightPattern'),readingOut=$('readingOut'),pointer=$('pointer'),clockfill=$('clockfill');
 let activeSnapshot=null,applyingSnapshot=false;
@@ -204,7 +205,7 @@ function renderReading(){
  $('requiredPpfd').textContent=lightPattern.value==='variable'?'use schedule':light&&light.requiredPpfd!==null?Math.round(light.requiredPpfd):'—';
  $('stageContext').textContent=stageNotes[stage.value];
  $('confidence').textContent=methods[method.value][0];
- $('methodNote').textContent=activeSnapshot?(activeSnapshot.verification==='instrument-reported-unverified'?'Instrument-reported snapshot; calibration and physical accuracy are not independently verified.':'Experimental reference-calibrated snapshot; verify the setup and reference meter.'):methods[method.value][1];
+ $('methodNote').textContent=activeSnapshot?(activeSnapshot.verification==='instrument-reported-unverified'?'Instrument-reported snapshot; calibration and physical accuracy are not independently verified.':activeSnapshot.verification==='spectrum-estimate-unverified'?'Spectrum-based phone estimate; sensor accuracy and the selected light spectrum are unverified.':'Experimental reference-calibrated snapshot; verify the setup and reference meter.'):methods[method.value][1];
  $('dliCaution').textContent=lightPattern.value==='constant'?'At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes output remains reasonably constant while the lights are on.':'The displayed DLI comes from your time-block schedule. Use a logger for sunlight, clouds, or output that changes too often to represent with stable blocks.';
  renderMapStats();
 }
@@ -223,6 +224,19 @@ function estimatePhoneLight(lux,referenceLux,referencePpfd,hours){
   return {ppfd:value,withinRange:ratio>=0.5&&ratio<=2,dli:h!==null&&h>=1&&h<=24?calculateStableLight({ppfd:value,hours:h}).dli:null};
 }
 const phoneSource=$('phoneLightSource'),phoneLux=$('phoneLux'),phoneReferenceLux=$('phoneReferenceLux'),phoneReferencePpfd=$('phoneReferencePpfd'),phoneContext=$('phoneReferenceContext'),phoneStatus=$('phoneLightStatus');
+const phoneLightType=$('phoneLightType');
+// CIE LED-B2/B3/B5 derived data, CC BY-SA 4.0, CIE 2018,
+// DOI 10.25039/CIE.DS.dhcw57sd. Other factors: Apogee conversion table.
+const spectrumTypes={'led-warm':[.014725251005526966,'Warm white LED'],'led-neutral':[.014334661309605815,'Neutral white LED'],'led-cool':[.014404743628176482,'Cool white LED'],sun:[.0185,'Sunlight / daylight'],hps:[.0122,'HPS / sodium'],fluorescent:[.0135,'Cool white fluorescent']};
+let lastSpectrumAt=null,lastSpectrumId=null;
+function spectrumMode(){return !!phoneLightType.value&&phoneLightType.value!=='reference'}
+function selectedPhoneEstimate(lux){
+ if(!spectrumMode())return estimatePhoneLight(lux,phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const spec=spectrumTypes[phoneLightType.value];
+ if(!spec||lux===null||!Number.isFinite(lux)||lux<0||lux>200000)return null;
+ const ppfd=lux*spec[0];if(ppfd>3000)return null;
+ return {ppfd,withinRange:true,dli:phoneNumber(hours)>=1&&phoneNumber(hours)<=24?calculateStableLight({ppfd,hours:phoneNumber(hours)}).dli:null};
+}
 let phoneSensor=null,phoneReadingAt=null,phoneTimer=null,phoneError='',phoneSamples=[];
 const PHONE_WINDOW_COUNT=5,PHONE_MAX_GAP=1500,PHONE_MIN_SPAN=1000;
 function phoneSampleWindow(lux,at){
@@ -251,18 +265,30 @@ function phoneCapabilityMessage(){
 function renderPhoneLight(){
  const capability=phoneCapabilityMessage();
  if($('phoneCapabilityStatus').textContent!==capability)$('phoneCapabilityStatus').textContent=capability;
- const l=currentPhoneLux(),stable=phoneSource.value==='sensor'?phoneStableWindow(performance.now()):null,transferLux=transferablePhoneLux(),estimate=estimatePhoneLight(transferLux,phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const l=currentPhoneLux(),stable=phoneSource.value==='sensor'?phoneStableWindow(performance.now()):null,transferLux=transferablePhoneLux(),estimate=selectedPhoneEstimate(transferLux);
  const stability=phoneSource.value!=='sensor'?'Manual lux: no phone-sensor stability check.':stable&&l!==null?'Stable window · mean '+stable.lux.toLocaleString(undefined,{maximumFractionDigits:1})+' lux · '+(stable.cv*100).toFixed(1)+'% CV.':l===null?'Waiting for fresh sensor readings.':phoneSamples.length<PHONE_WINDOW_COUNT?'Collecting fresh readings: '+phoneSamples.length+' / '+PHONE_WINDOW_COUNT+'. Hold still.':'Waiting for a fresh, stable five-reading window. Hold the phone still or use manual lux.';
  if($('phoneStabilityStatus').textContent!==stability)$('phoneStabilityStatus').textContent=stability;
  $('phoneLuxOut').textContent=l===null?'—':l.toLocaleString(undefined,{maximumFractionDigits:1});
  $('phoneFcOut').textContent=l===null?'—':(l/10.76391041671).toLocaleString(undefined,{maximumFractionDigits:1});
  $('phonePpfdOut').textContent=estimate&&estimate.withinRange?Math.round(estimate.ppfd)+' est.':'—';
  $('phoneDliOut').textContent=estimate&&estimate.withinRange&&estimate.dli!==null?estimate.dli.toFixed(1):'—';
- const usable=!!estimate&&estimate.withinRange&&!!phoneContext.value.trim();
+ const usable=!!estimate&&estimate.withinRange&&(spectrumMode()||!!phoneContext.value.trim());
  $('applyPhoneLux').disabled=!usable;
  const message=phoneError||(phoneSource.value==='sensor'&&l===null?'No fresh sensor reading. Start the sensor or switch to manual lux.':l===null?'Enter a valid measured lux value.':transferLux===null?'PPFD transfer unavailable until sensor readings stabilize.':!estimate?'Enter a valid paired lux/PPFD reference. Estimates above the supported PPFD range are rejected.':!estimate.withinRange?'Reading is outside the transfer range. Measure another reference at this intensity.':!phoneContext.value.trim()?'Record the sensor and fixture setup before transferring.':'Experimental estimate only; verify against a quantum meter. Transfer explicitly to use this reading.');
  if(phoneStatus.textContent!==message)phoneStatus.textContent=message;
+ if(spectrumMode()){
+  $('applyPhoneLux').disabled=true;
+  phoneStatus.textContent=!spectrumTypes[phoneLightType.value]?'This light needs reference calibration. Choose Reference-calibrated setup.':!usable?'Waiting for a fresh, stable sensor reading. No PPFD is inferred.':'Spectrum-based estimate; phone accuracy unverified. Stable sensor readings update Meter and DLI automatically.';
+  if(phoneSource.value==='sensor'&&usable&&phoneReadingAt!==lastSpectrumAt){
+   lastSpectrumAt=phoneReadingAt;lastSpectrumId='spectrum-'+phoneReadingAt;
+   document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1],receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
+  }
+ }
+ if(typeof activeSnapshot!=='undefined'&&activeSnapshot?.id===lastSpectrumId&&(!spectrumMode()||!usable||phoneSource.value!=='sensor')){
+  ppfd.value='';ppfd.dispatchEvent(new Event('input'));lastSpectrumId=null;
+ }
 }
+phoneLightType.addEventListener('change',()=>{lastSpectrumAt=null;for(const el of [phoneReferenceLux,phoneReferencePpfd,phoneContext]){const field=el.closest?.('.field');if(field)field.hidden=spectrumMode();}renderPhoneLight()});
 function stopPhoneSensor(){
  const active=phoneSensor;phoneSensor=null;if(active){try{active.stop()}catch{}}
  if(typeof CustomEvent==='function')document.dispatchEvent(new CustomEvent('lightlab:lux-stop'));
@@ -297,7 +323,8 @@ window.addEventListener('pagehide',()=>{if(phoneSensor)stopPhoneSensor()});
 $('phoneOptions').addEventListener('toggle',event=>{if(!event.target.open&&phoneSensor)stopPhoneSensor()});
 document.addEventListener('lightlab:viewchange',event=>{if(event.detail?.view!=='meter'&&phoneSensor)stopPhoneSensor()});
 $('applyPhoneLux').addEventListener('click',()=>{
- const estimate=estimatePhoneLight(transferablePhoneLux(),phoneNumber(phoneReferenceLux),phoneNumber(phoneReferencePpfd),phoneNumber(hours));
+ const estimate=selectedPhoneEstimate(transferablePhoneLux());
+ if(spectrumMode()){renderPhoneLight();return}
  if(!estimate||!estimate.withinRange||!phoneContext.value.trim()){renderPhoneLight();return}
  ppfd.value=String(Math.round(estimate.ppfd));method.value=phoneSource.value==='sensor'?'phone':'estimate';
  logMeasurementType.value='ppfd';logMeasurementType.dispatchEvent(new Event('change'));sensorModel.value=((phoneSource.value==='sensor'?'Stable-window lux estimate: ':'Manual lux estimate: ')+phoneContext.value.trim()).slice(0,100);
