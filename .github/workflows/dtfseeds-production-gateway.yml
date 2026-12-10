@@ -51,6 +51,7 @@ jobs:
     name: Plan production release
     runs-on: ubuntu-latest
     outputs:
+      artifact_name: ${{ steps.plan.outputs.artifact_name }}
       deploy: ${{ steps.admit.outputs.deploy }}
       decision: ${{ steps.admit.outputs.decision }}
       public_suite: ${{ steps.plan.outputs.public_suite }}
@@ -76,6 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
+          echo "artifact_name=dtf-release-plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Admit only qualified production plans
         id: admit
@@ -89,7 +91,7 @@ jobs:
       - name: Preserve the exact admitted release plan
         uses: actions/upload-artifact@v4
         with:
-          name: dtf-release-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.plan.outputs.artifact_name }}
           path: ${{ runner.temp }}/dtfseeds-release-plan.json
           if-no-files-found: error
           retention-days: 90
@@ -153,7 +155,7 @@ jobs:
       - name: Download the original admitted release plan
         uses: actions/download-artifact@v4
         with:
-          name: dtf-release-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ needs.plan.outputs.artifact_name }}
           path: ${{ runner.temp }}
 
       - name: Verify preserved plan before publication
