@@ -113,7 +113,7 @@ const indexWithContent=run('scripts/publish-wordpress-learning-search-indexes.mj
 assert.ok(indexWithContent.narrowChecks.includes('verify:encyclopedia-crosslinks'));
 assert.ok(indexWithContent.narrowChecks.includes('verify:project-os-editorial'));
 assert.ok(indexWithContent.nodeChecks.some(args=>args.includes('scripts/publish-wordpress-learning-search-indexes.mjs')));
-for(const file of ['scripts/lib/wordpress-verified-page.mjs','scripts/reconcile-wordpress-publisher-journal.mjs','scripts/test/wordpress-verified-page.test.mjs','scripts/publish-wordpress-encyclopedia-canonical-batch.mjs']){
+for(const file of ['scripts/lib/wordpress-verified-page.mjs','scripts/reconcile-wordpress-publisher-journal.mjs','scripts/test/wordpress-verified-page.test.mjs','scripts/publish-wordpress-encyclopedia-canonical-batch.mjs','.github/workflows/deploy-thc-learning-centers.yml','.github/workflows/wordpress-encyclopedia-production.yml','.github/workflows/wordpress-encyclopedia-visuals-production.yml','.github/workflows/wordpress-encyclopedia-copy-repair.yml','.github/workflows/wordpress-encyclopedia-repair-production.yml']){
  const p=run(file);
  assert.ok(p.affectedDomains.some(d=>d.id==='wordpress-verified-page-transport'),file);
  assert.ok(p.nodeChecks.some(args=>args.includes('scripts/test/wordpress-verified-page.test.mjs')),file);
