@@ -42,15 +42,19 @@ export async function verifyAtlas({base='https://dtfseeds.com/',root='site/publi
   base=new URL('/',base).href;
   const read=path=>readFileSync(resolve(root,path));
   const urls=new Map();
+  const pages=new Map();
   for(const [parent,target] of links){
     const source=read(parent).toString('utf8');
     const url=importUrl(source,parent,target,base);
     urls.set(url,target);
     if(parent.endsWith('/index.html')){
       const page=new URL(parent.replace(/index\.html$/,''),base);
-      const response=await fetcher(page.href,{redirect:'manual',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
-      if(response.status!==200 || !(response.headers.get('content-type')||'').includes('text/html'))throw Error(`${page}: invalid page response`);
-      const actual=importUrl(await response.text(),parent,target,base);
+      if(!pages.has(page.href)){
+        const response=await fetcher(page.href,{redirect:'manual',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(20000)});
+        if(response.status!==200 || !(response.headers.get('content-type')||'').toLowerCase().includes('text/html'))throw Error(`${page}: invalid page response`);
+        pages.set(page.href,await response.text());
+      }
+      const actual=importUrl(pages.get(page.href),parent,target,base);
       if(actual!==url)throw Error(`${page}: stale import URL ${actual}`);
     }
   }
