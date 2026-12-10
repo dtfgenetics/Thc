@@ -1,5 +1,7 @@
 // Lazy rendering of validated, offline-generated planar tissue geometry.
 import {leafRegions} from './leaf-regions.mjs';
+import {createAtlasTapTracker} from './atlas-tap-tracker.mjs?v=1';
+export {createAtlasTapTracker as createLeafTapTracker};
 const launch=document.getElementById('leaf-3d-launch'),host=document.getElementById('leaf-3d-host'),focus=document.getElementById('leaf-3d-focus');
 if(launch&&host&&focus){
  let active=leafRegions[0].id,view=null,loading=false;
@@ -23,9 +25,11 @@ if(launch&&host&&focus){
    const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();};
    const update=()=>{for(const [i,mesh] of meshes.entries()){const selected=mesh.userData.tissue===active;mesh.visible=!focus.checked||selected;mesh.material.color.set(selected?'#edc977':colors[i]);}render();};
    renderer.domElement.setAttribute('aria-label','Rotatable conceptual leaf tissue section. Use the tissue buttons for keyboard selection.');
-   let start=null;renderer.domElement.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
-   renderer.domElement.addEventListener('pointercancel',()=>{start=null;});
-   renderer.domElement.addEventListener('pointerup',e=>{const p=start;start=null;if(!p||Math.hypot(e.clientX-p.x,e.clientY-p.y)>6)return;const rect=renderer.domElement.getBoundingClientRect();if(!rect.width||!rect.height)return;
+   const taps=createAtlasTapTracker();
+   renderer.domElement.addEventListener('pointerdown',e=>taps.down(e));
+   renderer.domElement.addEventListener('pointermove',e=>taps.move(e));
+   renderer.domElement.addEventListener('pointercancel',()=>taps.cancel());
+   renderer.domElement.addEventListener('pointerup',e=>{if(!taps.up(e))return;const rect=renderer.domElement.getBoundingClientRect();if(!rect.width||!rect.height)return;
     const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);const hit=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];if(hit)document.dispatchEvent(new CustomEvent('atlas:leaf-select',{detail:hit.object.userData.tissue}));
    });
    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cleanup();view=null;host.textContent='Graphics unavailable. Use the 2D tissue diagram.';launch.disabled=false;launch.hidden=false;});
