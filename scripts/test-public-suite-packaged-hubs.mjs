@@ -72,6 +72,20 @@ test('ZIP inspection consumes the exact already-hashed bytes with bounded isolat
   } }), source);
 });
 
+const atlasRoot = path.join(root, 'site/public-route-patch');
+const atlasEntries = [
+  'atlas/.htaccess', 'atlas/index.html', 'atlas/atlas-3d-bootstrap.js',
+  'atlas/atlas-3d-v4.js', 'atlas/atlas-performance-governor.js', 'atlas/atlas-leaf-geometry.mjs',
+  ...['index.html', 'leaf-inspector.mjs', 'leaf-section-viewer.mjs', 'cell-explorer.mjs',
+    'atlas-tap-tracker.mjs', 'leaf-regions.mjs', 'leaf-section-geometry.mjs', 'cell-surface.mjs',
+    'cell-parts.mjs', 'vendor/cellbook/material-policy.mjs'].map(name => 'atlas/anatomy-explorer/' + name),
+].map(entry => [entry, fs.readFileSync(path.join(atlasRoot, entry), 'utf8')]);
+const productionArchive = zip([...Object.entries(source), ...atlasEntries]);
+const originalFiles = [
+  ['/atlas/.htaccess', 'previous policy'],
+  ['/atlas/anatomy-explorer/cell-explorer.mjs', 'previous module'],
+  ['/unrelated/index.html', 'unrelated content'],
+];
 const atlasAsset = '/assets/education/infographics/chlorosis-pattern-check.svg';
 const atlasBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', atlasAsset.slice(1)));
 let assembled, resourceAssembled, productionAssembled;
@@ -101,10 +115,12 @@ try {
   productionAssembled = fs.readFileSync(productionOutput, 'utf8');
 } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 
-async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {} } = {}) {
+async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {}, moduleMime = 'text/javascript', staleModule = false } = {}) {
   const calls = [], messages = [];
+  const publicFiles = new Map(originalFiles);
+  const candidateFiles = new Map(atlasEntries.map(([entry, text]) => ['/' + entry, text]));
   let code = publisherText.replaceAll('\r\n', '\n');
-  for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
+  for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n", "import { execFileSync as atlasExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
   const anchor = '\ntry {\n  const pre = await queryCodeSnippetsPlugin();';
   assert.equal(code.split(anchor).length, 2);
   code = code.replace(anchor, `
@@ -112,17 +128,23 @@ queryCodeSnippetsPlugin = async () => ({ plugin: 'fixture/plugin', status: 'acti
 wpGetRetry = async () => ({ ok: true });
 wpRequest = async () => { calls.push('wordpress-write'); return { ok: true, body: { id: 1 } }; };
 uploadArchive = async () => { calls.push('upload'); };
-commitWithRecovery = async () => { calls.push('commit'); };
+commitWithRecovery = async () => { calls.push('commit'); for (const [entry, text] of candidateFiles) publicFiles.set(entry, text); };
 flushHostingerCacheBestEffort = async () => true;
 verifyRoute = async route => { calls.push('verify-route:' + route); return true; };
 getState = async () => ({ status: 'deployed', applied: ['tools'] });
-postSuite = async operation => { calls.push(operation); return { body: { ok: true } }; };
+postSuite = async operation => { calls.push(operation);
+  if (operation === 'rollback') {
+    for (const entry of candidateFiles.keys()) publicFiles.delete(entry);
+    for (const [entry, text] of originalFiles) publicFiles.set(entry, text);
+  }
+  return { body: { ok: true } }; };
 cleanupTemporaryTools = async () => {};
 ${anchor}`);
   const pages = { ...source, ...(stale ? { 'tools/index.html': source['tools/index.html'].replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i, '$1Old tools hub$2') } : {}) };
   const run = vm.runInNewContext(`(async () => {${code}\n})()`, {
     process: { platform: process.platform, argv: ['node','publisher','fixture.zip'], env: { WP_API_USERNAME: 'fixture', WP_API_PASSWORD: 'fixture', WP_SITE_URL: 'https://fixture.invalid' } },
-    fs: { existsSync: () => true, readFileSync: () => bytes }, crypto, hubExecFileSync: execFileSync,
+    fs: { existsSync: () => true, readFileSync: () => bytes }, crypto, hubExecFileSync: execFileSync, atlasExecFileSync: execFileSync,
+    candidateFiles, publicFiles, originalFiles,
     Buffer, URL, AbortSignal, setTimeout: callback => { callback(); return 1; }, calls,
     console: { log: message => messages.push(String(message)), warn() {}, error() {} },
     fetch: async (url, settings) => {
@@ -132,10 +154,21 @@ ${anchor}`);
       }
       if (new URL(url).pathname === '/puzzles/current.json') return { ok: true, text: async () => '{}' };
       if (new URL(url).pathname.endsWith('/api.php')) return { ok: true, json: async () => ({ game: null }) };
+      const parsed = new URL(url);
+      if (parsed.pathname.startsWith('/atlas/')) {
+        const entry = parsed.pathname.endsWith('/') ? parsed.pathname + 'index.html' : parsed.pathname;
+        const module = entry.endsWith('cell-explorer.mjs');
+        const contentType = entry.endsWith('.html') ? 'text/html' : module ? moduleMime : 'application/x-javascript';
+        const content = module && staleModule ? String(publicFiles.get(entry)).replace(/./, 'X') : publicFiles.get(entry);
+        if (!content) throw new Error('Unserved Atlas fixture path: ' + entry);
+        assert.equal(settings.redirect, 'manual');
+        assert.equal(parsed.searchParams.has('dtf_atlas_verify'), false, 'must not bypass browser cache key');
+        return { status: 200, url, headers: {get: () => contentType}, body: [Buffer.from(content)] };
+      }
       return fetched(pages)(url, settings);
     },
   });
-  return { calls, messages, run };
+  return { calls, messages, publicFiles, run };
 }
 test('assembled publisher rejects malformed ZIP before any fetch or WordPress mutation', async () => {
   const harness = await publisherHarness(Buffer.alloc(30));
@@ -174,7 +207,7 @@ test('independent High IQ publisher accepts its resource-only archive without re
 });
 
 test('production suite confirms exact Atlas SVG while rollback remains available', async () => {
-  const candidate = await publisherHarness(archive, { publisherText: productionAssembled });
+  const candidate = await publisherHarness(productionArchive, { publisherText: productionAssembled });
   await candidate.run;
   const fetchedAt = candidate.calls.indexOf('fetch:' + atlasAsset);
   assert.ok(fetchedAt > candidate.calls.indexOf('commit') && fetchedAt < candidate.calls.indexOf('finalize'),
@@ -187,10 +220,37 @@ test('production suite confirms exact Atlas SVG while rollback remains available
     { body: [Buffer.alloc(atlasBytes.length + 1)] },
     { url: 'https://other.invalid' + atlasAsset }
   ]) {
-    const bad = await publisherHarness(archive, { publisherText: productionAssembled, atlasResponse });
+    const bad = await publisherHarness(productionArchive, { publisherText: productionAssembled, atlasResponse });
     await assert.rejects(bad.run, /Atlas illustration/);
     assert.ok(bad.calls.indexOf('rollback') > bad.calls.indexOf('commit'));
     assert.ok(bad.calls.indexOf('finalize') > bad.calls.indexOf('rollback'));
     assert.equal(bad.messages.some(message => message.includes('"ok":true')), false);
+  }
+});
+
+test('protected suite refuses missing and duplicate Atlas archive entries before WordPress mutation', async () => {
+  const atlasPolicy = atlasEntries[0];
+  assert.equal(atlasPolicy[0], 'atlas/.htaccess');
+  for (const entries of [atlasEntries.slice(1), [...atlasEntries, atlasPolicy]]) {
+    const bad = await publisherHarness(zip([...Object.entries(source), ...entries]), { publisherText: productionAssembled });
+    await assert.rejects(bad.run, /Command failed/);
+    assert.deepEqual(bad.calls, []);
+  }
+});
+
+test('right Atlas module bytes with HTTP 200 text/plain or stale bytes roll back before cleanup', async () => {
+  const success = await publisherHarness(productionArchive, { publisherText: productionAssembled });
+  await success.run;
+  const module = '/atlas/anatomy-explorer/cell-explorer.mjs';
+  assert.ok(success.calls.indexOf('fetch:' + module) > success.calls.indexOf('commit'));
+  assert.ok(success.calls.indexOf('fetch:' + module) < success.calls.indexOf('finalize'));
+  assert.ok(success.messages.some(message => message.includes('Verified 13 exact Atlas runtime URLs')));
+  for (const opts of [{moduleMime: 'text/plain'}, {staleModule: true}]) {
+    const broken = await publisherHarness(productionArchive, {publisherText: productionAssembled, ...opts});
+    await assert.rejects(broken.run, /Atlas runtime URLs failed verification/);
+    assert.ok(broken.calls.indexOf('rollback') > broken.calls.indexOf('fetch:' + module));
+    assert.ok(broken.calls.indexOf('finalize') > broken.calls.indexOf('rollback'));
+    assert.deepEqual([...broken.publicFiles].sort(), [...originalFiles].sort());
+    assert.equal(broken.messages.some(message => message.includes('"ok":true')), false);
   }
 });

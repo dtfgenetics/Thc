@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - scripts/verify-live-public-suite-current-releases.mjs
+      - scripts/verify-atlas-runtime-live.mjs
+      - scripts/test-atlas-runtime-live.mjs
       - .github/workflows/public-suite-current-release-verification.yml
   push:
     branches: [main]
     paths:
       - scripts/verify-live-public-suite-current-releases.mjs
+      - scripts/verify-atlas-runtime-live.mjs
+      - scripts/test-atlas-runtime-live.mjs
       - .github/workflows/public-suite-current-release-verification.yml
   workflow_dispatch:
   workflow_run:
@@ -27,7 +31,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate release verifier syntax
-        run: node --check scripts/verify-live-public-suite-current-releases.mjs
+        run: |
+          node --check scripts/verify-live-public-suite-current-releases.mjs
+          node --test scripts/test-atlas-runtime-live.mjs
 
   live-current-releases:
     if: >-
@@ -42,7 +48,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify current Atlas module URLs and exact runtime bytes
+        id: atlas_runtime
+        run: node scripts/verify-atlas-runtime-live.mjs
       - name: Verify current public game releases and required runtime assets
+        if: ${{ !cancelled() && (steps.atlas_runtime.outcome == 'success' || steps.atlas_runtime.outcome == 'failure') }}
         env:
           DTF_SITE_URL: https://dtfseeds.com
           DTF_LIVE_VERIFY_ATTEMPTS: '8'

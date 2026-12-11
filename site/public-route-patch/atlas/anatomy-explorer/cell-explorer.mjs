@@ -1,3 +1,4 @@
+import {createAtlasTapTracker} from './atlas-tap-tracker.mjs?v=1';
 import {deformSurface} from './cell-surface.mjs';
 import {cellParts,resolveCellPart} from './cell-parts.mjs';
 import {organelleMaterial} from './vendor/cellbook/material-policy.mjs';
@@ -32,7 +33,21 @@ if(launch&&host&&controls&&status&&focus){
    function render(){renderer.render(scene,camera);}
    function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();}
    function update(){for(const m of meshes){const p=resolveCellPart(m.userData.part);const spec=organelleMaterial({...p,activeOrganelle:active,viewMode:focus.checked?'focus':'all'});m.material.opacity=spec.opacity;m.material.transparent=spec.transparent;m.material.depthWrite=!spec.transparent;m.material.emissive.set(spec.emissive);m.material.emissiveIntensity=spec.emissiveIntensity;m.material.needsUpdate=true;}render();}
-   renderer.domElement.setAttribute('aria-label','Interactive schematic plant cell; use organelle buttons for keyboard selection');
+   renderer.domElement.setAttribute('aria-label','Interactive schematic plant cell; tap a structure or use organelle buttons for keyboard selection');
+   const taps=createAtlasTapTracker();
+   renderer.domElement.addEventListener('pointerdown',e=>taps.down(e));
+   renderer.domElement.addEventListener('pointermove',e=>taps.move(e));
+   renderer.domElement.addEventListener('pointercancel',()=>taps.cancel());
+   renderer.domElement.addEventListener('pointerup',e=>{
+    if(!taps.up(e))return;
+    const rect=renderer.domElement.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const ray=new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);
+    // In focus mode, faded surrounding structures must not obscure the selected organelle.
+    const targets=meshes.filter(m=>m.visible&&(!focus.checked||m.userData.part===active));
+    const hit=ray.intersectObjects(targets,false)[0];
+    if(hit)select(hit.object.userData.part);
+   });
    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cleanup();view=null;host.textContent='Graphics unavailable. Organelle descriptions remain available.';launch.disabled=false;launch.hidden=false;});
    host.replaceChildren(renderer.domElement);orbit.addEventListener('change',render);if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(host);}else{resizeFallback=resize;window.addEventListener('resize',resizeFallback);}
    view={update};resize();update();launch.hidden=true;
