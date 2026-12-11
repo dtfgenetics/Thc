@@ -31,11 +31,19 @@ export function importUrl(source,parent,target,base){
   if(matches.size!==1)throw Error(`Expected exactly one import URL for ${target} in ${parent}; found ${matches.size}`);
   return [...matches][0];
 }
+// WHATWG MIME Sniffing Standard: JavaScript MIME type essence match.
+// Legacy aliases are browser-compatible; text/javascript remains preferred.
+const jsMimeTypes=new Set([
+  'application/ecmascript','application/javascript','application/x-ecmascript','application/x-javascript',
+  'text/ecmascript','text/javascript','text/javascript1.0','text/javascript1.1','text/javascript1.2',
+  'text/javascript1.3','text/javascript1.4','text/javascript1.5','text/jscript','text/livescript',
+  'text/x-ecmascript','text/x-javascript'
+]);
 export async function verifyAsset(url,expected,fetcher=fetch){
   const response=await fetcher(url,{redirect:'manual',headers:{'Cache-Control':'no-cache',Accept:'text/javascript, application/javascript'},signal:AbortSignal.timeout(20000)});
   if(response.status!==200)throw Error(`${url}: expected HTTP 200, got ${response.status}`);
   const mime=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
-  if(!['text/javascript','application/javascript','application/ecmascript','text/ecmascript'].includes(mime))throw Error(`${url}: unexpected JavaScript MIME ${mime}`);
+  if(!jsMimeTypes.has(mime))throw Error(`${url}: unexpected JavaScript MIME ${mime}`);
   if(!Buffer.from(await response.arrayBuffer()).equals(expected))throw Error(`${url}: deployed bytes differ from source`);
 }
 export async function verifyAtlas({base='https://dtfseeds.com/',root='site/public-route-patch',fetcher=fetch}={}){
@@ -58,10 +66,17 @@ export async function verifyAtlas({base='https://dtfseeds.com/',root='site/publi
       if(actual!==url)throw Error(`${page}: stale import URL ${actual}`);
     }
   }
+  const failures=[];
   for(const [url,target] of urls){
-    await verifyAsset(url,read(target),fetcher);
-    console.log('PASS',url);
+    try{
+      await verifyAsset(url,read(target),fetcher);
+      console.log('PASS',url);
+    }catch(error){
+      failures.push(error.message);
+      console.error('FAIL',error.message);
+    }
   }
+  if(failures.length)throw Error(`${failures.length} of ${urls.size} Atlas runtime URLs failed verification`);
   console.log(`Verified ${urls.size} exact Atlas runtime URLs.`);
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
