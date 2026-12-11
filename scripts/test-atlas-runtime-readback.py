@@ -18,9 +18,12 @@ bodies = {path: f"test asset {path}\n".encode() for path in paths}
 page = package["PAGE"]
 index = package["INDEX"]
 v3 = package["SYSTEMS"]
+style = package["STYLE"]
+fallback = package["FALLBACK"]
 bare, versioned = package["versioned_urls"](index, bodies[index])
 v3_bare, v3_version = package["versioned_urls"](v3, bodies[v3])
-bodies[page] = b'<html><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
+_, css_ref = package['atlas_style_ref'](bodies[style])
+bodies[page] = b'<html><link rel="stylesheet" ' + css_ref + b'><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
 old_page = bodies[page].replace(versioned, bare).replace(v3_version, v3_bare)
 manifest = {
     "schemaVersion": 1,
@@ -74,6 +77,10 @@ class Handler(BaseHTTPRequestHandler):
             elif self.server.case == "other-page":
                 data = old_page + b"site drift"
         mime = "text/html" if url.path == "/atlas/" else "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
+        if url.path == "/" + style:
+            mime = "text/plain" if self.server.case == "wrong-css-mime" else "text/css"
+            if self.server.case == "stale-css":
+                data = b"X" + data[1:]
         if case == "html":
             mime = "text/html"
         self.send_response(200)
@@ -106,7 +113,20 @@ class ReadbackTests(unittest.TestCase):
         self.assertCountEqual([h[0] for h in self.server.hits], ["/atlas/" if p == page else "/" + p for p in paths])
         self.assertIn(("/" + index, "v=" + hashlib.sha256(bodies[index]).hexdigest()[:16], "no-cache"), self.server.hits)
         self.assertIn(("/" + v3, "v=" + hashlib.sha256(bodies[v3]).hexdigest()[:16], "no-cache"), self.server.hits)
-        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits if h[0] not in ("/" + index, "/" + v3)))
+        versioned = (index, v3, style, fallback)
+        for asset in versioned:
+            self.assertIn(("/" + asset, "v=" + hashlib.sha256(bodies[asset]).hexdigest()[:16], "no-cache"),
+                          self.server.hits)
+        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache"
+                            for h in self.server.hits if h[0].removeprefix("/") not in versioned))
+
+    def test_old_css_at_the_new_version_and_wrong_mime_are_rejected(self):
+        for case, reason in (("stale-css", "sha256-mismatch"), ("wrong-css-mime", "unexpected-content-type")):
+            with self.subTest(case=case):
+                self.server.case = case
+                row = next(r for r in gate["verify_public"](manifest, self.origin) if r["path"] == "/" + style)
+                self.assertFalse(row["ok"])
+                self.assertEqual(row["reason"], reason)
 
     def test_landing_recognizes_only_the_exact_prior_document(self):
         self.server.case = "old-page"
