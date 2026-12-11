@@ -33,3 +33,17 @@ test('rejects redirect, missing file, HTML fallback and stale JavaScript',async(
     [new Response('export const fixture=0;',{headers:{'content-type':'application/javascript'}}),/deployed bytes differ/]
   ])await assert.rejects(verifyAsset(url,expected,async()=>response),reason);
 });
+
+test('accepts browser-standard legacy JavaScript MIME including actual Hostinger response',async()=>{
+  const bytes=Buffer.from('export const fixture=1;');
+  for(const type of ['application/x-javascript','application/x-ecmascript','text/x-javascript','text/x-ecmascript','text/javascript1.0','text/javascript1.1','text/javascript1.2','text/javascript1.3','text/javascript1.4','text/javascript1.5','text/jscript','text/livescript','application/javascript','text/javascript','application/ecmascript','text/ecmascript']){
+    await verifyAsset(url,bytes,async()=>new Response(bytes,{headers:{'content-type':type+'; charset=UTF-8'}}));
+  }
+});
+test('legacy aliases never bypass byte verification and generic binary is rejected',async()=>{
+  const bytes=Buffer.from('export const fixture=1;');
+  await assert.rejects(verifyAsset(url,bytes,async()=>new Response('export const fixture=0;',{headers:{'content-type':'application/x-javascript'}})),/deployed bytes differ/);
+  for(const type of ['application/octet-stream','text/plain','application/json','application/x-javascript-malicious']){
+    await assert.rejects(verifyAsset(url,bytes,async()=>new Response(bytes,{headers:{'content-type':type}})),/unexpected JavaScript MIME/);
+  }
+});
