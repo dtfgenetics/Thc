@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
+import { isUnchangedPublishedPage, updateOwnedLayer, wordpressPublisherRequest } from './lib/wordpress-publisher-request.mjs';
 
 const site = (process.env.WP_SITE_URL || 'https://dtfseeds.com').replace(/\/$/, '');
 const user = process.env.WP_API_USERNAME || '';
@@ -18,42 +19,12 @@ if (!user || !pass) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are req
 if (!validScopes.has(scope)) throw new Error(`Unsupported LEARNING_V4_SCOPE: ${scope}`);
 
 const auth = `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const esc = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 const rendered = value => typeof value === 'string' ? value : (value?.raw || value?.rendered || '');
 
-async function request(path, options = {}) {
-  let last;
-  for (let attempt = 1; attempt <= 6; attempt += 1) {
-    try {
-      const response = await fetch(`${site}${path}`, {
-        ...options,
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60_000),
-        headers: {
-          Authorization: auth,
-          Accept: 'application/json',
-          'User-Agent': 'DTFSeeds-Learning-V4/1.1',
-          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-          ...(options.headers || {})
-        }
-      });
-      const text = await response.text();
-      let body = text;
-      try { body = text ? JSON.parse(text) : null; } catch {}
-      if ((response.status === 429 || response.status >= 500) && attempt < 6) {
-        await sleep(attempt * 1500);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 600) : JSON.stringify(body).slice(0, 600)}`);
-      return body;
-    } catch (error) {
-      last = error;
-      if (attempt < 6) await sleep(attempt * 1500);
-    }
-  }
-  throw last;
-}
+const request = wordpressPublisherRequest({
+  site, headers: { Authorization: auth, Accept: 'application/json', 'User-Agent': 'DTFSeeds-Learning-V4/1.1' }
+});
 
 const guide = JSON.parse(await readFile(guidePath, 'utf8'));
 const literature = JSON.parse(await readFile(literaturePath, 'utf8'));
@@ -159,6 +130,13 @@ function insertAfterHero(content, block) {
   return `${css}${content.slice(0, at)}\n${block}\n${content.slice(at)}`;
 }
 
+function renderLayer(current, block) {
+  return updateOwnedLayer(current,
+    /<style\s+id=["']dtf-learning-v4-style["'][^>]*>[\s\S]*?<\/style>/gi,
+    /<!-- dtf-learning-v4:start -->[\s\S]*?<!-- dtf-learning-v4:end -->/gi,
+    css, block, () => insertAfterHero(stripV4(current), block));
+}
+
 async function getPage(slug, ownerMarker) {
   const rows = await request(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&context=edit&per_page=10`);
   if (!Array.isArray(rows) || rows.length === 0) throw new Error(`Expected at least one page for ${slug}; found ${Array.isArray(rows) ? rows.length : 'invalid'}`);
@@ -176,11 +154,12 @@ async function getPage(slug, ownerMarker) {
 
 async function writePage(page, next, tag) {
   await writeFile(join(backupDir, `${tag}-before.json`), `${JSON.stringify(page, null, 2)}\n`);
-  if (!apply) return;
+  if (!apply) return 'dry-run';
+  if (isUnchangedPublishedPage(page, next)) return 'unchanged';
   await request(`/wp-json/wp/v2/pages/${page.id}`, { method: 'POST', body: JSON.stringify({ content: next, status: 'publish' }) });
   const fresh = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
-  const body = rendered(fresh.content);
-  if (!body.includes(styleId) || !body.includes('data-dtf-learning-v4=')) throw new Error(`${tag}: V4 learning layer did not persist`);
+  if (fresh?.id !== page.id || !isUnchangedPublishedPage(fresh, next)) throw new Error(`${tag}: published content failed read-back verification; stopping publisher`);
+  return 'updated';
 }
 
 const results = [];
@@ -188,8 +167,8 @@ if (scope === 'all') {
   const learnPage = await getPage('learn', 'data-dtf-layout="learn-v3"');
   const learnContent = stripV4(rendered(learnPage.content));
   if (!learnContent.includes('data-dtf-layout="learn-v3"')) throw new Error('Learn is not currently owned by the V3 learning experience; refusing to layer V4 over an unknown page');
-  await writePage(learnPage, insertAfterHero(learnContent, learnBlock()), 'learn');
-  results.push({ id: 'learn', route: '/learn/', pageId: learnPage.id });
+  const action = await writePage(learnPage, renderLayer(rendered(learnPage.content), learnBlock()), 'learn');
+  results.push({ id: 'learn', route: '/learn/', pageId: learnPage.id, action });
 } else {
   results.push({ id: 'learn', route: '/learn/', action: 'preserved-canonical-root' });
 }
@@ -202,8 +181,8 @@ for (const id of Object.keys(guide.topics)) {
   const page = await getPage(slug, ownerMarker);
   const content = stripV4(rendered(page.content));
   if (!content.includes(ownerMarker)) throw new Error(`${id}: current WordPress subject page is not the expected V3 topic owner`);
-  await writePage(page, insertAfterHero(content, topicBlock(id)), `topic-${id}`);
-  results.push({ id, route: topic.route, pageId: page.id });
+  const action = await writePage(page, renderLayer(rendered(page.content), topicBlock(id)), `topic-${id}`);
+  results.push({ id, route: topic.route, pageId: page.id, action });
 }
 
 const report = { generatedAt: new Date().toISOString(), apply, scope, rootMutation: scope === 'all' ? 'enabled' : 'preserved-canonical-root', guidePath, topicCount: Object.keys(guide.topics).length, trackCount: guide.tracks.length, results };
