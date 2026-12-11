@@ -21,19 +21,31 @@ const links = [
   ['atlas/anatomy-explorer/cell-explorer.mjs','atlas/anatomy-explorer/cell-parts.mjs'],
   ['atlas/anatomy-explorer/cell-explorer.mjs','atlas/anatomy-explorer/vendor/cellbook/material-policy.mjs']
 ];
+const floralLink = ['atlas/atlas-3d-v4.js','atlas/atlas-flower-geometry.mjs'];
+
+// V4.2.2 has no floral helper. Require it from V4.2.3 onward, or
+// whenever a renderer explicitly imports it (including a backport).
+function requiresFloralHelper(source) {
+  const version = source.match(/PLANT_ATLAS_V4_VERSION\s*=\s*['"](\d+)\.(\d+)\.(\d+)['"]/);
+  const newer = version && (+version[1]>4 || (+version[1]===4 && (+version[2]>2 || (+version[2]===2 && +version[3]>=3))));
+  return Boolean(newer || source.includes('atlas-flower-geometry.mjs'));
+}
 // Inspect only the declared Atlas files, from the same archive uploaded by the
 // transaction. Reject duplicate entries, encrypted files and unbounded reads.
 const atlasArchiveReader = String.raw`
 import base64, io, json, sys, zipfile
 paths = json.loads(sys.argv[1])
+optional = json.loads(sys.argv[2])
 limit = 512 * 1024
 with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as archive:
     entries = archive.infolist()
     if len(entries) > 5001:
         raise ValueError('Atlas archive entry count exceeds deployment limit')
     sources = {}
-    for path in paths:
+    for path in paths + optional:
         matches = [entry for entry in entries if entry.filename == path]
+        if not matches and path in optional:
+            continue
         if len(matches) != 1:
             raise ValueError('Expected exactly one Atlas entry: ' + path)
         entry = matches[0]
@@ -50,10 +62,10 @@ with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as
 export function readPackagedAtlas(archive, base) {
   if (!Buffer.isBuffer(archive) || archive.length < 22 || archive.length > 64 * 1024 * 1024) throw Error('Invalid Atlas archive bytes');
   const paths = [...new Set([...links.flat(), 'atlas/.htaccess'])];
-  const sources = JSON.parse(atlasExecFileSync('python3', ['-I', '-c', atlasArchiveReader, JSON.stringify(paths)], {
+  const sources = JSON.parse(atlasExecFileSync('python3', ['-I', '-c', atlasArchiveReader, JSON.stringify(paths), JSON.stringify([floralLink[1]])], {
     input: archive, encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024, stdio: ['pipe','pipe','pipe']
   }));
-  const files = new Map(paths.map(path => [path, Buffer.from(sources[path], 'base64')]));
+  const files = new Map(Object.entries(sources).map(([path, bytes]) => [path, Buffer.from(bytes, 'base64')]));
   return atlasRuntimeContract(path => files.get(path), base);
 }
 
@@ -101,13 +113,17 @@ function atlasRuntimeContract(read, base) {
   base = new URL('/', base).href;
   const urls = new Map();
   const pages = new Map();
-  for (const [parent, target] of links) {
+  const renderer = read(floralLink[0]).toString('utf8');
+  const runtimeLinks = requiresFloralHelper(renderer) ? [...links, floralLink] : links;
+  for (const [parent, target] of runtimeLinks) {
     const url = importUrl(read(parent).toString('utf8'), parent, target, base);
     if (parent.endsWith('/index.html')) {
       if (!pages.has(parent)) pages.set(parent, []);
       pages.get(parent).push({ target, url });
     }
-    urls.set(url, read(target));
+    const expected = read(target);
+    if (!Buffer.isBuffer(expected) || !expected.length) throw Error(`Missing Atlas runtime source: ${target}`);
+    urls.set(url, expected);
   }
   return { base, pages, urls };
 }

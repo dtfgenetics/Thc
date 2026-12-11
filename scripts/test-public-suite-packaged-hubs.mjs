@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { PACKAGED_HUB_ENTRIES, readPackagedHubSources, verifyPackagedHubRoutes } from './public-suite-packaged-hubs.mjs';
 import { verifyHubContract } from './verify-public-hub-contract.mjs';
+import { readPackagedAtlas } from './verify-atlas-runtime-live.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const python = process.platform === 'win32' ? 'python' : 'python3';
@@ -80,6 +81,8 @@ const atlasEntries = [
     'atlas-tap-tracker.mjs', 'leaf-regions.mjs', 'leaf-section-geometry.mjs', 'cell-surface.mjs',
     'cell-parts.mjs', 'vendor/cellbook/material-policy.mjs'].map(name => 'atlas/anatomy-explorer/' + name),
 ].map(entry => [entry, fs.readFileSync(path.join(atlasRoot, entry), 'utf8')]);
+const floralPath = 'atlas/atlas-flower-geometry.mjs';
+if (fs.existsSync(path.join(atlasRoot, floralPath))) atlasEntries.push([floralPath, fs.readFileSync(path.join(atlasRoot, floralPath), 'utf8')]);
 const productionArchive = zip([...Object.entries(source), ...atlasEntries]);
 const originalFiles = [
   ['/atlas/.htaccess', 'previous policy'],
@@ -115,10 +118,10 @@ try {
   productionAssembled = fs.readFileSync(productionOutput, 'utf8');
 } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 
-async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {}, moduleMime = 'text/javascript', staleModule = false } = {}) {
+async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {}, moduleMime = 'text/javascript', staleModule = false, modulePath = '/atlas/anatomy-explorer/cell-explorer.mjs', candidateEntries = atlasEntries } = {}) {
   const calls = [], messages = [];
   const publicFiles = new Map(originalFiles);
-  const candidateFiles = new Map(atlasEntries.map(([entry, text]) => ['/' + entry, text]));
+  const candidateFiles = new Map(candidateEntries.map(([entry, text]) => ['/' + entry, text]));
   let code = publisherText.replaceAll('\r\n', '\n');
   for (const line of ["import fs from 'node:fs';\n", "import crypto from 'node:crypto';\n", "import { execFileSync as hubExecFileSync } from 'node:child_process';\n", "import { execFileSync as atlasExecFileSync } from 'node:child_process';\n"]) code = code.replace(line, '');
   const anchor = '\ntry {\n  const pre = await queryCodeSnippetsPlugin();';
@@ -157,7 +160,7 @@ ${anchor}`);
       const parsed = new URL(url);
       if (parsed.pathname.startsWith('/atlas/')) {
         const entry = parsed.pathname.endsWith('/') ? parsed.pathname + 'index.html' : parsed.pathname;
-        const module = entry.endsWith('cell-explorer.mjs');
+        const module = entry === modulePath;
         const contentType = entry.endsWith('.html') ? 'text/html' : module ? moduleMime : 'application/x-javascript';
         const content = module && staleModule ? String(publicFiles.get(entry)).replace(/./, 'X') : publicFiles.get(entry);
         if (!content) throw new Error('Unserved Atlas fixture path: ' + entry);
@@ -244,7 +247,7 @@ test('right Atlas module bytes with HTTP 200 text/plain or stale bytes roll back
   const module = '/atlas/anatomy-explorer/cell-explorer.mjs';
   assert.ok(success.calls.indexOf('fetch:' + module) > success.calls.indexOf('commit'));
   assert.ok(success.calls.indexOf('fetch:' + module) < success.calls.indexOf('finalize'));
-  assert.ok(success.messages.some(message => message.includes('Verified 13 exact Atlas runtime URLs')));
+  assert.ok(success.messages.some(message => message.includes('Verified '+readPackagedAtlas(productionArchive,'https://fixture.invalid').urls.size+' exact Atlas runtime URLs')));
   for (const opts of [{moduleMime: 'text/plain'}, {staleModule: true}]) {
     const broken = await publisherHarness(productionArchive, {publisherText: productionAssembled, ...opts});
     await assert.rejects(broken.run, /Atlas runtime URLs failed verification/);
@@ -253,4 +256,35 @@ test('right Atlas module bytes with HTTP 200 text/plain or stale bytes roll back
     assert.deepEqual([...broken.publicFiles].sort(), [...originalFiles].sort());
     assert.equal(broken.messages.some(message => message.includes('"ok":true')), false);
   }
+});
+
+test('floral helper is verified before finalization and rolls back bad MIME or stale bytes', async () => {
+  // Qualify the next generation even when main still mirrors the previous renderer.
+  // Use the exact current imports and change only the version and extra dependency.
+  const entries = atlasEntries.filter(([name]) => name !== floralPath).map(([name, content]) => [
+    name,
+    name === 'atlas/atlas-3d-v4.js'
+      ? content.replace(/PLANT_ATLAS_V4_VERSION\s*=\s*['"][^'"]+['"]/, "PLANT_ATLAS_V4_VERSION = '4.2.3'")
+        .replace(/^import .*atlas-flower-geometry\.mjs.*\n/gm, '') + "\nimport './atlas-flower-geometry.mjs?v=1';\n"
+      : content
+  ]);
+  entries.push([floralPath, 'export const bractFixture=1;']);
+  const candidateArchive = zip([...Object.entries(source), ...entries]);
+  const baseOptions = {publisherText: productionAssembled, candidateEntries: entries, modulePath: '/'+floralPath};
+  const success = await publisherHarness(candidateArchive, baseOptions);
+  await success.run;
+  assert.ok(success.calls.indexOf('fetch:/'+floralPath)>success.calls.indexOf('commit'));
+  assert.ok(success.calls.indexOf('fetch:/'+floralPath)<success.calls.indexOf('finalize'));
+  assert.ok(success.messages.some(message=>message.includes('Verified 14 exact Atlas runtime URLs')));
+  for (const fault of [{moduleMime:'text/plain'}, {staleModule:true}]) {
+    const failed=await publisherHarness(candidateArchive,{...baseOptions,...fault});
+    await assert.rejects(failed.run,/1 of 14 Atlas runtime URLs failed verification/);
+    assert.ok(failed.calls.indexOf('rollback')>failed.calls.indexOf('fetch:/'+floralPath));
+    assert.ok(failed.calls.indexOf('finalize')>failed.calls.indexOf('rollback'));
+    assert.deepEqual([...failed.publicFiles].sort(),[...originalFiles].sort());
+    assert.equal(failed.messages.some(message=>message.includes('"ok":true')),false);
+  }
+  const missing=await publisherHarness(zip([...Object.entries(source),...entries.filter(([name])=>name!==floralPath)]),baseOptions);
+  await assert.rejects(missing.run,/Missing Atlas runtime source/);
+  assert.deepEqual(missing.calls,[]);
 });
