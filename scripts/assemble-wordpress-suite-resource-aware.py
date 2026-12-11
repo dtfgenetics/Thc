@@ -135,13 +135,31 @@ async function verifyAtlasIllustration(tag) {
     return text.replace(anchor, verify + '\n' + anchor + '\n  await verifyAtlasIllustration(tag);')
 
 
+def add_atlas_runtime_transaction_check(text: str, repo: Path) -> str:
+    """Prepare the archive readback before mutation; verify before rollback closes."""
+    verifier = (repo / 'scripts/verify-atlas-runtime-live.mjs').read_text(encoding='utf-8')
+    cli = 'export async function verifyAtlas('
+    imports = "import { execFileSync as atlasExecFileSync } from 'node:child_process';"
+    where = 'const auth = '
+    hook = '  await verifyAtlasIllustration(tag);'
+    if verifier.count(cli) != 1 or verifier.count(imports) != 1 or text.count(where) != 1 or text.count(hook) != 1:
+        raise SystemExit('Atlas module transaction hook is missing or ambiguous')
+    core = re.sub(r'^import .*;\n', '', verifier.split(cli, 1)[0], flags=re.M)
+    core = re.sub(r'^export ', '', core, flags=re.M)
+    bundled = ('const packagedAtlasVerifier = (() => {\n' + core
+               + '\nreturn { readPackagedAtlas, verifyAtlasContract };\n})();\n'
+               + 'const packagedAtlas = packagedAtlasVerifier.readPackagedAtlas(archive, siteUrl);\n')
+    return imports + '\n' + text.replace(where, bundled + where).replace(
+        hook, hook + '\n  await packagedAtlasVerifier.verifyAtlasContract(packagedAtlas);')
+
+
 repo = Path(__file__).resolve().parents[1]
 output = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory(prefix='dtf-suite-resource-aware-') as temp:
     base = Path(temp) / 'suite-v2.mjs'
     subprocess.run([sys.executable, str(repo / 'scripts/assemble-wordpress-suite-v2.py'), str(base)], cwd=repo, check=True)
     scoped = add_atlas_scope(base.read_text())
-    transformed, report = transform_bridge(add_atlas_transaction_check(scoped, repo), repo)
+    transformed, report = transform_bridge(add_atlas_runtime_transaction_check(add_atlas_transaction_check(scoped, repo), repo), repo)
 
     for marker in [*ATLAS_TARGETS, *ATLAS_REQUIRED, *ATLAS_PREFIXES]:
         if repr(marker) not in transformed:
