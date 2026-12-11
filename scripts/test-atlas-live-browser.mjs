@@ -1,9 +1,8 @@
 // Read-only production browser acceptance. No request interception or local asset substitutes.
 // Browser emulation is not physical-device certification.
 import assert from 'node:assert/strict';
-import puppeteer from 'puppeteer-core';
 import {readFileSync} from 'node:fs';
-import {importUrl} from './verify-atlas-runtime-live.mjs';
+import {importUrl,verifyAsset} from './verify-atlas-runtime-live.mjs';
 
 const origin='https://dtfseeds.com';
 const runtimeUrl=(parent,target)=>{
@@ -12,6 +11,18 @@ const runtimeUrl=(parent,target)=>{
 };
 const bootstrap=runtimeUrl('atlas/index.html','atlas/atlas-3d-bootstrap.js');
 const flower=runtimeUrl('atlas/atlas-3d-v4.js','atlas/atlas-flower-geometry.mjs');
+// This mode runs in PR CI without contacting production or installing Chromium.
+if(process.argv.includes('--source-contract')){
+ const html=readFileSync('site/public-route-patch/atlas/index.html','utf8');
+ const explorer=readFileSync('site/public-route-patch/atlas/anatomy-explorer/index.html','utf8');
+ for(const selector of ['data-plant-3d','data-plant-reset','data-plant-anatomy-label','flower-anatomy','trichomes-resin','root-system']) assert.ok(html.includes(selector),'Missing whole-plant markup: '+selector);
+ for(const selector of ['leaf-tissue-controls','leaf-3d-launch','leaf-3d-host','cell-parts','cell-3d-launch','cell-3d-host']) assert.ok(explorer.includes(selector),'Missing explorer markup: '+selector);
+ assert.ok(bootstrap.startsWith('/atlas/atlas-3d-bootstrap.js?'));
+ assert.ok(flower.startsWith('/atlas/atlas-flower-geometry.mjs?'));
+ console.log('PASS hosted browser acceptance source contract',bootstrap,flower);
+ process.exit(0);
+}
+const {default:puppeteer}=await import('puppeteer-core');
 const browser=await puppeteer.launch({
  executablePath:process.env.CHROME_PATH, headless:true,
  args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -38,7 +49,7 @@ try{
    await page.setCacheEnabled(false);
    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
    page.on('pageerror',e=>errors.push(e.message));
-   page.on('response',r=>{const url=new URL(r.url());if(url.origin===origin&&url.pathname.startsWith('/atlas/'))responses.set(url.pathname+url.search,{status:r.status(),mime:r.headers()['content-type']||''});});
+   page.on('response',r=>{const url=new URL(r.url());if(url.origin===origin&&url.pathname.startsWith('/atlas/'))responses.set(url.pathname+url.search,r);});
    const response=await page.goto(origin+'/atlas/?atlas3d=1',{waitUntil:'domcontentloaded',timeout:45000});
    assert.equal(response.status(),200);
    assert.equal(new URL(page.url()).origin,origin);
@@ -48,10 +59,16 @@ try{
    assert.equal(state.generation,'v4');
    assert.equal(state.mode,'procedural-pbr');
    assert.ok(state.width>0&&state.height>0);
-   for(const path of [bootstrap,flower]){
+   for(const [path,source] of [[bootstrap,'atlas/atlas-3d-bootstrap.js'],[flower,'atlas/atlas-flower-geometry.mjs']]){
     const result=responses.get(path);
-    assert.ok(result?.status===200||result?.status===304,'Missing successful real HTTP module: '+path);
-    assert.ok(result.mime,'Module response must have a content type: '+path); // Strict MIME and bytes are checked by the preceding release verifier.
+    assert.ok(result,'Missing real Chromium HTTP module: '+path);
+    // Fresh contexts and disabled cache require 200, not an unverifiable 304.
+    // Reuse the release verifier's exact URL, MIME and bounded byte contract.
+    await verifyAsset(origin+path,readFileSync('site/public-route-patch/'+source),async()=>({
+     url:result.url(),status:result.status(),
+     headers:{get:name=>result.headers()[name.toLowerCase()]??null},
+     body:[await result.buffer()]
+    }));
    }
    for(const id of ['flower-anatomy','trichomes-resin','root-system']){
     await tap(page,'[data-plant-focus="'+id+'"]',mobile);
