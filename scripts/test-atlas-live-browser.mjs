@@ -2,10 +2,16 @@
 // Browser emulation is not physical-device certification.
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
+import {readFileSync} from 'node:fs';
+import {importUrl} from './verify-atlas-runtime-live.mjs';
 
 const origin='https://dtfseeds.com';
-const bootstrap='/atlas/atlas-3d-bootstrap.js?v=4.2.3';
-const flower='/atlas/atlas-flower-geometry.mjs?v=1';
+const runtimeUrl=(parent,target)=>{
+ const url=new URL(importUrl(readFileSync('site/public-route-patch/'+parent,'utf8'),parent,target,origin+'/'));
+ return url.pathname+url.search;
+};
+const bootstrap=runtimeUrl('atlas/index.html','atlas/atlas-3d-bootstrap.js');
+const flower=runtimeUrl('atlas/atlas-3d-v4.js','atlas/atlas-flower-geometry.mjs');
 const browser=await puppeteer.launch({
  executablePath:process.env.CHROME_PATH, headless:true,
  args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']
@@ -45,7 +51,7 @@ try{
    for(const path of [bootstrap,flower]){
     const result=responses.get(path);
     assert.ok(result?.status===200||result?.status===304,'Missing successful real HTTP module: '+path);
-    assert.match(result.mime,/^(?:application|text)\/(?:x-)?(?:java|ecma)script(?:\s*;|$)/i);
+    assert.ok(result.mime,'Module response must have a content type: '+path); // Strict MIME and bytes are checked by the preceding release verifier.
    }
    for(const id of ['flower-anatomy','trichomes-resin','root-system']){
     await tap(page,'[data-plant-focus="'+id+'"]',mobile);
