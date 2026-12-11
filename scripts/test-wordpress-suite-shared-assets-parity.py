@@ -86,6 +86,21 @@ for required_check in (
     if required_check not in atlas_step:
         raise SystemExit(f"Atlas live verification omits {required_check}")
 
+# Atlas imports live outside /assets; preserve the scoped MIME policy end to end.
+atlas_policy = "atlas/.htaccess"
+atlas_mime = (PUBLIC_ROOT / atlas_policy).read_text()
+for directive in ("AddType application/javascript .js .mjs", 'X-Content-Type-Options "nosniff"'):
+    if directive not in atlas_mime:
+        raise SystemExit(f"Atlas MIME policy missing {directive}")
+if atlas_policy not in literal_collection(PACKAGE, "required") or "atlas" not in package_allowed:
+    raise SystemExit("Atlas MIME policy is not required in release package")
+if "atlas/" not in literal_collection(BRIDGE, "ATLAS_PREFIXES"):
+    raise SystemExit("Atlas policy outside bridge scope")
+if workflow.splitlines().count(f"            {atlas_policy}") != 1 or workflow.splitlines().count(f"                  '{atlas_policy}',") != 1:
+    raise SystemExit("Atlas MIME policy missing from staged and archive checks")
+if "z.read('atlas/.htaccess') == source.read()" not in workflow or "node scripts/verify-atlas-runtime-live.mjs" not in atlas_step:
+    raise SystemExit("Atlas MIME policy or live module verification missing")
+
 referenced_assets: set[str] = set()
 for suffix in ("*.html", "*.js", "*.mjs"):
     for source in PUBLIC_ROOT.rglob(suffix):
