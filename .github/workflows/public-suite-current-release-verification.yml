@@ -37,6 +37,7 @@ jobs:
           node --check scripts/verify-live-public-suite-current-releases.mjs
           node --test scripts/test-atlas-runtime-live.mjs
           node --check scripts/test-atlas-live-browser.mjs
+          node scripts/test-atlas-live-browser.mjs --source-contract
 
   live-current-releases:
     if: >-
