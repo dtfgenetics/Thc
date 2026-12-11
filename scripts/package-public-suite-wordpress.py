@@ -407,6 +407,7 @@ required = [
     "projects/index.html",
     "puzzles/current.json",
     "atlas/index.html",
+    "atlas/.htaccess",
     "atlas/assets/THC-ENC-068_Stomata_Guard_Cells_and_Gas_Exchange.jpg",
     "atlas/assets/THC-ENC-041_Root_Tip_Development_and_Functional_Zones.jpg",
     "atlas/assets/THC-ENC-001_VIS-07_Trichomes_on_Cannabis_Surfaces_v3.0.0.jpg",
