@@ -6,6 +6,7 @@ on:
       - scripts/verify-live-public-suite-current-releases.mjs
       - scripts/verify-atlas-runtime-live.mjs
       - scripts/test-atlas-runtime-live.mjs
+      - scripts/test-atlas-live-browser.mjs
       - .github/workflows/public-suite-current-release-verification.yml
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - scripts/verify-live-public-suite-current-releases.mjs
       - scripts/verify-atlas-runtime-live.mjs
       - scripts/test-atlas-runtime-live.mjs
+      - scripts/test-atlas-live-browser.mjs
       - .github/workflows/public-suite-current-release-verification.yml
   workflow_dispatch:
   workflow_run:
@@ -34,6 +36,8 @@ jobs:
         run: |
           node --check scripts/verify-live-public-suite-current-releases.mjs
           node --test scripts/test-atlas-runtime-live.mjs
+          node --check scripts/test-atlas-live-browser.mjs
+          node scripts/test-atlas-live-browser.mjs --source-contract
 
   live-current-releases:
     if: >-
@@ -51,6 +55,17 @@ jobs:
       - name: Verify current Atlas module URLs and exact runtime bytes
         id: atlas_runtime
         run: node scripts/verify-atlas-runtime-live.mjs
+      - name: Install Chromium for real hosted Atlas acceptance
+        id: atlas_chrome
+        if: steps.atlas_runtime.outcome == 'success'
+        uses: browser-actions/setup-chrome@v2
+      - name: Exercise live Atlas on desktop and touch-emulated mobile
+        if: steps.atlas_runtime.outcome == 'success'
+        env:
+          CHROME_PATH: ${{ steps.atlas_chrome.outputs.chrome-path }}
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts puppeteer-core@24.20.0
+          node scripts/test-atlas-live-browser.mjs
       - name: Verify current public game releases and required runtime assets
         if: ${{ !cancelled() && (steps.atlas_runtime.outcome == 'success' || steps.atlas_runtime.outcome == 'failure') }}
         env:
