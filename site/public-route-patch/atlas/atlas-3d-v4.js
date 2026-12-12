@@ -10,7 +10,7 @@ const HOTSPOT_URL = '/atlas/data/hotspots-v4.json';
 const MODEL_MANIFEST_URL = '/atlas/models/model-manifest-v4.json';
 const DEFAULT_MODEL_URL = '/atlas/models/cannabis-specimen-v1.glb';
 
-export const PLANT_ATLAS_V4_VERSION = '4.2.3';
+export const PLANT_ATLAS_V4_VERSION = '4.2.4';
 
 const DEFAULT_HOTSPOTS = [
   { id: 'root-system', label: 'Root system', detail: 'Primary, lateral & fine absorbing roots', route: '/atlas/root-system/', copy: 'Primary and lateral roots branch into fine absorbing roots that anchor the plant, acquire water and ions, respire, and interact with the rhizosphere.', anchors: [[0.5, 0.12, 0.5]], radius: 0.13, focus: 0.44 },
@@ -279,18 +279,26 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   });
   model.add(nodes);
 
-  const lineFrom = (points) => new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), veinMaterial);
+  // Reuse identical blade buffers and batch each fan's vein segments in fan-local
+  // coordinates. Keep all existing vein points, leaflet angles and mesh silhouettes.
+  const bladeGeometries = new Map();
+  const bladeGeometry = (length, width, teeth) => {
+    const key = [length, width, teeth].join(':');
+    if (!bladeGeometries.has(key)) bladeGeometries.set(key, serratedLeafletGeometry(length, width, teeth));
+    return bladeGeometries.get(key);
+  };
   function createFanLeaf(position, scale, yaw, pitch, roll = 0) {
     const fan = new THREE.Group();
     fan.name = 'FanLeaf';
     fan.add(cylinderBetween([0, -0.38, 0], [0, 0.035, 0], 0.014, stemMaterial, 6));
+    const veinSegments = [];
     const angles = [-1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2];
     angles.forEach((angle, index) => {
       const distance = Math.abs(index - 4);
       const length = 1.16 - distance * 0.095;
       const width = 0.225 - distance * 0.012;
       const leaflet = new THREE.Group();
-      const blade = new THREE.Mesh(serratedLeafletGeometry(length, width, 12), leafMaterial);
+      const blade = new THREE.Mesh(bladeGeometry(length, width, 12), leafMaterial);
       blade.castShadow = true;
       blade.receiveShadow = true;
       leaflet.add(blade);
@@ -298,16 +306,25 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
         leafletHalfWidth(width, t) * u, length * t,
         leafletSurfaceZ(length, t, u / 0.72) + 0.006
       );
-      leaflet.add(lineFrom(Array.from({length: 13}, (_, i) => veinPoint(0.02 + i * 0.075, 0))));
+      const veinPaths = [Array.from({length: 13}, (_, i) => veinPoint(0.02 + i * 0.075, 0))];
       [0.23, 0.4, 0.57, 0.73].forEach((t) => {
         for (const side of [-1, 1]) {
-          leaflet.add(lineFrom(Array.from({length: 5}, (_, i) => veinPoint(t + i * 0.0175, side * i * 0.13))));
+          veinPaths.push(Array.from({length: 5}, (_, i) => veinPoint(t + i * 0.0175, side * i * 0.13)));
         }
       });
       leaflet.rotation.z = angle;
       leaflet.rotation.x = (distance % 2 ? 0.045 : -0.025) + (random() - 0.5) * 0.04;
+      leaflet.updateMatrix();
+      for (const points of veinPaths) {
+        for (let i = 1; i < points.length; i += 1) {
+          veinSegments.push(points[i - 1].clone().applyMatrix4(leaflet.matrix), points[i].clone().applyMatrix4(leaflet.matrix));
+        }
+      }
       fan.add(leaflet);
     });
+    const veins = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(veinSegments), veinMaterial);
+    veins.name = 'FanLeafVeins';
+    fan.add(veins);
     fan.position.copy(position);
     fan.scale.setScalar(scale);
     fan.rotation.set(pitch, yaw, roll);
@@ -381,7 +398,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     }
     const sugarCount = isTouch ? 7 : 10;
     for (let i = 0; i < sugarCount; i += 1) {
-      const sugar = new THREE.Mesh(serratedLeafletGeometry(0.43, 0.082, 7), sugarLeafMaterial);
+      const sugar = new THREE.Mesh(bladeGeometry(0.43, 0.082, 7), sugarLeafMaterial);
       const angle = (i / sugarCount) * Math.PI * 2 + 0.28;
       sugar.position.set(Math.cos(angle) * 0.11, 0.16 + (i % 4) * 0.16, Math.sin(angle) * 0.11);
       sugar.rotation.set(-0.72 + (i % 2) * 0.13, angle, (i % 2 ? 1 : -1) * 0.14);
@@ -587,6 +604,17 @@ export async function bootPhotorealAtlas() {
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
   host.dataset.modelMode = specimen.mode;
   host.dataset.modelSource = specimen.source;
+  if (specimen.mode === 'procedural-pbr') {
+    let batches = 0, segments = 0;
+    model.traverse(object => {
+      if (object.name === 'FanLeafVeins' && object.isLineSegments) {
+        batches += 1;
+        segments += object.geometry.getAttribute('position').count / 2;
+      }
+    });
+    host.dataset.specimenVeinBatches = String(batches);
+    host.dataset.specimenVeinSegments = String(segments);
+  }
 
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(Math.max(3.1, size.x * 0.72), 72),
