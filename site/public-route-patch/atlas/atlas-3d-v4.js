@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildLeafletSurface, leafletSurfaceZ, leafletHalfWidth } from './atlas-leaf-geometry.mjs?v=1';
+import { buildLeafletSurface, sampleLeafletSurface } from './atlas-leaf-geometry.mjs?v=2';
 
 import { buildBractSurface } from './atlas-flower-geometry.mjs?v=1';
 
@@ -10,7 +10,7 @@ const HOTSPOT_URL = '/atlas/data/hotspots-v4.json';
 const MODEL_MANIFEST_URL = '/atlas/models/model-manifest-v4.json';
 const DEFAULT_MODEL_URL = '/atlas/models/cannabis-specimen-v1.glb';
 
-export const PLANT_ATLAS_V4_VERSION = '4.2.4';
+export const PLANT_ATLAS_V4_VERSION = '4.2.5';
 
 const DEFAULT_HOTSPOTS = [
   { id: 'root-system', label: 'Root system', detail: 'Primary, lateral & fine absorbing roots', route: '/atlas/root-system/', copy: 'Primary and lateral roots branch into fine absorbing roots that anchor the plant, acquire water and ions, respire, and interact with the rhizosphere.', anchors: [[0.5, 0.12, 0.5]], radius: 0.13, focus: 0.44 },
@@ -287,6 +287,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     if (!bladeGeometries.has(key)) bladeGeometries.set(key, serratedLeafletGeometry(length, width, teeth));
     return bladeGeometries.get(key);
   };
+  const veinPathCache = new Map();
   function createFanLeaf(position, scale, yaw, pitch, roll = 0) {
     const fan = new THREE.Group();
     fan.name = 'FanLeaf';
@@ -302,16 +303,22 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
       blade.castShadow = true;
       blade.receiveShadow = true;
       leaflet.add(blade);
-      const veinPoint = (t, u) => new THREE.Vector3(
-        leafletHalfWidth(width, t) * u, length * t,
-        leafletSurfaceZ(length, t, u / 0.72) + 0.006
-      );
-      const veinPaths = [Array.from({length: 13}, (_, i) => veinPoint(0.02 + i * 0.075, 0))];
-      [0.23, 0.4, 0.57, 0.73].forEach((t) => {
-        for (const side of [-1, 1]) {
-          veinPaths.push(Array.from({length: 5}, (_, i) => veinPoint(t + i * 0.0175, side * i * 0.13)));
-        }
-      });
+      const key = [length, width, 12].join(':');
+      if (!veinPathCache.has(key)) {
+        const surface = buildLeafletSurface(length, width, 12);
+        const veinPoint = (t, u) => {
+          const [x, y, z] = sampleLeafletSurface(surface, t, u);
+          return new THREE.Vector3(x, y, z + 0.0015);
+        };
+        const paths = [Array.from({length: 13}, (_, i) => veinPoint(0.02 + i * 0.075, 0))];
+        [0.23, 0.4, 0.57, 0.73].forEach((t) => {
+          for (const side of [-1, 1]) {
+            paths.push(Array.from({length: 5}, (_, i) => veinPoint(t + i * 0.0175, side * i * 0.18)));
+          }
+        });
+        veinPathCache.set(key, paths);
+      }
+      const veinPaths = veinPathCache.get(key);
       leaflet.rotation.z = angle;
       leaflet.rotation.x = (distance % 2 ? 0.045 : -0.025) + (random() - 0.5) * 0.04;
       leaflet.updateMatrix();
