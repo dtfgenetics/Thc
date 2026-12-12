@@ -32,7 +32,9 @@
     "identityStatus": "verified | partially-resolved | unresolved | parent-concept",
     "identitySource": "source id supporting CID/InChIKey/name/structure identity",
     "identityVerifiedOn": "ISO date of identity verification",
-    "analyteResolution": "what the record actually resolves: parent concept, constitutional isomer, geometric isomer, enantiomer, or fully specified analyte"
+    "analyteResolution": "what the record actually resolves: parent concept, constitutional isomer, geometric isomer, enantiomer, or fully specified analyte",
+    "structureValidation": "PubChem authority retrieval timestamp, independent validation engine, workflow run and report SHA-256; not evidence of Cannabis occurrence.",
+    "structureDiagram": "Optional local validated SVG asset: exact same compound InChIKey, fixed relative path molecules/<id>.svg, SHA-256, original artifact SHA-256, generator and workflow run."
   },
   "identityPolicy": {
     "rule": "Do not merge analytical records solely by common name when positional, geometric, optical, or other stereochemical ambiguity exists.",
