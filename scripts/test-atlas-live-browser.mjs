@@ -66,7 +66,11 @@ try{
    const response=await page.goto(origin+'/atlas/?atlas3d=1',{waitUntil:'domcontentloaded',timeout:45000});
    const forcedStatus=response?.status();
    console.log(`${viewport.width}x${viewport.height} renderer opt-in: HTTP ${forcedStatus} ${page.url()}`);
-   assert.equal(ordinaryStatus,200,'Ordinary public Atlas navigation returned HTTP '+ordinaryStatus);
+   // Preserve ordinary navigation failures while independently exercising an accessible renderer URL.
+   if(ordinaryStatus!==200){
+    failures.push(viewport.width+'x'+viewport.height+': Ordinary public Atlas navigation returned HTTP '+ordinaryStatus);
+    console.error(failures.at(-1));
+   }
    assert.equal(forcedStatus,200,'Explicit renderer opt-in returned HTTP '+forcedStatus);
    assert.equal(new URL(page.url()).origin,origin);
    assert.equal(new URL(page.url()).pathname,'/atlas/');
@@ -106,7 +110,7 @@ try{
    await page.waitForSelector('#cell-3d-host canvas',{visible:true,timeout:45000});
    assert.equal(await page.$eval('#cell-parts button[data-part="nucleus"]',e=>e.getAttribute('aria-pressed')),'true');
    assert.deepEqual(errors,[],'Uncaught browser errors');
-   console.log('PASS live Atlas V4.2.3 whole plant, reset, leaf and cell at '+viewport.width+'x'+viewport.height);
+   console.log('PASS live Atlas V4.2.3 renderer, reset, leaf and cell at '+viewport.width+'x'+viewport.height+' (ordinary navigation HTTP '+ordinaryStatus+')');
   }catch(error){failures.push(viewport.width+'x'+viewport.height+': '+error.message);console.error(failures.at(-1));}
   finally{await context.close();}
  }
