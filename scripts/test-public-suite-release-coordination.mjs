@@ -93,3 +93,25 @@ test('legacy game recovery validates pushes but only mutates on an exact manual 
   assert.ok(deploy.indexOf('Recheck exact recovery source before any WordPress mutation') <
     deploy.indexOf('Recover stale transactions and temporary bridges'));
 });
+
+
+test('gateway preserves its admitted plan, including a blocked full reconciliation, before deployment', () => {
+  const gateway = workflow('dtfseeds-production-gateway');
+  const plan = gateway.split('  plan:')[1].split('  atlas_runtime:')[0];
+  const deploy = gateway.split('  deploy:\n    name: Publish planned lanes')[1];
+  assert.ok(deploy, 'deployment job missing');
+  assert.match(plan, /Preserve the exact admitted release plan[\s\S]*?uses: actions\/upload-artifact@v4/);
+  assert.ok(plan.indexOf('Admit only qualified production plans') < plan.indexOf('Preserve the exact admitted release plan'));
+  assert.match(deploy, /Download the original admitted release plan[\s\S]*?uses: actions\/download-artifact@v4/);
+  // A failed-jobs-only retry keeps the completed plan job's outputs. Deriving
+  // the download name from the new run_attempt loses that admitted artifact.
+  assert.match(plan, /artifact_name: \$\{\{ steps.plan.outputs.artifact_name \}\}/);
+  assert.match(plan, /name: \$\{\{ steps.plan.outputs.artifact_name \}\}/);
+  assert.match(deploy, /name: \$\{\{ needs.plan.outputs.artifact_name \}\}/);
+  assert.doesNotMatch(deploy, /name: dtf-release-plan-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}/);
+  assert.ok(deploy.indexOf('Verify preserved plan before publication') < deploy.indexOf('Stage canonical WordPress lane'));
+  assert.match(deploy, /GITHUB_OUTPUT="\$proof" node scripts\/authorize-dtfseeds-release\.mjs/);
+  assert.match(deploy, /Admitted plan lane mismatch/);
+  assert.doesNotMatch(deploy, /Rebuild release plan file for observability|node scripts\/plan-dtfseeds-release\.mjs/);
+  assert.match(deploy, /RELEASE_PLAN_FILE: \$\{\{ runner.temp \}\}\/dtfseeds-release-plan\.json/);
+});

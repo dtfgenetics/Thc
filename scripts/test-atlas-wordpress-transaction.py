@@ -42,11 +42,19 @@ class LauncherTests(unittest.TestCase):
             "raise SystemExit(1 if os.environ['ATLAS_FIXTURE_CASE'] in ('stale', 'unknown-state') else 0)\n"
         )
         data = {p: f"candidate {p}\n".encode() for p in paths}
+        pack = readback["package"]
+        page = pack["PAGE"]
+        _, versioned = pack["versioned_urls"](pack["INDEX"], data[pack["INDEX"]])
+        _, v3_version = pack["versioned_urls"](pack["SYSTEMS"], data[pack["SYSTEMS"]])
+        _, css_ref = pack['atlas_style_ref'](data[pack['STYLE']])
+        data[page] = b'<html><link rel="stylesheet" ' + css_ref + b'><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
         manifest = {
             "schemaVersion": 1, "purpose": readback["PURPOSE"],
             "sourceRevision": cls.release, "canonicalToolsRevision": "b" * 40,
             "files": {p: {"size": len(b), "sha256": hashlib.sha256(b).hexdigest()} for p, b in data.items()},
         }
+        manifest["files"][page]["previousSha256"] = pack["PRIOR_PAGE_SHA256"]
+        manifest["files"][pack["SYSTEMS"]]["previousSha256"] = pack["PRIOR_SYSTEMS_SHA256"]
         cls.review = cls.work / "review.zip"
         readback["package"]["write_archive"](cls.review, manifest, data)
         cls.digest = hashlib.sha256(cls.review.read_bytes()).hexdigest()

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
+import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const manifestPath=process.env.ENCYCLOPEDIA_FULL_BATCH_FILE||'site/wordpress/education/encyclopedia/full-420-production-batch.generated.json';
@@ -31,13 +30,7 @@ if(ids.length!==420||actualIds.size!==420||missing.length||unexpected.length){
 }
 // The 420-route acceptance must prove content revision parity, not only HTTP 200.
 // Match the fingerprint contract used by the canonical WordPress publisher.
-const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({
-  id:a.id,title:a.title,objective:a.objective,terms:a.terms,
-  coreScience:a.coreScience,cultivationRelevance:a.cultivationRelevance,
-  measureAndRecord:a.measureAndRecord,misconceptions:a.misconceptions,
-  evidenceLimits:a.evidenceLimits,crossLinks:a.crossLinks,
-  sourceNotes:a.sourceNotes,assessment:effectiveLessonAssessment(a).prompts
-})).digest('hex').slice(0,24);
+
 const expectedFingerprints=new Map(manifest.lessonFiles.map(file=>{
   const lesson=JSON.parse(fs.readFileSync(file,'utf8'));
   if(!actualIds.has(lesson.id)) throw new Error(`Unexpected lesson identity in ${file}: ${lesson.id}`);

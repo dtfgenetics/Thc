@@ -26,6 +26,10 @@ for(const [rel,sourcePath] of sources){
   });
 }
 
+const pluginSource=Buffer.from(payloads[0].contentB64,'base64').toString('utf8');
+const runtimeVersion=pluginSource.match(/const DTF_LEARNING_SEARCH_VERSION\s*=\s*'([0-9]+\.[0-9]+\.[0-9]+)'\s*;/)?.[1];
+if(!runtimeVersion)throw new Error('Canonical learning runtime version missing.');
+
 const auth=`Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const token=crypto.randomBytes(32).toString('hex');
 const namespace=`dtf-learning-search-deploy/v1-${crypto.randomBytes(8).toString('hex')}`;
@@ -41,14 +45,15 @@ let activatedByRun=false;
 let snippetId=0;
 let bridgeFinalized=false;
 
-async function request(path,{method='GET',json,headers={},allow=[],authenticated=true}={},attempts=method==='GET'?6:2){
+async function request(path,{method='GET',json,headers={},allow=[],authenticated=true}={},attempts=method==='GET'?3:1){
   let lastError;
-  for(let attempt=1;attempt<=attempts;attempt+=1){
+  const maxAttempts=method==='GET'?attempts:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt+=1){
     try{
       const response=await fetch(`${site}${path}`,{
         method,
-        redirect:'follow',
-        signal:AbortSignal.timeout(60_000),
+        redirect:'error',
+        signal:AbortSignal.timeout(30_000),
         headers:{
           Accept:'application/json, text/plain;q=0.9, */*;q=0.8',
           ...(authenticated?{Authorization:auth}:{}),
@@ -62,12 +67,15 @@ async function request(path,{method='GET',json,headers={},allow=[],authenticated
       try{body=text?JSON.parse(text):null}catch{}
       if(!response.ok&&!allow.includes(response.status)){
         const detail=typeof body==='string'?body.slice(0,1200):JSON.stringify(body).slice(0,1200);
-        throw new Error(`${method} ${path} failed (${response.status}): ${detail}`);
+        const failure=new Error(`${method} ${path} failed (${response.status}): ${detail}`);
+        failure.httpStatus=response.status;
+        throw failure;
       }
       return {ok:response.ok,status:response.status,body,text};
     }catch(error){
       lastError=error;
-      if(attempt<attempts) await sleep(Math.min(7000,900*attempt));
+      if(error.httpStatus&&!([429,502,503,504].includes(error.httpStatus)))throw error;
+      if(attempt<maxAttempts) await sleep(Math.min(3000,900*attempt));
     }
   }
   throw lastError;
@@ -137,8 +145,18 @@ add_action('rest_api_init', function () {
     };
 
     $root = trailingslashit(wp_normalize_path(WPMU_PLUGIN_DIR));
+    // Serialize mutations even if a client loses an apply response while PHP is still working.
+    $locked = static function ($callback) use ($root) {
+        return static function ($request) use ($callback, $root) {
+            $lock = @fopen($root . '.dtf-learning-search.lock', 'c');
+            if (!$lock) { return new WP_Error('dtf_learning_search_lock', 'Unable to open deployment lock.', ['status' => 503]); }
+            if (!flock($lock, LOCK_EX | LOCK_NB)) { fclose($lock); return new WP_Error('dtf_learning_search_busy', 'Another runtime mutation is still running.', ['status' => 409]); }
+            try { return $callback($request); } finally { flock($lock, LOCK_UN); fclose($lock); }
+        };
+    };
 
     $rollback = static function ($state) use ($root, $state_key) {
+        if (($state['phase'] ?? '') === 'committed') { return false; }
         $records = is_array($state['records'] ?? null) ? $state['records'] : [];
         for ($i = count($records) - 1; $i >= 0; $i--) {
             $record = $records[$i];
@@ -146,12 +164,27 @@ add_action('rest_api_init', function () {
             $target = wp_normalize_path($root . $record['rel']);
             if (strpos($target, $root) !== 0) { return false; }
             $backup = $target . '.dtf-learning-search-backup';
-            if (is_file($target)) { @unlink($target); }
             if (!empty($record['had_existing'])) {
-                if (!is_file($backup) || !@rename($backup, $target)) { return false; }
+                // Never remove a serving file before establishing a valid rollback source.
+                $original = (string)($record['original_sha256'] ?? '');
+                if (!preg_match('/^[a-f0-9]{64}$/', $original) || !is_file($backup) ||
+                    !hash_equals($original, (string)hash_file('sha256', $backup))) { return false; }
+                // Do not overwrite an unrelated modification made since apply.
+                if (is_file($target)) {
+                    $current = (string)hash_file('sha256', $target);
+                    if (!hash_equals($original, $current) && !hash_equals((string)$record['sha256'], $current)) { return false; }
+                }
+                $restore = $target . '.dtf-learning-search-restore';
+                if (!@copy($backup, $restore) || !hash_equals($original, (string)hash_file('sha256', $restore)) ||
+                    !@rename($restore, $target)) { @unlink($restore); return false; }
             } else {
-                @unlink($backup);
+                if (is_file($target) && !hash_equals((string)$record['sha256'], (string)hash_file('sha256', $target))) { return false; }
+                if (is_file($target) && !@unlink($target)) { return false; }
             }
+            $state['records'][$i]['changed'] = false;
+            update_option($state_key, $state, false);
+            if (get_option($state_key) !== $state) { return false; }
+            if (!empty($record['had_existing']) && is_file($backup) && !@unlink($backup)) { return false; }
         }
         delete_option($state_key);
         if (function_exists('wp_cache_flush')) { wp_cache_flush(); }
@@ -159,14 +192,23 @@ add_action('rest_api_init', function () {
         return true;
     };
 
+    register_rest_route($namespace, '/ready', [
+        'methods' => 'GET',
+        'permission_callback' => $permission,
+        'callback' => static function () { return rest_ensure_response(['ok' => true]); }
+    ]);
+
     register_rest_route($namespace, '/apply', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($payloads, $allowed, $root, $state_key, $rollback) {
+        'callback' => $locked(static function () use ($payloads, $allowed, $root, $state_key, $rollback) {
             if (!is_dir($root) && !wp_mkdir_p($root)) {
                 return new WP_Error('dtf_learning_search_dir', 'Unable to create MU-plugin directory.', ['status' => 500]);
             }
-            $state = ['records' => [], 'started_at' => gmdate('c')];
+            $state = ['records' => [], 'started_at' => gmdate('c'), 'phase' => 'applying'];
+            if (!add_option($state_key, $state, '', false)) {
+                return new WP_Error('dtf_learning_search_active_state', 'Existing deployment state prevents replay.', ['status' => 409]);
+            }
 
             foreach ($payloads as $payload) {
                 $rel = (string)($payload['rel'] ?? '');
@@ -188,7 +230,7 @@ add_action('rest_api_init', function () {
 
                 if ($rel === 'dtf-learning-search.php' &&
                     (strpos($desired, 'DTF Learning Search Runtime') === false ||
-                     strpos($desired, "DTF_LEARNING_SEARCH_VERSION = '1.0.0'") === false)) {
+                     strpos($desired, "DTF_LEARNING_SEARCH_VERSION = '${runtimeVersion}'") === false)) {
                     $rollback($state);
                     return new WP_Error('dtf_learning_search_marker', 'Main MU-plugin marker validation failed.', ['status' => 400]);
                 }
@@ -207,6 +249,7 @@ add_action('rest_api_init', function () {
                 if (is_file($target) && hash_equals($expected, (string)hash_file('sha256', $target))) {
                     $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => false, 'had_existing' => true];
                     update_option($state_key, $state, false);
+                    if (get_option($state_key) !== $state) { return new WP_Error('dtf_learning_search_state_write', 'Unable to persist unchanged runtime record.', ['status' => 500]); }
                     continue;
                 }
 
@@ -218,13 +261,19 @@ add_action('rest_api_init', function () {
                 }
 
                 $had_existing = is_file($target);
-                if ($had_existing && !@rename($target, $backup)) {
+                $original_sha256 = $had_existing ? (string)hash_file('sha256', $target) : '';
+                if ($had_existing && (!preg_match('/^[a-f0-9]{64}$/', $original_sha256) || !@copy($target, $backup) ||
+                    !hash_equals($original_sha256, (string)hash_file('sha256', $backup)))) {
                     $rollback($state);
                     return new WP_Error('dtf_learning_search_backup', 'Unable to back up current runtime file.', ['status' => 500, 'path' => $rel]);
                 }
 
-                $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => true, 'had_existing' => $had_existing];
+                $state['records'][] = ['rel' => $rel, 'sha256' => $expected, 'changed' => true, 'had_existing' => $had_existing, 'original_sha256' => $original_sha256];
                 update_option($state_key, $state, false);
+                if (get_option($state_key) !== $state) {
+                    // Serving file remains intact; never write without durable rollback state.
+                    return new WP_Error('dtf_learning_search_state_write', 'Unable to persist rollback state.', ['status' => 500]);
+                }
 
                 $written = @file_put_contents($stage, $desired, LOCK_EX);
                 if ($written !== strlen($desired) ||
@@ -244,13 +293,13 @@ add_action('rest_api_init', function () {
             if (function_exists('wp_cache_flush')) { wp_cache_flush(); }
             do_action('litespeed_purge_all');
             return rest_ensure_response(['ok' => true, 'records' => $state['records']]);
-        }
+        })
     ]);
 
     register_rest_route($namespace, '/rollback', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($state_key, $rollback) {
+        'callback' => $locked(static function () use ($state_key, $rollback) {
             $state = get_option($state_key, []);
             if (!is_array($state) || !$state) {
                 return rest_ensure_response(['ok' => true, 'rolledBack' => false, 'reason' => 'no-state']);
@@ -259,17 +308,26 @@ add_action('rest_api_init', function () {
                 return new WP_Error('dtf_learning_search_rollback', 'Unable to restore one or more runtime backups.', ['status' => 500]);
             }
             return rest_ensure_response(['ok' => true, 'rolledBack' => true]);
-        }
+        })
     ]);
 
     register_rest_route($namespace, '/finalize', [
         'methods' => 'POST',
         'permission_callback' => $permission,
-        'callback' => static function () use ($root, $state_key) {
+        'callback' => $locked(static function () use ($root, $state_key, $payloads) {
             $state = get_option($state_key, []);
             if (!is_array($state) || !is_array($state['records'] ?? null)) {
                 return new WP_Error('dtf_learning_search_state', 'Deployment state is missing.', ['status' => 409]);
             }
+            if (($state['phase'] ?? '') !== 'applying') {
+                return new WP_Error('dtf_learning_search_phase', 'Deployment is not in applying phase.', ['status' => 409]);
+            }
+            $expected_records = array_column($payloads, 'sha256', 'rel');
+            $actual_records = array_column($state['records'], 'sha256', 'rel');
+            if (count($state['records']) !== count($payloads) || $actual_records !== $expected_records) {
+                return new WP_Error('dtf_learning_search_incomplete', 'Deployment state does not cover every expected runtime file.', ['status' => 409]);
+            }
+            // Validate the complete set before changing any rollback backup.
             foreach ($state['records'] as $record) {
                 $target = wp_normalize_path($root . $record['rel']);
                 if (strpos($target, $root) !== 0 ||
@@ -277,14 +335,24 @@ add_action('rest_api_init', function () {
                     !hash_equals((string)$record['sha256'], (string)hash_file('sha256', $target))) {
                     return new WP_Error('dtf_learning_search_final_hash', 'Live runtime file no longer matches reviewed source.', ['status' => 409, 'path' => $record['rel']]);
                 }
-                $backup = $target . '.dtf-learning-search-backup';
-                if (is_file($backup) && !@unlink($backup)) {
-                    return new WP_Error('dtf_learning_search_final_backup', 'Unable to remove runtime rollback backup.', ['status' => 500, 'path' => $record['rel']]);
-                }
             }
-            delete_option($state_key);
-            return rest_ensure_response(['ok' => true, 'finalized' => true]);
-        }
+            $state['phase'] = 'committed';
+            update_option($state_key, $state, false);
+            if (get_option($state_key) !== $state) {
+                return new WP_Error('dtf_learning_search_commit_state', 'Unable to persist verified commit state.', ['status' => 500]);
+            }
+            // Once committed, rollback must never remove serving files. Failed cleanup
+            // leaves backups for administrator recovery, not a partially rolled back runtime.
+            $retained = [];
+            foreach ($state['records'] as $record) {
+                if (empty($record['changed'])) { continue; }
+                $target = wp_normalize_path($root . $record['rel']);
+                $backup = $target . '.dtf-learning-search-backup';
+                if (is_file($backup) && !@unlink($backup)) { $retained[] = $record['rel']; }
+            }
+            if (!$retained) { delete_option($state_key); }
+            return rest_ensure_response(['ok' => true, 'finalized' => true, 'retainedBackups' => $retained]);
+        })
     ]);
 });
 `.trim();
@@ -309,7 +377,7 @@ async function verifyPublic(){
       headers:{'Cache-Control':'no-cache, no-store, max-age=0',Pragma:'no-cache'},
       allow:[404]
     },2);
-    if(response.ok&&response.body?.ok===true&&response.body?.version==='1.0.0'){
+    if(response.ok&&response.body?.ok===true&&response.body?.version===runtimeVersion){
       health=response.body;
       break;
     }
@@ -352,12 +420,13 @@ async function ensureBridge(){
   await request(`/wp-json/code-snippets/v1/snippets/${snippetId}/activate`,{method:'POST'});
 
   for(let attempt=1;attempt<=10;attempt+=1){
-    const probe=await request(`/wp-json/${namespace}/apply`,{
-      method:'POST',
+    const probe=await request(`/wp-json/${namespace}/ready`,{
       headers:{'X-DTF-Learning-Search-Token':token},
-      allow:[404]
-    },1).catch(()=>null);
-    if(probe?.ok) return probe.body;
+      allow:[401,403,404,500,502,503,504]
+    },1);
+    console.log('Learning Search bridge readiness HTTP '+probe.status+' (attempt '+attempt+')');
+    if(probe.status===401||probe.status===403) throw new Error('Learning Search bridge authentication or administrator authorization rejected.');
+    if(probe.ok&&probe.body?.ok===true) return;
     await sleep(700+attempt*350);
   }
   throw new Error('Temporary Learning Search deployment bridge did not become available.');
@@ -365,21 +434,20 @@ async function ensureBridge(){
 
 let applied=false;
 try{
-  const result=await ensureBridge();
+  await ensureBridge();
+  applied=true; // A lost POST response must still attempt the scoped rollback.
+  const deployment=await request(`/wp-json/${namespace}/apply`,{
+    method:'POST',headers:{'X-DTF-Learning-Search-Token':token}
+  },1);
+  const result=deployment.body;
   if(result?.ok!==true||!Array.isArray(result.records)||result.records.length!==payloads.length){
     throw new Error('Learning Search deployment bridge did not confirm all protected runtime files.');
   }
-  applied=true;
-
   let health;
   try{
     health=await verifyPublic();
   }catch(error){
-    await request(`/wp-json/${namespace}/rollback`,{
-      method:'POST',
-      headers:{'X-DTF-Learning-Search-Token':token}
-    },2).catch(()=>null);
-    applied=false;
+    // The finally block owns rollback, including ambiguous POST outcomes.
     throw error;
   }
 
@@ -389,6 +457,7 @@ try{
   });
   if(finalized.body?.finalized!==true) throw new Error('Learning Search runtime finalization failed.');
   bridgeFinalized=true;
+  if(finalized.body.retainedBackups?.length)console.warn('Verified runtime committed; administrator backup cleanup required:',finalized.body.retainedBackups);
 
   console.log(JSON.stringify({
     ok:true,
@@ -399,13 +468,19 @@ try{
     serverVerified:true
   },null,2));
 }finally{
+  let recoveryConfirmed=true;
   if(applied&&!bridgeFinalized){
     try{
-      await request(`/wp-json/${namespace}/rollback`,{
+      const recovery=await request(`/wp-json/${namespace}/rollback`,{
         method:'POST',
         headers:{'X-DTF-Learning-Search-Token':token}
       },2);
-    }catch{}
+      recoveryConfirmed=recovery.body?.ok===true&&(recovery.body?.rolledBack===true||recovery.body?.reason==='no-state');
+    }catch(error){
+      recoveryConfirmed=false;
+      console.error('Scoped deployment rollback did not confirm success; preserve backups for administrator recovery:',error.message);
+    }
   }
-  await cleanup();
+  if(recoveryConfirmed)await cleanup();
+  else console.error('Temporary administrator-only recovery bridge retained; snippet ID:',snippetId);
 }

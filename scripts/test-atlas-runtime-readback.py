@@ -15,6 +15,16 @@ gate = run_path(str(SCRIPT))
 paths = gate["PATHS"]
 package = gate["package"]
 bodies = {path: f"test asset {path}\n".encode() for path in paths}
+page = package["PAGE"]
+index = package["INDEX"]
+v3 = package["SYSTEMS"]
+style = package["STYLE"]
+fallback = package["FALLBACK"]
+bare, versioned = package["versioned_urls"](index, bodies[index])
+v3_bare, v3_version = package["versioned_urls"](v3, bodies[v3])
+_, css_ref = package['atlas_style_ref'](bodies[style])
+bodies[page] = b'<html><link rel="stylesheet" ' + css_ref + b'><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
+old_page = bodies[page].replace(versioned, bare).replace(v3_version, v3_bare)
 manifest = {
     "schemaVersion": 1,
     "purpose": gate["PURPOSE"],
@@ -26,6 +36,11 @@ manifest = {
     },
 }
 
+manifest["files"][page]["previousSha256"] = package["PRIOR_PAGE_SHA256"]
+
+
+manifest["files"][v3]["previousSha256"] = package["PRIOR_SYSTEMS_SHA256"]
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -34,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
         self.server.hits.append((url.path, url.query, self.headers.get("Cache-Control")))
-        data = bodies.get(url.path.removeprefix("/"))
+        data = bodies.get(page if url.path == "/atlas/" else url.path.removeprefix("/"))
         if data is None:
             self.send_error(404)
             return
@@ -54,7 +69,18 @@ class Handler(BaseHTTPRequestHandler):
                 data += b"X" * 32768
             case "truncated":
                 data = data[:-1]
-        mime = "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
+        if url.path == "/" + v3 and self.server.case == "other-v3":
+            data = b"X" + data
+        if url.path == "/atlas/":
+            if self.server.case == "old-page":
+                data = old_page
+            elif self.server.case == "other-page":
+                data = old_page + b"site drift"
+        mime = "text/html" if url.path == "/atlas/" else "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
+        if url.path == "/" + style:
+            mime = "text/plain" if self.server.case == "wrong-css-mime" else "text/css"
+            if self.server.case == "stale-css":
+                data = b"X" + data[1:]
         if case == "html":
             mime = "text/html"
         self.send_response(200)
@@ -84,8 +110,40 @@ class ReadbackTests(unittest.TestCase):
     def test_exact_matching_responses_pass(self):
         results = gate["verify_public"](manifest, self.origin)
         self.assertTrue(all(row["ok"] for row in results))
-        self.assertCountEqual([h[0] for h in self.server.hits], ["/" + p for p in paths])
-        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache" for h in self.server.hits))
+        self.assertCountEqual([h[0] for h in self.server.hits], ["/atlas/" if p == page else "/" + p for p in paths])
+        self.assertIn(("/" + index, "v=" + hashlib.sha256(bodies[index]).hexdigest()[:16], "no-cache"), self.server.hits)
+        self.assertIn(("/" + v3, "v=" + hashlib.sha256(bodies[v3]).hexdigest()[:16], "no-cache"), self.server.hits)
+        versioned = (index, v3, style, fallback)
+        for asset in versioned:
+            self.assertIn(("/" + asset, "v=" + hashlib.sha256(bodies[asset]).hexdigest()[:16], "no-cache"),
+                          self.server.hits)
+        self.assertTrue(all(h[1].startswith("dtf_atlas_verify=") and h[2] == "no-cache"
+                            for h in self.server.hits if h[0].removeprefix("/") not in versioned))
+
+    def test_old_css_at_the_new_version_and_wrong_mime_are_rejected(self):
+        for case, reason in (("stale-css", "sha256-mismatch"), ("wrong-css-mime", "unexpected-content-type")):
+            with self.subTest(case=case):
+                self.server.case = case
+                row = next(r for r in gate["verify_public"](manifest, self.origin) if r["path"] == "/" + style)
+                self.assertFalse(row["ok"])
+                self.assertEqual(row["reason"], reason)
+
+    def test_landing_recognizes_only_the_exact_prior_document(self):
+        self.server.case = "old-page"
+        observed_manifest = {**manifest, "files": {**manifest["files"], page: {**manifest["files"][page], "previousSha256": hashlib.sha256(old_page).hexdigest()}}}
+        old = next(row for row in gate["verify_public"](observed_manifest, self.origin) if row["path"] == "/" + page)
+        self.assertEqual(old["reason"], "known-unversioned-landing")
+        self.assertEqual(old["sha256"], observed_manifest["files"][page]["previousSha256"])
+        self.server.case = "other-page"
+        other = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + page)
+        self.assertEqual(other["reason"], "unexpected-landing-bytes")
+
+    def test_unexpected_v3_has_its_observed_digest_and_is_not_qualified(self):
+        self.server.case = "other-v3"
+        row = next(row for row in gate["verify_public"](manifest, self.origin) if row["path"] == "/" + v3)
+        self.assertFalse(row["ok"])
+        self.assertEqual(row["reason"], "unexpected-v3-bytes")
+        self.assertEqual(row["sha256"], hashlib.sha256(b"X" + bodies[v3]).hexdigest())
 
     def test_200_with_stale_same_size_js_is_rejected(self):
         self.server.case = "stale"

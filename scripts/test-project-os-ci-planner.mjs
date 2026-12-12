@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
+import {spawnSync,execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 function run(files,...extra){
  const r=spawnSync(process.execPath,['scripts/plan-project-os-ci.mjs','--files',files,...extra],{encoding:'utf8'});
  assert.equal(r.status,0,r.stderr);
@@ -102,5 +105,56 @@ for (const [file, domain, check] of [
 }
 const unrelated=run('scripts/unrelated-growlens-example.mjs');
 assert.ok(!unrelated.affectedDomains.some(d=>d.id==='growlens'));
+assert.equal(unrelated.fullValidation,true);
+assert.deepEqual(unrelated.unclassifiedFiles,['scripts/unrelated-growlens-example.mjs']);
+assert.ok(unrelated.broadChecks.includes('verify:project-os-software'));
+for(const file of ['apps/unknown-app/src/main.ts','site/public-route-patch/new-tool/index.html','scripts/lib/unclassified.mjs','configuration/new-runtime.json','docs/unclassified.md']){
+ const plan=run(file);
+ assert.deepEqual(plan.unclassifiedFiles,[file]);
+ assert.equal(plan.fullValidation,true,file);
+ assert.ok(plan.broadChecks.includes('verify:project-os-software'),file);
+}
+const mixedUnknown=run('content/encyclopedia/catalog.json,scripts/lib/unclassified.mjs,scripts/lib/unclassified.mjs');
+assert.deepEqual(mixedUnknown.unclassifiedFiles,['scripts/lib/unclassified.mjs']);
+assert.ok(mixedUnknown.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(mixedUnknown.broadChecks.includes('verify:project-os-software'));
+assert.deepEqual(observer.unclassifiedFiles,[]);
+assert.deepEqual(run('scripts/publish-wordpress-learning-search-indexes.mjs').unclassifiedFiles,[]);
 
+
+// Index transport is independently testable; content changes still require strict editorial gates.
+const indexPublisher=run('scripts/publish-wordpress-learning-search-indexes.mjs');
+assert.ok(indexPublisher.affectedDomains.some(d=>d.id==='learning-index-transport'));
+assert.ok(indexPublisher.nodeChecks.some(args=>args.includes('scripts/publish-wordpress-learning-search-indexes.mjs')&&args.includes('--self-test')));
+assert.ok(indexPublisher.narrowChecks.includes('verify:project-os-release-proof'));
+assert.ok(!indexPublisher.narrowChecks.includes('verify:project-os-editorial'));
+const indexWithContent=run('scripts/publish-wordpress-learning-search-indexes.mjs,content/encyclopedia/volume-08/lessons/thc-enc-141.json');
+assert.ok(indexWithContent.narrowChecks.includes('verify:encyclopedia-crosslinks'));
+assert.ok(indexWithContent.narrowChecks.includes('verify:project-os-editorial'));
+assert.ok(indexWithContent.nodeChecks.some(args=>args.includes('scripts/publish-wordpress-learning-search-indexes.mjs')));
+// An actual cross-domain Git rename must qualify the removed path as well as the new one.
+const fixture=fs.mkdtempSync(path.join(os.tmpdir(),'project-os-rename-'));
+try {
+ const planner=path.resolve('scripts/plan-project-os-ci.mjs');
+ const rules=path.resolve('data/project-os/ci-impact-rules.json');
+ const git=(...args)=>execFileSync('git',args,{cwd:fixture,encoding:'utf8'});
+ git('init','-q');
+ git('config','diff.renames','true');
+ fs.mkdirSync(path.join(fixture,'data/project-os'),{recursive:true});
+ fs.copyFileSync(rules,path.join(fixture,'data/project-os/ci-impact-rules.json'));
+ fs.mkdirSync(path.join(fixture,'content/encyclopedia'),{recursive:true});
+ fs.mkdirSync(path.join(fixture,'docs'),{recursive:true});
+ fs.writeFileSync(path.join(fixture,'content/encyclopedia/catalog.json'),'{}\n');
+ git('add','.');
+ const commit=message=>git('-c','user.name=CI Fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','-qm',message);
+ commit('base');
+ const base=git('rev-parse','HEAD').trim();
+ git('mv','content/encyclopedia/catalog.json','docs/catalog.json');
+ commit('rename');
+ for(const args of [['--base',base,'--head','HEAD'],['--head','HEAD']]){
+  const plan=JSON.parse(execFileSync(process.execPath,[planner,...args],{cwd:fixture,encoding:'utf8',env:{...process.env,GITHUB_BASE_SHA:'',GITHUB_SHA:''}}));
+  assert.deepEqual([...plan.changedFiles].sort(),['content/encyclopedia/catalog.json','docs/catalog.json']);
+  assert.ok(plan.narrowChecks.includes('verify:project-os-editorial'));
+ }
+} finally {fs.rmSync(fixture,{recursive:true,force:true});}
 console.log('Project OS CI planner tests passed');

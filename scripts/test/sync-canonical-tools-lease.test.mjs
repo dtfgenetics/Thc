@@ -148,3 +148,45 @@ for (const scenario of [
     if (scenario.newPR) assert.match(result.stdout, /Opened canonical Tools mirror PR/);
   });
 }
+
+test('scheduled no-op gates copying, validation replay and branch writes, not the preservation guards', () => {
+  for (const name of ['Synchronize canonical tool routes and shared assets','Run deterministic tool validation','Validate canonical sync branch lease contract','Commit mirror update when changed']) {
+    const step=workflow.split('      - name: '+name+'\n')[1];
+    assert.ok(step,name);
+    assert.ok(step.startsWith("        if: steps.preflight.outputs.repair == 'true'\n"),name);
+  }
+  assert.ok(workflow.indexOf('Enforce Atlas instructional preservation')<workflow.indexOf('Verify scheduled mirror before copying'));
+  assert.ok(workflow.indexOf('Prevent destructive Atlas lesson shortening')<workflow.indexOf('Verify scheduled mirror before copying'));
+});
+
+const preflightStep=workflow.split('      - name: Verify scheduled mirror before copying\n')[1].split('      - name: Synchronize canonical tool routes and shared assets\n')[0];
+const preflightScript=preflightStep.split('        run: |\n')[1].trimEnd();
+for (const scenario of [
+  {name:'verified scheduled no-op',event:'schedule',pin:firstPin,canonical:firstPin,parity:'0',repair:'false',checks:1},
+  {name:'same pin but drifted bytes',event:'schedule',pin:firstPin,canonical:firstPin,parity:'1',repair:'true',checks:1},
+  {name:'new canonical revision',event:'schedule',pin:firstPin,canonical:secondPin,parity:'0',repair:'true',checks:0},
+  {name:'missing pin',event:'schedule',pin:'',canonical:firstPin,parity:'0',repair:'true',checks:0},
+  {name:'invalid canonical revision',event:'schedule',pin:'invalid',canonical:'invalid',parity:'0',repair:'true',checks:0},
+  {name:'manual reconciliation',event:'workflow_dispatch',pin:firstPin,canonical:firstPin,parity:'0',repair:'true',checks:0},
+  {name:'event-driven reconciliation',event:'repository_dispatch',pin:firstPin,canonical:firstPin,parity:'0',repair:'true',checks:0},
+  {name:'workflow update reconciliation',event:'push',pin:firstPin,canonical:firstPin,parity:'0',repair:'true',checks:0}
+]) {
+  test('sync preflight: '+scenario.name, t => {
+    const dir=fs.mkdtempSync(path.join(os.tmpdir(),'dtf-tools-noop-'));
+    t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+    const output=path.join(dir,'output'), trace=path.join(dir,'trace');
+    const result=spawnSync('bash',['-c',`
+      git() { printf '%s\\n' "$FIXTURE_CANONICAL"; }
+      sed() { printf '%s\\n' "$FIXTURE_PIN"; }
+      npm() {
+        [ "$TOOLS_REPO_DIR" = /tmp/tools ] && [ "$*" = 'run verify:cultivation-reference-tools' ] || return 99
+        echo verified >> "$FIXTURE_TRACE"
+        return "$FIXTURE_PARITY"
+      }
+      ${preflightScript}
+    `],{encoding:'utf8',env:{...process.env,GITHUB_OUTPUT:output,FIXTURE_TRACE:trace,SYNC_EVENT:scenario.event,FIXTURE_PIN:scenario.pin,FIXTURE_CANONICAL:scenario.canonical,FIXTURE_PARITY:scenario.parity}});
+    assert.equal(result.status,0,result.stderr+result.stdout);
+    assert.equal(fs.readFileSync(output,'utf8').trim(),'repair='+scenario.repair);
+    assert.equal(fs.existsSync(trace)?fs.readFileSync(trace,'utf8').trim().split('\n').length:0,scenario.checks);
+  });
+}

@@ -2,12 +2,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildLeafletSurface, leafletSurfaceZ, leafletHalfWidth } from './atlas-leaf-geometry.mjs?v=1';
+
+import { buildBractSurface } from './atlas-flower-geometry.mjs?v=1';
 
 const HOTSPOT_URL = '/atlas/data/hotspots-v4.json';
 const MODEL_MANIFEST_URL = '/atlas/models/model-manifest-v4.json';
 const DEFAULT_MODEL_URL = '/atlas/models/cannabis-specimen-v1.glb';
 
-export const PLANT_ATLAS_V4_VERSION = '4.2.1';
+export const PLANT_ATLAS_V4_VERSION = '4.2.4';
 
 const DEFAULT_HOTSPOTS = [
   { id: 'root-system', label: 'Root system', detail: 'Primary, lateral & fine absorbing roots', route: '/atlas/root-system/', copy: 'Primary and lateral roots branch into fine absorbing roots that anchor the plant, acquire water and ions, respire, and interact with the rhizosphere.', anchors: [[0.5, 0.12, 0.5]], radius: 0.13, focus: 0.44 },
@@ -136,28 +139,34 @@ function buildProceduralTextures() {
 }
 
 function serratedLeafletGeometry(length = 1, width = 0.2, teeth = 10) {
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  const side = [];
-  const samples = teeth * 2;
-  for (let i = 1; i <= samples; i += 1) {
-    const t = i / (samples + 1);
-    const envelope = Math.pow(Math.sin(Math.PI * t), 0.78) * (1 - t * 0.25);
-    const tooth = i % 2 === 0 ? 0.72 : 1;
-    side.push([width * envelope * tooth, length * t]);
-  }
-  side.forEach(([x, y]) => shape.lineTo(x, y));
-  shape.lineTo(0, length);
-  for (let i = side.length - 1; i >= 0; i -= 1) shape.lineTo(-side[i][0], side[i][1]);
-  shape.closePath();
-  const geometry = new THREE.ShapeGeometry(shape, 1);
+  const { positions, uvs, indices } = buildLeafletSurface(length, width, teeth);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;
 }
 
-function tubeBetween(points, radius, material, tubularSegments = 14, radialSegments = 7) {
+function tubeBetween(points, radius, material, tubularSegments = 14, radialSegments = 7, tipRatio = 1) {
   const curve = new THREE.CatmullRomCurve3(points.map((point) => point.isVector3 ? point : new THREE.Vector3(...point)));
-  const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, false), material);
+  const geometry = new THREE.TubeGeometry(curve, tubularSegments, radius, radialSegments, false);
+  if (tipRatio !== 1) {
+    const vertices = geometry.attributes.position;
+    for (let i = 0; i <= tubularSegments; i += 1) {
+      const t = i / tubularSegments, center = curve.getPointAt(t);
+      const ratio = 1 + (tipRatio - 1) * t;
+      for (let j = 0; j <= radialSegments; j += 1) {
+        const k = i * (radialSegments + 1) + j;
+        vertices.setXYZ(k, center.x + (vertices.getX(k) - center.x) * ratio,
+          center.y + (vertices.getY(k) - center.y) * ratio,
+          center.z + (vertices.getZ(k) - center.z) * ratio);
+      }
+    }
+    vertices.needsUpdate = true;
+    geometry.computeVertexNormals();
+  }
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
@@ -180,11 +189,11 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   const random = createSeededRandom(0xc4aab15);
   const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, color: 0xe1d0b6, roughness: 0.93, metalness: 0 });
   const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, color: 0x758d58, roughness: 0.76, metalness: 0 });
-  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, color: 0x55944d, roughness: 0.61, metalness: 0, clearcoat: 0.035, side: THREE.DoubleSide });
-  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, color: 0x78985e, roughness: 0.66, metalness: 0, clearcoat: 0.07 });
+  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, color: 0xb0c7a0, roughness: 0.73, metalness: 0, clearcoat: 0.035, side: THREE.DoubleSide });
+  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, color: 0xb5c4a0, roughness: 0.78, metalness: 0, clearcoat: 0.07 });
   const sugarLeafMaterial = leafMaterial.clone();
-  sugarLeafMaterial.color.setHex(0x6e9659);
-  sugarLeafMaterial.roughness = 0.5;
+  sugarLeafMaterial.color.setHex(0xb2c49b);
+  sugarLeafMaterial.roughness = 0.65;
   const stigmaMaterial = new THREE.MeshStandardMaterial({ color: 0xf1c5a0, roughness: 0.5, emissive: 0x3b1505, emissiveIntensity: 0.05 });
   const trichomeMaterial = new THREE.MeshPhysicalMaterial({ color: 0xf4fff0, roughness: 0.16, transmission: 0.1, transparent: true, opacity: 0.84, clearcoat: 0.34 });
   const veinMaterial = new THREE.LineBasicMaterial({ color: 0xb9dca6, transparent: true, opacity: 0.44 });
@@ -196,29 +205,34 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
 
   const roots = new THREE.Group();
   roots.name = 'Roots';
-  roots.add(tubeBetween([
+  const rootAxisPoints = [
     new THREE.Vector3(0, 0.12, 0),
     new THREE.Vector3(-0.03, -0.52, 0.02),
     new THREE.Vector3(0.02, -1.15, -0.05),
     new THREE.Vector3(0.05, -1.78, 0.04),
-  ], 0.088, rootMaterial, 28, 10));
+  ];
+  const rootAxis = new THREE.CatmullRomCurve3(rootAxisPoints);
+  roots.add(tubeBetween(rootAxisPoints, 0.088, rootMaterial, 28, 10, 0.16));
   const majorRootCount = isTouch ? 14 : 22;
   const finePerMajor = isTouch ? 4 : 6;
   for (let i = 0; i < majorRootCount; i += 1) {
     const angle = (i / majorRootCount) * Math.PI * 2 + (random() - 0.5) * 0.3;
     const yStart = -0.2 - random() * 0.95;
-    const start = new THREE.Vector3((random() - 0.5) * 0.14, yStart, (random() - 0.5) * 0.14);
+    const start = rootAxis.getPointAt((0.12 - yStart) / 1.9);
+    random(); random(); // Retain the seeded sequence used by the remaining specimen.
     const length = 0.82 + random() * 1.05;
     const end = new THREE.Vector3(Math.cos(angle) * length, yStart - 0.45 - random() * 0.62, Math.sin(angle) * length);
     const mid = start.clone().lerp(end, 0.52).add(new THREE.Vector3((random() - 0.5) * 0.3, (random() - 0.5) * 0.2, (random() - 0.5) * 0.3));
-    roots.add(tubeBetween([start, mid, end], 0.02 + random() * 0.03, rootMaterial, 17, 6));
+    const parentPoints = [start, mid, end];
+    const parentCurve = new THREE.CatmullRomCurve3(parentPoints);
+    roots.add(tubeBetween(parentPoints, 0.02 + random() * 0.03, rootMaterial, 17, 6, 0.12));
     for (let j = 0; j < finePerMajor; j += 1) {
       const t = 0.18 + (j / finePerMajor) * 0.7;
-      const branchStart = new THREE.Vector3().lerpVectors(start, end, t);
+      const branchStart = parentCurve.getPointAt(t);
       const sideAngle = angle + (random() > 0.5 ? 1 : -1) * (0.48 + random() * 0.9);
       const branchLength = 0.3 + random() * 0.55;
       const branchEnd = branchStart.clone().add(new THREE.Vector3(Math.cos(sideAngle) * branchLength, -0.18 - random() * 0.3, Math.sin(sideAngle) * branchLength));
-      roots.add(tubeBetween([branchStart, branchStart.clone().lerp(branchEnd, 0.55).add(new THREE.Vector3(0, -0.055, 0)), branchEnd], 0.005 + random() * 0.007, rootMaterial, 10, 5));
+      roots.add(tubeBetween([branchStart, branchStart.clone().lerp(branchEnd, 0.55).add(new THREE.Vector3(0, -0.055, 0)), branchEnd], 0.005 + random() * 0.007, rootMaterial, 10, 5, 0.18));
     }
   }
   model.add(roots);
@@ -231,7 +245,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     new THREE.Vector3(-0.025, 3.15, 0.025),
     new THREE.Vector3(0.025, 4.75, -0.01),
     new THREE.Vector3(0, 5.72, 0.015),
-  ], 0.098, stemMaterial, 42, 12));
+  ], 0.098, stemMaterial, 42, 12, 0.38));
 
   const branchDefs = [
     [-1, 1.35, 1.72, 0.28], [1, 1.48, 1.76, -0.24],
@@ -247,7 +261,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     const origin = new THREE.Vector3(0, y, 0);
     const end = new THREE.Vector3(side * reach, y + 0.68 + index * 0.012, z);
     const mid = origin.clone().lerp(end, 0.54).add(new THREE.Vector3(side * 0.07, 0.16, (random() - 0.5) * 0.11));
-    stem.add(tubeBetween([origin, mid, end], Math.max(0.029, 0.057 - index * 0.0018), stemMaterial, 19, 8));
+    stem.add(tubeBetween([origin, mid, end], Math.max(0.029, 0.057 - index * 0.0018), stemMaterial, 19, 8, 0.42));
     const twig = end.clone().add(new THREE.Vector3(side * 0.2, 0.3, z * 0.14));
     stem.add(cylinderBetween(end.clone().lerp(origin, 0.035), twig, 0.021, stemMaterial, 7));
     branchEnds.push({ end, side, index, y });
@@ -265,31 +279,52 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   });
   model.add(nodes);
 
-  const lineFrom = (points) => new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), veinMaterial);
+  // Reuse identical blade buffers and batch each fan's vein segments in fan-local
+  // coordinates. Keep all existing vein points, leaflet angles and mesh silhouettes.
+  const bladeGeometries = new Map();
+  const bladeGeometry = (length, width, teeth) => {
+    const key = [length, width, teeth].join(':');
+    if (!bladeGeometries.has(key)) bladeGeometries.set(key, serratedLeafletGeometry(length, width, teeth));
+    return bladeGeometries.get(key);
+  };
   function createFanLeaf(position, scale, yaw, pitch, roll = 0) {
     const fan = new THREE.Group();
     fan.name = 'FanLeaf';
     fan.add(cylinderBetween([0, -0.38, 0], [0, 0.035, 0], 0.014, stemMaterial, 6));
+    const veinSegments = [];
     const angles = [-1.2, -0.9, -0.6, -0.3, 0, 0.3, 0.6, 0.9, 1.2];
     angles.forEach((angle, index) => {
       const distance = Math.abs(index - 4);
       const length = 1.16 - distance * 0.095;
       const width = 0.225 - distance * 0.012;
       const leaflet = new THREE.Group();
-      const blade = new THREE.Mesh(serratedLeafletGeometry(length, width, 12), leafMaterial);
+      const blade = new THREE.Mesh(bladeGeometry(length, width, 12), leafMaterial);
       blade.castShadow = true;
       blade.receiveShadow = true;
       leaflet.add(blade);
-      leaflet.add(lineFrom([new THREE.Vector3(0, 0.02, 0.004), new THREE.Vector3(0, length * 0.94, 0.004)]));
+      const veinPoint = (t, u) => new THREE.Vector3(
+        leafletHalfWidth(width, t) * u, length * t,
+        leafletSurfaceZ(length, t, u / 0.72) + 0.006
+      );
+      const veinPaths = [Array.from({length: 13}, (_, i) => veinPoint(0.02 + i * 0.075, 0))];
       [0.23, 0.4, 0.57, 0.73].forEach((t) => {
-        const spread = width * Math.sin(Math.PI * t) * 0.62;
-        leaflet.add(lineFrom([new THREE.Vector3(0, length * t, 0.004), new THREE.Vector3(spread, length * t + length * 0.07, 0.004)]));
-        leaflet.add(lineFrom([new THREE.Vector3(0, length * t, 0.004), new THREE.Vector3(-spread, length * t + length * 0.07, 0.004)]));
+        for (const side of [-1, 1]) {
+          veinPaths.push(Array.from({length: 5}, (_, i) => veinPoint(t + i * 0.0175, side * i * 0.13)));
+        }
       });
       leaflet.rotation.z = angle;
       leaflet.rotation.x = (distance % 2 ? 0.045 : -0.025) + (random() - 0.5) * 0.04;
+      leaflet.updateMatrix();
+      for (const points of veinPaths) {
+        for (let i = 1; i < points.length; i += 1) {
+          veinSegments.push(points[i - 1].clone().applyMatrix4(leaflet.matrix), points[i].clone().applyMatrix4(leaflet.matrix));
+        }
+      }
       fan.add(leaflet);
     });
+    const veins = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(veinSegments), veinMaterial);
+    veins.name = 'FanLeafVeins';
+    fan.add(veins);
     fan.position.copy(position);
     fan.scale.setScalar(scale);
     fan.rotation.set(pitch, yaw, roll);
@@ -319,10 +354,23 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   });
   model.add(leaves);
 
+  // Shared low-poly floral geometry; educational proportions, not a measured scan.
+  const bractSides = isTouch ? 8 : 12;
+  const bractRings = isTouch ? 6 : 9;
+  const bractSurface = buildBractSurface(bractRings, bractSides);
+  const bractGeometry = new THREE.BufferGeometry();
+  bractGeometry.setAttribute('position', new THREE.Float32BufferAttribute(bractSurface.positions, 3));
+  bractGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(bractSurface.uvs, 2));
+  bractGeometry.setIndex(bractSurface.indices);
+  bractGeometry.computeVertexNormals();
+  const headGeometry = new THREE.SphereGeometry(0.016, 6, 5);
+  const stalkGeometry = new THREE.CylinderGeometry(0.003, 0.004, 0.048, 5);
+  const up = new THREE.Vector3(0, 1, 0);
+
   function createFlowerCluster(position, scale = 1, twist = 0) {
     const cluster = new THREE.Group();
     cluster.name = 'FemaleInflorescence';
-    const bractGeometry = new THREE.IcosahedronGeometry(0.17, isTouch ? 1 : 2);
+    const bracts = [];
     const bractCount = isTouch ? 18 : 30;
     for (let i = 0; i < bractCount; i += 1) {
       const t = i / Math.max(1, bractCount - 1);
@@ -335,10 +383,22 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
       bract.rotation.set((random() - 0.5) * 0.32, angle, (random() - 0.5) * 0.32);
       bract.castShadow = true;
       cluster.add(bract);
+      bract.updateMatrix();
+      bracts.push(bract);
+      // Two unequal stigmatic branches emerge from the same bract apex.
+      if (i % (isTouch ? 3 : 2) === 0) {
+        const apex = new THREE.Vector3().fromArray(bractSurface.positions, bractSurface.tip * 3).applyMatrix4(bract.matrix);
+        for (const side of [-1, 1]) {
+          const length = side < 0 ? 0.145 : 0.195;
+          const mid = apex.clone().add(new THREE.Vector3(side * 0.027, length * 0.54, 0.012));
+          const tip = apex.clone().add(new THREE.Vector3(side * 0.075, length, 0.035));
+          cluster.add(tubeBetween([apex, mid, tip], 0.006, stigmaMaterial, 6, 4, 0.35));
+        }
+      }
     }
     const sugarCount = isTouch ? 7 : 10;
     for (let i = 0; i < sugarCount; i += 1) {
-      const sugar = new THREE.Mesh(serratedLeafletGeometry(0.43, 0.082, 7), sugarLeafMaterial);
+      const sugar = new THREE.Mesh(bladeGeometry(0.43, 0.082, 7), sugarLeafMaterial);
       const angle = (i / sugarCount) * Math.PI * 2 + 0.28;
       sugar.position.set(Math.cos(angle) * 0.11, 0.16 + (i % 4) * 0.16, Math.sin(angle) * 0.11);
       sugar.rotation.set(-0.72 + (i % 2) * 0.13, angle, (i % 2 ? 1 : -1) * 0.14);
@@ -346,15 +406,37 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
       sugar.castShadow = true;
       cluster.add(sugar);
     }
-    const stigmaCount = isTouch ? 16 : 26;
-    for (let i = 0; i < stigmaCount; i += 1) {
-      const angle = (i / stigmaCount) * Math.PI * 2 + random() * 0.42;
-      const y = 0.12 + random() * 0.66;
-      const radial = 0.09 + random() * 0.09;
-      const start = new THREE.Vector3(Math.cos(angle) * radial, y, Math.sin(angle) * radial);
-      const end = start.clone().add(new THREE.Vector3(Math.cos(angle) * (0.09 + random() * 0.09), 0.13 + random() * 0.12, Math.sin(angle) * (0.09 + random() * 0.09)));
-      cluster.add(tubeBetween([start, start.clone().lerp(end, 0.5).add(new THREE.Vector3(0, 0.028, 0)), end], 0.006, stigmaMaterial, 6, 4));
+    // Attach each illustrative stalk to an actual bract mesh vertex and orient it
+    // along the transformed outward normal (including nonuniform bract scale).
+    const trichomes = new THREE.Group();
+    trichomes.name = 'VisibleTrichomes';
+    const bractPositions = bractGeometry.getAttribute('position');
+    const bractNormals = bractGeometry.getAttribute('normal');
+    const glandCount = isTouch ? 5 : 10;
+    for (let i = 0; i < glandCount; i += 1) {
+      const bract = bracts[Math.floor(i * bracts.length / glandCount)];
+      const ring = 1 + Math.floor(random() * (bractRings - 1));
+      const outward = new THREE.Vector3(bract.position.x, 0, bract.position.z).normalize();
+      const normalMatrix = new THREE.Matrix3().getNormalMatrix(bract.matrix);
+      let best = -Infinity, base, normal;
+      for (let s = 0; s < bractSides; s += 1) {
+        const vertex = 1 + (ring - 1) * bractSides + s;
+        const candidate = new THREE.Vector3().fromBufferAttribute(bractNormals, vertex).applyMatrix3(normalMatrix).normalize();
+        const score = candidate.dot(outward);
+        if (score > best) {
+          best = score;
+          normal = candidate;
+          base = new THREE.Vector3().fromBufferAttribute(bractPositions, vertex).applyMatrix4(bract.matrix);
+        }
+      }
+      const stalk = new THREE.Mesh(stalkGeometry, trichomeMaterial);
+      stalk.position.copy(base).addScaledVector(normal, 0.024);
+      stalk.quaternion.setFromUnitVectors(up, normal);
+      const head = new THREE.Mesh(headGeometry, trichomeMaterial);
+      head.position.copy(base).addScaledVector(normal, 0.057);
+      trichomes.add(stalk, head);
     }
+    cluster.add(trichomes);
     cluster.position.copy(position);
     cluster.scale.setScalar(scale);
     cluster.rotation.y = twist;
@@ -374,26 +456,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   flowerSpecs.forEach(([position, scale, twist]) => flowers.add(createFlowerCluster(position, scale, twist)));
   model.add(flowers);
 
-  const trichomes = new THREE.Group();
-  trichomes.name = 'VisibleTrichomes';
-  const headGeometry = new THREE.SphereGeometry(0.016, 6, 5);
-  const stalkGeometry = new THREE.CylinderGeometry(0.003, 0.004, 0.048, 5);
-  const trichomeCount = isTouch ? 100 : 240;
-  for (let i = 0; i < trichomeCount; i += 1) {
-    const [position, scale] = flowerSpecs[i % flowerSpecs.length];
-    const angle = random() * Math.PI * 2;
-    const y = (0.12 + random() * 0.7) * scale;
-    const radial = (0.11 + random() * 0.14) * scale;
-    const base = position.clone().add(new THREE.Vector3(Math.cos(angle) * radial, y, Math.sin(angle) * radial));
-    const stalk = new THREE.Mesh(stalkGeometry, trichomeMaterial);
-    stalk.position.copy(base).add(new THREE.Vector3(0, 0.024, 0));
-    stalk.scale.setScalar(Math.max(0.65, scale));
-    const head = new THREE.Mesh(headGeometry, trichomeMaterial);
-    head.position.copy(base).add(new THREE.Vector3(0, 0.057 * Math.max(0.65, scale), 0));
-    head.scale.setScalar(Math.max(0.7, scale));
-    trichomes.add(stalk, head);
-  }
-  model.add(trichomes);
+
 
   model.traverse((object) => {
     if (!object.isMesh) return;
@@ -541,6 +604,17 @@ export async function bootPhotorealAtlas() {
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
   host.dataset.modelMode = specimen.mode;
   host.dataset.modelSource = specimen.source;
+  if (specimen.mode === 'procedural-pbr') {
+    let batches = 0, segments = 0;
+    model.traverse(object => {
+      if (object.name === 'FanLeafVeins' && object.isLineSegments) {
+        batches += 1;
+        segments += object.geometry.getAttribute('position').count / 2;
+      }
+    });
+    host.dataset.specimenVeinBatches = String(batches);
+    host.dataset.specimenVeinSegments = String(segments);
+  }
 
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(Math.max(3.1, size.x * 0.72), 72),

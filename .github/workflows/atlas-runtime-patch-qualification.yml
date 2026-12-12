@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - run: python scripts/test-atlas-runtime-patch.py
       - run: python scripts/test-atlas-runtime-readback.py
-      - name: Rehearse the six-file commit and rollback offline
+      - name: Rehearse the nine-file commit and rollback offline
         shell: bash
         run: |
           if ! php -r 'exit(class_exists("ZipArchive") ? 0 : 1);'; then

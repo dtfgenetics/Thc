@@ -23,40 +23,49 @@ jobs:
         with:
           ref: main
 
-      - name: Validate canonical Gallery source ownership
-        shell: bash
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate delegated Gallery owner
         run: |
-          set -euo pipefail
-          test -s site/wordpress/pages/gallery.html
-          grep -Fq 'data-dtf-layout="gallery-visual-v3"' site/wordpress/pages/gallery.html
-          grep -Fq 'class="dtf-v1"' site/wordpress/pages/gallery.html
-          grep -Fq 'DTF gallery.' site/wordpress/pages/gallery.html
-          grep -Fq 'Approved visuals only.' site/wordpress/pages/gallery.html
-          grep -Fq 'class="gallery-v3"' site/wordpress/pages/gallery.html
+          node --check scripts/finalize-wordpress-gallery-visual-v3.mjs
+          node scripts/finalize-wordpress-gallery-visual-v3.mjs --self-test
 
       - name: Verify current visitor-facing Gallery
         shell: bash
         run: |
           set -euo pipefail
           body="$RUNNER_TEMP/gallery.html"
-          curl -4 -fsSL --retry 4 --retry-all-errors --retry-delay 3 \
+          curl -4 -fsSL --retry 2 --retry-delay 3 \
             -H 'Cache-Control: no-cache, no-store, max-age=0' \
             -H 'Pragma: no-cache' \
             "$WP_SITE_URL/gallery/?dtf_gallery_visual=${GITHUB_RUN_ID}" -o "$body"
-          grep -Fqi 'DTF gallery.' "$body"
-          grep -Fqi 'data-dtf-layout="gallery-visual-v3"' "$body"
-          grep -Fqi 'Approved visuals only.' "$body"
-          grep -Fqi '/learn/infographics/' "$body"
-          grep -Fqi '/seeds/' "$body"
-          grep -Fqi '/tools/' "$body"
-          grep -Fqi '/games/' "$body"
-          grep -Fqi '/community/' "$body"
-          for forbidden in \
-            'dtf-gallery-v2' \
-            'DTF Visual Library' \
-            'email@email.com' \
-            '+123456789' \
-            '© 2025 DTF Genetics'; do
+          for required in \
+            'data-dtf-gallery-visual-v3="true"' \
+            'data-dtf-gallery-media-policy="approved-only"' \
+            'See the genetics first. Explore the science behind them.' \
+            'Blue Mango F2 Regular DTF Genetics strain card' \
+            'Blue Mango F2 Feminized DTF Genetics strain card' \
+            'Blue Bubblegum F1 Regular DTF Genetics strain card' \
+            'Mango Bubbles F1 Regular DTF Genetics strain card' \
+            'Approved plant-science visuals.' \
+            '/learn/infographics/' \
+            '/seeds/blue-mango/' \
+            '/seeds/blue-bubblegum/'; do
+            grep -Fqi "$required" "$body" || { echo "Gallery marker missing: $required" >&2; exit 1; }
+          done
+          for forbidden in 'dtf-gallery-v2' 'email@email.com' '+123456789' '© 2025 DTF Genetics'; do
             ! grep -Fqi "$forbidden" "$body" || { echo "Stale Gallery content remains: $forbidden" >&2; exit 1; }
           done
-          echo 'Gallery is verified read-only. Canonical WordPress remains the sole production writer for /gallery/.' >> "$GITHUB_STEP_SUMMARY"
+          GALLERY_BODY="$body" node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync(process.env.GALLERY_BODY, 'utf8').toLowerCase();
+          const policy = JSON.parse(fs.readFileSync('site/wordpress/visual-quality-policy.json', 'utf8'));
+          if (policy.mode !== 'quarantine') throw new Error('Visual quarantine is not active');
+          if ((html.match(/<img\b/g) || []).length < 4) throw new Error('Four reviewed genetics images are required');
+          for (const value of [...(policy.bannedMedia?.slugPrefixes || []), ...(policy.bannedMedia?.urlContains || [])]) {
+            if (value && html.includes(String(value).toLowerCase())) throw new Error('Quarantined media present: ' + value);
+          }
+          NODE
+          echo 'Gallery is verified read-only against the delegated approved-visual publisher. No content was written.' >> "$GITHUB_STEP_SUMMARY"

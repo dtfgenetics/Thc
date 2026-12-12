@@ -193,6 +193,7 @@ jobs:
             projects/index.html
             puzzles/current.json
             atlas/index.html
+            atlas/.htaccess
             atlas/atlas-anatomy-index-v1.js
             atlas/atlas-anatomy-index-v1.css
             atlas/module.js
@@ -239,6 +240,20 @@ jobs:
             assets/thc-cultivation-math-v1.mjs
             assets/thc-history-core-v1.mjs
             assets/thc-light-lab-math-v1.mjs
+            assets/thc-light-lab-browser-calibration-v1.mjs
+            assets/thc-light-lab-calibration-session-v1.mjs
+            assets/thc-light-lab-calibration-ui-v1.mjs
+            assets/thc-light-lab-external-meter-ui-v1.mjs
+            assets/thc-light-lab-external-meter-v1.mjs
+            assets/thc-light-lab-navigation-v1.mjs
+            assets/thc-light-lab-optical-v1.mjs
+            assets/thc-light-lab-shell-v1.css
+            assets/thc-light-lab-guided-map-v1.mjs
+            assets/thc-light-lab-guided-map-ui-v1.mjs
+            assets/thc-light-lab-history-db-v1.mjs
+            assets/thc-light-lab-reading-v1.mjs
+            assets/thc-native-light-import-v1.mjs
+            assets/thc-light-lab-native-ambient-v1.js
             assets/breeder-pedigree-graph-v1.js
             assets/vendor/cytoscape-3.34.3.min.js
             assets/vendor/cytoscape-3.34.3.LICENSE.txt
@@ -276,6 +291,7 @@ jobs:
               required={
                   'sitemap.xml',
                   'atlas/index.html',
+                  'atlas/.htaccess',
                   'atlas/atlas-anatomy-index-v1.js',
                   'atlas/atlas-anatomy-index-v1.css',
                   'atlas/module.js',
@@ -343,6 +359,20 @@ jobs:
                   'assets/thc-cultivation-math-v1.mjs',
                   'assets/thc-history-core-v1.mjs',
                   'assets/thc-light-lab-math-v1.mjs',
+                  'assets/thc-light-lab-browser-calibration-v1.mjs',
+                  'assets/thc-light-lab-calibration-session-v1.mjs',
+                  'assets/thc-light-lab-calibration-ui-v1.mjs',
+                  'assets/thc-light-lab-external-meter-ui-v1.mjs',
+                  'assets/thc-light-lab-external-meter-v1.mjs',
+                  'assets/thc-light-lab-navigation-v1.mjs',
+                  'assets/thc-light-lab-optical-v1.mjs',
+                  'assets/thc-light-lab-shell-v1.css',
+                  'assets/thc-light-lab-guided-map-v1.mjs',
+                  'assets/thc-light-lab-guided-map-ui-v1.mjs',
+                  'assets/thc-light-lab-history-db-v1.mjs',
+                  'assets/thc-light-lab-reading-v1.mjs',
+                  'assets/thc-native-light-import-v1.mjs',
+                  'assets/thc-light-lab-native-ambient-v1.js',
                   'assets/breeder-pedigree-graph-v1.js',
                   'assets/vendor/cytoscape-3.34.3.min.js',
                   'assets/vendor/cytoscape-3.34.3.LICENSE.txt',
@@ -380,6 +410,8 @@ jobs:
               assert '/games/high-land/' not in set(manifest['resourceOwnedRoutesExcluded'])
               assert 'games/high-land' in manifest['targets']
               assert 'games/high-iq' not in manifest['targets']
+              with open('site/public-route-patch/atlas/.htaccess', 'rb') as source:
+                  assert z.read('atlas/.htaccess') == source.read(), 'Atlas MIME policy archive bytes differ from source'
               atlas_asset = 'assets/education/infographics/chlorosis-pattern-check.svg'
               with open('site/public-route-patch/' + atlas_asset, 'rb') as source:
                   assert z.read(atlas_asset) == source.read(), 'Atlas illustration archive bytes differ from publisher expectation'
@@ -487,6 +519,7 @@ jobs:
             "https://dtfseeds.com/$asset_path?dtf_atlas_verify=${GITHUB_RUN_ID}"
           grep -Eiq '^content-type:[[:space:]]*image/svg\+xml([;[:space:]]|$)' "$live_headers"
           cmp "site/public-route-patch/$asset_path" "$live_svg"
+          node scripts/verify-atlas-runtime-live.mjs
 
       - name: Verify current suite-owned public application surfaces
         if: steps.publish_freshness.outputs.current == 'true'

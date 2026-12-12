@@ -51,6 +51,7 @@ jobs:
     name: Plan production release
     runs-on: ubuntu-latest
     outputs:
+      artifact_name: ${{ steps.plan.outputs.artifact_name }}
       deploy: ${{ steps.admit.outputs.deploy }}
       decision: ${{ steps.admit.outputs.decision }}
       public_suite: ${{ steps.plan.outputs.public_suite }}
@@ -76,6 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
+          echo "artifact_name=dtf-release-plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Admit only qualified production plans
         id: admit
@@ -85,6 +87,14 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/authorize-dtfseeds-release.mjs "$RUNNER_TEMP/dtfseeds-release-plan.json" "$GITHUB_EVENT_NAME" "$RELEASE_REQUEST" "$GITHUB_SHA"
+
+      - name: Preserve the exact admitted release plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.plan.outputs.artifact_name }}
+          path: ${{ runner.temp }}/dtfseeds-release-plan.json
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Record release plan
         shell: bash
@@ -141,6 +151,27 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 2
           persist-credentials: false
+
+      - name: Download the original admitted release plan
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.artifact_name }}
+          path: ${{ runner.temp }}
+
+      - name: Verify preserved plan before publication
+        shell: bash
+        env:
+          RELEASE_REQUEST: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+          WANT_PUBLIC: ${{ needs.plan.outputs.public_suite }}
+          WANT_WORDPRESS: ${{ needs.plan.outputs.wordpress }}
+          WANT_EDUCATION: ${{ needs.plan.outputs.education }}
+          WANT_HARVEST_OUTDOOR: ${{ needs.plan.outputs.harvest_outdoor }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/dtf-release-admission-proof.txt"
+          GITHUB_OUTPUT="$proof" node scripts/authorize-dtfseeds-release.mjs "$RUNNER_TEMP/dtfseeds-release-plan.json" "$GITHUB_EVENT_NAME" "$RELEASE_REQUEST" "$GITHUB_SHA"
+          grep -Fxq 'deploy=true' "$proof"
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); for(const [lane,key] of Object.entries({publicSuite:"WANT_PUBLIC",wordpress:"WANT_WORDPRESS",education:"WANT_EDUCATION",harvestOutdoor:"WANT_HARVEST_OUTDOOR"})) if(String(p.lanes[lane])!==process.env[key]) throw Error("Admitted plan lane mismatch: "+lane);' "$RUNNER_TEMP/dtfseeds-release-plan.json"
 
       - name: Refuse stale queued release
         id: freshness
@@ -483,15 +514,6 @@ jobs:
               .addHeading('Production checkpoint')
               .addRaw(`Advanced ${process.env.CHECKPOINT_TAG} to ${sha}. Future automatic releases will include every production-owned change after this commit.`)
               .write();
-
-      - name: Rebuild release plan file for observability
-        if: always()
-        env:
-          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
-          RELEASE_BASE: ''
-          RELEASE_FALLBACK_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
-        shell: bash
-        run: node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
 
       - name: Build release observability ledger
         id: release_observability

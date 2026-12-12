@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build a review-only six-file Atlas patch from an exact, canonical-mirrored commit."""
+"""Build a review-only nine-file Atlas patch from an exact, canonical-mirrored commit."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -14,15 +15,38 @@ import zipfile
 MIRROR_ROOT = "site/public-route-patch/"
 TOOLS_PIN = MIRROR_ROOT + "assets/release-source-revisions/tools.txt"
 V4_RENDERER = "atlas/atlas-3d-v4.js"
+FALLBACK = "atlas/atlas-3d.js"
+SYSTEMS = "atlas/atlas-v3.js"
+# Exact production predecessor, also the v3 blob in THC ba9dbeee.
+PRIOR_SYSTEMS_SHA256 = "43ded77ad07189cb78dbef20f72e2b9797710a81f22db9f665e7bafa024fa714"
 ATLAS_SCRIPTS = (
     "atlas/atlas-3d-bootstrap.js",
-    "atlas/atlas-3d.js",
+    FALLBACK,
     "atlas/atlas-anatomy-index-v1.js",
     "atlas/atlas-guided-tour-v1.js",
     V4_RENDERER,
+    SYSTEMS,
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, SVG)
+PAGE = "atlas/index.html"
+STYLE = "atlas/atlas-v5.css"
+# Exact unversioned landing produced for ba9dbeee and observed in production.
+# The current shared shell has changed; stripping versions from the new page
+# cannot reconstruct the installed landing.
+PRIOR_PAGE_SHA256 = "94e0ac69ca84dd14c45665e3e4209e54fbb6e954e3b8b26534dd10dd77ba720e"
+INDEX = "atlas/atlas-anatomy-index-v1.js"
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, SVG)
+SHELL_FILES = (
+    "scripts/apply-sitewide-header.mjs",
+    "scripts/lib/sitewide-header-template-v6.mjs",
+    "scripts/lib/sitewide-header-template.mjs",
+    "scripts/lib/sitewide-footer-template-v6.mjs",
+    "scripts/lib/sitewide-content-density-v1.mjs",
+    "scripts/lib/sitewide-visual-repair-v2.mjs",
+    "scripts/lib/wordpress-safe-inline-script.mjs",
+    "site/wordpress/assets/responsive-layout-v1.css",
+    "site/wordpress/assets/sitewide-ux-polish-v1.css",
+)
 SHA = re.compile(r"[0-9a-f]{40}")
 MAX_PAYLOAD_FILE = 512 * 1024
 MANIFEST = ".dtf-atlas-patch.json"
@@ -63,11 +87,70 @@ def tools_pin(thc: Path, revision: str) -> str:
     return commits[0]
 
 
+def versioned_urls(path: str, script: bytes) -> tuple[bytes, bytes]:
+    bare = b'src="/' + path.encode() + b'"'
+    revision = hashlib.sha256(script).hexdigest()[:16].encode()
+    return bare, bare[:-1] + b'?v=' + revision + b'"'
+
+
+def require_versioned_landing(page: bytes, scripts: dict[str, bytes]) -> None:
+    for path, label in ((INDEX, "Anatomy Index"), (SYSTEMS, "Systems script")):
+        bare, versioned = versioned_urls(path, scripts[path])
+        if page.count(versioned) != 1 or page.count(bare[:-1]) != 1:
+            raise ValueError(f"Atlas landing must reference the exact versioned {label} once")
+
+
+def atlas_style_ref(stylesheet: bytes) -> tuple[bytes, bytes]:
+    bare = b'href="/' + STYLE.encode() + b'"'
+    version = hashlib.sha256(stylesheet).hexdigest()[:16].encode()
+    return bare, bare[:-1] + b'?v=' + version + b'"'
+
+
+def require_versioned_style(page: bytes, stylesheet: bytes) -> None:
+    bare, versioned = atlas_style_ref(stylesheet)
+    if page.count(versioned) != 1 or page.count(bare[:-1]) != 1:
+        raise ValueError("Atlas landing must reference the exact versioned stylesheet once")
+
+
+def render_page(thc: Path, revision: str, source: bytes, scripts: dict[str, bytes]) -> bytes:
+    require_versioned_landing(source, scripts)
+    # Older canonical sources still use a bare link. Transform only that
+    # exact link, never a stale versioned URL or a second stylesheet link.
+    bare, versioned = atlas_style_ref(scripts[STYLE])
+    if source.count(bare) == 1:
+        source = source.replace(bare, versioned)
+    require_versioned_style(source, scripts[STYLE])
+    with tempfile.TemporaryDirectory(prefix="atlas-landing-shell-") as root:
+        workspace = Path(root)
+        for rel in SHELL_FILES:
+            target = workspace / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(tracked_file(thc, revision, rel))
+        page = workspace / "release" / PAGE
+        page.parent.mkdir(parents=True)
+        page.write_bytes(source)
+        env = {
+            **os.environ,
+            "DTF_RESPONSIVE_LAYOUT_CSS": str(workspace / SHELL_FILES[-2]),
+            "DTF_SITEWIDE_UX_POLISH_CSS": str(workspace / SHELL_FILES[-1]),
+        }
+        for args in ([], ["--check"]):
+            subprocess.run(["node", SHELL_FILES[0], "release", *args], cwd=workspace,
+                           env=env, stdout=subprocess.PIPE, check=True)
+        output = page.read_bytes()
+    if (len(output) > MAX_PAYLOAD_FILE
+            or b'data-dtf-shell="header-v6"' not in output or b'data-dtf-shell="footer-v6"' not in output):
+        raise ValueError("Rendered Atlas landing exceeds release limits or lost its expected shell or script")
+    require_versioned_landing(output, scripts)
+    require_versioned_style(output, scripts[STYLE])
+    return output
+
+
 def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, bytes]]:
     revision = exact_commit(thc, revision)
     canonical = exact_commit(tools, tools_pin(thc, revision))
     payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
-    for path in ATLAS_SCRIPTS:
+    for path in (*ATLAS_SCRIPTS, PAGE, STYLE):
         if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
@@ -77,6 +160,7 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
         raise ValueError("candidate does not contain the V4 graphics recovery and bounded zoom")
     if not re.search(rb"<svg(?:\s|>)", payload[SVG][:1024]):
         raise ValueError("chlorosis illustration is not SVG")
+    payload[PAGE] = render_page(thc, revision, payload[PAGE], payload)
     manifest = {
         "schemaVersion": 1,
         "purpose": "dtfseeds-atlas-runtime-patch-review",
@@ -87,6 +171,8 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
             for path, data in sorted(payload.items())
         },
     }
+    manifest["files"][PAGE]["previousSha256"] = PRIOR_PAGE_SHA256
+    manifest["files"][SYSTEMS]["previousSha256"] = PRIOR_SYSTEMS_SHA256
     return manifest, payload
 
 

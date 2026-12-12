@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the five public Atlas responses against a trusted qualification ZIP.
+"""Verify the scoped public Atlas responses against a trusted qualification ZIP.
 
 Exit 0 is affirmative byte evidence for the caller's exact archive. This does
 not authorize a deployment or finalize a transaction. It sends only public GETs.
@@ -24,6 +24,11 @@ import zipfile
 
 package = run_path(str(Path(__file__).with_name("package-atlas-runtime-patch.py")))
 PATHS = package["PAYLOAD_PATHS"]
+PAGE = package["PAGE"]
+INDEX = package["INDEX"]
+SYSTEMS = package["SYSTEMS"]
+STYLE = package["STYLE"]
+FALLBACK = package["FALLBACK"]
 MANIFEST = package["MANIFEST"]
 MAX_FILE = package["MAX_PAYLOAD_FILE"]
 MAX_MANIFEST = 16 * 1024
@@ -72,12 +77,20 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
                 or hashlib.sha256(z.read(path)).hexdigest() != meta.get("sha256")
             ):
                 raise ValueError(f"qualification archive member does not match its manifest: {path}")
+        package["require_versioned_landing"](z.read(PAGE), {path: z.read(path) for path in (INDEX, SYSTEMS)})
+        package["require_versioned_style"](z.read(PAGE), z.read(STYLE))
+        if manifest["files"][PAGE].get("previousSha256") != package["PRIOR_PAGE_SHA256"]:
+            raise ValueError("Unexpected Atlas landing predecessor")
+        if manifest["files"][SYSTEMS].get("previousSha256") != package["PRIOR_SYSTEMS_SHA256"]:
+            raise ValueError("Unexpected Systems script predecessor")
         return manifest
 
 
 def check_response(origin: str, path: str, expected: dict, token: str, timeout: float = 8.0) -> dict:
     result = {"path": "/" + path, "ok": False}
-    url = f"{origin}/{path}?dtf_atlas_verify={token}"
+    public_path = "atlas/" if path == PAGE else path
+    query = "v=" + expected["sha256"][:16] if path in (INDEX, SYSTEMS, STYLE, FALLBACK) else "dtf_atlas_verify=" + token
+    url = f"{origin}/{public_path}?{query}"
     request = Request(url, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     started = monotonic()
     try:
@@ -85,9 +98,32 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             if response.status != 200 or response.geturl() != url:
                 return {**result, "reason": "unexpected-response", "status": response.status}
             mime = response.headers.get_content_type()
-            allowed = {"image/svg+xml"} if path == package["SVG"] else JAVASCRIPT
+            allowed = {
+                PAGE: {"text/html"}, STYLE: {"text/css"}, package["SVG"]: {"image/svg+xml"},
+            }.get(path, JAVASCRIPT)
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
+            if path in (PAGE, SYSTEMS):
+                digest = hashlib.sha256()
+                size = 0
+                while size <= MAX_FILE:
+                    if monotonic() - started > timeout:
+                        return {**result, "reason": "timeout"}
+                    chunk = response.read1(min(16384, MAX_FILE + 1 - size))
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    digest.update(chunk)
+                if size > MAX_FILE:
+                    return {**result, "reason": "size-mismatch"}
+                observed = digest.hexdigest()
+                if size == expected["size"] and observed == expected["sha256"]:
+                    return {**result, "ok": True, "size": size, "sha256": observed}
+                if observed == expected.get("previousSha256"):
+                    reason = "known-unversioned-landing" if path == PAGE else "known-prior-v3"
+                    return {**result, "reason": reason, "sha256": observed}
+                reason = "unexpected-landing-bytes" if path == PAGE else "unexpected-v3-bytes"
+                return {**result, "reason": reason, "sha256": observed}
             declared = response.headers.get_all("Content-Length", [])
             if declared and (len(declared) != 1 or declared[0] != str(expected["size"])):
                 return {**result, "reason": "size-mismatch"}

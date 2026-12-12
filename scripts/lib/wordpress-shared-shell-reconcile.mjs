@@ -50,3 +50,28 @@ export function replaceShell(original,type,replacement){
   if(bare.test(source)) return source.replace(bare,replacement.replace(/^<!-- wp:html -->|<!-- \/wp:html -->$/g,''));
   throw new Error(`Could not safely locate existing ${tag} shell block`);
 }
+
+export const PUBLIC_HEADER_NAV = Object.freeze([
+  ['/','Home'], ['/seeds/','Seeds'], ['/learn/','Learn'], ['/courses/','Courses'],
+  ['/tools/','Tools'], ['/games/','Games'], ['/community/','Community'],
+].map(Object.freeze));
+
+export function assertPublicHeaderNavigation(content){
+  const header=String(content).match(/<header\b[^>]*data-dtf-shell=["']header-v6["'][^>]*>[\s\S]*?<\/header>/i)?.[0];
+  if(!header) throw new Error('Canonical header-v6 is missing');
+  const nav=header.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1]||'';
+  const anchors=[...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(m=>[
+    m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1]||'',
+    m[2].replace(/<[^>]+>/g,'').trim()
+  ]);
+  if(JSON.stringify(anchors)!==JSON.stringify(PUBLIC_HEADER_NAV)) throw new Error('Unexpected canonical primary navigation: '+JSON.stringify(anchors));
+  for(const match of header.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)){
+    const url=new URL(match[1],'https://dtfseeds.com');
+    if(/^\/(?:shop|cart|checkout|my-account|product)(?:\/|$)/i.test(url.pathname)||url.searchParams.has('add-to-cart')) throw new Error('Sales-hold header contains commerce navigation');
+  }
+  if(/aria-label\s*=\s*["']Cart["']/i.test(header)) throw new Error('Sales-hold header contains Cart utility');
+  for(const utility of ['Search DTF Genetics']){
+    if(!header.includes('aria-label="'+utility+'"')) throw new Error('Missing header utility: '+utility);
+  }
+  return anchors;
+}

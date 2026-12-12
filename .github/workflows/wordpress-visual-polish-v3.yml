@@ -103,18 +103,13 @@ jobs:
           set -euo pipefail
           node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/rebuild-wordpress-shared-shell-v3.mjs | tee "$RUNNER_TEMP/shared-shell-v6.log"
 
-      - name: Purge WordPress and LiteSpeed shell cache
+      - name: Attempt WordPress and LiteSpeed shell cache purge
+        id: cache
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          for attempt in 1 2 3; do
-            if node scripts/flush-hostinger-litespeed-mcp.mjs; then
-              echo "LiteSpeed cache purge completed on attempt $attempt."
-              exit 0
-            fi
-            [[ "$attempt" -lt 3 ]] || { echo 'LiteSpeed cache purge failed after 3 attempts.' >&2; exit 1; }
-            sleep $((attempt * 5))
-          done
+          node scripts/flush-hostinger-litespeed-mcp.mjs
 
       - name: Verify visitor-facing V3 experience, V6 navigation, and UX polish
         id: verify
@@ -163,7 +158,7 @@ jobs:
           fs.writeFileSync(process.argv[3], match[0]);
           NODE
 
-            expected='Home|Seeds|Learn|Courses|Diagnostic|Games|Community|Shop'
+            expected='Home|Seeds|Learn|Courses|Tools|Games|Community'
             actual="$(node - "$header" <<'NODE'
           const fs = require('node:fs');
           const source = fs.readFileSync(process.argv[2], 'utf8');
@@ -173,7 +168,7 @@ jobs:
           NODE
             )"
             [[ "$actual" == "$expected" ]] || { echo "Unexpected V6 primary navigation on $path: $actual" >&2; exit 1; }
-            for forbidden_label in '>Genetics</a>' '>Tools</a>'; do
+            for forbidden_label in '>Genetics</a>' '>Diagnostic</a>' '>Shop</a>' '>Cart</a>'; do
               ! grep -Fqi -- "$forbidden_label" "$header" || { echo "Obsolete primary label remains on $path: $forbidden_label" >&2; exit 1; }
             done
             for forbidden in 'email@email.com' '+123456789' '© 2025 DTF Genetics' '&copy; 2025 DTF Genetics'; do
@@ -207,6 +202,7 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           POLISH_OUTCOME: ${{ steps.polish.outcome }}
           VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+          CACHE_OUTCOME: ${{ steps.cache.outcome }}
           SPOTLIGHT: ${{ steps.polish.outputs.spotlight }}
           BRAND_ID: ${{ steps.polish.outputs.brand_id }}
         run: |
@@ -217,8 +213,9 @@ jobs:
             echo "Result: **${JOB_STATUS}**"
             echo "V3 polish write: **${POLISH_OUTCOME:-not-run}**"
             echo "Live V6 verification: **${VERIFY_OUTCOME:-not-run}**"
+            echo "Cache purge attempt: **${CACHE_OUTCOME:-not-run}**"
             echo "Homepage experience spotlight: **${SPOTLIGHT:-not-run}**"
             echo "Cannabis-leaf brand media ID: **${BRAND_ID:-not-reported}**"
             echo
-            echo 'V3 visual polish restores the canonical V6 sitewide navigation and shared UX polish after page styling, purges the visitor cache, and validates the refreshed public shell.'
+            echo 'V3 visual polish restores the canonical V6 sitewide navigation and shared UX polish after page styling, attempts an authorized visitor cache purge, and requires independent public verification.'
           } >> "$GITHUB_STEP_SUMMARY"

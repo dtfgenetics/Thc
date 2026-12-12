@@ -112,7 +112,7 @@ async function boot() {
 
   try {
     await import('/atlas/atlas-performance-governor.js');
-    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js');
+    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js?v=4.2.4');
     const started = await bootPlantAtlasV4();
     if (started) return;
   } catch (error) {

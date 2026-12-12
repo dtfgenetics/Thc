@@ -18,6 +18,8 @@ on:
       - 'data/game-registry-v2.json'
       - 'scripts/validate-dtf420-overlay-game-eligibility.mjs'
       - 'scripts/validate-learning-route-writer-boundaries.mjs'
+      - 'scripts/test-learning-search-option-storage.php'
+      - 'site/wordpress/mu-plugins/dtf-learning-search.php'
       - 'scripts/publish-wordpress-learning-center-pages.mjs'
       - 'scripts/publish-wordpress-learning-center-expansion-v1.mjs'
       - '.github/workflows/dtf420-overlay-shell-ci.yml'
@@ -37,6 +39,8 @@ on:
       - 'data/game-registry-v2.json'
       - 'scripts/validate-dtf420-overlay-game-eligibility.mjs'
       - 'scripts/validate-learning-route-writer-boundaries.mjs'
+      - 'scripts/test-learning-search-option-storage.php'
+      - 'site/wordpress/mu-plugins/dtf-learning-search.php'
       - 'scripts/publish-wordpress-learning-center-pages.mjs'
       - 'scripts/publish-wordpress-learning-center-expansion-v1.mjs'
       - '.github/workflows/dtf420-overlay-shell-ci.yml'
@@ -65,6 +69,7 @@ jobs:
           python scripts/test-dtf420-overlay-source.py
           node scripts/validate-dtf420-overlay-game-eligibility.mjs
           node scripts/validate-learning-route-writer-boundaries.mjs
+          php scripts/test-learning-search-option-storage.php
           node --check scripts/apply-sitewide-header.mjs
           node --check scripts/lib/sitewide-header-template-v6.mjs
           test -s site/wordpress/assets/responsive-layout-v1.css

@@ -12,8 +12,10 @@ if(arg('--files')) files=arg('--files').split(',').map(norm).filter(Boolean);
 else{
   const base=arg('--base')||process.env.GITHUB_BASE_SHA;
   const head=arg('--head')||process.env.GITHUB_SHA||'HEAD';
-  const diff=base?execFileSync('git',['diff','--name-only',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--name-only',head],{encoding:'utf8'});
-  files=diff.split(/\r?\n/).map(norm).filter(Boolean);
+  // Treat renames as removal plus addition so both ownership domains are checked.
+  // NUL delimiters keep Git from quoting or splitting unusual filenames.
+  const diff=base?execFileSync('git',['diff','--no-renames','--name-only','-z',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--no-renames','--name-only','-z',head],{encoding:'utf8'});
+  files=diff.split('\0').filter(Boolean);
 }
 const affected=[];
 const forceFull=argv.includes('--full');
@@ -31,11 +33,15 @@ for(const d of rules.domains){
 }
 const unknownWorkflow=files.some(f=>f.startsWith('.github/workflows/') && !(rules.repositoryControlWorkflows||[]).includes(f));
 const packageChange=files.includes('package.json')||files.includes('package-lock.json');
-const full=forceFull||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||packageChange||unknownWorkflow;
+// Unknown paths must not silently receive only the default queue check.
+// Include mixed changes, not just changes where no domain matched.
+const classifiedFiles=new Set(affected.flatMap(d=>d.matchedFiles));
+const unclassifiedFiles=[...new Set(files.filter(f=>!classifiedFiles.has(f)))].sort();
+const full=forceFull||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||packageChange||unknownWorkflow||unclassifiedFiles.length>0;
 if(forceFull){
   broad.delete('verify:project-os-software');
   broad.add('verify:project-os');
-}else if(unknownWorkflow||packageChange){
+}else if(unknownWorkflow||packageChange||unclassifiedFiles.length){
   broad.add('verify:project-os-software');
 }
 const narrowChecks=[...checks].sort();
@@ -43,5 +49,5 @@ const broadChecks=full?[...broad].sort():[];
 const rootDependencies=new Set(rules.workspaceInstallChecks||[]);
 const requiresInstall=stageChecks=>stageChecks.some(check=>rootDependencies.has(check));
 const installDependencies={narrow:requiresInstall(narrowChecks),broad:requiresInstall(broadChecks)};
-const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,installDependencies,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
+const result={schemaVersion:1,changedFiles:files,unclassifiedFiles,affectedDomains:affected,fullValidation:full,installDependencies,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
 console.log(JSON.stringify(result,null,2));
