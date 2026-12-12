@@ -20,10 +20,12 @@
   "coreScience": [
     "An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
     "Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
-    "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome."
+    "Root-zone response should be measured using system-appropriate variables: mass change, substrate water content, soil moisture by depth, drainage volume, runoff or leachate EC and pH, oxygen status, plant response, and time to next event. These measurements answer different questions and require defined sample positions. Corrective additions should be linked to the original event, reason, authorization, and outcome.",
+    "A controller log describes a commanded event, whereas an independent measurement describes an observed physical quantity. Agreement between the two is a testable proposition, not an assumption implied by the record."
   ],
   "cultivationRelevance": [
-    "Use a controlled event ID linking recipe, equipment, delivered water, representative root-zone measurements, deviations, and plant response."
+    "Use a controlled event ID linking recipe, equipment, delivered water, representative root-zone measurements, deviations, and plant response.",
+    "When reviewing records, distinguish the quantity commanded by a device from the quantity independently measured. The unit and measurement location determine which interpretation is justified. A total recorded for an entire system does not establish its distribution among individual units. A chemistry measurement from one sampled location is not automatically representative of all locations. Preserve the relationship between an event and its associated observations so a later review can identify discrepancies and uncertainties."
   ],
   "measureAndRecord": [
     "Record event ID, date and time, water source and analysis, tank or batch, stock or product IDs and lots, preparation amounts, units, target and measured pH, EC, temperature, and any relevant source-water corrections.",
@@ -31,9 +33,9 @@
     "Document deviations such as clogged emitters, skipped zones, recipe changes, runoff anomalies, or failed measurements, along with correction, approver, and whether affected plants or batches require follow-up."
   ],
   "misconceptions": [
-    "A programmed runtime proves every plant received the intended volume. Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
-    "Input EC is a complete nutrient-composition record. Equal conductivity can result from very different ion compositions and does not identify which nutrients are present.",
-    "Runoff from one container describes the whole zone. Drainage chemistry and volume can vary with plant size, substrate condition, emitter output, position, and sampling timing."
+    "A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+    "Input EC is a complete nutrient-composition record: Equal conductivity can result from very different ion compositions and does not identify which nutrients are present.",
+    "Runoff from one container describes the whole zone: Drainage chemistry and volume can vary with plant size, substrate condition, emitter output, position, and sampling timing."
   ],
   "evidenceLimits": [
     "Irrigation targets and interpretations depend on root-zone system, container geometry, developmental stage, climate, cultivar, irrigation strategy, and measurement method.",

@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
+import { getWordPressSitewideFooterBlock } from './lib/sitewide-footer-template-v6.mjs';
 
 const siteUrl = (process.env.WP_SITE_URL || 'https://dtfseeds.com').replace(/\/$/, '');
 const username = process.env.WP_API_USERNAME || '';
@@ -51,7 +52,10 @@ const canonicalNavigation = [
   ['Games', '/games/'],
   ['Community', '/community/']
 ];
-const obsoletePrimaryLabels = ['Genetics', 'Tools'];
+const obsoletePrimaryLabels = ['Genetics', 'Diagnostic', 'Shop', 'Cart'];
+const canonicalFooter=getWordPressSitewideFooterBlock();
+const officialDiscord=canonicalFooter.match(/href="(https:\/\/discord\.gg\/[^"/]+)"/)?.[1];
+if(!officialDiscord)throw new Error('Canonical footer Discord destination missing');
 
 function navBlockContent(items) {
   return items.map(([label, url]) =>
@@ -65,7 +69,7 @@ const footerContent = `<!-- wp:group {"tagName":"footer","layout":{"type":"const
 <!-- wp:paragraph --><p>Dream the Future. Genetics, cultivation education, practical tools, original games, and community.</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><a href="/">Home</a> · <a href="/seeds/">Seeds</a> · <a href="/learn/">Learn</a> · <a href="/courses/">Courses</a> · <a href="/tools/">Tools</a> · <a href="/games/">Games</a> · <a href="/community/">Community</a></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><a href="/gallery/">Gallery</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="https://discord.gg/ZzYTUWKKW" target="_blank" rel="noopener noreferrer">Join THC — Teaching Healthy Cultivation Discord</a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="${officialDiscord}" target="_blank" rel="noopener noreferrer">Join THC — Teaching Healthy Cultivation Discord</a></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p>© 2026 DTF Genetics. All rights reserved.</p><!-- /wp:paragraph -->
 </footer>
 <!-- /wp:group -->`;
@@ -86,7 +90,7 @@ if (!footer?.id) throw new Error('Refusing presentation repair: custom Hostinger
 await writeFile(join(backupDir, 'footer-before.json'), `${JSON.stringify(footer, null, 2)}\n`, 'utf8');
 
 const footerBefore = rawText(footer.content);
-const footerNeedsRepair = footerBefore.includes('email@email.com') || footerBefore.includes('+123456789') || footerBefore.includes('© 2025') || footerBefore.includes('2025 DTF GENETICS');
+const footerNeedsRepair = !footerBefore.includes('data-dtf-shell="footer-v6"') && (footerBefore.includes('email@email.com') || footerBefore.includes('+123456789') || footerBefore.includes('© 2025') || footerBefore.includes('2025 DTF GENETICS'));
 let footerChanged = false;
 if (footerNeedsRepair) {
   const encodedId = encodeURIComponent(footer.id);
@@ -106,13 +110,14 @@ if (!Array.isArray(navigations)) throw new Error('Unexpected navigation response
 const staleNavigations = navigations.filter((nav) => {
   const slug = String(nav?.slug || '');
   const content = rawText(nav?.content).toLowerCase();
-  return slug === 'navigation' || slug.startsWith('ai-menu') || content.includes('blog') || content.includes('knowledge') || content.includes('"label":"genetics"') || content.includes('"label":"tools"');
+  return slug === 'navigation' || slug.startsWith('ai-menu') || content.includes('blog') || content.includes('knowledge') || content.includes('"label":"genetics"') || content.includes('"label":"diagnostic"') || content.includes('"label":"shop"') || content.includes('"label":"cart"');
 });
 await writeFile(join(backupDir, 'navigation-before.json'), `${JSON.stringify(staleNavigations, null, 2)}\n`, 'utf8');
 
 const canonicalNavContent = navBlockContent(canonicalNavigation);
 const navigationResults = [];
 for (const nav of staleNavigations) {
+  if(rawText(nav.content).trim()===canonicalNavContent.trim())continue;
   const updated = await request(`/wp-json/wp/v2/navigation/${nav.id}`, {
     method: 'POST',
     body: JSON.stringify({ content: canonicalNavContent, status: 'publish' })
@@ -127,7 +132,7 @@ const verifiedFooter = verifyParts.find((part) => part?.id === 'hostinger-ai-the
 const verifiedFooterText = rawText(verifiedFooter?.content);
 const footerDefectsRemain = ['email@email.com', '+123456789', '2025 DTF GENETICS'].filter((marker) => verifiedFooterText.includes(marker));
 if (footerDefectsRemain.length) throw new Error(`Footer verification failed; stale markers remain: ${footerDefectsRemain.join(', ')}`);
-if (!verifiedFooterText.includes('discord.gg/ZzYTUWKKW')) throw new Error('Footer verification failed; official Discord CTA is missing');
+if (!verifiedFooterText.includes(officialDiscord)) throw new Error('Footer verification failed; official Discord CTA is missing');
 
 const verifyNavigation = await request('/wp-json/wp/v2/navigation?context=edit&per_page=100&status=publish');
 const verifiedTargets = verifyNavigation.filter((nav) => staleNavigations.some((before) => before.id === nav.id));
@@ -159,7 +164,7 @@ const summary = {
   navigationRecordsMatched: staleNavigations.length,
   navigationRecordsUpdated: navigationResults.length,
   canonicalNavigation: canonicalNavigation.map(([label,url]) => ({label,url})),
-  officialDiscord: 'https://discord.gg/ZzYTUWKKW',
+  officialDiscord,
   backupDir,
   verification: {
     footerFakeMarkersRemoved: true,

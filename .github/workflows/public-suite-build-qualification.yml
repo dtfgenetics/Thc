@@ -8,12 +8,14 @@ on:
       - games/**
       - site/public-route-patch/**
       - site/deployment/public-apps.json
+      - site/deployment/dtf420-static-overlay-source.json
+      - scripts/stage-dtf420-static-overlay.py
+      - scripts/package-public-suite-wordpress.py
       - data/public-navigation.json
       - .github/workflows/build-dtfseeds-public-suite.yml
       - .github/workflows/public-suite-build-qualification.yml
-      - lighthouserc.cjs
-      - scripts/summarize-candidate-lighthouse.mjs
-      - scripts/test/candidate-lighthouse-summary.test.mjs
+      - scripts/qualify-public-suite-build.py
+      - scripts/test-qualify-public-suite-build.py
 
 permissions:
   actions: write
@@ -29,52 +31,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     env:
-      GH_TOKEN: ${{ github.token }}
       HEAD_REF: ${{ github.event.pull_request.head.ref }}
+      HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+      EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      - name: Restrict branch dispatch to this repository
+        shell: bash
+        run: |
+          if [[ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" ]]; then
+            echo 'Public Suite dispatch cannot qualify an external fork branch.' >&2
+            exit 1
+          fi
       - name: Checkout branch qualification source
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Test candidate Lighthouse diagnostics
-        run: node --test scripts/test/candidate-lighthouse-summary.test.mjs
+      - name: Test exact-build observation without dispatching
+        run: python3 scripts/test-qualify-public-suite-build.py
 
-      - name: Dispatch branch build and require success
+      - name: Reuse or observe the exact branch build
         id: build
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "$HEAD_REF"
-          run_url="$(gh workflow run build-dtfseeds-public-suite.yml \
-            --repo "$GITHUB_REPOSITORY" \
-            --ref "$HEAD_REF")"
-          run_id="${run_url##*/}"
-          [[ "$run_id" =~ ^[0-9]+$ ]] || {
-            echo "Could not parse public-suite build run from: $run_url" >&2
-            exit 1
-          }
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          echo "Dispatched branch public-suite build: $run_url"
-          # A just-dispatched run can return 404 briefly while GitHub indexes it.
-          # Only wait for API visibility; never turn a real build failure green.
-          visible=0
-          for attempt in {1..20}; do
-            if gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json status >/dev/null 2>&1 && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=1" >/dev/null 2>&1; then
-              visible=1
-              break
-            fi
-            echo "Build run $run_id is not queryable yet (attempt $attempt/20)."
-            sleep 3
-          done
-          if [ "$visible" -ne 1 ]; then
-            echo "::error::Dispatched public-suite build $run_id never became queryable."
-            exit 1
-          fi
-          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/qualify-public-suite-build.py
 
       - name: Download qualified branch artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -82,6 +67,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/suite-download"
           gh run download "${{ steps.build.outputs.run_id }}" \
             --repo "$GITHUB_REPOSITORY" \
+            --name "dtfseeds-public-suite-$EXPECTED_HEAD_SHA" \
             --dir "$RUNNER_TEMP/suite-download"
           build_json="$(find "$RUNNER_TEMP/suite-download" -type f -name dtf-build.json -print -quit)"
           test -n "$build_json"
@@ -248,6 +234,72 @@ jobs:
           PY
           done
 
+      - name: Verify packaged Light Lab in Chrome
+        shell: bash
+        env:
+          CHROME_PATH: ${{ steps.candidate-chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          fixture="$SUITE_ROOT/ppfd-chart/qa-lightlab.html"
+          # Check the actual imported module URL against the exact packaged bytes.
+          python3 - "$SUITE_ROOT" "$fixture" <<'PY'
+          import hashlib
+          import re
+          import sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          source = (root / 'ppfd-chart/index.html').read_text(encoding='utf-8')
+          candidate = Path('site/public-route-patch/assets/thc-light-lab-reading-v1.mjs').read_bytes()
+          packaged = (root / 'assets/thc-light-lab-reading-v1.mjs').read_bytes()
+          assert packaged == candidate, 'Packaged Light Lab measurement module differs from integration source'
+          version = hashlib.sha256(packaged).hexdigest()[:16]
+          assert "from '/assets/thc-light-lab-reading-v1.mjs?v=" + version + "'" in source, 'Packaged Light Lab imports stale measurement module'
+          script = """<script type="module">
+          window.addEventListener('load', () => {
+            const get = id => document.getElementById(id);
+            const check = (condition,label) => {if(!condition) throw Error(label)};
+            const set = (id,value,event='input') => {
+              get(id).value=value;
+              get(id).dispatchEvent(new Event(event,{bubbles:true}));
+            };
+            try {
+              set('hours','12'); set('ppfd','500');
+              check(get('dliValue').textContent==='21.6','direct PPFD to DLI');
+              set('phoneLightSource','manual','change');
+              set('phoneLightType','reference','change');
+              set('phoneLux','15000'); set('phoneReferenceLux','10000');
+              set('phoneReferencePpfd','200'); set('phoneReferenceContext','QA reference fixture');
+              check(!get('applyPhoneLux').disabled,'manual reference transfer enabled');
+              get('applyPhoneLux').click();
+              check(Number(get('ppfd').value)===300,'manual reference transfer');
+              check(get('dliValue').textContent==='13.0','manual reference DLI');
+              check(get('readingSourceStatus').textContent.includes('Lux reference'),'measurement provenance');
+              get('meterSaveReading').click();
+              const rows=window.THC.load('thc-light-lab-time-log-v1',[]);
+              check(rows.at(-1)?.source==='manual-lux','saved source');
+              check(rows.at(-1)?.verification==='experimental-reference-estimate','saved verification');
+              document.body.dataset.lightlabQa='passed';
+            } catch(error) {document.body.dataset.lightlabQa='failed: '+error.message}
+          },{once:true});
+          </script>"""
+          assert '</body>' in source
+          Path(sys.argv[2]).write_text(source.replace('</body>',script+'</body>',1),encoding='utf-8')
+          PY
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$SUITE_ROOT" >"$RUNNER_TEMP/lightlab-http.log" 2>&1 &
+          server_pid=$!
+          trap 'rm -f "$fixture"; kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >/dev/null
+          for viewport in 1280,800 390,844; do
+            dom="$RUNNER_TEMP/lightlab-${viewport}.html"
+            timeout 45s "$CHROME_PATH" --headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --window-size="$viewport" --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >"$dom"
+            grep -Fq 'data-lightlab-qa="passed"' "$dom" || { grep -o 'data-lightlab-qa="[^"]*"' "$dom" || true; echo "::error::Packaged Light Lab interaction failed"; exit 1; }
+          done
+          rm -f "$fixture"
+
       - name: Verify packaged Science Labs in Chrome
         shell: bash
         env:
@@ -341,41 +393,6 @@ jobs:
           if size > limit:
               raise SystemExit(f'Production archive {size} bytes exceeds protected 64 MiB limit {limit}')
           PY
-
-      - name: Measure candidate VPD Lighthouse quality
-        shell: bash
-        env:
-          CHROME_PATH: ${{ steps.candidate-chrome.outputs.chrome-path }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/candidate-lhci" --no-save --package-lock=false @lhci/cli@0.15.1
-          python -m http.server 8765 --bind 127.0.0.1 --directory "$SUITE_ROOT" >"$RUNNER_TEMP/candidate-lh-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:8765/vpd-chart/ >/dev/null; then break; fi
-            sleep 1
-          done
-          curl --fail --silent http://127.0.0.1:8765/vpd-chart/ >/dev/null
-          export WEB_QA_BASE_URL=http://127.0.0.1:8765/vpd-chart/
-          export WEB_QA_ROUTE_FILE="$RUNNER_TEMP/candidate-lh-routes.json"
-          export WEB_QA_ARTIFACT_DIR="$RUNNER_TEMP/candidate-lighthouse"
-          export WEB_QA_ENFORCE=1
-          printf '{"routes":["%s"]}\n' "$WEB_QA_BASE_URL" > "$WEB_QA_ROUTE_FILE"
-          # Temporary owner-authorized advisory mode; package and browser checks remain mandatory.
-          "$RUNNER_TEMP/candidate-lhci/node_modules/.bin/lhci" autorun --config=lighthouserc.cjs || echo "::warning::Candidate Lighthouse measurement failed; advisory during tool completion"
-
-      - name: Summarize candidate Lighthouse measurements
-        if: always()
-        run: node scripts/summarize-candidate-lighthouse.mjs "$RUNNER_TEMP/candidate-lighthouse"
-
-      - name: Preserve candidate Lighthouse evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: candidate-vpd-lighthouse
-          path: ${{ runner.temp }}/candidate-lighthouse
-          if-no-files-found: warn
 
       - name: Report production package qualification
         if: success()

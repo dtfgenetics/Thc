@@ -19,10 +19,12 @@
   "coreScience": [
     "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
     "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
-    "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+    "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores.",
+    "Operational definitions establish what an observation represents. A measured length, an ordinal rating and a mass fraction have different dimensions and require different interpretations."
   ],
   "cultivationRelevance": [
-    "Create a phenotype dictionary shared across breeding, cultivation, laboratory, and postharvest teams. Pilot it before the main population."
+    "Create a phenotype dictionary shared across breeding, cultivation, laboratory, and postharvest teams. Pilot it before the main population.",
+    "Evaluate a phenotype record by identifying the measured property, reference point, unit and developmental context. A photograph may provide evidence of appearance, but measurements inferred from it depend on scale, perspective and visibility. When comparing reports, check whether the sample definitions and denominators agree. A value expressed per individual is not directly equivalent to a value expressed per unit area or a proportion of total mass."
   ],
   "measureAndRecord": [
     "Define every phenotype operationally before scoring: trait name, unit, instrument or observer, plant position, developmental stage, date and time, and any image or reference standard used for training scorers.",
@@ -30,9 +32,9 @@
     "Estimate measurement repeatability for high-priority traits and retain images, missing values, outlier notes, and calibration records. Report yield with its exact basis—per plant, area, time, fresh mass, dry mass, or marketable fraction."
   ],
   "misconceptions": [
-    "Dry flower weight and harvest yield are interchangeable. Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
-    "A photograph is an objective phenotype by itself. Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data.",
-    "Every breeder uses generation and flowering terms the same way. Terms such as transition, first flower, full flower, maturity, and harvest need explicit operational definitions."
+    "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+    "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data.",
+    "Every breeder uses generation and flowering terms the same way: Terms such as transition, first flower, full flower, maturity, and harvest need explicit operational definitions."
   ],
   "evidenceLimits": [
     "Morphology and yield are strongly affected by density, training, environment, developmental timing, water status, harvest definition, and measurement method.",

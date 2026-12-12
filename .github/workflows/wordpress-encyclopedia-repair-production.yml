@@ -72,6 +72,15 @@ jobs:
           ENCYCLOPEDIA_BATCH_FILE="$batch" BACKUP_ROOT="/tmp/dtf-encyclopedia-repair/$name" \
             node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/publish-wordpress-encyclopedia-canonical-batch.mjs
 
+      - name: Upload repair rollback evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thc-encyclopedia-repair-rollback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/dtf-encyclopedia-repair/**/pre-write-page-*.json
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Rebuild encyclopedia topic hubs
         shell: bash
         run: |

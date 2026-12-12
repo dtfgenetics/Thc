@@ -12,26 +12,42 @@ if(arg('--files')) files=arg('--files').split(',').map(norm).filter(Boolean);
 else{
   const base=arg('--base')||process.env.GITHUB_BASE_SHA;
   const head=arg('--head')||process.env.GITHUB_SHA||'HEAD';
-  const diff=base?execFileSync('git',['diff','--name-only',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--name-only',head],{encoding:'utf8'});
-  files=diff.split(/\r?\n/).map(norm).filter(Boolean);
+  // Treat renames as removal plus addition so both ownership domains are checked.
+  // NUL delimiters keep Git from quoting or splitting unusual filenames.
+  const diff=base?execFileSync('git',['diff','--no-renames','--name-only','-z',base+'...'+head],{encoding:'utf8'}):execFileSync('git',['show','--pretty=','--no-renames','--name-only','-z',head],{encoding:'utf8'});
+  files=diff.split('\0').filter(Boolean);
 }
 const affected=[];
+const forceFull=argv.includes('--full');
 const checks=new Set(rules.defaultChecks||[]);
 const broad=new Set();
 const nodeChecks=new Map();
 for(const d of rules.domains){
-  const matched=files.filter(f=>d.paths.some(p=>matches(f,p)) && !(d.excludePaths||[]).some(p=>matches(f,p)));
+  const matched=files.filter(f=>(d.paths.some(p=>matches(f,p)) || (d.pathPrefixes||[]).some(p=>f.startsWith(p))) && !(d.excludePaths||[]).some(p=>matches(f,p)));
   if(matched.length){
     affected.push({id:d.id,matchedFiles:matched});
-    for(const c of d.checks||[]) checks.add(c);
+    for(const c of d.checks||[]) if(!forceFull||c!=='verify:project-os-editorial') checks.add(c);
     for(const args of d.nodeChecks||[]) nodeChecks.set(JSON.stringify(args),args);
     for(const c of d.broadChecks||[]) broad.add(c);
   }
 }
 const unknownWorkflow=files.some(f=>f.startsWith('.github/workflows/') && !(rules.repositoryControlWorkflows||[]).includes(f));
-const full=argv.includes('--full')||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||files.includes('package.json')||unknownWorkflow;
-if(full && (argv.includes('--full')||unknownWorkflow||files.includes('package.json'))) broad.add('verify:project-os');
+const packageChange=files.includes('package.json')||files.includes('package-lock.json');
+// Unknown paths must not silently receive only the default queue check.
+// Include mixed changes, not just changes where no domain matched.
+const classifiedFiles=new Set(affected.flatMap(d=>d.matchedFiles));
+const unclassifiedFiles=[...new Set(files.filter(f=>!classifiedFiles.has(f)))].sort();
+const full=forceFull||affected.length>=3||affected.some(d=>d.id==='deployment'||d.id==='shared-ui')||packageChange||unknownWorkflow||unclassifiedFiles.length>0;
+if(forceFull){
+  broad.delete('verify:project-os-software');
+  broad.add('verify:project-os');
+}else if(unknownWorkflow||packageChange||unclassifiedFiles.length){
+  broad.add('verify:project-os-software');
+}
 const narrowChecks=[...checks].sort();
 const broadChecks=full?[...broad].sort():[];
-const result={schemaVersion:1,changedFiles:files,affectedDomains:affected,fullValidation:full,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
+const rootDependencies=new Set(rules.workspaceInstallChecks||[]);
+const requiresInstall=stageChecks=>stageChecks.some(check=>rootDependencies.has(check));
+const installDependencies={narrow:requiresInstall(narrowChecks),broad:requiresInstall(broadChecks)};
+const result={schemaVersion:1,changedFiles:files,unclassifiedFiles,affectedDomains:affected,fullValidation:full,installDependencies,nodeChecks:[...nodeChecks.values()],narrowChecks,broadChecks,checks:[...new Set([...narrowChecks,...broadChecks])]};
 console.log(JSON.stringify(result,null,2));

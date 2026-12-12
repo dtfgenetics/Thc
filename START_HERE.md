@@ -2,7 +2,7 @@
 
 This repository connects DTF projects, their code repositories, production packages and dtfseeds.com. Open this file at the beginning of a new ChatGPT or Codex project session. A chat's memory is not the project record.
 
-See [repository goals and completion paths](docs/PORTFOLIO_GOALS.md) for all 22 repositories and the evidence needed to advance each product.
+See [repository goals and completion paths](docs/PORTFOLIO_GOALS.md) for all 22 repositories and the evidence needed to advance each product. For superseded audits and handoffs, use the [historical engineering archive](docs/archive/engineering/README.md), not the active work queue.
 
 ## Find the project and its current work
 

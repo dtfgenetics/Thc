@@ -4,19 +4,40 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Release lane to publish
+        description: Preview the plan or choose a release lane
         required: true
-        default: full
+        default: preview
         type: choice
         options:
+          - preview
           - full
           - auto
           - publicSuite
           - wordpress
           - education
           - harvestOutdoor
+          - atlasRuntime
+      atlas_release_sha:
+        description: Exact main SHA for atlasRuntime only
+        required: false
+        type: string
   push:
     branches: [main]
+    # Read-only database auditing and gateway-only repairs must not replay the production backlog.
+    paths-ignore:
+      - '.github/workflows/dtfseeds-production-gateway.yml'
+      - '.github/workflows/dtfseeds-production-gateway-ci.yml'
+      - 'scripts/run-workflow-and-wait.sh'
+      - 'scripts/test-workflow-observation.sh'
+      - '.github/workflows/publish-atlas-runtime.yml'
+      - 'scripts/stage-atlas-gateway-candidate.sh'
+      - 'scripts/atlas-gateway-admit.py'
+      - 'scripts/test-atlas-gateway.py'
+      - '.github/workflows/hostinger-db-storage-audit.yml'
+      - 'docs/operations/DTFSEEDS_DATABASE_STORAGE_TRIAGE.md'
+      - 'docs/operations/hostinger-db-audit-recipient.pem'
+      - 'docs/operations/wordpress-database-storage-inventory.sql'
+      - 'scripts/deploy/hostinger-db-storage-audit.sh'
 
 permissions:
   actions: write
@@ -26,10 +47,13 @@ permissions:
 
 jobs:
   plan:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'atlasRuntime'
     name: Plan production release
     runs-on: ubuntu-latest
     outputs:
-      deploy: ${{ steps.plan.outputs.deploy }}
+      artifact_name: ${{ steps.plan.outputs.artifact_name }}
+      deploy: ${{ steps.admit.outputs.deploy }}
+      decision: ${{ steps.admit.outputs.decision }}
       public_suite: ${{ steps.plan.outputs.public_suite }}
       wordpress: ${{ steps.plan.outputs.wordpress }}
       education: ${{ steps.plan.outputs.education }}
@@ -46,13 +70,31 @@ jobs:
       - name: Build route-aware release plan
         id: plan
         env:
-          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode != 'preview' && inputs.mode || 'auto' }}
           RELEASE_BASE: ''
           RELEASE_FALLBACK_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
         shell: bash
         run: |
           set -euo pipefail
           node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
+          echo "artifact_name=dtf-release-plan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Admit only qualified production plans
+        id: admit
+        env:
+          RELEASE_REQUEST: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/authorize-dtfseeds-release.mjs "$RUNNER_TEMP/dtfseeds-release-plan.json" "$GITHUB_EVENT_NAME" "$RELEASE_REQUEST" "$GITHUB_SHA"
+
+      - name: Preserve the exact admitted release plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.plan.outputs.artifact_name }}
+          path: ${{ runner.temp }}/dtfseeds-release-plan.json
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Record release plan
         shell: bash
@@ -63,6 +105,7 @@ jobs:
             echo '- Source: `${{ github.sha }}`'
             echo '- Event: `${{ github.event_name }}`'
             echo '- Requested mode: `${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}`'
+            echo '- Deployment decision: `${{ steps.admit.outputs.decision }}`'
             echo '- Public Suite: `${{ steps.plan.outputs.public_suite }}`'
             echo '- WordPress: `${{ steps.plan.outputs.wordpress }}`'
             echo '- Education: `${{ steps.plan.outputs.education }}`'
@@ -73,6 +116,18 @@ jobs:
             cat "$RUNNER_TEMP/dtfseeds-release-plan.json"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  atlas_runtime:
+    name: Publish only the verified Atlas runtime
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.mode == 'atlasRuntime'
+    concurrency:
+      group: dtfseeds-production-publish
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish-atlas-runtime.yml
+    with:
+      release_sha: ${{ inputs.atlas_release_sha }}
 
   deploy:
     name: Publish planned lanes through one coordinator
@@ -96,6 +151,27 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 2
           persist-credentials: false
+
+      - name: Download the original admitted release plan
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.artifact_name }}
+          path: ${{ runner.temp }}
+
+      - name: Verify preserved plan before publication
+        shell: bash
+        env:
+          RELEASE_REQUEST: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+          WANT_PUBLIC: ${{ needs.plan.outputs.public_suite }}
+          WANT_WORDPRESS: ${{ needs.plan.outputs.wordpress }}
+          WANT_EDUCATION: ${{ needs.plan.outputs.education }}
+          WANT_HARVEST_OUTDOOR: ${{ needs.plan.outputs.harvest_outdoor }}
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/dtf-release-admission-proof.txt"
+          GITHUB_OUTPUT="$proof" node scripts/authorize-dtfseeds-release.mjs "$RUNNER_TEMP/dtfseeds-release-plan.json" "$GITHUB_EVENT_NAME" "$RELEASE_REQUEST" "$GITHUB_SHA"
+          grep -Fxq 'deploy=true' "$proof"
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); for(const [lane,key] of Object.entries({publicSuite:"WANT_PUBLIC",wordpress:"WANT_WORDPRESS",education:"WANT_EDUCATION",harvestOutdoor:"WANT_HARVEST_OUTDOOR"})) if(String(p.lanes[lane])!==process.env[key]) throw Error("Admitted plan lane mismatch: "+lane);' "$RUNNER_TEMP/dtfseeds-release-plan.json"
 
       - name: Refuse stale queued release
         id: freshness
@@ -170,12 +246,8 @@ jobs:
               bash scripts/run-workflow-and-wait.sh deploy-thc-learning-center-expansion-v1.yml
             fi
           }
-          for attempt in 1 2 3; do
-            if run_lane; then exit 0; fi
-            [[ "$attempt" -eq 3 ]] && exit 1
-            sleep $((attempt * 12))
-            NORMAL_PUSH=false
-          done
+          # A failed child may have partially written WordPress; never replay the lane automatically.
+          run_lane
 
       - name: Recheck freshness before Harvest and Outdoor publication
         id: freshness_after_education
@@ -210,12 +282,8 @@ jobs:
               bash scripts/run-workflow-and-wait.sh wordpress-harvest-outdoor-v6-production.yml
             fi
           }
-          for attempt in 1 2 3; do
-            if run_lane; then exit 0; fi
-            [[ "$attempt" -eq 3 ]] && exit 1
-            sleep $((attempt * 12))
-            NORMAL_PUSH=false
-          done
+          # A failed child may have partially written WordPress; never replay the lane automatically.
+          run_lane
 
       - name: Recheck freshness before Public Suite publication
         id: freshness_after_harvest_outdoor
@@ -243,11 +311,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$NORMAL_PUSH" == 'true' ]]; then
-            bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml --join-existing
-          else
-            bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml
-          fi
+          bash scripts/run-workflow-and-wait.sh deploy-public-suite-wordpress-v2.yml -f "release_sha=$EXPECTED_SOURCE_SHA"
 
       - name: Recheck automatic release freshness before visitor verification
         id: verify_freshness
@@ -451,15 +515,6 @@ jobs:
               .addRaw(`Advanced ${process.env.CHECKPOINT_TAG} to ${sha}. Future automatic releases will include every production-owned change after this commit.`)
               .write();
 
-      - name: Rebuild release plan file for observability
-        if: always()
-        env:
-          RELEASE_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
-          RELEASE_BASE: ''
-          RELEASE_FALLBACK_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
-        shell: bash
-        run: node scripts/plan-dtfseeds-release.mjs --mode="$RELEASE_MODE" --base="$RELEASE_BASE" --fallback-base="$RELEASE_FALLBACK_BASE" --head="$GITHUB_SHA" --plan-file="$RUNNER_TEMP/dtfseeds-release-plan.json"
-
       - name: Build release observability ledger
         id: release_observability
         if: always()
@@ -511,9 +566,21 @@ jobs:
           subject-path: artifacts/release-observability.json
 
   no_deploy:
-    name: No production-owned changes
+    name: Report why production was not deployed
     needs: plan
-    if: needs.plan.outputs.deploy != 'true'
+    if: needs.plan.result == 'success' && needs.plan.outputs.deploy == 'false'
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'No production-owned paths changed; no deployment was required.'
+      - name: Record release decision
+        env:
+          RELEASE_DECISION: ${{ needs.plan.outputs.decision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$RELEASE_DECISION" in
+            preview) message='Preview only. No production workflow was dispatched.' ;;
+            no-changes) message='No production-owned paths changed; no deployment was required.' ;;
+            full-review-required) message='The cumulative plan requires full reconciliation. Review the plan before explicitly choosing a release scope. No production workflow was dispatched by the gateway.' ;;
+            *) echo "Unrecognized no-deploy decision: $RELEASE_DECISION" >&2; exit 1 ;;
+          esac
+          echo "$message" | tee -a "$GITHUB_STEP_SUMMARY"

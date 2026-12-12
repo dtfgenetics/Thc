@@ -2,10 +2,20 @@ name: Publish Approved THC Visual Library
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/rebuild-wordpress-infographic-gallery.mjs'
+      - 'scripts/lib/visual-library-search.mjs'
+      - 'scripts/lib/visual-library-approved-inventory.mjs'
+      - 'scripts/lib/wordpress-safe-inline-script.mjs'
+      - '.github/workflows/wordpress-approved-visual-library-v2.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/rebuild-wordpress-infographic-gallery.mjs'
+      - 'scripts/lib/visual-library-search.mjs'
+      - 'scripts/lib/visual-library-approved-inventory.mjs'
+      - 'scripts/lib/wordpress-safe-inline-script.mjs'
       - 'site/wordpress/visual-quality-policy.json'
       - 'site/wordpress/education/visual-reference-plan-v2.json'
       - 'site/wordpress/education/approved-visual-placements-v1.json'
@@ -16,14 +26,26 @@ permissions:
 
 concurrency:
   group: dtfseeds-approved-visual-library-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   WP_SITE_URL: https://dtfseeds.com
   NODE_OPTIONS: --dns-result-order=ipv4first
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --check scripts/rebuild-wordpress-infographic-gallery.mjs
+          node scripts/rebuild-wordpress-infographic-gallery.mjs --self-test
   publish:
+    if: github.event_name != 'pull_request'
+    needs: validate
     name: Publish approved-only visual library
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -86,52 +108,71 @@ jobs:
           mkdir -p "$BACKUP_ROOT"
           node --import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs scripts/rebuild-wordpress-infographic-gallery.mjs | tee "$RUNNER_TEMP/approved-visual-library.json"
 
-      - name: Purge Hostinger LiteSpeed cache
+      - name: Attempt Hostinger LiteSpeed cache purge after a changed publication
         id: cache
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          ok=0
-          for attempt in 1 2 3; do
-            if node scripts/flush-hostinger-litespeed-mcp.mjs; then ok=1; break; fi
-            sleep $((attempt * 4))
-          done
-          [[ "$ok" -eq 1 ]] || { echo 'LiteSpeed cache purge failed.' >&2; exit 1; }
-          sleep 5
+          if node -e 'const r=require(process.argv[1]); process.exit(r.writePerformed===true?0:1)' "$RUNNER_TEMP/approved-visual-library.json"; then
+            node scripts/flush-hostinger-litespeed-mcp.mjs
+          else
+            echo 'No WordPress write performed; no cache mutation requested.'
+          fi
 
-      - name: Verify public approved-only library
+      - name: Verify public approved-only library at origin and ordinary visitor URLs
         id: verify
         shell: bash
         run: |
           set -euo pipefail
-          output="$RUNNER_TEMP/approved-visual-library-public.html"
-          ok=0
-          for attempt in 1 2 3 4 5 6 7 8; do
-            curl -4 -fsSL --retry 2 --retry-delay 2 \
-              -H 'Cache-Control: no-cache, no-store, max-age=0' \
-              -H 'Pragma: no-cache' \
-              "$WP_SITE_URL/learn/infographics/?dtf_visual_library=${GITHUB_RUN_ID}-${attempt}" -o "$output"
-            if grep -Fqi 'dtf-approved-visual-library-v2' "$output" && grep -Fqi 'Visual plant science library.' "$output"; then
-              if OUTPUT="$output" node <<'NODE'
-          const fs = require('fs');
-          const html = fs.readFileSync(process.env.OUTPUT,'utf8').toLowerCase();
-          const policy = JSON.parse(fs.readFileSync('site/wordpress/visual-quality-policy.json','utf8'));
-          for (const value of policy?.bannedMedia?.urlContains || []) {
-            if (value && html.includes(String(value).toLowerCase())) process.exit(1);
+          verify_page() {
+            local output="$1"
+            OUTPUT="$output" node <<'NODE'
+          const fs=require('node:fs');
+          const html=fs.readFileSync(process.env.OUTPUT,'utf8');
+          const policy=JSON.parse(fs.readFileSync('site/wordpress/visual-quality-policy.json','utf8'));
+          const lower=html.toLowerCase();
+          for(const marker of ['data-dtf-approved-visual-library="v2"','Visual plant science library.','dtf-visual-library-search-v2','dtf-vlib-search-status','dtf-vlib-search-reset']){
+            if(!html.includes(marker)){console.error('Missing current library marker: '+marker);process.exit(1);}
           }
-          for (const prefix of policy?.bannedMedia?.slugPrefixes || []) {
-            if (prefix && html.includes(String(prefix).toLowerCase())) process.exit(1);
+          for(const value of [...(policy.bannedMedia?.urlContains||[]),...(policy.bannedMedia?.slugPrefixes||[])]){
+            if(value&&lower.includes(String(value).toLowerCase())){console.error('Quarantined visual marker detected');process.exit(1);}
           }
           NODE
-              then ok=1; break; fi
-            fi
-            sleep 6
-          done
-          [[ "$ok" -eq 1 ]] || {
-            echo 'Approved-only visual library did not converge publicly without quarantined media.' >&2
-            head -c 5000 "$output" >&2 || true
-            exit 1
           }
+          for mode in origin visitor; do
+            output="$RUNNER_TEMP/approved-visual-library-$mode.html"
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              url="$WP_SITE_URL/learn/infographics/"
+              args=()
+              if [[ "$mode" == origin ]]; then
+                url="$url?dtf_visual_library=$GITHUB_RUN_ID-$attempt"
+                args=(-H 'Cache-Control: no-cache, no-store, max-age=0' -H 'Pragma: no-cache')
+              fi
+              if curl -4 -fsSL --connect-timeout 10 --max-time 30 "${args[@]}" "$url" -o "$output" && verify_page "$output"; then
+                ok=1
+                break
+              fi
+              if [[ "$attempt" -lt 5 ]]; then sleep 5; fi
+            done
+            [[ "$ok" -eq 1 ]] || { echo "Approved-only visual library did not converge for $mode." >&2; exit 1; }
+          done
+
+      - name: Record verified release evidence
+        if: always()
+        shell: bash
+        env:
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
+          CACHE_OUTCOME: ${{ steps.cache.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          {
+            echo '## Approved THC Visual Library'
+            echo "- Publication: $PUBLISH_OUTCOME"
+            echo "- Cache step: $CACHE_OUTCOME (optional; no write means no purge)"
+            echo "- Mandatory origin and visitor verification: $VERIFY_OUTCOME"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload rollback and public evidence
         if: always()
@@ -141,6 +182,7 @@ jobs:
           path: |
             /tmp/dtf-approved-visual-library-v2
             ${{ runner.temp }}/approved-visual-library.json
-            ${{ runner.temp }}/approved-visual-library-public.html
+            ${{ runner.temp }}/approved-visual-library-origin.html
+            ${{ runner.temp }}/approved-visual-library-visitor.html
           if-no-files-found: warn
           retention-days: 30

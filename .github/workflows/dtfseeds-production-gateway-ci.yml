@@ -6,11 +6,23 @@ on:
     paths:
       - site/deployment/release-lanes.json
       - scripts/plan-dtfseeds-release.mjs
+      - scripts/authorize-dtfseeds-release.mjs
+      - scripts/test-release-admission.mjs
+      - scripts/test-public-suite-release-coordination.mjs
+      - scripts/verify-public-suite-release-source.sh
+      - .github/workflows/deploy-public-suite-wordpress-v2.yml
+      - .github/workflows/deploy-sitewide-header-static-surfaces.yml
+      - .github/workflows/dispatch-public-suite-on-source-change.yml
       - scripts/run-workflow-and-wait.sh
+      - scripts/test-workflow-observation.sh
       - scripts/build-release-observability.mjs
       - scripts/test-release-observability.mjs
       - configuration/release-observability-contract.json
       - .github/workflows/dtfseeds-production-gateway.yml
+      - .github/workflows/publish-atlas-runtime.yml
+      - scripts/stage-atlas-gateway-candidate.sh
+      - scripts/atlas-gateway-admit.py
+      - scripts/test-atlas-gateway.py
       - .github/workflows/dtfseeds-production-gateway-ci.yml
   workflow_dispatch:
 
@@ -35,10 +47,13 @@ jobs:
         run: |
           set -euo pipefail
           node --check scripts/plan-dtfseeds-release.mjs
+          node --test scripts/test-release-admission.mjs scripts/test-public-suite-release-coordination.mjs
           node --check scripts/build-release-observability.mjs
           node scripts/test-release-observability.mjs
           node -e "JSON.parse(require('fs').readFileSync('configuration/release-observability-contract.json','utf8'))"
           bash -n scripts/run-workflow-and-wait.sh
+          bash -n scripts/stage-atlas-gateway-candidate.sh
+          python3 scripts/test-atlas-gateway.py
           node -e "JSON.parse(require('fs').readFileSync('site/deployment/release-lanes.json','utf8'))"
           grep -Fq 'concurrency:' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'cancel-in-progress: false' .github/workflows/dtfseeds-production-gateway.yml
@@ -48,6 +63,23 @@ jobs:
           grep -Fq 'Build release observability ledger' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'actions/attest@v4' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'attestations: write' .github/workflows/dtfseeds-production-gateway.yml
+
+      - name: Verify observer-only changes cannot replay production
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const gateway = readFileSync('.github/workflows/dtfseeds-production-gateway.yml', 'utf8');
+          const ignored = gateway.match(/paths-ignore:\n((?:[ ]+-[^\n]+\n)+)/)?.[1];
+          assert.ok(ignored, 'automatic production exclusions are missing');
+          for (const path of ['.github/workflows/dtfseeds-production-gateway.yml', '.github/workflows/dtfseeds-production-gateway-ci.yml', 'scripts/run-workflow-and-wait.sh', 'scripts/test-workflow-observation.sh']) {
+            assert.ok(ignored.includes("'" + path + "'"), 'observer-only change would replay production: ' + path);
+          }
+          assert.ok(gateway.includes('workflow_dispatch:'));
+          NODE
+
+      - name: Exercise child-run observation without replaying writes
+        run: bash scripts/test-workflow-observation.sh
 
       - name: Verify pinned workflow dispatch tracking
         shell: bash
@@ -80,24 +112,56 @@ jobs:
           const fs=require('fs');
           const plan=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
           if(!plan.deploy || !plan.forceFull) throw new Error('full release was not forced');
-          for(const lane of ['publicSuite','wordpress','education']) {
+          for(const lane of ['publicSuite','wordpress','education','harvestOutdoor']) {
             if(plan.lanes[lane] !== true) throw new Error(`full release omitted ${lane}`);
           }
           NODE
 
-      - name: Verify each explicit lane remains independently dispatchable
+      - name: Verify manual lanes cannot publish unrelated changes
         shell: bash
         run: |
           set -euo pipefail
-          for lane in publicSuite wordpress education; do
-            node scripts/plan-dtfseeds-release.mjs --mode="$lane" --head=HEAD > "$RUNNER_TEMP/$lane.json"
-            node - <<'NODE' "$RUNNER_TEMP/$lane.json" "$lane"
+          git config user.name 'DTF Gateway CI'
+          git config user.email 'gateway-ci@localhost'
+          base="$(git rev-parse HEAD)"
+          trap 'git reset --hard "$base" >/dev/null' EXIT
+          # The candidate changes both gateway architecture and WordPress-owned content.
+          printf '# gateway isolation test\n' >> .github/workflows/dtfseeds-production-gateway.yml
+          mkdir -p site/wordpress
+          printf 'gateway isolation fixture\n' > site/wordpress/__gateway-isolation-test.txt
+          git add .github/workflows/dtfseeds-production-gateway.yml site/wordpress/__gateway-isolation-test.txt
+          git commit -m 'test manual gateway lane isolation' >/dev/null
+          for lane in publicSuite wordpress education harvestOutdoor; do
+            output="$(mktemp)"
+            GITHUB_OUTPUT="$output" node scripts/plan-dtfseeds-release.mjs --mode="$lane" --base="$base" --head=HEAD > "$RUNNER_TEMP/$lane.json"
+            node - <<'NODE' "$RUNNER_TEMP/$lane.json" "$lane" "$output"
           const fs=require('fs');
           const plan=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
           const lane=process.argv[3];
-          if(plan.lanes[lane] !== true) throw new Error(`explicit lane ${lane} was not selected`);
+          const enabled=Object.keys(plan.lanes).filter(key=>plan.lanes[key]);
+          if(!plan.deploy || plan.forceFull || enabled.length !== 1 || enabled[0] !== lane)
+            throw new Error(`explicit ${lane} selected ${enabled.join(', ')} (forceFull=${plan.forceFull})`);
+          const output=Object.fromEntries(fs.readFileSync(process.argv[4],'utf8').trim().split('\n').map(line=>line.split('=')));
+          const stepKeys={publicSuite:'public_suite',wordpress:'wordpress',education:'education',harvestOutdoor:'harvest_outdoor'};
+          for(const [name,key] of Object.entries(stepKeys)) {
+            if(output[key] !== String(name === lane)) throw new Error(`workflow output ${key} did not honor manual lane ${lane}`);
+          }
           NODE
+            rm "$output"
           done
+          # Unknown modes must fail without publishing Actions outputs or a plan artifact.
+          invalid_output="$(mktemp)"
+          invalid_plan="$(mktemp)"
+          rm "$invalid_plan"
+          set +e
+          GITHUB_OUTPUT="$invalid_output" node scripts/plan-dtfseeds-release.mjs --mode=atlasRuntime --base="$base" --head=HEAD --plan-file="$invalid_plan"
+          status=$?
+          set -e
+          if [[ "$status" != 2 || -s "$invalid_output" || -e "$invalid_plan" ]]; then
+            echo 'Invalid release mode did not fail closed' >&2
+            exit 1
+          fi
+          rm "$invalid_output"
 
       - name: Verify Learn infographic changes select WordPress and Education only
         shell: bash

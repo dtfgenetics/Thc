@@ -19,20 +19,22 @@
   "coreScience": [
     "Drying removes water by moving moisture from internal tissues toward surfaces and then transferring vapor into surrounding air. Heat supplies energy for evaporation; airflow and vapor-pressure conditions carry moisture away.",
     "Early drying can include free surface water and rapid mass loss, while later drying increasingly depends on internal diffusion, tissue structure, cuticle, flower density, stems, and equilibrium with air.",
-    "Room temperature and RH are inputs, not a complete process description. Product temperature, airflow, load geometry, recirculation, dehumidification, and moisture generation determine the local driving force."
+    "Room temperature and RH are inputs, not a complete process description. Product temperature, airflow, load geometry, recirculation, dehumidification, and moisture generation determine the local driving force.",
+    "Heat and mass transfer are coupled but describe different quantities. Evaporation consumes energy, so surface temperature can differ from surrounding air temperature. Differences in vapor concentration or partial pressure contribute to vapor transfer, while internal moisture transport introduces resistance that is not described by a room measurement alone. A specimen can exhibit changing rates while external conditions appear stable. These relationships are general physical principles, not predictions of the behavior of a particular botanical specimen. An observed mass curve combines multiple processes, and distinguishing those processes requires evidence beyond a single environmental reading. The interpretation of measurements also depends on sensor placement and the spatial scale represented by each observation."
   ],
   "cultivationRelevance": [
-    "Measure product and air conditions, mass change, load geometry, and spatial distribution. Avoid copying a temperature/RH recipe without validating product response and safety."
+    "Measure product and air conditions, mass change, load geometry, and spatial distribution. Avoid copying a temperature/RH recipe without validating product response and safety.",
+    "Separate measured quantities from values inferred through a model. A room sensor characterizes its location, whereas a balance measures the mass of a defined sample. Neither directly measures the distribution of water inside heterogeneous material. When comparing studies, examine the reporting basis, sample geometry and measurement methods. A theoretical transfer mechanism explains why observations may differ but does not establish a universal process specification."
   ],
   "measureAndRecord": [
     "Before evaluating drying as heat and mass transfer, record the starting context and identifiers, including Wet mass, air/product/surface temperature, RH/dew point. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
     "During the process, track airflow, rack/location, load density, along with time, location, material state, and any intervention or environmental change that could alter the response. Preserve raw observations instead of recording only a final pass/fail judgment.",
-    "At the decision point, document mass versus time, energy/dehumidification state, final moisture/aW and chemistry.. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
+    "At the decision point, document mass versus time, energy/dehumidification state, final moisture/aW and chemistry. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
   ],
   "misconceptions": [
-    "Drying is simply waiting for water to evaporate. This oversimplifies the system because the observed outcome also depends on material condition, spatial variation, process history, and the measurement method used.",
-    "Room RH alone determines drying rate. A visible or single-number result does not establish the mechanism by itself; compare representative samples, process conditions, and the relevant quality endpoint before drawing that conclusion.",
-    "A constant room setpoint produces a constant product drying rate. The claim cannot be generalized across cultivars, loads, rooms, packages, or laboratories without controlled comparison and documented uncertainty."
+    "Drying is simply waiting for water to evaporate: Evaporation requires energy and transfer of moisture to a surface, followed by vapor transport into the surroundings. Elapsed time alone does not describe those mechanisms.",
+    "Room RH alone determines drying rate: Relative humidity is one environmental quantity. Temperature, local transport and internal material properties also affect the observed exchange of moisture.",
+    "A constant room setpoint produces a constant product drying rate: As material changes, its surface condition and internal transport resistance can change even if the external setpoint remains constant."
   ],
   "evidenceLimits": [
     "Transfer coefficients and diffusion behavior are material- and system-specific. Numerical targets and response magnitudes should therefore be treated as system-specific unless the cited evidence directly matches the cultivar or material form, process geometry, measurement method, environmental conditions, and product objective being evaluated.",

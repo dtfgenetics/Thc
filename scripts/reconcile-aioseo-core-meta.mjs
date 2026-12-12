@@ -35,7 +35,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function request(path, options = {}) {
   let lastError;
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
+  const method = String(options.method || 'GET').toUpperCase();
+  const maxAttempts = method === 'GET' ? 5 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
       const response = await fetch(`${siteUrl}${path}`, {
         ...options,
@@ -46,24 +48,39 @@ async function request(path, options = {}) {
       const text = await response.text();
       let body = null;
       try { body = text ? JSON.parse(text) : null; } catch { body = text; }
-      if ((response.status >= 500 || response.status === 429) && attempt < 5) {
+      if ((response.status >= 500 || response.status === 429) && attempt < maxAttempts) {
         await sleep(attempt * 2000);
         continue;
       }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 600) : JSON.stringify(body).slice(0, 600)}`);
+      if (!response.ok) {
+        const error = new Error(`${method} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 600) : JSON.stringify(body).slice(0, 600)}`);
+        error.status = response.status;
+        throw error;
+      }
       return body;
     } catch (error) {
       lastError = error;
-      if (attempt < 5) await sleep(attempt * 2000);
+      if (method !== 'GET' || (error.status && error.status < 500 && error.status !== 429)) throw error;
+      if (attempt < maxAttempts) await sleep(attempt * 2000);
     }
   }
   throw lastError || new Error(`Request failed: ${path}`);
 }
 
-async function getPage(slug) {
-  const rows = await request(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&context=edit&per_page=10`);
-  if (!Array.isArray(rows) || rows.length !== 1) throw new Error(`Expected exactly one page for slug ${slug}; saw ${Array.isArray(rows) ? rows.length : 'invalid response'}`);
-  return rows[0];
+async function getPage(intended) {
+  const rows = await request(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(intended.slug)}&context=edit&per_page=100`);
+  if (!Array.isArray(rows)) throw new Error('Invalid WordPress page lookup response');
+  const expected = new URL(intended.route, siteUrl);
+  const matches = rows.filter(page => {
+    if (!page?.link || page.status !== 'publish') return false;
+    try {
+      const link = new URL(page.link);
+      const normalize = path => path.replace(/\/+$/, '') || '/';
+      return link.origin === expected.origin && normalize(link.pathname) === normalize(expected.pathname);
+    } catch { return false; }
+  });
+  if (matches.length !== 1) throw new Error(`Expected exactly one published page at ${intended.route}; saw ${matches.length}`);
+  return matches[0];
 }
 
 async function getAioseo(postId) {
@@ -98,13 +115,14 @@ const preserveKeys = [
 
 const reports = [];
 for (const intended of manifest.pages) {
-  const page = await getPage(intended.slug);
+  const page = await getPage(intended);
   const postId = Number(page.id || 0);
   const before = await getAioseo(postId);
   await writeFile(join(backupDir, `${intended.slug}-before.json`), `${JSON.stringify(before, null, 2)}\n`);
 
   let after = before;
   let rollbackAttempted = false;
+  let writePerformed = false;
   let publicVerification = { verified: false };
 
   if (apply) {
@@ -118,8 +136,12 @@ for (const intended of manifest.pages) {
       twitter_title: intended.title,
       twitter_description: intended.description
     };
-    await request('/wp-json/aioseo/v1/post', { method: 'POST', body: JSON.stringify(payload) });
-    after = await getAioseo(postId);
+    const metadataKeys = ['title','description','og_title','og_description','twitter_title','twitter_description'];
+    if (metadataKeys.some(key => before[key] !== payload[key])) {
+      await request('/wp-json/aioseo/v1/post', { method: 'POST', body: JSON.stringify(payload) });
+      writePerformed = true;
+      after = await getAioseo(postId);
+    }
 
     const changedUnexpected = preserveKeys.filter((key) => JSON.stringify(before?.[key] ?? null) !== JSON.stringify(after?.[key] ?? null));
     const metadataOk = after.title === intended.title &&
@@ -168,7 +190,8 @@ for (const intended of manifest.pages) {
     before: { title: before.title ?? null, description: before.description ?? null, og_title: before.og_title ?? null, og_description: before.og_description ?? null, twitter_title: before.twitter_title ?? null, twitter_description: before.twitter_description ?? null },
     after: { title: after.title ?? null, description: after.description ?? null, og_title: after.og_title ?? null, og_description: after.og_description ?? null, twitter_title: after.twitter_title ?? null, twitter_description: after.twitter_description ?? null },
     publicVerification,
-    rollbackAttempted
+    rollbackAttempted,
+    writePerformed
   });
 }
 

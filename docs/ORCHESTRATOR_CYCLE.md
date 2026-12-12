@@ -42,6 +42,22 @@ The total cycle budget defaults to 60 minutes (3–180 allowed). Command executi
 
 ## Continue the same job
 
+### Interrupted setup before any coding worker
+
+An expired `LEASED` setup can be previewed with the same issue and `--resume`, then executed with `--execute`. A reconciled `READY` job retaining its assigned branch also enters this recovery path. The dispatcher renews that same job through the existing scheduler, retry budget, lease factory and state transitions; it never creates a replacement branch or clears unique work.
+
+Recovery requires the original accepted assignment to match the job, an unambiguous expired owner (or reconciled absence of a lease), no executor/candidate/verification history, no blocking lifecycle labels, available resource/dependency/capacity ownership, and a remaining retry budget. The issue is re-read immediately before the write and the renewed lease is read back. Changed ownership stops execution for reconciliation. Open control job markers are inspected even if their claim labels are missing.
+
+For a provisioned branch the complete remote branch listing must show its exact recorded immutable base SHA. For an unprovisioned external branch, `branchProvisioned:false`, a null base, and successful proof that the assigned remote branch is absent are required; normal contract provisioning chooses and records the base afterward. An unexpected existing external branch is never adopted or assigned a guessed base. Any assigned-branch PR, or another PR explicitly referencing the control issue by full URL or `owner/repo#number`, blocks recovery in every PR state. Unreferenced work on unrelated branches cannot be inferred from those references and still needs portfolio review.
+
+Private setup evidence is saved under `<work-root>/.orchestrator-setup/` with assignment digest, repository/issue/branch/base, checkpoint phase and a generic failure reason, without credentials or raw process logs. A missing checkout may be cloned on the recorded branch. An existing no-checkout clone may finish non-forced materialization only when matching runner-created evidence proves a completed clone checkpoint, its HEAD is the recorded base, its index is empty, and its root contains only `.git`. Existing local executor/publication evidence blocks this path. Partially materialized source, dirty or untracked human work, unrelated origins/branches and unknown evidence are preserved for supervised inspection.
+
+After independently inspecting a separate clean isolated checkout of the same assigned branch/base, an operator may select it with `--resume --setup-checkout=<absolute-path>`. This does not clean, reset, delete, overwrite or repurpose the original incomplete checkout. The selected path must be its exact Git root and differ from the control checkout. It is still subject to the same remote, assignment and owner proofs.
+
+Injected cycle `onPhase(stage)` callbacks emit only `planning`, `preflight`, `dispatch`, `provision`, `clone`, `checkout`, `executor` and `publication`. The executor phase means an adapter invocation is about to start, not proof a coding child launched. Public execution receipts must retain unknown execution on failures unless independently established.
+
+Regression coverage: `node --test scripts/orchestrator-setup-recovery.test.mjs scripts/run-orchestrator-cycle.test.mjs`.
+
 ```bash
 node scripts/run-orchestrator-cycle.mjs --issue 123 --resume --execute
 ```

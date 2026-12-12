@@ -32,6 +32,7 @@ OVERLAY_PREFIX = "dtf-content-overlay/"
 ATLAS_TARGETS = ("atlas", "assets/images/atlas")
 ATLAS_PREFIXES = ("atlas/", "assets/images/atlas/")
 SHARED_EXACT_FILES = (
+    "assets/education/infographics/chlorosis-pattern-check.svg",
     "assets/.htaccess",
     "assets/project-os-release-fingerprint.json",
     "assets/thc-measurement-journal-v1.js",
@@ -48,6 +49,20 @@ SHARED_EXACT_FILES = (
     "assets/thc-fertigation-audit-v1.mjs",
     "assets/thc-history-core-v1.mjs",
     "assets/thc-light-lab-math-v1.mjs",
+    "assets/thc-light-lab-browser-calibration-v1.mjs",
+    "assets/thc-light-lab-calibration-session-v1.mjs",
+    "assets/thc-light-lab-calibration-ui-v1.mjs",
+    "assets/thc-light-lab-external-meter-ui-v1.mjs",
+    "assets/thc-light-lab-external-meter-v1.mjs",
+    "assets/thc-light-lab-navigation-v1.mjs",
+    "assets/thc-light-lab-optical-v1.mjs",
+    "assets/thc-light-lab-shell-v1.css",
+    "assets/thc-light-lab-guided-map-v1.mjs",
+    "assets/thc-light-lab-guided-map-ui-v1.mjs",
+    "assets/thc-light-lab-history-db-v1.mjs",
+    "assets/thc-light-lab-reading-v1.mjs",
+    "assets/thc-native-light-import-v1.mjs",
+    "assets/thc-light-lab-native-ambient-v1.js",
     "assets/thc-live-data-core-v1.mjs",
     "assets/thc-live-tool-adapter-v1.mjs",
     "assets/thc-image-measurement-v1.mjs",

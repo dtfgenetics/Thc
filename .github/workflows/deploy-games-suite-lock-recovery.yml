@@ -81,7 +81,8 @@ jobs:
           php -l "$RUNNER_TEMP/dtf-suite-v2-hardened.php"
 
   deploy-current-games-suite:
-    if: github.event_name != 'pull_request'
+    # Main pushes validate only; this legacy recovery path requires deliberate dispatch.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: validate-hardened-publisher
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -92,10 +93,10 @@ jobs:
       WP_API_USERNAME: ${{ secrets.WP_API_USERNAME }}
       WP_API_PASSWORD: ${{ secrets.WP_API_PASSWORD }}
     steps:
-      - name: Checkout current main
+      - name: Checkout exact recovery revision
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-node@v4
@@ -105,6 +106,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Verify exact recovery source before build
+        run: bash scripts/verify-public-suite-release-source.sh
 
       - name: Assemble resource-aware hardened publisher
         shell: bash
@@ -141,9 +145,12 @@ jobs:
           set -euo pipefail
           rm -rf "$RUNNER_TEMP/suite-download"
           mkdir -p "$RUNNER_TEMP/suite-download"
+          artifact_sha="$(gh run view "${{ steps.build.outputs.run_id }}" --json headSha --jq '.headSha')"
+          [[ "$artifact_sha" == "$GITHUB_SHA" ]] || { echo 'Recovery build came from a different revision.' >&2; exit 1; }
           gh run download "${{ steps.build.outputs.run_id }}" --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/suite-download"
           build_json="$(find "$RUNNER_TEMP/suite-download" -type f -name dtf-build.json -print -quit)"
           [[ -n "$build_json" ]] || { echo 'Validated artifact does not contain dtf-build.json.' >&2; exit 1; }
+          node -e 'if (JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).master !== process.env.GITHUB_SHA) process.exit(1)' "$build_json"
           suite_root="$(dirname "$build_json")"
           test -s "$suite_root/games/index.html"
           test -s "$suite_root/games/high-land/index.html"
@@ -187,6 +194,9 @@ jobs:
               assert 'games/seed-man-platformer' not in manifest['targets']
           PY
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Recheck exact recovery source before any WordPress mutation
+        run: bash scripts/verify-public-suite-release-source.sh
 
       - name: Recover stale transactions and temporary bridges
         shell: bash

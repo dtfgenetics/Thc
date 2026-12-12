@@ -63,6 +63,21 @@ checkpoint_tag = resource['checkpointTag']
 marker = resource['verifyMarker']
 slug = resource_id.replace('-', '_')
 
+# The base publisher inspects three full-suite hubs before any mutation. A
+# resource archive deliberately contains only its one registered directory.
+# Remove that inherited bootstrap explicitly; the fixed resource manifest and
+# route verification below remain mandatory.
+replace_regex_once(
+    r"const packagedHubVerifier = \(\(\) => \{\n.*?\n\}\)\(\);\nconst packagedHubSources = packagedHubVerifier\.readPackagedHubSources\(archive\);\n\n",
+    '',
+    'suite-only packaged hub bootstrap',
+)
+replace_once(
+    "import { execFileSync as hubExecFileSync } from 'node:child_process';\n",
+    '',
+    'suite-only packaged hub reader import',
+)
+
 # Narrow every filesystem authority list to the one resource directory.
 replace_regex_once(
     r"    \$targets = \[.*?\n    \];",
@@ -144,7 +159,7 @@ replace_regex_once(
     "async function verifyLive() {\n  const tag = process.env.GITHUB_RUN_ID || Date.now().toString();\n  for (const [path, marker] of liveChecks) { await verifyRoute(path, marker, tag); console.log(`Verified ${path}`); }\n}\n\nasync function recoverFailure",
     'resource-only verifyLive function',
 )
-replace_once('verifiedRoutes: liveChecks.length + 3', 'verifiedRoutes: liveChecks.length', 'verified-route count')
+replace_once('verifiedRoutes: liveChecks.length + Object.keys(packagedHubSources).length + 2', 'verifiedRoutes: liveChecks.length', 'verified-route count')
 
 # Resource-specific temporary snippets prevent stale cleanup from targeting
 # another deployment family.
@@ -161,6 +176,9 @@ text = text.replace('DTFSeeds suite deployment', f'DTFSeeds {resource_id} resour
 # suite implementation in comments/logs, but must not retain broad route lists,
 # the global lock, or suite-only manifest contracts.
 for forbidden in [
+    "packagedHubVerifier",
+    "packagedHubSources",
+    "HUB_ZIP_READER",
     "'games/high-land','games/high-iq'",
     "'growlens','thc-grow-doc'",
     "dtf_suite_deploy_lock",

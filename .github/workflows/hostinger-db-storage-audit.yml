@@ -1,0 +1,47 @@
+name: Hostinger database storage inventory
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/hostinger-db-storage-audit.yml
+      - docs/operations/hostinger-db-audit-recipient.pem
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-one-time-database-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    if: github.repository == 'dtfgenetics/Thc' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: production
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run read-only table inventory and encrypt the result
+        shell: bash
+        env:
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          HOSTINGER_SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          HOSTINGER_SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          HOSTINGER_PUBLIC_ROOT: ${{ secrets.HOSTINGER_PUBLIC_ROOT }}
+        run: |
+          bash scripts/deploy/hostinger-db-storage-audit.sh \
+            docs/operations/wordpress-database-storage-inventory.sql \
+            docs/operations/hostinger-db-audit-recipient.pem \
+            "$RUNNER_TEMP/hostinger-db-inventory.cms"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hostinger-db-inventory-encrypted
+          path: ${{ runner.temp }}/hostinger-db-inventory.cms
+          retention-days: 1
+          if-no-files-found: error

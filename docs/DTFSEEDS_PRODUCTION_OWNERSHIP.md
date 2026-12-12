@@ -15,7 +15,7 @@ This document defines the single-writer rule for public DTFSeeds routes. A route
 | `/learn/academy/` | Legacy compatibility route only | Retained temporarily through the Dtf420 migration overlay for inbound compatibility. It is not a current authoring surface, is not linked as the canonical course entry point, and must not have an active WordPress publisher. Canonical replacements are `/courses/` and `/learn/learning-hub/`. |
 | `/community/` | Canonical WordPress publisher | Editorial/community root. |
 | `/shop/` | Canonical WordPress commerce-presentation publisher | Storefront presentation only; transaction data remains protected. |
-| `/gallery/` | Canonical WordPress publisher | Editorial/media presentation. |
+| `/gallery/` | Dedicated approved Gallery Visual V3 publisher (`scripts/finalize-wordpress-gallery-visual-v3.mjs`) | The ownership-preserving WordPress wrapper delegates Gallery; generic reconciliation preserves its content. Manual Gallery verification is read-only and uses the same approved-visual markers. The older static editorial layout is not a production writer. |
 | `/about/` | Canonical WordPress publisher | Editorial root. |
 | `/contact/` | Canonical WordPress publisher | Editorial root. |
 | `/journal/` | Canonical WordPress publisher | Dated release/change record that links to durable genetics, education, diagnostic, game, and community sources. |

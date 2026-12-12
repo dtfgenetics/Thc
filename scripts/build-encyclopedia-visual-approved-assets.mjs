@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import { inspectApprovedVisual } from './lib/encyclopedia-approved-visuals.mjs';
+import { exactReviewHash } from './lib/encyclopedia-visual-review-binding.mjs';
 
 const root=process.cwd();
 const promotionPath=path.join(root,'data','encyclopedia-visual-promotion-manifest.json');
@@ -37,17 +38,12 @@ for(const item of promotion.items||[]){
     errors.push(`${item.lessonId}: invalid target path`);
     continue;
   }
-  const abs=path.join(root,rel);
-  if(!fs.existsSync(abs)){
-    errors.push(`${item.lessonId}: eligible target raster missing`);
+  const actual=inspectApprovedVisual(root,{...item,repositoryPath:rel});
+  if(!actual.exists||!actual.pngSignatureValid||!exactReviewHash(review,actual.digest)){
+    errors.push(taskId+': approved raster missing, invalid, or different from reviewed SHA-256');
     continue;
   }
-  const buf=fs.readFileSync(abs);
-  if(buf.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'){
-    errors.push(`${item.lessonId}: target is not PNG`);
-    continue;
-  }
-  const sha256=crypto.createHash('sha256').update(buf).digest('hex');
+  const sha256=actual.digest;
   rows.push({
     lessonId:item.lessonId,
     approvedAssetId:`ENC-ASSET-${item.lessonId}-${item.visualOrdinal}-${item.visualRole}-${sha256.slice(0,12)}`,
@@ -56,7 +52,8 @@ for(const item of promotion.items||[]){
     visualOrdinal:item.visualOrdinal,
     repositoryPath:rel,
     sha256,
-    bytes:buf.length,
+    bytes:actual.byteCount,
+    reviewedSha256:review.reviewedSha256,
     assetQaStatus:'approved',
     reviewDecision:item.independentVisualReview?.decision||null,
     reviewerId:item.independentVisualReview?.reviewerId||null,

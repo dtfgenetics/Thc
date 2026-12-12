@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { projectVisualReviews } from './lib/encyclopedia-visual-review-projection.mjs';
 
 const root=process.cwd();
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -21,7 +22,7 @@ const byId=rows=>new Map(arr(rows).map(row=>[row.id||row.lessonId,row]));
 const evidenceById=byId(evidence.lessons);
 const rationaleById=byId(rationales.lessons);
 const visualById=byId(visuals.items);
-const visualReviewById=byId(visualReviewLedger.lessons);
+const visualReviewById=projectVisualReviews(visualReviewLedger,new Set(registryState.entries.map(entry=>entry.id)));
 
 const rows=arr(readiness.lessons).map(row=>{
   const e=evidenceById.get(row.id)||{};
@@ -70,13 +71,14 @@ const rows=arr(readiness.lessons).map(row=>{
         accessibilityReview:v.accessibilityReview||null,
         assetQaStatus:v.assetQaStatus||null,
         requestedDecision:visualCandidates.length?'science_accessibility_rights_and_asset_qa':'produce_asset_then_review',
-        reviewerDecision:vr.decision??null,
-        reviewerId:vr.decision?vr.reviewerId??null:null,
-        reviewerName:vr.decision?vr.reviewerName??null:null,
-        reviewedAt:vr.decision?vr.reviewedAt??null:null,
-        reviewNotes:vr.decision?vr.reviewNotes??null:null,
-        reviewChecks:vr.decision?vr.checks??null:null,
-        reviewSourcePacket:vr.decision?vr.sourcePacket??null:null
+        reviewerDecision:null,
+        reviewerId:null,
+        reviewerName:null,
+        reviewedAt:null,
+        reviewNotes:null,
+        reviewChecks:null,
+        reviewSourcePacket:null,
+        visualReviews:vr
       },
       publication:{
         currentlyAuthorized:Boolean(row.publication?.authorized),
@@ -144,8 +146,8 @@ const summary={
   visualProductionNeeded:rows.filter(x=>x.reviewTasks.teachingVisual.candidateCount===0).length,
   publicationCurrentlyAuthorized:rows.filter(x=>x.reviewTasks.publication.currentlyAuthorized).length,
   generatedReviewerDecisions:0,
-  importedVisualReviewerDecisions:rows.filter(x=>Boolean(x.reviewTasks.teachingVisual.reviewerDecision)).length,
-  importedVisualApprovals:rows.filter(x=>x.reviewTasks.teachingVisual.reviewerDecision==='approved').length,
+  importedVisualReviewerDecisions:rows.reduce((sum,x)=>sum+Object.keys(x.reviewTasks.teachingVisual.visualReviews).length,0),
+  importedVisualApprovals:rows.reduce((sum,x)=>sum+Object.values(x.reviewTasks.teachingVisual.visualReviews).filter(v=>v.decision==='approved').length,0),
   reviewBatchSize,
   reviewBatchCount:reviewBatches.length
 };

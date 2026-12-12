@@ -140,6 +140,90 @@ validate_stage() {
   grep -Fq '24 playable browser games' "$stage/games/index.html" || die "game hub validation marker is missing"
 }
 
+package_release() (
+  [[ "$#" -eq 4 ]] || die "package requires RELEASE_DIR SOURCE_SHA SCOPE OUTPUT_ARCHIVE"
+  local release="$1" source_sha="$2" scope="$3" archive="$4"
+  [[ -d "$release" ]] || die "release directory is missing: $release"
+  [[ "$source_sha" =~ ^[a-f0-9]{40}$ ]] || die "source SHA must be a 40-character lowercase Git SHA"
+  require_scope "$scope"
+  scope_items "$scope"
+
+  local stage item name
+  stage="$(mktemp -d)"
+  trap 'rm -rf -- "$stage"' EXIT
+  for item in "${ITEMS[@]}"; do
+    if [[ -e "$release/$item" || -L "$release/$item" ]]; then
+      cp -a -- "$release/$item" "$stage/$item"
+    fi
+  done
+  printf '%s\n' "$source_sha" > "$stage/.dtf-source-sha"
+  validate_stage "$stage" "$source_sha"
+
+  local -a excludes=()
+  if [[ "$scope" == "public-suite" ]]; then
+    # Exact, reviewed names from the WordPress visual quarantine policy.
+    # Omit only the public mirror; do not touch source masters or other paths.
+    local -a quarantined=(
+      Beneficial_Insects_and_Biological_Controls.png
+      Cannabis_Nutrition_Science_Behind_Healthy_Growth.png
+      Cannabis_Plant_Anatomy_Infographic.png
+      Cannabis_Plant_Life_Cycle_Seed_to_Harvest_Infographic.png
+      Cannabis_Sex_Expression_and_Chromosome_Combinations.png
+      Cloning_Guide_with_Environment_Targets.png
+      Diagnosing_Deficiency_vs_Toxicity_Infographic.png
+      THC-ENC-086_Air_VPD_Versus_Leaf_VPD.jpg
+    )
+    for name in "${quarantined[@]}"; do
+      excludes+=("--exclude=./assets/education/infographics/$name")
+    done
+  fi
+
+  tar --anchored --no-wildcards "${excludes[@]}" -C "$stage" -czf "$archive" .
+)
+
+inventory_backups() (
+  [[ "$#" -eq 1 ]] || die "inventory requires PUBLIC_ROOT"
+  local public_root="${1%/}"
+  require_public_root "$public_root"
+  local backup_root="$(dirname "$public_root")/.dtf-backups"
+  [[ ! -L "$backup_root" ]] || die "refusing to inventory a symlinked backup root"
+
+  local current='' scope path id state size rest total=0
+  if [[ -f "$public_root/.dtf-last-backup" && ! -L "$public_root/.dtf-last-backup" ]]; then
+    IFS= read -r current < "$public_root/.dtf-last-backup" || true
+  fi
+  printf 'backup_id\tscope\tallocated_kib\tstate\n'
+  if [[ -d "$backup_root" ]]; then
+    shopt -s nullglob
+    for path in "$backup_root"/*; do
+      [[ -d "$path" && ! -L "$path" ]] || continue
+      id="${path##*/}"
+      [[ "$id" =~ ^[A-Za-z0-9._-]+$ ]] || continue
+      scope=unknown
+      if [[ -f "$path/scope" && ! -L "$path/scope" ]]; then
+        IFS= read -r scope < "$path/scope" || true
+        case "$scope" in games|public-suite) ;; *) scope=unknown ;; esac
+      fi
+      if [[ "$id" == "$current" ]]; then
+        state=current-rollback
+      elif [[ -f "$path/rolled-back-at" && ! -L "$path/rolled-back-at" ]]; then
+        state=rolled-back
+      elif [[ "$scope" == unknown ]]; then
+        state=unclassified
+      else
+        state=recorded
+      fi
+      local usage
+      usage="$(du -sk -- "$path")"
+      IFS=$'\t' read -r size rest <<< "$usage"
+      [[ "$size" =~ ^[0-9]+$ ]] || die "invalid size for backup: $id"
+      total=$(( total + size ))
+      printf '%s\t%s\t%s\t%s\n' "$id" "$scope" "$size" "$state"
+    done
+  fi
+  printf 'total_allocated_kib=%s\n' "$total"
+)
+
 activate() {
   [[ "$#" -eq 4 ]] || die "activate requires PUBLIC_ROOT SOURCE_SHA SCOPE INCOMING_ARCHIVE"
   local public_root="${1%/}"
@@ -163,10 +247,16 @@ activate() {
   backup="$backup_root/$backup_id"
   manifest="$backup/manifest.tsv"
 
-  rm -rf "$stage"
-  mkdir -p "$stage" "$backup"
-  tar -xzf "$incoming" -C "$stage"
-  validate_stage "$stage" "$source_sha"
+  # Validate before creating a backup. A rejected or truncated archive must
+  # not leave a full extracted staging tree on the hosting filesystem.
+  (
+    trap 'rm -rf -- "$stage"' EXIT
+    mkdir -- "$stage"
+    tar -xzf "$incoming" -C "$stage"
+    validate_stage "$stage" "$source_sha"
+    trap - EXIT
+  )
+  mkdir -p "$backup"
   backup_metadata "$public_root" "$backup"
   printf '%s\n' "$scope" > "$backup/scope"
   printf '%s\n' "$source_sha" > "$backup/source-sha"
@@ -240,6 +330,27 @@ rollback() {
   [[ -s "$backup/scope" ]] || die "backup scope marker is missing"
   [[ "$(cat "$backup/scope")" == "$scope" ]] || die "rollback scope does not match backup scope"
 
+  # Rollback consumes saved route trees. Reject replay or an older snapshot
+  # before moving any live path, and check the entire manifest first.
+  [[ ! -e "$backup/rolled-back-at" ]] || die "backup has already been rolled back"
+  [[ -f "$public_root/.dtf-last-backup" && ! -L "$public_root/.dtf-last-backup" ]] || die "current rollback marker is missing"
+  [[ "$(cat "$public_root/.dtf-last-backup")" == "$backup_id" ]] || die "backup is not the current rollback"
+  scope_items "$scope"
+  local item had_old extra allowed candidate
+  local -A seen=()
+  while IFS=$'\t' read -r item had_old extra; do
+    allowed=0
+    for candidate in "${ITEMS[@]}"; do
+      if [[ "$item" == "$candidate" ]]; then allowed=1; break; fi
+    done
+    [[ "$allowed" == 1 && "$had_old" =~ ^[01]$ && -z "$extra" ]] || die "invalid rollback manifest row"
+    [[ ! ${seen[$item]+present} ]] || die "duplicate rollback manifest item: $item"
+    seen[$item]=1
+    if [[ "$had_old" == 1 ]]; then
+      [[ -e "$backup/$item" || -L "$backup/$item" ]] || die "backup is missing previous item: $item"
+    fi
+  done < "$backup/manifest.tsv"
+
   failed="$backup/failed-release-$(date -u +%Y%m%dT%H%M%SZ)"
   restore_manifest "$public_root" "$backup" "$failed"
   restore_metadata "$public_root" "$backup"
@@ -250,10 +361,12 @@ rollback() {
 }
 
 main() {
-  [[ "$#" -ge 1 ]] || die "usage: $0 {activate|rollback} ..."
+  [[ "$#" -ge 1 ]] || die "usage: $0 {package|inventory|activate|rollback} ..."
   local action="$1"
   shift
   case "$action" in
+    package) package_release "$@" ;;
+    inventory) inventory_backups "$@" ;;
     activate) activate "$@" ;;
     rollback) rollback "$@" ;;
     *) die "unknown action: $action" ;;

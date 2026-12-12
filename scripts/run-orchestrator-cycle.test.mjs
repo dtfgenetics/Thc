@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import { parseCycleOptions, inspectCycleIssue, checkoutLocation, runCycle } from './run-orchestrator-cycle.mjs'
 import { selectDispatchClaims } from './orchestrator/dispatch-selection.mjs'
+import { setupAssignmentDigest } from './orchestrator/setup-recovery.mjs'
 
 const config = { controlRepository: 'dtfgenetics/Thc', labels: { ready: 'worker:ready' } }
 const claim = () => ({ issueNumber: 12, title: 'Fix a bounded bug', repository: 'dtfgenetics/Thc', project: 'platform', branch: 'work/platform/fix-i12', base: 'main', resourceSet: ['platform.repo-control'], allowedPaths: ['scripts/'], verificationProfile: 'repo-control', acceptanceCriteria: ['Regression fixed'], productionImpact: false, productionTargets: [] })
@@ -37,7 +38,7 @@ test('only accepted ready work or explicitly resumed durable work may run', () =
   assert.throws(() => inspectCycleIssue(issueWithJob(durable()), config), /--resume/)
   assert.equal(inspectCycleIssue(issueWithJob(durable()), config, true).disposition, 'attach-existing')
   const expired = durable(); expired.lease.expiresAt = '2000-01-01T00:00:00Z'
-  assert.throws(() => inspectCycleIssue(issueWithJob(expired), config, true), /expired/)
+  assert.throws(() => inspectCycleIssue(issueWithJob(expired), config, true), /expired|history|provenance/)
   for (const state of ['RETRY_WAIT', 'QUARANTINED', 'REPAIRING', 'RUNNING']) {
     assert.throws(() => inspectCycleIssue(issueWithJob({ ...durable(), state }), config, true), /not safely executable/)
   }
@@ -52,11 +53,12 @@ function fixture({ initialJob = null, present = false, dirty = false, badBranch 
   if (external) selectedClaim.repository = 'dtfgenetics/Tools'
   const issue = () => {
     const value = current ? issueWithJob(current) : readyIssue()
+    if (current?.state === 'READY') value.labels = [{ name: config.labels.ready }]
     if (issueChanged && ++reads > 1) value.body += '\nA new human requirement'
     return value
   }
   const deps = {
-    controlRoot: '/control', loadConfig: () => config, exists: () => cloned, mkdir: directory => created.push(directory),
+    controlRoot: '/control', loadConfig: () => config, exists: () => cloned, mkdir: directory => created.push(directory), writeSetupEvidence: () => {},
     run: async (file, args, commandOptions) => {
       calls.push({ file, args, options: commandOptions })
       const ok = value => ({ code: 0, stdout: typeof value === 'string' ? value : JSON.stringify(value), stderr: '' })
@@ -104,8 +106,84 @@ function fixture({ initialJob = null, present = false, dirty = false, badBranch 
       return { state: 'ready-for-verification', head: 'candidate-head', prNumber: 3, prUrl: 'https://github.com/dtfgenetics/Thc/pull/3', checks: [{ status: 'pass' }] }
     },
   }
-  return { options, deps, calls, executed, published, created }
+  return { options, deps, calls, executed, published, created, getJob: () => current, setJob: value => { current = value } }
 }
+
+function recoveryFixture({ partial = false, human = false, state = 'LEASED', external = false, assignmentRace = false, localCandidate = false } = {}) {
+  const base = 'a'.repeat(40)
+  const initial = { ...durable(), baseSha: external ? null : base, branchProvisioned: !external, state, title: 'Fix a bounded bug', workerKind: 'code', maxAttempts: 3, attempt: 0, history: [{ event: 'dispatch', from: 'READY', to: 'LEASED' }], lease: state === 'READY' ? null : { leaseId: 'expired-setup', workerId: 'old-setup', expiresAt: '2000-01-01T00:00:00Z' }, ...(external ? { repository: 'dtfgenetics/Tools', dispatchMode: 'external-executor' } : {}) }
+  const f = fixture({ initialJob: initial, present: partial, external })
+  f.options.resume = state === 'LEASED'
+  const checkout = checkoutLocation(f.options.workRoot, initial.repository, initial.branch, 12)
+  let present = partial, branch = partial ? 'main' : initial.branch
+  const phases = [], evidence = []
+  f.deps.onPhase = phase => phases.push(phase)
+  f.deps.exists = value => value === checkout ? present : localCandidate && String(value).includes('orchestrator-runs')
+  f.deps.listCheckout = () => human ? ['.git','human.txt'] : ['.git']
+  f.deps.readSetupEvidence = () => ({ schemaVersion: 1, runner: 'dtf-orchestrator-cycle', checkout, assignment: setupAssignmentDigest(initial), lastSafePhase: 'cloned-no-checkout' })
+  f.deps.writeSetupEvidence = (file, value) => evidence.push(value)
+  const original = f.deps.run
+  f.deps.run = async (file, args, opts) => {
+    if (args[1] === 'recover-setup') {
+      f.calls.push({ file, args, options: opts })
+      assert.ok(args.some(arg => /^--expected-setup=[a-f\d]{64}$/.test(arg)))
+      const current = { ...f.getJob(), lease: durable().lease, attempt: 1, state: 'LEASED' }
+      if (assignmentRace) current.allowedPaths = ['changed/']
+      f.setJob(current)
+      return { code: 0, stdout: JSON.stringify({ ok: true, job: current }), stderr: '' }
+    }
+    if (file === 'git' && args[0] === 'branch') return { code: 0, stdout: branch, stderr: '' }
+    if (file === 'git' && args[0] === 'rev-parse' && args[1] === 'HEAD') return { code: 0, stdout: base, stderr: '' }
+    if (file === 'git' && args[0] === 'rev-parse' && args[1] === '--show-toplevel') return { code: 0, stdout: checkout, stderr: '' }
+    if (file === 'git' && args[0] === 'checkout') branch = initial.branch
+    if (file === 'gh' && args.includes('clone')) present = true
+    const result = await original(file,args,opts)
+    if (args[1] === 'provision') f.setJob({ ...f.getJob(), baseSha: base })
+    return result
+  }
+  return { ...f, phases, evidence }
+}
+
+test('expired setup with missing checkout recovers and executes the same branch once', async () => {
+  const f = recoveryFixture()
+  const result = await runCycle(f.options, f.deps)
+  assert.equal(f.calls.filter(call => call.args[1] === 'recover-setup').length, 1)
+  assert.equal(f.calls.some(call => call.args[1] === 'dispatch'), false)
+  assert.equal(f.executed.length, 1)
+  assert.equal(f.published[0].packet.branch.name, claim().branch)
+  assert.equal(result.state, 'ready-for-verification')
+  assert.deepEqual(f.phases, ['planning','preflight','dispatch','clone','checkout','executor','publication'])
+  assert.equal(f.evidence.at(-1).lastSafePhase, 'prepared')
+})
+test('requeued unprovisioned setup provisions its same recorded branch before execution', async () => {
+  const f = recoveryFixture({ external: true, state: 'READY' })
+  await runCycle(f.options, f.deps)
+  assert.equal(f.calls.filter(call => call.args[1] === 'provision').length, 1)
+  assert.equal(f.published[0].packet.repository, 'dtfgenetics/Tools')
+  assert.equal(f.getJob().baseSha, 'a'.repeat(40))
+})
+test('recorded empty no-checkout clone finishes without recloning, reset or deletion', async () => {
+  const f = recoveryFixture({ partial: true })
+  await runCycle(f.options, f.deps)
+  assert.equal(f.calls.some(call => call.args.includes('clone')), false)
+  assert.equal(f.executed.length, 1)
+  assert.equal(f.calls.some(call => call.args.includes('reset') || call.args.includes('clean') || call.args.includes('--force')), false)
+})
+test('unproven partial checkout, human work and candidate evidence refuse before renewed lease', async () => {
+  for (const setting of [{ partial: true, human: true }, { partial: true, localCandidate: true }]) {
+    const f = recoveryFixture(setting)
+    await assert.rejects(runCycle(f.options, f.deps), /preserved|candidate evidence/)
+    assert.equal(f.calls.some(call => call.args[1] === 'recover-setup'), false)
+    assert.equal(f.executed.length, 0)
+  }
+  const f = recoveryFixture({ partial: true }); f.deps.readSetupEvidence = () => null
+  await assert.rejects(runCycle(f.options, f.deps), /evidence/)
+})
+test('changed assignment after recovery cannot execute or publish a candidate', async () => {
+  const f = recoveryFixture({ assignmentRace: true })
+  await assert.rejects(runCycle(f.options, f.deps), /assignment changed/)
+  assert.equal(f.executed.length + f.published.length, 0)
+})
 
 test('dryrun cannot launch, publish, provision or dispatch any job', async () => {
   const f = fixture()

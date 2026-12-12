@@ -48,7 +48,6 @@ jobs:
           node --check scripts/normalize-wordpress-premium-page-titles.mjs
           node --check scripts/wordpress-transient-fetch-bootstrap.mjs
           test -s site/wordpress/pages/community.html
-          test -s site/wordpress/pages/gallery.html
           test -s site/wordpress/pages/about.html
           test -s site/wordpress/pages/contact.html
       - name: Normalize editorial page title hierarchies
@@ -66,18 +65,18 @@ jobs:
         run: |
           set -euo pipefail
           canonical_h1(){
-            node - "$1" <<'NODE'
+            node - "$1" "${2:-first}" <<'NODE'
           const fs=require('fs');
           const html=fs.readFileSync(process.argv[2],'utf8');
-          const match=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
-          if(!match) process.exit(2);
-          const text=match[1]
+          const matches=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+          if(!matches.length) process.exit(2);
+          const texts=matches.map(match=>match[1]
             .replace(/<[^>]+>/g,' ')
             .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
             .replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")
-            .replace(/\s+/g,' ').trim();
-          if(!text) process.exit(3);
-          process.stdout.write(text);
+            .replace(/\s+/g,' ').trim()).filter(Boolean);
+          if(!texts.length) process.exit(3);
+          process.stdout.write(process.argv[3]==='all'?texts.join('\n'):texts[0]);
           NODE
           }
           verify(){
@@ -88,16 +87,15 @@ jobs:
               curl -4 --fail --silent --show-error --location --retry 2 --retry-delay 2 \
                 -H 'Cache-Control: no-cache, no-store, max-age=0' -H 'Pragma: no-cache' \
                 "$WP_SITE_URL${path}?dtf_title_verify=${GITHUB_RUN_ID}-${attempt}" -o "$body"
-              live_h1="$(canonical_h1 "$body" || true)"
+              live_h1="$(canonical_h1 "$body" all || true)"
               if grep -Eqi "data-dtf-layout=[\"']${slug}-visual-v[0-9]+[\"']" "$body" && \
-                 [[ "$live_h1" == "$expected_h1" ]] && \
+                 grep -Fxq -- "$expected_h1" <<< "$live_h1" && \
                  grep -Fqi 'dtf-premium-theme-title-suppression' "$body"; then ok=1; break; fi
               sleep 5
             done
             [[ "$ok" -eq 1 ]] || { echo "Editorial title normalization not visible on $path with owned ${slug}-visual layout." >&2; exit 1; }
           }
           verify '/community/' 'community' 'site/wordpress/pages/community.html'
-          verify '/gallery/' 'gallery' 'site/wordpress/pages/gallery.html'
           verify '/about/' 'about' 'site/wordpress/pages/about.html'
           verify '/contact/' 'contact' 'site/wordpress/pages/contact.html'
           echo 'outcome=success' >> "$GITHUB_OUTPUT"
@@ -124,5 +122,5 @@ jobs:
             echo "Scoped normalization: **${NORMALIZE:-not-completed}**"
             echo "Live verification: **${VERIFY:-not-completed}**"
             echo
-            echo 'Community, Gallery, About, and Contact are validated against their owned versioned layout marker plus a custom H1, so normal copy updates do not break title normalization.'
+            echo 'Community, About, and Contact are validated against their owned layout and canonical hero. Gallery title styling is handled by its dedicated publisher.'
           } >> "$GITHUB_STEP_SUMMARY"

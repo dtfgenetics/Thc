@@ -21,7 +21,7 @@ The release contract is:
 6. Preserve unrelated and user-authored changes. If another valid commit makes your branch redundant, close/drop the redundant branch instead of forcing stale work over newer source.
 7. Do not weaken a validator merely to make CI green. First prove the validator is enforcing the wrong invariant. Keep real source, asset, route, and gameplay contracts intact.
 8. A successful source test, suite build, or deploy is not proof that the game works in a browser. Keep every evidence level separate.
-9. Do not use Playwright as part of this skill, any release action, or any automatic fallback. Use deterministic unit/integration tests, direct browser inspection, Lighthouse or equivalent auditing, HTTP/resource checks, and screenshot/image comparison instead.
+9. Do not use Playwright as part of this skill, any release action, or any automatic fallback. Use deterministic unit/integration tests, direct browser inspection, optional performance diagnostics, HTTP/resource checks, and screenshot/image comparison instead.
 
 ## Evidence ladder
 

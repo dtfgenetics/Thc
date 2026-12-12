@@ -1,0 +1,57 @@
+name: Validate THC giveaway exhibition
+on:
+  pull_request:
+    paths:
+      - 'apps/thc-giveaway/**'
+      - 'site/public-route-patch/giveaway/**'
+      - '.github/workflows/validate-thc-giveaway.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test apps/thc-giveaway/race.test.mjs
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Test real browser rendering at two viewport sizes
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/thc-giveaway-qa"
+          node apps/thc-giveaway/build-browser-fixture.mjs "$fixture"
+          common=(--headless --no-sandbox --disable-dev-shm-usage --force-device-scale-factor=1)
+          gpu=(--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader)
+          for spec in "1280,800:0" "500,900:1"; do
+            size="${spec%:*}"
+            narrow="${spec#*:}"
+            output="$fixture/result-$narrow.html"
+            timeout 60s "$CHROME_PATH" "${common[@]}" "${gpu[@]}" --window-size="$size" --user-data-dir="$fixture/profile-$narrow" --dump-dom "file://$fixture/index.html?narrow=$narrow&renderer=webgl" > "$output"
+            grep -Fq 'data-race-qa="passed"' "$output" || { grep -o 'data-race-qa-error="[^"]*"' "$output" || true; exit 1; }
+          done
+          timeout 60s "$CHROME_PATH" "${common[@]}" --disable-webgl --window-size=1280,800 --user-data-dir="$fixture/profile-fallback" --dump-dom "file://$fixture/index.html?narrow=0&renderer=canvas" > "$fixture/fallback.html"
+          grep -Fq 'data-race-qa="passed"' "$fixture/fallback.html" || { grep -o 'data-race-qa-error="[^"]*"' "$fixture/fallback.html" || true; exit 1; }
+          timeout 90s "$CHROME_PATH" "${common[@]}" "${gpu[@]}" --window-size=1280,800 --user-data-dir="$fixture/profile-crowd" --dump-dom "file://$fixture/index.html?narrow=0&renderer=webgl&crowd=1" > "$fixture/crowd.html"
+          grep -Fq 'data-race-qa="passed"' "$fixture/crowd.html" || { grep -o 'data-race-qa-error="[^"]*"' "$fixture/crowd.html" || true; exit 1; }
+          mkdir -p "$fixture/screenshots"
+          for scene in 1 finish; do
+            timeout 60s "$CHROME_PATH" "${common[@]}" "${gpu[@]}" --window-size=1440,1000 --user-data-dir="$fixture/capture-$scene" --screenshot="$fixture/screenshots/race-$scene.png" "file://$fixture/index.html?narrow=0&renderer=webgl&capture=$scene"
+          done
+      - name: Preserve actual browser screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: thc-giveaway-visual-qa
+          path: ${{ runner.temp }}/thc-giveaway-qa/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 7

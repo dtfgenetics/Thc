@@ -11,7 +11,7 @@ assert.equal(packageOnly.status,0,packageOnly.stderr);
 const packagePlan=JSON.parse(packageOnly.stdout);
 assert.equal(packagePlan.fullValidation,true);
 assert.ok(!packagePlan.narrowChecks.includes('verify:project-os'));
-assert.ok(packagePlan.broadChecks.includes('verify:project-os'));
+assert.ok(packagePlan.broadChecks.includes('verify:project-os-software'));
 const full=spawnSync(process.execPath,['scripts/run-project-os-ci-plan.mjs','--files','package.json','--full'],{encoding:'utf8'});
 assert.equal(full.status,0,full.stderr);
 const fullPlan=JSON.parse(full.stdout);
@@ -25,3 +25,5 @@ const observerPlan=JSON.parse(observer.stdout);
 assert.ok(observerPlan.nodeChecks.some(args=>args.includes('scripts/project-context.test.mjs')));
 assert.ok(observerPlan.narrowChecks.includes('verify:project-os-core'));
 assert.deepEqual(observerPlan.broadChecks,[]);
+
+await import('./test-project-os-ci-execution.mjs');

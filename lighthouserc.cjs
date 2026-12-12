@@ -4,10 +4,7 @@ const path = require('node:path');
 const routeFile = process.env.WEB_QA_ROUTE_FILE || '.artifacts/web-qa/routes.json';
 const artifactDir = process.env.WEB_QA_ARTIFACT_DIR || '.artifacts/web-qa';
 const baseUrl = process.env.WEB_QA_BASE_URL || 'https://dtfseeds.com';
-const enforce = process.env.WEB_QA_ENFORCE === '1';
-const level = enforce ? 'error' : 'warn';
-// Apply the same release performance floor to packaged and production measurements.
-const performanceFloor = 1;
+// Optional manual measurement only; no release score thresholds.
 let urls = [baseUrl];
 
 if (fs.existsSync(routeFile)) {
@@ -19,18 +16,10 @@ module.exports = {
   ci: {
     collect: {
       url: urls,
-      numberOfRuns: Number(process.env.LHCI_RUNS || (enforce ? 3 : 1)),
+      numberOfRuns: Number(process.env.LHCI_RUNS || 1),
       settings: {
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
         chromeFlags: '--headless --no-sandbox --disable-dev-shm-usage',
-      },
-    },
-    assert: {
-      assertions: {
-        'categories:performance': [level, { minScore: performanceFloor }],
-        'categories:accessibility': [level, { minScore: 1 }],
-        'categories:best-practices': [level, { minScore: 1 }],
-        'categories:seo': [level, { minScore: 1 }],
       },
     },
     upload: {

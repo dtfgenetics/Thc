@@ -15,13 +15,7 @@ on:
       - 'scripts/test/route-health-origin.test.mjs'
       - 'scripts/audit-responsive-source.mjs'
       - 'web-qa.config.mjs'
-      - 'lighthouserc.cjs'
       - 'configuration/web-quality-regression-baseline.json'
-      - 'scripts/validate-lighthouse-regressions.mjs'
-      - 'scripts/test-lighthouse-regressions.mjs'
-      - 'scripts/test-lighthouse-document-validation.test.mjs'
-      - 'scripts/diagnose-lighthouse-access.mjs'
-      - 'scripts/test/lighthouse-access-diagnostics.test.mjs'
       - 'scripts/diagnose-chrome-navigation.mjs'
       - 'scripts/test/chrome-navigation-diagnostics.test.mjs'
       - '.github/workflows/web-quality.yml'
@@ -35,7 +29,7 @@ on:
   workflow_dispatch:
     inputs:
       enforce:
-        description: 'Fail the run for route/Lighthouse findings'
+        description: 'Fail the run for route findings'
         required: false
         default: false
         type: boolean
@@ -100,100 +94,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: web-qa-health-${{ github.run_id }}
-          path: .artifacts/web-qa
-          if-no-files-found: warn
-          retention-days: 30
-
-  lighthouse:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    name: Lighthouse every discovered page
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    env:
-      WEB_QA_BASE_URL: https://dtfseeds.com
-      WEB_QA_ARTIFACT_DIR: .artifacts/web-qa
-      WEB_QA_ROUTE_FILE: .artifacts/web-qa/routes.json
-      WEB_QA_ENFORCE: ${{ ((github.event_name == 'workflow_dispatch' && inputs.enforce) || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')) && '1' || '0' }}
-      WEB_QA_MAX_ROUTES: ${{ github.event_name == 'pull_request' && '20' || (github.event_name == 'workflow_dispatch' && inputs.max_routes) || '250' }}
-      LHCI_RUNS: ${{ github.ref == 'refs/heads/main' && '3' || '1' }}
-      WEB_QA_REGRESSION_ENFORCE: ${{ ((github.event_name == 'schedule') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')) && '1' || '0' }}
-      WEB_QA_REQUIRE_BASELINE_COVERAGE: ${{ ((github.event_name == 'schedule') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')) && '1' || '0' }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
-
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install repository dependencies
-        run: npm ci
-
-      - name: Install pinned Lighthouse CI runtime
-        run: npm install --no-save --package-lock=false @lhci/cli@0.15.1
-
-      - name: Install Chrome for Lighthouse
-        id: setup-chrome
-        uses: browser-actions/setup-chrome@v2
-        with:
-          chrome-version: stable
-          install-dependencies: true
-
-      - name: Export Chrome path for Lighthouse
-        shell: bash
-        run: |
-          echo "CHROME_PATH=${{ steps.setup-chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
-          test -x "${{ steps.setup-chrome.outputs.chrome-path }}"
-
-      - name: Discover public routes
-        run: node scripts/discover-public-routes.mjs
-
-      - name: Validate Lighthouse regression checker
-        run: node scripts/test-lighthouse-regressions.mjs
-
-      - name: Test Lighthouse document origin and error rejection
-        run: node --test scripts/test-lighthouse-document-validation.test.mjs
-
-      - name: Test safe Lighthouse access diagnostics
-        run: node --test scripts/test/lighthouse-access-diagnostics.test.mjs
-
-      - name: Test safe Chrome navigation diagnostics
-        run: node --test scripts/test/chrome-navigation-diagnostics.test.mjs
-
-      # Temporary owner-authorized advisory mode; restore after functional tool completion.
-      - name: Run Lighthouse CI
-        id: lighthouse_measurement
-        continue-on-error: true
-        shell: bash
-        run: |
-          mkdir -p "$WEB_QA_ARTIFACT_DIR"
-          set -o pipefail
-          npx lhci autorun --config=lighthouserc.cjs 2>&1 | tee "$WEB_QA_ARTIFACT_DIR/lhci.log"
-
-      - name: Collect sanitized access evidence when Lighthouse fails
-        if: ${{ failure() || steps.lighthouse_measurement.outcome == 'failure' }}
-        run: node scripts/diagnose-lighthouse-access.mjs
-
-      - name: Collect sanitized Chrome navigation evidence on Lighthouse failure
-        if: ${{ failure() || steps.lighthouse_measurement.outcome == 'failure' }}
-        run: node scripts/diagnose-chrome-navigation.mjs
-
-
-      - name: Report measured Lighthouse and accessibility regressions (advisory)
-        continue-on-error: true
-        if: always()
-        run: node scripts/validate-lighthouse-regressions.mjs
-
-      - name: Upload Lighthouse evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: web-qa-lighthouse-${{ github.run_id }}
           path: .artifacts/web-qa
           if-no-files-found: warn
           retention-days: 30

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseReadyOptions, runReadyJob, observeReadyJob } from './run-ready-orchestrator-job.mjs';
+import { parseReadyOptions, runReadyJob, observeReadyJob, redactRunnerError } from './run-ready-orchestrator-job.mjs';
 const config = { controlRepository: 'dtfgenetics/Thc' };
 const options = () => parseReadyOptions([], config);
 function harness(claims = []) {
@@ -69,7 +69,7 @@ test('failure receipt is sanitized and original failure still surfaces without r
 test('execution receipts distinguish intent, idle, preview, unknown results and confirmed execution',async()=>{
   for(const [requested,result,expected] of [
     [true,{state:'idle',executed:false},false],
-    [true,{state:'cycle-returned',selectedIssue:7},false],
+    [true,{state:'cycle-returned',selectedIssue:7},null],
     [true,{state:'cycle-returned',selectedIssue:7,executed:false},false],
     [true,{state:'cycle-returned',selectedIssue:7,executed:true},true],
     [false,{state:'preview',selectedIssue:7,executed:true},false]
@@ -77,13 +77,13 @@ test('execution receipts distinguish intent, idle, preview, unknown results and 
     const receipts=[];
     const final=await observeReadyJob({...options(),execute:requested},{writeStatus:value=>receipts.push(value),job:async()=>result});
     assert.equal(receipts[0].executionRequested,requested);
-    assert.equal(receipts[0].executed,false);
+    assert.equal(receipts[0].executed,requested ? null : false);
     assert.equal(final.executionRequested,requested);
     assert.equal(final.executed,expected);
   }
 });
 test('ready runner reports execution only when the cycle confirms it',async()=>{
-  for(const [outcome,expected] of [[{state:'dry-run'},false],[{state:'ready-for-verification',executed:true},true],[{state:'ready-for-verification',executed:false},false]]){
+  for(const [outcome,expected] of [[{state:'dry-run'},null],[{state:'ready-for-verification',executed:true},true],[{state:'ready-for-verification',executed:false},false]]){
     const h=harness([{issueNumber:7}]);
     h.dependencies.cycle=async()=>outcome;
     assert.equal((await runReadyJob({...options(),execute:true},h.dependencies)).executed,expected);
@@ -94,5 +94,35 @@ test('ready runner reports execution only when the cycle confirms it',async()=>{
 test('failed requested execution never claims a completed coding run',async()=>{
   const receipts=[];
   await assert.rejects(observeReadyJob({...options(),execute:true},{writeStatus:value=>receipts.push(value),job:async()=>{throw Error('preflight failed');}}),/preflight failed/);
-  assert.ok(receipts.every(value=>value.executionRequested===true&&value.executed===false));
+  assert.ok(receipts.every(value=>value.executionRequested===true&&value.executed===null));
+});
+
+
+test('private setup evidence retains the failed phase and selected issue while public receipts exclude diagnostics',async()=>{
+  const receipts=[], evidence=[];
+  const h=harness([{issueNumber:2713}]);
+  h.dependencies.cycle=async(selected,{onPhase})=>{ onPhase('provision', { selectedIssue:2713, raw:'PRIVATE BODY' }); throw Error('PRIVATE provisioning failure ghp_12345678901234567890'); };
+  await assert.rejects(observeReadyJob({...options(),execute:true},{writeStatus:v=>receipts.push(v),writeEvidence:v=>evidence.push(v),job:(opts,context)=>runReadyJob(opts,{...h.dependencies,...context})}),/PRIVATE provisioning/);
+  assert.deepEqual(evidence.map(v=>v.phase),['starting','planning','selected','provision','provision']);
+  assert.equal(evidence.at(-1).selectedIssue,2713);
+  assert.match(evidence.at(-1).diagnostic,/PRIVATE provisioning failure \[REDACTED\]/);
+  assert.equal(receipts.at(-1).executed,null);
+  assert.equal(receipts.at(-1).selectedIssue,2713);
+  assert.doesNotMatch(JSON.stringify(receipts),/PRIVATE|diagnostic|raw|ghp_/);
+  assert.doesNotMatch(JSON.stringify(evidence),/PRIVATE BODY|ghp_/);
+});
+
+test('runner diagnostics redact configured credentials and token patterns before private retention',()=>{
+  const secret='example-secret-value';
+  const value=redactRunnerError(Error('failed '+secret+' Bearer abc123 github_pat_123abc ghp_123abc'),{SERVICE_API_KEY:secret});
+  assert.doesNotMatch(value,/example-secret-value|abc123|github_pat_|ghp_/);
+  assert.match(value,/REDACTED/);
+  assert.equal(redactRunnerError(Error('x'.repeat(5000)),{}).length,4000);
+});
+
+test('evidence writer failure stops before selecting or dispatching work',async()=>{
+  let invoked=false;const receipts=[];
+  await assert.rejects(observeReadyJob({...options(),execute:true},{writeStatus:v=>receipts.push(v),writeEvidence:()=>{throw Error('disk full');},job:async()=>{invoked=true;}}),/disk full/);
+  assert.equal(invoked,false);
+  assert.equal(receipts.at(-1).state,'failed');
 });

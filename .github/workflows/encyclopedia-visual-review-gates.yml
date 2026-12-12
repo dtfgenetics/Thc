@@ -74,10 +74,16 @@ jobs:
           const pre=JSON.parse(fs.readFileSync('data/encyclopedia-visual-machine-preflight.json','utf8'));
           const promo=JSON.parse(fs.readFileSync('data/encyclopedia-visual-promotion-manifest.json','utf8'));
           const index=JSON.parse(fs.readFileSync('content/encyclopedia/visual-production-batches/index.json','utf8'));
-          if(pre.summary.candidateCount!==index.artworkNeededCount) throw new Error(`Expected ${index.artworkNeededCount} visual candidates; found ${pre.summary.candidateCount}`);
+          const visual=JSON.parse(fs.readFileSync('content/encyclopedia/visual-production-queue-v1.json','utf8'));
+          const expected=visual.items.reduce((sum,row)=>sum+row.visualRoles.length,0);
+          if(pre.summary.candidateCount!==expected) throw new Error('Visual preflight must cover every canonical role: '+expected);
+          if(pre.summary.artworkNeededCandidates!==index.artworkNeededCount) throw new Error('Artwork-needed count differs from production batches.');
+          if(pre.summary.existingRasterCandidates+pre.summary.artworkNeededCandidates!==expected) throw new Error('Visual candidate partition is inconsistent.');
+          if(promo.summary.candidateCount!==expected) throw new Error('Promotion coverage differs from canonical visual roles.');
           if(pre.summary.machinePreflightFailed!==0) throw new Error(`Machine preflight failures remain: ${pre.summary.machinePreflightFailed}`);
           if((promo.items||[]).some(x=>x.independentVisualReview?.decision && !x.independentVisualReview?.reviewerId)) throw new Error('Reviewer decision without reviewer identity detected.');
           const queue=JSON.parse(fs.readFileSync('data/encyclopedia-visual-review-work-queue.json','utf8'));
+          if(queue.summary.candidateCount!==expected) throw new Error('Review queue coverage differs from canonical roles.');
           if(queue.summary.machinePreflightPassed!==pre.summary.candidateCount) throw new Error(`Expected every candidate to pass machine visual preflight; ${queue.summary.machinePreflightPassed}/${pre.summary.candidateCount} passed.`);
           console.log(`Machine-ready: ${pre.summary.machinePreflightPassed}/${pre.summary.candidateCount}; evidence mapping required: ${queue.summary.evidenceMappingRequired}; awaiting independent visual review: ${queue.summary.awaitingIndependentVisualReview}; promotion eligible: ${promo.summary.promotionEligible}.`);
           NODE

@@ -47,6 +47,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Validate bounded live-site audit runner
+        run: |
+          node --check scripts/audit-dtfseeds-live.mjs
+          node scripts/audit-dtfseeds-live.mjs --self-test
+
       - name: Validate commerce audit status policy
         run: |
           node --check scripts/audit-dtfseeds-commerce.mjs

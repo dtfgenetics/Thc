@@ -1,0 +1,103 @@
+name: Protected Atlas Runtime worker
+
+on:
+  workflow_call:
+    inputs:
+      release_sha:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Qualify the Atlas files without credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REQUESTED_RELEASE_SHA: ${{ inputs.release_sha }}
+    outputs:
+      changed: ${{ steps.qualify.outputs.changed }}
+      review_sha: ${{ steps.qualify.outputs.review_sha }}
+      transaction_sha: ${{ steps.qualify.outputs.transaction_sha }}
+    steps:
+      - name: Require the deliberate Atlas gateway selection
+        env:
+          CALLER_WORKFLOW: ${{ github.workflow_ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$CALLER_WORKFLOW" == "$GITHUB_REPOSITORY/.github/workflows/dtfseeds-production-gateway.yml@refs/heads/main" ]]
+          jq -e '.inputs.mode == "atlasRuntime"' "$GITHUB_EVENT_PATH" >/dev/null
+          [[ "$REQUESTED_RELEASE_SHA" == "$GITHUB_SHA" ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Qualify candidate and detect an unchanged site
+        id: qualify
+        run: bash scripts/stage-atlas-gateway-candidate.sh "$RUNNER_TEMP/atlas-preflight"
+      - name: Record review evidence before production approval
+        shell: bash
+        run: |
+          {
+            echo '## Atlas-only release candidate'
+            echo 'This scope does not advance the site-wide production checkpoint.'
+            echo '```json'
+            cat "$RUNNER_TEMP/atlas-preflight/review.json"
+            cat "$RUNNER_TEMP/atlas-preflight/transaction.json"
+            cat "$RUNNER_TEMP/atlas-preflight/public.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Apply Atlas transaction and verify public bytes
+    needs: preflight
+    if: needs.preflight.outputs.changed == 'true'
+    environment: production
+    concurrency:
+      group: dtf-wordpress-temporary-code-snippets-bridge
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      REQUESTED_RELEASE_SHA: ${{ inputs.release_sha }}
+      ATLAS_APPROVED_REVIEW_SHA: ${{ needs.preflight.outputs.review_sha }}
+      ATLAS_APPROVED_TRANSACTION_SHA: ${{ needs.preflight.outputs.transaction_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild the identical bytes and repeat the no-write check
+        id: rebuild
+        run: bash scripts/stage-atlas-gateway-candidate.sh "$RUNNER_TEMP/atlas-approved"
+      - name: Publish only the reviewed files
+        if: steps.rebuild.outputs.changed == 'true'
+        env:
+          WP_API_USERNAME: ${{ secrets.WP_API_USERNAME }}
+          WP_API_PASSWORD: ${{ secrets.WP_API_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/atlas-approved"
+          node --check "$candidate/transaction/atlas-transaction.mjs"
+          bash scripts/verify-public-suite-release-source.sh
+          node "$candidate/transaction/atlas-transaction.mjs" "$candidate/transaction/atlas-transaction.zip" "$candidate/review.zip"
+      - name: Report a redundant release without writing
+        if: steps.rebuild.outputs.changed == 'false'
+        run: echo 'Atlas matched the approved bytes before the write step; no files changed.' >> "$GITHUB_STEP_SUMMARY"

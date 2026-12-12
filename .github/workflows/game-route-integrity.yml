@@ -16,6 +16,7 @@ on:
       - site/public-route-patch/games/**
       - scripts/validate-public-navigation.mjs
       - scripts/audit-game-route-integrity.mjs
+      - scripts/test/game-hub-finder.test.mjs
       - .github/workflows/game-route-integrity.yml
 permissions:
   contents: read
@@ -44,6 +45,10 @@ jobs:
 
       - name: Run High Land route identity regression tests
         run: node --test scripts/test-game-route-identity.mjs
+
+      - name: Test Game Hub search results and reset
+        if: github.event_name == 'pull_request'
+        run: node --test scripts/test/game-hub-finder.test.mjs
 
       - name: Audit every public game route and same-origin visual asset
         run: node scripts/audit-game-route-integrity.mjs

@@ -24,6 +24,7 @@ on:
       - .github/workflows/deploy-dtfseeds-hostinger-ssh.yml
       - scripts/deploy/hostinger-overlay.sh
       - scripts/deploy/test-hostinger-overlay.sh
+      - site/wordpress/visual-quality-policy.json
       - docs/DTFSEEDS_HOSTINGER_SSH_DEPLOY.md
 
 permissions:
@@ -215,55 +216,8 @@ jobs:
           SOURCE_SHA: ${{ steps.source.outputs.head_sha }}
         run: |
           set -euo pipefail
-          rm -rf payload
-          mkdir -p payload
-
-          if [ "$SCOPE" = "games" ]; then
-            cp -a release/games payload/games
-            cp -a release/dtf-build.json payload/dtf-build.json
-          elif [ "$SCOPE" = "public-suite" ]; then
-            # /learn is intentionally excluded: Learning Experience V3 is the
-            # sole production owner for that root and education has its own lane.
-            allowed=(
-              assets
-              atlas
-              blog
-              explore-dtf-genetics-your-destination-for-cannabis-themed-apparel-and-art
-              exploring-dtf-genetics-a-hub-for-cannabis-art-and-gardening-tools
-              games
-              projects
-              tools
-              growlens
-              thc-grow-doc
-              puzzles
-              dtf-build.json
-            )
-            for item in "${allowed[@]}"; do
-              if [ -e "release/$item" ]; then
-                cp -a "release/$item" payload/
-              fi
-            done
-            required=(assets games projects tools growlens thc-grow-doc puzzles dtf-build.json)
-            for item in "${required[@]}"; do
-              [ -e "payload/$item" ] || {
-                echo "::error::Public-suite payload is missing required item: $item"
-                exit 1
-              }
-            done
-            [ ! -e payload/learn ] || {
-              echo "::error::Learning-owned /learn unexpectedly entered the public-suite payload."
-              exit 1
-            }
-          else
-            echo "::error::Unknown deployment scope: $SCOPE"
-            exit 1
-          fi
-
-          test -s payload/games/index.html
-          test -s payload/games/bud-or-bluff/index.html
-          test -s payload/games/bud-or-bluff/api-v2.php
-          printf '%s\n' "$SOURCE_SHA" > payload/.dtf-source-sha
-          tar -C payload -czf "dtfseeds-${SOURCE_SHA}.tgz" .
+          bash scripts/deploy/hostinger-overlay.sh package \
+            release "$SOURCE_SHA" "$SCOPE" "dtfseeds-${SOURCE_SHA}.tgz"
 
       - name: Upload release archive to Hostinger
         shell: bash

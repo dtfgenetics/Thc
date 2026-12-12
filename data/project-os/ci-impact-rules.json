@@ -4,6 +4,9 @@
   "defaultChecks": [
     "verify:project-os-queue"
   ],
+  "workspaceInstallChecks": [
+    "verify:growlens"
+  ],
   "domains": [
     {
       "id": "portfolio-continuity",
@@ -41,7 +44,9 @@
         "docs/GITHUB_WORKER_ORCHESTRATOR.md",
         "scripts/install-orchestrator-worker.ps1",
         "scripts/orchestrator/labels.mjs",
-        "scripts/orchestrator-labels.test.mjs"
+        "scripts/orchestrator-labels.test.mjs",
+        "scripts/orchestrator/setup-recovery.mjs",
+        "scripts/orchestrator-setup-recovery.test.mjs"
       ],
       "checks": [
         "verify:project-os-core"
@@ -57,7 +62,8 @@
           "scripts/publish-orchestrator-candidate.test.mjs",
           "scripts/run-ready-orchestrator-job.test.mjs",
           "scripts/orchestrator-claim-scope.test.mjs",
-          "scripts/orchestrator-github-issues.test.mjs"
+          "scripts/orchestrator-github-issues.test.mjs",
+          "scripts/orchestrator-setup-recovery.test.mjs"
         ],
         [
           "scripts/test-worker-orchestrator.mjs"
@@ -69,13 +75,8 @@
       "id": "project-os",
       "paths": [
         "data/project-os/",
-        "scripts/project-os-",
-        "scripts/validate-project-os-",
-        "scripts/test-project-os-",
-        "scripts/build-project-os-",
-        "scripts/reconcile-project-os-",
-        "scripts/verify-project-os-",
         "package.json",
+        "package-lock.json",
         "scripts/plan-project-os-ci.mjs",
         "scripts/run-project-os-ci-plan.mjs",
         "scripts/test-project-os-ci-planner.mjs",
@@ -89,7 +90,15 @@
         "verify:project-os-ci-planner"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/project-os-",
+        "scripts/validate-project-os-",
+        "scripts/test-project-os-",
+        "scripts/build-project-os-",
+        "scripts/reconcile-project-os-",
+        "scripts/verify-project-os-"
       ]
     },
     {
@@ -97,17 +106,56 @@
       "paths": [
         "content/encyclopedia/",
         "site/public-route-patch/learn/encyclopedia/",
-        "site/wordpress/education/encyclopedia-"
+        "site/wordpress/education/encyclopedia/",
+        "scripts/audit-encyclopedia-learning-quality.mjs",
+        "scripts/audit-encyclopedia-substantive-quality.mjs",
+        "scripts/audit-encyclopedia-consistency.mjs",
+        "scripts/validate-encyclopedia-copy-quality.mjs",
+        "scripts/validate-encyclopedia-crosslinks.mjs",
+        "scripts/test-encyclopedia-copy-quality-regression.mjs",
+        "scripts/test-encyclopedia-misconception-migration.mjs",
+        "scripts/normalize-encyclopedia-misconceptions.mjs",
+        "scripts/validate-encyclopedia-renderer-contract.mjs",
+        "scripts/validate-encyclopedia-visual-renderer-coverage.mjs",
+        "scripts/test-encyclopedia-misconception-renderer.mjs",
+        "scripts/test-encyclopedia-source-note-display.mjs",
+        ".github/workflows/thc-encyclopedia-production.yml"
+      ],
+      "pathPrefixes": [
+        "site/wordpress/education/encyclopedia-",
+        "scripts/publish-wordpress-encyclopedia-",
+        "scripts/lib/encyclopedia-",
+        ".github/workflows/wordpress-encyclopedia-"
       ],
       "checks": [
         "verify:encyclopedia-catalog",
+        "verify:encyclopedia-crosslinks",
         "verify:encyclopedia-production-readiness",
+        "verify:encyclopedia-renderer",
         "verify:encyclopedia-structured-data",
-        "verify:encyclopedia-search-benchmark"
+        "verify:encyclopedia-search-benchmark",
+        "verify:project-os-editorial"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
+    },
+    {
+      "id": "learning-index-transport",
+      "paths": [
+        "scripts/publish-wordpress-learning-search-indexes.mjs"
+      ],
+      "checks": [
+        "verify:project-os-release-proof",
+        "validate:public-suite-qualification-workflow"
+      ],
+      "nodeChecks": [
+        [
+          "scripts/publish-wordpress-learning-search-indexes.mjs",
+          "--self-test"
+        ]
+      ],
+      "broadChecks": []
     },
     {
       "id": "tools",
@@ -122,7 +170,7 @@
         "verify:cultivation-reference-tools"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ]
     },
     {
@@ -147,16 +195,18 @@
     {
       "id": "growlens",
       "paths": [
-        "apps/growlens-web/",
-        "scripts/growlens-",
-        "scripts/validate-growlens-"
+        "apps/growlens-web/"
       ],
       "checks": [
         "validate:growlens-release-contract",
         "verify:growlens"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/growlens-",
+        "scripts/validate-growlens-"
       ]
     },
     {
@@ -164,8 +214,6 @@
       "paths": [
         "site/deployment/",
         ".github/workflows/",
-        "scripts/package-public-suite-",
-        "scripts/assemble-wordpress-suite-",
         "scripts/public_suite_resource_ownership.py"
       ],
       "checks": [
@@ -173,26 +221,32 @@
         "verify:project-os-release-proof"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
       ],
       "excludePaths": [
         ".github/workflows/portfolio-continuity.yml",
         ".github/workflows/parallel-project-safety.yml"
+      ],
+      "pathPrefixes": [
+        "scripts/package-public-suite-",
+        "scripts/assemble-wordpress-suite-"
       ]
     },
     {
       "id": "shared-ui",
       "paths": [
         "site/design-system/",
-        "site/wordpress/assets/",
-        "scripts/lib/sitewide-"
+        "site/wordpress/assets/"
       ],
       "checks": [
         "verify:shared-ui-standard",
         "verify:responsive"
       ],
       "broadChecks": [
-        "verify:project-os"
+        "verify:project-os-software"
+      ],
+      "pathPrefixes": [
+        "scripts/lib/sitewide-"
       ]
     }
   ],

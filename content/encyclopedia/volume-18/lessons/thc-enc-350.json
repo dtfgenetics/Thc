@@ -19,20 +19,22 @@
   "coreScience": [
     "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
     "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
-    "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+    "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements.",
+    "A curve is a representation of observations over time, while its slope is an estimate of the rate at which the measured quantity changes. The units of the slope depend on the plotted variable and time basis. A change in slope may reflect physical transport, sampling changes, instrument limitations, or unrecorded events. Numerical differentiation can amplify measurement noise, and smoothing can obscure brief changes or introduce apparent delays. A constant aggregate mass does not establish that water is uniformly distributed within the measured material. Likewise a curve from one experimental unit cannot characterize the variance across a population. Distinguish the observed trend from the interpretation of its cause, and report uncertainty when competing explanations remain consistent with the data."
   ],
   "cultivationRelevance": [
-    "Define reference samples and balances, correct for removed samples and hardware, retain raw data, and use warning/action criteria for stalled or excessive rates."
+    "Define reference samples and balances, correct for removed samples and hardware, retain raw data, and use warning/action criteria for stalled or excessive rates.",
+    "When evaluating time-series evidence, identify the measured variable, its units and any transformations used in the analysis. Compare curves only when the underlying sample definitions and observation methods are sufficiently compatible. Preserve the distinction between missing observations and genuine measurements of no change. A calculated slope is not itself a safety or quality result. Conclusions about the endpoint must be supported by evidence addressing that particular property."
   ],
   "measureAndRecord": [
     "Before evaluating drying curves and rate-of-change interpretation, record the starting context and identifiers, including Scale/sensor ID and verification, sample geometry, raw mass/time. Use the same definitions and measurement locations for every comparison so changes can be attributed to the process rather than inconsistent observation.",
     "During the process, track temperature/RH, intervention events, slope method along with time, location, material state, and any intervention or environmental change that could alter the response. Preserve raw observations instead of recording only a final pass/fail judgment.",
-    "At the decision point, document moisture/aW checks, endpoint and release.. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
+    "At the decision point, document moisture/aW checks, endpoint and release. Compare endpoints against the stated objective, note spatial or replicate variation, and retain enough traceability to reconstruct how the conclusion was reached."
   ],
   "misconceptions": [
-    "A flat mass curve proves every flower is dry. This oversimplifies the system because the observed outcome also depends on material condition, spatial variation, process history, and the measurement method used.",
-    "One plant’s mass curve represents the entire room. A visible or single-number result does not establish the mechanism by itself; compare representative samples, process conditions, and the relevant quality endpoint before drawing that conclusion.",
-    "A faster slope always means a better process. The claim cannot be generalized across cultivars, loads, rooms, packages, or laboratories without controlled comparison and documented uncertainty."
+    "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+    "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population.",
+    "A faster slope always means a better process: A steeper slope indicates a greater rate of change in the measured quantity, not necessarily a better quality or safety outcome."
   ],
   "evidenceLimits": [
     "Mass change includes water and volatile loss and can be affected by handling; it is not a complete composition measurement. Numerical targets and response magnitudes should therefore be treated as system-specific unless the cited evidence directly matches the cultivar or material form, process geometry, measurement method, environmental conditions, and product objective being evaluated.",
