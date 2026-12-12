@@ -46,7 +46,8 @@ class LauncherTests(unittest.TestCase):
         page = pack["PAGE"]
         _, versioned = pack["versioned_urls"](pack["INDEX"], data[pack["INDEX"]])
         _, v3_version = pack["versioned_urls"](pack["SYSTEMS"], data[pack["SYSTEMS"]])
-        data[page] = b'<html><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
+        _, css_ref = pack['atlas_style_ref'](data[pack['STYLE']])
+        data[page] = b'<html><link rel="stylesheet" ' + css_ref + b'><script ' + versioned + b'></script><script ' + v3_version + b'></script></html>'
         manifest = {
             "schemaVersion": 1, "purpose": readback["PURPOSE"],
             "sourceRevision": cls.release, "canonicalToolsRevision": "b" * 40,

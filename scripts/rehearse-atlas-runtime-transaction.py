@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the eight-file Atlas transaction against a disposable WordPress stand-in.
+"""Exercise the nine-file Atlas transaction against a disposable WordPress stand-in.
 
 This is not a publisher. It has no website, credential, or transaction-artifact
 inputs. The qualified review ZIP remains separate from this fixture archive.
@@ -50,7 +50,7 @@ def scope_bridge(php: str, purpose: str) -> str:
     php = replace_once(php, r"^    \$max_files = .*?;", f"    $max_files = {len(PATHS)};")
     php = replace_once(php, r"'dtfseeds-public-apps-only'", "'" + purpose + "'")
     # Reject directories and linked target/parent paths before the first swap.
-    # A nominally eight-file archive must never move a tree or write outside root.
+    # A nominally nine-file archive must never move a tree or write outside root.
     marker = r"^            \$current_bytes = 0; foreach \(\$targets as \$rel\).*?;$"
     preflight = """            $current_bytes = 0;
             foreach ($targets as $rel) {
@@ -112,7 +112,7 @@ def build_zip(path: Path, scenario: str) -> None:
         if rel in manifest["files"]:
             manifest["files"][rel]["previousSha256"] = hashlib.sha256(f"original: {rel}\n".encode()).hexdigest()
     if scenario == "corrupt":
-        data[PATHS[1]] = b"stale build bytes"
+        data[atlas_package.STYLE] = b"stale stylesheet bytes"
     with zipfile.ZipFile(path, "w") as archive:
         for rel, blob in data.items():
             archive.writestr(rel, blob)
