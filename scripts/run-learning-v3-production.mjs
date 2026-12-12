@@ -153,18 +153,10 @@ for (const patch of selectorPatches) {
   publisher = publisher.replace(patch.original, patch.strict);
 }
 
-const originalMissingVisual = `function img(item, alt, { ratio = '4/3', eager = false } = {}) {
-  if (!item) return '<div class="v3-image-placeholder" aria-hidden="true"></div>';
-  return \`<img src="\${esc(imageUrl(item))}" alt="\${esc(imageAlt(item, alt))}" \${eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:\${esc(ratio)}">\`;
-}`;
-const brandedMissingVisual = `function img(item, alt, { ratio = '4/3', eager = false } = {}) {
-  if (!item) return \`<div class="v3-image-placeholder" role="img" aria-label="\${esc(alt)}"><span>Teaching Healthy Cultivation</span><strong>\${esc(alt)}</strong></div>\`;
-  return \`<img src="\${esc(imageUrl(item))}" alt="\${esc(imageAlt(item, alt))}" \${eager ? 'loading="eager" fetchpriority="high" data-no-lazy="1"' : 'loading="lazy"'} decoding="async" style="aspect-ratio:\${esc(ratio)}">\`;
-}`;
-if (!publisher.includes(originalMissingVisual) && !publisher.includes(brandedMissingVisual)) {
-  throw new Error('Could not locate the Learning V3 missing-visual renderer; refusing an unreviewed runtime patch.');
+// The image renderer owns responsive markup, eager priority and its missing state.
+if (!publisher.includes('data-no-lazy="1"') || !publisher.includes('class="v3-image-placeholder" role="img"')) {
+  throw new Error('Expected the canonical Learning V3 image renderer; refusing to publish.');
 }
-publisher = publisher.replace(originalMissingVisual, brandedMissingVisual);
 
 const originalPlaceholderCss = `.v3-image-placeholder{width:100%;aspect-ratio:4/3;border-radius:24px;background:linear-gradient(135deg,#dbe7dc,#edf2e9)}`;
 const brandedPlaceholderCss = `.v3-image-placeholder{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:24px;padding:26px;background:radial-gradient(circle at 78% 20%,rgba(214,183,92,.34),transparent 28%),linear-gradient(145deg,#0a2114,#17482b);border:1px solid rgba(214,183,92,.38);color:#fff}.v3-image-placeholder:before{content:'THC';position:absolute;right:18px;top:12px;color:rgba(255,255,255,.07);font-size:clamp(4rem,10vw,8rem);font-weight:950;letter-spacing:-.08em}.v3-image-placeholder span{position:relative;z-index:1;margin-bottom:8px;color:#d6b75c;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.v3-image-placeholder strong{position:relative;z-index:1;max-width:85%;font-size:clamp(1.3rem,3vw,2.25rem);line-height:1.02;letter-spacing:-.035em}`;
@@ -212,7 +204,7 @@ if (!publisher.includes(originalReleaseCss) && !publisher.includes(reviewedRelea
 publisher = publisher.replace(originalReleaseCss, reviewedReleaseCss);
 
 const originalHomeHero = "<div class=\"hero-media\">${img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div>";
-const reviewedHomeHero = "<div class=\"hero-media\">${img(reviewedGeneticsHero, 'Blue Mango F2 Regular DTF Genetics strain card', { ratio: '2/3', eager: true })}</div>";
+const reviewedHomeHero = "<div class=\"hero-media\">${img(reviewedGeneticsHero, 'Blue Mango F2 Regular DTF Genetics strain card', { ratio: '2/3', eager: true, sizes: '(max-width: 980px) calc(100vw - 48px), 540px' })}</div>";
 if (!publisher.includes(originalHomeHero) && !publisher.includes(reviewedHomeHero)) {
   throw new Error('Could not locate the Learning V3 Home hero image slot.');
 }
