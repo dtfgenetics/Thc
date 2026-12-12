@@ -1,5 +1,6 @@
 import {formulaDerivedProperties} from '../assets/thc-chemistry-formula-v1.mjs';
-const state={catalog:null,sources:null,population:null,profiles:null,factors:null,evidence:null,query:'',family:'all',scope:'all',factorCategory:'all'};
+import {buildTerpeneSearchIndex,searchTerpenes} from './terpene-search-v1.mjs';
+const state={searchIndex:[],catalog:null,sources:null,population:null,profiles:null,factors:null,evidence:null,query:'',family:'all',scope:'all',factorCategory:'all'};
 const $=(s)=>document.querySelector(s);
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function load(){
@@ -13,13 +14,14 @@ async function load(){
     fetch('/terpene-atlas/data/identity-audit-v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('identity audit '+r.status);return r.json()}),
     fetch('/terpene-atlas/data/analyte-normalization-v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('normalization '+r.status);return r.json()})
   ]);
-  state.catalog=catalog;state.sources=sources;state.population=population;state.profiles=profiles;state.factors=factors;state.evidence=evidence;state.identityAudit=identityAudit;state.normalization=normalization;
+  state.searchIndex=buildTerpeneSearchIndex(catalog.compounds);state.catalog=catalog;state.sources=sources;state.population=population;state.profiles=profiles;state.factors=factors;state.evidence=evidence;state.identityAudit=identityAudit;state.normalization=normalization;
   $('[data-compound-count]').textContent=`${catalog.compounds.length} compounds`;
-  buildCompareOptions();renderWheel();renderSources();renderFactors();renderEvidenceSafety();renderPopulation();render();
+  buildCompareOptions();renderWheel();renderSources();renderFactors();renderEvidenceSafety();renderPopulation();render();renderCompare();
   const requested=new URLSearchParams(location.search).get('compound');
   if(requested)showCompound(requested);
 }
 function renderWheel(){
+  if(!state.catalog)return;
   const counts={};
   for(const item of state.catalog.compounds) counts[item.class]=(counts[item.class]||0)+1;
   $('[data-wheel-total]').textContent=`${state.catalog.compounds.length} compounds`;
@@ -95,13 +97,17 @@ function renderPopulation(){
 function evidenceFor(id){
   return (state.evidence?.compoundEvidence||[]).filter(row=>row.compoundId===id);
 }
+function evidenceSourceLinks(ids){
+  const links=(ids||[]).map(sourceFor).filter(s=>s&&/^https:\/\//.test(s.url)).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`);
+  return links.length?`<p class="evidence-citations"><strong>Sources:</strong> ${links.join(' · ')}</p>`:'';
+}
 function renderEvidenceSafety(){
   const general=$('[data-general-evidence]');
   const safety=$('[data-safety-grid]');
   const rule=$('[data-evidence-rule]');
   if(rule&&state.evidence?.policy?.rule) rule.textContent=state.evidence.policy.rule;
-  if(general)general.innerHTML=(state.evidence?.generalEvidence||[]).map(item=>`<article class="evidence-card"><span class="badge">evidence context</span><h3>${esc(item.title)}</h3><p>${esc(item.finding)}</p><div class="evidence-models">${(item.evidenceModels||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div><p><strong>Human evidence:</strong> ${esc(item.humanEvidenceStatus||'not specified')}</p><p class="evidence-limit">${esc(item.limitations||'')}</p></article>`).join('');
-  if(safety)safety.innerHTML=(state.evidence?.safety||[]).map(item=>`<article class="safety-card"><span class="badge">safety context</span><h3>${esc(item.compoundIds?.length?item.compoundIds.map(id=>state.catalog.compounds.find(x=>x.id===id)?.canonicalName||id).join(', '):'General terpene exposure')}</h3><p>${esc(item.concern)}</p><p><strong>Evidence context:</strong> ${esc(item.evidenceContext||'')}</p><p class="evidence-limit">${esc(item.limitation||'')}</p></article>`).join('');
+  if(general)general.innerHTML=(state.evidence?.generalEvidence||[]).map(item=>`<article class="evidence-card"><span class="badge">evidence context</span><h3>${esc(item.title)}</h3><p>${esc(item.finding)}</p><div class="evidence-models">${(item.evidenceModels||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div><p><strong>Human evidence:</strong> ${esc(item.humanEvidenceStatus||'not specified')}</p><p class="evidence-limit">${esc(item.limitations||'')}</p>${evidenceSourceLinks(item.sources)}</article>`).join('');
+  if(safety)safety.innerHTML=(state.evidence?.safety||[]).map(item=>`<article class="safety-card"><span class="badge">safety context</span><h3>${esc(item.compoundIds?.length?item.compoundIds.map(id=>state.catalog.compounds.find(x=>x.id===id)?.canonicalName||id).join(', '):'General terpene exposure')}</h3><p>${esc(item.concern)}</p><p><strong>Evidence context:</strong> ${esc(item.evidenceContext||'')}</p><p class="evidence-limit">${esc(item.limitation||'')}</p>${evidenceSourceLinks(item.sources)}</article>`).join('');
 }
 function populationFor(id){
   return (state.population?.analytes||[]).filter(row=>row.compoundId===id);
@@ -124,7 +130,7 @@ function showCompound(id){
   const mechanismRows=evidenceFor(id);
   const sources=Array.from(new Set([...(x.evidence||[]),...mechanismRows.flatMap(r=>r.sources||[])])).map(sourceFor).filter(Boolean);
   const measured=rows.length?rows.map(row=>`<div class="record-measurement"><small>${esc(row.reportedName)} · population n=${state.population.sampleCount} · ${esc(state.population.unit)}</small><strong>${Number(row.meanPpm).toLocaleString(undefined,{maximumFractionDigits:1})} mean ppm</strong><p>Range ${Number(row.minPpm).toLocaleString(undefined,{maximumFractionDigits:1})}–${esc(row.maxQualifier||'')}${Number(row.maxPpm).toLocaleString(undefined,{maximumFractionDigits:1})}; SD ${Number(row.sdPpm).toLocaleString(undefined,{maximumFractionDigits:1})}; CV ${Number(row.cvPercent).toLocaleString(undefined,{maximumFractionDigits:1})}%.</p></div>`).join(''):'<p>No mapped quantitative population summary is loaded for this compound yet.</p>';
-  const mechanismHtml=mechanismRows.length?mechanismRows.map(row=>`<div class="mechanism-item"><small>${esc(row.topic)} · ${esc(row.confidence||'')}</small><p>${esc(row.finding)}</p><div class="evidence-models">${(row.evidenceModels||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div><p><strong>Human evidence:</strong> ${esc(row.humanEvidenceStatus||'')}</p><p class="evidence-limit">${esc(row.limitations||'')}</p></div>`).join(''):'<p>No compound-specific mechanism claim is published in this Atlas record yet.</p>';
+  const mechanismHtml=mechanismRows.length?mechanismRows.map(row=>`<div class="mechanism-item"><small>${esc(row.topic)} · ${esc(row.confidence||'')}</small><p>${esc(row.finding)}</p><div class="evidence-models">${(row.evidenceModels||[]).map(m=>`<span>${esc(m)}</span>`).join('')}</div><p><strong>Human evidence:</strong> ${esc(row.humanEvidenceStatus||'')}</p><p class="evidence-limit">${esc(row.limitations||'')}</p>${evidenceSourceLinks(row.sources)}</div>`).join(''):'<p>No compound-specific mechanism claim is published in this Atlas record yet.</p>';
   const sourceHtml=sources.length?sources.map(s=>`<div class="record-source"><small>${esc(s.type)} · ${esc(s.evidenceGrade)}</small><strong>${esc(s.title)}</strong><p>${esc(s.scope||'')}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">Open source →</a></div>`).join(''):'<p>No resolved source record.</p>';
   const derived=formulaDerivedProperties(x.formula);
   const derivedPropertyHtml=derived.valid?`<div class="record-measurement"><small>Formula-derived properties</small><strong>${Number(derived.molarMassGmol).toLocaleString(undefined,{maximumFractionDigits:3})} g/mol · DBE ${Number(derived.dbe).toLocaleString(undefined,{maximumFractionDigits:2})}</strong><p>Calculated only from the catalog molecular formula using standard atomic weights. These values are not experimental boiling point, density, vapor-pressure, or bioactivity data.</p></div>`:'<div class="record-measurement"><small>Formula-derived properties</small><strong>Unavailable</strong><p>The formula parser did not accept this record, so the Atlas does not infer calculated properties.</p></div>';
@@ -191,23 +197,19 @@ function renderImportedProfile(profile){
   result.hidden=false;
 }
 function filtered(){
-  const q=state.query.trim().toLowerCase();
-  return state.catalog.compounds.filter(x=>{
-    const hay=[x.canonicalName,x.id,x.class,x.subclass,x.formula,x.stereochemistry,x.isomerGroup,...(x.aliases||[]),...(x.aromaDescriptors||[])].join(' ').toLowerCase();
-    return (!q||hay.includes(q))&&(state.family==='all'||x.class===state.family)&&(state.scope==='all'||x.scope===state.scope);
-  });
+  return searchTerpenes(state.searchIndex,{query:state.query,family:state.family,scope:state.scope});
 }
 function card(x){
   const measured=populationFor(x.id).length>0?'<span class="measured-badge">measured data</span>':'';
   return `<article class="card"><div class="card-head"><div><span class="badge">${esc(x.class)}</span>${measured}<h3>${esc(x.canonicalName)}</h3></div><span class="formula">${esc(x.formula||'formula pending')}</span></div><div class="meta"><div><small>Subclass</small><strong>${esc(x.subclass||'—')}</strong></div><div><small>Cannabis</small><strong>${esc(x.cannabisOccurrence||'unknown')}</strong></div></div><div class="chips">${(x.aromaDescriptors||[]).map(v=>`<span class="chip">${esc(v)}</span>`).join('')}</div><details><summary>Evidence & naming</summary><p><strong>Aliases:</strong> ${esc((x.aliases||[]).join(', ')||'None listed')}</p><p><strong>Evidence:</strong> ${esc((x.evidence||[]).join(', '))}</p><p><strong>Grade:</strong> ${esc(x.evidenceGrade||'—')}</p><p>${esc(x.notes||'')}</p></details><button type="button" class="record-button" data-record-id="${esc(x.id)}">Open full record</button></article>`;
 }
 function render(){
+  if(!state.catalog)return;
   const items=filtered();
   $('[data-grid]').innerHTML=items.map(card).join('');
   $('[data-result-count]').textContent=`${items.length} of ${state.catalog.compounds.length} compounds`;
   $('[data-empty]').hidden=items.length!==0;
   for(const button of document.querySelectorAll('[data-record-id]'))button.addEventListener('click',()=>showCompound(button.dataset.recordId));
-  renderCompare();
 }
 function buildCompareOptions(){
   const options=state.catalog.compounds.map(x=>`<option value="${esc(x.id)}">${esc(x.canonicalName)}</option>`).join('');
@@ -234,11 +236,13 @@ function syncCompareUrl(){
   history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);
 }
 function renderCompare(){
+  if(!state.catalog)return;
   const a=state.catalog.compounds.find(x=>x.id===$('[data-compare-a]').value)||state.catalog.compounds[0];
   const b=state.catalog.compounds.find(x=>x.id===$('[data-compare-b]').value)||state.catalog.compounds[1]||a;
   $('[data-compare-grid]').innerHTML=[a,b].map(compareCard).join('');
 }
 $('[data-search]').addEventListener('input',e=>{state.query=e.target.value;render()});
+$('[data-clear-search]')?.addEventListener('click',()=>{state.query='';state.family='all';state.scope='all';$('[data-search]').value='';$('[data-class-filter]').value='all';$('[data-scope-filter]').value='all';renderWheel();render();$('[data-search]').focus()});
 $('[data-class-filter]').addEventListener('change',e=>{state.family=e.target.value;renderWheel();render()});
 $('[data-scope-filter]').addEventListener('change',e=>{state.scope=e.target.value;render()});
 $('[data-compare-a]').addEventListener('change',()=>{renderCompare();syncCompareUrl()});

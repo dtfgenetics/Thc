@@ -268,7 +268,9 @@ function renderPhoneLight(){
  const capability=phoneCapabilityMessage();
  if($('phoneCapabilityStatus').textContent!==capability)$('phoneCapabilityStatus').textContent=capability;
  const l=currentPhoneLux(),stable=phoneSource.value==='sensor'?phoneStableWindow(performance.now()):null,transferLux=transferablePhoneLux(),estimate=selectedPhoneEstimate(transferLux);
- const stability=phoneSource.value!=='sensor'?'Manual lux: no phone-sensor stability check.':stable&&l!==null?'Stable window · mean '+stable.lux.toLocaleString(undefined,{maximumFractionDigits:1})+' lux · '+(stable.cv*100).toFixed(1)+'% CV.':l===null?'Waiting for fresh sensor readings.':phoneSamples.length<PHONE_WINDOW_COUNT?'Collecting fresh readings: '+phoneSamples.length+' / '+PHONE_WINDOW_COUNT+'. Hold still.':'Waiting for a fresh, stable five-reading window. Hold the phone still or use manual lux.';
+ const zeroSensor=phoneSource.value==='sensor'&&l===0;
+ const zeroMessage='The phone reports 0 lux. Uncover the light sensor near the top of the screen and face it toward the light. PPFD and DLI are unavailable until usable light is detected.';
+ const stability=phoneSource.value!=='sensor'?'Manual lux: no phone-sensor stability check.':zeroSensor?zeroMessage:stable&&l!==null?'Stable window · mean '+stable.lux.toLocaleString(undefined,{maximumFractionDigits:1})+' lux · '+(stable.cv*100).toFixed(1)+'% CV.':l===null?'Waiting for fresh sensor readings.':phoneSamples.length<PHONE_WINDOW_COUNT?'Collecting fresh readings: '+phoneSamples.length+' / '+PHONE_WINDOW_COUNT+'. Hold still.':'Waiting for a fresh, stable five-reading window. Hold the phone still or use manual lux.';
  if($('phoneStabilityStatus').textContent!==stability)$('phoneStabilityStatus').textContent=stability;
  $('phoneLuxOut').textContent=l===null?'—':l.toLocaleString(undefined,{maximumFractionDigits:1});
  $('phoneFcOut').textContent=l===null?'—':(l/10.76391041671).toLocaleString(undefined,{maximumFractionDigits:1});
@@ -286,6 +288,7 @@ function renderPhoneLight(){
    document.dispatchEvent(new CustomEvent('lightlab:measurement-transfer',{detail:{id:lastSpectrumId,source:'ambient-lux',model:'spectrum',basis:'ppfd',value:estimate.ppfd,label:'Spectrum estimate: '+spectrumTypes[phoneLightType.value][1]+(window.LightLabNativeAmbientSensor&&phoneSensor instanceof window.LightLabNativeAmbientSensor?' (Android sensor state)':''),receivedAt:phoneReadingAt,expiresAt:phoneReadingAt+1500,capturedAt:new Date(Date.now()-(performance.now()-phoneReadingAt)).toISOString()}}));
   }
  }
+ if(zeroSensor&&!phoneError)phoneStatus.textContent=zeroMessage;
  if(typeof activeSnapshot!=='undefined'&&activeSnapshot?.id===lastSpectrumId&&(!spectrumMode()||!usable||phoneSource.value!=='sensor')){
   ppfd.value='';ppfd.dispatchEvent(new Event('input'));lastSpectrumId=null;
  }
