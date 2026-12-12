@@ -24,14 +24,26 @@ for(const resource of resources){
   else if(byId.has(resource.resourceId)) errors.push(`Duplicate resourceId: ${resource.resourceId}`);
   else byId.set(resource.resourceId,resource);
 
-  if(!resource.path) errors.push(`${resource.resourceId||'unknown'} is missing path.`);
+  const validPath=typeof resource.path==='string' && resource.path.trim().length>0 && !path.isAbsolute(resource.path) && !resource.path.includes('\\') && path.resolve(root,resource.path).startsWith(path.resolve(encRoot,'downloads')+path.sep);
+  if(!validPath) errors.push(`${resource.resourceId||'unknown'}: expected a relative path inside encyclopedia downloads.`);
   if(!arr(resource.lessonIds).length) errors.push(`${resource.resourceId||'unknown'} has no lessonIds.`);
   if(resource.publicationAuthorized===true && resource.status!=='approved') errors.push(`${resource.resourceId}: publicationAuthorized=true requires status=approved.`);
-  else {
-    const file=path.join(root,resource.path);
+  if(resource.status==='approved' && resource.publicationAuthorized!==true) errors.push(`${resource.resourceId}: approved resource requires publicationAuthorized=true.`);
+  if(resource.status==='approved' && (!/^\/(?!\/)[^?#\s]*\/$/.test(resource.publicRoute||'') || String(resource.publicRoute).includes('..'))) errors.push(`${resource.resourceId}: approved resource requires a safe canonical publicRoute.`);
+  if(resource.status!=='approved' && resource.publicRoute) errors.push(`${resource.resourceId}: draft resource must not advertise a publicRoute.`);
+  if(validPath){
+    const file=path.resolve(root,resource.path);
     if(!fs.existsSync(file)) errors.push(`${resource.resourceId}: missing file ${resource.path}`);
     else {
-      const data=readJson(file);
+      let data;
+      try { data=readJson(file); } catch(error) {
+        errors.push(`${resource.resourceId}: unreadable resource JSON (${error.message}).`);
+        continue;
+      }
+      if(!data || typeof data!=='object' || Array.isArray(data)){
+        errors.push(`${resource.resourceId}: resource JSON must be an object.`);
+        continue;
+      }
       if(data.resourceId!==resource.resourceId) errors.push(`${resource.resourceId}: file resourceId mismatch.`);
       if(data.reviewControl?.publicationAuthorized===true && resource.publicationAuthorized!==true){
         errors.push(`${resource.resourceId}: file is publication-authorized but registry is not.`);
