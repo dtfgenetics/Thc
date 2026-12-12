@@ -42,6 +42,13 @@ async function tap(page,selector,mobile){
  else await page.mouse.click(hit.x,hit.y);
  return hit;
 }
+// Compare the real public URL with the explicit renderer opt-in, without overriding
+// browser identity, intercepting requests or changing any security policy.
+for(const path of ['/atlas/','/atlas/?atlas3d=1']){
+ const result=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}});
+ console.log('HTTP preflight '+path+': '+result.status+' '+(result.headers.get('content-type')??'unknown MIME'));
+ await result.body?.cancel();
+}
 const failures=[];
 try{
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
@@ -53,8 +60,14 @@ try{
    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
    page.on('pageerror',e=>errors.push(e.message));
    page.on('response',r=>{const url=new URL(r.url());if(url.origin===origin&&url.pathname.startsWith('/atlas/'))responses.set(url.pathname+url.search,r);});
+   const ordinary=await page.goto(origin+'/atlas/',{waitUntil:'domcontentloaded',timeout:45000});
+   const ordinaryStatus=ordinary?.status();
+   console.log(`${viewport.width}x${viewport.height} ordinary navigation: HTTP ${ordinaryStatus} ${page.url()}`);
    const response=await page.goto(origin+'/atlas/?atlas3d=1',{waitUntil:'domcontentloaded',timeout:45000});
-   assert.equal(response.status(),200);
+   const forcedStatus=response?.status();
+   console.log(`${viewport.width}x${viewport.height} renderer opt-in: HTTP ${forcedStatus} ${page.url()}`);
+   assert.equal(ordinaryStatus,200,'Ordinary public Atlas navigation returned HTTP '+ordinaryStatus);
+   assert.equal(forcedStatus,200,'Explicit renderer opt-in returned HTTP '+forcedStatus);
    assert.equal(new URL(page.url()).origin,origin);
    assert.equal(new URL(page.url()).pathname,'/atlas/');
    await page.waitForFunction(()=>{const host=document.querySelector('[data-plant-3d]');return host?.dataset.renderState==='ready'&&host.dataset.controlsReady==='true';},{timeout:60000});
@@ -83,7 +96,7 @@ try{
    assert.equal(await page.$eval('[data-plant-3d]',host=>host.dataset.isolation),'off');
    assert.equal(await page.$eval('[data-plant-anatomy-label]',label=>label.hidden),true);
    const anatomy=await page.goto(origin+'/atlas/anatomy-explorer/',{waitUntil:'domcontentloaded',timeout:45000});
-   assert.equal(anatomy.status(),200);
+   assert.equal(anatomy?.status(),200,'Anatomy Explorer navigation returned HTTP '+anatomy?.status());
    await tap(page,'#leaf-tissue-controls button[data-tissue="palisade"]',mobile);
    assert.match(await page.$eval('#leaf-tissue-status',e=>e.textContent),/Palisade mesophyll/);
    await tap(page,'#leaf-3d-launch',mobile);
