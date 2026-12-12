@@ -5,6 +5,20 @@ import {readFileSync} from 'node:fs';
 import {importUrl,verifyAsset} from './verify-atlas-runtime-live.mjs';
 
 const origin='https://dtfseeds.com';
+// Keep only bounded, non-secret response metadata needed by hosting support.
+const correlationHeaders=['date','server','content-type','cf-ray','x-request-id','x-correlation-id','x-cache','x-litespeed-cache','retry-after'];
+function responseEvidence(get){
+ const evidence={};
+ for(const name of correlationHeaders){
+  const value=get(name);
+  if(typeof value==='string'&&value.length) evidence[name]=value.replace(/[^\x20-\x7e]/g,'?').slice(0,160);
+ }
+ return evidence;
+}
+function browserEvidence(response){
+ return JSON.stringify(responseEvidence(name=>response?.headers()[name]));
+}
+
 const runtimeUrl=(parent,target)=>{
  const url=new URL(importUrl(readFileSync('site/public-route-patch/'+parent,'utf8'),parent,target,origin+'/'));
  return url.pathname+url.search;
@@ -22,6 +36,10 @@ if(process.argv.includes('--source-contract')){
  for(const selector of ['leaf-tissue-controls','leaf-3d-launch','leaf-3d-host','cell-parts','cell-3d-launch','cell-3d-host']) assert.ok(explorer.includes(selector),'Missing explorer markup: '+selector);
  assert.ok(bootstrap.startsWith('/atlas/atlas-3d-bootstrap.js?'));
  assert.ok(flower.startsWith('/atlas/atlas-flower-geometry.mjs?'));
+ const probe=responseEvidence(name=>({'x-request-id':'request-123','set-cookie':'secret','server':'x'.repeat(200)})[name]);
+ assert.equal(probe['x-request-id'],'request-123');
+ assert.equal(probe.server.length,160);
+ assert.equal(Object.hasOwn(probe,'set-cookie'),false);
  console.log('PASS hosted browser acceptance source contract',bootstrap,flower);
  process.exit(0);
 }
@@ -30,6 +48,7 @@ const browser=await puppeteer.launch({
  executablePath:process.env.CHROME_PATH, headless:true,
  args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']
 });
+console.log('Acceptance Chromium: '+await browser.version());
 async function tap(page,selector,mobile){
  const element=await page.waitForSelector(selector,{visible:true,timeout:15000});
  await element.evaluate(el=>el.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));
@@ -46,7 +65,7 @@ async function tap(page,selector,mobile){
 // browser identity, intercepting requests or changing any security policy.
 for(const path of ['/atlas/','/atlas/?atlas3d=1']){
  const result=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:{'Cache-Control':'no-cache'}});
- console.log('HTTP preflight '+path+': '+result.status+' '+(result.headers.get('content-type')??'unknown MIME'));
+ console.log('HTTP preflight '+path+': '+result.status+' '+JSON.stringify(responseEvidence(name=>result.headers.get(name))));
  await result.body?.cancel();
 }
 const failures=[];
@@ -62,10 +81,10 @@ try{
    page.on('response',r=>{const url=new URL(r.url());if(url.origin===origin&&url.pathname.startsWith('/atlas/'))responses.set(url.pathname+url.search,r);});
    const ordinary=await page.goto(origin+'/atlas/',{waitUntil:'domcontentloaded',timeout:45000});
    const ordinaryStatus=ordinary?.status();
-   console.log(`${viewport.width}x${viewport.height} ordinary navigation: HTTP ${ordinaryStatus} ${page.url()}`);
+   console.log(`${viewport.width}x${viewport.height} ordinary navigation: HTTP ${ordinaryStatus} ${origin}/atlas/ ${browserEvidence(ordinary)}`);
    const response=await page.goto(origin+'/atlas/?atlas3d=1',{waitUntil:'domcontentloaded',timeout:45000});
    const forcedStatus=response?.status();
-   console.log(`${viewport.width}x${viewport.height} renderer opt-in: HTTP ${forcedStatus} ${page.url()}`);
+   console.log(`${viewport.width}x${viewport.height} renderer opt-in: HTTP ${forcedStatus} ${origin}/atlas/?atlas3d=1 ${browserEvidence(response)}`);
    // Preserve ordinary navigation failures while independently exercising an accessible renderer URL.
    if(ordinaryStatus!==200){
     failures.push(viewport.width+'x'+viewport.height+': Ordinary public Atlas navigation returned HTTP '+ordinaryStatus);
@@ -100,6 +119,7 @@ try{
    assert.equal(await page.$eval('[data-plant-3d]',host=>host.dataset.isolation),'off');
    assert.equal(await page.$eval('[data-plant-anatomy-label]',label=>label.hidden),true);
    const anatomy=await page.goto(origin+'/atlas/anatomy-explorer/',{waitUntil:'domcontentloaded',timeout:45000});
+   console.log('Anatomy Explorer HTTP '+anatomy?.status()+' '+browserEvidence(anatomy));
    assert.equal(anatomy?.status(),200,'Anatomy Explorer navigation returned HTTP '+anatomy?.status());
    await tap(page,'#leaf-tissue-controls button[data-tissue="palisade"]',mobile);
    assert.match(await page.$eval('#leaf-tissue-status',e=>e.textContent),/Palisade mesophyll/);
