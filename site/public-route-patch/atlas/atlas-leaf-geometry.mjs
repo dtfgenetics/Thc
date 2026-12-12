@@ -23,3 +23,28 @@ export function buildLeafletSurface(length,width,teeth){
   indices.push(tip-3,tip-2,tip,tip-2,tip-1,tip);
   return {positions,uvs,indices};
 }
+
+ // Sample the actual piecewise planar blade, not the smooth design envelope.
+ // t runs from attachment to apex; u is the fraction of the local serrated width.
+export function sampleLeafletSurface(surface,t,u){
+  if(!Number.isFinite(t)||t<0||t>1||!Number.isFinite(u)||Math.abs(u)>1)throw new RangeError('Invalid leaflet surface coordinates');
+  const {positions:p,indices}=surface;
+  const tip=p.length/3-1,samples=(tip-1)/3;
+  const length=p[tip*3+1];
+  if(t===0)return p.slice(0,3);
+  if(t===1)return p.slice(tip*3,tip*3+3);
+  const row=t*(samples+1),band=Math.min(samples,Math.floor(row)),fraction=row-band;
+  const widthAt=i=>i===0||i===samples+1?0:p[(i*3)*3];
+  const x=u*(widthAt(band)*(1-fraction)+widthAt(band+1)*fraction),y=t*length;
+  const start=band===0?0:6+(band-1)*12;
+  const count=band===0||band===samples?6:12;
+  for(let i=start;i<start+count;i+=3){
+    const [a,b,c]=indices.slice(i,i+3).map(v=>p.slice(v*3,v*3+3));
+    const dx1=b[0]-a[0],dy1=b[1]-a[1],dx2=c[0]-a[0],dy2=c[1]-a[1];
+    const det=dx1*dy2-dx2*dy1;
+    const v=((x-a[0])*dy2-(y-a[1])*dx2)/det;
+    const w=(dx1*(y-a[1])-dy1*(x-a[0]))/det;
+    if(v>=-1e-9&&w>=-1e-9&&v+w<=1+1e-9)return [x,y,a[2]+v*(b[2]-a[2])+w*(c[2]-a[2])];
+  }
+  throw new Error('Leaflet surface sample outside mesh');
+}
