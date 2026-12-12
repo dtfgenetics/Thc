@@ -67,10 +67,10 @@ export function assertPublicHeaderNavigation(content){
   if(JSON.stringify(anchors)!==JSON.stringify(PUBLIC_HEADER_NAV)) throw new Error('Unexpected canonical primary navigation: '+JSON.stringify(anchors));
   for(const match of header.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)){
     const url=new URL(match[1],'https://dtfseeds.com');
-    if(/^\/(?:shop|cart|checkout|product)(?:\/|$)/i.test(url.pathname)||url.searchParams.has('add-to-cart')) throw new Error('Sales-hold header contains commerce navigation');
+    if(/^\/(?:shop|cart|checkout|my-account|product)(?:\/|$)/i.test(url.pathname)||url.searchParams.has('add-to-cart')) throw new Error('Sales-hold header contains commerce navigation');
   }
   if(/aria-label\s*=\s*["']Cart["']/i.test(header)) throw new Error('Sales-hold header contains Cart utility');
-  for(const utility of ['Search DTF Genetics','Account']){
+  for(const utility of ['Search DTF Genetics']){
     if(!header.includes('aria-label="'+utility+'"')) throw new Error('Missing header utility: '+utility);
   }
   return anchors;
