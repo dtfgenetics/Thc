@@ -1,5 +1,5 @@
 {
-  "version": "genesis-140-proposal.8",
+  "version": "genesis-140-proposal.9",
   "status": "Planning register only; 32 earlier local prototype mappings, 108 proposed additional records; held records count as planning slots only",
   "source_versions": [
     "genesis-84-proposal.1"
@@ -5503,20 +5503,31 @@
       "emblems": [
         "assets/environment/earth.png"
       ],
-      "breeder": null,
+      "breeder": "Alwaysweet",
       "generation": null,
-      "character": null,
-      "atk": null,
-      "def": null,
-      "ability_name": null,
-      "ability_text": null,
+      "character": "Rainbow Rosebush",
+      "atk": 2200,
+      "def": 1800,
+      "ability_name": "Rainbow Barrage",
+      "ability_text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
       "status": "expansion_intake_pending_card_design",
       "verification": {
         "status": "user_reported",
         "source": "Owner submission 2026-12-13",
         "print_ready": false,
-        "note": "Breeder and generation not explicitly assigned to this line."
-      }
+        "note": "Mother and father supplied; generation not confirmed.",
+        "breeder_confirmation": {
+          "status": "user_confirmed",
+          "source": "User confirmation 2026-12-13: she is the breeder for these lines"
+        }
+      },
+      "role": "attack",
+      "palette": "Rose red, emerald, amber, iridescent rainbow",
+      "art_description": "A living rose bush as the unmistakable fantasy character, with thorny branches, vivid blooming roses shooting arcs of rainbow light, ancient sandstone terraces, rooted vegetation and a distinct flowering cannabis plant in the foreground. No humanoid replacement. Earth emblem upper left only.",
+      "design_status": "proposed_pending_owner_approval",
+      "balance_status": "untested",
+      "art_description_status": "User-directed rosebush character; remaining composition proposed",
+      "release_status": "hold_for_reconciliation"
     },
     {
       "reserved_collector_id": "142",
@@ -5540,19 +5551,30 @@
         "assets/environment/sweet.png"
       ],
       "chimera": true,
-      "breeder": null,
-      "character": null,
-      "atk": null,
-      "def": null,
-      "ability_name": null,
-      "ability_text": null,
+      "breeder": "Alwaysweet",
+      "character": "Prismatic Guardian",
+      "atk": 1800,
+      "def": 2100,
+      "ability_name": "Prismatic Guard",
+      "ability_text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
       "status": "expansion_intake_pending_card_design",
       "verification": {
         "status": "user_reported",
         "source": "Owner submission 2026-12-13",
         "print_ready": false,
-        "note": "Four ancestral lines supplied; exact crossing order and spelling of carebian, Velveta Breath and Sluricane require confirmation. Breeder credit not explicitly scoped to this line."
-      }
+        "note": "Four ancestral lines supplied; crossing order and spellings remain unconfirmed.",
+        "breeder_confirmation": {
+          "status": "user_confirmed",
+          "source": "User confirmation 2026-12-13: she is the breeder for these lines"
+        }
+      },
+      "role": "defense",
+      "palette": "Amber stone, pink, violet, rainbow crystal",
+      "art_description": "An ancient stone guardian with rainbow crystal armor, surrounded by sweet-colored crystalline foliage and earthy temple ruins; distinct flowering cannabis plant in foreground. Earth and Sweet emblems upper left, equal size.",
+      "design_status": "proposed_pending_owner_approval",
+      "balance_status": "untested",
+      "art_description_status": "proposed",
+      "release_status": "hold_for_reconciliation"
     },
     {
       "reserved_collector_id": "143",
@@ -5560,22 +5582,36 @@
       "category": "strain",
       "pedigree": null,
       "pedigree_as_supplied": "the one a tio backross",
-      "breeder": "alwaysweet",
+      "breeder": "Alwaysweet",
       "generation": null,
       "environment_type_ids": [],
       "emblems": [],
-      "character": null,
-      "atk": null,
-      "def": null,
-      "ability_name": null,
-      "ability_text": null,
+      "character": "Cootie Pie Imp",
+      "atk": 1900,
+      "def": 2100,
+      "ability_name": "Sweet Relief",
+      "ability_text": "Awaken — Restore 600 LP.",
       "status": "expansion_intake_pending_pedigree_and_type",
       "verification": {
         "status": "user_reported",
         "source": "Owner submission 2026-12-13",
         "print_ready": false,
-        "note": "Backcross reported; exact parent name, recurrent parent, backcross number and gameplay Environment not established. Preserve original wording."
-      }
+        "note": "Backcross reported; exact parent name, recurrent parent and backcross number unresolved.",
+        "breeder_confirmation": {
+          "status": "user_confirmed",
+          "source": "User confirmation 2026-12-13: she is the breeder for these lines"
+        }
+      },
+      "role": "support",
+      "proposed_environment_type_ids": [
+        "sweet"
+      ],
+      "palette": "Plum, caramel gold, pink, midnight violet",
+      "art_description": "A mischievous fantasy pastry-shaped imp with a golden lattice crust, expressive face and swirling magical energy; distinct flowering cannabis plant in foreground. Sweet emblem only if type is confirmed.",
+      "design_status": "proposed_pending_owner_approval",
+      "balance_status": "untested",
+      "art_description_status": "proposed",
+      "release_status": "hold_for_reconciliation"
     }
   ],
   "notes": [
@@ -5590,7 +5626,8 @@
     "Revision 5: fill all 24 missing individual artwork briefs and palettes for 033–056. Artwork descriptions are creative design proposals, not cultivar phenotype claims. No game statistics changed.",
     "Revision 6: owner confirmed DTF Genetics breeder credit for 012 Blue Widow F1 Fem; pedigree and print holds retained.",
     "Revision 7: verified candidate breeder editions and original artwork directions for 023–032; source quality, regional ancestry and unknown breeder fields retained. No gameplay or print approvals changed.",
-    "Revision 8: reserve expansion intake IDs 141–143 for Lebanese Rainbow, Rainbow Bright IBL, and Cootie Pie using user-reported pedigree details. Keep the 140-slot balanced baseline unchanged. No runtime, balance or print approval; confirm missing pedigree structure, breeder scope, spelling and environment before promotion."
+    "Revision 8: reserve expansion intake IDs 141–143 for Lebanese Rainbow, Rainbow Bright IBL, and Cootie Pie using user-reported pedigree details. Keep the 140-slot balanced baseline unchanged. No runtime, balance or print approval; confirm missing pedigree structure, breeder scope, spelling and environment before promotion.",
+    "Revision 9: user confirmed Alwaysweet as breeder of all three expansion entries and a rainbow-shooting rosebush character for Lebanese Rainbow. Record proposed art, mechanics and provisional stat budgets; Cootie Pie Sweet assignment is proposed only. Preserve 140-card baseline and print/runtime holds."
   ],
   "verification_summary": {
     "date": "2026-12-12",
