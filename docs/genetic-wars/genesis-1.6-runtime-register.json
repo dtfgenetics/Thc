@@ -1,0 +1,2918 @@
+{
+  "version": "genesis-1.6-runtime-register",
+  "source_local_commit": "58f115a3913d4485c37f951dc73d8adfa9276d3d",
+  "source_roster_version": "genesis-140-proposal.5",
+  "status": "Reference for verified local prototype, not deployed or merged",
+  "strains": [
+    {
+      "collector_id": "001",
+      "engine_id": "S01",
+      "name": "6 Thousand Dollar Snake",
+      "generation": "F1 Reg",
+      "type": "tropical",
+      "atk": 2400,
+      "def": 1800,
+      "character": "Serpent",
+      "ability": "Venom Strike",
+      "effect": "venom",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "002",
+      "engine_id": "S02",
+      "name": "Blue Cali Glue",
+      "generation": "F1 Reg",
+      "type": "gas",
+      "atk": 1600,
+      "def": 2400,
+      "character": "Resin Gorilla",
+      "ability": "Resin Trap",
+      "effect": "resin",
+      "text": "Awaken — One enemy cannot attack during its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "003",
+      "engine_id": "S03",
+      "name": "Blue Bubblegum",
+      "generation": "F1 Reg",
+      "type": "sweet",
+      "atk": 1700,
+      "def": 2100,
+      "character": "Bubble Sorceress",
+      "ability": "Bubble Shield",
+      "effect": "bubble",
+      "text": "Bubble Shield — Once per field stay, prevent combat destruction and resulting LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "004",
+      "engine_id": "S04",
+      "name": "Blue Mango",
+      "generation": "F3 Reg",
+      "type": "tropical",
+      "atk": 2000,
+      "def": 2200,
+      "character": "Ancient Dragon",
+      "ability": "Regeneration",
+      "effect": "regen",
+      "text": "End — Restore 400 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "005",
+      "engine_id": "S05",
+      "name": "Berry Blue",
+      "generation": "F2",
+      "type": "berry",
+      "atk": 1700,
+      "def": 2300,
+      "character": "Frost Wolf",
+      "ability": "Deep Freeze",
+      "effect": "freeze",
+      "text": "Awaken — One enemy loses 600 ATK through its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "006",
+      "engine_id": "S06",
+      "name": "Blue Frequency",
+      "generation": "F1 Reg",
+      "type": "berry",
+      "atk": 2400,
+      "def": 1800,
+      "character": "Energy Entity",
+      "ability": "Frequency Pulse",
+      "effect": "pulse",
+      "text": "Strike — Gain 400 ATK if another Frequency strain is allied.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "007",
+      "engine_id": "S07",
+      "name": "Zestberry",
+      "generation": "F1",
+      "type": "tropical",
+      "atk": 2400,
+      "def": 1600,
+      "character": "Citrus Phoenix",
+      "ability": "Citrus Surge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "008",
+      "engine_id": "S08",
+      "name": "Green Poison",
+      "generation": "F2 Fem",
+      "type": "gas",
+      "atk": 2200,
+      "def": 2000,
+      "character": "Venom Basilisk",
+      "ability": "Poison Cloud",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "009",
+      "engine_id": "S09",
+      "name": "Mighty Mango",
+      "generation": "F1 BX1",
+      "type": "tropical",
+      "atk": 2400,
+      "def": 1600,
+      "character": "Tropical Titan",
+      "ability": "Titan Smash",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "010",
+      "engine_id": "S10",
+      "name": "Mango Bubbles",
+      "generation": "F1",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2300,
+      "character": "Bubble Dragon",
+      "ability": "Bubble Burst",
+      "effect": "burst",
+      "text": "Fall — When destroyed by combat, deal 400 LP damage to your opponent.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "011",
+      "engine_id": "S11",
+      "name": "Berry Lemonade",
+      "generation": "F1",
+      "type": "berry",
+      "atk": 2300,
+      "def": 1900,
+      "character": "Acid Elemental",
+      "ability": "Acid Burst",
+      "effect": "acid",
+      "text": "Awaken — One enemy loses 400 DEF until turn end.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "012",
+      "engine_id": "S12",
+      "name": "Blue Widow",
+      "generation": "F1 Fem",
+      "type": "gas",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Crystal Arachnid",
+      "ability": "Widow’s Web",
+      "effect": "web",
+      "text": "Guard — Reduce the attacker’s ATK by 600 once per field stay.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "013",
+      "engine_id": "S21",
+      "name": "Blue Dream Auto",
+      "generation": "F2 Auto",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2000,
+      "character": "Dream Spirit",
+      "ability": "Dreamwalk",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "014",
+      "engine_id": "S13",
+      "name": "Northern Lights Auto",
+      "generation": "Auto Fem",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2400,
+      "character": "Aurora Bear",
+      "ability": "Aurora Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "015",
+      "engine_id": "S16",
+      "name": "Rainbow Bubblegum",
+      "generation": "F1",
+      "type": "sweet",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Prism Sorceress",
+      "ability": "Prismatic Barrier",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "016",
+      "engine_id": "S22",
+      "name": "Blue Mango",
+      "generation": "F1 Reg",
+      "type": "tropical",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Sapphire Dragon",
+      "ability": "Ancestral Roar",
+      "effect": "roar",
+      "text": "Strike — Gain 400 ATK if another Mango strain is allied.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "017",
+      "engine_id": "S23",
+      "name": "Blue Mango",
+      "generation": "F2 Reg",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2300,
+      "character": "Royal Dragon",
+      "ability": "Royal Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "018",
+      "engine_id": "S24",
+      "name": "Blue Mango",
+      "generation": "F4 Reg",
+      "type": "tropical",
+      "atk": 2300,
+      "def": 2100,
+      "character": "Elder Dragon",
+      "ability": "Ancient Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "019",
+      "engine_id": "S25",
+      "name": "Blue Bubblegum",
+      "generation": "F2",
+      "type": "sweet",
+      "atk": 2000,
+      "def": 2000,
+      "character": "Illusion Enchantress",
+      "ability": "Illusion Guard",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "020",
+      "engine_id": "S26",
+      "name": "Blue Mango F3 × Agent Orange",
+      "generation": "F1 Reg",
+      "type": "tropical",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Solar Warrior",
+      "ability": "Solar Strike",
+      "effect": "solar",
+      "text": "Strike — Gain 400 ATK against a strain in Attack Position.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "021",
+      "engine_id": "S27",
+      "name": "Skunk #1",
+      "generation": "",
+      "type": "gas",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Smog Stalker",
+      "ability": "Pungent Strike",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "022",
+      "engine_id": "S28",
+      "name": "White Widow",
+      "generation": "",
+      "type": "frost",
+      "atk": 2000,
+      "def": 2100,
+      "character": "Glacial Weaver",
+      "ability": "Ice Web",
+      "effect": "web",
+      "text": "Guard — Reduce the attacker’s ATK by 600 once per field stay.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "023",
+      "engine_id": "S29",
+      "name": "White Rhino",
+      "generation": "",
+      "type": "frost",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Glacier Rhino",
+      "ability": "Glacial Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "024",
+      "engine_id": "S30",
+      "name": "Ice",
+      "generation": "",
+      "type": "frost",
+      "atk": 2000,
+      "def": 2100,
+      "character": "Ice Elemental",
+      "ability": "Frost Bind",
+      "effect": "freeze",
+      "text": "Awaken — One enemy loses 600 ATK through its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "025",
+      "engine_id": "S31",
+      "name": "Hindu Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Stone Sentinel",
+      "ability": "Mountain Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "026",
+      "engine_id": "S32",
+      "name": "Afghan Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Ancient Golem",
+      "ability": "Stone Renewal",
+      "effect": "regen",
+      "text": "End — Restore 400 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "027",
+      "engine_id": "S33",
+      "name": "Hash Plant",
+      "generation": "",
+      "type": "earth",
+      "atk": 2000,
+      "def": 2200,
+      "character": "Amber Colossus",
+      "ability": "Amber Bulwark",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "028",
+      "engine_id": "S34",
+      "name": "Master Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 2200,
+      "def": 1900,
+      "character": "Mountain Warden",
+      "ability": "Stonebreaker",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "029",
+      "engine_id": "S35",
+      "name": "Jack Herer",
+      "generation": "",
+      "type": "forest",
+      "atk": 2100,
+      "def": 1900,
+      "character": "Verdant Knight",
+      "ability": "Thorn Mark",
+      "effect": "acid",
+      "text": "Awaken — One enemy loses 400 DEF until turn end.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "030",
+      "engine_id": "S36",
+      "name": "Pine Tar Kush",
+      "generation": "",
+      "type": "forest",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Pine Guardian",
+      "ability": "Root Snare",
+      "effect": "resin",
+      "text": "Awaken — One enemy cannot attack during its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "031",
+      "engine_id": "S37",
+      "name": "Trainwreck",
+      "generation": "",
+      "type": "forest",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Storm Stag",
+      "ability": "Wild Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "032",
+      "engine_id": "S38",
+      "name": "Dutch Treat",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Woodland Sage",
+      "ability": "Forest Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "033",
+      "engine_id": "S101",
+      "name": "Blueberry Butcher",
+      "generation": "",
+      "type": "berry",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Amethyst Berserker",
+      "ability": "Butcher’s Edge",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "034",
+      "engine_id": "S102",
+      "name": "Frequency Shift",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Phase Warden",
+      "ability": "Phase Shield",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "035",
+      "engine_id": "S103",
+      "name": "Blueberry",
+      "generation": "",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Berry Oracle",
+      "ability": "Mystic Harvest",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "036",
+      "engine_id": "S104",
+      "name": "Grape Ape",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2300,
+      "character": "Violet Colossus",
+      "ability": "Violet Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "037",
+      "engine_id": "S105",
+      "name": "Bubblelicious",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Candy Duelist",
+      "ability": "Sugar Rush",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "038",
+      "engine_id": "S106",
+      "name": "Rainbow Belts F1",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Spectrum Archer",
+      "ability": "Spectrum Strike",
+      "effect": "solar",
+      "text": "Strike — Gain 400 ATK against a strain in Attack Position.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "039",
+      "engine_id": "S107",
+      "name": "Wedding Cake",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Ivory Guardian",
+      "ability": "Celebration",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "040",
+      "engine_id": "S108",
+      "name": "Gelato",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Frozen Confectioner",
+      "ability": "Sugar Shatter",
+      "effect": "acid",
+      "text": "Awaken — One enemy loses 400 DEF until turn end.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "041",
+      "engine_id": "S109",
+      "name": "Gorilla Glue #4",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2300,
+      "character": "Amber Juggernaut",
+      "ability": "Amber Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "042",
+      "engine_id": "S110",
+      "name": "Cali Glue",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Resin Warden",
+      "ability": "Resin Cleanse",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "043",
+      "engine_id": "S111",
+      "name": "Sour Diesel",
+      "generation": "",
+      "type": "gas",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Diesel Raider",
+      "ability": "Diesel Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "044",
+      "engine_id": "S112",
+      "name": "Chemdog",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Chemical Hound",
+      "ability": "Chemical Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "045",
+      "engine_id": "S113",
+      "name": "White Russian",
+      "generation": "",
+      "type": "frost",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Glacial Duelist",
+      "ability": "Frozen Blade",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "046",
+      "engine_id": "S114",
+      "name": "Snow White",
+      "generation": "",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Snow Priestess",
+      "ability": "Snow Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "047",
+      "engine_id": "S115",
+      "name": "Snowcap",
+      "generation": "",
+      "type": "frost",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Avalanche Ram",
+      "ability": "Avalanche",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "048",
+      "engine_id": "S116",
+      "name": "White Fire OG",
+      "generation": "",
+      "type": "frost",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Frostfire Knight",
+      "ability": "Frostfire Strike",
+      "effect": "solar",
+      "text": "Strike — Gain 400 ATK against a strain in Attack Position.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "049",
+      "engine_id": "S117",
+      "name": "Black Domina",
+      "generation": "",
+      "type": "earth",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Obsidian Queen",
+      "ability": "Obsidian Edge",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "050",
+      "engine_id": "S118",
+      "name": "LA Confidential",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Silent Sentinel",
+      "ability": "Silent Guard",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "051",
+      "engine_id": "S119",
+      "name": "Bubba Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Stone Behemoth",
+      "ability": "Earthquake",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "052",
+      "engine_id": "S120",
+      "name": "Pakistani Chitral Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Mountain Mystic",
+      "ability": "Ancient Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "053",
+      "engine_id": "S121",
+      "name": "Original Haze IBL S1",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Ancient Druid",
+      "ability": "Ancient Shelter",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "054",
+      "engine_id": "S122",
+      "name": "Durban Poison",
+      "generation": "",
+      "type": "forest",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Venom Lynx",
+      "ability": "Wild Venom",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "055",
+      "engine_id": "S123",
+      "name": "Super Silver Haze",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2300,
+      "character": "Silver Treant",
+      "ability": "Silver Canopy",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "056",
+      "engine_id": "S124",
+      "name": "Kali Mist",
+      "generation": "",
+      "type": "forest",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Mist Huntress",
+      "ability": "Mist Strike",
+      "effect": "solar",
+      "text": "Strike — Gain 400 ATK against a strain in Attack Position.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "057",
+      "engine_id": "S125",
+      "name": "Somango XXL",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Golden Canopy Guardian",
+      "ability": "Canopy Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "058",
+      "engine_id": "S126",
+      "name": "Cali Orange",
+      "generation": "F2 Fem",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Citrus Sentinel",
+      "ability": "Citrus Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "059",
+      "engine_id": "S127",
+      "name": "Agent Orange",
+      "generation": "S1 Fem",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Solar Alchemist",
+      "ability": "Solar Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "060",
+      "engine_id": "S128",
+      "name": "Tangie",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Sunscale Guardian",
+      "ability": "Sunscale Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "061",
+      "engine_id": "S129",
+      "name": "Blackberry Kush",
+      "generation": "",
+      "type": "berry",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Blackthorn Knight",
+      "ability": "Blackthorn Edge",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "062",
+      "engine_id": "S130",
+      "name": "Granddaddy Purple",
+      "generation": "",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Amethyst Elder",
+      "ability": "Amethyst Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "063",
+      "engine_id": "S131",
+      "name": "Purple Punch",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Violet Brawler",
+      "ability": "Counter Punch",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "064",
+      "engine_id": "S132",
+      "name": "Blueberry Muffin",
+      "generation": "",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Berry Hearthkeeper",
+      "ability": "Hearth Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "065",
+      "engine_id": "S133",
+      "name": "Runtz",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Candy Marauder",
+      "ability": "Candy Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "066",
+      "engine_id": "S134",
+      "name": "The Original Z",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Prismatic Sentinel",
+      "ability": "Prism Shield",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "067",
+      "engine_id": "S135",
+      "name": "Candyland",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Sugar Architect",
+      "ability": "Candy Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "068",
+      "engine_id": "S136",
+      "name": "Ice Cream Cake",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Vanilla Enchantress",
+      "ability": "Vanilla Cleanse",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "069",
+      "engine_id": "S137",
+      "name": "OG Kush",
+      "generation": "",
+      "type": "gas",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Obsidian Raider",
+      "ability": "Obsidian Rush",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "070",
+      "engine_id": "S138",
+      "name": "Motorbreath",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Fume Sentinel",
+      "ability": "Fume Guard",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "071",
+      "engine_id": "S139",
+      "name": "GMO",
+      "generation": "",
+      "type": "gas",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Alchemical Sage",
+      "ability": "Alchemical Cleanse",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "072",
+      "engine_id": "S140",
+      "name": "Headband",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Vapor Tactician",
+      "ability": "Vapor Snare",
+      "effect": "resin",
+      "text": "Awaken — One enemy cannot attack during its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "073",
+      "engine_id": "S141",
+      "name": "Snow Lotus",
+      "generation": "",
+      "type": "frost",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Lotus Iceblade",
+      "ability": "Lotus Edge",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "074",
+      "engine_id": "S142",
+      "name": "The White",
+      "generation": "",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Ivory Icewarden",
+      "ability": "White Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "075",
+      "engine_id": "S143",
+      "name": "Jack Frost",
+      "generation": "",
+      "type": "frost",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Winter Trickster",
+      "ability": "Winter Bind",
+      "effect": "freeze",
+      "text": "Awaken — One enemy loses 600 ATK through its next turn.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "076",
+      "engine_id": "S144",
+      "name": "White Queen",
+      "generation": "",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Glacial Queen",
+      "ability": "Glacial Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "077",
+      "engine_id": "S145",
+      "name": "Mazar",
+      "generation": "",
+      "type": "earth",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Sandstone Champion",
+      "ability": "Sandstone Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "078",
+      "engine_id": "S146",
+      "name": "Chocolate Thai",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Bronze Guardian",
+      "ability": "Bronze Shield",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "079",
+      "engine_id": "S147",
+      "name": "Black Afghan",
+      "generation": "",
+      "type": "earth",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Obsidian Seer",
+      "ability": "Obsidian Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "080",
+      "engine_id": "S148",
+      "name": "Purple Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Amethyst Monk",
+      "ability": "Temple Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "081",
+      "engine_id": "S149",
+      "name": "1996 Haze × Blue Mango F2",
+      "generation": "Fem",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Canopy Chimera",
+      "ability": "Canopy Shield",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "082",
+      "engine_id": "S150",
+      "name": "Pine OG",
+      "generation": "",
+      "type": "forest",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Evergreen Colossus",
+      "ability": "Evergreen Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "083",
+      "engine_id": "S151",
+      "name": "Romulan",
+      "generation": "",
+      "type": "forest",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Woodland Oracle",
+      "ability": "Woodland Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "084",
+      "engine_id": "S152",
+      "name": "Amnesia Haze",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Mist Druid",
+      "ability": "Mist Cleanse",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "085",
+      "engine_id": null,
+      "name": "Zestberry F1 × Blue Mango F3",
+      "generation": "",
+      "type": "tropical",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Suncrest Dragon",
+      "ability": "Suncrest Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "held_identity",
+      "print_ready": false
+    },
+    {
+      "collector_id": "086",
+      "engine_id": "S154",
+      "name": "Blue Mango",
+      "generation": "F2 Fem",
+      "type": "tropical",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Sapphire Matriarch",
+      "ability": "Sapphire Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "087",
+      "engine_id": null,
+      "name": "eftooesone",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Mango Moon Guardian",
+      "ability": "Mango Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "held_identity",
+      "print_ready": false
+    },
+    {
+      "collector_id": "088",
+      "engine_id": "S156",
+      "name": "Papaya",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Golden Fruit Guardian",
+      "ability": "Golden Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "089",
+      "engine_id": "S157",
+      "name": "Mandarin Sunset",
+      "generation": "",
+      "type": "tropical",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Sunset Phoenix",
+      "ability": "Sunset Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "090",
+      "engine_id": "S158",
+      "name": "Pineapple Chunk",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Pineapple Colossus",
+      "ability": "Pineapple Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "091",
+      "engine_id": "S159",
+      "name": "Golden Goat BX",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Golden Horn Sage",
+      "ability": "Golden Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "092",
+      "engine_id": "S160",
+      "name": "Lemon OG Haze",
+      "generation": "",
+      "type": "tropical",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Citrus Oracle",
+      "ability": "Citrus Cleanse",
+      "effect": "prism",
+      "text": "Awaken — Remove one active temporary negative effect from a revealed ally.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "093",
+      "engine_id": "S161",
+      "name": "Blue Mystic",
+      "generation": "",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Midnight Mystic",
+      "ability": "Midnight Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "094",
+      "engine_id": "S162",
+      "name": "Member Berry",
+      "generation": "RBX1",
+      "type": "berry",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Berry Vanguard",
+      "ability": "Berry Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "095",
+      "engine_id": "S163",
+      "name": "Planet of the Grapes",
+      "generation": "RBX",
+      "type": "berry",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Violet Astral Knight",
+      "ability": "Violet Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "096",
+      "engine_id": "S164",
+      "name": "Grape Diamonds",
+      "generation": "",
+      "type": "berry",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Diamond Sentinel",
+      "ability": "Diamond Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "097",
+      "engine_id": "S165",
+      "name": "Strawberry Cough",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Crimson Bard",
+      "ability": "Crimson Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "098",
+      "engine_id": "S166",
+      "name": "Purple Sunset",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Twilight Warden",
+      "ability": "Twilight Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "099",
+      "engine_id": "S167",
+      "name": "Raspberry Cough",
+      "generation": "",
+      "type": "berry",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Crimson Huntress",
+      "ability": "Crimson Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "100",
+      "engine_id": "S168",
+      "name": "Blackberry",
+      "generation": "",
+      "type": "berry",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Midnight Bramble",
+      "ability": "Midnight Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "101",
+      "engine_id": "S169",
+      "name": "Bubble Gum",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Candy Guardian",
+      "ability": "Candy Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "102",
+      "engine_id": "S170",
+      "name": "Mandarin Cookies",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Cookieblade Duelist",
+      "ability": "Cookieblade Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "103",
+      "engine_id": "S171",
+      "name": "ETHOS Apex",
+      "generation": "R1",
+      "type": "sweet",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Prism Champion",
+      "ability": "Prism Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "104",
+      "engine_id": "S172",
+      "name": "Sugar Bomb Punch",
+      "generation": "",
+      "type": "sweet",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Sugar Brawler",
+      "ability": "Sugar Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "105",
+      "engine_id": "S173",
+      "name": "Slush Mint Cake",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Mint Citadel Guardian",
+      "ability": "Mint Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "106",
+      "engine_id": "S174",
+      "name": "Strawberry Cookies",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Rose Biscuit Warden",
+      "ability": "Rose Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "107",
+      "engine_id": "S175",
+      "name": "Grandpa's Cookies",
+      "generation": "#8",
+      "type": "sweet",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Confectioner Sage",
+      "ability": "Confectioner Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "108",
+      "engine_id": "S176",
+      "name": "Vanilla Kush",
+      "generation": "",
+      "type": "sweet",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Vanilla Oracle",
+      "ability": "Vanilla Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "109",
+      "engine_id": null,
+      "name": "Green Mango",
+      "generation": "",
+      "type": "gas",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Emerald Mango Basilisk",
+      "ability": "Emerald Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "held_identity",
+      "print_ready": false
+    },
+    {
+      "collector_id": "110",
+      "engine_id": "S178",
+      "name": "Lilac Diesel",
+      "generation": "",
+      "type": "gas",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Lilac Fume Sentinel",
+      "ability": "Lilac Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "111",
+      "engine_id": "S179",
+      "name": "CrescendO",
+      "generation": "",
+      "type": "gas",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Industrial Tempest",
+      "ability": "Industrial Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "112",
+      "engine_id": "S180",
+      "name": "Super Skunk",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Smog Guardian",
+      "ability": "Smog Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "113",
+      "engine_id": "S181",
+      "name": "Swiss Cheese",
+      "generation": "",
+      "type": "gas",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Amber Fume Keeper",
+      "ability": "Amber Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "114",
+      "engine_id": "S182",
+      "name": "AK-48",
+      "generation": "",
+      "type": "gas",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Iron Vanguard",
+      "ability": "Iron Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "115",
+      "engine_id": "S183",
+      "name": "AK-47",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Obsidian Marshal",
+      "ability": "Obsidian Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "116",
+      "engine_id": "S184",
+      "name": "Chronic",
+      "generation": "",
+      "type": "gas",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Resin Sage",
+      "ability": "Resin Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "117",
+      "engine_id": "S185",
+      "name": "Snow Bud",
+      "generation": "",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Snowcrest Guardian",
+      "ability": "Snowcrest Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "118",
+      "engine_id": "S186",
+      "name": "SnowStorm 2",
+      "generation": "",
+      "type": "frost",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Blizzard Ram",
+      "ability": "Blizzard Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "119",
+      "engine_id": "S187",
+      "name": "Tundra #2",
+      "generation": "",
+      "type": "frost",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Tundra Sentinel",
+      "ability": "Tundra Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "120",
+      "engine_id": "S188",
+      "name": "White Gold",
+      "generation": "",
+      "type": "frost",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Golden Ice Queen",
+      "ability": "Golden Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "121",
+      "engine_id": "S189",
+      "name": "White Skunk",
+      "generation": "",
+      "type": "frost",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Frostclaw Raider",
+      "ability": "Frostclaw Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "122",
+      "engine_id": "S190",
+      "name": "Silver Haze",
+      "generation": "",
+      "type": "frost",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Silver Aurora Knight",
+      "ability": "Silver Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "123",
+      "engine_id": "S191",
+      "name": "White Chapel",
+      "generation": "",
+      "type": "frost",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Ice Chapel Keeper",
+      "ability": "Ice Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "124",
+      "engine_id": "S192",
+      "name": "Chrystal",
+      "generation": "",
+      "type": "frost",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Crystal Bulwark",
+      "ability": "Crystal Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "125",
+      "engine_id": "S193",
+      "name": "Critical Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Stonebreaker Titan",
+      "ability": "Stonebreaker Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "126",
+      "engine_id": "S194",
+      "name": "LSD",
+      "generation": "",
+      "type": "earth",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Sandstone Illusionist",
+      "ability": "Sandstone Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "127",
+      "engine_id": "S195",
+      "name": "Ayahuasca Purple",
+      "generation": "",
+      "type": "earth",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Amethyst Stone Warden",
+      "ability": "Amethyst Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "128",
+      "engine_id": "S196",
+      "name": "Aurora Indica",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Amber Earth Sentinel",
+      "ability": "Amber Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "129",
+      "engine_id": "S197",
+      "name": "Kosher Kush",
+      "generation": "",
+      "type": "earth",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Temple Champion",
+      "ability": "Temple Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "130",
+      "engine_id": "S198",
+      "name": "Warlock",
+      "generation": "",
+      "type": "earth",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Obsidian Warlock",
+      "ability": "Obsidian Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "131",
+      "engine_id": "S199",
+      "name": "Pamir Gold",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Highland Gold Guardian",
+      "ability": "Highland Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "132",
+      "engine_id": "S200",
+      "name": "L.A. Ripper",
+      "generation": "",
+      "type": "earth",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Earth Rune Sage",
+      "ability": "Earth Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "133",
+      "engine_id": "S201",
+      "name": "Jock Horror",
+      "generation": "",
+      "type": "forest",
+      "atk": 2300,
+      "def": 1700,
+      "character": "Shadowwood Hunter",
+      "ability": "Shadowwood Strike",
+      "effect": "smash",
+      "text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "134",
+      "engine_id": "S202",
+      "name": "Power Plant",
+      "generation": "",
+      "type": "forest",
+      "atk": 1800,
+      "def": 2300,
+      "character": "Verdant Colossus",
+      "ability": "Verdant Guard",
+      "effect": "royal",
+      "text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "135",
+      "engine_id": "S203",
+      "name": "Arise",
+      "generation": "",
+      "type": "forest",
+      "atk": 1800,
+      "def": 2200,
+      "character": "Dawnwood Druid",
+      "ability": "Dawnwood Wisdom",
+      "effect": "dream",
+      "text": "Awaken — Draw one card.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "136",
+      "engine_id": "S204",
+      "name": "Jack the Ripper",
+      "generation": "F2",
+      "type": "forest",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Thornblade Rogue",
+      "ability": "Thornblade Charge",
+      "effect": "surge",
+      "text": "Gain 400 ATK during your first attack after deployment.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "137",
+      "engine_id": "S205",
+      "name": "Liberty Haze",
+      "generation": "",
+      "type": "forest",
+      "atk": 2200,
+      "def": 1800,
+      "character": "Woodland Liberator",
+      "ability": "Woodland Victory",
+      "effect": "poison",
+      "text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "138",
+      "engine_id": "S206",
+      "name": "Laughing Buddha",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Forest Mystic",
+      "ability": "Forest Renewal",
+      "effect": "renew",
+      "text": "Awaken — Restore 600 LP.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "139",
+      "engine_id": "S207",
+      "name": "G13 Haze",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Canopy Sentinel",
+      "ability": "Canopy Barrier",
+      "effect": "illusion",
+      "text": "Guard — Reduce the attacker’s ATK by 400 for this battle.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    },
+    {
+      "collector_id": "140",
+      "engine_id": "S208",
+      "name": "Euforia",
+      "generation": "",
+      "type": "forest",
+      "atk": 1900,
+      "def": 2100,
+      "character": "Emerald Aegis",
+      "ability": "Emerald Shield",
+      "effect": "aurora",
+      "text": "Guard — Reduce incoming combat LP damage by 400.",
+      "status": "local_playable_prototype",
+      "print_ready": false
+    }
+  ],
+  "environments": [
+    {
+      "collector_id": "ENV-001",
+      "engine_id": "N03",
+      "name": "Tropical Paradise",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "tropical"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 300,
+          "def": 100
+        }
+      },
+      "effect_text": "All revealed Tropical strains gain +300 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-002",
+      "engine_id": "N10",
+      "name": "Berry Highlands",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "berry"
+      ],
+      "emblems": [
+        "assets/environment/berry.png"
+      ],
+      "type_bonuses": {
+        "berry": {
+          "atk": 200,
+          "def": 200
+        }
+      },
+      "effect_text": "All revealed Berry strains gain +200 ATK and +200 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-003",
+      "engine_id": "N11",
+      "name": "Candy Kingdom",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "sweet"
+      ],
+      "emblems": [
+        "assets/environment/sweet.png"
+      ],
+      "type_bonuses": {
+        "sweet": {
+          "atk": 100,
+          "def": 300
+        }
+      },
+      "effect_text": "All revealed Sweet strains gain +100 ATK and +300 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-004",
+      "engine_id": "N12",
+      "name": "Gas Wasteland",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/gas.png"
+      ],
+      "type_bonuses": {
+        "gas": {
+          "atk": 400,
+          "def": 0
+        }
+      },
+      "effect_text": "All revealed Gas strains gain +400 ATK.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-005",
+      "engine_id": "N13",
+      "name": "Frozen Tundra",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/frost.png"
+      ],
+      "type_bonuses": {
+        "frost": {
+          "atk": 0,
+          "def": 400
+        }
+      },
+      "effect_text": "All revealed Frost strains gain +400 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-006",
+      "engine_id": "N14",
+      "name": "Ancient Mountains",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "earth": {
+          "atk": 100,
+          "def": 300
+        }
+      },
+      "effect_text": "All revealed Earth strains gain +100 ATK and +300 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-007",
+      "engine_id": "N15",
+      "name": "Evergreen Sanctuary",
+      "category": "environment",
+      "subtype": "foundational",
+      "eligible_type_ids": [
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "forest": {
+          "atk": 200,
+          "def": 200
+        }
+      },
+      "effect_text": "All revealed Forest strains gain +200 ATK and +200 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-008",
+      "engine_id": "N16",
+      "name": "Twilight Lagoon",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "berry"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/berry.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "berry": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Berry type grants +100 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-009",
+      "engine_id": "N17",
+      "name": "Sugar and Smoke",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "sweet",
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/sweet.png",
+        "assets/environment/gas.png"
+      ],
+      "type_bonuses": {
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        },
+        "gas": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Sweet or Gas type grants +100 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-010",
+      "engine_id": "N18",
+      "name": "Winterwood",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "frost",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/frost.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "frost": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Frost or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-011",
+      "engine_id": "N19",
+      "name": "Ancient Wilds",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "earth",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/earth.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "earth": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Earth or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-012",
+      "engine_id": "N20",
+      "name": "Frozen Highlands",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "frost",
+        "berry"
+      ],
+      "emblems": [
+        "assets/environment/frost.png",
+        "assets/environment/berry.png"
+      ],
+      "type_bonuses": {
+        "frost": {
+          "atk": 100,
+          "def": 100
+        },
+        "berry": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Frost or Berry type grants +100 ATK and +100 DEF.",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-013",
+      "engine_id": "N21",
+      "name": "Candied Oasis",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "sweet"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/sweet.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Sweet type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Tropical and Sweet fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-014",
+      "engine_id": "N22",
+      "name": "Volcanic Lagoon",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/gas.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "gas": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Gas type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Tropical and Gas fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-015",
+      "engine_id": "N23",
+      "name": "Frozen Paradise",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/frost.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "frost": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Frost type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Tropical and Frost fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-016",
+      "engine_id": "N24",
+      "name": "Sunken Temple",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "earth": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Earth type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Tropical and Earth fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-017",
+      "engine_id": "N25",
+      "name": "Emerald Canopy",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "tropical",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/tropical.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "tropical": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Tropical or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Tropical and Forest fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-018",
+      "engine_id": "N26",
+      "name": "Sugarberry Hollow",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "berry",
+        "sweet"
+      ],
+      "emblems": [
+        "assets/environment/berry.png",
+        "assets/environment/sweet.png"
+      ],
+      "type_bonuses": {
+        "berry": {
+          "atk": 100,
+          "def": 100
+        },
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Berry or Sweet type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Berry and Sweet fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-019",
+      "engine_id": "N27",
+      "name": "Midnight Fumes",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "berry",
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/berry.png",
+        "assets/environment/gas.png"
+      ],
+      "type_bonuses": {
+        "berry": {
+          "atk": 100,
+          "def": 100
+        },
+        "gas": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Berry or Gas type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Berry and Gas fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-020",
+      "engine_id": "N28",
+      "name": "Amethyst Highlands",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "berry",
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/berry.png",
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "berry": {
+          "atk": 100,
+          "def": 100
+        },
+        "earth": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Berry or Earth type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Berry and Earth fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-021",
+      "engine_id": "N29",
+      "name": "Moonlit Grove",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "berry",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/berry.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "berry": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Berry or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Berry and Forest fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-022",
+      "engine_id": "N30",
+      "name": "Crystal Confection",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "sweet",
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/sweet.png",
+        "assets/environment/frost.png"
+      ],
+      "type_bonuses": {
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        },
+        "frost": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Sweet or Frost type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Sweet and Frost fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-023",
+      "engine_id": "N31",
+      "name": "Amber Candy Citadel",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "sweet",
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/sweet.png",
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        },
+        "earth": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Sweet or Earth type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Sweet and Earth fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-024",
+      "engine_id": "N32",
+      "name": "Enchanted Sugarwood",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "sweet",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/sweet.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "sweet": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Sweet or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Sweet and Forest fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-025",
+      "engine_id": "N33",
+      "name": "Glacial Foundry",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "gas",
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/gas.png",
+        "assets/environment/frost.png"
+      ],
+      "type_bonuses": {
+        "gas": {
+          "atk": 100,
+          "def": 100
+        },
+        "frost": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Gas or Frost type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Gas and Frost fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-026",
+      "engine_id": "N34",
+      "name": "Obsidian Badlands",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "gas",
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/gas.png",
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "gas": {
+          "atk": 100,
+          "def": 100
+        },
+        "earth": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Gas or Earth type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Gas and Earth fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-027",
+      "engine_id": "N35",
+      "name": "Smoldering Woodland",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "gas",
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/gas.png",
+        "assets/environment/forest.png"
+      ],
+      "type_bonuses": {
+        "gas": {
+          "atk": 100,
+          "def": 100
+        },
+        "forest": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Gas or Forest type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Gas and Forest fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    },
+    {
+      "collector_id": "ENV-028",
+      "engine_id": "N36",
+      "name": "Frostbound Peaks",
+      "category": "environment",
+      "subtype": "duo",
+      "eligible_type_ids": [
+        "frost",
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/frost.png",
+        "assets/environment/earth.png"
+      ],
+      "type_bonuses": {
+        "frost": {
+          "atk": 100,
+          "def": 100
+        },
+        "earth": {
+          "atk": 100,
+          "def": 100
+        }
+      },
+      "effect_text": "Each matching Frost or Earth type grants +100 ATK and +100 DEF.",
+      "artwork_brief": "Coherent Frost and Earth fantasy landscape; exact approved emblems composited centrally.",
+      "artwork_status": "pending",
+      "balance_status": "provisional"
+    }
+  ],
+  "playtest": {
+    "canonical_environments": 28,
+    "canonical_environment_cases": 1570,
+    "playable_strains": 137,
+    "held_strains": 3,
+    "complete_seeded_matches": 398,
+    "total_turns": 6622,
+    "type_matches": 98,
+    "isolated_combat_cases": 2177204,
+    "renderer_tests": 3,
+    "catalog_records": 207,
+    "playable_prototype_records": 188,
+    "draft_records": 19,
+    "allocated_slots": 1000,
+    "type_nonmirror_results": {
+      "tropical": [
+        15,
+        9
+      ],
+      "berry": [
+        10,
+        14
+      ],
+      "sweet": [
+        13,
+        11
+      ],
+      "gas": [
+        14,
+        10
+      ],
+      "frost": [
+        11,
+        13
+      ],
+      "earth": [
+        11,
+        13
+      ],
+      "forest": [
+        10,
+        14
+      ]
+    },
+    "limitations": [
+      "Simple automated strategy, not competitive win-rate forecast. Ascension disabled in type matches.",
+      "Browser localhost navigation blocked by administrator policy.",
+      "Full executable source and approved binary assets remain in local Git bundle; this remote file is runtime reference data."
+    ]
+  }
+}
