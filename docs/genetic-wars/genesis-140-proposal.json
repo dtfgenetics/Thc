@@ -1,5 +1,5 @@
 {
-  "version": "genesis-140-proposal.9",
+  "version": "genesis-140-proposal.10",
   "status": "Planning register only; 32 earlier local prototype mappings, 108 proposed additional records; held records count as planning slots only",
   "source_versions": [
     "genesis-84-proposal.1"
@@ -5562,7 +5562,7 @@
         "status": "user_reported",
         "source": "Owner submission 2026-12-13",
         "print_ready": false,
-        "note": "Four ancestral lines supplied; crossing order and spellings remain unconfirmed.",
+        "note": "Four ancestral lines supplied; crossing order and spellings remain unconfirmed. User now attributes Rainbow Bright parent stock to Mystic Mark; standalone card 142 breeder/edition attribution requires reconciliation with earlier Alwaysweet confirmation.",
         "breeder_confirmation": {
           "status": "user_confirmed",
           "source": "User confirmation 2026-12-13: she is the breeder for these lines"
@@ -5574,44 +5574,64 @@
       "design_status": "proposed_pending_owner_approval",
       "balance_status": "untested",
       "art_description_status": "proposed",
-      "release_status": "hold_for_reconciliation"
+      "release_status": "hold_for_reconciliation",
+      "parent_stock_breeder_as_reported": "Mystic Mark"
     },
     {
       "reserved_collector_id": "143",
       "name": "Cootie Pie",
       "category": "strain",
-      "pedigree": null,
+      "pedigree": "The One IBL × Rainbow Bright",
       "pedigree_as_supplied": "the one a tio backross",
       "breeder": "Alwaysweet",
       "generation": null,
-      "environment_type_ids": [],
-      "emblems": [],
+      "environment_type_ids": [
+        "earth",
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/earth.png",
+        "assets/environment/gas.png"
+      ],
       "character": "Cootie Pie Imp",
       "atk": 1900,
       "def": 2100,
       "ability_name": "Sweet Relief",
       "ability_text": "Awaken — Restore 600 LP.",
-      "status": "expansion_intake_pending_pedigree_and_type",
+      "status": "expansion_intake_pending_card_design",
       "verification": {
         "status": "user_reported",
         "source": "Owner submission 2026-12-13",
         "print_ready": false,
-        "note": "Backcross reported; exact parent name, recurrent parent and backcross number unresolved.",
+        "note": "User reports The One IBL crossed with Rainbow Bright. Parent sex, backcross direction and number unconfirmed. Original The One attribution supported by secondary sources; IBL edition and Rainbow Bright parent attribution user-reported.",
         "breeder_confirmation": {
           "status": "user_confirmed",
           "source": "User confirmation 2026-12-13: she is the breeder for these lines"
-        }
+        },
+        "source_urls": [
+          "https://seedfinder.eu/en/strain-info/thai-truffle/seattle-chronic-seeds/genealogy"
+        ]
       },
       "role": "support",
-      "proposed_environment_type_ids": [
-        "sweet"
-      ],
-      "palette": "Plum, caramel gold, pink, midnight violet",
-      "art_description": "A mischievous fantasy pastry-shaped imp with a golden lattice crust, expressive face and swirling magical energy; distinct flowering cannabis plant in foreground. Sweet emblem only if type is confirmed.",
+      "palette": "Amber, charcoal, earthy bronze, acid green",
+      "art_description": "Mischievous living pie imp with cracked sandstone lattice crust armor, amber resin and green vapor, ancient rocky volcanic ruins, distinct flowering cannabis plant in foreground. Earth and Gas emblems in upper left.",
       "design_status": "proposed_pending_owner_approval",
       "balance_status": "untested",
       "art_description_status": "proposed",
-      "release_status": "hold_for_reconciliation"
+      "release_status": "hold_for_reconciliation",
+      "chimera": true,
+      "parent_line_attribution": [
+        {
+          "name": "The One IBL",
+          "breeder": "Clackamas Coot",
+          "source": "User report; original The One attribution corroborated by SeedFinder, exact IBL edition not independently verified"
+        },
+        {
+          "name": "Rainbow Bright",
+          "breeder": "Mystic Mark",
+          "source": "User report; independent verification pending"
+        }
+      ]
     }
   ],
   "notes": [
@@ -5627,7 +5647,8 @@
     "Revision 6: owner confirmed DTF Genetics breeder credit for 012 Blue Widow F1 Fem; pedigree and print holds retained.",
     "Revision 7: verified candidate breeder editions and original artwork directions for 023–032; source quality, regional ancestry and unknown breeder fields retained. No gameplay or print approvals changed.",
     "Revision 8: reserve expansion intake IDs 141–143 for Lebanese Rainbow, Rainbow Bright IBL, and Cootie Pie using user-reported pedigree details. Keep the 140-slot balanced baseline unchanged. No runtime, balance or print approval; confirm missing pedigree structure, breeder scope, spelling and environment before promotion.",
-    "Revision 9: user confirmed Alwaysweet as breeder of all three expansion entries and a rainbow-shooting rosebush character for Lebanese Rainbow. Record proposed art, mechanics and provisional stat budgets; Cootie Pie Sweet assignment is proposed only. Preserve 140-card baseline and print/runtime holds."
+    "Revision 9: user confirmed Alwaysweet as breeder of all three expansion entries and a rainbow-shooting rosebush character for Lebanese Rainbow. Record proposed art, mechanics and provisional stat budgets; Cootie Pie Sweet assignment is proposed only. Preserve 140-card baseline and print/runtime holds.",
+    "Revision 10: user confirms Cootie Pie Earth/Gas and reports The One IBL × Rainbow Bright, with parental breeder credits Clackamas Coot and Mystic Mark. Preserve Alwaysweet cross credit; hold exact backcross formula and reconcile Rainbow Bright standalone attribution. No balance or runtime change."
   ],
   "verification_summary": {
     "date": "2026-12-12",
