@@ -1,0 +1,102 @@
+{
+  "version": "1.0-proposed",
+  "status": "Internal production plan; printer-specific export and physical proof required before release",
+  "units": "pixels, inches",
+  "ppi": 400,
+  "minimum_effective_source_ppi": 300,
+  "trim_inches": [
+    2.5,
+    3.5
+  ],
+  "trim_px": [
+    1000,
+    1400
+  ],
+  "bleed_each_edge_inches": 0.125,
+  "bleed_px": 50,
+  "canvas_px": [
+    1100,
+    1500
+  ],
+  "trim_rect_xywh": [
+    50,
+    50,
+    1000,
+    1400
+  ],
+  "safe_margin_px": 50,
+  "safe_rect_xywh": [
+    100,
+    100,
+    900,
+    1300
+  ],
+  "color": {
+    "master": "sRGB with embedded ICC",
+    "printer": "Convert only to the selected printer's requested profile and file format"
+  },
+  "art": {
+    "source": "Separate unlettered landscape or character artwork and reusable ornate metallic gold/sapphire frame",
+    "resize": "Uniform scale only; crop or extend background, never stretch; reject insufficient effective source resolution",
+    "emblem": "Exact approved asset bytes, checksum verified before uniform resizing and compositing; never redraw or recolor"
+  },
+  "layout": {
+    "header": "THC only",
+    "footer": "GENETIC WARS TCG",
+    "collector_id": "bottom right inside safe area",
+    "environment": "Original emblem centered above title; duo uses two equal-sized approved emblems centered",
+    "strain": "Original emblem(s) upper-left; verified breeder bottom center",
+    "magic_trap": "No Environment emblem",
+    "stats": "ATK red left, DEF blue right where applicable",
+    "frame": "Ornate metallic gold, sapphire and iridescent accents; no critical details on cut edge"
+  },
+  "data": {
+    "source": "Current canonical runtime register and approved roster, reconcile conflicts before printing",
+    "typography": "Deterministic text rendering; minimum proposed 8 pt for effect text and 7 pt for collector ID; fail rather than silently truncate",
+    "approval": "No final output from unapproved rules, artwork, breeder credit or evidence records"
+  },
+  "outputs": {
+    "bleed_master": "1100x1500 PNG 400 PPI",
+    "trim_preview": "1000x1400 PNG 400 PPI",
+    "printer_export": "Printer-specific profile and exact template; PDF only if accepted",
+    "home_proof": {
+      "sheet_inches": [
+        8.5,
+        11
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "trim_only": true,
+      "left_right_margin_inches": 0.5,
+      "top_bottom_margin_inches": 0.25,
+      "print_scaling": "Actual size / 100%; no fit-to-page",
+      "note": "Nine-up shared cut edges cannot accommodate independent full bleed on US Letter; verify printer nonprintable margins, otherwise use fewer cards."
+    }
+  },
+  "qa": [
+    "Verify dimensions and physical size metadata",
+    "Verify embedded color profile and opaque background",
+    "Verify asset checksum and placement",
+    "Verify all text within safe bounds and readable at actual size",
+    "Compare card name, collector ID, type, effect, ATK and DEF to approved data",
+    "Verify background extends through bleed",
+    "Visually inspect trim and corner tolerance",
+    "Match selected printer template and approve physical proof"
+  ],
+  "first_batch": [
+    "ENV-001",
+    "ENV-002",
+    "ENV-003",
+    "ENV-004",
+    "ENV-005",
+    "ENV-006",
+    "ENV-007"
+  ],
+  "source_references": [
+    "https://www.makeplayingcards.com/faq-photo.aspx",
+    "https://www.superiorpod.com/printing/card-game-printing/"
+  ],
+  "limitations": "Plan only; renderer, artwork and physical proofs are not completed by this contract."
+}
