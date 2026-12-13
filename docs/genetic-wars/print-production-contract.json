@@ -1,35 +1,35 @@
 {
-  "version": "1.0-proposed",
+  "version": "1.1-proposed",
   "status": "Internal production plan; printer-specific export and physical proof required before release",
   "units": "pixels, inches",
-  "ppi": 400,
+  "ppi": 600,
   "minimum_effective_source_ppi": 300,
   "trim_inches": [
     2.5,
     3.5
   ],
   "trim_px": [
-    1000,
-    1400
+    1500,
+    2100
   ],
   "bleed_each_edge_inches": 0.125,
-  "bleed_px": 50,
+  "bleed_px": 75,
   "canvas_px": [
-    1100,
-    1500
+    1650,
+    2250
   ],
   "trim_rect_xywh": [
-    50,
-    50,
-    1000,
-    1400
+    75,
+    75,
+    1500,
+    2100
   ],
-  "safe_margin_px": 50,
+  "safe_margin_px": 75,
   "safe_rect_xywh": [
-    100,
-    100,
-    900,
-    1300
+    150,
+    150,
+    1350,
+    1950
   ],
   "color": {
     "master": "sRGB with embedded ICC",
@@ -37,7 +37,7 @@
   },
   "art": {
     "source": "Separate unlettered landscape or character artwork and reusable ornate metallic gold/sapphire frame",
-    "resize": "Uniform scale only; crop or extend background, never stretch; reject insufficient effective source resolution",
+    "resize": "Uniform scale only; do not stretch, crop approved card art or regenerate its contents. Background can be extended in the layered source before approval. Reject incorrect final geometry and report native effective PPI separately from export PPI.",
     "emblem": "Exact approved asset bytes, checksum verified before uniform resizing and compositing; never redraw or recolor"
   },
   "layout": {
@@ -56,8 +56,8 @@
     "approval": "No final output from unapproved rules, artwork, breeder credit or evidence records"
   },
   "outputs": {
-    "bleed_master": "1100x1500 PNG 400 PPI",
-    "trim_preview": "1000x1400 PNG 400 PPI",
+    "bleed_master": "1650x2250 PNG 600 PPI",
+    "trim_preview": "1500x2100 PNG 600 PPI",
     "printer_export": "Printer-specific profile and exact template; PDF only if accepted",
     "home_proof": {
       "sheet_inches": [
@@ -72,7 +72,18 @@
       "left_right_margin_inches": 0.5,
       "top_bottom_margin_inches": 0.25,
       "print_scaling": "Actual size / 100%; no fit-to-page",
-      "note": "Nine-up shared cut edges cannot accommodate independent full bleed on US Letter; verify printer nonprintable margins, otherwise use fewer cards."
+      "note": "Nine-up shared cut edges cannot accommodate independent full bleed on US Letter; verify printer nonprintable margins, otherwise use fewer cards.",
+      "sheet_px": [
+        5100,
+        6600
+      ],
+      "card_px": [
+        1500,
+        2100
+      ],
+      "left_right_margin_px": 300,
+      "top_bottom_margin_px": 150,
+      "calibration": "1 inch / 25.4 mm square in unused sheet slot when available"
     }
   },
   "qa": [
@@ -98,5 +109,5 @@
     "https://www.makeplayingcards.com/faq-photo.aspx",
     "https://www.superiorpod.com/printing/card-game-printing/"
   ],
-  "limitations": "Plan only; renderer, artwork and physical proofs are not completed by this contract."
+  "limitations": "600 PPI exports do not create new source detail. Size proof can preserve mismatched-aspect artwork with white padding for review only. No final print release until artwork, data, emblems, printer template and physical proof pass."
 }
