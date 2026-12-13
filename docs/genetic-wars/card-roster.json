@@ -1,7 +1,7 @@
 {
-  "version": "1.4-playtest-reference",
-  "source_local_commit": "667906f0516fe8e37a5972979d0b5f581198b219",
-  "status": "Standalone Genetic Wars prototype reference; code bundle separately available; not final print approval or production deployment",
+  "version": "1.5-playtest-reference",
+  "source_local_commit": "275ddbd798a16798e079a18f16b6e795a05a9a2c",
+  "status": "Standalone new game; 32 provisional strain prototypes; no final artwork or competitive approval",
   "visual_contract": {
     "header": "THC only",
     "footer": "GENETIC WARS TCG",
@@ -297,20 +297,22 @@
       ],
       "breeder": "DTF",
       "character": "Citrus Phoenix",
-      "atk": 2600,
+      "atk": 2400,
       "def": 1600,
       "ability_name": "Citrus Surge",
       "ability_text": "Gain 400 ATK during your first attack after deployment.",
       "pedigree": "Blue Mango F2 × Cali Orange",
       "palette": "Orange, gold, sapphire",
-      "notes": "Seed designation unresolved.",
+      "notes": "Seed designation unresolved. Experimental ATK reduction; final review required.",
       "release_status": "hold_for_reconciliation",
       "environment_assignment_status": "proposed",
       "artwork_status": "pending_final_approval",
       "art_description": "Radiant orange-gold citrus phoenix with spread wings, tropical canopy and fruit accents. Include a recognizable flowering cannabis plant without obscuring the character.",
       "art_description_status": "proposed visual direction",
       "engine_status": "prototype",
-      "engine_effect_text": "Gain 400 ATK during your first attack after deployment."
+      "engine_effect_text": "Gain 400 ATK during your first attack after deployment.",
+      "pre_balance_atk": 2600,
+      "balance_status": "provisional_attack_tuning"
     },
     {
       "collector_id": "008",
@@ -355,20 +357,22 @@
       ],
       "breeder": "DTF",
       "character": "Tropical Titan",
-      "atk": 2800,
+      "atk": 2400,
       "def": 1600,
       "ability_name": "Titan Smash",
       "ability_text": "Strike — Target loses 200 DEF for this battle.",
       "pedigree": "Blue Mango F2 × Somango XXL",
       "palette": "Gold, orange, blue",
-      "notes": "Check combat trigger/duration.",
+      "notes": "Check combat trigger/duration. Experimental ATK reduction; final review required.",
       "release_status": "hold_for_reconciliation",
       "environment_assignment_status": "proposed",
       "artwork_status": "pending_final_approval",
       "art_description": "Towering tropical titan with golden armor, mango motifs and jungle temple ruins. Include a recognizable flowering cannabis plant without obscuring the character.",
       "art_description_status": "proposed visual direction",
       "engine_status": "prototype",
-      "engine_effect_text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle."
+      "engine_effect_text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "pre_balance_atk": 2800,
+      "balance_status": "provisional_attack_tuning"
     },
     {
       "collector_id": "010",
@@ -674,20 +678,382 @@
       ],
       "breeder": "DTF",
       "character": "Solar Warrior",
-      "atk": 2500,
+      "atk": 2300,
       "def": 1700,
       "ability_name": "Solar Strike",
       "ability_text": "Strike — Gain 400 ATK against a strain in Attack Position.",
       "pedigree": "Blue Mango F3 × Agent Orange",
       "palette": "Solar orange, crimson, sapphire",
-      "notes": "",
+      "notes": " Experimental ATK reduction; final review required.",
       "release_status": "hold_for_reconciliation",
       "environment_assignment_status": "proposed",
       "artwork_status": "pending_final_approval",
       "art_description": "Armored solar warrior wielding a radiant orange blade, crimson and sapphire accents, tropical ruins. Include a recognizable flowering cannabis plant without obscuring the character.",
       "art_description_status": "proposed visual direction",
       "engine_status": "prototype",
-      "engine_effect_text": "Strike — Gain 400 ATK against a strain in Attack Position."
+      "engine_effect_text": "Strike — Gain 400 ATK against a strain in Attack Position.",
+      "pre_balance_atk": 2500,
+      "balance_status": "provisional_attack_tuning"
+    },
+    {
+      "collector_id": "021",
+      "engine_id": "S27",
+      "name": "Skunk #1",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "gas"
+      ],
+      "emblems": [
+        "assets/environment/gas.png"
+      ],
+      "breeder": null,
+      "character": "Smog Stalker",
+      "atk": 2200,
+      "def": 1800,
+      "ability_name": "Pungent Strike",
+      "ability_text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "engine_effect_text": "Defeat — When winning combat as attacker, deal 400 additional LP damage.",
+      "pedigree": null,
+      "palette": "Acid-green smoke, black armor, amber accents",
+      "art_description": "A stealthy skunk-inspired armored beast emerging from green industrial haze. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "022",
+      "engine_id": "S28",
+      "name": "White Widow",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/frost.png"
+      ],
+      "breeder": null,
+      "character": "Glacial Weaver",
+      "atk": 2000,
+      "def": 2100,
+      "ability_name": "Ice Web",
+      "ability_text": "Guard — Reduce the attacker’s ATK by 600 once per field stay.",
+      "engine_effect_text": "Guard — Reduce the attacker’s ATK by 600 once per field stay.",
+      "pedigree": null,
+      "palette": "Silver, ice blue, violet",
+      "art_description": "A pale crystalline spider spinning frost-covered webs under an aurora. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "023",
+      "engine_id": "S29",
+      "name": "White Rhino",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/frost.png"
+      ],
+      "breeder": null,
+      "character": "Glacier Rhino",
+      "atk": 1900,
+      "def": 2100,
+      "ability_name": "Glacial Guard",
+      "ability_text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "engine_effect_text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "pedigree": null,
+      "palette": "Silver, cobalt, ice blue",
+      "art_description": "A massive rhinoceros guardian in layered ice armor. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "024",
+      "engine_id": "S30",
+      "name": "Ice",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "frost"
+      ],
+      "emblems": [
+        "assets/environment/frost.png"
+      ],
+      "breeder": null,
+      "character": "Ice Elemental",
+      "atk": 2000,
+      "def": 2100,
+      "ability_name": "Frost Bind",
+      "ability_text": "Awaken — One enemy loses 600 ATK through its next turn.",
+      "engine_effect_text": "Awaken — One enemy loses 600 ATK through its next turn.",
+      "pedigree": null,
+      "palette": "Ice blue, white, aurora green",
+      "art_description": "A humanoid ice elemental casting frozen energy in a glacial valley. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "025",
+      "engine_id": "S31",
+      "name": "Hindu Kush",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/earth.png"
+      ],
+      "breeder": null,
+      "character": "Stone Sentinel",
+      "atk": 1900,
+      "def": 2100,
+      "ability_name": "Mountain Guard",
+      "ability_text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "engine_effect_text": "Guard — While in Defense Position, gain 400 DEF for this battle.",
+      "pedigree": null,
+      "palette": "Sandstone, gold, bronze",
+      "art_description": "A towering sandstone guardian standing before ancient mountain temples. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "026",
+      "engine_id": "S32",
+      "name": "Afghan Kush",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/earth.png"
+      ],
+      "breeder": null,
+      "character": "Ancient Golem",
+      "atk": 1800,
+      "def": 2300,
+      "ability_name": "Stone Renewal",
+      "ability_text": "End — Restore 400 LP.",
+      "engine_effect_text": "End — Restore 400 LP.",
+      "pedigree": null,
+      "palette": "Ochre, bronze, moss",
+      "art_description": "An ancient stone golem with luminous amber runes and a rooted temple backdrop. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "027",
+      "engine_id": "S33",
+      "name": "Hash Plant",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/earth.png"
+      ],
+      "breeder": null,
+      "character": "Amber Colossus",
+      "atk": 2000,
+      "def": 2200,
+      "ability_name": "Amber Bulwark",
+      "ability_text": "Guard — Reduce incoming combat LP damage by 400.",
+      "engine_effect_text": "Guard — Reduce incoming combat LP damage by 400.",
+      "pedigree": null,
+      "palette": "Amber, brown, brass",
+      "art_description": "An armored colossus with amber mineral plates among sandstone cliffs. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "028",
+      "engine_id": "S34",
+      "name": "Master Kush",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "earth"
+      ],
+      "emblems": [
+        "assets/environment/earth.png"
+      ],
+      "breeder": null,
+      "character": "Mountain Warden",
+      "atk": 2200,
+      "def": 1900,
+      "ability_name": "Stonebreaker",
+      "ability_text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "engine_effect_text": "Strike — When attacking a defending strain, reduce its DEF by 200 for this battle.",
+      "pedigree": null,
+      "palette": "Bronze, slate, gold",
+      "art_description": "A mountain warrior wielding a stone hammer beside ancient pillars. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "029",
+      "engine_id": "S35",
+      "name": "Jack Herer",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/forest.png"
+      ],
+      "breeder": null,
+      "character": "Verdant Knight",
+      "atk": 2100,
+      "def": 1900,
+      "ability_name": "Thorn Mark",
+      "ability_text": "Awaken — One enemy loses 400 DEF until turn end.",
+      "engine_effect_text": "Awaken — One enemy loses 400 DEF until turn end.",
+      "pedigree": null,
+      "palette": "Emerald, gold, moss",
+      "art_description": "An evergreen knight with a thorn blade in a sunlit forest. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "030",
+      "engine_id": "S36",
+      "name": "Pine Tar Kush",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/forest.png"
+      ],
+      "breeder": null,
+      "character": "Pine Guardian",
+      "atk": 1800,
+      "def": 2300,
+      "ability_name": "Root Snare",
+      "ability_text": "Awaken — One enemy cannot attack during its next turn.",
+      "engine_effect_text": "Awaken — One enemy cannot attack during its next turn.",
+      "pedigree": null,
+      "palette": "Pine green, amber, bark",
+      "art_description": "A massive pine-root guardian trapping foes with spectral vines. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "031",
+      "engine_id": "S37",
+      "name": "Trainwreck",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/forest.png"
+      ],
+      "breeder": null,
+      "character": "Storm Stag",
+      "atk": 2200,
+      "def": 1800,
+      "ability_name": "Wild Charge",
+      "ability_text": "Gain 400 ATK during your first attack after deployment.",
+      "engine_effect_text": "Gain 400 ATK during your first attack after deployment.",
+      "pedigree": null,
+      "palette": "Emerald, teal, lightning gold",
+      "art_description": "A horned woodland stag surrounded by a rushing emerald storm. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
+    },
+    {
+      "collector_id": "032",
+      "engine_id": "S38",
+      "name": "Dutch Treat",
+      "generation": "",
+      "category": "strain",
+      "environment_type_ids": [
+        "forest"
+      ],
+      "emblems": [
+        "assets/environment/forest.png"
+      ],
+      "breeder": null,
+      "character": "Woodland Sage",
+      "atk": 1900,
+      "def": 2100,
+      "ability_name": "Forest Wisdom",
+      "ability_text": "Awaken — Draw one card.",
+      "engine_effect_text": "Awaken — Draw one card.",
+      "pedigree": null,
+      "palette": "Moss, pale gold, jade",
+      "art_description": "A woodland sage with luminous foliage and ancient forest runes. Include a recognizable flowering cannabis plant; keep the character prominent.",
+      "art_description_status": "proposed visual direction",
+      "notes": "Expansion candidate; breeder, pedigree and seed edition unverified. Not a confirmed DTF line.",
+      "engine_status": "prototype",
+      "release_status": "hold_for_reconciliation",
+      "environment_assignment_status": "proposed",
+      "artwork_status": "pending_final_approval",
+      "balance_status": "provisional_expansion"
     }
   ],
   "environments": [
@@ -1286,13 +1652,32 @@
     "original_engine_tests": 39,
     "environment_scenarios": 674,
     "focused_ability_scenarios": 13,
-    "completed_seeded_matches": 100,
-    "total_turns": 1022,
-    "render_tests": 3,
-    "catalog_records": 74,
-    "playable_prototypes": 55,
+    "complete_seeded_matches": 300,
+    "complete_seeded_turns": 4932,
+    "isolated_combat_scenarios": 53248,
+    "expansion_vs_founding": {
+      "matches": 200,
+      "wins": 64,
+      "losses": 136,
+      "draws": 0,
+      "ascension": false,
+      "seat_alternated": true,
+      "policy": "simple automated play; not human win-rate forecast"
+    },
+    "catalog_records": 86,
+    "playable_prototypes": 67,
     "allocated_slots": 1000,
-    "browser_status": "blocked by administrator navigation policy",
-    "remote_source_status": "local Git commit only; this branch contains reference documentation, not the executable game"
+    "render_tests": 3,
+    "browser_status": "blocked by local navigation policy",
+    "remote_source_status": "this PR documents the roster; executable game source and original PNGs are in separate local Git bundle"
+  },
+  "coverage": {
+    "tropical": 8,
+    "berry": 4,
+    "sweet": 4,
+    "gas": 4,
+    "frost": 4,
+    "earth": 4,
+    "forest": 4
   }
 }
