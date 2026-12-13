@@ -1,5 +1,5 @@
 {
-  "version": "genesis-140-proposal.5",
+  "version": "genesis-140-proposal.6",
   "status": "Planning register only; 32 earlier local prototype mappings, 108 proposed additional records; held records count as planning slots only",
   "source_versions": [
     "genesis-84-proposal.1"
@@ -594,7 +594,7 @@
       "emblems": [
         "assets/environment/gas.png"
       ],
-      "breeder": null,
+      "breeder": "DTF Genetics",
       "character": "Crystal Arachnid",
       "atk": 2200,
       "def": 1800,
@@ -602,7 +602,7 @@
       "ability_text": "Guard — Reduce the attacker’s ATK by 600 once per field stay.",
       "pedigree": null,
       "palette": "Sapphire, silver, midnight black",
-      "notes": "Pedigree unresolved; verify runtime trigger.",
+      "notes": "Breeder confirmed by owner; pedigree unresolved; verify runtime trigger.",
       "release_status": "hold_for_reconciliation",
       "environment_assignment_status": "proposed",
       "artwork_status": "pending_final_approval",
@@ -617,8 +617,14 @@
       "verification": {
         "status": "owner_or_identity_review",
         "source_urls": [],
-        "note": "DTF edition listed; Dinafem also has Blue Widow. Exact parentage unknown.",
-        "print_ready": false
+        "note": "DTF Genetics breeder credit confirmed by owner for this edition. Exact parental lineage remains unverified.",
+        "print_ready": false,
+        "breeder_confirmation": {
+          "status": "owner_confirmed",
+          "source": "Owner confirmation in Genetic Wars card production discussion",
+          "date": "2026-12-13",
+          "scope": "Blue Widow F1 Fem edition; no claim of original Blue Widow cultivar origin"
+        }
       }
     },
     {
@@ -5301,7 +5307,8 @@
     "Dual-type assignments remain independently reviewable; primary type count excludes secondary membership.",
     "Revision 3: reviewed all 27 previously unresolved names plus six edition mismatches. Retain proposed collector IDs, stats and primary types; candidate editions require approval. Historical records do not qualify as verified origin.",
     "Revision 4: upgraded 34 catalog associations to breeder-specific release records. No gameplay values or existing names/editions changed. Candidate edition is separate from approved edition; blank pedigree is intentional where not disclosed.",
-    "Revision 5: fill all 24 missing individual artwork briefs and palettes for 033–056. Artwork descriptions are creative design proposals, not cultivar phenotype claims. No game statistics changed."
+    "Revision 5: fill all 24 missing individual artwork briefs and palettes for 033–056. Artwork descriptions are creative design proposals, not cultivar phenotype claims. No game statistics changed.",
+    "Revision 6: owner confirmed DTF Genetics breeder credit for 012 Blue Widow F1 Fem; pedigree and print holds retained."
   ],
   "verification_summary": {
     "date": "2026-12-12",
