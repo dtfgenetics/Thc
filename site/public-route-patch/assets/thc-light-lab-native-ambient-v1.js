@@ -23,7 +23,13 @@
   let p;try{p=JSON.parse(event.data)}catch{return}
   const sensor=active;
   if(!sensor||p.session!==sensor.session)return;
-  if(p.type==='error'){sensor.dispatchEvent(new Event('error'));return}
+  if(p.type==='error'){
+   // The existing native app sends this exact lifecycle message. Do not echo
+   // arbitrary bridge text or confuse pausing with denied sensor permission.
+   const error=new Event('error');
+   error.error={name:p.message==='Phone measurement paused.'?'AbortError':'NotReadableError'};
+   sensor.dispatchEvent(error);return;
+  }
   const state=p.type==='state';
   if(state&&(typeof p.sensorTimestampNs!=='string'||!/^(0|[1-9][0-9]{0,18})$/.test(p.sensorTimestampNs)||!Number.isFinite(p.hardwareAgeMs)||p.hardwareAgeMs<0))return;
   if(!['reading','state'].includes(p.type)||!Number.isSafeInteger(p.sequence)||p.sequence<=sensor.lastSequence||
