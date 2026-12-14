@@ -6,6 +6,15 @@ export function parseLightValue(value,min,max){
  return Number.isFinite(n)&&n>=min&&n<=max?n:null;
 }
 
+// Preserve small positive measurements instead of displaying them as zero.
+// This changes presentation only; calculations retain the original value.
+export function formatLightReadout(value,digits=1,missing='—'){
+ const n=parseLightValue(value,0,Number.MAX_VALUE);
+ if(n===null)return missing;
+ const rounded=n.toFixed(digits);
+ return n>0&&Number(rounded)===0?n.toPrecision(2):rounded;
+}
+
 // Preserve missing readings and use the selected light pattern in every report.
 export function calculateSurveyLight({ppfd,hours,lightPattern='constant',schedule=[]}={}){
  const p=parseLightValue(ppfd,0,3000),h=parseLightValue(hours,1,24);
