@@ -12,15 +12,29 @@ const reject=reason=>{throw new Error(reason);};
 // Mirror the native fixed-setting ten-frame acceptance and reference fit.
  // This verifies internal consistency only, not the authenticity of the sensor or reference.
 function iosEvidenceVerifier(corpus){
+ const locked=corpus?.schema==='thc-light-ios-calibration-corpus@2';
+ if(corpus?.schema!==undefined&&corpus.schema!==null&&!locked)return null;
+ if(locked&&!uuid(corpus.physicalUnit))return null;
  const mean=a=>a.reduce((s,v)=>s+v/a.length,0);
  const positive=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
  function accepted(c){
-  if(!c||c.schema!=='thc-light-ios-bgra-series@1'||c.status!=='uncalibrated'||
+  if(!c||c.schema!==(locked?'thc-light-ios-locked-bgra-series@1':'thc-light-ios-bgra-series@1')||c.status!=='uncalibrated'||
      !label(c.hardware)||c.hardware==='unknown'||!label(c.os)||!['front','back'].includes(c.camera)||
      !Number.isSafeInteger(c.width)||c.width<=0||!Number.isSafeInteger(c.height)||c.height<=0||
      !Array.isArray(c.samples)||c.samples.length!==10)return null;
   const first=c.samples[0];
   if(!first||!positive(first.exposureSeconds)||first.exposureSeconds>.25||!positive(first.iso))return null;
+  if(locked){
+   const r=c.requestedExposure;
+   if(c.exposureBasis!=='synchronized-device-lock@1'||c.processingVersion!=='ios-bgra-linear-luma@1'||
+      c.physicalUnitID!==corpus.physicalUnit||!uuid(c.captureSessionID)||
+      !dateMs(c.completedAtEpochMs)||c.completedAtEpochMs>=8640000000000000||
+      !Number.isFinite(c.appliedAtSeconds)||c.appliedAtSeconds<0||c.appliedAtSeconds>first.timestampSeconds||
+      !r||!positive(r.seconds)||r.seconds>.25||!positive(r.iso)||
+      Math.abs(r.seconds-first.exposureSeconds)>.02*r.seconds||Math.abs(r.iso-first.iso)>.02*r.iso||
+      !Array.isArray(c.exifEvidence)||c.exifEvidence.length!==10||c.exifEvidence.some((e,i)=>
+       !e||e.timestampSeconds!==c.samples[i].timestampSeconds||!positive(e.exifSeconds)||!positive(e.exifISO)))return null;
+  }else if(c.exposureBasis!=null&&c.exposureBasis!=='frame-exif@1')return null;
   let last=-1;
   for(const s of c.samples){
    if(!s||typeof s.timestampSeconds!=='number'||!Number.isFinite(s.timestampSeconds)||s.timestampSeconds<=last||s.timestampSeconds<0||
@@ -31,17 +45,25 @@ function iosEvidenceVerifier(corpus){
   if(!positive(signal))return null;
   const cv=Math.sqrt(c.samples.reduce((a,s)=>a+(s.relativeSignal/signal-1)**2,0)/9);
   if(!Number.isFinite(cv)||cv>.02)return null;
-  return {signal,start:first.timestampSeconds,end:last,identity:JSON.stringify([c.hardware,c.os,c.camera,c.width,c.height,first.exposureSeconds,first.iso])};
+  const orderEnd=locked?c.completedAtEpochMs:last,orderStart=locked?orderEnd-(last-first.timestampSeconds)*1000:first.timestampSeconds;
+  if(!Number.isFinite(orderStart)||orderStart<0)return null;
+  return {signal,start:first.timestampSeconds,end:last,orderStart,orderEnd,
+   identity:JSON.stringify([c.hardware,c.os,c.camera,c.width,c.height,first.exposureSeconds,first.iso,c.schema,locked?c.processingVersion:null])};
  }
  if(!corpus||!['physicalUnit','diffuser','spectrum','referenceInstrument','referenceCalibration'].every(k=>label(corpus[k]))||
     !basisUnit(corpus.basis)||!Array.isArray(corpus.observations)||corpus.observations.length<8||corpus.observations.length>100)return null;
  let prior=-1,identity=null,fitSession=null;
+ const sessionEnds=new Map();
  const ids=new Set(),fit=[],holdout=[];
  for(const o of corpus.observations){
   if(!o||!label(o.id)||ids.has(o.id)||!label(o.session)||o.sameSetupConfirmed!==true||!positive(o.reference))return null;
   const c=accepted(o.capture);
-  if(!c||c.start<=prior||(identity!==null&&identity!==c.identity))return null;
-  ids.add(o.id);prior=c.end;identity=c.identity;
+  if(!c||c.orderStart<=prior||(identity!==null&&identity!==c.identity))return null;
+  if(locked){
+   if(c.start<=(sessionEnds.get(o.capture.captureSessionID)??-1))return null;
+   sessionEnds.set(o.capture.captureSessionID,c.end);
+  }
+  ids.add(o.id);prior=c.orderEnd;identity=c.identity;
   const p={signal:c.signal,reference:o.reference};
   if(o.phase==='fit'){
    if(holdout.length||(fitSession!==null&&fitSession!==o.session))return null;
@@ -72,7 +94,9 @@ function iosEvidenceVerifier(corpus){
  if(mean(errors)>10||errors[Math.ceil(.95*errors.length)-1]>15)return null;
  return capture=>{
   const c=accepted(capture);
-  if(!c||c.identity!==identity||c.start<=prior)return null;
+  if(!c||c.identity!==identity||c.orderStart<=prior)return null;
+  if(locked&&c.start<=(sessionEnds.get(capture.captureSessionID)??-1))return null;
+  if(locked&&(c.signal<Math.min(...holdout.map(p=>p.signal))||c.signal>Math.max(...holdout.map(p=>p.signal))))return null;
   const value=interpolate(c.signal);
   return value===null?null:{value,start:c.start,end:c.end};
  };
@@ -89,9 +113,10 @@ export function evaluateNativeCameraCapture(corpus,capture){
 }
 
 export function nativeCameraReading(packet,{wallNow=Date.now(),now=performance.now()}={}){
- if(!packet||packet.schema!=='thc-native-camera-reading@1'||!label(packet.id,160)||
+ if(!packet||packet.schema!==(packet.calibrationEvidence?.schema==='thc-light-ios-calibration-corpus@2'?'thc-native-camera-reading@2':'thc-native-camera-reading@1')||!label(packet.id,160)||
     !dateMs(packet.capturedAtEpochMs)||!Number.isFinite(wallNow)||
     packet.capturedAtEpochMs>wallNow||wallNow-packet.capturedAtEpochMs>=1500)return null;
+ if(packet.schema==='thc-native-camera-reading@2'&&packet.capturedAtEpochMs!==packet.capture?.completedAtEpochMs)return null;
  const result=evaluateNativeCameraCapture(packet.calibrationEvidence,packet.capture);
  if(!result)return null;
  const age=wallNow-packet.capturedAtEpochMs;
