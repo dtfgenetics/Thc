@@ -33,3 +33,7 @@ Node 22+, ESM. Run npm --prefix apps/community-deals test after the test files a
 5. Register route only after mobile, accessibility, navigation, and live release checks.
 
 Evidence and approvals in offline tests are assertions, not external verification. URL checks are publication-only, not SSRF protection. No merchant or code is live. Do not add this application to production navigation yet.
+
+## Local administration
+
+See [OPERATIONS.md](docs/OPERATIONS.md) for the trusted local operator CLI, command inputs and staging workflow. This is not an internet-facing dashboard.
