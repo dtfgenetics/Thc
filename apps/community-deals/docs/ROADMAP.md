@@ -37,3 +37,12 @@ Query strings and fragments are deliberately rejected until merchant-specific al
 - [ ] Authenticate actor resolution, scope collectors to specific sources, qualify the SQLite runtime, enforce private filesystem placement, implement backup/restore and migration upgrades, and test production revocation delivery.
 
 No database, private partner information or live coupon is committed. See SECURITY.md for constraints. Full suite and exact-head CI have not been rerun in this session.
+
+## Local operator and offer browsing milestone
+
+- [x] Local POSIX operator CLI, review queue, approval/revocation and public staging; private path checks.
+- [x] Search both public and exclusive sections; code-only and actual merchant expiry filters; result counts.
+- [x] Twelve new regression cases passed; 45/45 locally available tests passed (the earlier verification/publication suites were not present in this local checkout and were not rerun here). CLI smoke test passed, including mode 0600 database and valid empty staged JSON.
+- [ ] Browser administration, independent authentication/authorization, source-scoped collectors, real merchant evidence, backup/restore, route registration, full CI, served-page QA and release gateway.
+
+The local operator uses a single trusted OS account with all commands available; it does not implement individual user permissions. No real offers or production writes.
