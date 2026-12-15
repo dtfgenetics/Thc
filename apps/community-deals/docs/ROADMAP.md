@@ -46,3 +46,11 @@ No database, private partner information or live coupon is committed. See SECURI
 - [ ] Browser administration, independent authentication/authorization, source-scoped collectors, real merchant evidence, backup/restore, route registration, full CI, served-page QA and release gateway.
 
 The local operator uses a single trusted OS account with all commands available; it does not implement individual user permissions. No real offers or production writes.
+
+## Authorized feed milestone
+
+- [x] Locally supplied JSON adapter, stable source-qualified IDs, transactional batch imports, duplicate and replay checks, and source-scoped writes.
+- [x] Ten new feed tests; 55/55 locally available tests passed on Node 22.16.0. The two earlier suites absent from this checkout were not rerun.
+- [ ] Provider-specific authorized API adapters, real feed permissions/credentials, network protections, scheduled collection, real approvals, and deployment.
+
+The adapter accepts a normalized JSON format, not arbitrary merchant exports. No real data added. Local operator remains a trusted OS account; remote authentication remains outstanding.
