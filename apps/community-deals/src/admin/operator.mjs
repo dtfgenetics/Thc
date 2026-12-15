@@ -15,7 +15,7 @@ export function requirePrivatePath(file,uid){
 const commands=Object.freeze({
   merchant:['admin','putMerchant'],source:['admin','putSource'],ingest:['collector','ingest'],
   evidence:['reviewer','recordEvidence'],review:['reviewer','review'],authorize:['admin','authorize'],
-  queue:['reviewer','queue'],audit:['admin','audit'],stage:['publisher','prepare']
+  feed:['collector','importFeed'],queue:['reviewer','queue'],audit:['admin','audit'],stage:['publisher','prepare']
 });
 export function runOperator({file,command,input=null,clock=()=>new Date().toISOString()}){
   if(!Object.hasOwn(commands,command))throw new Error('unknown-command');
@@ -25,7 +25,7 @@ export function runOperator({file,command,input=null,clock=()=>new Date().toISOS
   const [role,method]=commands[command];
   const oldMask=process.umask(0o077);let store;
   try{
-    store=openPrivateStore(file,{actor:()=>({id:'local-uid:'+uid,roles:[role]}),clock});
+    store=openPrivateStore(file,{actor:()=>({id:'local-uid:'+uid,roles:[role],sourceIds:['feed','ingest'].includes(command)?[input.sourceId]:[]}),clock});
     requirePrivatePath(file,uid);
     const result=store[method](input);
     if(command==='stage')return {changed:result.release.changed,body:result.release.body};
