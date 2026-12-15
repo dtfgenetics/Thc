@@ -20,3 +20,7 @@ Only prepare().release.body is intended as a public artifact. Rejection diagnost
 
 ## Local checks
 Run node --test test/private-store.test.mjs from the app directory. All test records are fictional.
+
+## Local operator boundary
+
+The local CLI checks private POSIX directory ownership and mode, rejects symlinked and multiply linked database paths, and creates files with a restrictive umask. It trusts a single local OS account and does not independently authenticate human users or isolate roles from each other. It must never be exposed as an HTTP handler. See OPERATIONS.md. Production isolation and multi-user security remain outstanding.
