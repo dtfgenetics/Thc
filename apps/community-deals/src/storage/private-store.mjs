@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { candidateRevision, id, timestamp } from '../domain/contracts.mjs';
 import { prepareRelease } from '../publication/prepare-release.mjs';
 import { isAbsolute } from 'node:path';
+import {normalizeFeed} from '../ingestion/merchant-feed.mjs';
 
 // Offline adapter. Actor identity must be resolved by a trusted server-side composition root.
 // A caller-supplied actor is NOT authentication. Keep database outside Git and public web roots.
@@ -39,10 +40,19 @@ export function openPrivateStore(filename, { actor, clock }) {
   function write(role,action,subject,work){
     const a=actor();requireValue(has(a,role),'forbidden');const t=now();requireValue(id(subject)||/^[a-f0-9]{64}$/.test(subject),'invalid-subject');
     db.exec('BEGIN IMMEDIATE');
-    try{const result=work(t,a.id);run('INSERT INTO audit(actor,action,subject,at) VALUES(?,?,?,?)',a.id,action,subject,t);db.exec('COMMIT');return result;}
+    try{const result=work(t,a.id,a);run('INSERT INTO audit(actor,action,subject,at) VALUES(?,?,?,?)',a.id,action,subject,t);db.exec('COMMIT');return result;}
     catch(e){db.exec('ROLLBACK');throw e;}
   }
   function revisionRecord(revision){const r=decode(get('SELECT body FROM revisions WHERE revision=?',revision));requireValue(r,'unknown-revision');return r;}
+  function ingestCandidate(c){
+      const revision=candidateRevision(c),s=decode(get('SELECT body FROM sources WHERE id=?',c.sourceId));
+      requireValue(s?.enabled===true&&s.merchantId===c.merchantId,'source-not-authorized');
+      const prior=get('SELECT r.source_id,r.revision FROM candidates c JOIN revisions r ON r.revision=c.revision WHERE c.id=?',c.id);requireValue(!prior||prior.source_id===c.sourceId,'candidate-source-immutable');
+      requireValue(!prior||prior.revision===revision||!get('SELECT revision FROM revisions WHERE revision=?',revision),'historical-revision-replay');
+      if(prior?.revision===revision)return {revision,changed:false};
+      run('INSERT OR IGNORE INTO revisions VALUES(?,?,?,?)',revision,c.id,c.sourceId,encode(c));
+      run('INSERT INTO candidates VALUES(?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision',c.id,revision);return {revision,changed:true};
+  }
   return Object.freeze({
     putMerchant(m){return write('admin','merchant',m?.id,()=>{
       requireValue(id(m.id)&&typeof m.enabled==='boolean'&&[m.hosts,m.evidenceHosts].every(a=>Array.isArray(a)&&a.length>0&&a.every(host)),'invalid-merchant');
@@ -53,14 +63,23 @@ export function openPrivateStore(filename, { actor, clock }) {
       const old=get('SELECT merchant_id FROM sources WHERE id=?',s.id);requireValue(!old||old.merchant_id===s.merchantId,'source-merchant-immutable');
       run('INSERT INTO sources VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body',s.id,s.merchantId,encode({schemaVersion:1,id:s.id,merchantId:s.merchantId,enabled:s.enabled,redistributionAllowed:s.redistributionAllowed,kind:s.kind}));
     });},
-    ingest(c){return write('collector','candidate',c?.id,()=>{
-      const revision=candidateRevision(c),s=decode(get('SELECT body FROM sources WHERE id=?',c.sourceId));
-      requireValue(s?.enabled===true&&s.merchantId===c.merchantId,'source-not-authorized');
-      const prior=get('SELECT r.source_id,r.revision FROM candidates c JOIN revisions r ON r.revision=c.revision WHERE c.id=?',c.id);requireValue(!prior||prior.source_id===c.sourceId,'candidate-source-immutable');
-      requireValue(!prior||prior.revision===revision||!get('SELECT revision FROM revisions WHERE revision=?',revision),'historical-revision-replay');
-      run('INSERT OR IGNORE INTO revisions VALUES(?,?,?,?)',revision,c.id,c.sourceId,encode(c));
-      run('INSERT INTO candidates VALUES(?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision',c.id,revision);return revision;
-    });},
+    ingest(c){return write('collector','candidate',c?.id,(_t,_actorId,a)=>{requireValue(Array.isArray(a.sourceIds)&&a.sourceIds.includes(c.sourceId),'source-scope-forbidden');return ingestCandidate(c).revision;});},
+    importFeed(batch){
+      requireValue(batch?.schemaVersion===1&&Object.keys(batch).length===3&&Object.hasOwn(batch,'rows'),'invalid-feed-envelope');
+      return write('collector','feed-import',batch.sourceId,(_t,_actorId,a)=>{
+        requireValue(Array.isArray(a.sourceIds)&&a.sourceIds.includes(batch.sourceId),'source-scope-forbidden');
+        const source=decode(get('SELECT body FROM sources WHERE id=?',batch.sourceId));
+        const candidates=normalizeFeed(source,batch.rows);
+        const merchant=decode(get('SELECT body FROM merchants WHERE id=?',source.merchantId));
+        requireValue(merchant?.enabled===true,'merchant-not-approved');
+        const records=candidates.map(c=>{
+          let u;try{u=new URL(c.destination)}catch{throw new TypeError('unapproved-destination')}
+          requireValue(u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&merchant.hosts.includes(u.hostname),'unapproved-destination');
+          return {id:c.id,...ingestCandidate(c)};
+        });
+        return {received:records.length,changed:records.filter(r=>r.changed).length,records};
+      });
+    },
     recordEvidence(e){return write('reviewer','evidence',e?.id,(t)=>{
       const c=revisionRecord(e.revision);requireValue(e.schemaVersion===1&&id(e.id)&&e.sourceId===c.sourceId&&Number.isFinite(timestamp(e.verifiedAt))&&timestamp(e.verifiedAt)<=timestamp(t)&&typeof e.url==='string','invalid-evidence');
       run('INSERT INTO evidence VALUES(?,?,?)',e.id,e.revision,encode({schemaVersion:1,id:e.id,revision:e.revision,sourceId:e.sourceId,verifiedAt:e.verifiedAt,url:e.url}));
