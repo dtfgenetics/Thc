@@ -7,7 +7,7 @@ import {openPrivateStore} from '../src/storage/private-store.mjs';
 const now='2026-12-15T12:00:00.000Z';
 const c={schemaVersion:1,id:'demo',merchantId:'m',sourceId:'s',title:'Fictional gardening tool',terms:'Fixture only',kind:'exclusive',code:'DEMO',destination:'https://example.org/',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null};
 function setup(t,file=':memory:'){
-  let roles=['admin','collector','reviewer','publisher'];const opts={actor:()=>({id:'private-user',roles}),clock:()=>now};let s=openPrivateStore(file,opts);t.after(()=>s?.close());
+  let roles=['admin','collector','reviewer','publisher'];const opts={actor:()=>({id:'private-user',roles,sourceIds:['s']}),clock:()=>now};let s=openPrivateStore(file,opts);t.after(()=>s?.close());
   s.putMerchant({id:'m',enabled:true,hosts:['example.org'],evidenceHosts:['example.org']});s.putSource({schemaVersion:1,id:'s',merchantId:'m',enabled:true,redistributionAllowed:true,kind:'merchant'});
   const revision=s.ingest(c);const evidence={schemaVersion:1,id:'e1',revision,sourceId:'s',verifiedAt:now,url:'https://example.org/terms'};const review={candidateId:'demo',revision,evidenceId:'e1',decision:'approved',affiliate:false};const authorization={revision,merchantId:'m',active:true,validUntil:'2026-12-15T14:00:00.000Z'};
   return {get s(){return s},revision,evidence,review,authorization,setRoles:r=>roles=r,approve(){s.recordEvidence(evidence);s.review(review);s.authorize(authorization)},reopen(){s.close();s=openPrivateStore(file,opts);}};
