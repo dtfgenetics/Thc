@@ -1,6 +1,6 @@
 # Architecture and module map
 
-Status: proposed modular monolith; only the offline verification module is implemented at this revision. This is the canonical application source, not the production mirror.
+Status: proposed modular monolith; offline verification, candidate revision checks, trusted-context policy and snapshot projection are implemented. This is the canonical application source, not the production mirror.
 
 ## Data flow
 Authorized source -> ingestion adapter -> normalized candidate -> private storage -> authenticated review and evidence -> domain verification -> allowlisted snapshot -> existing THC publication gateway -> public interface. Notifications consume approved publication events, not raw imports.
@@ -33,5 +33,13 @@ Imported claims are untrusted. Collector data cannot set review approval, partne
 
 The current function checks caller-provided assertions; it does not authenticate an approver, prove redistribution rights, or obtain external evidence. It must never be wired directly to arbitrary source payloads. Domain URL checks do not prevent SSRF in collectors. Publication and persistence are not implemented yet.
 
+## Additional implemented entry points
+- src/domain/contracts.mjs: candidateRevision and shared version/time validation.
+- src/application/authorize-offer.mjs: policy composition; trusted context must be supplied by private storage.
+- src/publication/snapshot.mjs: buildSnapshot and activeOffers; output is not a deployment or signed artifact.
+- test/publication.test.mjs: 16 additional synthetic regression cases.
+
+The snapshot is a static view; expiry is enforced by the read helper, but a withdrawal requires a new publication. Authentication, persistence, formal schemas, URL sanitization for private tracking tokens, renderer escaping and network protections remain required before any real offer is exposed.
+
 ## Next implementation
-Define versioned candidate/approval/public contracts; introduce private evidence and authorization records; bind verified records to the domain policy; implement deterministic snapshot and read-time expiry, then test malformed and adversarial imports. Only after these gates implement the first authorized feed adapter. No production route until registered and release-qualified.
+Finish formal schemas and private persistence, enforce authenticated approval writes and evidence provenance, implement snapshot change detection and revocation publication, then test malformed and adversarial imports. Only after these gates implement the first authorized feed adapter. No production route until registered and release-qualified.
