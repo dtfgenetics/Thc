@@ -81,6 +81,10 @@ export function openPrivateStore(filename, { actor, clock }) {
         candidates.push(c);contexts.set(c.id,{merchant:decode(get('SELECT body FROM merchants WHERE id=?',c.merchantId)),source:decode(get('SELECT body FROM sources WHERE id=?',c.sourceId)),review,evidence:review?decode(get('SELECT body FROM evidence WHERE id=?',review.evidenceId)):undefined,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',revision))});
       }const result=prepareRelease(candidates,contexts,t,previous);db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}
     },
+    queue(){
+      const a=actor();requireValue(has(a,'admin')||has(a,'reviewer'),'forbidden');
+      return all('SELECT r.revision,r.body FROM candidates c JOIN revisions r ON r.revision=c.revision ORDER BY c.id').map(row=>({candidate:decode(row),revision:row.revision,review:decode(get('SELECT body FROM reviews WHERE revision=? ORDER BY seq DESC LIMIT 1',row.revision))??null,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',row.revision))??null}));
+    },
     audit(){requireValue(has(actor(),'admin'),'forbidden');return all('SELECT actor,action,subject,at FROM audit ORDER BY seq');},
     close(){db.close();}
   });
