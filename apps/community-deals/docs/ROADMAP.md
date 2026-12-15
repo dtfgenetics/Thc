@@ -29,3 +29,11 @@ No real merchant records or partner agreements are present. No upstream code has
 - [ ] Real authenticated storage, approved offer input, single-writer deployment, rollback, and exact-head CI.
 
 Query strings and fragments are deliberately rejected until merchant-specific allowlists are reviewed. Staging does not publish to WordPress or prove that any merchant offer is real. The checked-in public dataset stays empty.
+
+## Private storage milestone
+
+- [x] Offline SQLite adapter with schema version 1, transaction-scoped writes, role checks, immutable evidence/revisions, append-only review decisions, and staged publication from stored records.
+- [x] Ten storage regression tests; 33/33 tests passed in the local storage, public-view, staging and release suites on Node 22.16.0. Both new file blobs and seven dependent modules matched the tested local source hashes.
+- [ ] Authenticate actor resolution, scope collectors to specific sources, qualify the SQLite runtime, enforce private filesystem placement, implement backup/restore and migration upgrades, and test production revocation delivery.
+
+No database, private partner information or live coupon is committed. See SECURITY.md for constraints. Full suite and exact-head CI have not been rerun in this session.
