@@ -17,6 +17,14 @@
 <p>Find community discount codes and verified offers on general gardening equipment and supplies. Free to browse, no membership fee and no checkout on THC.</p>
 <a class="primary" href="#exclusive">Explore community codes</a>
 </section>
+<section class="section" aria-labelledby="browse-title">
+<h2 id="browse-title">Find your savings</h2>
+<div class="filters">
+<div><label for="search">Search all offers</label><input id="search" type="search" placeholder="Brand, offer or keyword" maxlength="150"></div>
+<div><label for="offer-filter">Show</label><select id="offer-filter"><option value="all">All current offers</option><option value="codes">Offers with codes</option><option value="ending">Merchant offers ending within 7 days</option></select></div>
+</div>
+<p id="status" role="status" aria-live="polite">Loading published offers…</p>
+</section>
 <section aria-labelledby="exclusive" class="section">
 <p class="eyebrow">MEMBER BENEFITS</p>
 <h2 id="exclusive">THC exclusive discount codes</h2>
@@ -26,9 +34,6 @@
 <section aria-labelledby="public-title" class="section">
 <h2 id="public-title">Public offers</h2>
 <p>Browse published, source-backed promotions for gardening tools and supplies.</p>
-<label for="search">Search offers</label>
-<input id="search" type="search" placeholder="Brand, offer or keyword" maxlength="150">
-<p id="status" role="status" aria-live="polite">Loading published offers…</p>
 <div id="public-list" class="offers"></div>
 <noscript><p>Enable JavaScript to check current offer validity.</p></noscript>
 </section>
