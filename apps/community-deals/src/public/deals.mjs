@@ -12,6 +12,11 @@ export function visibleOffers(snapshot, now, query='') {
     return verified<=generated&&start<=t&&t<valid&&valid<=verified+86400000&&valid<=end&&[o.title,o.terms,o.merchantId,o.code??''].some(s=>s.toLowerCase().includes(query.trim().toLowerCase()));
   });
 }
+export function browseOffers(snapshot, now, query='', filter='all') {
+  const all=visibleOffers(snapshot,now), t=timestamp(now);
+  const matched=visibleOffers(snapshot,now,query).filter(o=>filter==='all'||(filter==='codes'&&o.code!==null)||(filter==='ending'&&o.endsAt!==null&&timestamp(o.endsAt)>t&&timestamp(o.endsAt)<=t+7*86400000));
+  return {total:all.length,exclusive:matched.filter(o=>o.kind==='exclusive'),publicOffers:matched.filter(o=>o.kind==='public'),shown:matched.length};
+}
 function element(tag,value,cls){const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e;}
 function link(label,url,cls){const e=element('a',label,cls);e.href=url;e.rel='noopener noreferrer';return e;}
 function card(o, status, stillActive){
@@ -30,15 +35,16 @@ function card(o, status, stillActive){
   actions.append(merchant,source);article.append(actions);return article;
 }
 if(typeof document!=='undefined'){
-  const exclusive=document.getElementById('exclusive-list'),pub=document.getElementById('public-list'),search=document.getElementById('search'),status=document.getElementById('status');
+  const exclusive=document.getElementById('exclusive-list'),pub=document.getElementById('public-list'),search=document.getElementById('search'),filter=document.getElementById('offer-filter'),status=document.getElementById('status');
   let snapshot=null,failed=false;
   const render=()=>{
-    const now=new Date().toISOString(),all=visibleOffers(snapshot,now),filtered=visibleOffers(snapshot,now,search.value);
-    const groups=[[exclusive,all.filter(o=>o.kind==='exclusive'),'No approved community codes are currently listed.'],[pub,filtered.filter(o=>o.kind==='public'),search.value?'No matching public offers.':'No verified public offers are currently listed.']];
+    const now=new Date().toISOString(),result=browseOffers(snapshot,now,search.value,filter.value),narrowed=search.value.trim()||filter.value!=='all';
+    const groups=[[exclusive,result.exclusive,narrowed?'No matching community codes.':'No approved community codes are currently listed.'],[pub,result.publicOffers,narrowed?'No matching public offers.':'No verified public offers are currently listed.']];
     for(const [target,offers,empty] of groups){target.replaceChildren(...(offers.length?offers.map(o=>card(o,status,()=>visibleOffers(snapshot,new Date().toISOString()).includes(o))):[element('p',failed?'Offers are temporarily unavailable. Please check back.':empty,'empty')]));}
-    status.textContent=failed?'Could not load the current offer list.':all.length+' current '+(all.length===1?'offer':'offers')+'.';
+    status.textContent=failed?'Could not load the current offer list.':'Showing '+result.shown+' of '+result.total+' current '+(result.total===1?'offer':'offers')+'.';
   };
   search.addEventListener('input',render);
+  filter.addEventListener('change',render);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
   async function refresh(){try{const response=await fetch('./offers.json',{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw new Error('unavailable');const data=await response.json();if(data?.schemaVersion!==1||!Array.isArray(data.offers)||!(timestamp(data.generatedAt)<=Date.now()))throw new Error('invalid snapshot');snapshot=data;failed=false;}catch{snapshot=null;failed=true;}render();}
   refresh();setInterval(refresh,60000);
