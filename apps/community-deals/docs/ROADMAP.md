@@ -11,7 +11,8 @@
 - [ ] First authorized feed adapter tested against fictional fixtures.
 - [ ] Source permissions, network protections, throttling, and retry tests.
 - [ ] Authenticated administration and audit trail.
-- [ ] Public interface, accessibility, and source evidence presentation.
+- [x] Initial public page, separate exclusive/public sections, offer search, copy control, evidence links and disclosures; offline view tests.
+- [ ] Complete served-page browser/clipboard accessibility verification, shared navigation integration, trusted live snapshot delivery and route release.
 - [ ] Deduplicated notifications, monitoring and operational runbook.
 - [ ] Register project and public route; integrate through existing release gateway.
 - [ ] Exact-head CI, independent review, merge and live verification.
