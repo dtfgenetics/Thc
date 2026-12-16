@@ -37,3 +37,7 @@ Evidence and approvals in offline tests are assertions, not external verificatio
 ## Local administration
 
 See [OPERATIONS.md](docs/OPERATIONS.md) for the trusted local operator CLI, command inputs and staging workflow. This is not an internet-facing dashboard.
+
+## Equipment catalog
+
+This page lists general gardening equipment, materials and services, not plants, seeds or plant products. See src/public/categories.mjs for the shared 16-category catalog and docs/OPERATIONS.md for revision-bound scope review. Public release packaging requires classified, independently reviewed records. The production route is still pending.
