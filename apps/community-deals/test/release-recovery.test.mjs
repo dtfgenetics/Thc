@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdtempSync,rmSync,mkdirSync,readdirSync,readFileSync,statSync,chmodSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {runOperator} from '../src/admin/operator.mjs';
+import {copyPrivateDatabase} from '../src/storage/recovery.mjs';
+import {packageRelease} from '../src/publication/package-release.mjs';
+import {visibleOffers} from '../src/public/deals.mjs';
+
+const now='2026-12-15T12:00:00.000Z';
+const clock=()=>now;
+const candidate={schemaVersion:1,id:'demo',merchantId:'m',sourceId:'s',title:'Fictional garden tool',terms:'Fixture only',kind:'exclusive',code:'DEMO',destination:'https://example.org/tool',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null};
+function setup(t){
+  const dir=mkdtempSync(join(tmpdir(),'deals-release-recovery-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const file=join(dir,'private.sqlite'),outputParent=join(dir,'staging');
+  mkdirSync(outputParent,{mode:0o700});
+  const run=(command,input=null,db=file)=>runOperator({file:db,command,input,clock});
+  run('merchant',{id:'m',enabled:true,hosts:['example.org'],evidenceHosts:['example.org']});
+  run('source',{schemaVersion:1,id:'s',merchantId:'m',enabled:true,redistributionAllowed:true,kind:'merchant'});
+  const revision=run('ingest',candidate);
+  const review={candidateId:'demo',revision,evidenceId:'e1',decision:'approved',affiliate:false};
+  const authorization={revision,merchantId:'m',active:true,validUntil:'2026-12-15T14:00:00.000Z'};
+  function approve(){
+    run('evidence',{schemaVersion:1,id:'e1',revision,sourceId:'s',verifiedAt:now,url:'https://example.org/terms'});
+    run('review',review);run('authorize',authorization);
+  }
+  const pack=(previous=null,db=file)=>packageRelease({file:db,outputParent,clock,previous});
+  return {dir,file,outputParent,run,approve,pack,authorization};
+}
+test('full schema backup and restore preserve reviewed records and audit',async t=>{
+  const x=setup(t);x.approve();const before=x.run('stage'),audit=x.run('audit');
+  const backup=join(x.dir,'backup.sqlite'),restored=join(x.dir,'restored.sqlite');
+  await copyPrivateDatabase(x.file,backup);await copyPrivateDatabase(backup,restored);
+  assert.deepEqual(x.run('audit',null,restored),audit);
+  assert.deepEqual(x.run('queue',null,restored),x.run('queue'));
+  assert.equal(x.run('stage',null,restored).body,before.body);
+  assert.equal(JSON.parse(before.body).offers[0].code,'DEMO');
+});
+test('only four public files are packaged; manifest hashes match',t=>{
+  const x=setup(t);x.approve();const result=x.pack();
+  assert.equal(result.changed,true);
+  assert.deepEqual(readdirSync(result.directory).sort(),['deals.css','deals.mjs','index.html','offers.json']);
+  assert.equal(statSync(result.directory).mode&0o777,0o700);
+  for(const entry of result.files){const path=join(result.directory,entry.name),bytes=readFileSync(path);assert.equal(statSync(path).mode&0o777,0o600);assert.equal(bytes.length,entry.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256);}
+  const body=readFileSync(join(result.directory,'offers.json'),'utf8');
+  assert.doesNotMatch(body,/local-uid|evidenceId|actorId/);
+  assert.equal(visibleOffers(JSON.parse(body),now)[0].code,'DEMO');
+});
+test('pending candidates never become public',t=>{
+  const x=setup(t),result=x.pack();assert.deepEqual(JSON.parse(readFileSync(join(result.directory,'offers.json'),'utf8')).offers,[]);
+});
+test('unchanged snapshot creates no new package',t=>{
+  const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
+  assert.deepEqual(x.pack(prior),{changed:false});assert.deepEqual(readdirSync(x.outputParent),[]);
+});
+test('revocation generates a new package without the withdrawn code',t=>{
+  const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
+  x.run('authorize',{...x.authorization,active:false,validUntil:now});
+  const r=x.pack(prior);assert.equal(r.changed,true);assert.deepEqual(JSON.parse(readFileSync(join(r.directory,'offers.json'),'utf8')).offers,[]);
+});
+test('non-private staging directory is rejected',t=>{
+  const x=setup(t);chmodSync(x.outputParent,0o755);assert.throws(()=>x.pack(),/private-directory-required/);
+});
