@@ -54,7 +54,10 @@ test('pending candidates never become public',t=>{
 });
 test('unchanged offer data still packages page assets for comparison',t=>{
   const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
-  const result=x.pack(prior);assert.equal(result.dataChanged,false);assert.equal(result.files.length,4);
+  const later=()=> '2026-12-15T12:30:00.000Z';
+  const result=packageRelease({file:x.file,outputParent:x.outputParent,clock:later,previous:prior});
+  assert.equal(result.dataChanged,false);assert.equal(result.files.length,4);
+  assert.equal(readFileSync(join(result.directory,'offers.json'),'utf8'),JSON.stringify(prior,null,2)+'\n');
 });
 test('revocation generates a new package without the withdrawn code',t=>{
   const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
