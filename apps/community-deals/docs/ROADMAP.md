@@ -70,3 +70,13 @@ The adapter accepts a normalized JSON format, not arbitrary merchant exports. No
 - [ ] Verify new exact-head tests and full CI, qualify production gateway packaging/rollback, register route, complete served-page checks, secure browser administration and approved live sources.
 
 The new tests are committed; results are not claimed until executed. No live data or deployment.
+
+## Equipment catalog and scope review
+
+- [x] Register project and execution ownership as canonical preproduction (proposed /deals/ route not exposed).
+- [x] Previous head 3243524ae0ec043b7b7f0743c1407b34150817ab: 23 successful workflows, one skipped.
+- [x] Add 16 equipment/material/service categories, public browsing filter, revision-bound scope confirmation and release rejection for unclassified records.
+- [ ] Verify new exact-head suite and served-page category interactions, then complete gateway route integration.
+- [ ] Acquire authorized equipment-only offers, authenticated browser administration and scheduled collection.
+
+Category labels are not automatic content verification. Independent human review of eligible items and merchant destinations remains required. The approved scope excludes plants, seeds and plant products.
