@@ -13,7 +13,7 @@ export function packageRelease({file,outputParent,clock=()=>new Date().toISOStri
   const uid=process.getuid?.();
   requirePrivatePath(join(outputParent,'.deals-package-path-check'),uid);
   const release=runOperator({file,command:'stage',input:previous,clock});
-  if(!release.changed)return {changed:false};
+  // Even if offer data is unchanged, page assets may have changed.
   const dir=mkdtempSync(join(outputParent,'deals-release-'));
   try{
     chmodSync(dir,0o700);
@@ -24,6 +24,6 @@ export function packageRelease({file,outputParent,clock=()=>new Date().toISOStri
       writeFileSync(join(dir,name),bytes,{flag:'wx',mode:0o600});
       files.push({name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
     }
-    return {changed:true,directory:dir,files};
+    return {dataChanged:release.changed,directory:dir,files};
   }catch(error){rmSync(dir,{recursive:true,force:true});throw error;}
 }
