@@ -7,8 +7,9 @@ import {requirePrivatePath} from '../storage/private-path.mjs';
 const assetNames = Object.freeze(['index.html','deals.css','deals.mjs']);
 
 // Local packaging only. The database and its reviewer/evidence records are never copied.
-// This command cannot deploy or write to a live web root; the operator must use a private,
-// non-served staging directory and pass the output to the existing release gateway.
+// No network or deployment operations. The operator must select a private, non-served
+// staging directory and pass the output to the existing release gateway; web-root isolation
+// is an operational requirement, not something this path check can prove.
 export function packageRelease({file,outputParent,clock=()=>new Date().toISOString(),previous=null}){
   const uid=process.getuid?.();
   requirePrivatePath(join(outputParent,'.deals-package-path-check'),uid);
