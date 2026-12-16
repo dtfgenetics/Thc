@@ -28,3 +28,7 @@ The local CLI checks private POSIX directory ownership and mode, rejects symlink
 ## Feed import boundary
 
 Both single and batch collector writes require sourceIds from the trusted actor resolver. The batch adapter also checks redistribution permission, enabled merchant and exact destination hosts; no network request is made. The local CLI explicitly trusts its OS account to select a source. Remote service code must not derive sourceIds from incoming records or requests. Single manual candidate ingestion remains provisional and all public release checks still apply. Missing feed rows do not authorize withdrawal; revocation and freshness controls remain separate.
+
+## Recovery boundary
+
+Recovery uses the same local POSIX private-path checks as the operator. It only copies to a previously absent destination and verifies the expected schema version/table names plus SQLite integrity/foreign keys. This is not a complete schema validator, encrypted backup service, or production disaster recovery plan. Trusted filesystem isolation, backup retention, and supervised cutover remain mandatory.
