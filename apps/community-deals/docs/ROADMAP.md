@@ -80,3 +80,13 @@ The new tests are committed; results are not claimed until executed. No live dat
 - [ ] Acquire authorized equipment-only offers, authenticated browser administration and scheduled collection.
 
 Category labels are not automatic content verification. Independent human review of eligible items and merchant destinations remains required. The approved scope excludes plants, seeds and plant products.
+
+## Initial static public route integration
+
+- [x] Previous exact head c23e9de1f2a55b198ab5b6ed240ab23c09464cba: 108/108 application tests, 23 successful workflows and one skipped.
+- [x] Mirror exactly five public assets into site/public-route-patch/deals; add /deals/ as ready-to-package in the existing public app registry, on the draft branch only.
+- [x] Add deterministic mirror/empty dataset/route ownership validator and CI invocation.
+- [ ] Confirm new exact-head CI, full suite packaging, independent review, production release and live browser check before navigation promotion.
+- [ ] Qualify controlled offer delivery before adding real data. Static suite redeployment currently contains the empty dataset; do not populate a separate live snapshot until overwrite protection is integrated.
+
+The initial release is an empty directory, not a live promotion collection service. No offers fabricated and no production writes performed.
