@@ -1,3 +1,4 @@
+import {isCategory} from '../public/categories.mjs';
 // Staging only: input must come from the trusted buildSnapshot pipeline.
 // Never pass collector payloads or private context to this module.
 const fields = ['id','merchantId','title','kind','terms','code','destination','evidenceUrl','verifiedAt','startsAt','endsAt','affiliate','disclosure','validUntil'];
@@ -11,7 +12,8 @@ function project(o, generated) {
   if (!o || !['id','merchantId','title','terms'].every(k => text(o[k])) || !['public','exclusive'].includes(o.kind) || !(o.code === null || text(o.code)) || (o.kind === 'exclusive' && !text(o.code)) || typeof o.affiliate !== 'boolean' || !cleanUrl(o.destination) || !cleanUrl(o.evidenceUrl)) throw new TypeError('unsafe-public-offer');
   const seen = time(o.verifiedAt), start = time(o.startsAt), end = o.endsAt === null ? Infinity : time(o.endsAt), until = time(o.validUntil);
   if (!(seen <= generated && start <= generated && generated < until && until <= seen + 86400000 && until <= end)) throw new TypeError('invalid-public-validity');
-  return Object.fromEntries(fields.map(k => [k,k === 'disclosure' ? (o.affiliate ? 'We may earn a commission from this link.' : null) : o[k]]));
+  if (Object.hasOwn(o,'category') && !isCategory(o.category)) throw new TypeError('invalid-category');
+  return {...Object.fromEntries(fields.map(k => [k,k === 'disclosure' ? (o.affiliate ? 'We may earn a commission from this link.' : null) : o[k]])),...(o.category?{category:o.category}:{})};
 }
 function normalized(snapshot) {
   const generated = time(snapshot?.generatedAt);
