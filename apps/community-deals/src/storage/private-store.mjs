@@ -86,8 +86,8 @@ export function openPrivateStore(filename, { actor, clock }) {
     });},
     review(r){return write('reviewer','review',r?.candidateId,(t,actorId)=>{
       const c=revisionRecord(r.revision),e=decode(get('SELECT body FROM evidence WHERE id=?',r.evidenceId));
-      requireValue(c.id===r.candidateId&&e?.revision===r.revision&&timestamp(e.verifiedAt)<=timestamp(t)&&['approved','withdrawn','rejected'].includes(r.decision)&&typeof r.affiliate==='boolean','invalid-review');
-      run('INSERT INTO reviews(revision,evidence_id,body) VALUES(?,?,?)',r.revision,r.evidenceId,encode({schemaVersion:1,candidateId:c.id,revision:r.revision,evidenceId:e.id,decision:r.decision,affiliate:r.affiliate,actorId,decidedAt:t}));
+      requireValue(c.id===r.candidateId&&e?.revision===r.revision&&timestamp(e.verifiedAt)<=timestamp(t)&&['approved','withdrawn','rejected'].includes(r.decision)&&typeof r.affiliate==='boolean'&&(!c.category||r.decision!=='approved'||r.scopeConfirmed===true),'invalid-review');
+      run('INSERT INTO reviews(revision,evidence_id,body) VALUES(?,?,?)',r.revision,r.evidenceId,encode({schemaVersion:1,candidateId:c.id,revision:r.revision,evidenceId:e.id,decision:r.decision,affiliate:r.affiliate,actorId,decidedAt:t,...(c.category?{scopeConfirmed:r.scopeConfirmed===true}:{})}));
     });},
     authorize(a){return write('admin','authorization',a?.revision,(t)=>{
       const c=revisionRecord(a.revision);requireValue(c.kind==='exclusive'&&a.merchantId===c.merchantId&&typeof a.active==='boolean'&&Number.isFinite(timestamp(a.validUntil))&&(!a.active||timestamp(a.validUntil)>timestamp(t)),'invalid-authorization');
