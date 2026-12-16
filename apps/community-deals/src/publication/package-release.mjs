@@ -2,9 +2,10 @@ import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync,chmodSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {runOperator} from '../admin/operator.mjs';
+import {isCategory} from '../public/categories.mjs';
 import {requirePrivatePath} from '../storage/private-path.mjs';
 
-const assetNames = Object.freeze(['index.html','deals.css','deals.mjs']);
+const assetNames = Object.freeze(['index.html','deals.css','deals.mjs','categories.mjs']);
 
 // Local packaging only. The database and its reviewer/evidence records are never copied.
 // No network or deployment operations. The operator must select a private, non-served
@@ -14,6 +15,7 @@ export function packageRelease({file,outputParent,clock=()=>new Date().toISOStri
   const uid=process.getuid?.();
   requirePrivatePath(join(outputParent,'.deals-package-path-check'),uid);
   const release=runOperator({file,command:'stage',input:previous,clock});
+  if(JSON.parse(release.body).offers.some(o=>!isCategory(o.category)))throw new Error('unclassified-offer');
   // Even if offer data is unchanged, page assets may have changed.
   const dir=mkdtempSync(join(outputParent,'deals-release-'));
   try{
