@@ -10,7 +10,7 @@ export function normalizeFeed(source, rows){
   if(!Array.isArray(rows)||rows.length>MAX_FEED_ROWS)throw new TypeError('invalid-feed-size');
   const seen=new Set();
   return rows.map(row=>{
-    if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).length!==keys.length||!keys.every(k=>Object.hasOwn(row,k))||!id(row.externalId))throw new TypeError('invalid-feed-row');
+    if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).length!==keys.length+Number(Object.hasOwn(row,'category'))||!keys.every(k=>Object.hasOwn(row,k))||!id(row.externalId))throw new TypeError('invalid-feed-row');
     if(seen.has(row.externalId))throw new TypeError('duplicate-external-id');
     seen.add(row.externalId);
     const stableId='feed:'+createHash('sha256').update(JSON.stringify([source.id,row.externalId])).digest('hex');
