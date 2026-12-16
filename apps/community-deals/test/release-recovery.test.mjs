@@ -41,7 +41,7 @@ test('full schema backup and restore preserve reviewed records and audit',async 
 });
 test('only four public files are packaged; manifest hashes match',t=>{
   const x=setup(t);x.approve();const result=x.pack();
-  assert.equal(result.changed,true);
+  assert.equal(result.dataChanged,true);
   assert.deepEqual(readdirSync(result.directory).sort(),['deals.css','deals.mjs','index.html','offers.json']);
   assert.equal(statSync(result.directory).mode&0o777,0o700);
   for(const entry of result.files){const path=join(result.directory,entry.name),bytes=readFileSync(path);assert.equal(statSync(path).mode&0o777,0o600);assert.equal(bytes.length,entry.bytes);assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256);}
@@ -52,14 +52,14 @@ test('only four public files are packaged; manifest hashes match',t=>{
 test('pending candidates never become public',t=>{
   const x=setup(t),result=x.pack();assert.deepEqual(JSON.parse(readFileSync(join(result.directory,'offers.json'),'utf8')).offers,[]);
 });
-test('unchanged snapshot creates no new package',t=>{
+test('unchanged offer data still packages page assets for comparison',t=>{
   const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
-  assert.deepEqual(x.pack(prior),{changed:false});assert.deepEqual(readdirSync(x.outputParent),[]);
+  const result=x.pack(prior);assert.equal(result.dataChanged,false);assert.equal(result.files.length,4);
 });
 test('revocation generates a new package without the withdrawn code',t=>{
   const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
   x.run('authorize',{...x.authorization,active:false,validUntil:now});
-  const r=x.pack(prior);assert.equal(r.changed,true);assert.deepEqual(JSON.parse(readFileSync(join(r.directory,'offers.json'),'utf8')).offers,[]);
+  const r=x.pack(prior);assert.equal(r.dataChanged,true);assert.deepEqual(JSON.parse(readFileSync(join(r.directory,'offers.json'),'utf8')).offers,[]);
 });
 test('non-private staging directory is rejected',t=>{
   const x=setup(t);chmodSync(x.outputParent,0o755);assert.throws(()=>x.pack(),/private-directory-required/);
