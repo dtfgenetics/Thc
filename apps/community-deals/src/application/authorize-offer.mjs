@@ -17,6 +17,7 @@ export function authorizeOffer(candidate, context, now) {
   const observed = timestamp(evidence.verifiedAt);
   if (!Number.isFinite(observed) || observed > t) return denied('invalid-evidence-time');
   if (!review || review.schemaVersion !== VERSION || review.candidateId !== candidate.id || review.revision !== revision || review.evidenceId !== evidence.id || review.decision !== 'approved' || !id(review.actorId) || typeof review.affiliate !== 'boolean' || !Number.isFinite(timestamp(review.decidedAt)) || timestamp(review.decidedAt) < observed || timestamp(review.decidedAt) > t) return denied('review-not-bound');
+  if (candidate.category && review.scopeConfirmed !== true) return denied('scope-not-confirmed');
   let authEnd = Infinity;
   if (candidate.kind === 'exclusive') {
     authEnd = timestamp(authorization?.validUntil);
@@ -25,5 +26,5 @@ export function authorizeOffer(candidate, context, now) {
   const result = evaluateOffer({...candidate,review:'approved',withdrawn:false,evidenceUrl:evidence.url,evidenceType:source.kind,verifiedAt:evidence.verifiedAt,affiliate:review.affiliate,partnerAuthorized:candidate.kind === 'exclusive'},merchant,now,{maxAgeMs:MAX_AGE_MS});
   if (!result.publish) return result;
   const validUntil = new Date(Math.min(observed + MAX_AGE_MS,candidate.endsAt === null ? Infinity : timestamp(candidate.endsAt),authEnd)).toISOString();
-  return {publish:true,publicOffer:{...result.publicOffer,validUntil}};
+  return {publish:true,publicOffer:{...result.publicOffer,validUntil,...(candidate.category?{category:candidate.category}:{})}};
 }
