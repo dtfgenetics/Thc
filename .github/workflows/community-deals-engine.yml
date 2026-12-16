@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'apps/community-deals/**'
+      - 'site/public-route-patch/deals/**'
+      - 'site/deployment/public-apps.json'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/community-deals-engine.yml'
@@ -20,5 +22,8 @@ jobs:
           node-version: '22.16.0'
       - name: Verify workspace registration
         run: node apps/community-deals/scripts/check-workspace.mjs
+      - name: Verify public route mirror
+        run: node apps/community-deals/scripts/check-public-route.mjs
       - name: Run all community deals tests
         run: npm --workspace @thc/community-deals test
+
