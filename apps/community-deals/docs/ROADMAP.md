@@ -54,3 +54,10 @@ The local operator uses a single trusted OS account with all commands available;
 - [ ] Provider-specific authorized API adapters, real feed permissions/credentials, network protections, scheduled collection, real approvals, and deployment.
 
 The adapter accepts a normalized JSON format, not arbitrary merchant exports. No real data added. Local operator remains a trusted OS account; remote authentication remains outstanding.
+
+## CI and recovery milestone
+
+- [x] Repair missing root lockfile workspace registration (two added records, no dependency changes).
+- [x] Add dedicated Community Deals CI and workspace-registration check; new exact-head CI results pending.
+- [x] Implement private SQLite backup and restore-to-new-file; six isolated recovery tests passed on Node 22.16.0 using synthetic SQLite fixtures. Production data, actual service cutover and full application suite were not tested locally in this session.
+- [ ] Verify exact-head CI, run full-schema recovery exercise, establish backup retention/encryption, authenticated service and controlled publishing.
