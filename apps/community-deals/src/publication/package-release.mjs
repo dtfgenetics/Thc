@@ -1,0 +1,29 @@
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,mkdtempSync,chmodSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {runOperator} from '../admin/operator.mjs';
+import {requirePrivatePath} from '../storage/private-path.mjs';
+
+const assetNames = Object.freeze(['index.html','deals.css','deals.mjs']);
+
+// Local packaging only. The database and its reviewer/evidence records are never copied.
+// This command cannot deploy or write to a live web root; the operator must use a private,
+// non-served staging directory and pass the output to the existing release gateway.
+export function packageRelease({file,outputParent,clock=()=>new Date().toISOString(),previous=null}){
+  const uid=process.getuid?.();
+  requirePrivatePath(join(outputParent,'.deals-package-path-check'),uid);
+  const release=runOperator({file,command:'stage',input:previous,clock});
+  if(!release.changed)return {changed:false};
+  const dir=mkdtempSync(join(outputParent,'deals-release-'));
+  try{
+    chmodSync(dir,0o700);
+    const assets=assetNames.map(name=>[name,readFileSync(new URL('../public/'+name,import.meta.url))]);
+    assets.push(['offers.json',Buffer.from(release.body,'utf8')]);
+    const files=[];
+    for(const [name,bytes] of assets){
+      writeFileSync(join(dir,name),bytes,{flag:'wx',mode:0o600});
+      files.push({name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+    }
+    return {changed:true,directory:dir,files};
+  }catch(error){rmSync(dir,{recursive:true,force:true});throw error;}
+}
