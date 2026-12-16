@@ -1,0 +1,24 @@
+name: Community Deals Engine
+on:
+  pull_request:
+    paths:
+      - 'apps/community-deals/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/community-deals-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Verify workspace registration
+        run: node apps/community-deals/scripts/check-workspace.mjs
+      - name: Run all community deals tests
+        run: npm --workspace @thc/community-deals test
