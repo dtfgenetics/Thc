@@ -18,7 +18,8 @@ export function packageRelease({file,outputParent,clock=()=>new Date().toISOStri
   try{
     chmodSync(dir,0o700);
     const assets=assetNames.map(name=>[name,readFileSync(new URL('../public/'+name,import.meta.url))]);
-    assets.push(['offers.json',Buffer.from(release.body,'utf8')]);
+    const body=release.changed?release.body:JSON.stringify(previous,null,2)+'\n';
+    assets.push(['offers.json',Buffer.from(body,'utf8')]);
     const files=[];
     for(const [name,bytes] of assets){
       writeFileSync(join(dir,name),bytes,{flag:'wx',mode:0o600});
