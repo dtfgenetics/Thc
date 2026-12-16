@@ -61,3 +61,12 @@ The adapter accepts a normalized JSON format, not arbitrary merchant exports. No
 - [x] Add dedicated Community Deals CI and workspace-registration check; new exact-head CI results pending.
 - [x] Implement private SQLite backup and restore-to-new-file; six isolated recovery tests passed on Node 22.16.0 using synthetic SQLite fixtures. Production data, actual service cutover and full application suite were not tested locally in this session.
 - [ ] Verify exact-head CI, run full-schema recovery exercise, establish backup retention/encryption, authenticated service and controlled publishing.
+
+## Controlled release bundle and full-schema recovery drill
+
+- [x] Previous exact head 445c98214920993413b2341fdcbcedd9a599bbdf: dedicated Community Deals CI passed all 95 tests, and Web quality system passed after lockfile repair. CodeQL was still running when observed; Parallel Project Safety skipped.
+- [x] Add local release bundle generator with a fixed four-file public allowlist, private output mode and file hash receipt.
+- [x] Add six regression cases covering full application database recovery, public bundle contents, pending records, unchanged data, revocation and private output paths.
+- [ ] Verify new exact-head tests and full CI, qualify production gateway packaging/rollback, register route, complete served-page checks, secure browser administration and approved live sources.
+
+The new tests are committed; results are not claimed until executed. No live data or deployment.
