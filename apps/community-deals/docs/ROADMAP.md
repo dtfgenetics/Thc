@@ -128,3 +128,11 @@ No live deployment, real partner data, member credentials or restricted offers a
 - [x] Private CLI, authenticated API and dashboard wiring.
 - [x] Seven new regression cases covering rollback, replay, access and confidentiality.
 - [ ] Exact-head CI, authorized mailbox export, real private database import and deployment. No actual email records committed.
+
+## Reviewed email intake milestone
+
+- [x] Gmail-summary normalization, stable hashed message references and conservative initial partner status.
+- [x] Digest-bound private email preview/commit with existing partner preservation and message deduplication.
+- [x] Source-scoped candidate intake bound to a recorded terms communication, merchant domain, classified equipment offer and restricted distribution.
+- [x] CLI, authenticated API and dashboard commands; eight regression cases covering privacy, conflicting records, role isolation and no implicit approval.
+- [ ] Exact-head CI, authenticated Gmail export/adapter, real private data import, member identity/hosting and production verification.
