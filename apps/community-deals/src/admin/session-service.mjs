@@ -14,6 +14,8 @@ const commands=Object.freeze({
   authorize:{method:'authorize',roles:['admin'],keys:['revision','merchantId','active','validUntil']},
   partner:{method:'putPartner',roles:['admin'],keys:['schemaVersion','id','name','domain','contactEmail','status','nextFollowUpAt']},
   'partner-event':{method:'recordPartnerEvent',roles:['admin'],keys:['schemaVersion','id','partnerId','occurredAt','channel','outcome','externalRef','note']},
+  'partner-import-preview':{method:'previewPartnerImport',roles:['admin'],keys:['schemaVersion','batchId','partners','events']},
+  'partner-import-commit':{method:'commitPartnerImport',roles:['admin'],keys:['batch','digest']},
   partners:{method:'partners',roles:['admin'],keys:null},
   revalidation:{method:'revalidation',roles:['admin','reviewer'],keys:null},
   queue:{method:'queue',roles:['reviewer','admin'],keys:null},
