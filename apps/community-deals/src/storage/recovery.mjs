@@ -8,11 +8,13 @@ function assertAbsent(file){
   throw new Error('destination-exists');
 }
 function verify(db){
-  if(db.prepare('PRAGMA user_version').get().user_version!==1)throw new Error('unsupported-storage-version');
+  const version=db.prepare('PRAGMA user_version').get().user_version;
+  if(![1,2].includes(version))throw new Error('unsupported-storage-version');
   if(db.prepare('PRAGMA quick_check').all().some(r=>r.quick_check!=='ok'))throw new Error('integrity-check-failed');
   if(db.prepare('PRAGMA foreign_key_check').all().length)throw new Error('foreign-key-check-failed');
   const names=new Set(db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map(r=>r.name));
-  if(!['merchants','sources','revisions','candidates','evidence','reviews','authorizations','audit'].every(n=>names.has(n)))throw new Error('invalid-storage-schema');
+  if(!['merchants','sources','revisions','candidates','evidence','reviews','authorizations','audit',...(version===2?['partners','partner_events']:[])].every(n=>names.has(n)))throw new Error('invalid-storage-schema');
+  return version;
 }
 function syncPath(file){const fd=openSync(file,'r');try{fsyncSync(fd);}finally{closeSync(fd);}}
 // Online SQLite backup API creates a consistent copy. Restore is copy-to-new-file only.
@@ -23,10 +25,10 @@ export async function copyPrivateDatabase(source,destination){
   const dir=mkdtempSync(join(dirname(destination),'.deals-copy-'));const temp=join(dir,'copy.sqlite');
   let input,output;
   try{
-    input=new DatabaseSync(source,{readOnly:true});verify(input);
+    input=new DatabaseSync(source,{readOnly:true});const version=verify(input);
     await backup(input,temp);input.close();input=undefined;
-    chmodSync(temp,0o600);output=new DatabaseSync(temp,{readOnly:true});verify(output);output.close();output=undefined;
+    chmodSync(temp,0o600);output=new DatabaseSync(temp,{readOnly:true});if(verify(output)!==version)throw new Error('backup-version-mismatch');output.close();output=undefined;
     syncPath(temp);linkSync(temp,destination);syncPath(dirname(destination));
-    return {ok:true,schemaVersion:1};
+    return {ok:true,schemaVersion:version};
   }finally{try{output?.close();input?.close();}finally{rmSync(dir,{recursive:true,force:true});}}
 }
