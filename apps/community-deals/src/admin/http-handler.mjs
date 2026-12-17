@@ -2,7 +2,7 @@
 // No listening socket, login endpoint, cookies, CORS or public publishing.
 export const ADMIN_PATH='/api/community-deals/admin/v1/command';
 export const MAX_BODY_BYTES=128*1024;
-const commands=new Set(['merchant','source','ingest','feed','evidence','review','authorize','queue','audit','partner','partner-event','partner-import-preview','partner-import-commit','partners','revalidation']);
+const commands=new Set(['merchant','source','ingest','feed','evidence','review','authorize','queue','audit','partner','partner-event','partner-import-preview','partner-import-commit','email-intake-preview','email-intake-commit','email-candidate','partners','revalidation']);
 const headers=Object.freeze({'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'none'; frame-ancestors 'none'"});
 const reply=(status,body,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 const error=(status,code,extra)=>reply(status,{error:code},extra);
