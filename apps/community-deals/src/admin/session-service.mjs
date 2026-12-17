@@ -12,6 +12,10 @@ const commands=Object.freeze({
   evidence:{method:'recordEvidence',roles:['reviewer'],keys:['schemaVersion','id','revision','sourceId','verifiedAt','url']},
   review:{method:'review',roles:['reviewer'],keys:['candidateId','revision','evidenceId','decision','affiliate'],optional:['scopeConfirmed']},
   authorize:{method:'authorize',roles:['admin'],keys:['revision','merchantId','active','validUntil']},
+  partner:{method:'putPartner',roles:['admin'],keys:['schemaVersion','id','name','domain','contactEmail','status','nextFollowUpAt']},
+  'partner-event':{method:'recordPartnerEvent',roles:['admin'],keys:['schemaVersion','id','partnerId','occurredAt','channel','outcome','externalRef','note']},
+  partners:{method:'partners',roles:['admin'],keys:null},
+  revalidation:{method:'revalidation',roles:['admin','reviewer'],keys:null},
   queue:{method:'queue',roles:['reviewer','admin'],keys:null},
   audit:{method:'audit',roles:['admin'],keys:null}
 });
