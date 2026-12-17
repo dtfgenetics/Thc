@@ -10,10 +10,12 @@ const templates={
  evidence:{schemaVersion:1,id:'',revision:'',sourceId:'',verifiedAt:'',url:''},
  review:{candidateId:'',revision:'',evidenceId:'',decision:'rejected',affiliate:false,scopeConfirmed:false},
  authorize:{revision:'',merchantId:'',active:false,validUntil:''},
- audit:null
+ partner:{schemaVersion:1,id:'',name:'',domain:'',contactEmail:null,status:'prospect',nextFollowUpAt:null},
+ 'partner-event':{schemaVersion:1,id:'',partnerId:'',occurredAt:'',channel:'email',outcome:'note',externalRef:null,note:''},
+ partners:null,revalidation:null,audit:null
 };
 function setTemplate(command,value=templates[command]){
-  $('command').value=command;$('payload').value=JSON.stringify(value,null,2);$('payload').disabled=command==='audit';
+  $('command').value=command;$('payload').value=JSON.stringify(value,null,2);$('payload').disabled=['audit','partners','revalidation'].includes(command);
 }
 function clear(){
   generation++;token=null;rows=[];busy=false;$('token').value='';$('workspace').hidden=true;$('disconnect').disabled=true;
@@ -70,7 +72,7 @@ $('command-form').addEventListener('submit',async e=>{
   if(command==='authorize'&&input?.active===true&&!confirm('Confirm verified merchant permission for this exact offer.'))return;
   busy=true;$('submit-command').disabled=true;const current=generation;
   $('result-status').textContent='Submitting operation…';$('result').textContent='';
-  try{const result=await execute(command,input);if(current!==generation)return;$('result-status').textContent='Operation completed.';$('result').textContent=JSON.stringify(result,null,2);if(command!=='audit')await refresh();}
+  try{const result=await execute(command,input);if(current!==generation)return;$('result-status').textContent='Operation completed.';$('result').textContent=JSON.stringify(result,null,2);if(!['audit','partners','revalidation'].includes(command))await refresh();}
   catch(e){if(current===generation)$('result-status').textContent=e.message;}
   finally{if(current===generation){busy=false;$('submit-command').disabled=false;}}
 });
