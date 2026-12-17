@@ -11,7 +11,7 @@ import {visibleOffers} from '../src/public/deals.mjs';
 
 const now='2026-12-15T12:00:00.000Z';
 const clock=()=>now;
-const candidate={schemaVersion:1,id:'demo',merchantId:'m',sourceId:'s',title:'Fictional garden tool',terms:'Fixture only',kind:'exclusive',category:'tools',code:'DEMO',destination:'https://example.org/tool',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null};
+const candidate={schemaVersion:1,id:'demo',merchantId:'m',sourceId:'s',title:'Fictional garden tool',terms:'Fixture only',kind:'public',category:'tools',code:'DEMO',destination:'https://example.org/tool',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null};
 function setup(t,record=candidate){
   const dir=mkdtempSync(join(tmpdir(),'deals-release-recovery-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
@@ -25,10 +25,10 @@ function setup(t,record=candidate){
   const authorization={revision,merchantId:'m',active:true,validUntil:'2026-12-15T14:00:00.000Z'};
   function approve(){
     run('evidence',{schemaVersion:1,id:'e1',revision,sourceId:'s',verifiedAt:now,url:'https://example.org/terms'});
-    run('review',review);run('authorize',authorization);
+    run('review',review);if(record.kind==='exclusive')run('authorize',authorization);
   }
   const pack=(previous=null,db=file)=>packageRelease({file:db,outputParent,clock,previous});
-  return {dir,file,outputParent,run,approve,pack,authorization};
+  return {dir,file,outputParent,run,approve,pack,authorization,review};
 }
 test('full schema backup and restore preserve reviewed records and audit',async t=>{
   const x=setup(t);x.approve();const before=x.run('stage'),audit=x.run('audit');
@@ -61,11 +61,13 @@ test('unchanged offer data still packages page assets for comparison',t=>{
 });
 test('revocation generates a new package without the withdrawn code',t=>{
   const x=setup(t);x.approve();const prior=JSON.parse(x.run('stage').body);
-  x.run('authorize',{...x.authorization,active:false,validUntil:now});
-  const r=x.pack(prior);assert.equal(r.dataChanged,true);assert.deepEqual(JSON.parse(readFileSync(join(r.directory,'offers.json'),'utf8')).offers,[]);
+  x.run('review',{...x.review,decision:'withdrawn'});
+  const r=packageRelease({file:x.file,outputParent:x.outputParent,clock:()=> '2026-12-15T12:01:00.000Z',previous:prior});assert.equal(r.dataChanged,true);assert.deepEqual(JSON.parse(readFileSync(join(r.directory,'offers.json'),'utf8')).offers,[]);
 });
 test('non-private staging directory is rejected',t=>{
   const x=setup(t);chmodSync(x.outputParent,0o755);assert.throws(()=>x.pack(),/private-directory-required/);
 });
 
 test('unclassified legacy offer cannot enter public release bundle',t=>{const {category,...legacy}=candidate;const x=setup(t,legacy);x.approve();assert.throws(()=>x.pack(),/unclassified-offer/);});
+
+test('approved exclusive offer stays private even when packaged',t=>{const x=setup(t,{...candidate,kind:'exclusive',code:'PRIVATE-FIXTURE'});x.approve();assert.equal(JSON.parse(x.run('stage').body).offers[0].code,'PRIVATE-FIXTURE');const result=x.pack();const body=readFileSync(join(result.directory,'offers.json'),'utf8');assert.deepEqual(JSON.parse(body).offers,[]);assert.doesNotMatch(body,/PRIVATE-FIXTURE/);});
