@@ -2,7 +2,7 @@ import {readFileSync,lstatSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname,join,relative,isAbsolute} from 'node:path';
 import {runOperator} from '../src/admin/operator.mjs';
-import {planRepositorySnapshot,validateRepositorySnapshot} from '../src/publication/repository-snapshot.mjs';
+import {planRepositorySnapshot,validateRepositorySnapshot,publicDistributionSnapshot} from '../src/publication/repository-snapshot.mjs';
 
 // Generate a candidate public artifact only. The operator must review both mirror
 // changes in one PR; this tool never commits, writes to production or uploads data.
@@ -20,7 +20,7 @@ try{
   const prior=validateRepositorySnapshot(JSON.parse(a.toString('utf8')));
   const now=new Date().toISOString();
   const release=runOperator({file,command:'stage',input:prior,clock:()=>now});
-  const plan=planRepositorySnapshot(prior,JSON.parse(release.body),now);
+  const plan=planRepositorySnapshot(prior,publicDistributionSnapshot(JSON.parse(release.body)),now);
   // No output until the complete validation succeeds.
   process.stdout.write(plan.changed?plan.body:a);
   process.stderr.write(plan.changed?'changed: review and commit both public files together\n':'unchanged: no update needed\n');
