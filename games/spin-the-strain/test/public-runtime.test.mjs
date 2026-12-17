@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -10,7 +11,7 @@ const canonicalEngine = fs.readFileSync('games/spin-the-strain/src/engine.mjs', 
 const css = fs.readFileSync('site/public-route-patch/games/spin-the-strain/spin-the-strain.css', 'utf8');
 
 assert.match(html, /<script\s+id="spin-the-strain-data"\s+type="application\/json">[\s\S]*?<\/script>/i, 'public page must embed wheel data');
-assert.match(html, /<script\s+src="\.\/app\.js"\s+defer><\/script>/i, 'public page must load app.js as a deferred classic script');
+assert.match(html, /<script\s+src="\.\/app\.js\?v=arcade-20261217-1"\s+defer><\/script>/i, 'public page must load app.js as a deferred classic script');
 assert.doesNotMatch(html, /type="module"/i, 'public page must not depend on ES-module serving');
 
 const embedded = html.match(/<script\s+id="spin-the-strain-data"\s+type="application\/json">([\s\S]*?)<\/script>/i);
@@ -18,8 +19,7 @@ assert.ok(embedded, 'embedded wheel data block missing');
 assert.deepEqual(JSON.parse(embedded[1]), canonical, 'embedded public wheel data must exactly match canonical wheels.json');
 
 assert.equal(publicEngine, canonicalEngine, 'public engine.mjs must exactly match the canonical Spin the Strain engine');
-assert.match(app, /import\('\.\/runtime\.mjs'\)/, 'app.js must delegate to runtime.mjs');
-assert.ok(app.length < 1500, 'app.js must remain a thin compatibility bootstrap');
+assert.equal(app, buildGame('spin-the-strain'), 'Rebuild with node scripts/build-arcade.mjs');
 assert.match(runtime, /from '\.\/engine\.mjs';/, 'runtime must import the canonical public engine');
 assert.match(runtime, /from '\/games\/shared-platform\/index\.mjs';/, 'runtime must use shared clipboard helper');
 assert.doesNotMatch(runtime, /async function copyText\(/, 'runtime must not duplicate clipboard fallback');

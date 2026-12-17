@@ -10,6 +10,10 @@ import {
   averageAccuracy,
   judgeRank
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("trichome-trials", "Complete five samples with at least 70% average accuracy.", "trial", "points");
+mission(null, false);
 
 const MAX_CONFIDENCE_CALLS = 2;
 const EXACT_CONFIDENCE_BONUS = 6;
@@ -163,6 +167,7 @@ function visualMarkup(entry) {
 }
 
 function renderStats() {
+  mission(state.code, state.status === 'complete' && averageAccuracy(state) >= 70, state.totalPoints);
   ui.round.textContent = state.status === 'complete' ? `${state.roundsTotal} / ${state.roundsTotal}` : `${state.round} / ${state.roundsTotal}`;
   ui.points.textContent = String(state.totalPoints);
   ui.accuracy.textContent = `${averageAccuracy(state)}%`;

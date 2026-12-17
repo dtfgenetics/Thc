@@ -11,6 +11,10 @@ import {
   selectPhenotype,
   runRank
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("pheno-draft", "Finish six rounds with at least one refresh in reserve.", "draft", "points");
+mission(null, false);
 
 const ui = {
   load: document.querySelector('#load-status'),
@@ -125,6 +129,7 @@ function projectionFooter(card) {
 }
 
 function renderStats() {
+  mission(state.code, state.status === 'complete' && state.refreshesRemaining > 0, state.score);
   ui.round.textContent = `${state.round} / ${state.maxRounds}`;
   ui.score.textContent = String(state.score);
   ui.fit.textContent = `${state.currentFit}%`;
