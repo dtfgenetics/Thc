@@ -168,12 +168,12 @@ async function readLocalGame(game) {
   }
 
   if (!game.integrationPath) {
-    return { skipped: true, reason: `local-static integration has no registered path for ${route}` };
+    throw new Error(`local-static integration has no registered path for ${route}`);
   }
 
   const indexPath = path.join(ROOT, game.integrationPath, 'index.html');
   if (!fs.existsSync(indexPath)) {
-    return { skipped: true, reason: `registered local-static index is missing for ${route}: ${game.integrationPath}/index.html` };
+    throw new Error(`registered local-static index is missing for ${route}: ${game.integrationPath}/index.html`);
   }
   const html = fs.readFileSync(indexPath, 'utf8');
   const assets = localAssetAudit(game, html);

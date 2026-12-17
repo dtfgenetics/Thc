@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createLocalTestPlayer } from './localRoomFlow';
-import { createGameFromRoom, createNamedLocalGame } from './roomGameFactory';
+import { rollCurrentTurn } from '../systems/gameEngine';
+import { createGameFromRoom, createNamedLocalGame, restartNamedLocalGame } from './roomGameFactory';
 import type { HighLandRoomState } from './roomState';
 
 function makeRoom(): HighLandRoomState {
@@ -37,6 +38,17 @@ describe('room game factory', () => {
     const game = createNamedLocalGame(2, 'Blaze Runner');
 
     expect(game.players.map((player) => player.name)).toEqual(['Blaze Runner', 'Player 2']);
+  });
+
+  it('keeps the whole local roster and clears progress when restarting', () => {
+    const initial = createNamedLocalGame(3, ['Player A', 'Player B', 'Player C']);
+    const moved = rollCurrentTurn(initial, () => 0);
+    expect(moved.players[0].positionIndex).toBeGreaterThan(0);
+    const restarted = restartNamedLocalGame(moved);
+    expect(restarted.players).toEqual(initial.players);
+    expect(restarted.currentPlayerIndex).toBe(0);
+    expect(restarted.lastRoll).toBeNull();
+    expect(restarted.message).toBe('Player A, roll to begin.');
   });
 
   it('creates a game from room players and preserves identity', () => {

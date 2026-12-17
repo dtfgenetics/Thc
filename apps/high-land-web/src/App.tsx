@@ -19,7 +19,7 @@ import { approvedBoardSpaceCount, boardPath } from './game/data/boardPath';
 import { rollCurrentTurn } from './game/systems/gameEngine';
 import { resolvePendingPlayerChoice } from './game/systems/effectResolver';
 import { describeSynchronizedTurn, getHitCardRevealKey } from './game/systems/hitCardReveal';
-import { createNamedLocalGame } from './game/multiplayer/roomGameFactory';
+import { createNamedLocalGame, restartNamedLocalGame } from './game/multiplayer/roomGameFactory';
 import { parseInviteLink } from './game/multiplayer/inviteLinks';
 import {
   isMuted,
@@ -55,6 +55,7 @@ export default function App() {
   const [previewCardIndex, setPreviewCardIndex] = useState<number | null>(null);
   const [cardAnimationNonce, setCardAnimationNonce] = useState(0);
   const [diceAnimating, setDiceAnimating] = useState(false);
+  const [localRound, setLocalRound] = useState(0);
   const [isRoomLoading, setIsRoomLoading] = useState(false);
   const [moveAnnouncement, setMoveAnnouncement] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState(() =>
@@ -333,8 +334,10 @@ export default function App() {
       return;
     }
 
-    const next = createNamedLocalGame(playerCount, localPlayerName ?? 'Player 1');
+    const next = restartNamedLocalGame(gameState);
+    setLocalRound((round) => round + 1);
     setGameState(next);
+    setStatusMessage(next.message);
   }
 
   function previewHitAnimation(): void {
@@ -467,7 +470,7 @@ export default function App() {
           </div>
         ) : null}
 
-        {gameStarted ? <GameLog state={gameState} maxEntries={5} /> : null}
+        {gameStarted ? <GameLog key={localRound} state={gameState} maxEntries={5} /> : null}
 
         <GameRulesPanel />
         {gameStarted ? <DevPanel state={gameState} /> : null}
@@ -530,7 +533,17 @@ export default function App() {
                  choiceRequired ? 'Choose a Player' :
                  'Roll Dice 🎲'}
               </button>
-              <button disabled={!canRestartNow} onClick={restart} type="button">Restart</button>
+              {!room ? (
+                <button
+                  disabled={diceAnimating}
+                  onClick={() => {
+                    if (window.confirm('Start the match over? Current progress will be lost.')) void restart();
+                  }}
+                  type="button"
+                >
+                  Restart Match
+                </button>
+              ) : null}
               <button onClick={toggleMute} type="button">{muted ? '🔇' : '🔊'}</button>
             </div>
           </div>
