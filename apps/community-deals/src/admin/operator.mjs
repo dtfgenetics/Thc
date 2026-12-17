@@ -7,7 +7,7 @@ import {openPrivateStore} from '../storage/private-store.mjs';
 const commands=Object.freeze({
   merchant:['admin','putMerchant'],source:['admin','putSource'],ingest:['collector','ingest'],
   evidence:['reviewer','recordEvidence'],review:['reviewer','review'],authorize:['admin','authorize'],
-  partner:['admin','putPartner'],'partner-event':['admin','recordPartnerEvent'],partners:['admin','partners'],revalidation:['reviewer','revalidation'],
+  partner:['admin','putPartner'],'partner-event':['admin','recordPartnerEvent'],partners:['admin','partners'],'partner-import-preview':['admin','previewPartnerImport'],'partner-import-commit':['admin','commitPartnerImport'],revalidation:['reviewer','revalidation'],
   feed:['collector','importFeed'],queue:['reviewer','queue'],audit:['admin','audit'],stage:['publisher','prepare']
 });
 export function runOperator({file,command,input=null,clock=()=>new Date().toISOString()}){
