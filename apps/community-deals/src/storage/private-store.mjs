@@ -3,6 +3,8 @@ import { candidateRevision, id, timestamp } from '../domain/contracts.mjs';
 import { prepareRelease } from '../publication/prepare-release.mjs';
 import { isAbsolute } from 'node:path';
 import {normalizeFeed} from '../ingestion/merchant-feed.mjs';
+import {partnerSchema,normalizePartner,normalizePartnerEvent} from '../domain/partners.mjs';
+import {planRevalidation} from '../application/revalidation.mjs';
 
 // Offline adapter. Actor identity must be resolved by a trusted server-side composition root.
 // A caller-supplied actor is NOT authentication. Keep database outside Git and public web roots.
@@ -30,7 +32,8 @@ export function openPrivateStore(filename, { actor, clock }) {
     db.exec('BEGIN IMMEDIATE');
     const v=db.prepare('PRAGMA user_version').get().user_version;
     if(v===0)db.exec(schema);
-    else requireValue(v===1,'unsupported-storage-version');
+    else requireValue(v===1||v===2,'unsupported-storage-version');
+    if(v<2)db.exec(partnerSchema);
     db.exec('COMMIT');
   } catch(e){try{db.exec('ROLLBACK')}finally{db.close()}throw e;}
   const run=(sql,...args)=>db.prepare(sql).run(...args);
@@ -53,6 +56,10 @@ export function openPrivateStore(filename, { actor, clock }) {
       run('INSERT OR IGNORE INTO revisions VALUES(?,?,?,?)',revision,c.id,c.sourceId,encode(c));
       run('INSERT INTO candidates VALUES(?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision',c.id,revision);return {revision,changed:true};
   }
+  function readContexts(){const candidates=[],contexts=new Map();for(const row of all('SELECT r.revision,r.body FROM candidates c JOIN revisions r ON r.revision=c.revision ORDER BY c.id')){
+        const c=decode(row),revision=row.revision,review=decode(get('SELECT body FROM reviews WHERE revision=? ORDER BY seq DESC LIMIT 1',revision));
+        candidates.push(c);contexts.set(c.id,{merchant:decode(get('SELECT body FROM merchants WHERE id=?',c.merchantId)),source:decode(get('SELECT body FROM sources WHERE id=?',c.sourceId)),review,evidence:review?decode(get('SELECT body FROM evidence WHERE id=?',review.evidenceId)):undefined,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',revision))});
+      }return {candidates,contexts};}
   return Object.freeze({
     putMerchant(m){return write('admin','merchant',m?.id,()=>{
       requireValue(id(m.id)&&typeof m.enabled==='boolean'&&[m.hosts,m.evidenceHosts].every(a=>Array.isArray(a)&&a.length>0&&a.every(host)),'invalid-merchant');
@@ -95,10 +102,35 @@ export function openPrivateStore(filename, { actor, clock }) {
     });},
     prepare(previous=null){
       requireValue(has(actor(),'publisher'),'forbidden');const t=now();db.exec('BEGIN');
-      try{const candidates=[],contexts=new Map();for(const row of all('SELECT r.revision,r.body FROM candidates c JOIN revisions r ON r.revision=c.revision ORDER BY c.id')){
-        const c=decode(row),revision=row.revision,review=decode(get('SELECT body FROM reviews WHERE revision=? ORDER BY seq DESC LIMIT 1',revision));
-        candidates.push(c);contexts.set(c.id,{merchant:decode(get('SELECT body FROM merchants WHERE id=?',c.merchantId)),source:decode(get('SELECT body FROM sources WHERE id=?',c.sourceId)),review,evidence:review?decode(get('SELECT body FROM evidence WHERE id=?',review.evidenceId)):undefined,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',revision))});
-      }const result=prepareRelease(candidates,contexts,t,previous);db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}
+      try{const {candidates,contexts}=readContexts();const result=prepareRelease(candidates,contexts,t,previous);db.exec('COMMIT');return result;}catch(e){db.exec('ROLLBACK');throw e;}
+    },
+    revalidation(){
+      const a=actor();requireValue(has(a,'admin')||has(a,'reviewer'),'forbidden');const t=now();
+      db.exec('BEGIN');
+      try{const {candidates,contexts}=readContexts();const tasks=planRevalidation(candidates,contexts,t);db.exec('COMMIT');return tasks;}catch(e){db.exec('ROLLBACK');throw e;}
+    },
+    putPartner(p){return write('admin','partner',p?.id,()=>{
+      const record=normalizePartner(p),prior=get('SELECT domain FROM partners WHERE id=?',record.id);
+      requireValue(!prior||prior.domain===record.domain,'partner-domain-immutable');
+      const duplicate=get('SELECT id FROM partners WHERE domain=?',record.domain);
+      requireValue(!duplicate||duplicate.id===record.id,'duplicate-partner-domain');
+      run('INSERT INTO partners VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body',record.id,record.domain,encode(record));
+      return record;
+    });},
+    recordPartnerEvent(e){return write('admin','partner-event',e?.id,(t)=>{
+      const event=normalizePartnerEvent(e,t);
+      requireValue(get('SELECT id FROM partners WHERE id=?',event.partnerId),'unknown-partner');
+      requireValue(!get('SELECT id FROM partner_events WHERE id=?',event.id),'duplicate-partner-event');
+      if(event.externalRef!==null)requireValue(!get('SELECT id FROM partner_events WHERE external_ref=?',event.externalRef),'duplicate-external-reference');
+      run('INSERT INTO partner_events VALUES(?,?,?,?)',event.id,event.partnerId,event.externalRef,encode(event));return event;
+    });},
+    partners(){
+      requireValue(has(actor(),'admin'),'forbidden');const t=now();
+      return all('SELECT body FROM partners ORDER BY domain').map(row=>{
+        const partner=decode(row),events=all('SELECT body FROM partner_events WHERE partner_id=? ORDER BY id',partner.id).map(decode).sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id));
+        const due=partner.nextFollowUpAt!==null&&timestamp(partner.nextFollowUpAt)<=timestamp(t)&&!['declined','paused','bounced'].includes(partner.status);
+        return {partner,events,followUpDue:due};
+      });
     },
     queue(){
       const a=actor();requireValue(has(a,'admin')||has(a,'reviewer'),'forbidden');
