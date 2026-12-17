@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {openSessionStore,MAX_SESSION_MS} from '../src/admin/session-store.mjs';
 import {openAdministrativeService} from '../src/admin/administrative-service.mjs';
+import {createAdminHttpHandler,ADMIN_PATH} from '../src/admin/http-handler.mjs';
 const initial='2026-12-17T12:00:00.000Z';
 const digest=t=>createHash('sha256').update(t).digest('hex');
 function setup(t){
@@ -82,4 +83,20 @@ test('real stores compose admin, collector and reviewer with immediate revocatio
   assert.equal((await execute(admin,'audit')).at(-1).actor,'reviewer-1');
   provision.revoke(reviewer.sessionId);await assert.rejects(execute(reviewer,'queue'),/unauthenticated/);
   assert.equal(statSync(x.offerFile).mode&0o777,0o600);
+});
+
+test('HTTP authorization integrates with persistent sessions and actual offer database',async t=>{
+  const x=setup(t),provision=openSessionStore(x.sessionFile,x);t.after(()=>provision.close());
+  const admin=provision.issue({actorId:'admin-1',roles:['admin']});
+  const reviewer=provision.issue({actorId:'reviewer-1',roles:['reviewer']});
+  const service=openAdministrativeService(x);t.after(()=>service.close());
+  const origin='https://admin.example.org',handle=createAdminHttpHandler({origin,service,allowRequest:()=>true});
+  const call=(session,command,input=null)=>handle(new Request(origin+ADMIN_PATH,{method:'POST',headers:{origin,authorization:'Bearer '+session.token,'content-type':'application/json'},body:JSON.stringify({command,input})}),{clientKey:'trusted-fixture'});
+  const merchant={id:'m',enabled:true,hosts:['example.org'],evidenceHosts:['example.org']};
+  assert.equal((await call(reviewer,'merchant',merchant)).status,403);
+  assert.equal((await call(admin,'merchant',merchant)).status,200);
+  const audit=await call(admin,'audit');
+  assert.equal(audit.status,200);assert.equal((await audit.json()).result[0].actor,'admin-1');
+  provision.revoke(admin.sessionId);
+  assert.equal((await call(admin,'audit')).status,401);
 });
