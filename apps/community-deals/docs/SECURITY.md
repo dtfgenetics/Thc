@@ -16,7 +16,7 @@ Use an absolute database path in a private directory outside Git and every web d
 Schema version 1 is initialized transactionally; unsupported schema versions fail closed. Writes use transactions and prepared statements; evidence IDs and historical revisions are immutable through the adapter. Audit entries are appended with successful writes; the database is not a tamper-proof log. Latest review and authorization decisions are selected by sequence. Historical revision replay is blocked; legitimate reversion needs a new reviewed revision strategy. Backups, restore drills, migration upgrades, concurrency/load qualification and audit retention remain outstanding.
 
 ## Publication
-Only prepare().release.body is intended as a public artifact. Rejection diagnostics and audit data remain private. Revocation stages a replacement dataset; existing public copies persist until the release gateway actually publishes the replacement. Read-time expiration remains in force. No production writes or live offer ingestion are enabled.
+prepare().release.body is a PRIVATE intermediate snapshot, potentially containing restricted offers. Only the public-only repository preparation and release bundle outputs are eligible for public distribution. Rejection diagnostics and audit data remain private. Revocation stages a replacement dataset; existing public copies persist until the release gateway actually publishes the replacement. Read-time expiration remains in force. No production writes or live offer ingestion are enabled.
 
 ## Local checks
 Run node --test test/private-store.test.mjs from the app directory. All test records are fictional.
@@ -32,3 +32,5 @@ Both single and batch collector writes require sourceIds from the trusted actor 
 ## Recovery boundary
 
 Recovery uses the same local POSIX private-path checks as the operator. It only copies to a previously absent destination and verifies the expected schema version/table names plus SQLite integrity/foreign keys. This is not a complete schema validator, encrypted backup service, or production disaster recovery plan. Trusted filesystem isolation, backup retention, and supervised cutover remain mandatory.
+
+See ADMIN_HTTP_AND_DISTRIBUTION.md for transport and public-distribution controls. All exclusive codes are excluded from the public release until authenticated member delivery is available.
