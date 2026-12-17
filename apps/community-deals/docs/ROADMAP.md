@@ -90,3 +90,13 @@ Category labels are not automatic content verification. Independent human review
 - [ ] Qualify controlled offer delivery before adding real data. Static suite redeployment currently contains the empty dataset; do not populate a separate live snapshot until overwrite protection is integrated.
 
 The initial release is an empty directory, not a live promotion collection service. No offers fabricated and no production writes performed.
+
+## Canonical snapshot update milestone
+
+- [x] Prior exact head 5d7ed3022197540ebb088de8bbcf6c6b4e82c318: 108/108 application tests, public mirror check, 35 successful workflows, one skipped.
+- [x] Add repository-owned snapshot validation, private-store preparation command, stale/same-version update rejection, and PR-base monotonicity checks.
+- [x] Add nine regression cases for classified updates, expiry, revocation, rollback, disclosure boundary and ordering. New-head execution results pending.
+- [ ] Reconcile latest main, qualify exact-head CI and independent review, then publish through the existing protected gateway; verify visitor route and release ordering.
+- [ ] Add real reviewed equipment-only offers, browser administration and authorized provider integrations.
+
+No live data has been imported or published. The public snapshot remains empty.
