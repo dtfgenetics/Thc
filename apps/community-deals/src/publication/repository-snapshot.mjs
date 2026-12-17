@@ -8,8 +8,17 @@ import {stageSnapshot} from './stage.mjs';
 export function validateRepositorySnapshot(snapshot){
   const normalized=stageSnapshot(snapshot).snapshot;
   if(!isDeepStrictEqual(snapshot,normalized))throw new Error('noncanonical-public-snapshot');
+  if(normalized.offers.some(o=>o.kind!=='public'))throw new Error('restricted-offer-in-public-snapshot');
   if(normalized.offers.some(o=>!isCategory(o.category)))throw new Error('unclassified-offer');
   return normalized;
+}
+
+// Exclusive authorization alone does not grant unrestricted distribution.
+ // Until an authenticated member delivery path exists, keep all exclusive
+ // offers in private storage. Filtering is done before public artifact creation.
+export function publicDistributionSnapshot(snapshot){
+  const normalized=stageSnapshot(snapshot).snapshot;
+  return validateRepositorySnapshot({...normalized,offers:normalized.offers.filter(o=>o.kind==='public')});
 }
 
 // Compare Git's previously accepted public data with a newly staged private-store release.
