@@ -100,3 +100,15 @@ The initial release is an empty directory, not a live promotion collection servi
 - [ ] Add real reviewed equipment-only offers, browser administration and authorized provider integrations.
 
 No live data has been imported or published. The public snapshot remains empty.
+
+## Private administration and distribution milestone
+
+- [x] Persistent hashed sessions, bounded lifetime and revocation; administrative role and collector source boundaries.
+- [x] Private HTTPS command handler with strict origin, input size, rate-limit dependency and sanitized errors.
+- [x] Private browser review queue and operator command workspace (prototype; served browser QA pending).
+- [x] Public-only repository and package distribution guard; private member read boundary using current approval and a trusted membership resolver.
+- [ ] Connect actual identity/membership providers, private hosting, HTTP member route, gateway throttling and browser tests.
+- [ ] Partner-contact history, authorized feed credentials, scheduled revalidation, operational monitoring and approved real data.
+- [ ] Verify exact-head CI, independent review, release gate and production route.
+
+No live deployment, real partner data, member credentials or restricted offers added.
