@@ -7,13 +7,14 @@ import {openPrivateStore} from '../storage/private-store.mjs';
 const commands=Object.freeze({
   merchant:['admin','putMerchant'],source:['admin','putSource'],ingest:['collector','ingest'],
   evidence:['reviewer','recordEvidence'],review:['reviewer','review'],authorize:['admin','authorize'],
+  partner:['admin','putPartner'],'partner-event':['admin','recordPartnerEvent'],partners:['admin','partners'],revalidation:['reviewer','revalidation'],
   feed:['collector','importFeed'],queue:['reviewer','queue'],audit:['admin','audit'],stage:['publisher','prepare']
 });
 export function runOperator({file,command,input=null,clock=()=>new Date().toISOString()}){
   if(!Object.hasOwn(commands,command))throw new Error('unknown-command');
   const uid=process.getuid?.();requirePrivatePath(file,uid);
-  if(['queue','audit'].includes(command)&&input!==null)throw new Error('unexpected-input');
-  if(!['queue','audit','stage'].includes(command)&&(!input||typeof input!=='object'||Array.isArray(input)))throw new Error('object-input-required');
+  if(['queue','audit','partners','revalidation'].includes(command)&&input!==null)throw new Error('unexpected-input');
+  if(!['queue','audit','partners','revalidation','stage'].includes(command)&&(!input||typeof input!=='object'||Array.isArray(input)))throw new Error('object-input-required');
   const [role,method]=commands[command];
   const oldMask=process.umask(0o077);let store;
   try{
