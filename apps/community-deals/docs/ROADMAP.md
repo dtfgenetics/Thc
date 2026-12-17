@@ -112,3 +112,11 @@ No live data has been imported or published. The public snapshot remains empty.
 - [ ] Verify exact-head CI, independent review, release gate and production route.
 
 No live deployment, real partner data, member credentials or restricted offers added.
+
+## Partner operations milestone
+
+- [x] Private schema v2 partner registry and immutable communication history, domain and external-reference deduplication, manual follow-up dates.
+- [x] CLI, authenticated command API and private dashboard integration.
+- [x] Read-only revalidation work queue, expiry lead time and permissions.
+- [x] Version-aware backup and migration regression cases added.
+- [ ] Verify exact-head tests, connect real authorized partner data, implement approved email import and operational scheduling, qualify browser and production deployment.
