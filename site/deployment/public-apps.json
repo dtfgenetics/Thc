@@ -1035,7 +1035,7 @@
       "runtime": "static",
       "status": "ready-to-package",
       "build": "node apps/community-deals/scripts/check-public-route.mjs && npm --workspace @thc/community-deals test",
-      "notes": "Initial empty public directory for general gardening equipment, materials and services. No plants, seeds, plant products or private data. Real offer publication requires separate qualified snapshot delivery; full static-suite redeployment must not overwrite a live nonempty dataset."
+      "notes": "Initial empty public directory for general gardening equipment, materials and services. No plants, seeds, plant products or private data. Public offers are versioned in the canonical mirrored snapshot via reviewed PRs; current-main deployment and visitor verification remain required. Do not upload independent live snapshots."
     }
   ]
 }
