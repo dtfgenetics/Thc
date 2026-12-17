@@ -24,6 +24,13 @@ jobs:
         run: node apps/community-deals/scripts/check-workspace.mjs
       - name: Verify public route mirror
         run: node apps/community-deals/scripts/check-public-route.mjs
+      - name: Prevent public offer snapshot rollback
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          node apps/community-deals/scripts/check-public-route.mjs --base "$BASE_SHA"
       - name: Run all community deals tests
         run: npm --workspace @thc/community-deals test
 
