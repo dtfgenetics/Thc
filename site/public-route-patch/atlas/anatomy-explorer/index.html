@@ -33,7 +33,7 @@ const records=[["root-system","Root system","Absorbs water and mineral ions; anc
 const byId=new Map(records.map(([id,label,summary,detail,url,scale])=>[id,{id,label,summary,detail,url,scale}]));
 const options=document.getElementById('options'),target=document.getElementById('detail');
 let selected='';
-function choose(id){const x=byId.get(id);if(!x)return;selected=id;document.querySelectorAll('.organ').forEach(el=>{el.classList.toggle('active',el.id===id);el.setAttribute('aria-pressed',String(el.id===id))});options.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===id)));target.innerHTML='<div class="eyebrow">'+x.scale+' anatomy</div><h2>'+x.label+'</h2><h3>Biological function</h3><p>'+x.summary+'</p><h3>Scientific detail</h3><p>'+x.detail+'</p><p class="note">Interpretation: anatomical diagram only. Individual internal cell types are not resolved by the whole-plant specimen.</p><div class="actions"><a class="primary" href="'+x.url+'">Open THC Atlas lesson →</a><a href="/atlas/#anatomy-index">Browse all 32 structures</a></div>';const u=new URL(location.href);u.searchParams.set('organ',id);history.replaceState(null,'',u);}
+function choose(id){const x=byId.get(id);if(!x)return;selected=id;document.querySelectorAll('.organ').forEach(el=>{el.classList.toggle('active',el.id===id);el.setAttribute('aria-pressed',String(el.id===id))});options.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.id===id)));target.innerHTML='<div class="eyebrow">'+x.scale+' anatomy</div><h2>'+x.label+'</h2><h3>Biological function</h3><p>'+x.summary+'</p><h3>Scientific detail</h3><p>'+x.detail+'</p><p class="note">Interpretation: anatomical diagram only. Individual internal cell types are not resolved by the whole-plant specimen.</p><div class="actions"><a class="primary" href="'+x.url+'">Open THC Atlas lesson →</a><a href="/atlas/#anatomy-index">Browse all 32 structures</a></div>';const u=new URL(location.href);u.searchParams.set('organ',id);history.replaceState(null,'',u);syncScaleLinks();}
 records.forEach(([id,label])=>{const btn=document.createElement('button');btn.type='button';btn.dataset.id=id;btn.textContent=label;btn.addEventListener('click',()=>choose(id));options.append(btn)});
 document.querySelectorAll('.organ').forEach(el=>{el.addEventListener('click',()=>choose(el.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(el.id)}})});
 const search=document.getElementById('organ-search'),status=document.getElementById('search-status'),isolate=document.getElementById('isolate'),diagram=document.querySelector('.diagram');
@@ -42,8 +42,6 @@ isolate.addEventListener('click',()=>{const on=diagram.classList.toggle('isolate
 function step(delta){const i=records.findIndex(r=>r[0]===selected);choose(records[(i+delta+records.length)%records.length][0]);}
 document.getElementById('tour-prev').addEventListener('click',()=>step(-1));
 document.getElementById('tour-next').addEventListener('click',()=>step(1));
-choose(byId.has(new URLSearchParams(location.search).get('organ'))?new URLSearchParams(location.search).get('organ'):'root-system');
-window.addEventListener('popstate',()=>choose(byId.has(new URLSearchParams(location.search).get('organ'))?new URLSearchParams(location.search).get('organ'):'root-system'));
 
 // Keep an explicit selected-structure return path across anatomical scales.
 const scaleParams=new URLSearchParams(location.search);
@@ -84,8 +82,13 @@ function syncScaleLinks(){
   a.href=u.pathname+u.search+u.hash;
  }
 }
-describeScale(readScale());syncScaleLinks();
-window.addEventListener('popstate',()=>{describeScale(readScale());syncScaleLinks();});
+function restoreExplorerLocation(){
+ const organ=new URLSearchParams(location.search).get('organ');
+ choose(byId.has(organ)?organ:'root-system');
+ describeScale(readScale());
+}
+restoreExplorerLocation();
+window.addEventListener('popstate',restoreExplorerLocation);
 document.querySelectorAll('[data-scale-level]').forEach(a=>a.addEventListener('click',event=>{
  if((event.button>0&&!event.pointerType)||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
@@ -99,4 +102,4 @@ document.querySelectorAll('[data-scale-level]').forEach(a=>a.addEventListener('c
  const heading=destination.querySelector('h2');
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
 }));
-</script><script type="module" src="./leaf-inspector.mjs?v=2"></script><script type="module" src="./leaf-section-viewer.mjs?v=4"></script><script type="module" src="./cell-explorer.mjs?v=4"></script></body></html>
+</script><script type="module" src="./leaf-inspector.mjs?v=2"></script><script type="module" src="./leaf-section-viewer.mjs?v=5"></script><script type="module" src="./cell-explorer.mjs?v=5"></script></body></html>

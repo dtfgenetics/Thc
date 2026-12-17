@@ -1,7 +1,7 @@
 import {formulaDerivedProperties} from '../assets/thc-chemistry-formula-v1.mjs';
 import {buildTerpeneSearchIndex,searchTerpenes} from './terpene-search-v1.mjs';
 import {bindMolecularViewer} from './terpene-model-viewer-v1.mjs';
-import {validateProfile,populationComparisonAllowed} from './terpene-profile-v1.mjs';
+import {validateProfile,populationComparisonAllowed,resolveProfileMeasurement,analyteComparisonAllowed} from './terpene-profile-v1.mjs';
 import {loadAtlasDatasets} from './terpene-data-loader-v1.mjs';
 const state={searchIndex:[],catalog:null,sources:null,population:null,profiles:null,factors:null,evidence:null,query:'',family:'all',scope:'all',factorCategory:'all'};
 const $=(s)=>document.querySelector(s);
@@ -178,19 +178,6 @@ function showCompound(id){
   const dialog=$('[data-compound-dialog]');
   if(typeof dialog.showModal==='function')dialog.showModal(); else dialog.setAttribute('open','');
 }
-function normalizeAnalyteLabel(label){
-  const raw=String(label||'').trim(),key=raw.toLowerCase().replace(/\s+/g,' ');
-  const row=(state.normalization?.aliases||[]).find(x=>String(x.reported||'').trim().toLowerCase().replace(/\s+/g,' ')===key);
-  return row?{...row,reportedOriginal:raw}:null;
-}
-function resolveProfileMeasurement(row,known){
-  const direct=row.compoundId?known.get(row.compoundId):null;
-  if(direct)return{item:direct,mode:'direct-id',identityResolution:direct.identityStatus==='verified'?'resolved':direct.identityStatus==='unresolved'?'unresolved':'partial',reportedName:row.reportedName||row.analyte||row.compoundId};
-  const reported=row.reportedName||row.analyte||row.name||row.compoundName||'';
-  const norm=normalizeAnalyteLabel(reported);
-  if(norm){const item=known.get(norm.normalized);return{item,mode:'normalized-name',identityResolution:norm.identityResolution||'partial',reportedName:reported,norm};}
-  return{item:null,mode:'unmapped',identityResolution:'unresolved',reportedName:reported||row.compoundId||'unmapped analyte'};
-}
 function renderImportedProfile(profile){
   const errors=validateProfile(profile);
   const status=$('[data-profile-status]'),result=$('[data-profile-result]');
@@ -202,17 +189,18 @@ function renderImportedProfile(profile){
   const unit=String(profile.unit||'').trim(),canComparePopulation=populationComparisonAllowed(profile,state.population);
   status.innerHTML=`<strong>${esc(profile.displayName)}</strong><p>${esc(profile.sampleId)} · ${esc(profile.matrix)} · ${esc(profile.method)} · ${esc(profile.unit)}</p>`;
   const rows=profile.measurements.map(row=>{
-    const resolved=resolveProfileMeasurement(row,known),item=resolved.item;
+    const resolved=resolveProfileMeasurement(row,known,state.normalization),item=resolved.item;
     const resultText=row.value!==undefined&&row.value!==null?`${esc(row.qualifier||'')} ${esc(row.value)} ${esc(profile.unit)}`:esc(row.qualifier||'reported');
-    const identityStatus=resolved.mode==='unmapped'?'unmapped analyte':resolved.identityResolution==='resolved'?'identity resolved':resolved.identityResolution==='unresolved'?'mapped · identity unresolved':resolved.mode==='normalized-name'?'normalized · identity partial':'mapped · identity review needed';
+    const identityStatus=resolved.mode==='conflicting-identity'?'conflicting analyte identity':resolved.mode==='unmapped'?'unmapped analyte':resolved.identityResolution==='resolved'?'identity resolved':resolved.identityResolution==='unresolved'?'mapped · identity unresolved':resolved.mode==='normalized-name'?'normalized · identity partial':'mapped · identity review needed';
     const label=item?.canonicalName||resolved.reportedName||row.compoundId;
-    const original=resolved.mode==='normalized-name'&&resolved.reportedName?`<br><small>reported as: ${esc(resolved.reportedName)}</small>`:'';
+    const original=item&&resolved.reportedName&&resolved.reportedName!==label?`<br><small>reported as: ${esc(resolved.reportedName)}</small>`:'';
     let populationContext='No mapped population record.';
     if(!state.population) populationContext='Not compared: population dataset unavailable.';
     else if(!canComparePopulation) populationContext='Not compared: matching unit, matrix, analytical method and measurement basis are required.';
     else if(item){
       const population=populationFor(item.id)[0];
-      if(population){
+      if(population&&!analyteComparisonAllowed(resolved,population,known,state.normalization))populationContext='Not compared: both reported analyte identities must be resolved and compatible.';
+      else if(population){
         const max=`${population.maxQualifier||''}${Number(population.maxPpm).toLocaleString(undefined,{maximumFractionDigits:1})}`;
         populationContext=`n=${state.population.sampleCount} · mean ${Number(population.meanPpm).toLocaleString(undefined,{maximumFractionDigits:1})} ppm · range ${Number(population.minPpm).toLocaleString(undefined,{maximumFractionDigits:1})}–${max} · CV ${Number(population.cvPercent).toLocaleString(undefined,{maximumFractionDigits:1})}%`;
       }
