@@ -6,6 +6,7 @@ import {normalizeFeed} from '../ingestion/merchant-feed.mjs';
 import {partnerSchema,normalizePartner,normalizePartnerEvent} from '../domain/partners.mjs';
 import {planRevalidation} from '../application/revalidation.mjs';
 import {planPartnerImport} from '../ingestion/partner-import.mjs';
+import {normalizeReviewedEmail,normalizeEmailCandidate} from '../ingestion/email-intake.mjs';
 
 // Offline adapter. Actor identity must be resolved by a trusted server-side composition root.
 // A caller-supplied actor is NOT authentication. Keep database outside Git and public web roots.
@@ -61,6 +62,11 @@ export function openPrivateStore(filename, { actor, clock }) {
         const c=decode(row),revision=row.revision,review=decode(get('SELECT body FROM reviews WHERE revision=? ORDER BY seq DESC LIMIT 1',revision));
         candidates.push(c);contexts.set(c.id,{merchant:decode(get('SELECT body FROM merchants WHERE id=?',c.merchantId)),source:decode(get('SELECT body FROM sources WHERE id=?',c.sourceId)),review,evidence:review?decode(get('SELECT body FROM evidence WHERE id=?',review.evidenceId)):undefined,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',revision))});
       }return {candidates,contexts};}
+  function applyPartnerPlan(plan){
+    for(const p of plan.newPartners)run('INSERT INTO partners VALUES(?,?,?)',p.id,p.domain,encode(p));
+    for(const e of plan.newEvents)run('INSERT INTO partner_events VALUES(?,?,?,?)',e.id,e.partnerId,e.externalRef,encode(e));
+    return plan.receipt;
+  }
   function readPartners(){
     return all('SELECT body FROM partners ORDER BY domain').map(row=>{
       const partner=decode(row),events=all('SELECT body FROM partner_events WHERE partner_id=? ORDER BY id',partner.id).map(decode);
@@ -77,7 +83,7 @@ export function openPrivateStore(filename, { actor, clock }) {
       const old=get('SELECT merchant_id FROM sources WHERE id=?',s.id);requireValue(!old||old.merchant_id===s.merchantId,'source-merchant-immutable');
       run('INSERT INTO sources VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body',s.id,s.merchantId,encode({schemaVersion:1,id:s.id,merchantId:s.merchantId,enabled:s.enabled,redistributionAllowed:s.redistributionAllowed,kind:s.kind}));
     });},
-    ingest(c){return write('collector','candidate',c?.id,(_t,_actorId,a)=>{requireValue(Array.isArray(a.sourceIds)&&a.sourceIds.includes(c.sourceId),'source-scope-forbidden');return ingestCandidate(c).revision;});},
+    ingest(c){return write('collector','candidate',c?.id,(_t,_actorId,a)=>{requireValue(Array.isArray(a.sourceIds)&&a.sourceIds.includes(c.sourceId),'source-scope-forbidden');requireValue(typeof c.id==='string'&&!c.id.startsWith('email-offer:'),'reserved-candidate-id');return ingestCandidate(c).revision;});},
     importFeed(batch){
       requireValue(batch?.schemaVersion===1&&Object.keys(batch).length===3&&Object.hasOwn(batch,'rows'),'invalid-feed-envelope');
       return write('collector','feed-import',batch.sourceId,(_t,_actorId,a)=>{
@@ -140,9 +146,33 @@ export function openPrivateStore(filename, { actor, clock }) {
       return write('admin','partner-import',input.batch?.batchId,(t)=>{
         const plan=planPartnerImport(input.batch,readPartners(),t);
         requireValue(plan.digest===input.digest,'stale-import-preview');
-        for(const p of plan.newPartners)run('INSERT INTO partners VALUES(?,?,?)',p.id,p.domain,encode(p));
-        for(const e of plan.newEvents)run('INSERT INTO partner_events VALUES(?,?,?,?)',e.id,e.partnerId,e.externalRef,encode(e));
-        return plan.receipt;
+        return applyPartnerPlan(plan);
+      });
+    },
+    previewEmailIntake(input){
+      requireValue(has(actor(),'admin'),'forbidden');const t=now();db.exec('BEGIN');
+      try{const batch=normalizeReviewedEmail(input,t),plan=planPartnerImport(batch,readPartners(),t);db.exec('COMMIT');return {...plan.receipt,eventId:batch.events[0].id};}catch(e){db.exec('ROLLBACK');throw e;}
+    },
+    commitEmailIntake(input){
+      requireValue(input&&Object.keys(input).length===2&&Object.hasOwn(input,'email')&&typeof input.digest==='string'&&/^[a-f0-9]{64}$/.test(input.digest),'invalid-email-commit');
+      const subject=normalizeReviewedEmail(input.email,now()).batchId;
+      return write('admin','email-intake',subject,(t)=>{
+        const batch=normalizeReviewedEmail(input.email,t),plan=planPartnerImport(batch,readPartners(),t);
+        requireValue(plan.digest===input.digest,'stale-import-preview');
+        return {...applyPartnerPlan(plan),eventId:batch.events[0].id};
+      });
+    },
+    ingestEmailCandidate(input){
+      return write('collector','email-candidate',input?.eventId,(_t,_actorId,a)=>{
+        requireValue(Array.isArray(a.sourceIds)&&a.sourceIds.includes(input.sourceId),'source-scope-forbidden');
+        const source=decode(get('SELECT body FROM sources WHERE id=?',input.sourceId));
+        const merchant=source&&decode(get('SELECT body FROM merchants WHERE id=?',source.merchantId));
+        const event=decode(get('SELECT body FROM partner_events WHERE id=?',input.eventId));
+        const partner=event&&decode(get('SELECT body FROM partners WHERE id=?',event.partnerId));
+        const {candidate,revision}=normalizeEmailCandidate(input,{source,merchant,event,partner});
+        const prior=get('SELECT revision FROM candidates WHERE id=?',candidate.id);
+        requireValue(!prior||prior.revision===revision,'email-candidate-conflict');
+        return {id:candidate.id,...ingestCandidate(candidate)};
       });
     },
     partners(){
