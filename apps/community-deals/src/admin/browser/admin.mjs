@@ -12,6 +12,8 @@ const templates={
  authorize:{revision:'',merchantId:'',active:false,validUntil:''},
  partner:{schemaVersion:1,id:'',name:'',domain:'',contactEmail:null,status:'prospect',nextFollowUpAt:null},
  'partner-event':{schemaVersion:1,id:'',partnerId:'',occurredAt:'',channel:'email',outcome:'note',externalRef:null,note:''},
+ 'partner-import-preview':{schemaVersion:1,batchId:'',partners:[],events:[]},
+ 'partner-import-commit':{batch:{schemaVersion:1,batchId:'',partners:[],events:[]},digest:''},
  partners:null,revalidation:null,audit:null
 };
 function setTemplate(command,value=templates[command]){
@@ -68,11 +70,12 @@ $('command').addEventListener('change',()=>setTemplate($('command').value));
 $('command-form').addEventListener('submit',async e=>{
   e.preventDefault();if(busy||!token)return;
   const command=$('command').value;let input;try{input=command==='audit'?null:JSON.parse($('payload').value);}catch{$('result-status').textContent='Enter valid JSON.';return;}
+  if(command==='partner-import-commit'&&!confirm('Commit only the previously reviewed private import?'))return;
   if(command==='review'&&input?.decision==='approved'&&!confirm('Confirm independently verified evidence and eligible equipment scope before approval.'))return;
   if(command==='authorize'&&input?.active===true&&!confirm('Confirm verified merchant permission for this exact offer.'))return;
   busy=true;$('submit-command').disabled=true;const current=generation;
   $('result-status').textContent='Submitting operation…';$('result').textContent='';
-  try{const result=await execute(command,input);if(current!==generation)return;$('result-status').textContent='Operation completed.';$('result').textContent=JSON.stringify(result,null,2);if(!['audit','partners','revalidation'].includes(command))await refresh();}
+  try{const result=await execute(command,input);if(current!==generation)return;$('result-status').textContent='Operation completed.';$('result').textContent=JSON.stringify(result,null,2);if(command==='partner-import-preview'){setTemplate('partner-import-commit',{batch:input,digest:result.digest});$('result-status').textContent='Preview complete. Review the receipt and input before committing.';}else if(!['audit','partners','revalidation'].includes(command))await refresh();}
   catch(e){if(current===generation)$('result-status').textContent=e.message;}
   finally{if(current===generation){busy=false;$('submit-command').disabled=false;}}
 });
