@@ -483,7 +483,7 @@
 
   async function loadRecipes() {
     try {
-      recipeCatalog = JSON.parse(document.getElementById('seed-man-campaign-data').textContent)['authored-level-recipes-v1'];
+      recipeCatalog = JSON.parse(document.getElementById('seed-man-campaign-data').textContent)['authored-level-recipes-v1.json'];
       if (!recipeCatalog?.levels) throw new Error('Missing level recipes');
       document.documentElement.dataset.seedManWorldMechanicsRecipes='ready';
       try { if(typeof level!=='undefined'&&level) enrichLevelFromRecipe(level); } catch {}

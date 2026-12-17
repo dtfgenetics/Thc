@@ -145,11 +145,11 @@
 
   async function loadData() {
     const bank = JSON.parse(document.getElementById('seed-man-campaign-data').textContent);
-    campaignData = bank.campaign;
-    levelCatalog = bank['levels-20-v1'];
-    recipeCatalog = bank['authored-level-recipes-v1'];
-    worldGameplay = bank['world-gameplay-v1'];
-    powerupCatalog = bank['powerup-catalog-v1'];
+    campaignData = bank['campaign.json'];
+    levelCatalog = bank['levels-20-v1.json'];
+    recipeCatalog = bank['authored-level-recipes-v1.json'];
+    worldGameplay = bank['world-gameplay-v1.json'];
+    powerupCatalog = bank['powerup-catalog-v1.json'];
     if (campaignData.levelCount!==20 || !Array.isArray(levelCatalog.levels) || levelCatalog.levels.length!==20) throw new Error('Seed Man campaign must contain exactly 20 levels');
     if (Object.keys(recipeCatalog.levels||{}).length!==19) throw new Error('Seed Man authored recipe catalog must contain the 19 post-1-1 levels');
     if (Object.keys(worldGameplay.worlds||{}).length!==5) throw new Error('Seed Man world gameplay catalog must contain five worlds');

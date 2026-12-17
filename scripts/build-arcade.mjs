@@ -48,7 +48,7 @@ export function seedData() {
     const path = 'seed-man-platformer/data/'+name+'.json';
     const source = JSON.parse(read('games/'+path));
     assert.deepEqual(source,JSON.parse(read(root+path)), 'Seed Man data drift '+name);
-    return [name, source];
+    return [name+'.json', source];
   }));
 }
 

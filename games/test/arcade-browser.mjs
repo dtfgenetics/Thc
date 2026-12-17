@@ -128,11 +128,12 @@ try {
   const body=await results;
   if(!body) throw Error('Chrome unavailable or browser timed out');
   const failures=JSON.parse(body);
-  if(failures.length) throw Error(JSON.stringify(failures));
+  if(failures.length) { console.error(JSON.stringify(failures)); throw Error('Browser checks failed'); }
   console.log('Hub + 11 games passed at 360 and 1280 px without external modules or JSON.');
 } finally {
   clearTimeout(timer);
   server.close();
   if(child.pid && child.exitCode===null) {child.kill();await once(child,'exit').catch(()=>{});}
-  rmSync(profile,{recursive:true,force:true,maxRetries:3});
+  try { rmSync(profile,{recursive:true,force:true,maxRetries:8,retryDelay:250}); }
+  catch(error) { console.warn('Temporary browser profile cleanup:',error.code); }
 }
