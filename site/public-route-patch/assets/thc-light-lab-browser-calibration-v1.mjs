@@ -1,4 +1,16 @@
 // Browser ambient-light reference fitting. Camera imagery is intentionally excluded.
+// Acquisition evidence is separate from browser receipt time. Legacy archives
+// can still be inspected, but new sessions require source event timestamps.
+export function eventStamp(evidence){
+ if(evidence?.kind==='android-hardware-event'&&typeof evidence.timestamp==='string'&&
+    /^(0|[1-9][0-9]{0,18})$/.test(evidence.timestamp)){
+  const value=BigInt(evidence.timestamp);
+  return value<=9223372036854775807n?{kind:evidence.kind,value}:null;
+ }
+ if(evidence?.kind==='browser-sensor-event'&&Number.isFinite(evidence.timestamp)&&evidence.timestamp>=0)
+  return {kind:evidence.kind,value:evidence.timestamp};
+ return null;
+}
 function browserLuxCalibration(){
  const keys=['localDeviceId','sensorId','browserBuild','diffuserId','spectrumId','geometryId','referenceInstrument','referenceCalibrationId'];
  const label=x=>typeof x==='string'&&x.trim().length>0&&x.length<=160;
@@ -29,10 +41,17 @@ function browserLuxCalibration(){
  }
  function build(corpus){
   if(!corpus||corpus.schema!=='thc-browser-lux-corpus@1'||!validContext(corpus.context)||!Array.isArray(corpus.captures)||corpus.captures.length<8||corpus.captures.length>80)return null;
-  const fit=[],holdout=[],ids=new Set();let last=-1;
+  const fit=[],holdout=[],ids=new Set();let last=-1,lastEvent=null;
   for(const c of corpus.captures){
    const r=derive(c,corpus.context);
    if(!r||ids.has(r.id)||r.start<=last||!['fit','holdout'].includes(c.phase)||!Number.isFinite(c.reference)||c.reference<=0||c.reference>3000||(c.phase==='fit'&&holdout.length))return null;
+   if(corpus.eventEvidenceRequired===true){
+    for(const sample of c.samples){
+     const event=eventStamp(sample.evidence);
+     if(!event||(lastEvent&&(event.kind!==lastEvent.kind||event.value<=lastEvent.value)))return null;
+     lastEvent=event;
+    }
+   }
    ids.add(r.id);last=r.end;
    (c.phase==='fit'?fit:holdout).push({...r,reference:c.reference});
   }
@@ -49,13 +68,23 @@ function browserLuxCalibration(){
   }
   errors.sort((a,b)=>a-b);
   const mape=errors.reduce((a,b)=>a+b,0)/errors.length,p95=errors[Math.ceil(.95*errors.length)-1],max=errors.at(-1);
-  return {schema:'thc-browser-lux-profile@1',context:Object.fromEntries([...keys,'method'].map(k=>[k,corpus.context[k]])),points,holdout:{count:errors.length,mape,p95,max},screeningPassed:mape<=10&&p95<=15,status:'experimental-screening-not-certification'};
+  return {schema:'thc-browser-lux-profile@1',context:Object.fromEntries([...keys,'method'].map(k=>[k,corpus.context[k]])),points,holdout:{count:errors.length,mape,p95,max,minimumSignal:Math.min(...holdout.map(h=>h.signal)),maximumSignal:Math.max(...holdout.map(h=>h.signal))},screeningPassed:mape<=10&&p95<=15,status:'experimental-screening-not-certification'};
  }
  function evaluate(corpus,capture){
   const p=build(corpus);
   if(!p?.screeningPassed)return null;
   const r=derive(capture,p.context);
   if(!r||corpus.captures.some(c=>c.id===r.id||c.session===r.session)||r.start<=corpus.captures.at(-1).samples.at(-1).timeMs)return null;
+  if(corpus.eventEvidenceRequired===true){
+   let last=eventStamp(corpus.captures.at(-1).samples.at(-1).evidence);
+   for(const sample of capture.samples){
+    const event=eventStamp(sample.evidence);
+    if(!event||event.kind!==last.kind||event.value<=last.value)return null;
+    last=event;
+   }
+  }
+  // Fit endpoints alone are not independent validation evidence.
+  if(r.signal<p.holdout.minimumSignal||r.signal>p.holdout.maximumSignal)return null;
   const value=interpolate(p.points,r.signal);
   return value===null||!Number.isFinite(value)?null:{value,basis:'ppfd',status:'experimental-reference-estimate-not-certified',physicalSetupVerified:false,holdout:p.holdout};
  }
