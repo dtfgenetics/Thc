@@ -120,3 +120,11 @@ No live deployment, real partner data, member credentials or restricted offers a
 - [x] Read-only revalidation work queue, expiry lead time and permissions.
 - [x] Version-aware backup and migration regression cases added.
 - [ ] Verify exact-head tests, connect real authorized partner data, implement approved email import and operational scheduling, qualify browser and production deployment.
+
+## Reviewed partner import milestone
+
+- [x] Bounded, deterministic normalized partner/event batch planner and read-only preview.
+- [x] Atomic digest-bound commit; domain/message deduplication; existing CRM status preserved.
+- [x] Private CLI, authenticated API and dashboard wiring.
+- [x] Seven new regression cases covering rollback, replay, access and confidentiality.
+- [ ] Exact-head CI, authorized mailbox export, real private database import and deployment. No actual email records committed.
