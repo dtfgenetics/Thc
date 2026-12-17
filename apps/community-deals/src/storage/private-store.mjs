@@ -5,6 +5,7 @@ import { isAbsolute } from 'node:path';
 import {normalizeFeed} from '../ingestion/merchant-feed.mjs';
 import {partnerSchema,normalizePartner,normalizePartnerEvent} from '../domain/partners.mjs';
 import {planRevalidation} from '../application/revalidation.mjs';
+import {planPartnerImport} from '../ingestion/partner-import.mjs';
 
 // Offline adapter. Actor identity must be resolved by a trusted server-side composition root.
 // A caller-supplied actor is NOT authentication. Keep database outside Git and public web roots.
@@ -60,6 +61,12 @@ export function openPrivateStore(filename, { actor, clock }) {
         const c=decode(row),revision=row.revision,review=decode(get('SELECT body FROM reviews WHERE revision=? ORDER BY seq DESC LIMIT 1',revision));
         candidates.push(c);contexts.set(c.id,{merchant:decode(get('SELECT body FROM merchants WHERE id=?',c.merchantId)),source:decode(get('SELECT body FROM sources WHERE id=?',c.sourceId)),review,evidence:review?decode(get('SELECT body FROM evidence WHERE id=?',review.evidenceId)):undefined,authorization:decode(get('SELECT body FROM authorizations WHERE revision=? ORDER BY seq DESC LIMIT 1',revision))});
       }return {candidates,contexts};}
+  function readPartners(){
+    return all('SELECT body FROM partners ORDER BY domain').map(row=>{
+      const partner=decode(row),events=all('SELECT body FROM partner_events WHERE partner_id=? ORDER BY id',partner.id).map(decode);
+      return {partner,events};
+    });
+  }
   return Object.freeze({
     putMerchant(m){return write('admin','merchant',m?.id,()=>{
       requireValue(id(m.id)&&typeof m.enabled==='boolean'&&[m.hosts,m.evidenceHosts].every(a=>Array.isArray(a)&&a.length>0&&a.every(host)),'invalid-merchant');
@@ -124,6 +131,20 @@ export function openPrivateStore(filename, { actor, clock }) {
       if(event.externalRef!==null)requireValue(!get('SELECT id FROM partner_events WHERE external_ref=?',event.externalRef),'duplicate-external-reference');
       run('INSERT INTO partner_events VALUES(?,?,?,?)',event.id,event.partnerId,event.externalRef,encode(event));return event;
     });},
+    previewPartnerImport(batch){
+      requireValue(has(actor(),'admin'),'forbidden');const t=now();db.exec('BEGIN');
+      try{const plan=planPartnerImport(batch,readPartners(),t);db.exec('COMMIT');return plan.receipt;}catch(e){db.exec('ROLLBACK');throw e;}
+    },
+    commitPartnerImport(input){
+      requireValue(input&&Object.keys(input).length===2&&Object.hasOwn(input,'batch')&&typeof input.digest==='string'&&/^[a-f0-9]{64}$/.test(input.digest),'invalid-import-commit');
+      return write('admin','partner-import',input.batch?.batchId,(t)=>{
+        const plan=planPartnerImport(input.batch,readPartners(),t);
+        requireValue(plan.digest===input.digest,'stale-import-preview');
+        for(const p of plan.newPartners)run('INSERT INTO partners VALUES(?,?,?)',p.id,p.domain,encode(p));
+        for(const e of plan.newEvents)run('INSERT INTO partner_events VALUES(?,?,?,?)',e.id,e.partnerId,e.externalRef,encode(e));
+        return plan.receipt;
+      });
+    },
     partners(){
       requireValue(has(actor(),'admin'),'forbidden');const t=now();
       return all('SELECT body FROM partners ORDER BY domain').map(row=>{
