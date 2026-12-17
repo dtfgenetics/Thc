@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateRepositorySnapshot,planRepositorySnapshot,assertSnapshotSuccessor} from '../src/publication/repository-snapshot.mjs';
+import {validateRepositorySnapshot,planRepositorySnapshot,assertSnapshotSuccessor,publicDistributionSnapshot} from '../src/publication/repository-snapshot.mjs';
 import {visibleOffers} from '../src/public/deals.mjs';
 const a='2026-12-15T10:00:00.000Z',b='2026-12-15T12:00:00.000Z',c='2026-12-15T13:00:00.000Z';
 const offer={id:'demo',merchantId:'example',title:'Fictional gardening tool',kind:'public',terms:'Fixture only',code:null,destination:'https://example.org/tool',evidenceUrl:'https://example.org/terms',verifiedAt:a,startsAt:a,endsAt:null,affiliate:false,disclosure:null,validUntil:'2026-12-16T10:00:00.000Z',category:'tools'};
@@ -14,3 +14,5 @@ test('unclassified and excluded categories rejected',()=>{const {category,...leg
 test('private or unknown fields are rejected, not silently projected',()=>{assert.throws(()=>validateRepositorySnapshot(snap(b,[{...offer,actorId:'private'}])),/noncanonical-public-snapshot/);assert.throws(()=>validateRepositorySnapshot({...snap(b),privateNotes:'private'}),/noncanonical-public-snapshot/);});
 test('expired previous snapshot can be withdrawn without reviving old code',()=>{const later='2026-12-16T11:00:00.000Z';const p=snap(b,[offer]);assert.equal(visibleOffers(p,later).length,0);assert.equal(planRepositorySnapshot(p,snap(later),later).changed,true);});
 test('snapshot order and duplicate identity are checked',()=>{assert.throws(()=>validateRepositorySnapshot(snap(b,[{...offer,id:'z'},offer])),/noncanonical-public-snapshot/);assert.throws(()=>validateRepositorySnapshot(snap(b,[offer,offer])),/duplicate-public-id/);});
+
+test('exclusive codes cannot enter public snapshots even when approved',()=>{const restricted={...offer,id:'restricted',kind:'exclusive',code:'PRIVATE-FIXTURE'};assert.throws(()=>validateRepositorySnapshot(snap(b,[restricted])),/restricted-offer-in-public-snapshot/);const projected=publicDistributionSnapshot(snap(b,[offer,restricted]));assert.deepEqual(projected.offers,[offer]);assert.doesNotMatch(JSON.stringify(projected),/PRIVATE-FIXTURE/);});
