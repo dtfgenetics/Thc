@@ -8,6 +8,7 @@ const commands=Object.freeze({
   merchant:['admin','putMerchant'],source:['admin','putSource'],ingest:['collector','ingest'],
   evidence:['reviewer','recordEvidence'],review:['reviewer','review'],authorize:['admin','authorize'],
   partner:['admin','putPartner'],'partner-event':['admin','recordPartnerEvent'],partners:['admin','partners'],'partner-import-preview':['admin','previewPartnerImport'],'partner-import-commit':['admin','commitPartnerImport'],revalidation:['reviewer','revalidation'],
+  'email-intake-preview':['admin','previewEmailIntake'],'email-intake-commit':['admin','commitEmailIntake'],'email-candidate':['collector','ingestEmailCandidate'],
   feed:['collector','importFeed'],queue:['reviewer','queue'],audit:['admin','audit'],stage:['publisher','prepare']
 });
 export function runOperator({file,command,input=null,clock=()=>new Date().toISOString()}){
@@ -18,7 +19,7 @@ export function runOperator({file,command,input=null,clock=()=>new Date().toISOS
   const [role,method]=commands[command];
   const oldMask=process.umask(0o077);let store;
   try{
-    store=openPrivateStore(file,{actor:()=>({id:'local-uid:'+uid,roles:[role],sourceIds:['feed','ingest'].includes(command)?[input.sourceId]:[]}),clock});
+    store=openPrivateStore(file,{actor:()=>({id:'local-uid:'+uid,roles:[role],sourceIds:['feed','ingest','email-candidate'].includes(command)?[input.sourceId]:[]}),clock});
     requirePrivatePath(file,uid);
     const result=store[method](input);
     if(command==='stage')return {changed:result.release.changed,body:result.release.body};
