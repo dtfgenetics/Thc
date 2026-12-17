@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {stageSnapshot} from '../src/publication/stage.mjs';
+import {visibleOffers} from '../src/public/deals.mjs';
+const now='2026-12-15T12:00:00.000Z';
+const later='2026-12-15T13:00:00.000Z';
+const offer={id:'demo',merchantId:'example',title:'Fictional garden tool',kind:'exclusive',terms:'Test only',code:'DEMO',destination:'https://example.org/',evidenceUrl:'https://example.org/terms',verifiedAt:'2026-12-15T10:00:00.000Z',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null,affiliate:false,disclosure:null,validUntil:'2026-12-16T10:00:00.000Z'};
+const snapshot=(offers=[offer],generatedAt=now)=>({schemaVersion:1,generatedAt,offers});
+test('staged output is readable by existing public page',()=>{const s=stageSnapshot(snapshot());assert.equal(s.changed,true);assert.equal(visibleOffers(JSON.parse(s.body),now).length,1);});
+test('unchanged offers skip publication despite a newer generated time',()=>{const s=stageSnapshot(snapshot());assert.equal(stageSnapshot(snapshot([offer],later),s.snapshot).changed,false);});
+test('withdrawal produces a changed empty snapshot',()=>assert.equal(stageSnapshot(snapshot([],later),stageSnapshot(snapshot()).snapshot).changed,true));
+test('private fields never enter staged JSON',()=>assert.doesNotMatch(stageSnapshot(snapshot([{...offer,privateNotes:'SECRET'}])).body,/SECRET|privateNotes/));
+test('private fields in prior artifact force replacement',()=>assert.equal(stageSnapshot(snapshot(),{...snapshot(),privateNotes:'SECRET'}).changed,true));
+test('query strings and fragments blocked until explicit allowlist',()=>{for(const url of ['https://example.org/?token=SECRET','https://example.org/#SECRET'])assert.throws(()=>stageSnapshot(snapshot([{...offer,destination:url}])),/unsafe-public-offer/);});
+test('expired or excessively fresh offer fails closed',()=>{for(const validUntil of [now,'2026-12-17T10:00:00.000Z'])assert.throws(()=>stageSnapshot(snapshot([{...offer,validUntil}])),/invalid-public-validity/);});
+test('duplicate IDs rejected',()=>assert.throws(()=>stageSnapshot(snapshot([offer,offer])),/duplicate-public-id/));
+test('disclosures are regenerated',()=>assert.equal(stageSnapshot(snapshot([{...offer,affiliate:true,disclosure:'wrong'}])).snapshot.offers[0].disclosure,'We may earn a commission from this link.'));
+test('stable ordering',()=>assert.deepEqual(stageSnapshot(snapshot([offer,{...offer,id:'a'}])).snapshot.offers.map(o=>o.id),['a','demo']));
