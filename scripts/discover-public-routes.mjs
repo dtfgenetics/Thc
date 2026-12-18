@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { loadPublicRouteInventory } from './lib/public-route-inventory.mjs';
 import {
   WEB_QA_BASE_URL,
   WEB_QA_ROUTE_FILE,
@@ -121,6 +122,14 @@ async function readSitemap(url) {
 }
 
 add(base.toString());
+// Only the explicit strict production audit seeds known registered pages.
+// Ordinary PR/scheduled samples retain their existing bounded network scope.
+let registeredSeedCount=0;
+if (process.env.WEB_QA_REQUIRE_COMPLETE==='1' && base.origin==='https://dtfseeds.com') {
+  const inventory=await loadPublicRouteInventory();
+  registeredSeedCount=inventory.expected.length;
+  for (const {route} of inventory.expected) add(route);
+}
 await readSitemap(new URL('/sitemap.xml', base));
 await readSitemap(new URL('/sitemap_index.xml', base));
 
@@ -159,7 +168,7 @@ const rootSitemapAvailable = [...rootSitemapUrls].some(url=>sitemapSuccesses.has
 const blockingSitemapFailures = sitemapFailures.filter(item=>!item.root||!rootSitemapAvailable||item.status!==404);
 const coverage = {
   exhausted: rootSitemapAvailable && omitted.size===0 && sitemapOmitted.size===0 && failedRoutes.length===0 && nonHtmlRoutes.length===0 && blockingSitemapFailures.length===0,
-  routeLimit: maxRoutes, attempted: queued.length, htmlCount: routes.length, rootSitemapAvailable,
+  routeLimit: maxRoutes, registeredSeedCount, attempted: queued.length, htmlCount: routes.length, rootSitemapAvailable,
   omittedCount: omitted.size, omitted: [...omitted].sort(),
   failedRoutes, nonHtmlRoutes, sitemapFailures, sitemapOmitted: [...sitemapOmitted].sort(),
   scope: 'discovered same-origin sitemap/link graph; not rendered or interactive verification'
@@ -168,3 +177,4 @@ await fs.writeFile(output, JSON.stringify({ baseUrl: base.origin, generatedAt: n
 console.log(`Discovery coverage: ${coverage.exhausted?'graph exhausted':'PARTIAL'}; ${coverage.omittedCount} omitted, ${failedRoutes.length} failed candidate(s), ${nonHtmlRoutes.length} non-HTML response(s).`);
 console.log(`Discovered ${routes.length} public first-party HTML routes for ${base.origin}`);
 for (const route of routes) console.log(route);
+
