@@ -9,6 +9,11 @@ on:
       - 'site/**'
       - 'scripts/discover-public-routes.mjs'
       - 'scripts/test/route-discovery-coverage.test.mjs'
+      - 'scripts/lib/public-route-inventory.mjs'
+      - 'scripts/reconcile-public-route-inventory.mjs'
+      - 'scripts/test/public-route-inventory.test.mjs'
+      - 'data/public-navigation.json'
+      - 'site/deployment/public-apps.json'
       - 'scripts/check-public-route-health.mjs'
       - 'scripts/lib/route-health-assets.mjs'
       - 'scripts/test/route-health-assets.test.mjs'
@@ -35,7 +40,7 @@ on:
         default: false
         type: boolean
       require_complete_discovery:
-        description: 'Fail if discovery has skipped, unreachable or unknown coverage (increase route budget accordingly)'
+        description: 'Require registered pages and discovered graph coverage (set a sufficiently large route budget)'
         required: false
         default: false
         type: boolean
@@ -85,7 +90,7 @@ jobs:
         run: npm run audit:responsive-source
 
       - name: Test bounded route discovery coverage
-        run: node --test scripts/test/route-discovery-coverage.test.mjs
+        run: node --test scripts/test/route-discovery-coverage.test.mjs scripts/test/public-route-inventory.test.mjs
 
       - name: Discover public routes
         run: node scripts/discover-public-routes.mjs
@@ -99,6 +104,10 @@ jobs:
       - name: Check public route health
         run: node scripts/check-public-route-health.mjs
 
+      - name: Reconcile registered public page inventory
+        if: always()
+        run: node scripts/reconcile-public-route-inventory.mjs
+
       - name: Upload route-health evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -107,3 +116,4 @@ jobs:
           path: .artifacts/web-qa
           if-no-files-found: warn
           retention-days: 30
+
