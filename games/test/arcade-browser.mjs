@@ -26,7 +26,7 @@ async function exercise(games) {
         const check=(ok,msg)=>{if(!ok) throw Error(msg)};
         const click=s=>{
           const b=get(s);
-          check(b && !b.disabled && b.getClientRects().length, 'Missing or inactive '+s);
+          check(b && !b.disabled && b.getClientRects().length, 'Missing or inactive '+s+' '+get('#load-status')?.textContent+' '+frame.contentWindow.testErrors.join(' '));
           b.click();
         };
         const settle=async predicate=>{
@@ -38,7 +38,7 @@ async function exercise(games) {
         switch(game) {
           case '':
             check(doc.querySelectorAll('.pin-game').length===24,'Missing guides');
-            click('.pin-game');
+            if (get('.pin-game').getAttribute('aria-pressed') === 'false') click('.pin-game');
             click('#gameFilters button:nth-child(2)');
             check(doc.querySelectorAll('article:not([hidden]) .pin-game').length===1,'Saved filter');
             click('#gameFinderClear');
@@ -113,7 +113,7 @@ const server=createServer(async(req,res)=>{
     const content=readFileSync(file);
     res.setHeader('Content-Type',type+'; charset=utf-8');
     if(type==='text/html') res.end(content.toString().replace(/<head>/i,
-      '<head><script>window.testErrors=[];onerror=m=>{testErrors.push(m)};onunhandledrejection=e=>testErrors.push(String(e.reason));</script>'));
+      '<head><script>window.testErrors=[];console.error=(...a)=>testErrors.push(a.join(" "));onerror=m=>{testErrors.push(m)};onunhandledrejection=e=>testErrors.push(String(e.reason));</script>'));
     else res.end(content);
   } catch {res.writeHead(404).end();}
 });

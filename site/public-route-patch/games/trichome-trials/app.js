@@ -185,7 +185,7 @@ function createWakeLockController({
 
 return { copyText };
 })();
-const { TRIAL_CODE_LENGTH, TRIAL_ALPHABET, SCORE_MIN, SCORE_MAX, createTrial, submitScorecard, advanceTrial, averageAccuracy, judgeRank } = (() => {
+const { TRIAL_CODE_LENGTH, TRIAL_ALPHABET, normalizeTrialCode, isValidTrialCode, SCORE_MIN, SCORE_MAX, createTrial, submitScorecard, advanceTrial, averageAccuracy, judgeRank } = (() => {
 const TRIAL_CODE_LENGTH = 6;
 const TRIAL_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const SCORE_MIN = 1;
@@ -363,7 +363,7 @@ function judgeRank(state) {
   return 'Judge in Training';
 }
 
-return { TRIAL_CODE_LENGTH, TRIAL_ALPHABET, SCORE_MIN, SCORE_MAX, createTrial, submitScorecard, advanceTrial, averageAccuracy, judgeRank };
+return { TRIAL_CODE_LENGTH, TRIAL_ALPHABET, normalizeTrialCode, isValidTrialCode, SCORE_MIN, SCORE_MAX, createTrial, submitScorecard, advanceTrial, averageAccuracy, judgeRank };
 })();
 const { createMission } = (() => {
 // Client-only personal records. Never an authority for competitive scores.

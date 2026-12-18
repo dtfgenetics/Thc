@@ -121,6 +121,13 @@ function parentAsLine(card) {
   return { lineId: `card-${card.id}`, label: card.label, family: card.family, hue: card.hue, traits: card.traits };
 }
 
+function projectionSummary(current, parent, goal, data) {
+  const traits = Object.fromEntries(data.traits.map(({ id }) =>
+    [id, (Number(current.traits[id]) + Number(parent.traits[id])) / 2]));
+  const fit = goalFit({ traits }, goal, data);
+  return { fit, delta: fit - goalFit(current, goal, data) };
+}
+
 function projectionFooter(card) {
   const summary = projectionSummary(state.currentLine, card, currentGoal(), data);
   const sign = summary.delta > 0 ? '+' : '';
@@ -323,6 +330,7 @@ ui.choices.addEventListener('click', (event) => {
     ui.announce.textContent = error instanceof Error ? error.message : String(error);
   } finally {
     actionLocked = false;
+    if (state.phase === "draft") ui.refresh.disabled = state.refreshesRemaining <= 0;
   }
 });
 
@@ -338,6 +346,7 @@ ui.refresh.addEventListener('click', () => {
     ui.announce.textContent = error instanceof Error ? error.message : String(error);
   } finally {
     actionLocked = false;
+    if (state.phase === "draft") ui.refresh.disabled = state.refreshesRemaining <= 0;
   }
 });
 

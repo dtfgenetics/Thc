@@ -2,6 +2,8 @@ import { copyText } from '/games/shared-platform/index.mjs';
 import {
   TRIAL_CODE_LENGTH,
   TRIAL_ALPHABET,
+  normalizeTrialCode,
+  isValidTrialCode,
   SCORE_MIN,
   SCORE_MAX,
   createTrial,

@@ -175,7 +175,8 @@
             if (key.startsWith('dtf-strain-match-best-') && read(key)?.moves<=16) records.add('strain-match');
           }
         } catch {}
-        document.getElementById('arcadeProgress').textContent = records.size+' / 16';
+        const progress = document.getElementById('arcadeProgress');
+        if (progress) progress.textContent = records.size+' / 16';
         for (const [entry,id] of ids) {
           entry.querySelector('.guide-title').textContent = records.has(id) ? '✓ Cleared' : 'Try this';
         }
@@ -183,7 +184,7 @@
       let filter = 'All';
       const filters = document.getElementById('gameFilters');
       for (const entry of all) {
-        const link = entry.querySelector('a[href^="/games/"]');
+        const link = entry.querySelector?.('a[href^="/games/"]');
         const id = link?.pathname.split('/')[2];
         if (!Object.hasOwn(guides,id)) continue;
         ids.set(entry,id);
@@ -218,7 +219,8 @@
         entry.dataset.kind = type;
       }
       refreshRecords();
-      window.addEventListener('pageshow',refreshRecords);
+      globalThis.addEventListener?.('pageshow',refreshRecords);
+      if (filters) {
       for (const group of ['All','Saved','Puzzle','Strategy','Action','Adventure','Party','Cleared']) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -237,10 +239,11 @@
         if (section?.tagName==='DETAILS') section.open = true;
       }));
 
+      }
       function resetCatalog() {
         input.value = '';
         filter = 'All';
-        for (const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent==='All'));
+        for (const button of filters?.children || []) button.setAttribute('aria-pressed',String(button.textContent==='All'));
         for (const { section, isDetails, defaultOpen, entries } of groups) {
           section.hidden = false;
           if (isDetails) section.open = defaultOpen;
@@ -264,7 +267,7 @@
             const id = ids.get(entry);
             const within = filter === 'All' || (filter === 'Saved' ? favorites.has(id)
               : filter === 'Cleared' ? records.has(id) : entry.dataset.kind === filter);
-            const match = within && normalize([entry.textContent,entry.dataset.kind,id].join(' ')).includes(query);
+            const match = within && normalize([entry.textContent,entry.dataset?.kind,id].join(' ')).includes(query);
             entry.hidden = !match;
             if (match) {
               sectionMatches += 1;
@@ -278,7 +281,7 @@
         clear.disabled = false;
         if (!matches) {
           status.textContent = filter === 'Saved' ? 'No favorites match. Clear filters and tap Save on a game.' :
-            filter === 'Cleared' ? 'No matching clears yet. Try one of the personal challenges.' : 'No matches. Clear filters or try another title.';
+            filter === 'Cleared' ? 'No matching clears yet. Try one of the personal challenges.' : '0 matching games or projects. Clear filters or try another title.';
           return;
         }
         status.textContent = matches === 1 ? '1 matching game or project.' : `${matches} matching games or projects.`;
