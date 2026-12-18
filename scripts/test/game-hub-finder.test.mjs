@@ -64,7 +64,7 @@ test('detail matches open their group; zero results and clear restore all groups
   assert.equal(f.status.textContent, '1 matching game or project.');
   f.search('not-a-title-xyz');
   assert.ok(f.sections.every(({ hidden }) => hidden));
-  assert.equal(f.status.textContent, '0 matching games or projects.');
+  assert.equal(f.status.textContent, '0 matching games or projects. Clear filters or try another title.');
   assert.equal(f.clear.disabled, false);
   f.listeners.click();
   assert.equal(f.input.value, '');

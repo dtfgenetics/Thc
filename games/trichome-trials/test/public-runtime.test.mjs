@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -10,8 +11,7 @@ const css = fs.readFileSync('site/public-route-patch/games/trichome-trials/trich
 const confidenceCss = fs.readFileSync('site/public-route-patch/games/trichome-trials/confidence.css', 'utf8');
 
 assert.equal(publicEngine, canonicalEngine, 'public Trichome Trials engine must match canonical source');
-assert.match(bootstrap, /import\('\.\/runtime\.mjs'\)/);
-assert.ok(bootstrap.length < 1500, 'Trichome Trials app.js must remain a thin bootstrap');
+assert.equal(bootstrap, buildGame('trichome-trials'), 'Rebuild with node scripts/build-arcade.mjs');
 assert.match(runtime, /from '\.\/engine\.mjs';/);
 assert.match(runtime, /from '\/games\/shared-platform\/index\.mjs';/, 'runtime must use shared clipboard helper');
 assert.doesNotMatch(runtime, /async function copyText\(/, 'runtime must not duplicate clipboard fallback');
