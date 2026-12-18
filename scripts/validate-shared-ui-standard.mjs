@@ -172,6 +172,57 @@ if (scriptMatch) {
   } catch(error) { failures.push('mobile navigation runtime: '+error.message); }
 }
 
+for (const token of [
+  '<details class="dtf-global-search">',
+  '<summary class="dtf-global-search__toggle">',
+  '<form class="dtf-global-search__form" role="search" method="get" action="/">',
+  '<label for="dtf-global-search-query">Search DTF Genetics</label>',
+  'name="s" type="search" placeholder="Enter a search term" required maxlength="120"',
+  '<button type="submit">Search</button>',
+  '.dtf-global-search:not([open]) .dtf-global-search__panel{display:none!important}',
+  'width:min(380px,100%)',
+  'closeSearch(true)',
+]) requireToken(header, token, 'site-wide search entry');
+if (header.includes('href="/?s="')) failures.push('Search must request a real query, not navigate to an empty result list');
+if (scriptMatch) {
+  try {
+    const listeners = {};
+    const attrs = new Map();
+    const classes = new Set();
+    const bind = prefix => (name, fn) => {listeners[prefix + ':' + name] = fn;};
+    let focused = false;
+    const summary = {focus:()=>{focused=true;}};
+    const input = {};
+    const outside = {};
+    const search = {tagName:'DETAILS',open:false,querySelector:()=>summary,addEventListener:bind('search'),contains:node=>node===search||node===summary||node===input};
+    const menu = {dataset:{},addEventListener:bind('menu'),setAttribute:(k,v)=>attrs.set(k,v),focus:()=>{}};
+    const nav = {addEventListener:bind('nav'),classList:{contains:key=>classes.has(key),toggle:(key,on)=>on?classes.add(key):classes.delete(key)}};
+    const shell = {querySelector:selector=>selector==='.dtf-global-menu'?menu:selector==='.dtf-global-search'?search:nav,querySelectorAll:()=>[],contains:node=>node!==outside,addEventListener:bind('header'),setAttribute:()=>{}};
+    const document = {readyState:'complete',querySelector:selector=>selector==='[data-dtf-shell="header-v6"]'?shell:null,addEventListener:bind('document')};
+    const window = {innerWidth:390,addEventListener:bind('window')};
+    vm.runInNewContext(scriptMatch[1],{document,window,location:{pathname:'/learn/'}},{timeout:1000});
+    const check=(ok,label)=>{if(!ok)failures.push(label);};
+    listeners['menu:click']();
+    search.open=true;
+    listeners['search:toggle']();
+    check(!classes.has('is-open') && search.open,'Opening search closes the mobile menu');
+    listeners['document:click']({target:input});
+    check(search.open,'Clicking search input must not close search');
+    listeners['document:keydown']({key:'Escape'});
+    check(!search.open && focused,'Escape closes search and returns focus to summary');
+    search.open=true;
+    listeners['menu:click']();
+    check(!search.open&&classes.has('is-open'),'Opening mobile menu closes search');
+    search.open=true;
+    listeners['search:toggle']();
+    listeners['document:click']({target:outside});
+    check(!search.open,'Outside click dismisses search');
+    search.open=true;
+    listeners['header:focusout']({relatedTarget:outside});
+    check(!search.open,'Focus leaving header dismisses search');
+  } catch(error) { failures.push('search disclosure runtime: '+error.message); }
+}
+
 if (failures.length) {
   console.error('Shared UI production standard verification failed:');
   for (const failure of failures) console.error(`- ${failure}`);
