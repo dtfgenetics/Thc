@@ -174,7 +174,7 @@ if (scriptMatch) {
 
 for (const token of [
   '<details class="dtf-global-search">',
-  '<summary class="dtf-global-search__toggle">',
+  '<summary class="dtf-global-search__toggle" aria-label="Search DTF Genetics">',
   '<form class="dtf-global-search__form" role="search" method="get" action="/">',
   '<label for="dtf-global-search-query">Search DTF Genetics</label>',
   'name="s" type="search" placeholder="Enter a search term" required maxlength="120"',
