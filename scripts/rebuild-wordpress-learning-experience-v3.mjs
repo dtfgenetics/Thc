@@ -23,30 +23,33 @@ const rendered = value => typeof value === 'string' ? value : (value?.rendered |
 const plain = (value = '') => String(value).replace(/<[^>]+>/g, ' ').replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
 
 async function request(path, options = {}) {
-  let lastError;
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
+  const method = options.method || 'GET';
+  const attempts = method === 'GET' ? 3 : 1;
+  const transient = new Set([408,425,429,502,503,504]);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response, text;
     try {
-      const response = await fetch(`${siteUrl}${path}`, {
+      response = await fetch(`${siteUrl}${path}`, {
         ...options,
         headers: { ...headers, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60_000)
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000)
       });
-      const text = await response.text();
-      let body = text;
-      try { body = text ? JSON.parse(text) : null; } catch {}
-      if ((response.status >= 500 || response.status === 429) && attempt < 5) {
-        await sleep(1400 * attempt);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 600) : JSON.stringify(body).slice(0, 600)}`);
-      return { body, response };
+      text = await response.text();
     } catch (error) {
-      lastError = error;
-      if (attempt < 5) await sleep(1400 * attempt);
+      if (attempt === attempts) throw error;
+      await sleep(900 * attempt);
+      continue;
     }
+    let body = text;
+    try { body = text ? JSON.parse(text) : null; } catch {}
+    if (response.ok) return { body, response };
+    if (!transient.has(response.status) || attempt === attempts) {
+      throw new Error(`${method} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0,600) : JSON.stringify(body).slice(0,600)}`);
+    }
+    await sleep(900 * attempt);
   }
-  throw lastError;
+  throw new Error('Learning V3 request exhausted its attempt budget.');
 }
 
 async function fetchAllMedia() {
@@ -83,26 +86,25 @@ async function ensurePage(slug, title, parent = 0) {
 }
 
 async function updatePage(page, content, title) {
-  if (!page?.id) return;
-  await writeFile(join(backupDir, `page-${page.id}-${page.slug}-before.json`), `${JSON.stringify(page, null, 2)}\n`);
-  if (!apply) return;
-
-  const storedContent = typeof page?.content === 'string'
-    ? page.content
-    : (page?.content?.raw || page?.content?.rendered || '');
-  const storedTitle = plain(typeof page?.title === 'string'
-    ? page.title
-    : (page?.title?.raw || page?.title?.rendered || ''));
-
-  if (storedContent === content && storedTitle === plain(title) && page.status === 'publish') {
+  if (!page?.id || !apply) return;
+  if (typeof page?.content?.raw !== 'string' || typeof page?.title?.raw !== 'string') {
+    throw new Error(`Learning V3 page ${page.id} lacks authoritative edit-context content/title; refusing to mutate.`);
+  }
+  if (page.content.raw === content && page.title.raw === title && page.status === 'publish') {
     console.log(`Learning V3 page ${page.id} (${page.slug}) already matches desired stored state; skipping redundant WordPress mutation.`);
     return;
   }
-
+  const snapshot = {id:page.id,slug:page.slug,parent:page.parent,status:page.status,title:{raw:page.title.raw},content:{raw:page.content.raw}};
+  await writeFile(join(backupDir, `page-${page.id}-${page.slug}-before.json`), `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
   await request(`/wp-json/wp/v2/pages/${page.id}`, {
     method: 'POST',
     body: JSON.stringify({ content, title, status: 'publish' })
   });
+  const {body:stored} = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
+  if (Number(stored?.id) !== Number(page.id) || stored?.status !== 'publish' ||
+      stored?.content?.raw !== content || stored?.title?.raw !== title) {
+    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification; stop publication and retain recovery snapshot.`);
+  }
 }
 
 function mediaText(item) {
@@ -469,7 +471,6 @@ if (!homeMarkup.includes('Seed sales temporarily on hold')) {
   throw new Error('Seed-sales hold: refusing to republish a homepage without the visible hold notice');
 }
 await updatePage(home, homeMarkup, 'DTF Genetics | Dream the Future');
-await updatePage(learn, buildLearn(), 'Teaching Healthy Cultivation');
 
 const topicResults = [];
 for (const topic of topics) {
@@ -479,6 +480,9 @@ for (const topic of topics) {
   await updatePage(page, buildTopic(topic), topic.title);
   topicResults.push({ id: topic.id, slug, pageId: page.id || null, route: topic.route });
 }
+
+// Do not replace the Learn root if any prerequisite subject write failed.
+await updatePage(learn, buildLearn(), 'Teaching Healthy Cultivation');
 
 const cacheFlushed = apply ? await flushCacheBestEffort() : false;
 const checks = [];
