@@ -17,6 +17,12 @@ const totalStat=document.querySelector('[data-stat-total]');
 const subjectStat=document.querySelector('[data-stat-subjects]');
 const subjectCount=document.querySelector('[data-subject-count]');
 const resetAll=document.querySelector('[data-reset-all]');
+const finder=document.querySelector('[data-finder]');
+const subjectPanel=document.querySelector('[data-subject-panel]');
+const librarySection=document.querySelector('[data-library-section]');
+const filterLabel=document.querySelector('[data-active-filters]');
+const topicLabel=document.querySelector('[data-active-topic]');
+const loadError=document.querySelector('[data-load-error]');
 
 let payload={topics:[],lessons:[]};
 let fuse=null;
@@ -25,8 +31,7 @@ let activeFormat='all';
 let activeVisual='all';
 let activeSort='relevance';
 let activePart=null;
-let lastResultCount=0;
-const PAGE_SIZE=60;
+const PAGE_SIZE=24;
 let renderLimit=PAGE_SIZE;
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,7 +71,8 @@ function renderTopics(){
    const part=Number(button.dataset.part);
    activePart=activePart===part?null:part;renderLimit=PAGE_SIZE;
    renderTopics();syncUrl();render();
-   document.querySelector('[data-library-title]')?.scrollIntoView({behavior:'smooth',block:'start'});
+   if(subjectPanel)subjectPanel.open=false;
+   title.focus();
   });
  }
 }
@@ -80,13 +86,15 @@ function renderFormats(){
 function render(){
  const rows=filtered();
  const visibleRows=rows.slice(0,renderLimit);
- lastResultCount=rows.length;
  visibleStat.textContent=String(rows.length);
  library.setAttribute('aria-busy','false');
- clear.disabled=!q.value.trim()&&activePart===null&&activeStatus==='all'&&activeFormat==='all'&&activeVisual==='all'&&activeSort==='relevance';
- if(resetAll)resetAll.hidden=clear.disabled;
+ clear.disabled=!q.value.trim();
+ const activeFilters=Number(activeStatus!=='all')+Number(activeFormat!=='all')+Number(activeVisual!=='all')+Number(activeSort!=='relevance');
+ if(resetAll)resetAll.hidden=clear.disabled&&activePart===null&&activeFilters===0;
+ if(filterLabel)filterLabel.textContent=activeFilters?'('+activeFilters+' active)':'';
  const topic=activePart?payload.topics.find(x=>x.part===activePart):null;
  title.textContent=topic?topic.title:(q.value.trim()?'Search results':`All ${payload.lessons.length} lessons`);
+ if(topicLabel)topicLabel.textContent=topic?'· '+topic.title:'';
  const parts=[];
  if(q.value.trim())parts.push('query “'+q.value.trim()+'”');
  if(topic)parts.push(topic.title);
@@ -108,10 +116,11 @@ function render(){
   const visual=item.visual||{};
   const visualLabel=visual.state==='curated'?'Reviewed visual':visual.state==='candidate'?'Visual review pending':'Visual needed';
   const visualClass=visual.state==='curated'?'good':visual.state==='candidate'?'pending':'needed';
-  return '<article class="lesson"><div class="lesson-top"><span class="id">'+esc(item.id)+'</span><span class="badge '+(published?'':'review')+'">'+(published?'Published':'In review')+'</span></div><div class="lesson-signals"><span class="signal '+visualClass+'">'+visualLabel+'</span>'+(Number(ev.claimCount||0)>0?'<span class="signal evidence">Evidence mapped</span>':'<span class="signal needed">Evidence developing</span>')+'</div><h3>'+esc(item.title)+'</h3><p>'+esc(summary)+'</p>'+why+evidence+'<div class="meta"><span>'+esc(item.topic)+'</span><span>'+esc(item.primaryFormat)+'</span>'+(item.teachingVisual?'<span>'+esc(item.teachingVisual)+'</span>':'')+'</div>'+(published?'<a href="'+esc(item.route)+'" aria-label="Open '+esc(item.id)+' '+esc(item.title)+'">Open lesson →</a>':'<span class="disabled">Registered · full lesson not yet released</span>')+'</article>'
- }).join('')+(rows.length>visibleRows.length?'<div class="more-results"><button type="button" data-load-more>Show '+Math.min(PAGE_SIZE,rows.length-visibleRows.length)+' more</button></div>':''):'<div class="empty"><strong>No matching encyclopedia entry.</strong><p>Try a broader term, remove one of the filters, or search by symptom, scientific term, measurement, pest, process, or lesson ID.</p><button type="button" data-empty-reset>Show all encyclopedia entries</button></div>';
+  const heading=published?'<h3><a href="'+esc(item.route)+'">'+esc(item.title)+'</a></h3>':'<h3 tabindex="-1">'+esc(item.title)+'</h3>';
+  return '<article class="lesson">'+heading+(published?'':'<p class="badge review">In review · full lesson not yet released</p>')+'<p>'+esc(summary)+'</p>'+why+'<details class="lesson-details"><summary>Lesson details</summary><div class="lesson-top"><span class="id">'+esc(item.id)+'</span><span class="badge '+(published?'':'review')+'">'+(published?'Published':'In review')+'</span></div><div class="lesson-signals"><span class="signal '+visualClass+'">'+visualLabel+'</span>'+(Number(ev.claimCount||0)>0?'<span class="signal evidence">Evidence mapped</span>':'<span class="signal needed">Evidence developing</span>')+'</div>'+evidence+'<div class="meta"><span>'+esc(item.topic)+'</span><span>'+esc(item.primaryFormat)+'</span>'+(item.teachingVisual?'<span>'+esc(item.teachingVisual)+'</span>':'')+'</div></details></article>'
+ }).join('')+(rows.length>visibleRows.length?'<div class="more-results"><button type="button" data-load-more>Show '+Math.min(PAGE_SIZE,rows.length-visibleRows.length)+' more lessons ('+(rows.length-visibleRows.length)+' remaining)</button></div>':''):'<div class="empty"><strong>No matching encyclopedia entry.</strong><p>Try a broader term, remove one of the filters, or search by symptom, scientific term, measurement, pest, process, or lesson ID.</p><button type="button" data-empty-reset>Show all encyclopedia entries</button></div>';
  const emptyReset=library.querySelector('[data-empty-reset]');if(emptyReset)emptyReset.addEventListener('click',resetFilters);
- const loadMore=library.querySelector('[data-load-more]');if(loadMore)loadMore.addEventListener('click',()=>{renderLimit+=PAGE_SIZE;render();});
+ const loadMore=library.querySelector('[data-load-more]');if(loadMore)loadMore.addEventListener('click',()=>{const firstNew=visibleRows.length;renderLimit+=PAGE_SIZE;render();const next=library.querySelectorAll('.lesson h3')[firstNew];(next?.querySelector('a')||next||title).focus();});
 }
 document.querySelector('[data-status-filters]').addEventListener('click',e=>{
  const b=e.target.closest('[data-status]');if(!b)return;activeStatus=b.dataset.status;renderLimit=PAGE_SIZE;setPressed(e.currentTarget,b);syncUrl();render();
@@ -126,14 +135,13 @@ function resetFilters(){
  if(sortSelect)sortSelect.value='relevance';
  renderFormats();renderTopics();syncUrl();render();q.focus();
 }
-clear.addEventListener('click',resetFilters);
+clear.addEventListener('click',()=>{q.value='';renderLimit=PAGE_SIZE;syncUrl();render();q.focus();});
 if(resetAll)resetAll.addEventListener('click',resetFilters);
 
 const params=new URLSearchParams(location.search);const requested=params.get('lesson');const requestedQuery=params.get('q');const requestedTopic=Number(params.get('topic'));const requestedStatus=params.get('status');const requestedFormat=params.get('format');const requestedVisual=params.get('visual');const requestedSort=params.get('sort');
 const loadIndex=window.__THC_ENCYCLOPEDIA_INDEX__?Promise.resolve(window.__THC_ENCYCLOPEDIA_INDEX__):fetch('./encyclopedia-index.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Index failed to load');return r.json()});
 loadIndex.then(data=>{
  payload=data;
- document.querySelectorAll('[data-static-fallback]').forEach(node=>node.hidden=true);
  totalStat.textContent=String(payload.lessons.length);
  publishedStat.textContent=String(payload.lessons.filter(x=>x.status==='published').length);
  subjectStat.textContent=String(payload.topics.length);
@@ -176,4 +184,8 @@ loadIndex.then(data=>{
  const visualButton=visualHost?[...visualHost.querySelectorAll('[data-visual]')].find(x=>x.dataset.visual===activeVisual):null;if(visualButton)setPressed(visualHost,visualButton);
  if(sortSelect)sortSelect.value=activeSort;
  render();
-}).catch(error=>{console.error('[THC encyclopedia]',error);library.setAttribute('aria-busy','false');statusText.textContent='Interactive filtering could not load. The static encyclopedia directory remains available below.';library.innerHTML='<div class="empty"><strong>Interactive encyclopedia filtering unavailable.</strong><p>Use the static directory below or return to the Learning Center.</p></div>'});
+ if(finder)finder.hidden=false;
+ if(subjectPanel)subjectPanel.hidden=false;
+ if(librarySection)librarySection.hidden=false;
+ document.querySelectorAll('[data-static-fallback]').forEach(node=>node.hidden=true);
+}).catch(error=>{console.error('[THC encyclopedia]',error);if(finder)finder.hidden=true;if(subjectPanel)subjectPanel.hidden=true;if(librarySection)librarySection.hidden=true;if(loadError)loadError.hidden=false;document.querySelectorAll('[data-static-fallback]').forEach(node=>node.hidden=false);library.setAttribute('aria-busy','false');statusText.textContent='Interactive filtering could not load. The static encyclopedia directory remains available below.';library.innerHTML='<div class="empty"><strong>Interactive encyclopedia filtering unavailable.</strong><p>Use the static directory below or return to the Learning Center.</p></div>'});
