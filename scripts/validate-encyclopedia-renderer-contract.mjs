@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { effectiveLessonAssessment } from './lib/encyclopedia-assessment-v2.mjs';
 import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
@@ -27,6 +28,8 @@ const required=[
   ['previous lesson behavior','← Previous'],
   ['next lesson behavior','Next →'],
   ['canonical live fingerprint','data-thc-source-fingerprint'],
+  ['separate visitor layout identity','data-thc-lesson-layout="disclosure-v1"'],
+  ['native lesson reference disclosure','<details class="thc-disclosure">'],
   ['structured-data renderer','encyclopediaStructuredDataHtml'],
   ['breadcrumb navigation','thc-breadcrumbs'],
   ['long-page contents navigation','thc-toc'],
@@ -89,4 +92,5 @@ if(errors.length){
   errors.forEach(e=>console.error(' - '+e));
   process.exit(1);
 }
+execFileSync(process.execPath,['--test','scripts/test/encyclopedia-lesson-disclosure.test.mjs'],{stdio:'inherit'});
 console.log('Encyclopedia renderer contract validation passed.');
