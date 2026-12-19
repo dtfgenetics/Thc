@@ -13,6 +13,9 @@ on:
   pull_request:
     paths:
       - scripts/audit-sitewide-header-live.mjs
+      - scripts/lib/wordpress-shared-shell-reconcile.mjs
+      - scripts/lib/sitewide-header-template-v6.mjs
+      - scripts/test-wordpress-shared-shell-reconcile.mjs
       - .github/workflows/sitewide-header-v6-live-audit.yml
 
 permissions:
@@ -38,10 +41,8 @@ jobs:
           node --check scripts/audit-sitewide-header-live.mjs
           grep -Fq 'data-dtf-shell="header-v6"' scripts/audit-sitewide-header-live.mjs
           grep -Fq 'canonical-five-v1' scripts/audit-sitewide-header-live.mjs
-          grep -Fq "['/', 'Home']" scripts/audit-sitewide-header-live.mjs
-          grep -Fq "['/seeds/', 'Seeds']" scripts/audit-sitewide-header-live.mjs
-          grep -Fq "['/courses/', 'Courses']" scripts/audit-sitewide-header-live.mjs
-          grep -Fq "['/tools/', 'Diagnostic']" scripts/audit-sitewide-header-live.mjs
+          grep -Fq 'assertPublicHeaderNavigation(body' scripts/audit-sitewide-header-live.mjs
+          node scripts/test-wordpress-shared-shell-reconcile.mjs
           grep -Fq 'site/deployment/public-apps.json' scripts/audit-sitewide-header-live.mjs
           grep -Fq "REGISTRY_ROUTE_KEYS = new Set(['route', 'candidateRoute', 'publicRoute', 'url'])" scripts/audit-sitewide-header-live.mjs
           grep -Fq 'REGISTRY_ROUTE_KEYS.has(key)' scripts/audit-sitewide-header-live.mjs
