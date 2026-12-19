@@ -74,7 +74,10 @@ try {
     await search.click();
     await page.locator('.dtf-global-search__panel').waitFor({state:'visible'});
     assert.equal(await courses.locator('..').getAttribute('open'),null,'Search must dismiss navigation dropdown');
-    if(width<=1120) assert.equal(await menu.getAttribute('aria-expanded'),'false','Search must close mobile navigation');
+    if(width<=1120){
+      await page.waitForFunction(()=>document.querySelector('.dtf-global-menu').getAttribute('aria-expanded')==='false',{},{timeout:1500});
+      assert.equal(await menu.getAttribute('aria-expanded'),'false','Search must close mobile navigation');
+    }
     await bounds(page.locator('.dtf-global-search__panel'),width,'Search panel');
     await page.keyboard.press('Escape');
     assert.ok(await search.evaluate(el=>document.activeElement===el),'Search Escape must restore focus');

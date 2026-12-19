@@ -302,7 +302,11 @@ if (scriptMatch) {
     open(community,'Community');
     listeners['document:click']({target:outside});
     check(!community.open,'outside pointer click dismisses desktop dropdown');
+    window.innerWidth=390;
+    listeners['menu:click']();
     open(learn,'Learn');
+    listeners['Search:click']({target:{closest:()=>search.summary}});
+    check(!classes.has('is-open')&&!learn.open,'search activation closes mobile navigation before native toggle');
     open(search,'Search');
     check(search.open&&!learn.open,'opening search closes navigation disclosure');
     open(tools,'Tools');
@@ -310,6 +314,7 @@ if (scriptMatch) {
     listeners['nav:click']({target:{closest:()=>({})}});
     check(!tools.open,'selecting a link closes its disclosure');
     open(community,'Community');
+    window.innerWidth=1280;
     listeners['window:resize']();
     check(!community.open,'desktop resize clears stale disclosure');
   } catch(error) { failures.push('category disclosure runtime: '+error.message); }
