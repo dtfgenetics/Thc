@@ -280,6 +280,13 @@ if (scriptMatch) {
     check(learn.open&&classes.has('is-open'),'mobile category stays within the open menu');
     listeners['document:click']({target:learn.child});
     check(learn.open,'interaction inside a disclosure does not dismiss it');
+    // Pointer focus precedes activation. Closing an in-flow mobile panel here
+    // would move the next summary out from under the pointer before click.
+    listeners['document:pointerdown']();
+    listeners['header:focusout']({relatedTarget:courses.summary});
+    check(learn.open,'pointer focus must not reflow the menu before activation');
+    listeners['document:click']({target:courses.summary});
+    check(!learn.open,'completed pointer click closes the previous dropdown');
     open(courses,'Courses');
     check(courses.open&&!learn.open,'opening a peer closes previous disclosure');
     escape();

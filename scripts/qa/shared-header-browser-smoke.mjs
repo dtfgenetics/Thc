@@ -27,7 +27,8 @@ const checkOverflow=async(page,width)=>{
 try {
   browser=await chromium.launch({headless:true});
   for(const width of widths){
-    const page=await browser.newPage({viewport:{width,height:844}});
+    console.log('Testing shared header at '+width+' CSS px');
+    const page=await browser.newPage({viewport:{width,height:844},hasTouch:width===390});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
@@ -66,9 +67,9 @@ try {
     }
     const learn=nav.locator('summary[aria-label="More Learn destinations"]');
     const courses=nav.locator('summary[aria-label="More Courses destinations"]');
-    await learn.click();
-    await courses.click();
-    await courses.locator('..').locator('.dtf-global-nav-panel').waitFor({state:'visible'});
+    if(width===390){await learn.tap();await courses.tap();}
+    else{await learn.click();await courses.click();}
+    await courses.locator('..').locator('.dtf-global-nav-panel').waitFor({state:'visible',timeout:5000});
     assert.equal(await learn.locator('..').getAttribute('open'),null,'Only one category should be open');
     await search.click();
     await page.locator('.dtf-global-search__panel').waitFor({state:'visible'});
