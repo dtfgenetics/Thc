@@ -22,7 +22,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: dtf-sitewide-header-v6-live-audit
+  # PR validation cannot cancel or be cancelled by a production audit.
+  group: ${{ github.event_name == 'pull_request' && format('dtf-sitewide-header-v6-live-audit-pr-{0}', github.event.pull_request.number) || 'dtf-sitewide-header-v6-live-audit' }}
   cancel-in-progress: true
 
 jobs:
