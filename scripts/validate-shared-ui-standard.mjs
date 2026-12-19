@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { SITEWIDE_HEADER_HTML } from './lib/sitewide-header-template-v6.mjs';
 
 const read = path => fs.readFileSync(path, 'utf8');
 const responsive = read('site/wordpress/assets/responsive-layout-v1.css');
@@ -223,6 +224,90 @@ if (scriptMatch) {
   } catch(error) { failures.push('search disclosure runtime: '+error.message); }
 }
 
+// Test rendered native markup, not a hand-written substitute.
+const navHtml = SITEWIDE_HEADER_HTML.match(/<nav id="dtf-global-primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
+const expectedGroups = {
+  Learn: ['/learn/start-here/', '/learn/encyclopedia/', '/learn/infographics/', '/learn/search/'],
+  Courses: ['/learn/learning-hub/cultivation-technician-i/', '/learn/learning-hub/cultivation-technician-ii/', '/courses/#credentials'],
+  Tools: ['/tools/#choose-tool', '/tools/#measure', '/tools/#diagnose', '/tools/#learn'],
+  Community: ['/gallery/', '/games/', '/contact/'],
+};
+const groupMarkup = [...navHtml.matchAll(/<details class="dtf-global-nav-disclosure"><summary aria-label="More ([^"]+) destinations">[\s\S]*?<\/summary><div class="dtf-global-nav-panel">([\s\S]*?)<\/div><\/details>/g)];
+if (JSON.stringify(groupMarkup.map(match=>match[1]))!==JSON.stringify(Object.keys(expectedGroups))) failures.push('Native category disclosures missing or reordered');
+for (const [,label,panel] of groupMarkup) {
+  const childRoutes = [...panel.matchAll(/<a href="([^"]+)" data-dtf-nav-secondary="true">[^<]+<\/a>/g)].map(match=>match[1]);
+  if (JSON.stringify(childRoutes)!==JSON.stringify(expectedGroups[label])) failures.push('Incorrect dropdown destinations: '+label);
+}
+const topLevel = navHtml.replace(/<details[\s\S]*?<\/details>/g, '');
+const primaryLinks = [...topLevel.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match=>[match[1],match[2]]);
+if (JSON.stringify(primaryLinks)!==JSON.stringify([['/','Home'],['/seeds/','Seeds'],['/learn/','Learn'],['/courses/','Courses'],['/tools/','Tools'],['/games/','Games'],['/community/','Community']])) failures.push('Direct public navigation changed or commerce became visible');
+if (/<(?:a|details|summary)\b[^>]*\brole="(?:menu|menuitem|menubar)"/.test(navHtml)) failures.push('Site navigation must use ordinary links and native disclosures, not application menu roles');
+for (const token of [
+  '.dtf-global-header .dtf-global-nav-disclosure:not([open])>.dtf-global-nav-panel{display:none!important}',
+  '.dtf-global-header .dtf-global-nav,.dtf-global-header .dtf-global-nav.is-open{grid-template-columns:minmax(0,1fr)!important',
+  'height:44px!important',
+  '.dtf-global-header .dtf-global-nav :is(a,summary):focus-visible',
+]) requireToken(header, token, 'category disclosures');
+
+// Exercise the actual header script in both menu and disclosure modes.
+if (scriptMatch) {
+  try {
+    const listeners = {};
+    const classes = new Set();
+    const bind = prefix => (name, fn) => { listeners[prefix+':'+name]=fn; };
+    let focused = '';
+    const makeGroup = name => {
+      const summary = {focus:()=>{focused=name;}};
+      const child = {};
+      const group = {tagName:'DETAILS',open:false,summary,child,querySelector:()=>summary,addEventListener:bind(name),contains:node=>[group,summary,child].includes(node)};
+      return group;
+    };
+    const learn=makeGroup('Learn'), courses=makeGroup('Courses'), tools=makeGroup('Tools'), community=makeGroup('Community'), search=makeGroup('Search');
+    const disclosures=[learn,courses,tools,community];
+    const outside={};
+    const menu={dataset:{},addEventListener:bind('menu'),setAttribute:()=>{},focus:()=>{focused='Menu';}};
+    const nav={addEventListener:bind('nav'),classList:{contains:key=>classes.has(key),toggle:(key,on)=>on?classes.add(key):classes.delete(key)}};
+    const secondary={dataset:{dtfNavSecondary:'true'},getAttribute:()=>{throw new Error('Secondary links must not enter primary active-route matching');}};
+    const shell={querySelector:selector=>selector==='.dtf-global-menu'?menu:selector==='.dtf-global-search'?search:nav,querySelectorAll:selector=>selector==='.dtf-global-nav-disclosure'?disclosures:[secondary],contains:node=>node!==outside,addEventListener:bind('header'),setAttribute:()=>{}};
+    const document={readyState:'complete',querySelector:selector=>selector==='[data-dtf-shell="header-v6"]'?shell:null,addEventListener:bind('document')};
+    const window={innerWidth:390,addEventListener:bind('window')};
+    const check=(ok,label)=>{if(!ok)failures.push('category disclosure: '+label);};
+    vm.runInNewContext(scriptMatch[1],{document,window,location:{pathname:'/learn/encyclopedia/'}},{timeout:1000});
+    const open=(group,name)=>{group.open=true;listeners[name+':toggle']();};
+    const escape=()=>listeners['document:keydown']({key:'Escape'});
+    listeners['menu:click']();
+    open(learn,'Learn');
+    check(learn.open&&classes.has('is-open'),'mobile category stays within the open menu');
+    listeners['document:click']({target:learn.child});
+    check(learn.open,'interaction inside a disclosure does not dismiss it');
+    open(courses,'Courses');
+    check(courses.open&&!learn.open,'opening a peer closes previous disclosure');
+    escape();
+    check(!courses.open&&focused==='Courses'&&classes.has('is-open'),'first Escape returns focus to category, not menu');
+    escape();
+    check(!classes.has('is-open')&&focused==='Menu','second Escape closes mobile menu and restores menu focus');
+    window.innerWidth=1280;
+    open(tools,'Tools');
+    listeners['header:focusout']({relatedTarget:tools.child});
+    check(tools.open,'focus inside disclosure keeps it open');
+    listeners['header:focusout']({relatedTarget:community.summary});
+    check(!tools.open,'focus leaving disclosure dismisses it');
+    open(community,'Community');
+    listeners['document:click']({target:outside});
+    check(!community.open,'outside pointer click dismisses desktop dropdown');
+    open(learn,'Learn');
+    open(search,'Search');
+    check(search.open&&!learn.open,'opening search closes navigation disclosure');
+    open(tools,'Tools');
+    check(tools.open&&!search.open,'opening navigation disclosure closes search');
+    listeners['nav:click']({target:{closest:()=>({})}});
+    check(!tools.open,'selecting a link closes its disclosure');
+    open(community,'Community');
+    listeners['window:resize']();
+    check(!community.open,'desktop resize clears stale disclosure');
+  } catch(error) { failures.push('category disclosure runtime: '+error.message); }
+}
+
 if (failures.length) {
   console.error('Shared UI production standard verification failed:');
   for (const failure of failures) console.error(`- ${failure}`);
@@ -241,5 +326,6 @@ console.log(JSON.stringify({
     'focus visibility',
     'reduced motion',
     'canonical Tools hub navigation',
+    'native category dropdowns, unchanged primary destinations and disclosure interaction state',
   ],
 }, null, 2));
