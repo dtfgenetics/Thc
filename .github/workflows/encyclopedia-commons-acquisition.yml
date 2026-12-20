@@ -1,28 +1,43 @@
 name: Encyclopedia Commons acquisition pilot
 on:
-  pull_request:
+  push:
+    branches:
+      - encyclopedia/commons-acquisition-pilot
     paths:
       - scripts/acquire-encyclopedia-commons.py
       - .github/workflows/encyclopedia-commons-acquisition.yml
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: encyclopedia/commons-acquisition-pilot
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.0.0
       - run: python -m py_compile scripts/acquire-encyclopedia-commons.py
-      - run: python scripts/acquire-encyclopedia-commons.py --output acquisition-quarantine --limit 100 --user-agent "THC-Encyclopedia-Acquisition/1.0 (https://github.com/dtfgenetics/Thc)"
+      - run: python scripts/acquire-encyclopedia-commons.py --output content/encyclopedia/acquisition-quarantine/commons --limit 100 --user-agent "THC-Encyclopedia-Acquisition/1.0 (https://github.com/dtfgenetics/Thc)"
+      - name: Persist quarantined candidates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/encyclopedia/acquisition-quarantine/commons
+          if git diff --cached --quiet; then
+            echo "No new candidates"
+          else
+            git commit -m "Collect Commons encyclopedia image candidates"
+            git push origin HEAD:encyclopedia/commons-acquisition-pilot
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: commons-quarantine
-          path: acquisition-quarantine/
+          path: content/encyclopedia/acquisition-quarantine/commons/
           if-no-files-found: warn
           retention-days: 14
