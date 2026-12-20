@@ -42,7 +42,7 @@ def stage(dist, output, revision):
         require(path.is_file(), f'Unexpected build entry: {path}')
         relative = path.relative_to(dist)
         content = path.read_bytes()
-        if relative.name == '.gitkeep' and not content:
+        if relative.name == '.gitkeep' and not content.strip():
             continue
         require(not any(part.startswith('.') for part in relative.parts),
                 f'Unexpected dotfile in preview: {relative}')
