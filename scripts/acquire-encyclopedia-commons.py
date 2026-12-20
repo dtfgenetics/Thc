@@ -39,6 +39,19 @@ def get(url, agent, host, cap):
         raise ValueError("response too large")
     return data
 
+def api_payload(params, agent):
+    delay = 5
+    for attempt in range(6):
+        payload = json.loads(get(API+"?"+urlencode(params), agent, "commons.wikimedia.org", 4000000))
+        error = payload.get("error", {})
+        if error.get("code") not in {"cirrussearch-too-busy-error", "maxlag"}:
+            return payload
+        if attempt == 5:
+            raise RuntimeError(str(error))
+        time.sleep(delay)
+        delay = min(delay * 2, 60)
+    raise RuntimeError("API retry loop exhausted")
+
 def acquire(out, limit, agent):
     out.mkdir(parents=True, exist_ok=True)
     manifest = out / "manifest.json"
