@@ -66,9 +66,10 @@ jobs:
 
       - name: Verify live module MIME and release markers
         run: |
-          node - <<'NODE'
+          node --input-type=module - <<'NODE'
+          import { readFileSync } from 'node:fs';
           const base = 'https://dtfseeds.com/games/shared-platform';
-          const localManifest = JSON.parse(require('fs').readFileSync('site/public-route-patch/games/shared-platform/manifest.json','utf8'));
+          const localManifest = JSON.parse(readFileSync('site/public-route-patch/games/shared-platform/manifest.json','utf8'));
           const expected = [
             ['manifest.json', 'application/json'],
             ...localManifest.files.map(file => [file, 'javascript']),

@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/reconcile-who-took-it-release-contract.mjs'
       - 'scripts/reconcile-who-took-it-public-suite-source.mjs'
+      - 'scripts/test-who-took-it-release-reconciler.mjs'
       - '.github/workflows/reconcile-who-took-it-release-contract.yml'
       - '.github/workflows/build-dtfseeds-public-suite.yml'
       - 'site/deployment/public-apps.json'
@@ -15,6 +16,7 @@ on:
     paths:
       - 'scripts/reconcile-who-took-it-release-contract.mjs'
       - 'scripts/reconcile-who-took-it-public-suite-source.mjs'
+      - 'scripts/test-who-took-it-release-reconciler.mjs'
       - '.github/workflows/reconcile-who-took-it-release-contract.yml'
       - '.github/workflows/build-dtfseeds-public-suite.yml'
       - 'site/deployment/public-apps.json'
@@ -53,6 +55,7 @@ jobs:
           set -euo pipefail
           node scripts/reconcile-who-took-it-release-contract.mjs --check
           node scripts/reconcile-who-took-it-public-suite-source.mjs --check
+          node scripts/test-who-took-it-release-reconciler.mjs
           node scripts/validate-portfolio-registry.mjs
           node scripts/validate-public-app-registry.mjs
           git diff --check
