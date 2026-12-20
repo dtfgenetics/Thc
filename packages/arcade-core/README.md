@@ -29,7 +29,7 @@ restores controls without bringing back detached listeners.
 
 ## Fixed-step timing foundation (next-stage integration)
 
-`GameLoop` is exported for real-time adapters. The event-driven Pattern Match pilot intentionally does not start a continuous animation loop. This module is not yet connected to Engine's lifecycle.
+`GameLoop` is exported for real-time adapters. The event-driven Pattern Match pilot intentionally does not start a continuous animation loop. Engine owns loop start, pause, replacement, result, and teardown for adapters that implement `fixedUpdate`.
 
 - Call `start({ update, render, onError })` once when entering a real-time session. Simulation receives fixed milliseconds on every scheduler tick; the render cap does not gate simulation.
 - Call `pause()` for user or visibility suspension, `resume()` only when the host's pause policy permits, and `stop()` before teardown or replacing a session. Pausing cancels RAF and resuming starts a fresh timing baseline. Counters reset on a new start.
@@ -37,4 +37,4 @@ restores controls without bringing back detached listeners.
 - Clamp excessive elapsed time and bound catch-up steps. `FrameInfo.droppedMs` reports discarded simulation time; `rawDeltaMs` and FPS represent actual render intervals, not clamped simulation time. These are scheduler metrics, not hardware benchmarks.
 - The scheduler is injectable for deterministic testing. `npm test` runs the compiled package tests, including `test/game-loop.test.mjs`. For isolated source-mode verification with Node 24, run `ARCADE_CORE_SOURCE_TEST=1 node --test test/game-loop.test.mjs`.
 
-Integration milestone: connect this module to a single real-time adapter, test Engine pause/error/teardown transitions, then run the existing mobile and desktop browser acceptance checks. No change to the production visitor routes or existing games.
+Center Strike is a staged real-time adapter at `test/timing-pilot.html`. The canvas and native Strike button are separate, and a hit can count only once per sweep pass. No change to production visitor routes or existing games. An existing game still needs separate migration and acceptance.
