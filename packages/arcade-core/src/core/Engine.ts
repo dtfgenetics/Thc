@@ -21,6 +21,7 @@ export class Engine<T> implements UiBridge {
   private state: EngineState = 'menu';
   private gameState: T | null = null;
   private completedRuns = 0;
+  private adapterAttached = false;
   constructor(private readonly host: HTMLElement, private readonly adapter: GameAdapter<T>, private readonly options: EngineOptions = {}) {
     if (!/^[a-z][a-z0-9-]{0,63}$/.test(adapter.id)) throw new Error('Invalid game identifier.');
     const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
@@ -31,8 +32,14 @@ export class Engine<T> implements UiBridge {
     this.ui.mount();
     const gameLayer = this.ui.getGameLayer();
     if (!gameLayer) throw new Error('The game surface could not be mounted.');
+    this.adapterAttached = true;
     try { adapter.mount(gameLayer, input => this.act(input)); }
-    catch (error) { this.fail(error, false); return; }
+    catch (error) {
+      try { this.releaseAdapter(); } catch { /* keep the original startup failure */ }
+      gameLayer.replaceChildren();
+      this.fail(error, false);
+      return;
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.state === 'playing') this.pause();
     }, { signal: this.events.signal });
@@ -48,10 +55,11 @@ export class Engine<T> implements UiBridge {
     return { game: this.adapter.id, state: this.state, hasRun: this.gameState !== null, completedRuns: this.completedRuns };
   }
   startNew(): void {
-    if (this.state === 'destroyed') return;
+    if (!this.adapterAttached || this.state === 'destroyed') return;
     try { this.enter(this.adapter.newGame()); } catch (error) { this.fail(error); }
   }
   continueGame(): void {
+    if (!this.adapterAttached || this.state === 'destroyed') return;
     try {
       const slots = this.store.list().sort((a, b) => b.savedAt.localeCompare(a.savedAt));
       if (!slots.length) { this.ui.notify('No saved run to continue.'); return; }
@@ -70,10 +78,15 @@ export class Engine<T> implements UiBridge {
   }
   restart() { this.startNew(); }
   quitToMenu() {
-    if (this.state === 'destroyed') return;
+    if (!this.adapterAttached || this.state === 'destroyed') return;
+    const previous = this.gameState;
+    const wasPlaying = this.state === 'playing';
     this.state = 'menu';
     this.gameState = null;
-    this.ui.showMenu();
+    try {
+      if (wasPlaying && previous !== null) this.adapter.render(previous, false, this.settings);
+      this.ui.showMenu();
+    } catch (error) { this.fail(error); }
   }
   returnToArcade() { if (this.options.onReturn) this.options.onReturn(); else this.quitToMenu(); }
   updateSettings(partial: Partial<EngineSettings>) {
@@ -103,6 +116,7 @@ export class Engine<T> implements UiBridge {
   }
   async loadFromSlot(slot: string): Promise<SaveResult> {
     if (this.state === 'destroyed') return { ok: false, error: 'The game is closed.' };
+    if (!this.adapterAttached) return { ok: false, error: 'The game surface is unavailable.' };
     let saved;
     try { saved = this.store.read(slot); } catch (error) { return { ok: false, error: readable(error) }; }
     if (!saved) return { ok: false, error: 'No save in this slot.' };
@@ -116,7 +130,12 @@ export class Engine<T> implements UiBridge {
     if (this.state === 'destroyed') return;
     this.state = 'destroyed';
     this.events.abort();
-    try { this.adapter.destroy(); } finally { this.gameState = null; this.ui.destroy(); this.bus.clear(); }
+    try { this.releaseAdapter(); } finally { this.gameState = null; this.ui.destroy(); this.bus.clear(); }
+  }
+  private releaseAdapter(): void {
+    if (!this.adapterAttached) return;
+    this.adapterAttached = false;
+    this.adapter.destroy();
   }
   private operation(action: () => void): SaveResult {
     if (this.state === 'destroyed') return { ok: false, error: 'The game is closed.' };

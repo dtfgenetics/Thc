@@ -735,6 +735,7 @@ export class UiManager {
       this.bridge.quitToMenu();
     });
 
+    menuBtn.dataset.action = 'error-menu';
     row.append(retryBtn, menuBtn);
     panel.append(title, msg, row);
 
@@ -1350,6 +1351,8 @@ export class UiManager {
     if (!entry) return;
     const retry = entry.panel.querySelector<HTMLButtonElement>('[data-action="retry"]');
     if (retry) retry.hidden = !recoverable;
+    const menu = entry.panel.querySelector<HTMLButtonElement>('[data-action="error-menu"]');
+    if (menu) menu.hidden = !recoverable;
     const text = entry.panel.querySelector<HTMLElement>('[data-error-text]');
     if (text) text.textContent = message;
   }

@@ -20,3 +20,9 @@ Open `http://127.0.0.1:8080/`. Pattern Match is a complete six-move starter game
 - Saves are versioned and scoped by game identifier and fixed slot. An import must pass size, identity, timestamp, and adapter checks before committing. An unavailable store fails honestly without stopping play or replacing an existing save. The UI asks before replacing Slot 3 with an import.
 - Pause gates input and is triggered when the page is hidden. Dialogs trap Tab, hide underlying controls from interaction, and restore focus inside the Shadow DOM. CSS honors reduced-motion settings; controls only appear when the adapter supports them.
 - This patch does not add a 3D renderer, audio engine, multiplayer services, standardized game timing, or automated production deployment. The next integration should be one existing licensed game on a separate staging route, with its own runtime, mobile input, save recovery, and release checks.
+
+To replay the lifecycle regression in a browser after building, open
+`http://127.0.0.1:8080/test/lifecycle.html`. The page reports PASS only if a
+partial mount releases the game, separate hosts receive separate input,
+leaving a game deactivates the board, and closing/reopening the same host
+restores controls without bringing back detached listeners.

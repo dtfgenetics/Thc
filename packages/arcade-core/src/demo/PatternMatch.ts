@@ -13,7 +13,7 @@ export class PatternMatch implements GameAdapter<PatternState> {
   private wrapper: HTMLElement | null = null;
   private status: HTMLElement | null = null;
   private buttons: HTMLButtonElement[] = [];
-  private events = new AbortController();
+  private events: AbortController | null = null;
   newGame(): PatternState { return { step: 0, misses: 0 }; }
   validate(input: unknown): PatternState | null {
     if (!input || typeof input !== 'object') return null;
@@ -26,6 +26,8 @@ export class PatternMatch implements GameAdapter<PatternState> {
   score(state: PatternState) { return state.step * 100; }
   mount(layer: HTMLElement, action: (input: unknown) => void): void {
     if (this.wrapper) throw new Error('This adapter is already mounted.');
+    const events = new AbortController();
+    this.events = events;
     const wrapper = document.createElement('section');
     wrapper.className = 'thc-pilot';
     wrapper.setAttribute('aria-label','Pattern Match board');
@@ -48,7 +50,7 @@ export class PatternMatch implements GameAdapter<PatternState> {
       button.type = 'button'; button.textContent = name;
       button.className = 'thc-ac-button thc-ac-button-secondary';
       button.disabled = true;
-      button.addEventListener('click', () => action(index), { signal: this.events.signal });
+      button.addEventListener('click', () => action(index), { signal: events.signal });
       grid.append(button); return button;
     });
     wrapper.append(style,this.status,grid);
@@ -73,5 +75,5 @@ export class PatternMatch implements GameAdapter<PatternState> {
     for (const button of this.buttons) button.disabled = !active;
   }
   focus(): void { this.buttons.find(button => !button.disabled)?.focus({ preventScroll: true }); }
-  destroy(): void { this.events.abort(); this.wrapper?.remove(); this.wrapper = null; this.status = null; this.buttons = []; }
+  destroy(): void { this.events?.abort(); this.events = null; this.wrapper?.remove(); this.wrapper = null; this.status = null; this.buttons = []; }
 }
