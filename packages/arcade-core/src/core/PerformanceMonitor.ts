@@ -26,6 +26,8 @@ export interface PerformanceSnapshot {
   readonly jitter: number; readonly longFrameCount: number; readonly longFrameThresholdMs: number;
   readonly simulationStepsInWindow: number; readonly simulationHz: number;
   readonly droppedSimulationMsTotal: number; readonly droppedSimulationMsInWindow: number;
+  /** Estimated missed target-cadence opportunities in the rolling window; null when uncapped. */
+  readonly estimatedMissedRenderOpportunities: number | null;
   readonly targetFps: number; readonly mode: QualityMode; readonly effectiveQuality: EffectiveQuality;
   readonly lastDowngradeAt: number | null; readonly lastUpgradeAt: number | null;
 }
@@ -141,6 +143,7 @@ export class PerformanceMonitor {
       variance,jitter:Math.sqrt(variance),longFrameCount:sorted.filter(v=>v>this.longMs).length,longFrameThresholdMs:this.longMs,
       simulationStepsInWindow:Math.max(0,this.stepSum),simulationHz:n?Math.max(0,this.stepSum)*1000/this.intervalSum:0,
       droppedSimulationMsTotal:this.totalDropped,droppedSimulationMsInWindow:Math.max(0,this.droppedSum),
+      estimatedMissedRenderOpportunities:this.target===0?null:sorted.reduce((sum,ms)=>Math.min(Number.MAX_SAFE_INTEGER,sum+Math.max(0,Math.round(ms*this.target/1000)-1)),0),
       targetFps:this.target,mode:this.mode,effectiveQuality:this.effective,lastDowngradeAt:this.lastDown,lastUpgradeAt:this.lastUp
     });
   }
