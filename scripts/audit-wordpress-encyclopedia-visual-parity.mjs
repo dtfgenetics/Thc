@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { assertFigureCredit, renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
 
 const root=process.cwd();
 const reportPath=process.env.ENCYCLOPEDIA_VISUAL_PUBLICATION_REPORT;
@@ -25,6 +26,7 @@ if(exactMap){
     if(!item||expectedVisuals.has(item.id)||typeof item.altText!=='string'||!item.altText.trim()){
       throw new Error('The approved visual map has duplicate IDs or missing alternative text.');
     }
+    renderVisualCredit(item);
     expectedVisuals.set(item.id,item);
   }
 }
@@ -134,6 +136,7 @@ const verifyRow=async(row)=>{
     if(!approved||approved.assetPath!==filename||attrs.get('alt')!==approved.altText){
       throw new Error(`${id}: displayed image or alternative text differs from the approved map`);
     }
+    assertFigureCredit(approved,markup);
   }
   return {id,mediaSourceUrl:src,lessonUrl:pageUrl.toString(),sha256:actual,bytes:image.body.length,matched:true};
 };
