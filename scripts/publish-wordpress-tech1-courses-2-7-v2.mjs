@@ -1,4 +1,4 @@
-import { renderLessonObjectives, renderLessonReferenceTable } from './lib/academy-lesson-access.mjs';
+import { renderLessonObjectives, renderLessonReferenceTable, renderLessonNavigation } from './lib/academy-lesson-access.mjs';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
@@ -137,8 +137,8 @@ const css = `<style id="dtf-tech1-public-courses-v2">
 .t1c-mobile-progress i{display:block;height:100%;border-radius:inherit;background:var(--green)}
 .t1c-lesson-nav{position:fixed;z-index:40;left:0;right:0;bottom:0;margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:rgba(250,251,247,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(17,45,28,.08);backdrop-filter:blur(12px)}
 .t1c-lesson-nav .t1c-btn{width:auto;min-width:0;padding:9px 11px;justify-content:center}
-.t1c-lesson-nav .t1c-btn:first-of-type{grid-column:1}
-.t1c-lesson-nav .t1c-btn:last-of-type{grid-column:3}
+.t1c-lesson-nav .t1c-lesson-previous{grid-column:1;grid-row:1}
+.t1c-lesson-nav .t1c-lesson-next{grid-column:3;grid-row:1}
 .t1c-lesson-count{grid-column:2;grid-row:1;font-size:.72rem;font-weight:900;color:var(--muted);white-space:nowrap}
 .t1c-boundary{padding:13px 14px;font-size:.88rem}
 }
@@ -188,10 +188,12 @@ function renderLesson(course, lesson, index) {
   const mistakes = (content.commonMistakes || []).length ? `<section class="t1c-section t1c-panel"><h2>Common mistakes</h2><ul>${content.commonMistakes.map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>` : '';
   const primaryVisuals = lessonPrimaryVisuals(lesson).map(renderBlock).join('');
   const blocks = (content.blocks || []).map(renderBlock).join('');
-  const nav = [];
-  if (index > 0) nav.push(`<a class="t1c-btn" href="${course.route}lesson-${String(index).padStart(2, '0')}/">← Previous lesson</a>`);
-  if (index < course.lessons.length - 1) nav.push(`<a class="t1c-btn" href="${course.route}lesson-${String(index + 2).padStart(2, '0')}/">Next lesson →</a>`);
-  return shell(`${crumbs(course, `Lesson ${index + 1}`)}<div class="t1c-mobile-progress" role="status" aria-label="Lesson ${index + 1} of ${course.lessons.length}"><span>Lesson ${index + 1} of ${course.lessons.length}</span><div><i style="width:${Math.round(((index + 1) / course.lessons.length) * 100)}%"></i></div></div><header class="t1c-hero"><span class="t1c-k">Course ${course.number} · Lesson ${index + 1}</span><h1>${esc(lesson.title)}</h1><p>${esc(content.overview)}</p><div class="t1c-meta"><span class="t1c-pill">${esc(lesson.estimatedMinutes || '')} min</span><span class="t1c-pill">${esc((lesson.learningObjectives || []).length)} objectives</span></div></header>${renderLessonObjectives(lesson.learningObjectives, 't1c', 't1c-panel')}${vocab ? `<section class="t1c-section"><h2>Key vocabulary</h2><div class="t1c-vocab">${vocab}</div></section>` : ''}${sections}${examples}${mistakes}${primaryVisuals}${blocks}${content.practicalApplication ? `<section class="t1c-section t1c-panel"><h2>Practical application</h2><p>${esc(content.practicalApplication)}</p></section>` : ''}<section class="t1c-section t1c-panel"><h2>Lesson summary</h2><p>${esc(content.summary)}</p></section><div class="t1c-nav t1c-lesson-nav"><span class="t1c-lesson-count">Lesson ${index + 1} of ${course.lessons.length}</span>${nav.join('')}</div><div class="t1c-boundary"><strong>Training boundary:</strong> Public lesson completion is academic learning evidence only. It does not issue the THC Cultivation Technician I professional certification.</div>`);
+  return shell(`${crumbs(course, `Lesson ${index + 1}`)}<div class="t1c-mobile-progress" role="status" aria-label="Lesson ${index + 1} of ${course.lessons.length}"><span>Lesson ${index + 1} of ${course.lessons.length}</span><div><i style="width:${Math.round(((index + 1) / course.lessons.length) * 100)}%"></i></div></div><header class="t1c-hero"><span class="t1c-k">Course ${course.number} · Lesson ${index + 1}</span><h1>${esc(lesson.title)}</h1><p>${esc(content.overview)}</p><div class="t1c-meta"><span class="t1c-pill">${esc(lesson.estimatedMinutes || '')} min</span><span class="t1c-pill">${esc((lesson.learningObjectives || []).length)} objectives</span></div></header>${renderLessonObjectives(lesson.learningObjectives, 't1c', 't1c-panel')}${vocab ? `<section class="t1c-section"><h2>Key vocabulary</h2><div class="t1c-vocab">${vocab}</div></section>` : ''}${sections}${examples}${mistakes}${primaryVisuals}${blocks}${content.practicalApplication ? `<section class="t1c-section t1c-panel"><h2>Practical application</h2><p>${esc(content.practicalApplication)}</p></section>` : ''}<section class="t1c-section t1c-panel"><h2>Lesson summary</h2><p>${esc(content.summary)}</p></section>${renderLessonNavigation(course, index, 't1c', assessmentRoute)}<div class="t1c-boundary"><strong>Training boundary:</strong> Public lesson completion is academic learning evidence only. It does not issue the THC Cultivation Technician I professional certification.</div>`);
+}
+function assessmentRoute(course, assessment) {
+  if (assessment.purpose === 'summative') return { slug: 'course-assessment', label: 'Course assessment' };
+  if (course.number === 7) return { slug: 'readiness-check', label: 'Readiness check' };
+  return { slug: 'knowledge-check', label: 'Knowledge check' };
 }
 function renderAssessment(course, assessment, label) {
   if (assessment.purpose === 'summative') {
@@ -203,8 +205,7 @@ function renderAssessment(course, assessment, label) {
 function renderIndex(course) {
   const lessonCards = course.lessons.map((lesson, index) => `<article class="t1c-card"><span class="t1c-k" style="color:#47755a">Lesson ${index + 1}</span><h3>${esc(lesson.title)}</h3><p>${esc(lesson.content?.overview || '')}</p><a class="t1c-btn" href="${course.route}lesson-${String(index + 1).padStart(2, '0')}/">Open lesson →</a></article>`).join('');
   const assessmentCards = course.assessments.map(assessment => {
-    const label = assessment.purpose === 'summative' ? 'Course assessment' : (course.number === 7 ? 'Readiness check' : 'Knowledge check');
-    const slug = assessment.purpose === 'summative' ? 'course-assessment' : (course.number === 7 ? 'readiness-check' : 'knowledge-check');
+    const { label, slug } = assessmentRoute(course, assessment);
     return `<article class="t1c-card"><span class="t1c-k" style="color:#47755a">${esc(label)}</span><h3>${esc(assessment.title)}</h3><p>${assessment.items.length} public learning items.</p><a class="t1c-btn" href="${course.route}${slug}/">Open assessment →</a></article>`;
   }).join('');
   return shell(`${crumbs(course)}<header class="t1c-hero"><span class="t1c-k">THC Cultivation Technician I · Course ${course.number}</span><h1>${esc(course.course.title)}</h1><p>${esc(course.course.description)}</p><div class="t1c-meta"><span class="t1c-pill">${course.lessons.length} lessons</span><span class="t1c-pill">${course.itemCount} public learning items</span></div></header><section class="t1c-section t1c-panel"><h2>What you will learn</h2><ul>${(course.course.learningOutcomes || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul></section><section class="t1c-section"><h2>Lessons</h2><div class="t1c-grid">${lessonCards}</div></section><section class="t1c-section"><h2>Learning assessments</h2><div class="t1c-grid">${assessmentCards}</div></section><div class="t1c-boundary"><strong>Public professional training:</strong> this course is open for study and academic learning assessment. Professional certification issuance remains a separate, restricted validation process.</div>`);
@@ -293,9 +294,7 @@ for (const course of courses) {
     await upsertPage({ slug: `lesson-${String(index + 1).padStart(2, '0')}`, title: `Course ${course.number} Lesson ${index + 1} — ${course.lessons[index].title}`, parent: rootPage.id, content: renderLesson(course, course.lessons[index], index) });
   }
   for (const assessment of course.assessments) {
-    const isFinal = assessment.purpose === 'summative';
-    const slug = isFinal ? 'course-assessment' : (course.number === 7 ? 'readiness-check' : 'knowledge-check');
-    const label = isFinal ? 'Course assessment' : (course.number === 7 ? 'Readiness check' : 'Knowledge check');
+    const { slug, label } = assessmentRoute(course, assessment);
     await upsertPage({ slug, title: `Course ${course.number} ${label} — ${assessment.title}`, parent: rootPage.id, content: renderAssessment(course, assessment, label) });
   }
   published.push({ courseId: course.id, pageId: rootPage.id, route: course.route, lessons: course.lessons.length, assessments: course.assessments.length, items: course.itemCount, governedAssetReferences: course.lessons.reduce((sum, lesson) => sum + lessonAssetBlocks(lesson).length, 0) });
