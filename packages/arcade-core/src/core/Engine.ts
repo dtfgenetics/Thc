@@ -43,6 +43,7 @@ export class Engine<T> implements UiBridge {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.state === 'playing') this.pause();
     }, { signal: this.events.signal });
+    window.addEventListener('pagehide', () => this.pause(), { signal: this.events.signal });
     this.ui.showMenu();
   }
   getTitle() { return this.adapter.title; }
@@ -69,11 +70,11 @@ export class Engine<T> implements UiBridge {
   pause(): void {
     if (this.state !== 'playing' || this.gameState === null) return;
     this.state = 'paused';
-    try { this.adapter.render(this.gameState, false, this.settings); this.ui.showPause(); }
+    try { this.adapter.render(this.gameState, false, this.settings); if (!this.events.signal.aborted) this.ui.showPause(); }
     catch (error) { this.fail(error); }
   }
   resume(): void {
-    if (this.state !== 'paused' || this.gameState === null) return;
+    if (document.hidden || this.state !== 'paused' || this.gameState === null) return;
     try { this.enter(this.gameState); } catch (error) { this.fail(error); }
   }
   restart() { this.startNew(); }
@@ -144,8 +145,15 @@ export class Engine<T> implements UiBridge {
   }
   private enter(state: T): void {
     this.gameState = state;
+    if (document.hidden) {
+      this.state = 'paused';
+      this.adapter.render(state, false, this.settings);
+      if (!this.events.signal.aborted) this.ui.showPause();
+      return;
+    }
     this.state = 'playing';
     this.adapter.render(state, true, this.settings);
+    if (this.events.signal.aborted || this.gameState !== state || this.getState() !== 'playing') return;
     this.ui.hidePanels();
     this.ui.showHud();
     this.ui.setScore(this.adapter.score(state));
@@ -155,16 +163,18 @@ export class Engine<T> implements UiBridge {
     if (this.state !== 'playing' || this.gameState === null) return;
     try {
       const outcome = this.adapter.act(this.gameState, input);
-      if (!outcome) return;
+      if (!outcome || this.events.signal.aborted || this.getState() !== 'playing') return;
       this.gameState = outcome.state;
       const result = outcome.event.result;
       if (result) { this.state = 'results'; this.completedRuns++; }
       this.adapter.render(outcome.state, !result, this.settings);
+      if (this.events.signal.aborted || this.gameState !== outcome.state) return;
       this.ui.setScore(outcome.event.score);
       if (result) this.ui.showResults(result);
     } catch (error) { this.fail(error); }
   }
   private fail(_error: unknown, recoverable = true): void {
+    if (this.events.signal.aborted) return;
     this.state = 'error';
     this.ui.showError(recoverable ? 'The game could not continue. Restart or return to the menu.' : 'The game surface could not start. Reload this page to try again.', recoverable);
   }
