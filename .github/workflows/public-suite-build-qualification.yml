@@ -16,6 +16,7 @@ on:
       - .github/workflows/public-suite-build-qualification.yml
       - scripts/qualify-public-suite-build.py
       - scripts/test-qualify-public-suite-build.py
+      - scripts/test-substrate-bag-rounding.mjs
 
 permissions:
   actions: write
@@ -83,6 +84,9 @@ jobs:
           test -s "$suite_root/vpd-chart/index.html"
           echo "Verified candidate artifact revision: $actual_sha"
           echo "SUITE_ROOT=$suite_root" >> "$GITHUB_ENV"
+
+      - name: Verify packaged Substrate Calculator rounding
+        run: node --test scripts/test-substrate-bag-rounding.mjs
 
       - name: Verify packaged VPD runtime dependencies
         shell: bash
