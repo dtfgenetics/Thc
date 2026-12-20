@@ -1,3 +1,4 @@
+import { createCourse1WordPressRequest } from './course1-wordpress-request.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
@@ -285,38 +286,7 @@ must(user && pass, 'WordPress application credentials are required.');
 const sources = await loadSources();
 const auth = `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
 
-async function wp(path, options = {}) {
-  let last;
-  for (let attempt = 1; attempt <= 8; attempt++) {
-    try {
-      const response = await fetch(`${site}${path}`, {
-        ...options,
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60000),
-        headers: {
-          Authorization: auth,
-          Accept: 'application/json',
-          'User-Agent': 'DTF-Learning-Hub-Course1/3.0',
-          ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-          ...(options.headers || {})
-        }
-      });
-      const text = await response.text();
-      let body = text;
-      try { body = text ? JSON.parse(text) : null; } catch {}
-      if ((response.status === 429 || response.status >= 500) && attempt < 8) {
-        await sleep(attempt * 1200);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 500) : JSON.stringify(body).slice(0, 500)}`);
-      return body;
-    } catch (error) {
-      last = error;
-      if (attempt < 8) await sleep(attempt * 1200);
-    }
-  }
-  throw last;
-}
+const wp = createCourse1WordPressRequest({ site, authorization: auth });
 
 async function children(slug, parent) {
   const rows = await wp(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&context=edit&per_page=100`);
