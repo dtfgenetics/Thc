@@ -14,6 +14,10 @@ on:
       - scripts/test-wordpress-encyclopedia-visual-parity.mjs
       - scripts/lib/encyclopedia-visual-page-write.mjs
       - scripts/test-encyclopedia-visual-page-write.mjs
+      - scripts/lib/encyclopedia-visual-release-scope.mjs
+      - scripts/test-encyclopedia-visual-release-scope.mjs
+      - .github/workflows/wordpress-encyclopedia-visuals-production.yml
+      - .github/workflows/wordpress-encyclopedia-production.yml
       - scripts/build-encyclopedia-visual-production-queue.mjs
       - scripts/validate-encyclopedia-visual-production-queue.mjs
       - scripts/filter-encyclopedia-visual-map-for-publication.mjs
@@ -40,6 +44,10 @@ on:
       - scripts/test-wordpress-encyclopedia-visual-parity.mjs
       - scripts/lib/encyclopedia-visual-page-write.mjs
       - scripts/test-encyclopedia-visual-page-write.mjs
+      - scripts/lib/encyclopedia-visual-release-scope.mjs
+      - scripts/test-encyclopedia-visual-release-scope.mjs
+      - .github/workflows/wordpress-encyclopedia-visuals-production.yml
+      - .github/workflows/wordpress-encyclopedia-production.yml
       - scripts/build-encyclopedia-visual-production-queue.mjs
       - scripts/validate-encyclopedia-visual-production-queue.mjs
       - scripts/filter-encyclopedia-visual-map-for-publication.mjs
@@ -118,7 +126,7 @@ jobs:
           node scripts/build-encyclopedia-teaching-visuals.mjs
           node --test scripts/test-encyclopedia-approved-alt.mjs
           node scripts/test-wordpress-encyclopedia-visual-parity.mjs
-          node --test scripts/test-encyclopedia-visual-page-write.mjs
+          node --test scripts/test-encyclopedia-visual-page-write.mjs scripts/test-encyclopedia-visual-release-scope.mjs
           npm run build:encyclopedia-visual-queue
           node scripts/validate-encyclopedia-visual-production-queue.mjs
 

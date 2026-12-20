@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { mutatedVisualPages, publishVisualPage } from './lib/encyclopedia-visual-page-write.mjs';
+import { assertVisualWriteScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
@@ -15,6 +16,7 @@ if(!user||!pass) throw new Error('Missing WordPress API credentials.');
 const auth=Buffer.from(`${user}:${pass}`).toString('base64');
 const map=JSON.parse(await readFile(mapFile,'utf8'));
 if(map?.schemaVersion!==1||!Array.isArray(map.items)||map.items.length<1||map.items.length>420) throw new Error('Visual map must contain 1-420 schemaVersion 1 items.');
+assertVisualWriteScope(map.items,visualReleaseScope());
 
 const ids=map.items.map(x=>x.id);
 if(new Set(ids).size!==ids.length) throw new Error('Visual map lesson IDs must be unique.');

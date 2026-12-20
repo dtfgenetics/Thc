@@ -88,10 +88,22 @@ test('publisher CLI never POSTs a second time for an identical approved map',asy
     const env={...process.env,WP_SITE_URL:'http://127.0.0.1:'+server.address().port,
       WP_API_USERNAME:'fixture',WP_API_PASSWORD:'fixture',BACKUP_ROOT:path.join(tmp,'backups'),
       ENCYCLOPEDIA_VISUAL_MAP:mapPath,ENCYCLOPEDIA_VISUAL_WP_WRITE_DELAY_MS:'0'};
-    const run=async()=>JSON.parse((await promisify(execFile)(process.execPath,[publisher],{cwd:tmp,env,timeout:15000})).stdout);
+    const run=async(extra={})=>JSON.parse((await promisify(execFile)(process.execPath,[publisher],{cwd:tmp,env:{...env,...extra},timeout:15000})).stdout);
+    const canary={ENCYCLOPEDIA_VISUAL_RELEASE_MODE:'root-tip'};
+    await assert.rejects(run(canary),/root-tip writer accepts exactly one/);
+    assert.equal(posts,0);
+    const rootTip={...map.items[0],assetKind:'existing-canonical-raster'};
+    await writeFile(mapPath,JSON.stringify({...map,items:[rootTip]}));
+    const scoped=await run(canary),scopedReplay=await run(canary);
+    assert.equal(scoped.lessonVisualPageWrites,1);
+    assert.equal(scopedReplay.lessonVisualPageWrites,0);
+    assert.equal(scopedReplay.lessonVisualsAttached,1);
+    assert.equal(posts,1);
+    assert.doesNotMatch(pages.get(42).content.raw,/data-thc-lesson-visual-id/);
+    await writeFile(mapPath,JSON.stringify(map));
     const first=await run(),second=await run();
     assert.equal(posts,2,'only the first run can write');
-    assert.equal(first.lessonVisualPageWrites,2);
+    assert.equal(first.lessonVisualPageWrites,1);
     assert.equal(first.newMediaUploads,0);
     assert.equal(second.lessonVisualPageWrites,0);
     assert.equal(second.lessonVisualsUnchanged,2);
