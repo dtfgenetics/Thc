@@ -1,4 +1,5 @@
 import { GameLoop, type GameLoopOptions } from './GameLoop.js';
+import { InputManager } from './InputManager.js';
 import { UiManager } from '../ui/UiManager.js';
 import type { UiBridge } from '../ui/UiManager.js';
 import { EventBus } from './EventBus.js';
@@ -15,9 +16,12 @@ function clamp(value: number, min: number, max: number): number { return Math.ma
 export interface EngineOptions { loopOptions?: GameLoopOptions; storage?: () => GameStorage | null; onReturn?: () => void }
 export class Engine<T> implements UiBridge {
   private loop: GameLoop | null = null;
+  private input: InputManager | null = null;
   private session = 0;
+  private startingGeneration: number | null = null;
   private stopSimulation(): void {
     this.session++;
+    this.input?.setEnabled(false);
     this.loop?.stop();
     this.loop = null;
   }
@@ -41,7 +45,14 @@ export class Engine<T> implements UiBridge {
     const gameLayer = this.ui.getGameLayer();
     if (!gameLayer) throw new Error('The game surface could not be mounted.');
     this.adapterAttached = true;
-    try { adapter.mount(gameLayer, input => this.act(input)); }
+    try {
+      if (adapter.inputOptions && adapter.fixedUpdate) {
+        this.input = new InputManager(gameLayer, { ...adapter.inputOptions, enabled: false,
+          handedness: this.settings.handedness, controlScale: this.settings.controlScale });
+        this.input.attach();
+      }
+      adapter.mount(gameLayer, input => this.act(input), this.input ?? undefined);
+    }
     catch (error) {
       try { this.releaseAdapter(); } catch { /* keep the original startup failure */ }
       gameLayer.replaceChildren();
@@ -65,41 +76,61 @@ export class Engine<T> implements UiBridge {
   }
   startNew(): void {
     if (!this.adapterAttached || this.state === 'destroyed') return;
-    try { this.enter(this.adapter.newGame()); } catch (error) { this.fail(error); }
+    // Retire the previous run before calling user-supplied initialization.
+    this.stopSimulation();
+    const generation = this.session;
+    this.state = 'menu';
+    this.gameState = null;
+    try {
+      const state = this.adapter.newGame();
+      if (this.isCurrent(generation)) this.enter(state);
+    } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
   continueGame(): void {
     if (!this.adapterAttached || this.state === 'destroyed') return;
     try {
       const slots = this.store.list().sort((a, b) => b.savedAt.localeCompare(a.savedAt));
       if (!slots.length) { this.ui.notify('No saved run to continue.'); return; }
-      void this.loadFromSlot(slots[0].slot).then(result => { if (!result.ok) this.ui.notify(result.error ?? 'Load failed.', { type: 'error' }); });
+      void this.loadFromSlot(slots[0].slot).then(result => {
+        if (!result.ok && !this.events.signal.aborted) this.ui.notify(result.error ?? 'Load failed.', { type: 'error' });
+      });
     } catch (error) { this.ui.notify(readable(error), { type: 'error' }); }
   }
   pause(): void {
     if (this.state !== 'playing' || this.gameState === null) return;
     this.stopSimulation();
+    const generation = this.session;
     this.state = 'paused';
-    try { this.adapter.render(this.gameState, false, this.settings); if (!this.events.signal.aborted) this.ui.showPause(); }
-    catch (error) { this.fail(error); }
+    try {
+      this.adapter.render(this.gameState, false, this.settings);
+      if (this.isCurrent(generation)) this.ui.showPause();
+    } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
   resume(): void {
     if (document.hidden || this.state !== 'paused' || this.gameState === null) return;
-    try { this.enter(this.gameState); } catch (error) { this.fail(error); }
+    this.enter(this.gameState);
   }
   restart() { this.startNew(); }
   quitToMenu() {
     if (!this.adapterAttached || this.state === 'destroyed') return;
     this.stopSimulation();
+    const generation = this.session;
     const previous = this.gameState;
     const wasPlaying = this.state === 'playing';
     this.state = 'menu';
     this.gameState = null;
     try {
       if (wasPlaying && previous !== null) this.adapter.render(previous, false, this.settings);
-      this.ui.showMenu();
-    } catch (error) { this.fail(error); }
+      if (this.isCurrent(generation)) this.ui.showMenu();
+    } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
-  returnToArcade() { if (this.options.onReturn) this.options.onReturn(); else this.quitToMenu(); }
+  returnToArcade() {
+    if (this.events.signal.aborted) return;
+    // A host callback may navigate, hide or reuse the container without
+    // destroying it. Stop the old session before giving control to the host.
+    this.quitToMenu();
+    if (!this.events.signal.aborted && (this.state === 'menu' || !this.adapterAttached)) this.options.onReturn?.();
+  }
   updateSettings(partial: Partial<EngineSettings>) {
     if (this.state === 'destroyed') return;
     const next = { ...this.settings };
@@ -110,9 +141,13 @@ export class Engine<T> implements UiBridge {
     if (partial.handedness === 'left' || partial.handedness === 'right') next.handedness = partial.handedness;
     if (Number.isFinite(partial.controlScale)) next.controlScale = clamp(partial.controlScale!, 0.75, 1.5);
     this.settings = next;
-    this.bus.emit('engine:settings-changed', {});
-    try { if (this.gameState !== null) this.adapter.render(this.gameState, this.state === 'playing', next); }
-    catch (error) { this.fail(error); }
+    this.input?.setHandedness(next.handedness);
+    if (partial.controlScale !== undefined) this.input?.setControlScale(next.controlScale);
+    const generation = this.session;
+    try {
+      this.bus.emit('engine:settings-changed', {});
+      if (this.isCurrent(generation) && this.gameState !== null) this.adapter.render(this.gameState, this.state === 'playing', next);
+    } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
   isFullscreen() { return document.fullscreenElement === this.host; }
   async toggleFullscreen() {
@@ -128,11 +163,14 @@ export class Engine<T> implements UiBridge {
   async loadFromSlot(slot: string): Promise<SaveResult> {
     if (this.state === 'destroyed') return { ok: false, error: 'The game is closed.' };
     if (!this.adapterAttached) return { ok: false, error: 'The game surface is unavailable.' };
+    const generation = this.session;
     let saved;
     try { saved = this.store.read(slot); } catch (error) { return { ok: false, error: readable(error) }; }
+    if (!this.isCurrent(generation)) return { ok: false, error: 'The load was superseded.' };
     if (!saved) return { ok: false, error: 'No save in this slot.' };
-    try { this.enter(saved.data); return { ok: true }; }
-    catch (error) { this.fail(error); return { ok: false, error: 'The game could not open this save.' }; }
+    return this.enter(saved.data)
+      ? { ok: true }
+      : { ok: false, error: 'The game could not open this save.' };
   }
   async deleteSlot(slot: string): Promise<SaveResult> { return this.operation(() => this.store.delete(slot)); }
   async importSave(slot: string, json: string): Promise<SaveResult> { return this.operation(() => this.store.import(slot,json)); }
@@ -147,79 +185,111 @@ export class Engine<T> implements UiBridge {
   private releaseAdapter(): void {
     if (!this.adapterAttached) return;
     this.adapterAttached = false;
-    this.adapter.destroy();
+    try { this.adapter.destroy(); } finally { this.input?.destroy(); this.input = null; }
   }
   private operation(action: () => void): SaveResult {
     if (this.state === 'destroyed') return { ok: false, error: 'The game is closed.' };
     try { action(); return { ok: true }; }
     catch (error) { return { ok: false, error: readable(error) }; }
   }
-  private enter(state: T): void {
+  private isCurrent(generation: number): boolean {
+    return generation === this.session && !this.events.signal.aborted;
+  }
+  private enter(state: T): boolean {
+    if (!this.adapterAttached || this.events.signal.aborted) return false;
     this.stopSimulation();
     const generation = this.session;
     this.gameState = state;
-    if (document.hidden) {
-      this.state = 'paused';
-      this.adapter.render(state, false, this.settings);
-      if (!this.events.signal.aborted) this.ui.showPause();
-      return;
-    }
-    this.state = 'playing';
-    this.adapter.render(state, true, this.settings);
-    if (this.events.signal.aborted || this.gameState !== state || this.getState() !== 'playing') return;
-    this.ui.hidePanels();
-    this.ui.showHud();
-    this.ui.setScore(this.adapter.score(state));
-    this.adapter.focus?.();
-    const update = this.adapter.fixedUpdate;
-    if (!update || generation !== this.session) return;
-    const loop = new GameLoop(this.options.loopOptions);
-    this.loop = loop;
+    this.startingGeneration = generation;
+    try {
+      if (document.hidden) {
+        this.state = 'paused';
+        this.adapter.render(state, false, this.settings);
+        if (!this.isCurrent(generation)) return false;
+        this.ui.showPause();
+        return this.isCurrent(generation);
+      }
+      this.state = 'playing';
+      this.adapter.render(state, true, this.settings);
+      if (!this.isCurrent(generation)) return false;
+      // User code can synchronously pause, restart or destroy the engine.
+      const score = this.adapter.score(state);
+      if (!this.isCurrent(generation)) return false;
+      this.ui.hidePanels();
+      this.ui.showHud();
+      this.ui.setScore(score);
+      if (this.adapter.focus) this.adapter.focus();
+      else if (this.input) this.ui.getGameLayer()?.focus({ preventScroll: true });
+      if (!this.isCurrent(generation)) return false;
+      this.input?.setEnabled(true);
+      const update = this.adapter.fixedUpdate;
+      if (!update) return true;
+      const loop = new GameLoop(this.options.loopOptions);
+      this.loop = loop;
 
-    loop.start({
-      update: dt => {
-        if (generation !== this.session || this.gameState === null) return;
-        const next = update.call(this.adapter, this.gameState, dt);
-        if (!next || generation !== this.session) return;
-        this.gameState = next.state;
-        const result = next.event.result;
-        if (!result) return;
-        this.stopSimulation();
-        const finished = this.session;
-        this.state = 'results';
-        this.completedRuns++;
-        try {
-          this.adapter.render(next.state, false, this.settings);
-          if (finished !== this.session) return;
-          this.ui.setScore(next.event.score);
-          this.ui.showResults(result);
-        } catch (error) { if (finished === this.session) this.fail(error); }
-      },
-      render: alpha => {
-        if (generation !== this.session || this.gameState === null) return;
-        if (this.adapter.renderFrame) this.adapter.renderFrame(this.gameState, this.settings, alpha);
-        else this.adapter.render(this.gameState, true, this.settings);
-        if (generation !== this.session) return;
-        const current = this.adapter.score(this.gameState);
-        if (generation === this.session) this.ui.setScore(current);
-      },
-      onError: error => { if (generation === this.session) this.fail(error); }
-    });
+      loop.start({
+        update: dt => {
+          if (!this.isCurrent(generation) || this.gameState === null) return;
+          if (document.hidden) { this.pause(); return; }
+          const input = this.input;
+          input?.pollGamepads();
+          let next;
+          try { next = update.call(this.adapter, this.gameState, dt, input ?? undefined); }
+          finally { if (this.isCurrent(generation)) input?.endFrame(); }
+          if (!next || generation !== this.session) return;
+          this.gameState = next.state;
+          const result = next.event.result;
+          if (!result) return;
+          this.stopSimulation();
+          const finished = this.session;
+          this.state = 'results';
+          this.completedRuns++;
+          try {
+            this.adapter.render(next.state, false, this.settings);
+            if (finished !== this.session) return;
+            this.ui.setScore(next.event.score);
+            this.ui.showResults(result);
+          } catch (error) { if (finished === this.session) this.fail(error); }
+        },
+        render: alpha => {
+          if (!this.isCurrent(generation) || this.gameState === null) return;
+          if (document.hidden) { this.pause(); return; }
+          if (this.adapter.renderFrame) this.adapter.renderFrame(this.gameState, this.settings, alpha);
+          else this.adapter.render(this.gameState, true, this.settings);
+          if (generation !== this.session) return;
+          const current = this.adapter.score(this.gameState);
+          if (generation === this.session) this.ui.setScore(current);
+        },
+        onError: error => { if (this.isCurrent(generation)) this.fail(error); }
+      });
+      return this.isCurrent(generation) && loop.isRunning;
+    } catch (error) {
+      if (this.isCurrent(generation)) this.fail(error);
+      return false;
+    } finally {
+      if (this.startingGeneration === generation) this.startingGeneration = null;
+    }
   }
   private act(input: unknown): void {
-    if (this.state !== 'playing' || this.gameState === null) return;
+    if (this.state !== 'playing' || this.gameState === null || this.startingGeneration === this.session) return;
+    if (document.hidden) { this.pause(); return; }
+    let activeSession = this.session;
     try {
-      const activeSession = this.session;
       const outcome = this.adapter.act(this.gameState, input);
       if (!outcome || activeSession !== this.session || this.events.signal.aborted || this.getState() !== 'playing') return;
       this.gameState = outcome.state;
       const result = outcome.event.result;
-      if (result) { this.stopSimulation(); this.state = 'results'; this.completedRuns++; }
+      if (result) {
+        this.stopSimulation();
+        activeSession = this.session;
+        this.state = 'results';
+        this.completedRuns++;
+      }
       this.adapter.render(outcome.state, !result, this.settings);
-      if (this.events.signal.aborted || this.gameState !== outcome.state) return;
+      if (!this.isCurrent(activeSession) || this.gameState !== outcome.state) return;
       this.ui.setScore(outcome.event.score);
       if (result) this.ui.showResults(result);
-    } catch (error) { this.fail(error); }
+    } catch (error) { if (this.isCurrent(activeSession)) this.fail(error); }
   }
   private fail(_error: unknown, recoverable = true): void {
     if (this.events.signal.aborted) return;

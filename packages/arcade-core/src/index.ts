@@ -5,3 +5,6 @@ export type { EngineState, EngineSettings } from './core/types.js';
 
 export { GameLoop } from './core/GameLoop.js';
 export type { FrameInfo, GameLoopHooks, GameLoopOptions, GameLoopFailureStage } from './core/GameLoop.js';
+
+export { InputManager, VirtualJoystick } from './core/InputManager.js';
+export type { InputManagerOptions, InputAction, InputEnvironment, AxisValue, MovementInput, VirtualJoystickConfig, GestureConfig, GestureEvent, GamepadBinding } from './core/InputManager.js';
