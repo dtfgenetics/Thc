@@ -16,3 +16,6 @@ export type { CapabilityEnvironment, DeviceCapabilities, RecommendedQuality } fr
 
 export { AudioManager } from './core/AudioManager.js';
 export type { AudioContextLike, AudioContextConstructor, AudioEnvironment, AudioManagerOptions, AudioStats, PlayMusicOptions, PlaySfxOptions, CrossfadeOptions, StopMusicOptions } from './core/AudioManager.js';
+
+export { AssetManager } from './core/AssetManager.js';
+export type { AssetManagerOptions, AssetError, AssetResult, AssetStats } from './core/AssetManager.js';

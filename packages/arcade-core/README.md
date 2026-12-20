@@ -111,3 +111,20 @@ observed capabilities and context state; use Remount engine to check cleanup.
 Before production migration repeat this on desktop and real mobile browsers,
 including unsupported audio and a hidden-tab transition. No production
 routes are changed and test-run output is not a real-device audio guarantee.
+
+### Shared asset loading (opt-in)
+
+Set the adapter's `assetOptions` to receive an `AssetManager` as its fifth
+`mount` argument. No automatic preload or browser resource creation occurs.
+Use `loadBytes(url)` or sequential `preload(urls)`, check each discriminated
+result, and decode explicitly (for Web Audio, after user-gesture unlock).
+Default requests are same-origin HTTP(S), with redirects rejected; extra origins
+must be explicitly configured by the host. Without a browser base URL, provide
+`baseUrl` or an allowed origin. Duplicate requests share a fetch, and returned
+bytes are independent copies. Defaults: 8 MiB per asset, 32 MiB/64 entries
+least-recently-used cache, 4 concurrent distinct requests, 15 s timeout.
+Requests beyond the concurrency cap return `busy` rather than queueing.
+Cache limits apply to retained raw bytes, not caller-owned copies or decoded
+media; adapters own those resources and must gate their own readiness.
+`clear()` cancels pending requests and evicts cached bytes; engine destruction
+disposes the instance. No production route changes.

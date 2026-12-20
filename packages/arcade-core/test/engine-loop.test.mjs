@@ -229,3 +229,14 @@ test('opt-in audio follows gameplay lifecycle and settings without affecting old
   engine.quitToMenu();assert.deepEqual(actions.slice(-2),['stopMusic','stopSfx']);
   engine.destroy();assert.equal(actions.at(-1),'dispose');assert.equal(engine.audio,null);
 });
+
+test('engine exposes asset diagnostics and disposes shared assets on destroy even if adapter teardown throws', t => {
+  const {engine} = fixture(t, step);
+  let disposed=0;
+  engine.assets={getStats:()=>({pending:1}),dispose:()=>disposed++};
+  assert.deepEqual(engine.getDiagnostics().assets,{pending:1});
+  engine.adapter.destroy=()=>{throw Error('adapter teardown')};
+  assert.throws(()=>engine.destroy(),/adapter teardown/);
+  assert.equal(disposed,1);
+  assert.equal(engine.getDiagnostics().assets,null);
+});

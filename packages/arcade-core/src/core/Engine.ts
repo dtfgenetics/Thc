@@ -1,3 +1,4 @@
+import { AssetManager } from './AssetManager.js';
 import { AudioManager } from './AudioManager.js';
 import { GameLoop, type GameLoopOptions } from './GameLoop.js';
 import { PerformanceMonitor, type EffectiveQuality } from './PerformanceMonitor.js';
@@ -21,6 +22,7 @@ export class Engine<T> implements UiBridge {
   private loop: GameLoop | null = null;
   private input: InputManager | null = null;
   private audio: AudioManager | null = null;
+  private assets: AssetManager | null = null;
   private session = 0;
   private startingGeneration: number | null = null;
   private stopSimulation(): void {
@@ -62,6 +64,7 @@ export class Engine<T> implements UiBridge {
     if (!gameLayer) throw new Error('The game surface could not be mounted.');
     this.adapterAttached = true;
     try {
+      if (adapter.assetOptions) this.assets = new AssetManager(adapter.assetOptions);
       if (adapter.audioOptions) {
         this.audio = new AudioManager({ ...adapter.audioOptions, masterVolume: this.settings.masterVolume, muted: this.settings.muted });
         this.audio.pauseAll();
@@ -71,7 +74,7 @@ export class Engine<T> implements UiBridge {
           handedness: this.settings.handedness, controlScale: this.settings.controlScale });
         this.input.attach();
       }
-      adapter.mount(gameLayer, input => this.act(input), this.input ?? undefined, this.audio ?? undefined);
+      adapter.mount(gameLayer, input => this.act(input), this.input ?? undefined, this.audio ?? undefined, this.assets ?? undefined);
     }
     catch (error) {
       try { this.releaseAdapter(); } catch { /* keep the original startup failure */ }
@@ -99,7 +102,7 @@ export class Engine<T> implements UiBridge {
   getProgression() { return { completedRuns: this.completedRuns }; }
   getDiagnostics() {
     return { game: this.adapter.id, state: this.state, hasRun: this.gameState !== null, completedRuns: this.completedRuns,
-      capabilities: this.capabilities ?? null, performance: this.performanceMonitor?.getSnapshot() ?? null, audio: this.audio?.getStats() ?? null };
+      capabilities: this.capabilities ?? null, performance: this.performanceMonitor?.getSnapshot() ?? null, audio: this.audio?.getStats() ?? null, assets: this.assets?.getStats() ?? null };
   }
   getEffectiveQuality(): EffectiveQuality {
     return this.settings.quality !== 'auto' && this.settings.quality ? this.settings.quality : this.performanceMonitor?.getEffectiveQuality() ?? 'high';
@@ -229,7 +232,14 @@ export class Engine<T> implements UiBridge {
     if (!this.adapterAttached) return;
     this.adapterAttached = false;
     try { this.adapter.destroy(); } finally {
-      try { this.input?.destroy(); } finally { this.input = null; this.audio?.dispose(); this.audio = null; }
+      try { this.input?.destroy(); } finally {
+        this.input = null;
+        try { this.audio?.dispose(); } finally {
+          this.audio = null;
+          this.assets?.dispose();
+          this.assets = null;
+        }
+      }
     }
   }
   private operation(action: () => void): SaveResult {
