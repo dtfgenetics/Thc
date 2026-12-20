@@ -152,3 +152,18 @@ raw bytes, not caller-owned arrays, JSON, blobs, images or audio buffers.
 `clear()` evicts cache entries; `cancelAll()` retires current work while
 allowing later loads; engine teardown disposes the instance.
 No production route changes.
+
+### Strain Match migration (staging only)
+
+Build the package, then serve the **repository root** over HTTP, and open
+`/packages/arcade-core/test/strain-match.html`. The pilot reads the existing
+canonical `games/strain-match/data/decks.json` via the shared AssetManager;
+no duplicated deck data or production route replacement is required.
+All four decks, matching rules, moves, elapsed simulation time, streaks,
+learning notes, restart confirmation, and engine save/pause/results work
+through a serializable adapter state. The engine's visibility policy pauses
+the game until the player resumes. Native buttons work by tap or keyboard.
+The staging save namespace is deliberately distinct from production. Local
+best-score history, the production agent bridge, and existing card artwork
+are not yet migrated. Verify on real mobile/desktop, including keyboard
+focus, save/resume, and the production agent-bridge contract, before cutover.

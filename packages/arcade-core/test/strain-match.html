@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Core | Strain Match</title>
+<style>body{margin:0;background:#081810;color:white;font:1rem system-ui}main{max-width:900px;margin:auto;padding:.5rem}#game{height:85dvh;min-height:340px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<main><h1>Strain Match — engine migration</h1><div id="game"></div><p><button id="diagnostics" type="button">Read diagnostics</button> <button id="remount" type="button">Remount engine</button></p><pre id="output" aria-live="polite"></pre></main>
+<script type="module">
+import { StrainMatch } from '../dist/demo/StrainMatch.js';
+import { Engine } from '../dist/index.js';
+const host=document.querySelector('#game'), output=document.querySelector('#output');
+const url=new URL('../../../games/strain-match/data/decks.json',location.href).href;
+let engine=new Engine(host,new StrainMatch(url));
+document.querySelector('#diagnostics').onclick=()=>{output.textContent=JSON.stringify(engine.getDiagnostics(),null,2)};
+document.querySelector('#remount').onclick=()=>{engine.destroy();engine=new Engine(host,new StrainMatch(url));output.textContent=''};
+window.addEventListener('pagehide',e=>{if(!e.persisted)engine.destroy()});
+</script></html>
