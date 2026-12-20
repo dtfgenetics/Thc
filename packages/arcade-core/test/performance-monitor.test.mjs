@@ -56,3 +56,26 @@ test('manual mode invalidates snapshot even if tier unchanged; reset preserves m
   assert.equal(m.getSnapshot().sampleCount,0);assert.equal(m.getEffectiveQuality(),'medium');
   m.setMode('auto');feed(m,5,50);assert.equal(m.getEffectiveQuality(),'low');
 });
+
+test('pause and resume exclude suspended samples and restart adaptation cooldown',()=>{
+  let now=0;
+  const m=new PerformanceMonitor({warmupFrames:1,hysteresisFrames:1,degradeCooldownMs:1000,now:()=>now});
+  feed(m,1,16);m.pause();m.pause();now=5000;feed(m,30,100);
+  assert.equal(m.getSnapshot().sampleCount,1);
+  m.resume();m.resume();feed(m,30,100);
+  assert.equal(m.getEffectiveQuality(),'high');
+  now=6000;feed(m,1,100);assert.equal(m.getEffectiveQuality(),'medium');
+});
+test('dispose is terminal and idempotent',()=>{
+  const m=new PerformanceMonitor();feed(m,10,16);m.dispose();m.dispose();
+  m.resume();m.setMode('low');feed(m,10,50);
+  assert.equal(m.getSnapshot().sampleCount,0);assert.equal(m.getMode(),'auto');
+  assert.equal(m.getEffectiveQuality(),'high');
+});
+test('rolling sample reuse preserves previously published snapshots',()=>{
+  const m=new PerformanceMonitor({windowSize:30});feed(m,30,16,1,2);
+  const old=m.getSnapshot();feed(m,30,32,2,0);
+  assert.equal(old.avgFrameMs,16);assert.equal(old.droppedSimulationMsInWindow,60);
+  const next=m.getSnapshot();assert.equal(next.avgFrameMs,32);
+  assert.equal(next.simulationStepsInWindow,60);assert.equal(next.droppedSimulationMsInWindow,0);
+});
