@@ -38,3 +38,13 @@ restores controls without bringing back detached listeners.
 - The scheduler is injectable for deterministic testing. `npm test` runs the compiled package tests, including `test/game-loop.test.mjs`. For isolated source-mode verification with Node 24, run `ARCADE_CORE_SOURCE_TEST=1 node --test test/game-loop.test.mjs`.
 
 Center Strike is a staged real-time adapter at `test/timing-pilot.html`. The canvas and native Strike button are separate, and a hit can count only once per sweep pass. No change to production visitor routes or existing games. An existing game still needs separate migration and acceptance.
+
+### Session handoff safety
+
+The engine retires the previous loop before new-game initialization, and guards
+session-dependent UI writes against synchronous adapter callbacks that restart,
+pause, or destroy it. A hidden document pauses instead of processing input or
+fixed updates, even before the visibility event arrives. A host return callback
+runs only after the current session has left gameplay; a save load reports
+failure if its replacement run cannot start. Adapters remain synchronous and
+must not create their own animation scheduler.
