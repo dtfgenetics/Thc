@@ -12,6 +12,8 @@ on:
       - scripts/test-encyclopedia-approved-alt.mjs
       - scripts/audit-wordpress-encyclopedia-visual-parity.mjs
       - scripts/test-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/lib/encyclopedia-visual-page-write.mjs
+      - scripts/test-encyclopedia-visual-page-write.mjs
       - scripts/build-encyclopedia-visual-production-queue.mjs
       - scripts/validate-encyclopedia-visual-production-queue.mjs
       - scripts/filter-encyclopedia-visual-map-for-publication.mjs
@@ -36,6 +38,8 @@ on:
       - scripts/test-encyclopedia-approved-alt.mjs
       - scripts/audit-wordpress-encyclopedia-visual-parity.mjs
       - scripts/test-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/lib/encyclopedia-visual-page-write.mjs
+      - scripts/test-encyclopedia-visual-page-write.mjs
       - scripts/build-encyclopedia-visual-production-queue.mjs
       - scripts/validate-encyclopedia-visual-production-queue.mjs
       - scripts/filter-encyclopedia-visual-map-for-publication.mjs
@@ -114,6 +118,7 @@ jobs:
           node scripts/build-encyclopedia-teaching-visuals.mjs
           node --test scripts/test-encyclopedia-approved-alt.mjs
           node scripts/test-wordpress-encyclopedia-visual-parity.mjs
+          node --test scripts/test-encyclopedia-visual-page-write.mjs
           npm run build:encyclopedia-visual-queue
           node scripts/validate-encyclopedia-visual-production-queue.mjs
 

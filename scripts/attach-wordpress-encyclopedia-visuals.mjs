@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { mutatedVisualPages, publishVisualPage } from './lib/encyclopedia-visual-page-write.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
@@ -246,16 +247,14 @@ const updated=[];
 let rollback={attempted:false,succeeded:[],failed:[]};
 try{
   for(const x of preflight){
-    const content=nextContent(x);
-    const page=await wp(`/pages/${x.page.id}`,{method:'POST',body:{content,status:x.page.status}});
-    const mutation={id:x.item.id,pageId:page.id,link:page.link,mediaId:x.media.id,mediaSlug:x.mediaSlug,mediaSourceUrl:x.media.source_url,mediaSourceType:x.mediaSourceType,assetPath:x.item.assetPath,assetSha256:x.assetHash,storedContentVerified:false};
-    updated.push(mutation);
-    await verifyStoredVisual(x);
-    mutation.storedContentVerified=true;
+    await publishVisualPage(x,nextContent(x),updated,{
+      post:(entry,content)=>wp(`/pages/${entry.page.id}`,{method:'POST',body:{content,status:entry.page.status}}),
+      readVerified:verifyStoredVisual,
+    });
   }
 }catch(error){
   rollback.attempted=true;
-  for(const done of [...updated].reverse()){
+  for(const done of mutatedVisualPages(updated).reverse()){
     const original=preflight.find(x=>x.item.id===done.id);
     try{
       await wp(`/pages/${original.page.id}`,{method:'POST',body:{content:original.raw,status:original.page.status}});
@@ -280,6 +279,8 @@ const report={
   batch:map.batch,
   mapFile,
   lessonVisualsAttached:updated.length,
+  lessonVisualPageWrites:mutatedVisualPages(updated).length,
+  lessonVisualsUnchanged:updated.filter(x=>x.writeState==='unchanged').length,
   existingWordPressMediaReused:preflight.filter(x=>x.mediaSourceType==='wordpress-media'&&!x.mediaCreated).length,
   existingCanonicalRepositoryAssetsReused:preflight.filter(x=>x.mediaSourceType==='github-canonical').length,
   newMediaUploads:preflight.filter(x=>x.mediaCreated).length,
