@@ -15,6 +15,10 @@ export interface GameAdapter<State> {
   readonly subtitle?: string;
   readonly instructions: string;
   readonly capabilities?: { audio?: boolean; handedness?: boolean };
+  /** Opt in to fixed simulation; null means no change. */
+  fixedUpdate?(state: State, dtMs: number): { state: State; event: GameAction } | null;
+  /** Optional interpolated rendering; regular render still handles lifecycle transitions. */
+  renderFrame?(state: State, settings: Readonly<EngineSettings>, alpha: number): void;
   newGame(): State;
   validate(input: unknown): State | null;
   score(state: State): number;
