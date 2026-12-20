@@ -1,5 +1,4 @@
 import { GameLoop, type GameLoopOptions } from './GameLoop.js';
-import type { GameAction } from './GameAdapter.js';
 import { UiManager } from '../ui/UiManager.js';
 import type { UiBridge } from '../ui/UiManager.js';
 import { EventBus } from './EventBus.js';
@@ -31,10 +30,7 @@ export class Engine<T> implements UiBridge {
   private gameState: T | null = null;
   private completedRuns = 0;
   private adapterAttached = false;
-  constructor(private readonly host: HTMLElement, private readonly adapter: GameAdapter<T> & {
-    /** Opt in to fixed updates. Return null for no change. */
-    fixedUpdate?(state: T, dtMs: number): { state: T; event: GameAction } | null;
-  }, private readonly options: EngineOptions = {}) {
+  constructor(private readonly host: HTMLElement, private readonly adapter: GameAdapter<T>, private readonly options: EngineOptions = {}) {
     if (!/^[a-z][a-z0-9-]{0,63}$/.test(adapter.id)) throw new Error('Invalid game identifier.');
     const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
     if (root.querySelector('[data-thc-ac]')) throw new Error('An arcade is already mounted on this host.');
@@ -179,7 +175,7 @@ export class Engine<T> implements UiBridge {
     if (!update || generation !== this.session) return;
     const loop = new GameLoop(this.options.loopOptions);
     this.loop = loop;
-    let score = this.adapter.score(state);
+
     loop.start({
       update: dt => {
         if (generation !== this.session || this.gameState === null) return;
@@ -199,12 +195,13 @@ export class Engine<T> implements UiBridge {
           this.ui.showResults(result);
         } catch (error) { if (finished === this.session) this.fail(error); }
       },
-      render: () => {
+      render: alpha => {
         if (generation !== this.session || this.gameState === null) return;
-        this.adapter.render(this.gameState, true, this.settings);
+        if (this.adapter.renderFrame) this.adapter.renderFrame(this.gameState, this.settings, alpha);
+        else this.adapter.render(this.gameState, true, this.settings);
         if (generation !== this.session) return;
         const current = this.adapter.score(this.gameState);
-        if (current !== score) this.ui.setScore(score = current);
+        if (generation === this.session) this.ui.setScore(current);
       },
       onError: error => { if (generation === this.session) this.fail(error); }
     });
