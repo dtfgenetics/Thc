@@ -89,6 +89,8 @@ const originalFiles = [
   ['/atlas/anatomy-explorer/cell-explorer.mjs', 'previous module'],
   ['/unrelated/index.html', 'unrelated content'],
 ];
+const hubArt = '/games/assets/high-land-board-hub-720.webp';
+const hubArtBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', hubArt.slice(1)));
 const atlasAsset = '/assets/education/infographics/chlorosis-pattern-check.svg';
 const atlasBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', atlasAsset.slice(1)));
 let assembled, resourceAssembled, productionAssembled;
@@ -118,7 +120,7 @@ try {
   productionAssembled = fs.readFileSync(productionOutput, 'utf8');
 } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 
-async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {}, moduleMime = 'text/javascript', staleModule = false, modulePath = '/atlas/anatomy-explorer/cell-explorer.mjs', candidateEntries = atlasEntries } = {}) {
+async function publisherHarness(bytes, { stale = false, publisherText = assembled, atlasResponse = {}, hubArtResponse = {}, moduleMime = 'text/javascript', staleModule = false, modulePath = '/atlas/anatomy-explorer/cell-explorer.mjs', candidateEntries = atlasEntries } = {}) {
   const calls = [], messages = [];
   const publicFiles = new Map(originalFiles);
   const candidateFiles = new Map(candidateEntries.map(([entry, text]) => ['/' + entry, text]));
@@ -152,6 +154,9 @@ ${anchor}`);
     console: { log: message => messages.push(String(message)), warn() {}, error() {} },
     fetch: async (url, settings) => {
       calls.push('fetch:' + new URL(url).pathname);
+      if (new URL(url).pathname === hubArt) {
+        return { status: 200, url, headers: { get: () => 'image/webp' }, body: [hubArtBytes], ...hubArtResponse };
+      }
       if (new URL(url).pathname === atlasAsset) {
         return { ok: true, status: 200, url, headers: { get: () => 'image/svg+xml; charset=UTF-8' }, body: [atlasBytes], ...atlasResponse };
       }
@@ -287,4 +292,23 @@ test('floral helper is verified before finalization and rolls back bad MIME or s
   const missing=await publisherHarness(zip([...Object.entries(source),...entries.filter(([name])=>name!==floralPath)]),baseOptions);
   await assert.rejects(missing.run,/Missing Atlas runtime source/);
   assert.deepEqual(missing.calls,[]);
+});
+
+test('production publishes only the exact hub artwork and verifies it before closing rollback', async () => {
+  const exactFile = hubArt.slice(1);
+  for (const key of ['targets','required','exact_files']) {
+    const list = productionAssembled.match(new RegExp('\\$' + key + ' = \\[([^\\]]+)\\]'))?.[1];
+    assert.ok(list?.includes("'" + exactFile + "'"), key + ' must contain the exact WebP');
+  }
+  const prefixes = productionAssembled.match(/\$prefixes = \[([^\]]+)\]/)?.[1];
+  assert.ok(prefixes && !prefixes.includes("'games/assets/'"), 'must not allow unrelated games assets');
+  const good = await publisherHarness(productionArchive, { publisherText: productionAssembled });
+  await good.run;
+  assert.ok(good.calls.indexOf('fetch:' + hubArt) > good.calls.indexOf('commit'));
+  assert.ok(good.calls.indexOf('fetch:' + hubArt) < good.calls.indexOf('finalize'));
+  for (const hubArtResponse of [{status:404}, {headers:{get:()=> 'text/html'}}, {body:[Buffer.alloc(hubArtBytes.length)]}]) {
+    const bad = await publisherHarness(productionArchive, { publisherText: productionAssembled, hubArtResponse });
+    await assert.rejects(bad.run, /Games Hub artwork/);
+    assert.ok(bad.calls.includes('rollback'));
+  }
 });

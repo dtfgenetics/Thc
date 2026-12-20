@@ -336,6 +336,7 @@ required = [
     "applied-learning/data.json",
     "applied-learning/source-revision.txt",
     "games/index.html",
+    "games/assets/high-land-board-hub-720.webp",
     "games/dtf-shell.css",
     "games/high-land/index.html",
     "games/high-iq/index.html",
