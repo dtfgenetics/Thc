@@ -18,6 +18,9 @@ const ROUTE_CONCURRENCY = Math.max(1, Number(process.env.WEB_QA_ROUTE_CONCURRENC
 const ASSET_CONCURRENCY = Math.max(1, Number(process.env.WEB_QA_ASSET_CONCURRENCY || 12));
 const REQUEST_TIMEOUT_MS = Math.max(1_000, Number(process.env.WEB_QA_REQUEST_TIMEOUT_MS || 12_000));
 
+const assetLimit = Number(process.env.WEB_QA_MAX_ASSETS_PER_ROUTE || (process.env.WEB_QA_REQUIRE_COMPLETE === '1' ? 1000 : 100));
+if (!Number.isSafeInteger(assetLimit) || assetLimit < 1) throw new Error('WEB_QA_MAX_ASSETS_PER_ROUTE must be a positive integer');
+
 function stripMarkup(html) {
   return html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
@@ -138,6 +141,7 @@ const routes = Array.isArray(manifest.routes) && manifest.routes.length
   : [process.env.WEB_QA_BASE_URL || WEB_QA_BASE_URL];
 
 const assetOwners = new Map();
+const selectedAssets = new Set();
 
 const results = await mapLimit(routes, ROUTE_CONCURRENCY, async (route) => {
   const findings = [];
@@ -164,7 +168,9 @@ const results = await mapLimit(routes, ROUTE_CONCURRENCY, async (route) => {
       findings.push('semantics: no main landmark, role=main, or h1 in server HTML');
     }
 
-    for (const asset of firstPartyAssets(response.body, response.finalUrl || route, baseOrigin)) {
+    const discovered = firstPartyAssets(response.body, response.finalUrl || route, baseOrigin);
+    for (const asset of discovered.slice(0, assetLimit)) selectedAssets.add(asset);
+    for (const asset of discovered) {
       const owners = assetOwners.get(asset) || new Set();
       owners.add(route);
       assetOwners.set(asset, owners);
@@ -180,7 +186,17 @@ const results = await mapLimit(routes, ROUTE_CONCURRENCY, async (route) => {
 });
 
 const resultByRoute = new Map(results.map((result) => [result.route, result]));
-const uniqueAssets = [...assetOwners.keys()];
+const uniqueAssets = [...selectedAssets];
+const omittedAssets = [...assetOwners.keys()].filter(asset => !selectedAssets.has(asset));
+for (const asset of omittedAssets) {
+  for (const route of assetOwners.get(asset) || []) {
+    const result = resultByRoute.get(route);
+    (result.omittedAssets ??= []).push(asset);
+  }
+}
+for (const result of results) {
+  if (result.omittedAssets?.length) result.findings.push('asset coverage: ' + result.omittedAssets.length + ' discovered asset(s) not checked within the configured budget');
+}
 const assetFailures = await mapLimit(uniqueAssets, ASSET_CONCURRENCY, async (asset) => ({
   asset,
   failure: await checkAsset(asset),
@@ -209,6 +225,10 @@ await fs.writeFile(reportPath, JSON.stringify({
   generatedAt: new Date().toISOString(),
   routeCount: routes.length,
   uniqueAssetCount: uniqueAssets.length,
+  discoveredAssetCount: assetOwners.size,
+  assetCoverageComplete: omittedAssets.length === 0,
+  assetOmittedCount: omittedAssets.length,
+  assetLimitPerRoute: assetLimit,
   findingCount,
   enforce,
   concurrency: {
