@@ -235,7 +235,14 @@ function docPage(document) {
   return shell(`${crumb(`<a href="${local.course.route}">Course 1</a>`)}<p class="lh1-k">Course 1 learner document</p><h1>${esc(document.title)}</h1><article class="lh1-content">${document.html}</article>`);
 }
 
+function renderTechnicianPathway() {
+  return shell(`<nav class="lh1-nav"><a href="/learn/">Learn</a><a href="/learn/learning-hub/">Learning Hub</a></nav><p class="lh1-k">Professional learning path</p><h1>${esc(local.program.title)}</h1><section class="lh1-content"><h2>Start the sequence</h2><p><a href="${esc(local.course.route)}"><strong>Course 1: ${esc(local.course.title)} →</strong></a></p><p><a href="/courses/#technician-courses">Browse the full Technician course sequence →</a></p><p>The course catalog lists the published Technician I and Technician II courses in order. Public course study is separate from professional credential issuance.</p></section>`);
+}
+
 if (validateOnly) {
+  const pathway = renderTechnicianPathway();
+  must(pathway.includes(`href="${esc(local.course.route)}"`), 'Technician I pathway must link to its first course.');
+  must(pathway.includes('href="/courses/#technician-courses"'), 'Technician I pathway must link to the full published course sequence.');
   console.log(JSON.stringify({ valid: true, id: local.id, course: local.course.id, modules: local.modules.length, learnerDocuments: local.learnerDocuments.length, countContract: 'canonical-release-driven' }, null, 2));
   process.exit(0);
 }
@@ -313,7 +320,7 @@ const program = await upsert({
   slug: local.program.slug,
   title: local.program.title,
   parent: hub.id,
-  content: shell(`<nav class="lh1-nav"><a href="/learn/">Learn</a><a href="/learn/learning-hub/">Learning Hub</a></nav><p class="lh1-k">Professional learning path</p><h1>${esc(local.program.title)}</h1><section class="lh1-content"><h2>Start the sequence</h2><p><a href="${local.course.route}"><strong>Course 1: ${esc(local.course.title)} →</strong></a></p><p>Additional Technician I courses are published one at a time after their complete learner packages and course assessments are finished.</p></section>`)
+  content: renderTechnicianPathway()
 });
 
 const course = await upsert({ slug: local.course.slug, title: local.course.title, parent: program.id, content: courseIndex(sources) });
