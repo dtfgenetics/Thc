@@ -87,3 +87,11 @@ test('qualification-only changes do not start unrelated WordPress writers or des
   assert.match(quarantine,/site\/wordpress\/assets\/infographics\/\*\*/);
   assert.match(quarantine,/Publish THC Infographics to WordPress Production/);
 });
+
+test('only obsolete checks for the same pull request may be canceled',()=>{
+  const assetCI=readFileSync(new URL('../.github/workflows/dtfseeds-education-assets.yml',import.meta.url),'utf8');
+  assert.match(assetCI,/group: dtfseeds-education-assets-.*github\.event\.pull_request\.number.*github\.ref/);
+  assert.match(assetCI,/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
+  assert.doesNotMatch(assetCI,/^\s*environment:\s*production/m);
+  assert.match(assetCI,/Build responsive WebP derivatives/);
+});

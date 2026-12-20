@@ -70,7 +70,8 @@ permissions:
 
 concurrency:
   group: dtfseeds-education-assets-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  # Only cancel obsolete checks on the same PR. Main and manual runs remain untouched.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   EDUCATION_SOURCE: site/wordpress/assets/infographics
