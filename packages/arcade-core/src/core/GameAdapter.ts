@@ -1,4 +1,4 @@
-import type { AssetManager, AssetManagerOptions } from './AssetManager.js';
+import type { AssetManager, AssetManagerOptions, AssetSpec, ManifestLoadResult } from './AssetManager.js';
 import type { AudioManager, AudioManagerOptions } from './AudioManager.js';
 import type { EngineSettings } from './types.js';
 import type { InputManager, InputManagerOptions } from './InputManager.js';
@@ -24,6 +24,10 @@ export interface GameAdapter<State> {
   readonly audioOptions?: AudioManagerOptions;
   /** Optional bounded per-instance asset loader; adapter controls readiness and decoding. */
   readonly assetOptions?: AssetManagerOptions;
+  /** Optional startup manifest. Required failures prevent gameplay. */
+  readonly assets?: readonly AssetSpec[];
+  /** Receives caller-owned decoded results after manifest completes, before menu. */
+  onAssetsLoaded?(result: ManifestLoadResult): void;
   /** Opt in to fixed simulation; null means no change. */
   fixedUpdate?(state: State, dtMs: number, input?: InputManager): { state: State; event: GameAction } | null;
   /** Optional interpolated rendering; regular render still handles lifecycle transitions. */

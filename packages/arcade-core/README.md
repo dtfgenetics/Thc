@@ -103,8 +103,9 @@ report observed context state, not whether a device can actually produce sound.
 
 Build and open `test/timing-pilot.html`. This staged adapter now opts into
 shared gamepad input and audio while keeping its accessible native Strike
-button. The two optional audio cues are original generated PCM data, no
-network media or third-party assets. Enable/test sound after Start, and
+button. The two optional audio cues are original bundled PCM files loaded on the
+staging route, with generated fallback cues if loading or decoding fails. No
+third-party assets. Enable/test sound after Start, and
 verify a hit/miss, mute/volume settings, pause and resume, and a gamepad
 button-0 strike. Use Read diagnostics to inspect measured render intervals,
 observed capabilities and context state; use Remount engine to check cleanup.
@@ -114,17 +115,40 @@ routes are changed and test-run output is not a real-device audio guarantee.
 
 ### Shared asset loading (opt-in)
 
-Set the adapter's `assetOptions` to receive an `AssetManager` as its fifth
-`mount` argument. No automatic preload or browser resource creation occurs.
-Use `loadBytes(url)` or sequential `preload(urls)`, check each discriminated
-result, and decode explicitly (for Web Audio, after user-gesture unlock).
-Default requests are same-origin HTTP(S), with redirects rejected; extra origins
-must be explicitly configured by the host. Without a browser base URL, provide
-`baseUrl` or an allowed origin. Duplicate requests share a fetch, and returned
-bytes are independent copies. Defaults: 8 MiB per asset, 32 MiB/64 entries
-least-recently-used cache, 4 concurrent distinct requests, 15 s timeout.
-Requests beyond the concurrency cap return `busy` rather than queueing.
-Cache limits apply to retained raw bytes, not caller-owned copies or decoded
-media; adapters own those resources and must gate their own readiness.
-`clear()` cancels pending requests and evicts cached bytes; engine destruction
-disposes the instance. No production route changes.
+Set `assetOptions` to receive the per-engine `AssetManager` as the fifth
+`mount` argument. Set the optional `assets` manifest to show startup progress
+and block the menu until required assets load. `onAssetsLoaded(result)` receives
+decoded values before the menu; keep caller-owned resources as needed. Optional
+load failure is reported but does not block play. Audio is loaded as bytes and
+must still be decoded after successful user-gesture unlock. Center Strike's
+staging page exercises this with the original two WAV files in `test/assets`.
+
+`load(spec, signal)` supports JSON, text, audio/ArrayBuffer, Blob and image.
+`loadManifest(specs, options)` has bounded workers and real per-item progress,
+including optional failures and cancelled queued work. `loadBytes` and
+sequential `preload` are also available. Default requests are same-origin
+HTTP(S), with redirects rejected; extra origins must be explicitly configured
+by the host. Cross-origin credential requests are denied. Without a browser
+base URL, provide `baseUrl` or an allowed origin for absolute URLs.
+
+Identical canonical URLs share a byte fetch regardless of requested kind;
+every caller gets an independent decoded value. The first request's timeout
+and retries govern a shared fetch. Defaults: 8 MiB per asset, 32 MiB / 64
+raw entries in an LRU cache, 4 concurrent distinct requests, 15 s timeout.
+Typed loads retry transient failures up to twice by default; raw byte calls
+default to no retries. Direct overload returns a structured `busy` error.
+Concurrent manifests share the same global request limit and may see busy
+errors; no hidden unbounded queue. A zero timeout explicitly disables the
+attempt timeout; cancelAll and disposal still settle the callers.
+
+Named `get/has/unload` access applies to non-image aliases backed by cached
+raw bytes (fresh copy/decode each time, no shared mutable object identity).
+Images decode from temporary object URLs and are not kept in a decoded cache;
+their decoded ownership belongs to the caller, as do manifest results.
+Image dimensions are checked after decoding; compressed byte limits do not
+guarantee a cap on browser decoder peak memory. Injected image decoders must
+honor the provided signal and object URL contract. Limits apply to retained
+raw bytes, not caller-owned arrays, JSON, blobs, images or audio buffers.
+`clear()` evicts cache entries; `cancelAll()` retires current work while
+allowing later loads; engine teardown disposes the instance.
+No production route changes.

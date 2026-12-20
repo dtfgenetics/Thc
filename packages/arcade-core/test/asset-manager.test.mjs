@@ -24,7 +24,7 @@ test('lazy same-origin loading, deduplication, content type and independent copi
   new Uint8Array(first.bytes)[0]=9;
   assert.deepEqual([...new Uint8Array(second.bytes)],[1,2]);
   assert.deepEqual([...new Uint8Array((await m.loadBytes('a.wav')).bytes)],[1,2]);
-  assert.deepEqual(m.getStats(),{cachedAssets:1,cachedBytes:2,pending:0,disposed:false});
+  assert.equal(m.getStats().cachedAssets,1);assert.equal(m.getStats().cachedBytes,2);assert.equal(m.getStats().pending,0);
 });
 test('rejects foreign origins, credentials, and non-http schemes without fetching',async()=>{
   let calls=0;const m=make(async()=>{calls++;return response()});
@@ -87,7 +87,7 @@ test('timeout settles even if injected fetch ignores abort and stale completion 
 test('clear cancels in-flight load and leaves subsequent retry independent',async()=>{
   const gate=defer();let calls=0;
   const m=make(async()=>++calls===1?gate.promise:response([7]));
-  const first=m.loadBytes('a');await tick();m.clear();
+  const first=m.loadBytes('a');await tick();m.cancelAll();m.clear();
   const next=m.loadBytes('a');
   assert.deepEqual(await first,{ok:false,error:'cancelled'});
   assert.deepEqual([...new Uint8Array((await next).bytes)],[7]);
@@ -102,12 +102,12 @@ test('preload keeps order and reports failed assets without fabricating success'
 });
 test('clear cancels remainder of in-progress preload, dispose is terminal',async()=>{
   const gate=defer();let calls=0;const m=make(async()=>{calls++;return gate.promise});
-  const batch=m.preload(['a','b','c']);await tick();m.clear();
+  const batch=m.preload(['a','b','c']);await tick();m.cancelAll();m.clear();
   assert.deepEqual((await batch).map(x=>x.error),['cancelled','cancelled','cancelled']);assert.equal(calls,1);
   const active=m.loadBytes('a');await tick();m.dispose();m.dispose();
   assert.deepEqual(await active,{ok:false,error:'disposed'});
   assert.deepEqual(await m.loadBytes('b'),{ok:false,error:'disposed'});
-  gate.resolve(response());await tick();assert.deepEqual(m.getStats(),{cachedAssets:0,cachedBytes:0,pending:0,disposed:true});
+  gate.resolve(response());await tick();assert.equal(m.getStats().cachedAssets,0);assert.equal(m.getStats().pending,0);assert.equal(m.getStats().disposed,true);
 });
 test('timeout cancels a stalled response stream',async()=>{
   let cancelled=0;
@@ -123,4 +123,82 @@ test('per-instance caches and cancellation are isolated',async()=>{
   assert.equal(calls,2);a.dispose();
   assert.equal((await b.loadBytes('a')).ok,true);
   assert.equal(calls,2);assert.equal(b.getStats().cachedAssets,1);
+});
+
+test('typed loaders decode independently from shared raw bytes and support named cache access', async()=>{
+  let calls=0;
+  const m=make(async()=>{calls++;return new Response('{"value":42}',{headers:{'content-type':'application/json'}})});
+  const [json,text,bytes,blob]=await Promise.all(['json','text','audio','blob'].map(kind=>m.load({key:kind,kind,url:'a'})));
+  assert.equal(calls,1);assert.deepEqual(json,{value:42});assert.equal(text,'{"value":42}');
+  assert.ok(bytes instanceof ArrayBuffer);assert.ok(blob instanceof Blob);
+  json.value=7;new Uint8Array(bytes)[0]=0;
+  assert.deepEqual(m.get('json'),{value:42});assert.equal(new TextDecoder().decode(m.get('audio')),text);
+  assert.equal(m.has('blob'),true);assert.equal(m.unload('blob'),true);assert.equal(m.has('blob'),false);
+  assert.equal(m.getStats().totalSucceeded,4);
+});
+test('same key with changed URL uses latest invocation, older completion cannot overwrite',async()=>{
+  const gate=defer();const m=make(async url=>url.endsWith('/old')?gate.promise:new Response('new'));
+  const old=m.load({key:'k',kind:'text',url:'old'});await tick();
+  assert.equal(await m.load({key:'k',kind:'text',url:'new'}),'new');
+  gate.resolve(new Response('old'));assert.equal(await old,'old');assert.equal(m.get('k'),'new');
+});
+test('typed cancellation is independent, pre-aborted load never requests, and lone abort retires download',async()=>{
+  const gate=defer();let calls=0;let signal;
+  const m=make(async(_url,init)=>{calls++;signal=init.signal;return gate.promise});
+  const aborted=new AbortController();aborted.abort();
+  await assert.rejects(m.load({key:'pre',kind:'text',url:'a'},aborted.signal),e=>e.code==='abort');
+  assert.equal(calls,0);
+  const one=new AbortController(),two=new AbortController();
+  const a=m.load({key:'one',kind:'text',url:'a'},one.signal);
+  const b=m.load({key:'two',kind:'text',url:'a'},two.signal);
+  await tick();one.abort();await assert.rejects(a,e=>e.code==='abort');
+  assert.equal(signal.aborted,false);assert.equal(calls,1);
+  two.abort();await assert.rejects(b,e=>e.code==='abort');assert.equal(signal.aborted,true);
+  assert.equal(m.getStats().totalCancelled,3);gate.resolve(new Response('late'));await tick();
+  assert.equal(m.getStats().cachedAssets,0);
+});
+test('typed retry only transient and bounded; invalid JSON is terminal',async()=>{
+  let calls=0;const m=make(async()=>{calls++;return calls===1?new Response(null,{status:503}):new Response('{"ok":true}')},{retryBackoffMs:0});
+  assert.deepEqual(await m.load({key:'a',kind:'json',url:'a'}),{ok:true});assert.equal(calls,2);
+  let fatal=0;const n=make(async()=>{fatal++;return new Response(null,{status:404})},{retryBackoffMs:0});
+  await assert.rejects(n.load({key:'a',kind:'json',url:'a'}),e=>e.code==='http'&&!e.retriable);assert.equal(fatal,1);
+  const bad=make(async()=>new Response('not JSON'));
+  await assert.rejects(bad.load({key:'a',kind:'json',url:'a'}),e=>e.code==='decode');
+  assert.equal(bad.has('a'),false);
+});
+test('global cancellation during retry delay cannot resurrect request',async()=>{
+  let calls=0;const m=make(async()=>{calls++;return new Response(null,{status:503})},{retryBackoffMs:500});
+  const a=m.load({key:'a',kind:'text',url:'a'});await tick();m.cancelAll();
+  await assert.rejects(a,e=>e.code==='abort');assert.equal(calls,1);assert.equal(m.getStats().pending,0);
+});
+test('manifest progress accounts for every outcome; required failure drains queue, optional failure does not',async()=>{
+  const m=make(async url=>url.endsWith('/bad')?new Response(null,{status:404}):new Response('ok'),{concurrency:1});
+  const specs=[{key:'a',kind:'text',url:'a'},{key:'b',kind:'text',url:'bad',optional:true},{key:'c',kind:'text',url:'bad'},{key:'d',kind:'text',url:'d'}];
+  const events=[];const result=await m.loadManifest(specs,{onProgress:p=>{events.push(p);assert.equal(p.loaded+p.failed+p.cancelled+p.inFlight+p.queued,p.total);}});
+  assert.equal(result.loaded.size,1);assert.equal(result.failed.length,3);assert.equal(result.cancelled,true);
+  assert.deepEqual([events.at(-1).loaded,events.at(-1).failed,events.at(-1).cancelled],[1,2,1]);
+  const continued=await m.loadManifest(specs,{continueOnError:true,onProgress:()=>{throw Error('observer')}});
+  assert.equal(continued.loaded.size,2);assert.equal(continued.failed.length,2);assert.equal(continued.cancelled,false);
+});
+test('manifest workers respect concurrency, duplicate keys fail instead of overwrite',async()=>{
+  let active=0,max=0;const m=make(async()=>{active++;max=Math.max(max,active);await tick();active--;return new Response('x')},{concurrency:2});
+  const specs=Array.from({length:6},(_,i)=>({key:'k'+i,kind:'text',url:'a'+i}));
+  const result=await m.loadManifest(specs);assert.equal(result.loaded.size,6);assert.equal(max,2);
+  const duplicate=await m.loadManifest([specs[0],specs[0]],{continueOnError:true});assert.equal(duplicate.loaded.size,1);assert.equal(duplicate.failed[0].code,'invalid-key');
+});
+test('image decode receives bounded object URL, is disposed by caller, and rejects excessive dimensions',async()=>{
+  let imageUrl;const m=make(async()=>response(),{environment:{loadImage:async url=>{imageUrl=url;return {width:64,height:64}}}});
+  const image=await m.load({key:'image',kind:'image',url:'a'});
+  assert.equal(image.width,64);assert.match(imageUrl,/^blob:/);
+  await assert.rejects(fetch(imageUrl));assert.equal(m.has('image'),false);
+  const n=make(async()=>response(),{maxImagePixels:100,environment:{loadImage:async()=>({width:20,height:20})}});
+  await assert.rejects(n.load({key:'img',kind:'image',url:'a'}),e=>e.code==='too-large');
+});
+test('clear only evicts; cancellation or dispose also aborts active manifest',async()=>{
+  const gate=defer();const m=make(async()=>gate.promise);
+  const load=m.load({key:'a',kind:'text',url:'a'});await tick();m.clear();
+  gate.resolve(new Response('yes'));assert.equal(await load,'yes');assert.equal(m.get('a'),'yes');
+  const events=[];const n=make(async()=>new Promise(()=>{}),{concurrency:1});
+  const batch=n.loadManifest([{key:'x',kind:'text',url:'x'},{key:'y',kind:'text',url:'y'}],{onProgress:p=>events.push(p)});
+  await tick();n.dispose();const result=await batch;assert.equal(result.cancelled,true);assert.equal(events.at(-1).cancelled,2);
 });

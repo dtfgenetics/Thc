@@ -1,3 +1,4 @@
+import type { AssetSpec, ManifestLoadResult } from '../core/AssetManager.js';
 import type { AudioManager } from '../core/AudioManager.js';
 import type { InputManager } from '../core/InputManager.js';
 import { CanvasSurface } from '../core/CanvasSurface.js';
@@ -43,6 +44,25 @@ export class CenterStrike implements GameAdapter<StrikeState> {
   readonly instructions = 'Strike when the marker is in the center zone. Land five hits on separate passes. A miss clears your streak. Use the Strike button, Enter or Space when it has focus, or gamepad button 0.';
   readonly inputOptions = { bindings: {}, gamepadBindings: { strike: [{button: 0}] }, gesturesConfig: { enabled: false } };
   readonly audioOptions = { maxSfxInstances: 2 };
+  readonly assets?: readonly AssetSpec[];
+  private cueBytes = new Map<string, ArrayBuffer>();
+  /** Staging may supply a same-origin directory for original bundled cues. */
+  constructor(cueBase?: string) {
+    if (cueBase) this.assets = ['hit','miss'].map(key => ({key,kind:'audio',url:new URL(key+'.wav',cueBase).href,optional:true,retries:0,timeoutMs:3000}));
+  }
+  onAssetsLoaded(result: ManifestLoadResult): void {
+    this.cueBytes.clear();
+    for (const key of ['hit','miss']) {
+      const bytes = result.loaded.get(key);
+      if (bytes instanceof ArrayBuffer) this.cueBytes.set(key,bytes);
+    }
+  }
+  private async decodeCue(audio: AudioManager, key: string, hz: number): Promise<boolean> {
+    if (audio.hasBuffer(key)) return true;
+    const bundled = this.cueBytes.get(key);
+    if (bundled && await audio.decodeAudioData(key,bundled)) return true;
+    return Boolean(await audio.decodeAudioData(key,strikeCue(hz)));
+  }
   private audio: AudioManager | null = null;
   private audioButton: HTMLButtonElement | null = null;
   private audioStatus: HTMLElement | null = null;
@@ -122,8 +142,8 @@ export class CenterStrike implements GameAdapter<StrikeState> {
     try {
       const unlocked = await audio.unlock();
       if (this.audio !== audio) return;
-      const hit = unlocked && (audio.hasBuffer('hit') || !!await audio.decodeAudioData('hit', strikeCue(660)));
-      const miss = hit && (audio.hasBuffer('miss') || !!await audio.decodeAudioData('miss', strikeCue(220)));
+      const hit = unlocked && await this.decodeCue(audio,'hit',660);
+      const miss = hit && await this.decodeCue(audio,'miss',220);
       if (this.audio !== audio) return;
       if (this.audioStatus) this.audioStatus.textContent = miss ? 'Sound prepared. Mute and volume are in settings.' : 'Sound unavailable. You can continue playing.';
       if (miss && this.active && activation === this.activation) audio.playSfx('hit', {volume: .5});
@@ -181,7 +201,7 @@ export class CenterStrike implements GameAdapter<StrikeState> {
     this.events?.abort(); this.surface?.dispose(); this.board?.remove();
     this.events = null; this.surface = null; this.ctx = null; this.board = null;
     this.button = null; this.readiness = null; this.audioButton = null; this.audioStatus = null;
-    this.audio = null; this.active = false; this.activation++; this.preparing = false;
+    this.cueBytes.clear(); this.audio = null; this.active = false; this.activation++; this.preparing = false;
   }
 }
 
