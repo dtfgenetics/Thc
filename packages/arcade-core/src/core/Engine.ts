@@ -172,6 +172,7 @@ export class Engine<T> implements UiBridge {
     this.stopSimulation();
     const generation = this.session;
     this.state = 'paused';
+    this.performanceMonitor?.pause();
     try {
       this.adapter.render(this.gameState, false, this.renderSettings());
       if (this.isCurrent(generation)) this.ui.showPause();
@@ -254,6 +255,7 @@ export class Engine<T> implements UiBridge {
   destroy(): void {
     if (this.state === 'destroyed') return;
     this.state = 'destroyed';
+    this.performanceMonitor?.dispose();
     this.stopSimulation();
     this.events.abort();
     try { this.releaseAdapter(); } finally { this.gameState = null; this.ui.destroy(); this.bus.clear(); }
@@ -285,18 +287,20 @@ export class Engine<T> implements UiBridge {
     this.stopSimulation();
     const generation = this.session;
     if (this.state !== 'paused' || this.gameState !== state) this.clearRunAudio();
-    this.performanceMonitor?.reset();
+    if (this.state !== 'paused' || this.gameState !== state) this.performanceMonitor?.reset();
     this.gameState = state;
     this.startingGeneration = generation;
     try {
       if (document.hidden) {
         this.state = 'paused';
+        this.performanceMonitor?.pause();
         this.adapter.render(state, false, this.renderSettings());
         if (!this.isCurrent(generation)) return false;
         this.ui.showPause();
         return this.isCurrent(generation);
       }
       this.state = 'playing';
+      this.performanceMonitor?.resume();
       this.audio?.resumeAll();
       this.adapter.render(state, true, this.renderSettings());
       if (!this.isCurrent(generation)) return false;
