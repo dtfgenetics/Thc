@@ -334,6 +334,7 @@ export class AssetManager {
         const spec=queue[cursor++]; inFlight++; emit(spec.key,'loading');
         let status: AssetStatus='loaded', reason: string | undefined;
         try {
+          if (stopped || options.signal?.aborted || generation !== this.generation || this.disposed) throw this.error(spec,'abort');
           if (keys.has(spec.key)) throw this.error(spec,'invalid-key','Duplicate manifest key');
           keys.add(spec.key);
           const value=await this.load(spec,options.signal);

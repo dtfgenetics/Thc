@@ -202,3 +202,10 @@ test('clear only evicts; cancellation or dispose also aborts active manifest',as
   const batch=n.loadManifest([{key:'x',kind:'text',url:'x'},{key:'y',kind:'text',url:'y'}],{onProgress:p=>events.push(p)});
   await tick();n.dispose();const result=await batch;assert.equal(result.cancelled,true);assert.equal(events.at(-1).cancelled,2);
 });
+test('manifest progress observer can cancel before a fetch starts',async()=>{
+  let calls=0;
+  const m=make(async()=>{calls++;return new Response('unexpected')},{concurrency:1});
+  const specs=[{key:'a',kind:'text',url:'a'},{key:'b',kind:'text',url:'b'}];
+  const r=await m.loadManifest(specs,{onProgress:p=>{if(p.status==='loading')m.cancelAll()}});
+  assert.equal(calls,0);assert.equal(r.cancelled,true);assert.equal(r.failed.length,2);
+});
