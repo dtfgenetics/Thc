@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Arcade Core browser lifecycle regression</title>
+<div id="first" style="height:460px"></div>
+<div id="second" style="height:460px"></div>
+<output id="result">Running</output>
+<script type="module">
+import { Engine } from '../dist/index.js';
+import { PatternMatch } from '../dist/demo/PatternMatch.js';
+
+const first = document.querySelector('#first');
+const second = document.querySelector('#second');
+const result = document.querySelector('#result');
+const check = (condition, message) => { if (!condition) throw new Error(message); };
+const saved = new Map();
+const options = { storage: () => ({
+  getItem: key => saved.get(key) ?? null,
+  setItem: (key, value) => saved.set(key, value),
+  removeItem: key => saved.delete(key)
+}) };
+const choose = host => [...host.shadowRoot.querySelectorAll('.thc-pilot button')]
+  .find(button => button.textContent === 'Rain');
+const status = host => host.shadowRoot.querySelector('.thc-pilot p').textContent;
+
+try {
+  class BrokenGame extends PatternMatch {
+    destroyed = 0;
+    mount(layer, action) { super.mount(layer, action); throw new Error('Fixture mount failure'); }
+    destroy() { this.destroyed++; super.destroy(); }
+  }
+  const broken = new BrokenGame();
+  const failed = new Engine(first, broken, options);
+  check(failed.getState() === 'error', 'A failed mount must show an error.');
+  check(!first.shadowRoot.querySelector('.thc-pilot'), 'Failed mount must release partial game surface.');
+  check(first.shadowRoot.querySelector('[data-action=error-menu]').hidden, 'Fatal mount must not offer a dead menu control.');
+  failed.startNew();
+  failed.restart();
+  failed.quitToMenu();
+  check(failed.getState() === 'error', 'Failed mount must not enter an unmounted game.');
+  failed.destroy();
+  failed.destroy();
+  check(broken.destroyed === 1, 'Partial adapter must be cleaned up once.');
+
+  const reusable = new PatternMatch();
+  const former = new Engine(first, reusable, options);
+  const other = new Engine(second, new PatternMatch(), options);
+  former.startNew();
+  other.startNew();
+  choose(first).click();
+  check(status(first).includes('1 of six'), 'First board must receive its own input.');
+  check(status(second).includes('0 of six'), 'Second board must not receive first board input.');
+  former.quitToMenu();
+  check(choose(first).disabled, 'Leaving a run must deactivate its game surface.');
+  const staleButton = choose(first);
+  former.destroy();
+  check(!first.shadowRoot.querySelector('[data-thc-ac]'), 'Destroy must release the host.');
+  check(other.getState() === 'playing', 'Closing one engine must not pause a second engine.');
+  const reopened = new Engine(first, reusable, options);
+  reopened.startNew();
+  staleButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  check(status(first).includes('0 of six'), 'Detached controls must not affect the reopened engine.');
+  choose(first).click();
+  check(status(first).includes('1 of six'), 'Reopened adapter must accept input.');
+  const visibility = Object.getOwnPropertyDescriptor(document, 'hidden');
+  Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+  try {
+    document.dispatchEvent(new Event('visibilitychange'));
+    check(reopened.getState() === 'paused', 'Hiding the page must pause the reopened game.');
+    check(other.getState() === 'paused', 'Hiding the page must pause the other active game.');
+    check(former.getState() === 'destroyed', 'Events must not reactivate a closed engine.');
+  } finally {
+    if (visibility) Object.defineProperty(document, 'hidden', visibility);
+    else delete document.hidden;
+  }
+  reopened.destroy();
+  other.destroy();
+  result.textContent = 'PASS';
+} catch (error) {
+  result.textContent = 'FAIL: ' + error.message;
+  throw error;
+}
+</script>
