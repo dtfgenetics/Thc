@@ -19,7 +19,7 @@ Open `http://127.0.0.1:8080/`. Pattern Match is a complete six-move starter game
 - Existing games, production routes, checkout, and data are unchanged.
 - Saves are versioned and scoped by game identifier and fixed slot. An import must pass size, identity, timestamp, and adapter checks before committing. An unavailable store fails honestly without stopping play or replacing an existing save. The UI asks before replacing Slot 3 with an import.
 - Pause gates input and is triggered when the page is hidden. Dialogs trap Tab, hide underlying controls from interaction, and restore focus inside the Shadow DOM. CSS honors reduced-motion settings; controls only appear when the adapter supports them.
-- This patch does not add a 3D renderer, audio engine, multiplayer services, standardized game timing, or automated production deployment. The next integration should be one existing licensed game on a separate staging route, with its own runtime, mobile input, save recovery, and release checks.
+- This package does not add a 3D renderer, multiplayer services, or automated production deployment. The next integration should be one existing licensed game on a separate staging route, with its own runtime, mobile input, save recovery, and release checks.
 
 To replay the lifecycle regression in a browser after building, open
 `http://127.0.0.1:8080/test/lifecycle.html`. The page reports PASS only if a
@@ -97,3 +97,17 @@ input bytes and rejects superseded completions; callers unregister unused
 buffers. Effects are capped at 8 by default (1–64); crossfades retain at most
 one outgoing music voice. No extra frame loop or timers are used. Diagnostics
 report observed context state, not whether a device can actually produce sound.
+
+
+### Combined staging acceptance: Center Strike
+
+Build and open `test/timing-pilot.html`. This staged adapter now opts into
+shared gamepad input and audio while keeping its accessible native Strike
+button. The two optional audio cues are original generated PCM data, no
+network media or third-party assets. Enable/test sound after Start, and
+verify a hit/miss, mute/volume settings, pause and resume, and a gamepad
+button-0 strike. Use Read diagnostics to inspect measured render intervals,
+observed capabilities and context state; use Remount engine to check cleanup.
+Before production migration repeat this on desktop and real mobile browsers,
+including unsupported audio and a hidden-tab transition. No production
+routes are changed and test-run output is not a real-device audio guarantee.
