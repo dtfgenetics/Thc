@@ -94,7 +94,7 @@ try {
 
   // Exercise the exact canonical Tools candidate in the same isolated Chromium runner.
   // No production traffic: browser requests are intercepted, destinations are only local stubs.
-  const toolsSha='1878e524c99a96b18798f65d7f24ed87308c3742';
+  const toolsSha='6c009d2f48416435e95e496528ce1081ff44d120';
   execFileSync('git',['fetch','--no-tags','--depth=1','https://github.com/dtfgenetics/Tools.git',toolsSha],{stdio:['ignore','inherit','inherit']});
   assert.equal(execFileSync('git',['rev-parse',toolsSha+'^{commit}'],{encoding:'utf8'}).trim(),toolsSha);
   const toolsHtml=readCandidate(toolsSha,'site/public-route-patch/tools/index.html');
@@ -138,6 +138,13 @@ try {
         assert.equal(await best.isVisible(),false);
         await overflow();
       }
+      // The merged canonical revision also supports visitor-goal phrases.
+      await category.selectOption('');
+      for(const [query,href] of [['how much light','/ppfd-chart/'],['check my water ph','/ph-meter/'],['why are my leaves yellow','/thc-grow-doc/']]){
+        await search.fill(query);
+        assert.equal(await best.getAttribute('href'),href,'Goal search '+query);
+      }
+      await page.locator('#toolSearchReset').click();
       await category.selectOption('environment');
       await search.fill('PPFD');
       assert.ok(await best.isVisible());
