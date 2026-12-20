@@ -38,3 +38,43 @@ restores controls without bringing back detached listeners.
 - The scheduler is injectable for deterministic testing. `npm test` runs the compiled package tests, including `test/game-loop.test.mjs`. For isolated source-mode verification with Node 24, run `ARCADE_CORE_SOURCE_TEST=1 node --test test/game-loop.test.mjs`.
 
 Center Strike is a staged real-time adapter at `test/timing-pilot.html`. The canvas and native Strike button are separate, and a hit can count only once per sweep pass. No change to production visitor routes or existing games. An existing game still needs separate migration and acceptance.
+
+### Session handoff safety
+
+The engine retires the previous loop before new-game initialization, and guards
+session-dependent UI writes against synchronous adapter callbacks that restart,
+pause, or destroy it. A hidden document pauses instead of processing input or
+fixed updates, even before the visibility event arrives. A host return callback
+runs only after the current session has left gameplay; a save load reports
+failure if its replacement run cannot start. Adapters remain synchronous and
+must not create their own animation scheduler.
+
+### Optional shared input (Batch 3A)
+
+A real-time adapter opts in by declaring `inputOptions` (including an empty
+object). The Engine provides the same InputManager as the optional third
+argument to `mount` and `fixedUpdate`. Existing event-driven adapters are
+unchanged. Use `getMovement()` for normalized movement and `wasPressed()`
+for one-shot actions. The Engine polls gamepads before each fixed substep and
+clears edges after that substep, not after drawing. A render-only tick cannot
+lose a press; several catch-up updates cannot replay it. No independent RAF.
+Input requires focused ownership, including within shadow roots. Native
+interactive elements and modifier shortcuts keep browser behavior.
+Joysticks are opt-in, disabled outside playing sessions, and follow handedness
+and control-scale settings. DOM input tests use synthetic events; real
+touch, controller and Shadow DOM browser acceptance remains required.
+
+### Measured performance and capabilities
+
+Fixed-step engines cache an initial capability probe and pass a concrete effective
+quality tier to adapters while leaving the user setting (`auto` or manual) intact.
+`engine.getEffectiveQuality()` returns that tier, and `getDiagnostics()` includes
+the frozen capability observations and rolling performance snapshot. Event-driven
+adapters do not start a simulation or collect synthetic performance data.
+
+The monitor uses the actual unclamped rendered-frame interval, summed simulation
+steps and dropped time from the loop. The first frame after start/resume establishes
+the baseline; paused time is excluded. Statistics are provisional until warmup
+completes. Automatic adaptation requires sustained degradation/recovery and
+cooldowns; manual tiers override it. Capability recommendations are startup
+heuristics, not benchmarks or guarantees of GPU usability.

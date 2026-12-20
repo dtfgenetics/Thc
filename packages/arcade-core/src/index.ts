@@ -5,3 +5,11 @@ export type { EngineState, EngineSettings } from './core/types.js';
 
 export { GameLoop } from './core/GameLoop.js';
 export type { FrameInfo, GameLoopHooks, GameLoopOptions, GameLoopFailureStage } from './core/GameLoop.js';
+
+export { InputManager, VirtualJoystick } from './core/InputManager.js';
+export type { InputManagerOptions, InputAction, InputEnvironment, AxisValue, MovementInput, VirtualJoystickConfig, GestureConfig, GestureEvent, GamepadBinding } from './core/InputManager.js';
+
+export { PerformanceMonitor } from './core/PerformanceMonitor.js';
+export type { PerformanceMonitorOptions, PerformanceSnapshot, FrameReport, QualityMode, EffectiveQuality } from './core/PerformanceMonitor.js';
+export { detectCapabilities } from './core/CapabilityDetector.js';
+export type { CapabilityEnvironment, DeviceCapabilities, RecommendedQuality } from './core/CapabilityDetector.js';

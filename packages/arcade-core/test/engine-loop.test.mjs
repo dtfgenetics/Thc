@@ -12,8 +12,8 @@ function fixture(t, update) {
   const noop=()=>{};
   const engine=Object.assign(Object.create(Engine.prototype),{
     adapterAttached:true,session:0,loop:null,state:'menu',gameState:null,completedRuns:0,
-    events:new AbortController(),settings:{},bus:{clear:noop},
-    ui:{showResults:noop,hidePanels:noop,showHud:noop,setScore:noop,showPause:noop,showMenu:noop,destroy:noop,showError:noop},
+    events:new AbortController(),settings:{},bus:{clear:noop,emit:noop},
+    ui:{getGameLayer:()=>null,showResults:noop,hidePanels:noop,showHud:noop,setScore:noop,showPause:noop,showMenu:noop,destroy:noop,showError:noop},
     adapter:{newGame:()=>0,render:noop,score:n=>n,destroy:noop,fixedUpdate:update},
     options:{loopOptions:{fixedTimestepMs:10,raf:cb=>{pending.set(++id,cb);return id},cancelRaf:key=>pending.delete(key)}}
   });
@@ -47,4 +47,167 @@ test('simulation failure cancels scheduling',t=>{
   const {engine,pending,tick}=fixture(t,()=>{throw Error('fixture')});
   engine.startNew();tick(0);tick(20);
   assert.equal(engine.getState(),'error');assert.equal(pending.size,0);
+});
+
+test('return to arcade stops simulation before calling the host and cannot return after destroy', t => {
+  const {engine, pending} = fixture(t, step);
+  let returns = 0;
+  engine.options.onReturn = () => {
+    returns++;
+    assert.equal(pending.size, 0);
+    assert.equal(engine.getState(), 'menu');
+  };
+  engine.startNew();
+  engine.returnToArcade();
+  assert.equal(returns, 1);
+  engine.destroy();
+  engine.returnToArcade();
+  assert.equal(returns, 1);
+});
+
+test('destroy during newGame cannot resurrect the engine', t => {
+  const {engine, pending} = fixture(t, step);
+  engine.adapter.newGame = () => { engine.destroy(); return 42; };
+  engine.startNew();
+  assert.equal(engine.getState(), 'destroyed');
+  assert.equal(engine.gameState, null);
+  assert.equal(pending.size, 0);
+});
+
+test('a stale pause callback cannot replace the new session panel', t => {
+  const {engine, pending} = fixture(t, step);
+  let pausePanels = 0;
+  engine.ui.showPause = () => pausePanels++;
+  engine.adapter.render = (_state, active) => { if (!active) engine.restart(); };
+  engine.startNew();
+  engine.pause();
+  assert.equal(engine.getState(), 'playing');
+  assert.equal(pausePanels, 0);
+  assert.equal(pending.size, 1);
+});
+
+test('score callback that destroys the engine cannot write to its retired HUD', t => {
+  const {engine, pending} = fixture(t, step);
+  let hudWrites = 0;
+  engine.ui.setScore = () => hudWrites++;
+  engine.adapter.score = () => { engine.destroy(); return 0; };
+  engine.startNew();
+  assert.equal(engine.getState(), 'destroyed');
+  assert.equal(hudWrites, 0);
+  assert.equal(pending.size, 0);
+});
+
+test('a superseded action render cannot write an old score or fail the new session', t => {
+  const {engine, pending} = fixture(t, step);
+  const scores = [];
+  engine.ui.setScore = score => scores.push(score);
+  engine.adapter.act = () => ({state: 42, event: {score: 42}});
+  engine.adapter.render = state => {
+    if (state === 42) { engine.restart(); throw new Error('stale render error'); }
+  };
+  engine.startNew();
+  engine.act('input');
+  assert.equal(engine.getState(), 'playing');
+  assert.deepEqual(scores, [0, 0]);
+  assert.equal(pending.size, 1);
+});
+
+test('hidden document blocks input and fixed updates before visibility event delivery', t => {
+  const {engine, pending, tick} = fixture(t, step);
+  let actions = 0;
+  engine.adapter.act = () => { actions++; return null; };
+  engine.startNew();
+  document.hidden = true;
+  engine.act('input');
+  assert.equal(actions, 0);
+  assert.equal(engine.getState(), 'paused');
+  assert.equal(pending.size, 0);
+  document.hidden = false;
+  engine.resume();
+  tick(0);
+  document.hidden = true;
+  tick(20);
+  assert.equal(engine.gameState, 0);
+  assert.equal(engine.getState(), 'paused');
+  assert.equal(pending.size, 0);
+});
+
+test('load reports failure when initial loop scheduling fails', async t => {
+  const {engine, pending} = fixture(t, step);
+  engine.store = {read: () => ({data: 5})};
+  engine.options.loopOptions.raf = () => { throw new Error('scheduler unavailable'); };
+  const result = await engine.loadFromSlot('1');
+  assert.equal(result.ok, false);
+  assert.equal(engine.getState(), 'error');
+  assert.equal(pending.size, 0);
+});
+
+test('load validation that closes the engine cannot resurrect it', async t => {
+  const {engine, pending} = fixture(t, step);
+  engine.store = {read: () => { engine.destroy(); return {data: 5}; }};
+  const result = await engine.loadFromSlot('1');
+  assert.equal(result.ok, false);
+  assert.equal(engine.getState(), 'destroyed');
+  assert.equal(pending.size, 0);
+});
+
+test('synchronous adapter input during initial render is ignored', t => {
+  const {engine, pending} = fixture(t, step);
+  let actions = 0;
+  engine.adapter.act = () => { actions++; return null; };
+  engine.adapter.render = (_state, active) => { if (active) engine.act('input'); };
+  engine.startNew();
+  assert.equal(actions, 0);
+  assert.equal(pending.size, 1);
+  engine.act('input');
+  assert.equal(actions, 1);
+});
+
+test('shared input edges survive zero-step renders and are consumed exactly once in catch-up updates', t => {
+  const {engine,pending,tick}=fixture(t,step);
+  let edge=true;
+  const seen=[];
+  const input={setEnabled(on){if(!on)edge=false},pollGamepads(){},endFrame(){edge=false},destroy(){}};
+  engine.input=input;
+  engine.adapter.fixedUpdate=(n,dt,actual)=>{
+    assert.equal(actual,input);
+    seen.push(edge);
+    return {state:n+1,event:{score:n+1}};
+  };
+  engine.startNew();
+  edge=true;
+  tick(0);tick(5);
+  assert.equal(edge,true,"render-only scheduler ticks must not consume a press");
+  tick(35);
+  assert.deepEqual(seen,[true,false,false]);
+  engine.pause();
+  assert.equal(pending.size,0);
+  assert.equal(edge,false);
+});
+
+test('opt-in shared input is disabled on a terminal result and destroyed with its engine',t=>{
+  const {engine,tick,pending}=fixture(t,()=>({state:1,event:{score:1,result:{outcome:'win'}}}));
+  let enabled=false,destroys=0;
+  engine.input={setEnabled(on){enabled=on},pollGamepads(){},endFrame(){},destroy(){destroys++}};
+  engine.adapter.focus=()=>{};
+  engine.startNew();assert.equal(enabled,true);
+  tick(0);tick(10);assert.equal(enabled,false);assert.equal(pending.size,0);
+  engine.destroy();engine.destroy();assert.equal(destroys,1);
+});
+
+test('performance integration records unclamped rendered intervals and resets on resume',async t=>{
+  const {PerformanceMonitor}=await import('../dist/core/PerformanceMonitor.js');
+  const {engine,tick}=fixture(t,step);
+  engine.settings.quality='auto';
+  engine.options.loopOptions.maxDeltaMs=20;
+  engine.options.loopOptions.targetFps=30;
+  engine.performanceMonitor=new PerformanceMonitor({targetFps:30,warmupFrames:1,hysteresisFrames:1,degradeCooldownMs:0});
+  const rendered=[];engine.adapter.renderFrame=(_s,settings)=>rendered.push(settings.quality);
+  engine.startNew();tick(0);tick(100);
+  const p=engine.getDiagnostics().performance;
+  assert.equal(p.fps,10);assert.equal(p.simulationStepsInWindow,2);assert.equal(p.droppedSimulationMsTotal,80);
+  assert.equal(p.effectiveQuality,'medium');assert.equal(engine.getSettings().quality,'auto');
+  tick(134);assert.equal(rendered.at(-1),'medium');
+  engine.updateSettings({quality:'high'});assert.equal(engine.getEffectiveQuality(),'high');
+  engine.pause();engine.resume();tick(9000);assert.equal(engine.getDiagnostics().performance.sampleCount,0);
 });
