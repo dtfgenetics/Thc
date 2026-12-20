@@ -40,8 +40,13 @@ def stage(dist, output, revision):
         if path.is_dir():
             continue
         require(path.is_file(), f'Unexpected build entry: {path}')
-        rel = path.relative_to(dist).as_posix()
+        relative = path.relative_to(dist)
         content = path.read_bytes()
+        if relative.name == '.gitkeep' and not content:
+            continue
+        require(not any(part.startswith('.') for part in relative.parts),
+                f'Unexpected dotfile in preview: {relative}')
+        rel = relative.as_posix()
         files[rel] = hashlib.sha256(content).hexdigest()
 
     def content(name):
@@ -72,7 +77,11 @@ def stage(dist, output, revision):
         content(base + '.exolve.txt')
     require(current['id'] in indexed, 'Current puzzle missing from archive index.')
 
-    shutil.copytree(dist, output / ROUTE.strip('/'))
+    staged = output / ROUTE.strip('/')
+    for name in files:
+        target = staged / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(dist / name, target)
     (output / 'preview-provenance.json').write_text(json.dumps({
         'purpose': 'build-only-crossword-preview',
         'revision': revision,
