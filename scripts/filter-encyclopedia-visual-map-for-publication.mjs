@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
 import { selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const manifestPath=process.env.ENCYCLOPEDIA_FULL_BATCH_FILE||'site/wordpress/education/encyclopedia/full-420-production-batch.generated.json';
@@ -24,6 +25,7 @@ const approved=allAuthorized.filter(item=>
 const scope=visualReleaseScope();
 const publishable=selectApprovedVisualScope(approved,scope);
 for(const item of publishable){
+  renderVisualCredit(item);
   const assetPath=`site/wordpress/assets/infographics/${item.assetPath}`;
   if(!fs.existsSync(assetPath)) throw new Error(`${item.id}: mapped canonical raster does not exist: ${assetPath}`);
 }

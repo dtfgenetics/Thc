@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { mutatedVisualPages, publishVisualPage } from './lib/encyclopedia-visual-page-write.mjs';
 import { assertVisualWriteScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
+import { assertFigureCredit, renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
@@ -26,6 +27,7 @@ if(map.batch==='encyclopedia-all-visuals-v1'){
 }
 if(new Set(map.items.map(x=>x.assetPath)).size!==map.items.length) throw new Error('Visual map asset paths must be unique.');
 for(const item of map.items){
+  renderVisualCredit(item);
   if(!item.title||!/^THC-ENC-\d{3}$/.test(item.id)||!/\.(?:jpe?g|png|webp)$/i.test(item.assetPath)) throw new Error(`Invalid visual map item: ${JSON.stringify(item)}`);
 }
 
@@ -85,6 +87,9 @@ function assertStoredVisual(x,page){
   const marker=`data-thc-lesson-visual-id="${x.item.id}"`;
   const markerCount=raw.split(marker).length-1;
   if(markerCount!==1) throw new Error(`${x.item.id}: WordPress stored-content verification expected exactly one visual marker, found ${markerCount}.`);
+  const figureStart=raw.indexOf(marker);
+  const figureEnd=raw.indexOf('</figure>',figureStart);
+  assertFigureCredit(x.item,figureEnd<0?'':raw.slice(figureStart,figureEnd));
   if(!raw.includes(String(x.media.source_url||''))) throw new Error(`${x.item.id}: WordPress stored-content verification is missing the mapped media URL.`);
   if(!raw.includes('<!-- THC-ENC-VISUAL-ANCHOR -->')) throw new Error(`${x.item.id}: WordPress stored-content verification lost the canonical visual anchor.`);
   const canonicalMarkerA=`data-thc-encyclopedia-id="${x.item.id}"`;
@@ -231,7 +236,7 @@ await writeFile(path.join(backupDir,'pre-write-pages.json'),JSON.stringify(prefl
 // Keep native lazy loading without letting LiteSpeed replace the approved source with a script-dependent placeholder.
 function visualBlock(x){
   const id=esc(x.item.id), title=esc(x.item.title), alt=esc(x.item.altText||`${x.item.title} — companion teaching visual`), src=esc(x.media.source_url);
-  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" data-no-lazy="1" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a></figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
+  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" data-no-lazy="1" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a>${renderVisualCredit(x.item)}</figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
 }
 function nextContent(x){
   const marker=new RegExp(`<!-- THC-ENC-VISUAL:${x.item.id} START -->[\\s\\S]*?<!-- THC-ENC-VISUAL:${x.item.id} END -->\\s*`,'g');
