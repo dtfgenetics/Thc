@@ -6,6 +6,7 @@ on:
       - 'apps/high-land-web/**'
       - 'scripts/qa/local-playwright-smoke.mjs'
       - 'scripts/qa/shared-header-browser-smoke.mjs'
+      - 'scripts/qa/candidate-support-browser-smoke.mjs'
       - 'scripts/lib/sitewide-header-template*.mjs'
       - 'scripts/lib/sitewide-content-density-v1.mjs'
       - 'scripts/lib/sitewide-visual-repair-v2.mjs'
@@ -31,6 +32,14 @@ jobs:
       - run: /tmp/thc-browser-qa/node_modules/.bin/playwright install --with-deps chromium
       - name: Render and exercise shared website navigation (local fixture only)
         run: node scripts/qa/shared-header-browser-smoke.mjs
+      - name: Exercise exact support-page candidates in local Chromium
+        run: node scripts/qa/candidate-support-browser-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-support-browser-evidence
+          path: .artifacts/candidate-ux/results.json
+          if-no-files-found: warn
       - name: Build High Land from locked dependencies
         run: npm run build:high-land
       - name: Start exact-checkout High Land preview
