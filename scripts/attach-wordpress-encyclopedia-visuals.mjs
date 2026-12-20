@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { mutatedVisualPages, publishVisualPage } from './lib/encyclopedia-visual-page-write.mjs';
+import { assertVisualWriteScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const user=process.env.WP_API_USERNAME;
@@ -14,6 +16,7 @@ if(!user||!pass) throw new Error('Missing WordPress API credentials.');
 const auth=Buffer.from(`${user}:${pass}`).toString('base64');
 const map=JSON.parse(await readFile(mapFile,'utf8'));
 if(map?.schemaVersion!==1||!Array.isArray(map.items)||map.items.length<1||map.items.length>420) throw new Error('Visual map must contain 1-420 schemaVersion 1 items.');
+assertVisualWriteScope(map.items,visualReleaseScope());
 
 const ids=map.items.map(x=>x.id);
 if(new Set(ids).size!==ids.length) throw new Error('Visual map lesson IDs must be unique.');
@@ -225,9 +228,10 @@ await writeFile(path.join(backupDir,'pre-write-pages.json'),JSON.stringify(prefl
   id:x.item.id,pageId:x.page.id,status:x.page.status,slug:x.page.slug,title:x.page.title?.raw||x.page.title?.rendered||'',content:x.raw,excerpt:x.page.excerpt?.raw||''
 })),null,2));
 
+// Keep native lazy loading without letting LiteSpeed replace the approved source with a script-dependent placeholder.
 function visualBlock(x){
   const id=esc(x.item.id), title=esc(x.item.title), alt=esc(x.item.altText||`${x.item.title} — companion teaching visual`), src=esc(x.media.source_url);
-  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a></figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
+  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" data-no-lazy="1" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a></figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
 }
 function nextContent(x){
   const marker=new RegExp(`<!-- THC-ENC-VISUAL:${x.item.id} START -->[\\s\\S]*?<!-- THC-ENC-VISUAL:${x.item.id} END -->\\s*`,'g');
@@ -245,16 +249,14 @@ const updated=[];
 let rollback={attempted:false,succeeded:[],failed:[]};
 try{
   for(const x of preflight){
-    const content=nextContent(x);
-    const page=await wp(`/pages/${x.page.id}`,{method:'POST',body:{content,status:x.page.status}});
-    const mutation={id:x.item.id,pageId:page.id,link:page.link,mediaId:x.media.id,mediaSlug:x.mediaSlug,mediaSourceUrl:x.media.source_url,mediaSourceType:x.mediaSourceType,assetPath:x.item.assetPath,assetSha256:x.assetHash,storedContentVerified:false};
-    updated.push(mutation);
-    await verifyStoredVisual(x);
-    mutation.storedContentVerified=true;
+    await publishVisualPage(x,nextContent(x),updated,{
+      post:(entry,content)=>wp(`/pages/${entry.page.id}`,{method:'POST',body:{content,status:entry.page.status}}),
+      readVerified:verifyStoredVisual,
+    });
   }
 }catch(error){
   rollback.attempted=true;
-  for(const done of [...updated].reverse()){
+  for(const done of mutatedVisualPages(updated).reverse()){
     const original=preflight.find(x=>x.item.id===done.id);
     try{
       await wp(`/pages/${original.page.id}`,{method:'POST',body:{content:original.raw,status:original.page.status}});
@@ -279,6 +281,8 @@ const report={
   batch:map.batch,
   mapFile,
   lessonVisualsAttached:updated.length,
+  lessonVisualPageWrites:mutatedVisualPages(updated).length,
+  lessonVisualsUnchanged:updated.filter(x=>x.writeState==='unchanged').length,
   existingWordPressMediaReused:preflight.filter(x=>x.mediaSourceType==='wordpress-media'&&!x.mediaCreated).length,
   existingCanonicalRepositoryAssetsReused:preflight.filter(x=>x.mediaSourceType==='github-canonical').length,
   newMediaUploads:preflight.filter(x=>x.mediaCreated).length,

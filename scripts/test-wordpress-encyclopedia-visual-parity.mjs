@@ -10,15 +10,23 @@ import {fileURLToPath} from 'node:url';
 
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'thc-wordpress-visual-parity-'));
 const script=path.join(path.dirname(fileURLToPath(import.meta.url)),'audit-wordpress-encyclopedia-visual-parity.mjs');
+const publisher=fs.readFileSync(new URL('./attach-wordpress-encyclopedia-visuals.mjs',import.meta.url),'utf8');
+const figureTemplate=publisher.slice(publisher.indexOf('function visualBlock('),publisher.indexOf('function nextContent('));
+assert.match(figureTemplate,/<img\b[^>]*src="\$\{src\}"[^>]*loading="lazy"[^>]*data-no-lazy="1"/,
+  'Encyclopedia figures must keep their native lazy loading and direct, script-independent image source.');
+
 const filename='THC-ENC-041_Scientific_Root_Anatomy.jpg';
 const source=Buffer.from('ffd8ff0046495854555245','hex');
 const hash=crypto.createHash('sha256').update(source).digest('hex');
 const asset=path.join(root,'site/wordpress/assets/infographics',filename);
 const report=path.join(root,'publisher.json');
 const evidence=path.join(root,'audit.json');
+const map=path.join(root,'map.json');
+const alt='Root tip & division zones';
+const placeholder='data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=';
 fs.mkdirSync(path.dirname(asset),{recursive:true});
 fs.writeFileSync(asset,source);
-let imageBytes=source,imageMime='image/jpeg',markerEnabled=true,imageStatus=200;
+let imageBytes=source,imageMime='image/jpeg',markerEnabled=true,imageStatus=200,render=null;
 const server=http.createServer((req,res)=>{
   if(req.url==='/uploads/'+filename){
     res.writeHead(imageStatus,{'Content-Type':imageMime});res.end(imageBytes);return;
@@ -26,7 +34,8 @@ const server=http.createServer((req,res)=>{
   if(req.url==='/learn/encyclopedia/thc-enc-041/'){
     const marker=markerEnabled?'data-thc-lesson-visual-id="THC-ENC-041"':'';
     res.writeHead(200,{'Content-Type':'text/html'});
-    res.end('<html><figure '+marker+'><img src="http://127.0.0.1:'+server.address().port+'/uploads/'+filename+'"></figure></html>');
+    const url='http://127.0.0.1:'+server.address().port+'/uploads/'+filename;
+    res.end('<html><figure '+marker+'>'+(render?.(url)??'<img src="'+url+'" alt="Root tip &amp; division zones">')+'</figure></html>');
     return;
   }
   res.writeHead(404);res.end();
@@ -44,12 +53,29 @@ try{
   const base='http://127.0.0.1:'+server.address().port;
   const record={id:'THC-ENC-041',assetPath:filename,assetSha256:hash,link:base+'/learn/encyclopedia/thc-enc-041/',mediaSourceUrl:base+'/uploads/'+filename,storedContentVerified:true};
   const save=(updated)=>fs.writeFileSync(report,JSON.stringify({updated,lessonVisualsAttached:updated.length}));
-  const env={ENCYCLOPEDIA_VISUAL_PUBLICATION_REPORT:report,ENCYCLOPEDIA_VISUAL_ALLOW_LOCALHOST:'1',ENCYCLOPEDIA_VISUAL_LIVE_AUDIT_REPORT:evidence};
+  fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:filename,altText:alt}]}));
+  const env={ENCYCLOPEDIA_VISUAL_MAP:map,ENCYCLOPEDIA_VISUAL_PUBLICATION_REPORT:report,ENCYCLOPEDIA_VISUAL_ALLOW_LOCALHOST:'1',ENCYCLOPEDIA_VISUAL_LIVE_AUDIT_REPORT:evidence};
   save([record]);
   let result=await run(env);
   assert.equal(result.code,0,`Expected full page and image verification PASS: ${result.stderr} ${result.stdout}`);
   let audit=JSON.parse(fs.readFileSync(evidence,'utf8'));
   assert.deepEqual(audit.summary,{expected:1,verified:1,failures:0,passed:true});
+  render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
+  assert.notEqual((await run(env)).code,0,'A script-dependent placeholder is not proof that an approved image is displayed');
+  render=url=>'<img src="'+url+'" alt="Generic diagram">';
+  assert.notEqual((await run(env)).code,0,'Wrong alternative text passed');
+  render=url=>'<img src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
+  assert.notEqual((await run(env)).code,0,'Unverified placeholder pattern passed');
+  render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'.different" alt="Root tip &amp; division zones">';
+  assert.notEqual((await run(env)).code,0,'Wrong lazy-loaded image passed');
+  render=url=>'<img src="'+url+'" srcset="'+url+'.different 2x" alt="Root tip &amp; division zones">';
+  assert.notEqual((await run(env)).code,0,'Unverified image candidate passed');
+  render=null;
+  fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:'different.jpg',altText:alt}]}));
+  assert.notEqual((await run(env)).code,0,'A different asset in the approved map passed');
+  fs.writeFileSync(map,JSON.stringify({items:[]}));
+  assert.notEqual((await run(env)).code,0,'An incomplete approved map passed');
+  fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:filename,altText:alt}]}));
   imageBytes=Buffer.concat([source,Buffer.from('tampered')]);
   assert.notEqual((await run(env)).code,0,'Modified public image passed');
   imageBytes=source;imageMime='text/html';
@@ -67,7 +93,7 @@ try{
   assert.notEqual((await run(env)).code,0,'Untrusted image origin passed');
   save([]);
   assert.notEqual((await run(env)).code,0,'Empty publication proof passed');
-  console.log('WordPress visual live parity PASS: valid publication matched; tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
+  console.log('WordPress visual live parity PASS: direct images with exact descriptions matched; placeholders, wrong alternative text or sources, tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
 }finally{
   await new Promise(resolve=>server.close(resolve));
   fs.rmSync(root,{recursive:true,force:true});
