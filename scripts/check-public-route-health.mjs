@@ -1,4 +1,5 @@
 import { isOnSiteFinalDocument } from './lib/route-health-origin.mjs';
+import { readEncyclopediaLessonIdentity } from './lib/public-route-inventory.mjs';
 import { firstPartyAssets } from './lib/route-health-assets.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,7 +12,8 @@ import {
 
 const routeFile = process.env.WEB_QA_ROUTE_FILE || WEB_QA_ROUTE_FILE;
 const artifactDir = process.env.WEB_QA_ARTIFACT_DIR || WEB_QA_ARTIFACT_DIR;
-const enforce = process.env.WEB_QA_ENFORCE === '1' || WEB_QA_ENFORCE;
+const requireCompleteDiscovery = process.env.WEB_QA_REQUIRE_COMPLETE === '1';
+const enforce = requireCompleteDiscovery || process.env.WEB_QA_ENFORCE === '1' || WEB_QA_ENFORCE;
 const baseOrigin = new URL(process.env.WEB_QA_BASE_URL || WEB_QA_BASE_URL).origin;
 const reportPath = path.join(artifactDir, 'route-health.json');
 const ROUTE_CONCURRENCY = Math.max(1, Number(process.env.WEB_QA_ROUTE_CONCURRENCY || 8));
@@ -133,9 +135,12 @@ try {
   process.exit(1);
 }
 
-const routes = Array.isArray(manifest.routes) && manifest.routes.length
-  ? manifest.routes
-  : [process.env.WEB_QA_BASE_URL || WEB_QA_BASE_URL];
+const routes = Array.isArray(manifest.routes) ? manifest.routes : [];
+const coverage = manifest.coverage ?? null;
+const discoveryFailureCount = Array.isArray(coverage?.failedRoutes) ? coverage.failedRoutes.length : 0;
+const coverageGatePassed = Boolean(coverage?.exhausted===true && routes.length>0 && manifest.count===routes.length && coverage.htmlCount===routes.length);
+if (!coverageGatePassed) console.warn('Route discovery coverage is PARTIAL or unknown; do not use this report as whole-site evidence.');
+
 
 const assetOwners = new Map();
 
@@ -175,6 +180,7 @@ const results = await mapLimit(routes, ROUTE_CONCURRENCY, async (route) => {
     route,
     finalUrl: response.finalUrl,
     status: response.status,
+    ...(new URL(route, baseOrigin).pathname.startsWith('/learn/encyclopedia/')?{lessonIdentity:readEncyclopediaLessonIdentity(response.body)}:{}),
     findings,
   };
 });
@@ -211,6 +217,10 @@ await fs.writeFile(reportPath, JSON.stringify({
   uniqueAssetCount: uniqueAssets.length,
   findingCount,
   enforce,
+  requireCompleteDiscovery,
+  coverageGatePassed,
+  discoveryCoverage: coverage,
+  discoveryFailureCount,
   concurrency: {
     routes: ROUTE_CONCURRENCY,
     assets: ASSET_CONCURRENCY,
@@ -220,4 +230,4 @@ await fs.writeFile(reportPath, JSON.stringify({
 }, null, 2) + '\n');
 
 console.log(`Checked ${routes.length} routes and ${uniqueAssets.length} unique first-party assets; ${findingCount} finding(s). Report: ${reportPath}`);
-if (enforce && findingCount > 0) process.exit(1);
+if ((requireCompleteDiscovery && !coverageGatePassed) || (enforce && (findingCount > 0 || discoveryFailureCount > 0 || routes.length===0))) process.exit(1);
