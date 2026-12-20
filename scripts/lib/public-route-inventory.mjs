@@ -25,6 +25,20 @@ function requiredArray(value, label) {
   if (!Array.isArray(value) || !value.length) throw new Error('Missing or empty inventory source: '+label);
   return value;
 }
+// Collect identity only from a real opening <main> marker, not from head
+// metadata, inline JS, or nested text in another attribute.
+export function readEncyclopediaLessonIdentity(html) {
+  const document=String(html).replace(/<!--[\s\S]*?(?:-->|$)|<(script|style|template|textarea)\b[^>]*>[\s\S]*?(?:<\/\1\s*>|$)/gi,'');
+  const ids=[];
+  const tags=document.matchAll(/<main\b((?:"[^"]*"|'[^']*'|[^"'<>])*)>/gi);
+  for (const [,attributes] of tags) {
+    for (const [,name,dq,sq,unquoted] of attributes.matchAll(/(?:^|\s+)([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/g)) {
+      if (name.toLowerCase()==='data-thc-encyclopedia-id') ids.push(dq??sq??unquoted??'');
+    }
+  }
+  return ids.length===1&&/^THC-ENC-\d{3}$/.test(ids[0])?ids[0]:null;
+}
+
 export function buildPublicRouteInventory({nav, encyclopedia, search, deployment}) {
   if (nav?.site !== origin || deployment?.site !== origin ||
       nav?.schemaVersion !== 2 || encyclopedia?.schemaVersion !== 1 ||
@@ -76,8 +90,13 @@ export function buildPublicRouteInventory({nav, encyclopedia, search, deployment
     if (actual!==topic.publishedCount) throw new Error('Published encyclopedia count mismatch for '+topic.slug);
     if (actual>0) add('/learn/encyclopedia/'+topic.slug,'encyclopedia:published topic');
   }
+  const lessonIds=new Map();
+  const seenLessonIds=new Set();
   for (const lesson of published) {
     if (!topicSlugs.has(lesson.topicSlug)||!/^\/learn\/encyclopedia\/[^/]+\/?$/.test(lesson.route||'')) throw new Error('Invalid published encyclopedia lesson route/topic');
+    if (!/^THC-ENC-\d{3}$/.test(lesson.id||'')||seenLessonIds.has(lesson.id)) throw new Error('Invalid or duplicate published encyclopedia lesson ID');
+    seenLessonIds.add(lesson.id);
+    lessonIds.set(canonicalRoute(lesson.route),lesson.id);
     add(lesson.route,'encyclopedia:published lesson');
   }
   add('/learn/search/','education search:public index page');
@@ -95,7 +114,7 @@ export function buildPublicRouteInventory({nav, encyclopedia, search, deployment
   }
   return {
     sourceFiles:Object.values(files),
-    expected:[...routes].sort(([a],[b])=>a.localeCompare(b)).map(([route,sources])=>({route,sources:[...sources].sort()})),
+    expected:[...routes].sort(([a],[b])=>a.localeCompare(b)).map(([route,sources])=>({route,sources:[...sources].sort(),...(lessonIds.has(route)?{lessonId:lessonIds.get(route)}:{})})),
     excluded:[...intentionallyExcluded].sort(([a],[b])=>a.localeCompare(b)).map(([route,reasons])=>({route,reasons:[...reasons].sort()})),
     deploymentOnly:deploymentOnly.sort((a,b)=>a.route.localeCompare(b.route)),
     publishedLessonCount:published.length,
@@ -125,8 +144,9 @@ export function reconcilePublicRouteInventory(inventory, health, base=origin) {
       .map(row=>canonicalRoute(row.url,base)).filter(Boolean));
   const expected=inventory.expected.map(entry=>{
     const rows=results.get(entry.route)||[];
-    const clean=!failedCandidates.has(entry.route) && rows.length>0 && rows.every(row=>Number.isInteger(row.status)&&row.status>=200&&row.status<300&&Array.isArray(row.findings)&&row.findings.length===0&&canonicalRoute(row.finalUrl,base)===entry.route);
-    return {...entry,httpStatus:clean?'passed':rows.length||failedCandidates.has(entry.route)?'failed':'not-checked',renderedInteractionStatus:'not-verified'};
+    const lessonIdentityStatus=!entry.lessonId?'not-applicable':!rows.length?'not-checked':rows.some(row=>row.lessonIdentity&&row.lessonIdentity!==entry.lessonId)?'mismatch':rows.some(row=>!row.lessonIdentity)?'missing':'matched';
+    const clean=(lessonIdentityStatus==='not-applicable'||lessonIdentityStatus==='matched') && !failedCandidates.has(entry.route) && rows.length>0 && rows.every(row=>Number.isInteger(row.status)&&row.status>=200&&row.status<300&&Array.isArray(row.findings)&&row.findings.length===0&&canonicalRoute(row.finalUrl,base)===entry.route);
+    return {...entry,...(entry.lessonId?{lessonIdentityStatus,observedLessonIds:[...new Set(rows.map(row=>row.lessonIdentity).filter(Boolean))]}:{}),httpStatus:clean?'passed':rows.length||failedCandidates.has(entry.route)?'failed':'not-checked',renderedInteractionStatus:'not-verified'};
   });
   const counts={expected:expected.length,httpPassed:expected.filter(r=>r.httpStatus==='passed').length,httpFailed:expected.filter(r=>r.httpStatus==='failed').length,notChecked:expected.filter(r=>r.httpStatus==='not-checked').length,renderedVerified:0};
   return {...inventory,expected,counts,expectedHttpCoveragePassed:counts.expected>0&&counts.httpPassed===counts.expected,scope:inventory.scope+'; HTTP/asset evidence only, no rendered usability claim'};

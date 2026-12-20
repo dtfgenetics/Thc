@@ -5,7 +5,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {buildPublicRouteInventory,loadPublicRouteInventory,reconcilePublicRouteInventory} from '../lib/public-route-inventory.mjs';
+import {readEncyclopediaLessonIdentity,buildPublicRouteInventory,loadPublicRouteInventory,reconcilePublicRouteInventory} from '../lib/public-route-inventory.mjs';
 
 const exec=promisify(execFile);
 const site='https://dtfseeds.com';
@@ -21,7 +21,7 @@ const inputs={
     tools:[{route:'/atlas/',public:true},{route:'/not-public/',public:false}],
     games:[{route:'/games/one/',public:true},{public:false}]},
   encyclopedia:{schemaVersion:1,topics:[{slug:'topic',publishedCount:1},{slug:'future',publishedCount:0}],
-    lessons:[{route:'/learn/encyclopedia/one/',topicSlug:'topic',status:'published'},{route:'/learn/encyclopedia/two/',topicSlug:'future',status:'draft'}]},
+    lessons:[{id:'THC-ENC-001',route:'/learn/encyclopedia/one/',topicSlug:'topic',status:'published'},{route:'/learn/encyclopedia/two/',topicSlug:'future',status:'draft'}]},
   search:{schemaVersion:2,documents:[
     {route:'/atlas',status:'',type:'Atlas'},
     {route:'/learn/encyclopedia/one/',status:'',type:'Encyclopedia'},
@@ -61,7 +61,7 @@ test('requires same page identity, response success and empty health findings; d
   assert.equal(report.counts.renderedVerified,0);
   assert.equal(report.expectedHttpCoveragePassed,false);
   assert.ok(report.expected.every(e=>e.renderedInteractionStatus==='not-verified'));
-  const rows=inventory.expected.map(({route})=>({route:site+route,finalUrl:site+route,status:200,findings:[]}));
+  const rows=inventory.expected.map(({route,lessonId})=>({route:site+route,finalUrl:site+route,status:200,findings:[],lessonIdentity:lessonId??null}));
   assert.equal(reconcilePublicRouteInventory(inventory,{results:rows}).expectedHttpCoveragePassed,true);
   assert.equal(reconcilePublicRouteInventory(inventory,null).expectedHttpCoveragePassed,false);
 });
@@ -76,7 +76,7 @@ test('strict reconciliation rejects missing/stale evidence and writes actionable
   const dir=await mkdtemp(path.join(tmpdir(),'dtf-inventory-'));t.after(()=>rm(dir,{recursive:true,force:true}));
   const env={...process.env,WEB_QA_BASE_URL:site,WEB_QA_ARTIFACT_DIR:dir,WEB_QA_ROUTE_FILE:path.join(dir,'routes.json'),WEB_QA_REQUIRE_COMPLETE:'1'};
   const inventory=await loadPublicRouteInventory();
-  const rows=inventory.expected.map(({route})=>({route:site+route,finalUrl:site+route,status:200,findings:[]}));
+  const rows=inventory.expected.map(({route,lessonId})=>({route:site+route,finalUrl:site+route,status:200,findings:[],lessonIdentity:lessonId??null}));
   const run=()=>exec(process.execPath,['scripts/reconcile-public-route-inventory.mjs'],{cwd:new URL('../../',import.meta.url),env});
   await writeFile(env.WEB_QA_ROUTE_FILE,JSON.stringify({baseUrl:site,generatedAt:'2026-01-01T00:00:01Z',routes:rows.map(r=>r.route)}));
   const healthFile=path.join(dir,'route-health.json');
@@ -89,4 +89,24 @@ test('strict reconciliation rejects missing/stale evidence and writes actionable
   const passed=JSON.parse(await readFile(path.join(dir,'public-route-inventory.json'),'utf8'));
   assert.equal(passed.expectedHttpCoveragePassed,true);
   assert.equal(passed.counts.renderedVerified,0);
+});
+
+test('requires server-rendered encyclopedia lesson identity even for clean same-path HTTP 200',()=>{
+  const inventory=make();
+  const entry=inventory.expected.find(x=>x.route==='/learn/encyclopedia/one');
+  assert.equal(entry.lessonId,'THC-ENC-001');
+  for(const [html,expected] of [
+    ['<h1>Generic site fallback</h1>', 'missing'],
+    [`<script>const k='<main data-thc-encyclopedia-id="THC-ENC-001">'</script>`, 'missing'],
+    [`<main title='data-thc-encyclopedia-id="THC-ENC-001"'>Wrong page</main>`, 'missing'],
+    ['<main data-thc-encyclopedia-id="THC-ENC-002"></main>', 'mismatch'],
+    ['<main data-thc-encyclopedia-id="THC-ENC-001"></main>', 'matched'],
+    ['<main data-thc-encyclopedia-id="THC-ENC-001"></main><main data-thc-encyclopedia-id="THC-ENC-002"></main>', 'missing'],
+  ]){
+    const url=site+entry.route;
+    const result={route:url,finalUrl:url,status:200,findings:[],lessonIdentity:readEncyclopediaLessonIdentity(html)};
+    const actual=reconcilePublicRouteInventory(inventory,{results:[result]}).expected.find(x=>x.route===entry.route);
+    assert.equal(actual.lessonIdentityStatus,expected,html);
+    assert.equal(actual.httpStatus,expected==='matched'?'passed':'failed',html);
+  }
 });

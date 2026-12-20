@@ -1,4 +1,5 @@
 import { isOnSiteFinalDocument } from './lib/route-health-origin.mjs';
+import { readEncyclopediaLessonIdentity } from './lib/public-route-inventory.mjs';
 import { firstPartyAssets } from './lib/route-health-assets.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -179,6 +180,7 @@ const results = await mapLimit(routes, ROUTE_CONCURRENCY, async (route) => {
     route,
     finalUrl: response.finalUrl,
     status: response.status,
+    ...(new URL(route, baseOrigin).pathname.startsWith('/learn/encyclopedia/')?{lessonIdentity:readEncyclopediaLessonIdentity(response.body)}:{}),
     findings,
   };
 });
