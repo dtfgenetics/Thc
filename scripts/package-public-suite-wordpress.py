@@ -177,6 +177,7 @@ allowed = [
     "sitemap.xml",
     "data/research/evidence/latest.json",
     "games/index.html",
+    "games/assets/high-land-board-hub-720.webp",
     "games/dtf-route.css",
     "games/dtf-shell.css",
     "games/high-land",
