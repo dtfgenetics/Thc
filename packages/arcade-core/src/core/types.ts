@@ -1,4 +1,4 @@
-export type EngineState = 'menu' | 'playing' | 'paused' | 'results' | 'error' | 'destroyed';
+export type EngineState = 'loading' | 'menu' | 'playing' | 'paused' | 'results' | 'error' | 'destroyed';
 export type Quality = 'auto' | 'low' | 'medium' | 'high';
 export interface EngineSettings {
   masterVolume: number;

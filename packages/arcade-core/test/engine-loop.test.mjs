@@ -229,3 +229,52 @@ test('opt-in audio follows gameplay lifecycle and settings without affecting old
   engine.quitToMenu();assert.deepEqual(actions.slice(-2),['stopMusic','stopSfx']);
   engine.destroy();assert.equal(actions.at(-1),'dispose');assert.equal(engine.audio,null);
 });
+
+test('engine exposes asset diagnostics and disposes shared assets on destroy even if adapter teardown throws', t => {
+  const {engine} = fixture(t, step);
+  let disposed=0;
+  engine.assets={getStats:()=>({pending:1}),dispose:()=>disposed++};
+  assert.deepEqual(engine.getDiagnostics().assets,{pending:1});
+  engine.adapter.destroy=()=>{throw Error('adapter teardown')};
+  assert.throws(()=>engine.destroy(),/adapter teardown/);
+  assert.equal(disposed,1);
+  assert.equal(engine.getDiagnostics().assets,null);
+});
+test('startup manifest gates game start, reports real progress, and hands results to the adapter', async t => {
+  const {engine,pending}=fixture(t,step);
+  engine.state='loading';
+  engine.adapter.assets=[{key:'hit',kind:'audio',url:'hit.wav'}];
+  let finish,received,shown=0;
+  engine.ui.updateLoading=(done,total)=>{assert.equal(done,1);assert.equal(total,1)};
+  engine.ui.showMenu=()=>shown++;
+  engine.adapter.onAssetsLoaded=r=>received=r;
+  engine.assets={loadManifest:async(_specs,opts)=>{
+    opts.onProgress({loaded:1,failed:0,cancelled:0,total:1});
+    return new Promise(resolve=>finish=resolve);
+  },dispose(){}};
+  const ready=engine.prepareAssets();
+  engine.startNew();assert.equal(engine.getState(),'loading');assert.equal(pending.size,0);
+  assert.equal((await engine.loadFromSlot('1')).ok,false);
+  finish({loaded:new Map([['hit',new ArrayBuffer(2)]]),failed:[],cancelled:false});
+  await ready;assert.ok(received);assert.equal(engine.getState(),'menu');assert.equal(shown,1);
+  engine.startNew();assert.equal(engine.getState(),'playing');
+});
+test('required asset failure prevents start, destroys assets, and shows nonrecoverable error', async t => {
+  const {engine,pending}=fixture(t,step);
+  engine.state='loading';engine.adapter.assets=[{key:'x',kind:'text',url:'x'}];
+  let disposed=0,errors=0;
+  engine.ui.showError=(_message,recoverable)=>{assert.equal(recoverable,false);errors++};
+  engine.assets={loadManifest:async()=>({loaded:new Map(),failed:[{key:'x',optional:false}],cancelled:true}),dispose:()=>disposed++};
+  await engine.prepareAssets();assert.equal(errors,1);assert.equal(engine.getState(),'error');
+  assert.equal(disposed,1);engine.startNew();assert.equal(pending.size,0);
+});
+test('destroy while startup manifest pending cannot resurrect menu or call asset handler', async t => {
+  const {engine}=fixture(t,step);
+  engine.state='loading';engine.adapter.assets=[{key:'x',kind:'text',url:'x'}];
+  let finish,shown=0,received=0;
+  engine.ui.showMenu=()=>shown++;engine.adapter.onAssetsLoaded=()=>received++;
+  engine.assets={loadManifest:()=>new Promise(resolve=>finish=resolve),dispose(){}};
+  const ready=engine.prepareAssets();engine.destroy();
+  finish({loaded:new Map(),failed:[],cancelled:false});await ready;
+  assert.equal(engine.getState(),'destroyed');assert.equal(shown,0);assert.equal(received,0);
+});

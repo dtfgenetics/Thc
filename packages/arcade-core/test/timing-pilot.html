@@ -7,12 +7,13 @@
 import { CenterStrike } from '../dist/demo/CenterStrike.js';
 import { Engine } from '../dist/index.js';
 const host = document.querySelector('#game'), output = document.querySelector('#output');
-let engine = new Engine(host, new CenterStrike());
+const cueBase = new URL('./assets/', location.href).href;
+let engine = new Engine(host, new CenterStrike(cueBase));
 const read = () => { output.textContent = JSON.stringify(engine.getDiagnostics(), null, 2); };
 document.querySelector('#diagnostics').addEventListener('click', read);
 document.querySelector('#restart').addEventListener('click', () => {
   engine.destroy();
-  engine = new Engine(host, new CenterStrike());
+  engine = new Engine(host, new CenterStrike(cueBase));
   read();
 });
 window.addEventListener('pagehide', event => { if (!event.persisted) engine.destroy(); });
