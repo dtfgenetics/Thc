@@ -52,7 +52,25 @@ const before = workflow;
 workflow = replaceContract(workflow, legacyBuild, pinnedBuild, 'Who Took It build step');
 workflow = replaceContract(workflow, legacyAssembly, pinnedAssembly, 'Who Took It release assembly');
 workflow = replaceContract(workflow, legacyRequired, pinnedRequired, 'Who Took It required release files');
-workflow = replaceContract(workflow, legacyVerify, pinnedVerify, 'Who Took It release verification');
+// Other release guards may be inserted between these assertions. Recognize
+// each exact assertion within the same YAML step instead of duplicating an
+// already complete contract just because its ordering changed.
+function reconcileVerification(text) {
+  const anchor = text.indexOf(legacyVerify);
+  if (anchor < 0 || text.indexOf(legacyVerify, anchor + legacyVerify.length) >= 0) {
+    throw new Error('Expected exactly one Who Took It release verification anchor.');
+  }
+  const afterAnchor = anchor + legacyVerify.length;
+  const nextStep = text.slice(afterAnchor).search(/^      -\s/m);
+  const stepEnd = nextStep < 0 ? text.length : afterAnchor + nextStep;
+  const existingLines = new Set(text.slice(afterAnchor, stepEnd).split(/\r?\n/));
+  const requiredLines = pinnedVerify.slice(legacyVerify.length).trimEnd().split('\n');
+  const missing = requiredLines.filter(line => !existingLines.has(line));
+  if (!missing.length) return text;
+  return text.slice(0, afterAnchor) + missing.join('\n') + '\n' + text.slice(afterAnchor);
+}
+
+workflow = reconcileVerification(workflow);
 workflow = replaceContract(workflow, legacySummary, pinnedSummary, 'Who Took It build summary');
 
 if (checkOnly) {

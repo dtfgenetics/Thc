@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { assertVisualWriteScope, ROOT_TIP_LESSON, selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
+import { assertVisualWriteScope, ROOT_TIP_LESSON, VOLUME_03_VISUAL_IDS, selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const first={id:ROOT_TIP_LESSON,assetKind:'existing-canonical-raster'};
 const second={id:'THC-ENC-042',assetKind:'existing-canonical-raster'};
@@ -20,12 +20,26 @@ test('a canary selects one existing approved figure, never a different or ambigu
   assert.throws(()=>assertVisualWriteScope([{...first,assetKind:'generated-raster-review-pending'}],scope),/approved/);
 });
 
+test('Volume 03 selects exactly the approved 20 lesson images',()=>{
+  const scope=visualReleaseScope('volume-03');
+  const rows=VOLUME_03_VISUAL_IDS.map(id=>({id,assetKind:'existing-canonical-raster'}));
+  const outside={id:'THC-ENC-061',assetKind:'existing-canonical-raster'};
+  assert.equal(rows.length,20);
+  assert.equal(rows[0].id,'THC-ENC-041');
+  assert.equal(rows.at(-1).id,'THC-ENC-060');
+  assert.deepEqual(selectApprovedVisualScope([outside,...rows],scope),rows);
+  for(const bad of [rows.slice(1),[...rows,outside],[rows[0],...rows.slice(0,-1)],[{...rows[0],assetKind:'generated-raster-review-pending'},...rows.slice(1)]]){
+    assert.throws(()=>assertVisualWriteScope(bad,scope),/exactly the 20/);
+  }
+  assert.throws(()=>selectApprovedVisualScope([outside,...rows.slice(1)],scope),/exactly the 20/);
+});
+
 test('only a protected explicit main dispatch may write and a canary cannot launch the full sync or downstream writer',()=>{
   const workflow=readFileSync(new URL('../.github/workflows/wordpress-encyclopedia-visuals-production.yml',import.meta.url),'utf8');
   const writer=workflow.slice(workflow.indexOf('\n  publish:'));
   const preview=workflow.slice(workflow.indexOf('\n  preview:'),workflow.indexOf('\n  publish:'));
   assert.match(workflow,/default: preview/);
-  assert.match(writer,/github.ref == 'refs\/heads\/main' && github.event_name == 'workflow_dispatch' && \(inputs.scope == 'root-tip' \|\| inputs.scope == 'full'\)/);
+  assert.match(writer,/github.ref == 'refs\/heads\/main' && github.event_name == 'workflow_dispatch' && \(inputs.scope == 'root-tip' \|\| inputs.scope == 'volume-03' \|\| inputs.scope == 'full'\)/);
   assert.match(writer,/environment:\s*\n\s*name: production/);
   assert.match(writer,/Synchronize all publication-authorized encyclopedia pages\n\s*if: inputs.scope == 'full'/);
   assert.match(writer,/verify-wordpress-encyclopedia-full-live\.mjs/);

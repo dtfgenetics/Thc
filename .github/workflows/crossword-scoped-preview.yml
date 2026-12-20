@@ -1,0 +1,48 @@
+name: Crossword scoped build preview
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/crossword-scoped-preview.yml'
+      - 'scripts/stage-crossword-scoped-preview.py'
+      - 'site/deployment/crossword-scoped-preview.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the pinned scoped Crossword
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision="$(node -p 'require("./site/deployment/crossword-scoped-preview.json").sourceRevision')"
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          src="$RUNNER_TEMP/crossword-source"
+          git init "$src"
+          git -C "$src" fetch --depth=1 https://github.com/dtfgenetics/Thc-crossword-.git "$revision"
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$revision"
+          (
+            cd "$src"
+            npm ci --ignore-scripts
+            npm test
+            npm run verify
+            npm run build:scoped
+          )
+          python3 scripts/stage-crossword-scoped-preview.py "$src/dist-scoped" "$RUNNER_TEMP/crossword-preview" "$revision"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crossword-build-only-${{ github.sha }}
+          path: ${{ runner.temp }}/crossword-preview
+          if-no-files-found: error
+          retention-days: 14

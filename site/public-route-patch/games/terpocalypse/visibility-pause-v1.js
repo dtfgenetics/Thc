@@ -17,13 +17,14 @@
     });
   }
 
-  function pauseThroughExistingControls(){
-    if(!document.hidden)return;
+  function pauseAndReleaseControls(){
     releaseHeldTouchControls();
     releaseHeldKeyboardControls();
-    window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}));
-    window.dispatchEvent(new KeyboardEvent('keyup',{key:'Escape',code:'Escape',bubbles:true}));
+    window.dispatchEvent(new Event('terpocalypse:pause'));
   }
 
-  document.addEventListener('visibilitychange',pauseThroughExistingControls);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)pauseAndReleaseControls();
+  });
+  window.addEventListener('blur',pauseAndReleaseControls);
 })();

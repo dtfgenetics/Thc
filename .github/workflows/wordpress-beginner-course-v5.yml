@@ -103,6 +103,13 @@ jobs:
           assert all(token.lower() not in m.group(0).lower() for token in forbidden), f'{slug}: general reference page contains assessment prompts'
           required='Why measurements and observations need context.' if slug=='start-here' else 'Four observations before interpreting a deficiency.'
           assert required in m.group(0), f'{slug}: updated reference notes not live'
+          label,prefix,count=('Module','module',8) if slug=='start-here' else ('Guide','guide',6)
+          assert f'aria-label="{label} jump links"' in m.group(0), f'{slug}: beginner jump links missing'
+          for index in range(1,count+1):
+              assert f'href="#{prefix}-{index}"' in m.group(0), f'{slug}: beginner jump links missing for {prefix}-{index}'
+              assert f'id="{prefix}-{index}"' in m.group(0), f'{slug}: beginner jump targets missing for {prefix}-{index}'
+          if slug=='beginner-guides':
+              assert 'href="/learn/start-here/#module-1"' in m.group(0), f'{slug}: module one shortcut missing'
           assert 'display:none!important' in html and '.entry-title' in html, f'{slug}: theme title suppression missing'
           PY
           done

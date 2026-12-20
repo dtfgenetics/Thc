@@ -1,0 +1,40 @@
+# THC Arcade Core pilot
+
+A standalone package for testing shared browser game infrastructure before adopting it in existing games. The supplied Arcade Core stylesheet and UI are preserved as the starting point; the truncated UI tail and compatible host, adapter, and save contracts are implemented here. The pilot is not a production route.
+
+## Run locally
+
+```sh
+npm ci
+npm test
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8080/`. Pattern Match is a complete six-move starter game. Start it, select the named tiles, pause with Escape, save to Slot 1, reload, Continue, and play to the results screen. The demo has no external runtime dependencies, networking, account access, or shared browser globals.
+
+`src/index.ts` exports `Engine` and the adapter contract. In a browser, construct an engine with a host element and a new adapter instance. Destroy it when the host is removed. Do not attach it to a host used by another shadow-root runtime.
+
+## Boundaries and recovery
+
+- Existing games, production routes, checkout, and data are unchanged.
+- Saves are versioned and scoped by game identifier and fixed slot. An import must pass size, identity, timestamp, and adapter checks before committing. An unavailable store fails honestly without stopping play or replacing an existing save. The UI asks before replacing Slot 3 with an import.
+- Pause gates input and is triggered when the page is hidden. Dialogs trap Tab, hide underlying controls from interaction, and restore focus inside the Shadow DOM. CSS honors reduced-motion settings; controls only appear when the adapter supports them.
+- This patch does not add a 3D renderer, audio engine, multiplayer services, standardized game timing, or automated production deployment. The next integration should be one existing licensed game on a separate staging route, with its own runtime, mobile input, save recovery, and release checks.
+
+To replay the lifecycle regression in a browser after building, open
+`http://127.0.0.1:8080/test/lifecycle.html`. The page reports PASS only if a
+partial mount releases the game, separate hosts receive separate input,
+leaving a game deactivates the board, and closing/reopening the same host
+restores controls without bringing back detached listeners.
+
+## Fixed-step timing foundation (next-stage integration)
+
+`GameLoop` is exported for real-time adapters. The event-driven Pattern Match pilot intentionally does not start a continuous animation loop. Engine owns loop start, pause, replacement, result, and teardown for adapters that implement `fixedUpdate`.
+
+- Call `start({ update, render, onError })` once when entering a real-time session. Simulation receives fixed milliseconds on every scheduler tick; the render cap does not gate simulation.
+- Call `pause()` for user or visibility suspension, `resume()` only when the host's pause policy permits, and `stop()` before teardown or replacing a session. Pausing cancels RAF and resuming starts a fresh timing baseline. Counters reset on a new start.
+- Handle `onError(error, stage)` in Engine by transitioning to its error state. The loop stops before reporting a failure. Do not create a competing game-owned RAF loop.
+- Clamp excessive elapsed time and bound catch-up steps. `FrameInfo.droppedMs` reports discarded simulation time; `rawDeltaMs` and FPS represent actual render intervals, not clamped simulation time. These are scheduler metrics, not hardware benchmarks.
+- The scheduler is injectable for deterministic testing. `npm test` runs the compiled package tests, including `test/game-loop.test.mjs`. For isolated source-mode verification with Node 24, run `ARCADE_CORE_SOURCE_TEST=1 node --test test/game-loop.test.mjs`.
+
+Center Strike is a staged real-time adapter at `test/timing-pilot.html`. The canvas and native Strike button are separate, and a hit can count only once per sweep pass. No change to production visitor routes or existing games. An existing game still needs separate migration and acceptance.

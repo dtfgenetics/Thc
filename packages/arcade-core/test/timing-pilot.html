@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Core | Center Strike</title>
+<style>body{margin:0;background:#081810;color:white;font:1rem system-ui}main{max-width:900px;margin:auto}#game{height:75dvh;min-height:340px}</style>
+<main><h1>Center Strike</h1><p>Press Strike when the marker is in the center zone. Five hits on separate passes win. A miss resets your streak.</p><div id="game"></div></main>
+<script type="module">
+import { CenterStrike } from '../dist/demo/CenterStrike.js';
+import { Engine } from '../dist/index.js';
+const engine = new Engine(document.querySelector('#game'), new CenterStrike());
+window.addEventListener('pagehide', event => { if (!event.persisted) engine.destroy(); });
+</script></html>
