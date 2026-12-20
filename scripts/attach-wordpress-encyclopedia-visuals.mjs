@@ -225,9 +225,10 @@ await writeFile(path.join(backupDir,'pre-write-pages.json'),JSON.stringify(prefl
   id:x.item.id,pageId:x.page.id,status:x.page.status,slug:x.page.slug,title:x.page.title?.raw||x.page.title?.rendered||'',content:x.raw,excerpt:x.page.excerpt?.raw||''
 })),null,2));
 
+// Keep native lazy loading without letting LiteSpeed replace the approved source with a script-dependent placeholder.
 function visualBlock(x){
   const id=esc(x.item.id), title=esc(x.item.title), alt=esc(x.item.altText||`${x.item.title} — companion teaching visual`), src=esc(x.media.source_url);
-  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a></figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
+  return `<!-- THC-ENC-VISUAL:${id} START -->\n<figure class="thc-lesson-visual" data-thc-lesson-visual-id="${id}" style="margin:24px 0 30px;padding:14px;background:#f4f8f5;border:1px solid #dbe8df;border-radius:18px">\n<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" data-no-lazy="1" style="display:block;width:100%;height:auto;border-radius:12px"></a>\n<figcaption style="margin:10px 4px 2px;line-height:1.55;color:#587064"><strong>${id} companion teaching visual.</strong> Visual support for this controlled lesson. <a href="/learn/infographics/">Open the searchable infographic library →</a></figcaption>\n</figure>\n<!-- THC-ENC-VISUAL:${id} END -->`;
 }
 function nextContent(x){
   const marker=new RegExp(`<!-- THC-ENC-VISUAL:${x.item.id} START -->[\\s\\S]*?<!-- THC-ENC-VISUAL:${x.item.id} END -->\\s*`,'g');

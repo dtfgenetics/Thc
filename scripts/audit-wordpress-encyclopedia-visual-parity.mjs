@@ -119,13 +119,16 @@ const verifyRow=async(row)=>{
   if(/<picture\b/i.test(markup)||attrs.get('srcset')||attrs.get('data-srcset')){
     throw new Error(`${id}: unverified alternate image source`);
   }
-  // WordPress optimizes the first render to a known single-pixel GIF.
-  // The actual source must still be the exact URL whose bytes were verified.
+  // A matching data-src is not browser evidence: the script may never replace
+  // the placeholder. Require the actual src to be the verified image URL.
   const direct=attrs.get('src');
   const lazy=attrs.get('data-src');
-  const exactDirect=direct===src&&(lazy===undefined||lazy===src);
-  const exactLazy=direct===lazyPlaceholder&&attrs.get('data-lazyloaded')==='1'&&lazy===src;
-  if(!exactDirect&&!exactLazy) throw new Error(`${id}: the displayed lesson image does not match verified publication URL`);
+  if(direct===lazyPlaceholder){
+    throw new Error(`${id}: WordPress still serves a script-dependent placeholder instead of the approved image source`);
+  }
+  if(direct!==src||(lazy!==undefined&&lazy!==src)){
+    throw new Error(`${id}: the displayed lesson image does not match verified publication URL`);
+  }
   if(exactMap){
     const approved=expectedVisuals.get(id);
     if(!approved||approved.assetPath!==filename||attrs.get('alt')!==approved.altText){

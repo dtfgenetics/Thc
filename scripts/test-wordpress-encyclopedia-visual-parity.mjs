@@ -10,6 +10,11 @@ import {fileURLToPath} from 'node:url';
 
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'thc-wordpress-visual-parity-'));
 const script=path.join(path.dirname(fileURLToPath(import.meta.url)),'audit-wordpress-encyclopedia-visual-parity.mjs');
+const publisher=fs.readFileSync(new URL('./attach-wordpress-encyclopedia-visuals.mjs',import.meta.url),'utf8');
+const figureTemplate=publisher.slice(publisher.indexOf('function visualBlock('),publisher.indexOf('function nextContent('));
+assert.match(figureTemplate,/<img\b[^>]*src="\$\{src\}"[^>]*loading="lazy"[^>]*data-no-lazy="1"/,
+  'Encyclopedia figures must keep their native lazy loading and direct, script-independent image source.');
+
 const filename='THC-ENC-041_Scientific_Root_Anatomy.jpg';
 const source=Buffer.from('ffd8ff0046495854555245','hex');
 const hash=crypto.createHash('sha256').update(source).digest('hex');
@@ -56,7 +61,7 @@ try{
   let audit=JSON.parse(fs.readFileSync(evidence,'utf8'));
   assert.deepEqual(audit.summary,{expected:1,verified:1,failures:0,passed:true});
   render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
-  assert.equal((await run(env)).code,0,'Current WordPress lazy loading must resolve to the approved image');
+  assert.notEqual((await run(env)).code,0,'A script-dependent placeholder is not proof that an approved image is displayed');
   render=url=>'<img src="'+url+'" alt="Generic diagram">';
   assert.notEqual((await run(env)).code,0,'Wrong alternative text passed');
   render=url=>'<img src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
@@ -88,7 +93,7 @@ try{
   assert.notEqual((await run(env)).code,0,'Untrusted image origin passed');
   save([]);
   assert.notEqual((await run(env)).code,0,'Empty publication proof passed');
-  console.log('WordPress visual live parity PASS: direct and current lazy-loaded figures matched; wrong alternative text or sources, tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
+  console.log('WordPress visual live parity PASS: direct images with exact descriptions matched; placeholders, wrong alternative text or sources, tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
 }finally{
   await new Promise(resolve=>server.close(resolve));
   fs.rmSync(root,{recursive:true,force:true});
