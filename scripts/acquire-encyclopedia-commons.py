@@ -7,7 +7,23 @@ from PIL import Image, ImageOps
 
 API = "https://commons.wikimedia.org/w/api.php"
 LICENSES = {"CC0", "CC BY 4.0", "CC BY 3.0", "Public domain"}
-QUERIES = {"THC-ENC-009": "root cross section microscopy", "THC-ENC-010": "dicot stem vascular bundle microscopy", "THC-ENC-012": "leaf epidermis stomata microscopy"}
+QUERIES = {
+    "THC-ENC-006": "annual plant life cycle botanical illustration",
+    "THC-ENC-009": "root cross section microscopy",
+    "THC-ENC-010": "dicot stem vascular bundle microscopy",
+    "THC-ENC-012": "leaf epidermis stomata microscopy",
+    "THC-ENC-017": "female flower stigma bract botany macro",
+    "THC-ENC-026": "seed imbibition germination stages botany",
+    "THC-ENC-028": "seed germination temperature experiment",
+    "THC-ENC-031": "root hair microscopy plant",
+    "THC-ENC-032": "root tip elongation zone microscopy",
+    "THC-ENC-098": "greenhouse carbon dioxide ventilation",
+    "THC-ENC-103": "photosynthetically active radiation light meter greenhouse",
+    "THC-ENC-268": "plant heat stress leaf symptoms",
+    "THC-ENC-269": "plant chilling injury leaf symptoms",
+    "THC-ENC-270": "photoinhibition high light plant leaf",
+    "THC-ENC-362": "photoperiod daylength flowering plant",
+}
 Image.MAX_IMAGE_PIXELS = 40000000
 
 def get(url, agent, host, cap):
