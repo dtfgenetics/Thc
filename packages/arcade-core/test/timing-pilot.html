@@ -4,6 +4,8 @@
 <style>body{margin:0;background:#081810;color:white;font:1rem system-ui}main{max-width:900px;margin:auto}#game{height:75dvh;min-height:340px}</style>
 <main><h1>Center Strike</h1><p>Tap the track or press Space when the white marker is inside the green zone. Five hits win. A miss resets your streak.</p><div id="game"></div></main>
 <script type="module">
+import {CanvasSurface} from '../dist/core/CanvasSurface.js';
+let surface;
 import {Engine} from '../dist/index.js';
 const canvas=document.createElement('canvas');
 canvas.tabIndex=0;
@@ -14,12 +16,9 @@ const controls=new AbortController();
 const position=t=>1-Math.abs(1-t%2);
 let active=false;
 function draw(t){
-  const {width:w,height:h}=canvas.getBoundingClientRect();
-  if(!(w>0&&h>0))return;
-  const scale=Math.min(devicePixelRatio||1,2,4096/w,4096/h,Math.sqrt(4194304/(w*h)));
-  const W=Math.max(1,Math.floor(w*scale)),H=Math.max(1,Math.floor(h*scale));
-  if(canvas.width!==W||canvas.height!==H){canvas.width=1;canvas.height=H;canvas.width=W}
-  ctx.setTransform(W/w,0,0,H/h,0,0);
+  const bounds=surface.begin();
+  if(!bounds)return;
+  const {width:w,height:h}=bounds;
   ctx.fillStyle='#10281f';ctx.fillRect(0,0,w,h);
   ctx.fillStyle='#28b87b';ctx.fillRect(.4*w,.3*h,.2*w,.4*h);
   ctx.fillStyle='white';ctx.fillRect(position(t)*w-3,.25*h,6,.5*h);
@@ -29,7 +28,7 @@ const adapter={
  id:'center-strike',title:'Center Strike',instructions:'Tap or press Space inside the green zone. Get five in a row.',
  mount(layer,send){
    if(!ctx)throw Error('Canvas unavailable');
-   layer.append(canvas);
+   layer.append(canvas);surface=new CanvasSurface(canvas);
    const hit=()=>{if(active)send('strike')};
    canvas.addEventListener('pointerdown',hit,{signal:controls.signal});
    canvas.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)hit()}},{signal:controls.signal});
@@ -46,7 +45,7 @@ const adapter={
  render(s,playing){active=playing;draw(shown=s.t)},
  renderFrame(s,settings,a){draw(shown=s.last+((s.t-s.last+2)%2)*a)},
  focus(){canvas.focus({preventScroll:true})},
- destroy(){controls.abort();canvas.remove()}
+ destroy(){controls.abort();surface?.dispose();canvas.remove()}
 };
 const engine=new Engine(document.querySelector('#game'),adapter);
 window.addEventListener('pagehide',e=>{if(!e.persisted)engine.destroy()});
