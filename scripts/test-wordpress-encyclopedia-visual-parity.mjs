@@ -75,7 +75,7 @@ try{
   assert.ok(rendered.includes(credit+'</figcaption>'),'Publisher must place credit in visitor-facing figcaption');
   assert.match(credit,/Reference &amp; Plate/);
   assert.match(credit,/A &lt; B/);
-  assert.match(credit,/creativecommons\.org\/licenses\/by-sa\/3\.0\//);
+  assert.ok(credit.includes('<a href="https://creativecommons.org/licenses/by-sa/3.0/">'));
   const img=url=>'<img src="'+url+'" alt="Root tip &amp; division zones">';
   render=url=>img(url)+'<figcaption>Comparison'+credit+'</figcaption>';
   assert.equal((await run(env)).code,0,'Exact credit inside figure caption failed');
@@ -88,9 +88,9 @@ try{
   assert.throws(()=>renderVisualCredit({...approved,attribution:{...attribution,sourcePage:'https://untrusted.invalid/wiki/File:Reference.jpg'}}),/Wikimedia Commons/);
   assert.throws(()=>renderVisualCredit({...approved,attribution:{...attribution,licenseId:'unknown'}}),/unsupported/);
   assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'PD-author'}}),/Public domain/);
-  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC0-1.0'}}),/publicdomain\/zero\/1\.0/);
-  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-SA-4.0'}}),/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
-  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-4.0'}}),/creativecommons\.org\/licenses\/by\/4\.0\//);
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC0-1.0'}}).includes('<a href="https://creativecommons.org/publicdomain/zero/1.0/">'));
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-SA-4.0'}}).includes('<a href="https://creativecommons.org/licenses/by-sa/4.0/">'));
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-4.0'}}).includes('<a href="https://creativecommons.org/licenses/by/4.0/">'));
   render=null;
   fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:filename,altText:alt}]}));
   render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
