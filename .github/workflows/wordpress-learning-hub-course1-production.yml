@@ -19,6 +19,7 @@ on:
       - scripts/publish-wordpress-learning-hub-course1-v2.mjs
       - scripts/course1-wordpress-request.mjs
       - scripts/test-course1-wordpress-request.mjs
+      - scripts/check-course1-wordpress-transport.mjs
       - scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
       - scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs
       - scripts/publish-wordpress-courses-navigation-v2.mjs
@@ -44,6 +45,7 @@ on:
       - scripts/publish-wordpress-learning-hub-course1-v2.mjs
       - scripts/course1-wordpress-request.mjs
       - scripts/test-course1-wordpress-request.mjs
+      - scripts/check-course1-wordpress-transport.mjs
       - scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
       - scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs
       - scripts/publish-wordpress-courses-navigation-v2.mjs
@@ -99,6 +101,10 @@ jobs:
           node scripts/publish-wordpress-courses-navigation-v2.mjs --validate-only
           node scripts/publish-wordpress-certification-catalog-v6.mjs --validate-only
 
+      - name: Observe public WordPress transport without credentials
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-course1-wordpress-transport.mjs
+
   publish:
     if: github.event_name != 'pull_request'
     needs: validate
@@ -132,12 +138,7 @@ jobs:
           test -n "${WP_API_USERNAME:-}"
           test -n "${WP_API_PASSWORD:-}"
       - name: Check WordPress reachability before any writes
-        shell: bash
-        run: |
-          set -euo pipefail
-          code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
-            --connect-timeout 8 --max-time 20 "$WP_SITE_URL/learn/learning-hub/")"
-          test "$code" = 200 || { echo "Course 1 read-only preflight returned HTTP $code; no publisher started." >&2; exit 1; }
+        run: node scripts/check-course1-wordpress-transport.mjs --require-ready
       - name: Publish final Course 1 base page tree
         run: node scripts/publish-wordpress-learning-hub-course1-v2.mjs
       - name: Build guided 18-lesson Course 1 learning UI

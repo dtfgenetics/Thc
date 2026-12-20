@@ -1,14 +1,20 @@
+const canonicalOrigin = 'https://dtfseeds.com';
 const transient = status => status === 429 || status >= 500;
 
 export function createCourse1WordPressRequest({
   site, authorization, fetchImpl = fetch,
   sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
 }) {
+  if (site !== canonicalOrigin) throw new Error('Course 1 writes require the canonical WordPress HTTPS origin.');
   return async (path, options = {}) => {
     const method = (options.method || 'GET').toUpperCase();
-    const read = method === 'GET' || method === 'HEAD';
+    if (method !== 'GET' && method !== 'POST') throw new Error('Unsupported Course 1 WordPress method.');
+    const read = method === 'GET';
     const limit = read ? 3 : 1;
-    const url = new URL(site + path);
+    const url = new URL(path, canonicalOrigin);
+    if (url.origin !== canonicalOrigin || url.username || url.password || url.hash
+      || !/^\/wp-json\/wp\/v2\/pages(?:\/[1-9]\d*)?$/.test(url.pathname)
+      || (!read && url.search)) throw new Error('Unsupported Course 1 WordPress endpoint.');
     const requestLabel = `${method} ${url.pathname}`;
     for (let attempt = 1; attempt <= limit; attempt++) {
       let response, text;
