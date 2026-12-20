@@ -109,3 +109,40 @@ test('only obsolete checks for the same pull request may be canceled',()=>{
   assert.doesNotMatch(assetCI,/^\s*environment:\s*production/m);
   assert.match(assetCI,/Build responsive WebP derivatives/);
 });
+
+test('IPv4 preflight preserves the final URL for canonical lesson verification',async()=>{
+  const [{execFile},{promisify},{fileURLToPath}]=await Promise.all([
+    import('node:child_process'),import('node:util'),import('node:url')
+  ]);
+  const bootstrap=fileURLToPath(new URL('./wordpress-ipv4-fetch-bootstrap.mjs', import.meta.url));
+  const fixture=`
+    import https from 'node:https';
+    import { EventEmitter } from 'node:events';
+    import assert from 'node:assert/strict';
+    const seen=[];
+    https.request = (url, options, receive) => {
+      seen.push({url:url.href,family:options.family});
+      const request = new EventEmitter();
+      request.end = () => queueMicrotask(() => {
+        const response = new EventEmitter();
+        response.resume=()=>{};
+        response.statusCode = url.pathname === '/from/' ? 302 : 200;
+        response.headers = response.statusCode===302 ? {location:'/learn/encyclopedia/thc-enc-041/'} : {'content-type':'text/html'};
+        receive(response);
+        if(response.statusCode===200) { response.emit('data','protected readback'); response.emit('end'); }
+      });
+      return request;
+    };
+    await import(process.argv[1]);
+    const final='https://dtfseeds.com/learn/encyclopedia/thc-enc-041/';
+    const direct=await fetch(final);
+    assert.equal(direct.url,final);
+    assert.equal(direct.redirected,false);
+    assert.equal(await direct.text(),'protected readback');
+    const redirected=await fetch('https://dtfseeds.com/from/');
+    assert.equal(redirected.url,final);
+    assert.equal(redirected.redirected,true);
+    assert.deepEqual(seen.map(row=>row.family),[4,4,4]);
+  `;
+  await promisify(execFile)(process.execPath,['--input-type=module','--eval',fixture,bootstrap],{timeout:10000});
+});

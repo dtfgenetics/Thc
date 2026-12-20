@@ -7,6 +7,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {renderVisualCredit} from './lib/encyclopedia-visual-attribution.mjs';
 
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'thc-wordpress-visual-parity-'));
 const script=path.join(path.dirname(fileURLToPath(import.meta.url)),'audit-wordpress-encyclopedia-visual-parity.mjs');
@@ -58,8 +59,40 @@ try{
   save([record]);
   let result=await run(env);
   assert.equal(result.code,0,`Expected full page and image verification PASS: ${result.stderr} ${result.stdout}`);
+
   let audit=JSON.parse(fs.readFileSync(evidence,'utf8'));
   assert.deepEqual(audit.summary,{expected:1,verified:1,failures:0,passed:true});
+
+  const attribution={title:'Reference & Plate',creator:'A < B',sourcePage:'https://commons.wikimedia.org/wiki/File:Reference.jpg',
+    licenseId:'CC-BY-SA-3.0',modifications:'Resized and encoded as WebP.',caption:'Comparative example; not a cannabis specimen.'};
+  const approved={id:record.id,assetPath:filename,altText:alt,attribution};
+  fs.writeFileSync(map,JSON.stringify({items:[approved]}));
+  assert.notEqual((await run(env)).code,0,'Publisher must not certify a missing credit');
+  const credit=renderVisualCredit(approved);
+  const renderPublisherFigure=new Function('esc','renderVisualCredit',figureTemplate+'\nreturn visualBlock;')(
+    s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;'),renderVisualCredit);
+  const rendered=renderPublisherFigure({item:{...approved,title:'Root tip'},media:{source_url:record.mediaSourceUrl}});
+  assert.ok(rendered.includes(credit+'</figcaption>'),'Publisher must place credit in visitor-facing figcaption');
+  assert.match(credit,/Reference &amp; Plate/);
+  assert.match(credit,/A &lt; B/);
+  assert.ok(credit.includes('<a href="https://creativecommons.org/licenses/by-sa/3.0/">'));
+  const img=url=>'<img src="'+url+'" alt="Root tip &amp; division zones">';
+  render=url=>img(url)+'<figcaption>Comparison'+credit+'</figcaption>';
+  assert.equal((await run(env)).code,0,'Exact credit inside figure caption failed');
+  render=url=>img(url)+credit+'<figcaption>Credit outside the caption</figcaption>';
+  assert.notEqual((await run(env)).code,0,'Credit outside figcaption passed');
+  render=url=>img(url)+'<figcaption>'+credit.replace('A &lt; B','Another author')+'</figcaption>';
+  assert.notEqual((await run(env)).code,0,'Wrong creator passed');
+  render=url=>img(url)+'<figcaption>'+credit.replace('Resized and encoded as WebP.','')+'</figcaption>';
+  assert.notEqual((await run(env)).code,0,'Missing change notice passed');
+  assert.throws(()=>renderVisualCredit({...approved,attribution:{...attribution,sourcePage:'https://untrusted.invalid/wiki/File:Reference.jpg'}}),/Wikimedia Commons/);
+  assert.throws(()=>renderVisualCredit({...approved,attribution:{...attribution,licenseId:'unknown'}}),/unsupported/);
+  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'PD-author'}}),/Public domain/);
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC0-1.0'}}).includes('<a href="https://creativecommons.org/publicdomain/zero/1.0/">'));
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-SA-4.0'}}).includes('<a href="https://creativecommons.org/licenses/by-sa/4.0/">'));
+  assert.ok(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-4.0'}}).includes('<a href="https://creativecommons.org/licenses/by/4.0/">'));
+  render=null;
+  fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:filename,altText:alt}]}));
   render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';
   assert.notEqual((await run(env)).code,0,'A script-dependent placeholder is not proof that an approved image is displayed');
   render=url=>'<img src="'+url+'" alt="Generic diagram">';
@@ -93,7 +126,7 @@ try{
   assert.notEqual((await run(env)).code,0,'Untrusted image origin passed');
   save([]);
   assert.notEqual((await run(env)).code,0,'Empty publication proof passed');
-  console.log('WordPress visual live parity PASS: direct images with exact descriptions matched; placeholders, wrong alternative text or sources, tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
+  console.log('WordPress visual live parity PASS: direct images, exact descriptions, and visible credits matched; missing or altered credits, placeholders, wrong alternative text or sources, tampered bytes, missing image/figure, bad MIME, forged hash, duplicate rows, untrusted host and empty proof rejected.');
 }finally{
   await new Promise(resolve=>server.close(resolve));
   fs.rmSync(root,{recursive:true,force:true});

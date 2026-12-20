@@ -158,7 +158,18 @@ if (validateOnly) {
     const { nav, bypass } = renderCourse1LessonNavigation(rows, index, local.course.route);
     const expectedNext = atModuleEnd ? local.course.route + 'test-module-' + row.module + '/' : next.route;
     must(nav.includes(`href="${esc(expectedNext)}"`), `${row.id}: incorrect lesson progression link.`);
-    must(!atModuleEnd || !next || bypass.includes(`href="${esc(next.route)}"`), `${row.id}: optional next-module link missing.`);
+    const previous = rows[index - 1];
+    if (previous) {
+      must(nav.includes(`href="${esc(previous.route)}"`), `${row.id}: previous lesson link missing.`);
+    } else {
+      must(!nav.includes('<small>Previous</small>'), `${row.id}: first lesson must not have a previous link.`);
+    }
+    if (atModuleEnd && next) {
+      must(bypass.includes(`href="${esc(next.route)}"`), `${row.id}: optional next-module link missing.`);
+      must(!nav.includes(`href="${esc(next.route)}"`), `${row.id}: primary navigation must not bypass the module learning test.`);
+    } else {
+      must(!bypass, `${row.id}: an alternate progression link should only appear between modules.`);
+    }
   }
   console.log(JSON.stringify({result:'success', courseId:local.course.id, lessons:ui.lessons.length, approvedVisuals:ui.lessons.filter(x=>x.visual.status==='approved').length}, null, 2));
   process.exit(0);
