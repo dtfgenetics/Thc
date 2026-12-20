@@ -89,6 +89,8 @@ try{
   assert.throws(()=>renderVisualCredit({...approved,attribution:{...attribution,licenseId:'unknown'}}),/unsupported/);
   assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'PD-author'}}),/Public domain/);
   assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC0-1.0'}}),/publicdomain\/zero\/1\.0/);
+  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-SA-4.0'}}),/creativecommons\.org\/licenses\/by-sa\/4\.0\//);
+  assert.match(renderVisualCredit({...approved,attribution:{...attribution,licenseId:'CC-BY-4.0'}}),/creativecommons\.org\/licenses\/by\/4\.0\//);
   render=null;
   fs.writeFileSync(map,JSON.stringify({items:[{id:record.id,assetPath:filename,altText:alt}]}));
   render=url=>'<img data-lazyloaded="1" src="'+placeholder+'" data-src="'+url+'" alt="Root tip &amp; division zones">';

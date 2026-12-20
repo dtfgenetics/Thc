@@ -2,6 +2,8 @@
 // retain their original markup; an incomplete credit must fail before writes.
 const licenses=new Map([
   ['CC-BY-SA-3.0',['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']],
+  ['CC-BY-SA-4.0',['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/']],
+  ['CC-BY-4.0',['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/']],
   ['CC0-1.0',['CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/']],
   ['PD-author',['Public domain (rightsholder release)',null]],
 ]);
