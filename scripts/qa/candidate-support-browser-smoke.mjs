@@ -10,7 +10,7 @@ const refs = {
   "contact": "7c3d5165c20aeeaa75ec668631499ec881a59467",
   "support": "8e8bbeb7981c67811a0f277c715f62a7d1efc12d",
   "editorial": "b1dd1a79970ec2b56cbbbdeecca92caebd52c7ea",
-  "projects": "62cd661214919b6a1772a0ab32eadef3f6212c56"
+  "projects": "d688b700da464d3dcfab4346009784607b4f0c36"
 };
 const readCandidate = (ref,path) => execFileSync('git',['show',ref+':'+path],{encoding:'utf8',maxBuffer:8*1024*1024});
 for (const ref of Object.values(refs)) {
@@ -43,6 +43,9 @@ try {
   ];
   browser=await chromium.launch({headless:true});
   const output=[];
+  const failures=[];
+  mkdirSync('.artifacts/candidate-ux',{recursive:true});
+  const persist=()=>writeFileSync('.artifacts/candidate-ux/results.json',JSON.stringify({passed:output,failed:failures},null,2)+'\n');
   for (const width of [320,390,768,1024,1440]) for (const item of cases) {
     const context=await browser.newContext({viewport:{width,height:900},hasTouch:width===390,javaScriptEnabled:false});
     try {
@@ -76,13 +79,16 @@ try {
         await overflow('expanded');
         await page.keyboard.press('Space');
         assert.equal(await state.getAttribute('open'),null,item.name+' keyboard collapse');
-        if(width===390){await summary.tap();assert.notEqual(await state.getAttribute('open'),null,item.name+' touch expand');await summary.tap();assert.equal(await state.getAttribute('open'),null);}
+        if(width===390){await summary.tap({timeout:8000});assert.notEqual(await state.getAttribute('open'),null,item.name+' touch expand');await summary.tap({timeout:8000});assert.equal(await state.getAttribute('open'),null);}
       }
       const result={page:item.name,sha:item.sha,width,disclosures:item.count,primaryDestinations:item.links.length,keyboard:true,noJavaScript:true,overflow:false};
       output.push(result);console.log(JSON.stringify(result));
-    } finally {await context.close();}
+    } catch (error) {
+      const result={page:item.name,sha:item.sha,width,error:String(error)};
+      failures.push(result);console.error(JSON.stringify(result));
+    } finally {await context.close();persist();}
   }
-  mkdirSync('.artifacts/candidate-ux',{recursive:true});
-  writeFileSync('.artifacts/candidate-ux/results.json',JSON.stringify(output,null,2)+'\n');
-  assert.equal(output.length,35);
+  persist();
+  assert.equal(output.length+failures.length,35);
+  assert.deepEqual(failures,[],'One or more candidate viewport tests failed');
 } finally {await browser?.close();rmSync(fixture,{recursive:true,force:true});}
