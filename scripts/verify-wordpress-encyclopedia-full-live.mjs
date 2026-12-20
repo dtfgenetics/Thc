@@ -33,15 +33,16 @@ if(ids.length!==420||actualIds.size!==420||missing.length||unexpected.length){
 // Match the fingerprint contract used by the canonical WordPress publisher.
 
 const scope=visualReleaseScope();
-const requestedIds=scope.lessonId?[scope.lessonId]:ids;
-const requestedFiles=scope.lessonId
-  ? manifest.lessonFiles.filter(file=>path.basename(file).toUpperCase()===scope.lessonId+'.JSON')
+const requestedIds=scope.lessonIds??ids;
+const requestedSet=new Set(requestedIds);
+const requestedFiles=scope.lessonIds
+  ? manifest.lessonFiles.filter(file=>requestedSet.has(path.basename(file,'.json').toUpperCase()))
   : manifest.lessonFiles;
 if(requestedFiles.length!==requestedIds.length) throw new Error('Requested lesson is missing from the full publication manifest.');
 
 const expectedFingerprints=new Map(requestedFiles.map(file=>{
   const lesson=JSON.parse(fs.readFileSync(file,'utf8'));
-  if(!requestedIds.includes(lesson.id)) throw new Error(`Unexpected lesson identity in ${file}: ${lesson.id}`);
+  if(!requestedSet.has(lesson.id)) throw new Error(`Unexpected lesson identity in ${file}: ${lesson.id}`);
   return [lesson.id,fingerprintOf(lesson)];
 }));
 const queue=[...requestedIds], failures=[];
