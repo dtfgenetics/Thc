@@ -34,8 +34,15 @@ const textLines=(lines,x,y,dy=30,cls='body')=>lines.map((line,i)=>`<text class="
 // A curated placement may publish only the alternative text reviewed for
 // that exact file. Never guess from the title, caption or a nearby image.
 const altMaps=new Map();
+const altControls=JSON.parse(fs.readFileSync(path.join(root,'data','encyclopedia-approved-visual-alt-sources.json'),'utf8'));
+if(altControls?.schemaVersion!==1||!Array.isArray(altControls.items)) throw new Error('Invalid approved visual alternative-text bindings.');
+const altById=new Map(altControls.items.map(item=>[item.id,item]));
+if(altById.size!==altControls.items.length) throw new Error('Duplicate approved visual alternative-text binding.');
+
 function curatedAlt(item){
-  const name=item.altSourceMap;
+  const binding=altById.get(item.id);
+  if(!binding||binding.assetPath!==item.assetPath) throw new Error(`${item.id}: no approved alternative-text binding for this exact raster.`);
+  const name=binding.altSourceMap;
   if(typeof name!=='string'||!(/^[a-z0-9-]+-v6-visual-map\.json$/).test(name)) throw new Error(`${item.id}: missing or invalid approved alternative-text source.`);
   if(!altMaps.has(name)){
     const source=JSON.parse(fs.readFileSync(path.join(encyclopediaMapRoot,'..',name),'utf8'));

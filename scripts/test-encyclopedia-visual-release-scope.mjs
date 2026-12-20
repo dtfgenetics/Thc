@@ -70,3 +70,20 @@ test('live verifier requires the full 420-entry authorization manifest but only 
     await rm(dir,{recursive:true,force:true});
   }
 });
+
+test('qualification-only changes do not start unrelated WordPress writers or destructive quarantine',()=>{
+  const workflow=file=>readFileSync(new URL('../.github/workflows/'+file,import.meta.url),'utf8');
+  const copy=workflow('wordpress-encyclopedia-copy-repair.yml');
+  assert.doesNotMatch(copy,/^\s*- '\.github\/workflows\/wordpress-encyclopedia-(?:copy-repair|production)\.yml'$/m);
+  assert.match(copy,/content\/encyclopedia\/volume-\*\/lessons\/\*\*/);
+  const learning=workflow('wordpress-learning-experience-v3-production.yml');
+  assert.doesNotMatch(learning,/^\s*- (?:scripts\/validate-education-visual-system\.mjs|\.github\/workflows\/wordpress-learning-experience-v3-production\.yml)$/m);
+  assert.match(learning,/scripts\/rebuild-wordpress-learning-experience-v3\.mjs/);
+  const quarantine=workflow('wordpress-visual-quality-quarantine-v2.yml');
+  assert.doesNotMatch(quarantine,/^\s*- Deploy DTFSeeds Education Assets$/m);
+  assert.match(quarantine,/workflow_run\.event != 'pull_request'/);
+  assert.match(quarantine,/schedule:\s*\n\s*- cron:/);
+  assert.match(quarantine,/site\/wordpress\/visual-quality-policy\.json/);
+  assert.match(quarantine,/site\/wordpress\/assets\/infographics\/\*\*/);
+  assert.match(quarantine,/Publish THC Infographics to WordPress Production/);
+});
