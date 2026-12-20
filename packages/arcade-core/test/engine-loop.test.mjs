@@ -195,7 +195,7 @@ test('opt-in shared input is disabled on a terminal result and destroyed with it
   engine.destroy();engine.destroy();assert.equal(destroys,1);
 });
 
-test('performance integration records unclamped rendered intervals and resets on resume',async t=>{
+test('performance integration records unclamped rendered intervals and preserves history on resume',async t=>{
   const {PerformanceMonitor}=await import('../dist/core/PerformanceMonitor.js');
   const {engine,tick}=fixture(t,step);
   engine.settings.quality='auto';
@@ -209,7 +209,16 @@ test('performance integration records unclamped rendered intervals and resets on
   assert.equal(p.effectiveQuality,'medium');assert.equal(engine.getSettings().quality,'auto');
   tick(134);assert.equal(rendered.at(-1),'medium');
   engine.updateSettings({quality:'high'});assert.equal(engine.getEffectiveQuality(),'high');
-  engine.pause();engine.resume();tick(9000);assert.equal(engine.getDiagnostics().performance.sampleCount,0);
+  const beforePause=engine.getDiagnostics().performance;
+  engine.pause();
+  document.hidden=true;engine.resume();assert.equal(engine.getState(),'paused');
+  assert.equal(engine.getDiagnostics().performance,beforePause);
+  document.hidden=false;engine.resume();tick(9000);
+  assert.equal(engine.getDiagnostics().performance.sampleCount,beforePause.sampleCount);
+  assert.equal(engine.getDiagnostics().performance.droppedSimulationMsTotal,beforePause.droppedSimulationMsTotal);
+  engine.restart();assert.equal(engine.getDiagnostics().performance.sampleCount,0);
+  engine.destroy();engine.performanceMonitor.recordFrame({intervalMs:16});
+  assert.equal(engine.getDiagnostics().performance.sampleCount,0);
 });
 
 

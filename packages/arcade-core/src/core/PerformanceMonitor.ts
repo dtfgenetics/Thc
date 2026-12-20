@@ -26,6 +26,8 @@ export interface PerformanceSnapshot {
   readonly jitter: number; readonly longFrameCount: number; readonly longFrameThresholdMs: number;
   readonly simulationStepsInWindow: number; readonly simulationHz: number;
   readonly droppedSimulationMsTotal: number; readonly droppedSimulationMsInWindow: number;
+  /** Estimated missed target-cadence opportunities in the rolling window; null when uncapped. */
+  readonly estimatedMissedRenderOpportunities: number | null;
   readonly targetFps: number; readonly mode: QualityMode; readonly effectiveQuality: EffectiveQuality;
   readonly lastDowngradeAt: number | null; readonly lastUpgradeAt: number | null;
 }
@@ -43,6 +45,8 @@ interface Sample {interval:number;steps:number;dropped:number}
 export class PerformanceMonitor {
   private readonly samples: Sample[]=[];
   private cursor=0;
+  private paused=false;
+  private disposed=false;
   private intervalSum=0; private stepSum=0; private droppedSum=0; private totalDropped=0;
   private readonly capacity:number; private readonly warmup:number; private readonly target:number;
   private readonly degrade:number; private readonly recover:number; private readonly downWait:number; private readonly upWait:number;
@@ -69,17 +73,19 @@ export class PerformanceMonitor {
     this.effective=validTier(options.initialQuality)?options.initialQuality:'high';
   }
   recordFrame(report:FrameReport):void {
+    if(this.paused||this.disposed)return;
     const interval=report.intervalMs;
     // Reject nonsensical intervals instead of treating them as measurements.
     if(!Number.isFinite(interval)||interval<0.001||interval>Number.MAX_SAFE_INTEGER)return;
     const steps=Math.floor(bounded(report.simulationSteps,0,0,Number.MAX_SAFE_INTEGER));
     const dropped=bounded(report.droppedSimulationMs,0,0,Number.MAX_SAFE_INTEGER);
-    const sample={interval,steps,dropped};
+    let sample:Sample;
     if(this.samples.length===this.capacity){
       const old=this.samples[this.cursor];
       this.intervalSum-=old.interval;this.stepSum-=old.steps;this.droppedSum-=old.dropped;
-      this.samples[this.cursor]=sample;
-    }else this.samples.push(sample);
+      sample=old;
+      sample.interval=interval;sample.steps=steps;sample.dropped=dropped;
+    }else {sample={interval,steps,dropped};this.samples.push(sample);}
     this.cursor=(this.cursor+1)%this.capacity;
     this.intervalSum+=interval;this.stepSum+=steps;this.droppedSum+=dropped;
     this.totalDropped=Math.min(Number.MAX_SAFE_INTEGER,this.totalDropped+dropped);
@@ -109,7 +115,7 @@ export class PerformanceMonitor {
     this.down=this.up=0;this.notify();
   }
   setMode(mode:QualityMode):void {
-    if(mode!=='auto'&&!validTier(mode)||this.mode===mode)return;
+    if(this.disposed||(mode!=='auto'&&!validTier(mode))||this.mode===mode)return;
     this.mode=mode;this.cached=null;this.down=this.up=0;
     // Resume auto from selected tier, without counting time in manual mode as cooldown.
     this.lastChange=this.timestamp();
@@ -117,6 +123,11 @@ export class PerformanceMonitor {
   }
   getMode(){return this.mode;}
   getEffectiveQuality(){return this.effective;}
+  /** Ignore samples during suspension and restart adaptation after resume. */
+  pause():void {if(this.disposed||this.paused)return;this.paused=true;this.down=this.up=0;}
+  resume():void {if(this.disposed||!this.paused)return;this.paused=false;this.down=this.up=0;this.lastChange=this.timestamp();}
+  /** Terminal lifecycle operation; subsequent samples and mode changes are ignored. */
+  dispose():void {if(this.disposed)return;this.reset();this.disposed=true;}
   reset(){
     this.samples.length=0;this.cursor=0;this.intervalSum=this.stepSum=this.droppedSum=this.totalDropped=0;
     this.down=this.up=0;this.lastDown=this.lastUp=this.lastChange=null;this.cached=null;
@@ -132,6 +143,7 @@ export class PerformanceMonitor {
       variance,jitter:Math.sqrt(variance),longFrameCount:sorted.filter(v=>v>this.longMs).length,longFrameThresholdMs:this.longMs,
       simulationStepsInWindow:Math.max(0,this.stepSum),simulationHz:n?Math.max(0,this.stepSum)*1000/this.intervalSum:0,
       droppedSimulationMsTotal:this.totalDropped,droppedSimulationMsInWindow:Math.max(0,this.droppedSum),
+      estimatedMissedRenderOpportunities:this.target===0?null:sorted.reduce((sum,ms)=>Math.min(Number.MAX_SAFE_INTEGER,sum+Math.max(0,Math.round(ms*this.target/1000)-1)),0),
       targetFps:this.target,mode:this.mode,effectiveQuality:this.effective,lastDowngradeAt:this.lastDown,lastUpgradeAt:this.lastUp
     });
   }
