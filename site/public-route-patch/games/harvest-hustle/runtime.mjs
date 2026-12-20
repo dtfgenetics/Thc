@@ -10,6 +10,10 @@ import {
   applyStation,
   shiftRank
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("harvest-hustle", "Finish three batches before time runs out.", "shift", "points");
+mission(null, false);
 
 const BATCH_KEYS = ['q', 'w', 'e', 'r'];
 
@@ -156,6 +160,7 @@ function selectBatchByIndex(index, announce = true) {
 }
 
 function renderStats() {
+  mission(state.code, state.status === 'complete' && state.completed >= 3, state.score);
   const percent = Math.max(0, Math.min(100, (state.timeRemaining / data.shiftSeconds) * 100));
   ui.timer.textContent = `${state.timeRemaining}s`;
   ui.score.textContent = String(state.score);

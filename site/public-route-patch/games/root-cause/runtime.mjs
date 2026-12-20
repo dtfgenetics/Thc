@@ -13,6 +13,10 @@ import {
   isValidRootCode,
   runGrade
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("root-cause", "Solve every case in one run.", "case", "points");
+mission(null, false);
 
 const ui = Object.fromEntries([
   'load-status','round-stat','score-stat','solved-stat','inspection-stat','case-stage','case-title','case-summary','environment','plant-visual','symptoms','evidence','guess-status','feedback','next-case','inspections','diagnoses','case-code','new-code','share-run','history','announce'
@@ -218,6 +222,7 @@ function renderComplete() {
 }
 
 function render() {
+  mission(state.code, state.status === 'complete' && state.solved === state.caseOrder.length, state.score);
   ui['score-stat'].textContent = state.score;
   ui['solved-stat'].textContent = `${state.solved} / ${state.caseOrder.length}`;
   if (state.status === 'complete') return renderComplete();
@@ -278,9 +283,7 @@ ui['share-run'].addEventListener('click', async () => {
 
 async function boot() {
   try {
-    const response = await fetch('./data/cases.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    data = await response.json();
+    data = JSON.parse(document.getElementById('arcade-bank').textContent);
     if (data.cases?.length !== 12) throw new Error('Expected 12 case files.');
     if (data.diagnoses?.length !== 12) throw new Error('Expected 12 diagnoses.');
     data.diagnoses.forEach((item) => diagnosisById.set(item.id, item));

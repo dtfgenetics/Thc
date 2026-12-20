@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -12,8 +13,7 @@ const accessibilityCss = fs.readFileSync('site/public-route-patch/games/grow-roo
 const accessibilityJs = fs.readFileSync('site/public-route-patch/games/grow-room-defense/accessibility-v1.js', 'utf8');
 
 assert.equal(publicEngine, canonicalEngine, 'public engine.mjs must exactly match canonical Grow Room Defense engine');
-assert.match(bootstrap, /import\('\.\/runtime\.mjs'\)/, 'app.js must delegate to runtime.mjs');
-assert.ok(bootstrap.length < 1500, 'app.js must remain a thin compatibility bootstrap');
+assert.equal(bootstrap, buildGame('grow-room-defense'), 'Rebuild with node scripts/build-arcade.mjs');
 
 assert.match(runtime, /from '\.\/engine\.mjs';/, 'browser runtime must import canonical public engine');
 assert.match(runtime, /from '\/games\/shared-platform\/index\.mjs';/, 'runtime must use shared clipboard helper');

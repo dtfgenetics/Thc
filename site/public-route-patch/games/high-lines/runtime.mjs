@@ -13,6 +13,10 @@ import {
   resetArtwork,
   createAgentObservation
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("high-lines", "Fill every region and find all three hidden objects.", "lines", "points");
+mission(null, false);
 
 const SAVE_SCHEMA_VERSION = 1;
 const SAVE_KEY_PREFIX = 'dtf-high-lines:v1:';
@@ -409,6 +413,7 @@ function renderHiddenList() {
 
 function renderStats() {
   const progress = progressForState(state, data);
+  mission(state.code, progress.complete, state.score);
   ui.progress.style.width = `${progress.percent}%`;
   ui.progressText.textContent = `${progress.percent}%`;
   ui.colored.textContent = `${progress.colored} / ${progress.totalRegions}`;

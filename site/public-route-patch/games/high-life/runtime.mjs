@@ -8,6 +8,10 @@ import {
   legalActions,
   takeTurn
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("high-life", "Finish all 18 turns to set a legacy score.", null, "points");
+mission(null, false);
 
 const SAVE_KEY = 'dtf-high-life-save-v1';
 const SAVE_VERSION = 3;
@@ -343,6 +347,7 @@ function resolveTurn(actionId) {
 }
 
 function showResults() {
+  mission(null, state.complete, state.finalScore);
   storageRemove(SAVE_KEY);
   refreshSaveControls();
   ui.game.hidden = true;
@@ -372,6 +377,7 @@ function continueGame() {
 }
 
 function enterGame(nextState, { pendingEvent = false } = {}) {
+  mission(null, false);
   state = nextState;
   ui.setup.hidden = true;
   ui.results.hidden = true;

@@ -65,7 +65,7 @@ jobs:
             if (!source.includes(text)) throw new Error(`missing ${label}: ${text}`);
           };
           requireText(html, '<link rel="canonical" href="https://dtfseeds.com/games/pheno-draft/">', 'canonical route');
-          requireText(html, '<script defer src="./app.js"></script>', 'classic deferred entrypoint');
+          requireText(html, '<script defer src="./app.js?v=arcade-20261217-1"></script>', 'classic deferred entrypoint');
           requireText(html, 'id="pheno-draft-data"', 'embedded canonical card data');
           requireText(html, 'pheno-draft-v2.css', 'comparison visual layer');
           requireText(html, 'Game boundary:', 'content boundary');

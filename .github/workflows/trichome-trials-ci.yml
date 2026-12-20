@@ -65,7 +65,7 @@ jobs:
           requireText(html, '<link rel="stylesheet" href="./confidence.css">', 'confidence style asset');
           requireText(html, 'trichome-trials-v2.css', 'scorecard visual layer');
           requireText(html, 'Confidence calls:', 'confidence instructions');
-          requireText(html, '<script defer src="./app.js"></script>', 'classic deferred entrypoint');
+          requireText(html, '<script defer src="./app.js?v=arcade-20261217-1"></script>', 'classic deferred entrypoint');
           requireText(html, 'id="trichome-trials-data"', 'embedded canonical judging data');
           requireText(html, 'Game boundary:', 'fictional content boundary');
           requireText(runtime, 'MAX_CONFIDENCE_CALLS', 'confidence call limit');
