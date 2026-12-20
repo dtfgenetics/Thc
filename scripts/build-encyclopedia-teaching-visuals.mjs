@@ -31,6 +31,22 @@ const wrap=(value,max=58,lines=3)=>{
   return out.slice(0,lines);
 };
 const textLines=(lines,x,y,dy=30,cls='body')=>lines.map((line,i)=>`<text class="${cls}" x="${x}" y="${y+i*dy}">${esc(line)}</text>`).join('\n');
+// A curated placement may publish only the alternative text reviewed for
+// that exact file. Never guess from the title, caption or a nearby image.
+const altMaps=new Map();
+function curatedAlt(item){
+  const name=item.altSourceMap;
+  if(typeof name!=='string'||!(/^[a-z0-9-]+-v6-visual-map\.json$/).test(name)) throw new Error(`${item.id}: missing or invalid approved alternative-text source.`);
+  if(!altMaps.has(name)){
+    const source=JSON.parse(fs.readFileSync(path.join(encyclopediaMapRoot,'..',name),'utf8'));
+    if(source?.schemaVersion!==1||!source.chapters||Object.values(source.chapters).some(rows=>!Array.isArray(rows))) throw new Error(`Invalid approved alternative-text map: ${name}`);
+    altMaps.set(name,Object.values(source.chapters).flat());
+  }
+  const exact=altMaps.get(name).filter(row=>row?.file===item.assetPath);
+  const alt=exact[0]?.alt;
+  if(exact.length!==1||typeof alt!=='string'||!alt.trim()) throw new Error(`${item.id}: expected one approved alternative-text entry for ${item.assetPath} in ${name}.`);
+  return {altText:alt,altSourcePath:`site/wordpress/education/${name}`};
+}
 function loadCuratedVisualMap(){
   const curated=new Map();
   const files=fs.readdirSync(encyclopediaMapRoot)
@@ -103,7 +119,7 @@ for(const lesson of lessons){
   const curated=curatedVisualById.get(lesson.id)||null;
   if(curated){
     if(curated.title&&clean(curated.title)!==clean(lesson.title)) throw new Error(`${lesson.id}: curated visual title does not match canonical lesson title.`);
-    items.push({id:lesson.id,title:lesson.title,assetPath:curated.assetPath,assetKind:'existing-canonical-raster',assetSource:`curated:${curated.mapFile}`,altText:`${lesson.title} — controlled companion teaching visual`});
+    items.push({id:lesson.id,title:lesson.title,assetPath:curated.assetPath,assetKind:'existing-canonical-raster',assetSource:`curated:${curated.mapFile}`,...curatedAlt(curated)});
     reused+=1;
     continue;
   }
