@@ -1,0 +1,28 @@
+name: Encyclopedia Commons acquisition pilot
+on:
+  pull_request:
+    paths:
+      - scripts/acquire-encyclopedia-commons.py
+      - .github/workflows/encyclopedia-commons-acquisition.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - run: python -m py_compile scripts/acquire-encyclopedia-commons.py
+      - run: python scripts/acquire-encyclopedia-commons.py --output acquisition-quarantine --limit 100 --user-agent "THC-Encyclopedia-Acquisition/1.0 (https://github.com/dtfgenetics/Thc)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commons-quarantine
+          path: acquisition-quarantine/
+          if-no-files-found: warn
+          retention-days: 14
