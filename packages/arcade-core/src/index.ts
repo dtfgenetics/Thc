@@ -13,3 +13,6 @@ export { PerformanceMonitor } from './core/PerformanceMonitor.js';
 export type { PerformanceMonitorOptions, PerformanceSnapshot, FrameReport, QualityMode, EffectiveQuality } from './core/PerformanceMonitor.js';
 export { detectCapabilities } from './core/CapabilityDetector.js';
 export type { CapabilityEnvironment, DeviceCapabilities, RecommendedQuality } from './core/CapabilityDetector.js';
+
+export { AudioManager } from './core/AudioManager.js';
+export type { AudioContextLike, AudioContextConstructor, AudioEnvironment, AudioManagerOptions, AudioStats, PlayMusicOptions, PlaySfxOptions, CrossfadeOptions, StopMusicOptions } from './core/AudioManager.js';

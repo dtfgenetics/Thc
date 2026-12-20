@@ -211,3 +211,21 @@ test('performance integration records unclamped rendered intervals and resets on
   engine.updateSettings({quality:'high'});assert.equal(engine.getEffectiveQuality(),'high');
   engine.pause();engine.resume();tick(9000);assert.equal(engine.getDiagnostics().performance.sampleCount,0);
 });
+
+
+test('opt-in audio follows gameplay lifecycle and settings without affecting old adapters',t=>{
+  const {engine}=fixture(t,step);
+  const actions=[];
+  engine.audio={
+    pauseAll(){actions.push('pause')}, resumeAll(){actions.push('resume')},
+    stopMusic(opts){assert.equal(opts.fadeOutMs,0);actions.push('stopMusic');return Promise.resolve()},
+    stopAllSfx(){actions.push('stopSfx')},dispose(){actions.push('dispose')},
+    setMasterVolume(v){actions.push(v)},setMuted(v){actions.push(v)},getStats(){return {supported:true}}
+  };
+  engine.startNew();assert.equal(actions.at(-1),'resume');
+  engine.updateSettings({masterVolume:.25,muted:true});assert.deepEqual(actions.slice(-2),[.25,true]);
+  engine.pause();assert.equal(actions.at(-1),'pause');
+  engine.resume();assert.equal(actions.at(-1),'resume');
+  engine.quitToMenu();assert.deepEqual(actions.slice(-2),['stopMusic','stopSfx']);
+  engine.destroy();assert.equal(actions.at(-1),'dispose');assert.equal(engine.audio,null);
+});
