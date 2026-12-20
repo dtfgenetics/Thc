@@ -79,3 +79,17 @@ test('rolling sample reuse preserves previously published snapshots',()=>{
   const next=m.getSnapshot();assert.equal(next.avgFrameMs,32);
   assert.equal(next.simulationStepsInWindow,60);assert.equal(next.droppedSimulationMsInWindow,0);
 });
+
+test('missed render estimates respect configured cadence and remain separate from simulation drops',()=>{
+  const m=new PerformanceMonitor({targetFps:60,windowSize:30});
+  feed(m,29,1000/60);feed(m,1,50,0,7);
+  assert.equal(m.getSnapshot().estimatedMissedRenderOpportunities,2);
+  assert.equal(m.getSnapshot().droppedSimulationMsTotal,7);
+  feed(m,30,1000/60);
+  assert.equal(m.getSnapshot().estimatedMissedRenderOpportunities,0);
+  assert.equal(m.getSnapshot().droppedSimulationMsTotal,7);
+  const capped=new PerformanceMonitor({targetFps:30});
+  feed(capped,10,1000/30);assert.equal(capped.getSnapshot().estimatedMissedRenderOpportunities,0);
+  const uncapped=new PerformanceMonitor({targetFps:0});
+  feed(uncapped,1,100);assert.equal(uncapped.getSnapshot().estimatedMissedRenderOpportunities,null);
+});
