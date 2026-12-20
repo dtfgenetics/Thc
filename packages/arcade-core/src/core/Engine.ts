@@ -1,3 +1,4 @@
+import { AudioManager } from './AudioManager.js';
 import { GameLoop, type GameLoopOptions } from './GameLoop.js';
 import { PerformanceMonitor, type EffectiveQuality } from './PerformanceMonitor.js';
 import { detectCapabilities, type DeviceCapabilities } from './CapabilityDetector.js';
@@ -19,11 +20,13 @@ export interface EngineOptions { loopOptions?: GameLoopOptions; storage?: () => 
 export class Engine<T> implements UiBridge {
   private loop: GameLoop | null = null;
   private input: InputManager | null = null;
+  private audio: AudioManager | null = null;
   private session = 0;
   private startingGeneration: number | null = null;
   private stopSimulation(): void {
     this.session++;
     this.input?.setEnabled(false);
+    this.audio?.pauseAll();
     this.loop?.stop();
     this.loop = null;
   }
@@ -53,24 +56,34 @@ export class Engine<T> implements UiBridge {
     }
     this.settings = { ...defaultSettings, reducedMotion };
     this.store = new SaveStore(adapter.id, options.storage ?? (() => window.localStorage), value => adapter.validate(value));
-    this.ui = new UiManager({ shadowRoot: root, bus: this.bus, bridge: this, capabilities: { ...adapter.capabilities, returnLink: Boolean(options.onReturn) } });
+    this.ui = new UiManager({ shadowRoot: root, bus: this.bus, bridge: this, capabilities: { ...adapter.capabilities, audio: Boolean(adapter.audioOptions || adapter.capabilities?.audio), returnLink: Boolean(options.onReturn) } });
     this.ui.mount();
     const gameLayer = this.ui.getGameLayer();
     if (!gameLayer) throw new Error('The game surface could not be mounted.');
     this.adapterAttached = true;
     try {
+      if (adapter.audioOptions) {
+        this.audio = new AudioManager({ ...adapter.audioOptions, masterVolume: this.settings.masterVolume, muted: this.settings.muted });
+        this.audio.pauseAll();
+      }
       if (adapter.inputOptions && adapter.fixedUpdate) {
         this.input = new InputManager(gameLayer, { ...adapter.inputOptions, enabled: false,
           handedness: this.settings.handedness, controlScale: this.settings.controlScale });
         this.input.attach();
       }
-      adapter.mount(gameLayer, input => this.act(input), this.input ?? undefined);
+      adapter.mount(gameLayer, input => this.act(input), this.input ?? undefined, this.audio ?? undefined);
     }
     catch (error) {
       try { this.releaseAdapter(); } catch { /* keep the original startup failure */ }
       gameLayer.replaceChildren();
       this.fail(error, false);
       return;
+    }
+    if (this.audio) {
+      const unlock = (event: Event) => {
+        if (event.isTrusted && this.state === 'playing' && !document.hidden) void this.audio?.unlock();
+      };
+      for (const type of ['click', 'pointerup', 'keydown']) root.addEventListener(type, unlock, { signal: this.events.signal });
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.state === 'playing') this.pause();
@@ -86,7 +99,7 @@ export class Engine<T> implements UiBridge {
   getProgression() { return { completedRuns: this.completedRuns }; }
   getDiagnostics() {
     return { game: this.adapter.id, state: this.state, hasRun: this.gameState !== null, completedRuns: this.completedRuns,
-      capabilities: this.capabilities ?? null, performance: this.performanceMonitor?.getSnapshot() ?? null };
+      capabilities: this.capabilities ?? null, performance: this.performanceMonitor?.getSnapshot() ?? null, audio: this.audio?.getStats() ?? null };
   }
   getEffectiveQuality(): EffectiveQuality {
     return this.settings.quality !== 'auto' && this.settings.quality ? this.settings.quality : this.performanceMonitor?.getEffectiveQuality() ?? 'high';
@@ -95,11 +108,16 @@ export class Engine<T> implements UiBridge {
     return this.performanceMonitor && this.settings.quality === 'auto'
       ? { ...this.settings, quality: this.getEffectiveQuality() } : this.settings;
   }
+  private clearRunAudio(): void {
+    void this.audio?.stopMusic({ fadeOutMs: 0 });
+    this.audio?.stopAllSfx();
+  }
   startNew(): void {
     if (!this.adapterAttached || this.state === 'destroyed') return;
     // Retire the previous run before calling user-supplied initialization.
     this.stopSimulation();
     const generation = this.session;
+    this.clearRunAudio();
     this.state = 'menu';
     this.gameState = null;
     try {
@@ -138,6 +156,7 @@ export class Engine<T> implements UiBridge {
     const generation = this.session;
     const previous = this.gameState;
     const wasPlaying = this.state === 'playing';
+    this.clearRunAudio();
     this.state = 'menu';
     this.gameState = null;
     try {
@@ -162,6 +181,8 @@ export class Engine<T> implements UiBridge {
     if (partial.handedness === 'left' || partial.handedness === 'right') next.handedness = partial.handedness;
     if (Number.isFinite(partial.controlScale)) next.controlScale = clamp(partial.controlScale!, 0.75, 1.5);
     this.settings = next;
+    this.audio?.setMasterVolume(next.masterVolume);
+    this.audio?.setMuted(next.muted);
     this.performanceMonitor?.setMode(next.quality);
     this.input?.setHandedness(next.handedness);
     if (partial.controlScale !== undefined) this.input?.setControlScale(next.controlScale);
@@ -207,7 +228,9 @@ export class Engine<T> implements UiBridge {
   private releaseAdapter(): void {
     if (!this.adapterAttached) return;
     this.adapterAttached = false;
-    try { this.adapter.destroy(); } finally { this.input?.destroy(); this.input = null; }
+    try { this.adapter.destroy(); } finally {
+      try { this.input?.destroy(); } finally { this.input = null; this.audio?.dispose(); this.audio = null; }
+    }
   }
   private operation(action: () => void): SaveResult {
     if (this.state === 'destroyed') return { ok: false, error: 'The game is closed.' };
@@ -221,6 +244,7 @@ export class Engine<T> implements UiBridge {
     if (!this.adapterAttached || this.events.signal.aborted) return false;
     this.stopSimulation();
     const generation = this.session;
+    if (this.state !== 'paused' || this.gameState !== state) this.clearRunAudio();
     this.performanceMonitor?.reset();
     this.gameState = state;
     this.startingGeneration = generation;
@@ -233,6 +257,7 @@ export class Engine<T> implements UiBridge {
         return this.isCurrent(generation);
       }
       this.state = 'playing';
+      this.audio?.resumeAll();
       this.adapter.render(state, true, this.renderSettings());
       if (!this.isCurrent(generation)) return false;
       // User code can synchronously pause, restart or destroy the engine.
@@ -265,6 +290,7 @@ export class Engine<T> implements UiBridge {
           if (!result) return;
           this.stopSimulation();
           const finished = this.session;
+          this.clearRunAudio();
           this.state = 'results';
           this.completedRuns++;
           try {
@@ -310,6 +336,7 @@ export class Engine<T> implements UiBridge {
       if (result) {
         this.stopSimulation();
         activeSession = this.session;
+        this.clearRunAudio();
         this.state = 'results';
         this.completedRuns++;
       }
@@ -322,7 +349,9 @@ export class Engine<T> implements UiBridge {
   private fail(_error: unknown, recoverable = true): void {
     if (this.events.signal.aborted) return;
     this.stopSimulation();
+    this.clearRunAudio();
     this.state = 'error';
     this.ui.showError(recoverable ? 'The game could not continue. Restart or return to the menu.' : 'The game surface could not start. Reload this page to try again.', recoverable);
   }
 }
+

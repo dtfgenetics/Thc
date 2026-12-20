@@ -1,3 +1,4 @@
+import type { AudioManager, AudioManagerOptions } from './AudioManager.js';
 import type { EngineSettings } from './types.js';
 import type { InputManager, InputManagerOptions } from './InputManager.js';
 
@@ -18,6 +19,8 @@ export interface GameAdapter<State> {
   readonly capabilities?: { audio?: boolean; handedness?: boolean };
   /** Optional shared input for a fixed-step adapter. Existing adapters need not opt in. */
   readonly inputOptions?: InputManagerOptions;
+  /** Explicit opt-in: existing adapters may keep their own audio implementation. */
+  readonly audioOptions?: AudioManagerOptions;
   /** Opt in to fixed simulation; null means no change. */
   fixedUpdate?(state: State, dtMs: number, input?: InputManager): { state: State; event: GameAction } | null;
   /** Optional interpolated rendering; regular render still handles lifecycle transitions. */
@@ -25,9 +28,10 @@ export interface GameAdapter<State> {
   newGame(): State;
   validate(input: unknown): State | null;
   score(state: State): number;
-  mount(layer: HTMLElement, action: (input: unknown) => void, input?: InputManager): void;
+  mount(layer: HTMLElement, action: (input: unknown) => void, input?: InputManager, audio?: AudioManager): void;
   act(state: State, input: unknown): { state: State; event: GameAction } | null;
   render(state: State, active: boolean, settings: Readonly<EngineSettings>): void;
   focus?(): void;
   destroy(): void;
 }
+

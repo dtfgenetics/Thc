@@ -78,3 +78,22 @@ the baseline; paused time is excluded. Statistics are provisional until warmup
 completes. Automatic adaptation requires sustained degradation/recovery and
 cooldowns; manual tiers override it. Capability recommendations are startup
 heuristics, not benchmarks or guarantees of GPU usability.
+
+
+### Shared audio (opt-in)
+
+Set `adapter.audioOptions = {}` to receive an AudioManager as the fourth
+`mount(layer, action, input, audio)` argument. Existing adapters retain
+their own audio implementations. The engine supplies master volume and mute
+settings, attempts unlock only on trusted gameplay gestures, suspends on pause
+and visibility loss, resumes only with gameplay, clears voices on run changes
+and disposes on teardown. Menu/result sounds are intentionally not automatically
+played; the shared graph is gameplay-only. Adapters should handle a false
+unlock/playback result and may retry unlock directly in a trusted gesture.
+The first asynchronous unlock may complete after the initial render.
+
+Register or decode owned/licensed audio buffers explicitly. Decoding clones
+input bytes and rejects superseded completions; callers unregister unused
+buffers. Effects are capped at 8 by default (1–64); crossfades retain at most
+one outgoing music voice. No extra frame loop or timers are used. Diagnostics
+report observed context state, not whether a device can actually produce sound.
