@@ -209,3 +209,43 @@ test('manifest progress observer can cancel before a fetch starts',async()=>{
   const r=await m.loadManifest(specs,{onProgress:p=>{if(p.status==='loading')m.cancelAll()}});
   assert.equal(calls,0);assert.equal(r.cancelled,true);assert.equal(r.failed.length,2);
 });
+test('transient network and 429 retries, exhaustion and retry-zero behavior',async()=>{
+  let attempts=0;
+  const m=make(async()=>{attempts++;if(attempts===1)throw Error('network');if(attempts===2)return new Response(null,{status:429});return new Response('ok')},{retryBackoffMs:0});
+  assert.equal(await m.load({key:'a',kind:'text',url:'a',retries:2}),'ok');assert.equal(attempts,3);
+  let fail=0;const n=make(async()=>{fail++;throw Error('network')},{retryBackoffMs:0});
+  await assert.rejects(n.load({key:'a',kind:'text',url:'a',retries:2}),e=>e.code==='network'&&e.retriable);assert.equal(fail,3);
+  await assert.rejects(n.load({key:'b',kind:'text',url:'b',retries:0}),e=>e.code==='network');assert.equal(fail,4);
+});
+test('typed timeout zero permits delayed success, finite timeout reports timeout',async()=>{
+  const m=make(async()=>{await new Promise(r=>setTimeout(r,15));return new Response('ok')},{retryBackoffMs:0});
+  assert.equal(await m.load({key:'a',kind:'text',url:'a',timeoutMs:0}),'ok');
+  await assert.rejects(m.load({key:'b',kind:'text',url:'b',timeoutMs:2,retries:0}),e=>e.code==='timeout'&&e.retriable);
+});
+test('empty and pre-aborted manifest counts, disposal, and injected clock',async()=>{
+  let clock=1000,calls=0;const m=make(async()=>{calls++;clock+=42;return new Response('ok')},{environment:{now:()=>clock}});
+  const events=[];const empty=await m.loadManifest([],{onProgress:p=>events.push(p)});
+  assert.equal(empty.durationMs,0);assert.equal(events.length,1);assert.equal(empty.cancelled,false);
+  const specs=[{key:'a',kind:'text',url:'a'}];const c=new AbortController();c.abort();
+  const pre=await m.loadManifest(specs,{signal:c.signal});assert.equal(pre.cancelled,true);assert.equal(pre.failed.length,1);assert.equal(calls,0);
+  const result=await m.loadManifest(specs);assert.equal(result.durationMs,42);assert.equal(calls,1);
+  m.dispose();assert.equal((await m.loadManifest(specs)).cancelled,true);await assert.rejects(m.load(specs[0]),e=>e.code==='disposed');
+  assert.equal(calls,1);
+});
+test('cache-disabled typed calls, hits/misses, and counters accurately account for caller outcomes',async()=>{
+  let calls=0;const fetch=async url=>{calls++;return url.endsWith('/bad')?new Response(null,{status:404}):new Response('{"ok":true}')};
+  const m=make(fetch);
+  const spec={key:'a',kind:'json',url:'a'};
+  assert.equal(m.getStats().totalRequests,0);await m.load(spec);await m.load(spec);
+  await assert.rejects(m.load({key:'bad',kind:'json',url:'bad'}));
+  const s=m.getStats();assert.equal(s.totalRequests,3);assert.equal(s.totalSucceeded,2);assert.equal(s.totalFailed,1);
+  assert.equal(s.cacheHits,1);assert.equal(s.cacheMisses,2);
+  const no=make(fetch,{cache:false});await no.load(spec);await no.load(spec);assert.equal(no.has('a'),false);assert.equal(no.getStats().cachedAssets,0);
+});
+test('invalid kind, inaccessible image decoder, and injected decoder failure are structured errors',async()=>{
+  const m=make(async()=>response());
+  await assert.rejects(m.load({key:'x',kind:'weird',url:'a'}),e=>e.code==='unsupported-kind');
+  if(typeof Image==='undefined')await assert.rejects(m.load({key:'x',kind:'image',url:'a'}),e=>e.code==='unsupported');
+  const n=make(async()=>response(),{environment:{loadImage:async()=>{throw Error('decoder failure')}}});
+  await assert.rejects(n.load({key:'img',kind:'image',url:'a'}),e=>e.code==='decode');
+});
