@@ -10,6 +10,7 @@ on:
       - scripts/lib/encyclopedia-visual-attribution.mjs
       - scripts/audit-wordpress-encyclopedia-visual-parity.mjs
       - scripts/test-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/test-encyclopedia-attribution-map.mjs
       - 'scripts/publish-wordpress-encyclopedia-*.mjs'
       - scripts/build-encyclopedia-full-publication-manifest.mjs
       - content/encyclopedia/review/owner-publication-authorization-2026-10-03.json
@@ -67,6 +68,7 @@ jobs:
           node scripts/build-encyclopedia-teaching-visuals.mjs
           node scripts/filter-encyclopedia-visual-map-for-publication.mjs
           node scripts/test-wordpress-encyclopedia-visual-parity.mjs
+          node scripts/test-encyclopedia-attribution-map.mjs
           echo 'Preview only. No WordPress writes were attempted.' >> "$GITHUB_STEP_SUMMARY"
 
   publish:
