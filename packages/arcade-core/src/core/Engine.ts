@@ -1,4 +1,6 @@
 import { GameLoop, type GameLoopOptions } from './GameLoop.js';
+import { PerformanceMonitor, type EffectiveQuality } from './PerformanceMonitor.js';
+import { detectCapabilities, type DeviceCapabilities } from './CapabilityDetector.js';
 import { InputManager } from './InputManager.js';
 import { UiManager } from '../ui/UiManager.js';
 import type { UiBridge } from '../ui/UiManager.js';
@@ -25,6 +27,8 @@ export class Engine<T> implements UiBridge {
     this.loop?.stop();
     this.loop = null;
   }
+  private readonly capabilities: DeviceCapabilities | null;
+  private readonly performanceMonitor: PerformanceMonitor | null;
   private readonly ui: UiManager;
   private readonly bus = new EventBus();
   private readonly store: SaveStore<T>;
@@ -38,7 +42,16 @@ export class Engine<T> implements UiBridge {
     if (!/^[a-z][a-z0-9-]{0,63}$/.test(adapter.id)) throw new Error('Invalid game identifier.');
     const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
     if (root.querySelector('[data-thc-ac]')) throw new Error('An arcade is already mounted on this host.');
-    this.settings = { ...defaultSettings, reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches };
+    this.capabilities = adapter.fixedUpdate ? detectCapabilities() : null;
+    this.performanceMonitor = this.capabilities ? new PerformanceMonitor({
+      targetFps: Number.isFinite(options.loopOptions?.targetFps) ? options.loopOptions!.targetFps! : 0,
+      initialQuality: this.capabilities.recommendedQuality
+    }) : null;
+    let reducedMotion = this.capabilities?.reducedMotion ?? false;
+    if (!this.capabilities) {
+      try { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* optional API */ }
+    }
+    this.settings = { ...defaultSettings, reducedMotion };
     this.store = new SaveStore(adapter.id, options.storage ?? (() => window.localStorage), value => adapter.validate(value));
     this.ui = new UiManager({ shadowRoot: root, bus: this.bus, bridge: this, capabilities: { ...adapter.capabilities, returnLink: Boolean(options.onReturn) } });
     this.ui.mount();
@@ -72,7 +85,15 @@ export class Engine<T> implements UiBridge {
   getState() { return this.state; }
   getProgression() { return { completedRuns: this.completedRuns }; }
   getDiagnostics() {
-    return { game: this.adapter.id, state: this.state, hasRun: this.gameState !== null, completedRuns: this.completedRuns };
+    return { game: this.adapter.id, state: this.state, hasRun: this.gameState !== null, completedRuns: this.completedRuns,
+      capabilities: this.capabilities ?? null, performance: this.performanceMonitor?.getSnapshot() ?? null };
+  }
+  getEffectiveQuality(): EffectiveQuality {
+    return this.settings.quality !== 'auto' && this.settings.quality ? this.settings.quality : this.performanceMonitor?.getEffectiveQuality() ?? 'high';
+  }
+  private renderSettings(): Readonly<EngineSettings> {
+    return this.performanceMonitor && this.settings.quality === 'auto'
+      ? { ...this.settings, quality: this.getEffectiveQuality() } : this.settings;
   }
   startNew(): void {
     if (!this.adapterAttached || this.state === 'destroyed') return;
@@ -102,7 +123,7 @@ export class Engine<T> implements UiBridge {
     const generation = this.session;
     this.state = 'paused';
     try {
-      this.adapter.render(this.gameState, false, this.settings);
+      this.adapter.render(this.gameState, false, this.renderSettings());
       if (this.isCurrent(generation)) this.ui.showPause();
     } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
@@ -120,7 +141,7 @@ export class Engine<T> implements UiBridge {
     this.state = 'menu';
     this.gameState = null;
     try {
-      if (wasPlaying && previous !== null) this.adapter.render(previous, false, this.settings);
+      if (wasPlaying && previous !== null) this.adapter.render(previous, false, this.renderSettings());
       if (this.isCurrent(generation)) this.ui.showMenu();
     } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
@@ -141,12 +162,13 @@ export class Engine<T> implements UiBridge {
     if (partial.handedness === 'left' || partial.handedness === 'right') next.handedness = partial.handedness;
     if (Number.isFinite(partial.controlScale)) next.controlScale = clamp(partial.controlScale!, 0.75, 1.5);
     this.settings = next;
+    this.performanceMonitor?.setMode(next.quality);
     this.input?.setHandedness(next.handedness);
     if (partial.controlScale !== undefined) this.input?.setControlScale(next.controlScale);
     const generation = this.session;
     try {
       this.bus.emit('engine:settings-changed', {});
-      if (this.isCurrent(generation) && this.gameState !== null) this.adapter.render(this.gameState, this.state === 'playing', next);
+      if (this.isCurrent(generation) && this.gameState !== null) this.adapter.render(this.gameState, this.state === 'playing', this.renderSettings());
     } catch (error) { if (this.isCurrent(generation)) this.fail(error); }
   }
   isFullscreen() { return document.fullscreenElement === this.host; }
@@ -199,18 +221,19 @@ export class Engine<T> implements UiBridge {
     if (!this.adapterAttached || this.events.signal.aborted) return false;
     this.stopSimulation();
     const generation = this.session;
+    this.performanceMonitor?.reset();
     this.gameState = state;
     this.startingGeneration = generation;
     try {
       if (document.hidden) {
         this.state = 'paused';
-        this.adapter.render(state, false, this.settings);
+        this.adapter.render(state, false, this.renderSettings());
         if (!this.isCurrent(generation)) return false;
         this.ui.showPause();
         return this.isCurrent(generation);
       }
       this.state = 'playing';
-      this.adapter.render(state, true, this.settings);
+      this.adapter.render(state, true, this.renderSettings());
       if (!this.isCurrent(generation)) return false;
       // User code can synchronously pause, restart or destroy the engine.
       const score = this.adapter.score(state);
@@ -245,7 +268,7 @@ export class Engine<T> implements UiBridge {
           this.state = 'results';
           this.completedRuns++;
           try {
-            this.adapter.render(next.state, false, this.settings);
+            this.adapter.render(next.state, false, this.renderSettings());
             if (finished !== this.session) return;
             this.ui.setScore(next.event.score);
             this.ui.showResults(result);
@@ -254,11 +277,16 @@ export class Engine<T> implements UiBridge {
         render: alpha => {
           if (!this.isCurrent(generation) || this.gameState === null) return;
           if (document.hidden) { this.pause(); return; }
-          if (this.adapter.renderFrame) this.adapter.renderFrame(this.gameState, this.settings, alpha);
-          else this.adapter.render(this.gameState, true, this.settings);
+          if (this.adapter.renderFrame) this.adapter.renderFrame(this.gameState, this.renderSettings(), alpha);
+          else this.adapter.render(this.gameState, true, this.renderSettings());
           if (generation !== this.session) return;
           const current = this.adapter.score(this.gameState);
           if (generation === this.session) this.ui.setScore(current);
+        },
+        onFrame: info => {
+          if (this.isCurrent(generation)) this.performanceMonitor?.recordFrame({
+            intervalMs: info.rawDeltaMs, simulationSteps: info.steps, droppedSimulationMs: info.droppedMs
+          });
         },
         onError: error => { if (this.isCurrent(generation)) this.fail(error); }
       });
@@ -285,7 +313,7 @@ export class Engine<T> implements UiBridge {
         this.state = 'results';
         this.completedRuns++;
       }
-      this.adapter.render(outcome.state, !result, this.settings);
+      this.adapter.render(outcome.state, !result, this.renderSettings());
       if (!this.isCurrent(activeSession) || this.gameState !== outcome.state) return;
       this.ui.setScore(outcome.event.score);
       if (result) this.ui.showResults(result);

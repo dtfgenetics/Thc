@@ -12,7 +12,7 @@ function fixture(t, update) {
   const noop=()=>{};
   const engine=Object.assign(Object.create(Engine.prototype),{
     adapterAttached:true,session:0,loop:null,state:'menu',gameState:null,completedRuns:0,
-    events:new AbortController(),settings:{},bus:{clear:noop},
+    events:new AbortController(),settings:{},bus:{clear:noop,emit:noop},
     ui:{getGameLayer:()=>null,showResults:noop,hidePanels:noop,showHud:noop,setScore:noop,showPause:noop,showMenu:noop,destroy:noop,showError:noop},
     adapter:{newGame:()=>0,render:noop,score:n=>n,destroy:noop,fixedUpdate:update},
     options:{loopOptions:{fixedTimestepMs:10,raf:cb=>{pending.set(++id,cb);return id},cancelRaf:key=>pending.delete(key)}}
@@ -193,4 +193,21 @@ test('opt-in shared input is disabled on a terminal result and destroyed with it
   engine.startNew();assert.equal(enabled,true);
   tick(0);tick(10);assert.equal(enabled,false);assert.equal(pending.size,0);
   engine.destroy();engine.destroy();assert.equal(destroys,1);
+});
+
+test('performance integration records unclamped rendered intervals and resets on resume',async t=>{
+  const {PerformanceMonitor}=await import('../dist/core/PerformanceMonitor.js');
+  const {engine,tick}=fixture(t,step);
+  engine.settings.quality='auto';
+  engine.options.loopOptions.maxDeltaMs=20;
+  engine.options.loopOptions.targetFps=30;
+  engine.performanceMonitor=new PerformanceMonitor({targetFps:30,warmupFrames:1,hysteresisFrames:1,degradeCooldownMs:0});
+  const rendered=[];engine.adapter.renderFrame=(_s,settings)=>rendered.push(settings.quality);
+  engine.startNew();tick(0);tick(100);
+  const p=engine.getDiagnostics().performance;
+  assert.equal(p.fps,10);assert.equal(p.simulationStepsInWindow,2);assert.equal(p.droppedSimulationMsTotal,80);
+  assert.equal(p.effectiveQuality,'medium');assert.equal(engine.getSettings().quality,'auto');
+  tick(134);assert.equal(rendered.at(-1),'medium');
+  engine.updateSettings({quality:'high'});assert.equal(engine.getEffectiveQuality(),'high');
+  engine.pause();engine.resume();tick(9000);assert.equal(engine.getDiagnostics().performance.sampleCount,0);
 });

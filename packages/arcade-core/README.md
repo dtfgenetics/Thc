@@ -63,3 +63,18 @@ interactive elements and modifier shortcuts keep browser behavior.
 Joysticks are opt-in, disabled outside playing sessions, and follow handedness
 and control-scale settings. DOM input tests use synthetic events; real
 touch, controller and Shadow DOM browser acceptance remains required.
+
+### Measured performance and capabilities
+
+Fixed-step engines cache an initial capability probe and pass a concrete effective
+quality tier to adapters while leaving the user setting (`auto` or manual) intact.
+`engine.getEffectiveQuality()` returns that tier, and `getDiagnostics()` includes
+the frozen capability observations and rolling performance snapshot. Event-driven
+adapters do not start a simulation or collect synthetic performance data.
+
+The monitor uses the actual unclamped rendered-frame interval, summed simulation
+steps and dropped time from the loop. The first frame after start/resume establishes
+the baseline; paused time is excluded. Statistics are provisional until warmup
+completes. Automatic adaptation requires sustained degradation/recovery and
+cooldowns; manual tiers override it. Capability recommendations are startup
+heuristics, not benchmarks or guarantees of GPU usability.
