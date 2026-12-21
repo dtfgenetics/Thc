@@ -4,12 +4,16 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-import shutil
 import sys
 
 ROUTE = '/games/crossword/'
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
 WEEK = re.compile(r'\d{4}-W\d{2}')
+
+ASSET = re.compile(r'assets/[A-Za-z0-9._-]+\.(?:css|js)')
+EXPORT = re.compile(r'puzzles/(?:\d{4}-W\d{2}|daily/\d{4}-\d{2}-\d{2})\.(?:json|ipuz\.json|exolve\.txt)')
+INDEX_FILES = {'index.html', 'puzzles/current.json', 'puzzles/index.json',
+               'puzzles/daily/current.json', 'puzzles/daily/index.json'}
 
 
 def require(condition, message):
@@ -42,16 +46,18 @@ def stage(dist, output, revision):
         require(path.is_file(), f'Unexpected build entry: {path}')
         relative = path.relative_to(dist)
         content = path.read_bytes()
-        if relative.name == '.gitkeep' and not content.strip():
+        if relative.as_posix() == 'puzzles/daily/.gitkeep' and not content.strip():
             continue
         require(not any(part.startswith('.') for part in relative.parts),
                 f'Unexpected dotfile in preview: {relative}')
         rel = relative.as_posix()
-        files[rel] = hashlib.sha256(content).hexdigest()
+        require(rel in INDEX_FILES or ASSET.fullmatch(rel) or EXPORT.fullmatch(rel),
+                f'Unexpected scoped build file: {rel}')
+        files[rel] = content
 
     def content(name):
         require(name in files, f'Missing scoped build file: {name}')
-        return (dist / name).read_text()
+        return files[name].decode('utf-8')
 
     html = Assets()
     html.feed(content('index.html'))
@@ -75,20 +81,29 @@ def stage(dist, output, revision):
         require(json.loads(content(base + '.json'))['id'] == puzzle, f'Puzzle identity mismatch: {puzzle}')
         content(base + '.ipuz.json')
         content(base + '.exolve.txt')
-    require(current['id'] in indexed, 'Current puzzle missing from archive index.')
+    current_id = current['id']
+    require(current_id in indexed, 'Current puzzle missing from archive index.')
+    current_daily = DAY.fullmatch(current_id)
+    archive_current = 'puzzles/' + ('daily/' if current_daily else '') + current_id + '.json'
+    require(current == json.loads(content(archive_current)),
+            'Current puzzle differs from the indexed archive puzzle.')
+    if current_daily:
+        require(current == json.loads(content('puzzles/daily/current.json')),
+                'Daily current puzzle differs from the selected current puzzle.')
 
     staged = output / ROUTE.strip('/')
-    for name in files:
+    for name, payload in files.items():
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(dist / name, target)
+        target.write_bytes(payload)
     (output / 'preview-provenance.json').write_text(json.dumps({
         'purpose': 'build-only-crossword-preview',
         'revision': revision,
         'route': ROUTE,
         'currentPuzzle': current['id'],
         'puzzleCount': len(indexed),
-        'sha256ByRouteRelativeFile': files,
+        'sha256ByRouteRelativeFile': {name: hashlib.sha256(payload).hexdigest()
+                                      for name, payload in files.items()},
     }, indent=2, sort_keys=True) + '\n')
     print(f'Verified {len(files)} route files, {len(indexed)} puzzles, current {current["id"]}.')
 

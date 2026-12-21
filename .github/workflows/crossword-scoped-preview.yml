@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/crossword-scoped-preview.yml'
       - 'scripts/stage-crossword-scoped-preview.py'
+      - 'scripts/test-stage-crossword-scoped-preview.py'
       - 'site/deployment/crossword-scoped-preview.json'
   workflow_dispatch:
 
@@ -21,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test scoped payload validation
+        run: python3 scripts/test-stage-crossword-scoped-preview.py
       - name: Build the pinned scoped Crossword
         shell: bash
         run: |
