@@ -18,6 +18,8 @@ The TypeScript candidate was verified from the bounded-catalog delivery (170 tes
 - journal intent cannot bypass pending or reset uncertain outcomes; settlement requires a valid committed manifest;
 - durable local stores already sync temporary bytes and parent directories and enforce optimistic revision and ownership checks.
 
-The complete branch is **not** a mechanically equivalent port: the JS journal's transaction-state vocabulary, numeric revision envelope and persistence-uncertain error type are distinct; these must be evaluated against the TS journal/manifest contracts before considering the branch superseded. Do not use either branch as a real writer until the production adapter and protected release safety are qualified.
+The complete branch is **not** a mechanically equivalent port: the JS journal's transaction-state vocabulary and numeric revision envelope are distinct; these must be evaluated against the TS journal/manifest contracts before considering the branch superseded. Do not use either branch as a real writer until the production adapter and protected release safety are qualified.
 
-Local verification on Node 24.24.0: strict TypeScript build and 177/177 tests passed, including seven convergence regressions. Existing protected THC Release Gate remains the release coordinator.
+Durability follow-up: a typed `PersistenceUncertainError` distinguishes post-rename failure from definite pre-rename failure; never assume the prior value survived or retry a stale revision. The publisher stops and requires inspection/reconciliation. A persisted recovery gate blocks new lock acquisitions, including a recheck after acquisition. The local stores require a trusted, pre-provisioned durable Linux filesystem; the tests simulate filesystem faults, not physical power loss.
+
+Local verification on Node 24.24.0: strict TypeScript build and 184/184 tests passed, including seven convergence and seven durability/recovery-gate regressions. Existing protected THC Release Gate remains the release coordinator.

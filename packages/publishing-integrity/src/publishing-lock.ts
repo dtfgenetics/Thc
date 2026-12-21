@@ -46,12 +46,23 @@ export class PublishingLock implements PublishingLeaseProvider {
  }
  async acquire():Promise<LockHandle>{
   await mkdir(this.directory,{recursive:true,mode:0o700});
-  const path=join(this.directory,'publisher.lock');
+  const path=join(this.directory,'publisher.lock'),gate=join(this.directory,'publisher.recovery');
+  if(await readOptional(gate)!==null)throw Error('publisher recovery gate active');
   const record:LockRecord={token:randomUUID(),pid:process.pid,host:hostname(),boot:await bootId()};
   const raw=JSON.stringify(record);
   const file=await open(path,'wx',0o600);
   try { await file.writeFile(raw); await file.sync(); } finally { await file.close(); }
   await syncDir(this.directory);
+  // Recheck after acquiring the lock: recovery may have opened its gate
+  // between our first check and exclusive creation. A live owner cannot
+  // be removed by recoverDeadOwner; remove only our own unused lock.
+  const rejectRecoveryGate=async()=>{
+   if(await readOptional(gate)===null)return;
+   if(await readOptional(path)!==raw)throw Error('lock ownership lost');
+   await unlink(path);await syncDir(this.directory);
+   throw Error('publisher recovery gate active');
+  };
+  await rejectRecoveryGate();
   // Allocate only while owning publisher.lock. If initialization crashes, keep lock
   // and recover explicitly; skipped fence numbers are harmless.
   const counter=join(this.directory,'publisher.epoch');
@@ -61,6 +72,7 @@ export class PublishingLock implements PublishingLeaseProvider {
   if(!Number.isSafeInteger(fence)||fence<1)throw Error('fencing counter exhausted');
   const ownership={verify:async()=>await readOptional(path)===raw};
   await atomicReplace(counter,String(fence),ownership,revision(old));
+  await rejectRecoveryGate();
   return new LockHandle(path,raw,fence,this.directory);
  }
  /** Explicit recovery of a dead publisher in the same Linux PID namespace.
@@ -72,7 +84,8 @@ export class PublishingLock implements PublishingLeaseProvider {
   await mkdir(this.directory,{recursive:true,mode:0o700});
   const f=await open(gate,'wx',0o600);
   try{
-   await f.close();
+   try{await f.sync();}finally{await f.close();}
+   await syncDir(this.directory);
    const raw=await readOptional(path);if(raw===null)return false;
    const r=parse(raw);
    if(r.host!==hostname()||r.boot!==await bootId())throw Error('foreign or previous-boot lock requires offline recovery');
@@ -83,7 +96,7 @@ export class PublishingLock implements PublishingLeaseProvider {
    if(!quiet.ok||quiet.value!==true)throw Error('remote quiescence not established');
    if(await readOptional(path)!==raw)throw Error('lock changed during recovery');
    await unlink(path);await syncDir(this.directory);return true;
-  }finally{await unlink(gate);}
+  }finally{await unlink(gate);await syncDir(this.directory);}
  }
 }
 export class LockHandle implements PublishingLease {
