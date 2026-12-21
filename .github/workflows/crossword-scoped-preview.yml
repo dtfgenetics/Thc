@@ -5,6 +5,8 @@ on:
       - '.github/workflows/crossword-scoped-preview.yml'
       - 'scripts/stage-crossword-scoped-preview.py'
       - 'scripts/test-stage-crossword-scoped-preview.py'
+      - 'scripts/rehearse-crossword-scoped-cutover.py'
+      - 'scripts/test-rehearse-crossword-scoped-cutover.py'
       - 'site/deployment/crossword-scoped-preview.json'
   workflow_dispatch:
 
@@ -23,7 +25,9 @@ jobs:
         with:
           node-version: 22
       - name: Test scoped payload validation
-        run: python3 scripts/test-stage-crossword-scoped-preview.py
+        run: |
+          python3 scripts/test-stage-crossword-scoped-preview.py
+          python3 scripts/test-rehearse-crossword-scoped-cutover.py
       - name: Build the pinned scoped Crossword
         shell: bash
         run: |
@@ -43,6 +47,7 @@ jobs:
             npm run build:scoped
           )
           python3 scripts/stage-crossword-scoped-preview.py "$src/dist-scoped" "$RUNNER_TEMP/crossword-preview" "$revision"
+          python3 scripts/rehearse-crossword-scoped-cutover.py "$RUNNER_TEMP/crossword-preview" "$revision"
       - uses: actions/upload-artifact@v4
         with:
           name: crossword-build-only-${{ github.sha }}
