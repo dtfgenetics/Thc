@@ -135,3 +135,44 @@ test('journal changes during scan invalidate stable local evidence',async t=>{
  f.transport.get=async route=>{await f.journal([{...await record('/a','new'),state:'pending',metadataRecorded:true}]);return get(route);};
  const r=await f.audit();assert.equal(r.status,'inconclusive');assert.ok(codes(r).includes('local-state-changed'));
 });
+
+test('inventory entry budget counts duplicate and invalid items, never reads beyond limit',async t=>{
+ const f=await fixture(t);let accessed=0;const routes=['/a','/a','//invalid','/b'];
+ Object.defineProperty(routes,3,{get(){accessed++;return '/b';}});
+ const r=await f.audit({maxInventoryEntries:3,inventory:async()=>({routes,complete:true})});
+ assert.equal(accessed,0);assert.equal(r.complete,false);assert.equal(r.inventoryComplete,false);
+ assert.ok(codes(r).includes('scan-limit'));assert.deepEqual(f.reads,['/a']);
+});
+test('legacy list does not eagerly map beyond the raw inventory budget',async t=>{
+ const f=await fixture(t);let accessed=0;const entries=[{route:'/a'},{route:'/b'}];
+ Object.defineProperty(entries,1,{get(){accessed++;return {route:'/b'};}});f.transport.list=async()=>entries;
+ const r=await new RemoteStateReconciler(f.manifests,f.journals,f.transport,{assertQuiescent:async()=>true,maxInventoryEntries:1}).audit();
+ assert.equal(accessed,0);assert.equal(r.complete,false);assert.ok(codes(r).includes('scan-limit'));
+});
+test('finding overflow keeps an explicit limit marker and never claims clean',async t=>{
+ const f=await fixture(t);const r=await f.audit({maxFindings:1,inventory:async()=>({routes:['/a','/a','//invalid'],complete:true})});
+ assert.equal(r.findings.length,1);assert.equal(r.findings[0].code,'scan-limit');assert.equal(r.status,'inconclusive');
+});
+test('local manifest enumeration exceeds budget without claiming full fingerprint',async t=>{
+ const f=await fixture(t,[await record('/a','old'),await record('/b','new')]);f.remote.set('/b',state('new'));
+ const r=await f.audit({maxLocalEntries:1,inventory:async()=>({routes:['/a','/b'],complete:true})});
+ assert.equal(r.status,'inconclusive');assert.equal(r.manifestFingerprint,null);assert.equal(r.counts.manifestRoutes,1);assert.ok(codes(r).includes('scan-limit'));
+});
+test('local journal budget counts non-unresolved entries too',async t=>{
+ const f=await fixture(t);await f.journal([{...await record('/a','x'),state:'failed'},{...await record('/b','y'),state:'pending',metadataRecorded:true}]);
+ const r=await f.audit({maxLocalEntries:1});assert.equal(r.complete,false);assert.ok(codes(r).includes('scan-limit'));
+});
+test('invalid enumeration and output limits fail before audit',async t=>{
+ const f=await fixture(t);for(const option of ['maxInventoryEntries','maxLocalEntries','maxFindings']){
+  for(const value of [0,-1,NaN,Infinity,1.5])assert.throws(()=>new RemoteStateReconciler(f.manifests,f.journals,f.transport,{[option]:value}));
+ }
+});
+test('exact inventory and local entry budgets are not treated as truncation',async t=>{
+ const f=await fixture(t);const r=await f.audit({maxInventoryEntries:1,maxLocalEntries:1,maxFindings:1});
+ assert.equal(r.complete,true);assert.equal(r.status,'clean');assert.equal(r.inventoryComplete,true);assert.deepEqual(r.findings,[]);
+});
+test('inventory enumeration exception invalidates an initial completeness claim',async t=>{
+ const f=await fixture(t);const routes=['/a','/b'];Object.defineProperty(routes,1,{get(){throw Error('broken inventory');}});
+ const r=await f.audit({inventory:async()=>({routes,complete:true})});
+ assert.equal(r.complete,false);assert.equal(r.inventoryComplete,false);assert.ok(codes(r).includes('inventory-unavailable'));
+});
