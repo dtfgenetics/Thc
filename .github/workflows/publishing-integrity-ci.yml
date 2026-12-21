@@ -1,0 +1,28 @@
+name: Publishing Integrity Candidate CI
+on:
+  pull_request:
+    paths:
+      - 'packages/publishing-integrity/**'
+      - '.github/workflows/publishing-integrity-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/publishing-integrity/**'
+      - '.github/workflows/publishing-integrity-ci.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/publishing-integrity
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: packages/publishing-integrity/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
