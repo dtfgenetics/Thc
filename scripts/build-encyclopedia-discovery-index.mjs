@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { discoverEncyclopediaVolumes } from './lib/encyclopedia-canonical-lessons.mjs';
+import { discoverEncyclopediaVolumes, readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 import { encyclopediaLessonRoute } from './lib/encyclopedia-routes.mjs';
 
@@ -76,23 +76,52 @@ function visualStateFor(id,lesson,entry){
 }
 
 
+// Discovery is a public derivative. Never walk archives, evidence packages,
+// superseded records, or draft collections: a matching ID alone is not authority.
 const lessonById=new Map();
-function walk(dir){
-  if(!fs.existsSync(dir))return;
-  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
-    const file=path.join(dir,entry.name);
-    if(entry.isDirectory())walk(file);
-    else if(entry.isFile()&&entry.name.endsWith('.json')){
-      let json;try{json=JSON.parse(fs.readFileSync(file,'utf8'))}catch{continue}
-      if(/^THC-ENC-\d{3,}$/.test(json?.id||''))lessonById.set(json.id,json);
-      for(const lesson of arr(json?.lessons))if(/^THC-ENC-\d{3,}$/.test(lesson?.id||''))lessonById.set(lesson.id,lesson);
-    }
+for(const lesson of readCanonicalEncyclopediaLessons(root,{includeDraftCollections:false})){
+  if(lessonById.has(lesson.id)) throw new Error(`Duplicate canonical discovery lesson: ${lesson.id}`);
+  if(!/^THC-ENC-\d{3,}$/.test(lesson.id||'') ||
+     path.basename(lesson.__path)!==lesson.id.toLowerCase()+'.json'){
+    throw new Error(`Invalid canonical discovery identity: ${lesson.id||'(missing ID)'} at ${lesson.__path}`);
   }
+  lessonById.set(lesson.id,lesson);
 }
-walk(path.join(root,'content/encyclopedia'));
 
 const releaseNumbers=arr(release.lessonFiles).flatMap(file=>String(file).match(/thc-enc-(\d{3,})/gi)||[]).map(id=>Number(id.match(/\d+/)?.[0]||0));
 const publicationCutoff=Math.max(0,...releaseNumbers);
+if(release.publicationAuthorized!==true || publicationCutoff<1 ||
+   !registry.entries.some(entry=>Number(entry.number)===publicationCutoff)){
+  throw new Error('Discovery requires an authorized production pointer within the controlled registry.');
+}
+
+function resolveDiscoveryLesson(entry){
+  const lesson=lessonById.get(entry.id);
+  const published=Number(entry.number)<=publicationCutoff;
+  if(!lesson){
+    if(published) throw new Error(`${entry.id}: published cutoff requires an individual canonical lesson.`);
+    return {lesson:{},published:false};
+  }
+  if(Number(lesson.number)!==Number(entry.number)||Number(lesson.__part)!==Number(entry.part)){
+    throw new Error(`${entry.id}: canonical lesson number or volume differs from controlled registry.`);
+  }
+  if(lesson.title!==entry.title){
+    throw new Error(`${entry.id}: canonical lesson title differs from controlled registry.`);
+  }
+  if(published){
+    const control=lesson.reviewControl||{};
+    if(lesson.safetyHold===true||control.safetyHold===true){
+      throw new Error(`${entry.id}: published cutoff conflicts with explicit safety hold.`);
+    }
+    // Do not silently reduce the published floor or infer approval from the cutoff.
+    // Reject inconsistent/absent authority before replacing any discovery artifact.
+    if(lesson.publicationAuthorized===false||control.publicationAuthorized===false||
+       (lesson.publicationAuthorized!==true&&control.publicationAuthorized!==true)){
+      throw new Error(`${entry.id}: published cutoff conflicts with canonical publication authorization.`);
+    }
+  }
+  return {lesson,published};
+}
 
 function aliasesFor(entry){
   const part=Number(entry.part);
@@ -137,10 +166,9 @@ function searchFields(lesson){
 }
 
 const lessons=(registry.entries||[]).map(entry=>{
-  const lesson=lessonById.get(entry.id)||{};
+  const {lesson,published}=resolveDiscoveryLesson(entry);
   const topic=topicByPart.get(Number(entry.part));
   const fields=searchFields(lesson);
-  const published=Number(entry.number)<=publicationCutoff;
   const slug=lesson.slug||slugify(entry.title);
   const tools=toolIdsFor(Number(entry.part));
   const aliases=aliasesFor(entry);
@@ -229,3 +257,4 @@ const out=path.join(root,'site/public-route-patch/learn/encyclopedia/encyclopedi
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,JSON.stringify(output,null,2)+'\n');
 console.log(`Encyclopedia discovery index: ${lessons.length} lessons · published through ${publicationCutoff} · ${topicRows.length} topics`);
+
