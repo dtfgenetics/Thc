@@ -9,3 +9,11 @@ test('stale manifest rejected',async()=>{const p=await g.plan([],null);await ass
 test('unchanged skips and no-op preserves timestamp',async()=>{const p=await g.plan([{route:'/a',content:'a'}],null);const m=await g.apply(p,[receipt(p.decisions[0])],null);const q=await g.plan([{route:'/a',content:'a'}],m);assert.equal(q.decisions[0].action,'skip');assert.equal((await g.apply(q,[],m)).updatedAt,m.updatedAt);});
 test('malformed manifest rejected',async()=>assert.rejects(g.plan([],{version:1,updatedAt:'bad',entries:{}})));
 test('forged plan rejected',async()=>{const p=await g.plan([],null);await assert.rejects(g.apply({...p},[],null));});
+
+
+test('manifest and candidate routes reject ambiguous and oversized forms',async()=>{
+ for(const route of ['/a//b','/a%2Fb','/'+ 'a'.repeat(2048)]){
+  assert.equal(validateManifest({version:1,updatedAt:date,entries:{[route]:{route,hash:'a'.repeat(64),size:1,publishedAt:date}}}),false);
+  await assert.rejects(g.plan([{route,content:'a'}],null));
+ }
+});

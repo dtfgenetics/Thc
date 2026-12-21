@@ -1,4 +1,4 @@
-import { tagFailure, tagThrown, type FailureContext, type FailureCode, type FailureStage } from './failure-context.js';
+import { tagFailure, tagThrown, failureContext, type FailureContext, type FailureCode, type FailureStage } from './failure-context.js';
 import { randomUUID } from 'node:crypto';
 import { PublishingGuard, type PublishCandidate, type PublicationReceipt, type PublishManifest } from './content-hash.js';
 import type { PublishingLeaseProvider, PublishingLease } from './publishing-lock.js';
@@ -68,20 +68,12 @@ export class TransactionalCoordinator {
   const progress=(next:FailureStage,reason:FailureCode,r?:string)=>{stage=next;code=reason;route=r;};
   try {
   const owner=await this.lock.acquire();
+  let primary:object|undefined;
   try {
    progress('journal','JOURNAL_FAILURE');
    const previous=await this.journals.load();
    if(previous.journal?.entries.some(unresolved)){transactionId=previous.journal.id;progress('journal','JOURNAL_UNRESOLVED');remoteMutationPossible=true;throw new Error('existing transaction requires reconciliation');}
    progress('ownership','QUIESCENCE_UNVERIFIED');await this.requireSafe(owner,signal);
-   progress('fencing','FENCE_REJECTED');
-   const fenced=this.safety.requireRemoteFencing?supportsFencing(this.transport)?this.transport:undefined:undefined;
-   if(this.safety.requireRemoteFencing&&!fenced)throw Error('remote fencing required but unsupported');
-   if(fenced){
-    if(!Number.isSafeInteger(owner.fence)||owner.fence<1)throw Error('invalid fence');
-    const activation=await executor.execute(async(_,s)=>fenced.activateFence(owner.fence,s),signal);
-    if(!activation.ok||activation.value!==true)throw Error('remote fence activation failed');
-    await this.requireSafe(owner,signal);
-   }
    progress('manifest','MANIFEST_FAILURE');const current=await this.manifests.load();
    progress('planning','INVALID_INPUT');const selected=await select(current.manifest);
    const plan=await guard.plan(selected,current.manifest);
@@ -101,6 +93,15 @@ export class TransactionalCoordinator {
    progress('ownership','QUIESCENCE_UNVERIFIED');await this.requireSafe(owner,signal);
    progress('manifest','STALE_PLAN');if((await this.manifests.load()).revision!==current.revision)throw new Error('stale manifest before publish');
    if(!changes.length)return {published:0,skipped:plan.decisions.length,blocked:false,complete:true};
+   progress('fencing','FENCE_REJECTED');
+   const fenced=this.safety.requireRemoteFencing?supportsFencing(this.transport)?this.transport:undefined:undefined;
+   if(this.safety.requireRemoteFencing&&!fenced)throw Error('remote fencing required but unsupported');
+   if(fenced){
+    if(!Number.isSafeInteger(owner.fence)||owner.fence<1)throw Error('invalid fence');
+    const activation=await executor.execute(async(_,s)=>fenced.activateFence(owner.fence,s),signal);
+    if(!activation.ok||activation.value!==true)throw Error('remote fence activation failed');
+    await this.requireSafe(owner,signal);
+   }
    const id=randomUUID();transactionId=id;progress('backup','BACKUP_FAILURE');
    const snapshot=current.manifest?await new RollbackSnapshots(this.safety.artifacts).save(current.manifest):null;
    await this.safety.catalog.save({version:1,transactionId:id,createdAt:new Date().toISOString(),baseFingerprint:plan.manifestFingerprint,snapshot},owner);
@@ -137,8 +138,10 @@ export class TransactionalCoordinator {
    const blocked=journal.entries.some(e=>e.state==='pending'||e.state==='uncertain');
    progress('settle','JOURNAL_FAILURE');if(!blocked)await this.journals.settle(id,[],(await this.manifests.load()).manifest,rev,owner);
    const result:PublishResult={published:receipts.length,skipped:plan.decisions.length-changes.length,blocked,complete:!blocked&&receipts.length===changes.length,transactionId:id,backupSnapshot:snapshot};
+   if(failure)primary=tagFailure(new Error('publication incomplete'),failure);
    return failure?tagFailure(result,failure):result;
-  }finally{try{await owner.release();}catch(e){progress('release','LOCK_RELEASE_FAILED');throw tagThrown(e,context());}}
+  }catch(e){primary=tagThrown(e,context());throw primary;}finally{try{await owner.release();}catch(e){if(primary)throw tagFailure(new AggregateError([primary,e],'publication and lock release failed'),failureContext(primary)!);progress('release','LOCK_RELEASE_FAILED');throw tagThrown(e,context());}}
   }catch(e){throw tagThrown(e,context());}
  }
 }
+

@@ -1,6 +1,6 @@
 import { AtomicManifestStore } from './atomic-manifest-store.js';
 import { JournalStore, sameIdentity, unresolved, type RecordIdentity, type JournalEntry } from './journal-store.js';
-import { PublishingGuard, type PublishManifest } from './content-hash.js';
+import { PublishingGuard, routeValid, type PublishManifest } from './content-hash.js';
 import type { RemoteTransport } from './remote-types.js';
 import { VerifiedRemoteReader, type RemoteState } from './verified-remote.js';
 import { RetryExecutor } from './retry-executor.js';
@@ -26,7 +26,7 @@ export interface ReconciliationReport {
 }
 // Deliberately conservative: do not pass ambiguous URL forms to the adapter.
 // Encoded routes must be normalized by a future domain-specific route policy.
-const safeRoute=(r:unknown):r is string=>typeof r==='string'&&r.length<=2048&&r.startsWith('/')&&!r.includes('//')&&!/[\x00-\x20\x7f?#\\%]/.test(r)&&!r.split('/').some(s=>s==='.'||s==='..');
+const safeRoute=routeValid;
 const identity=(x:RecordIdentity):RecordIdentity=>({hash:x.hash,size:x.size,...(x.contentType===undefined?{}:{contentType:x.contentType})});
 const severity=(code:FindingCode):ReconciliationFinding['severity']=>['duplicate-content'].includes(code)?'info':['manifest-uninitialized','inventory-incomplete','quiescence-unverified'].includes(code)?'warning':'error';
 function positive(n:number){if(!Number.isSafeInteger(n)||n<1||n>2147483647)throw Error('invalid reconciliation limit');return n;}
@@ -122,3 +122,4 @@ export class RemoteStateReconciler {
   return {status,complete,startedAt,finishedAt:new Date().toISOString(),manifestFingerprint:fingerprint,manifestRevision,journalRevision,inventoryComplete,quiescenceVerified,localStateStable,counts:{manifestRoutes:Object.keys(tracked).length,inventoryRoutes:listed.size,scheduledRoutes:all.length,attemptedRoutes:attempted,verifiedRoutes:observed.size,matchedRoutes:matched,missingRoutes:missing,untrackedRoutes:untracked,duplicateGroups,unresolvedPublications:journalEntries.size},findings};
  }
 }
+

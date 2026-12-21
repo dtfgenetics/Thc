@@ -110,11 +110,26 @@ test('recovery refuses manifest conflict even when remote matches intent',async 
 test('ownership loss before dispatch prevents remote mutation',async t=>{
  const f=await fixture(t);const r=remote();const original=r.get;
  r.get=async function(route){await writeFile(join(f.dir,'publisher.lock'),'external replacement');return original.call(this,route);};
- await assert.rejects(make(f,r).publish([{route:'/a',content:'new'}]),/ownership/);
+ await assert.rejects(make(f,r).publish([{route:'/a',content:'new'}]),e=>e instanceof AggregateError&&/ownership/.test(String(e.errors[0])));
  assert.equal(r.writes(),0);assert.equal((await f.manifest.load()).manifest,null);
 });
 test('hung dead-owner quiescence assertion leaves stale lock intact',async t=>{
  const f=await fixture(t);await abandoned(f);const old=await readFile(join(f.dir,'publisher.lock'),'utf8');
  await assert.rejects(f.lock.recoverDeadOwner(()=>new Promise(()=>{}),20),/quiescence/);
  assert.equal(await readFile(join(f.dir,'publisher.lock'),'utf8'),old);
+});
+
+
+test('no-op publish verifies existing content without activating a remote fence',async t=>{
+ const f=await fixture(t),r=remote();let activations=0;
+ const original=r.activateFence.bind(r);
+ r.activateFence=async(...args)=>{activations++;return original(...args);};
+ const c=make(f,r);
+ const first=await c.publish([{route:'/a',content:'same'}]);
+ assert.equal(first.published,1);assert.equal(first.complete,true);assert.equal(activations,1);
+ const second=await c.publish([{route:'/a',content:'same'}]);
+ assert.equal(second.skipped,1);assert.equal(second.complete,true);assert.equal(activations,1);assert.equal(r.writes(),1);
+ r.data.set('/a',{content:bytes('changed externally'),metadata:{}});
+ await assert.rejects(c.publish([{route:'/a',content:'same'}]),/remote drift/);
+ assert.equal(activations,1);assert.equal(r.writes(),1);
 });

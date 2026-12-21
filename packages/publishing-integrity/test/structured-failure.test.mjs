@@ -116,3 +116,12 @@ test('same string has separate route and transaction pseudonym domains',()=>{
  const r=reporter().fromReconciliation({status:'drift',complete:true,counts:{},findings:[{code:'unresolved-publication',route:secret,transactionId:secret}]});
  assert.notEqual(r.incidents[0].routeRef,r.incidents[0].transactionRef);assertPrivate(r);
 });
+
+
+test('release failure preserves uncertain write classification and releases exactly once',async t=>{
+ const f=await fixture(t,'uncertain');let released=0;
+ const lock={async acquire(){const owner=await f.lock.acquire();return {fence:owner.fence,verify:()=>owner.verify(),runExclusive:fn=>owner.runExclusive(fn),release:async()=>{released++;await owner.release();throw Error(secret);}};}};
+ const c=new TransactionalCoordinator(lock,f.manifests,f.journals,f.transport,f.safety,100);
+ const r=await reporter().publish(c,input);
+ assert.equal(r.status,'blocked');assert.equal(r.incidents[0].code,'REMOTE_WRITE_UNCERTAIN');assert.equal(released,1);assertPrivate(r);
+});

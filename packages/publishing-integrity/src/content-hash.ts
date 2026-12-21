@@ -5,7 +5,7 @@ export interface PublicationReceipt { readonly route:string; readonly hash:strin
 export type PublishDecision = Readonly<{action:'publish'|'skip';route:string;hash:string;size:number;contentType?:string; bytes:()=>Uint8Array}>;
 export interface PublishPlan { readonly decisions:readonly PublishDecision[]; readonly manifestFingerprint:string }
 const digest=/^[a-f0-9]{64}$/;
-export const routeValid=(s:unknown):s is string=>typeof s==='string'&&s.startsWith('/')&&!/[\x00-\x20\x7f?#\\]/.test(s)&&!s.split('/').some(x=>x==='.'||x==='..');
+export const routeValid=(s:unknown):s is string=>typeof s==='string'&&s.length<=2048&&s.startsWith('/')&&!s.includes('//')&&!/[\x00-\x20\x7f?#\\%]/.test(s)&&!s.split('/').some(x=>x==='.'||x==='..');
 const timestamp=(s:unknown):s is string=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
 const sizeValid=(s:unknown)=>typeof s==='number'&&Number.isSafeInteger(s)&&s>=0;
 const plain=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null);
@@ -33,3 +33,4 @@ export class PublishingGuard {
   if(!copies.length)return snapshot;return {version:1,updatedAt:new Date().toISOString(),entries};
  }
 }
+

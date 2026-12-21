@@ -4,7 +4,7 @@ This private package is a **non-production integration candidate**, not a WordPr
 
 ## Verify
 
-Node 24 on Linux:
+Node 22 on Linux (TypeScript 5.9.3):
 ```sh
 npm ci --ignore-scripts
 npm test
@@ -23,3 +23,10 @@ The complete branch is **not** a mechanically equivalent port: the JS journal's 
 Durability follow-up: a typed `PersistenceUncertainError` distinguishes post-rename failure from definite pre-rename failure; never assume the prior value survived or retry a stale revision. The publisher stops and requires inspection/reconciliation. A persisted recovery gate blocks new lock acquisitions, including a recheck after acquisition. The local stores require a trusted, pre-provisioned durable Linux filesystem; the tests simulate filesystem faults, not physical power loss.
 
 Local verification on Node 24.24.0: strict TypeScript build and 184/184 tests passed, including seven convergence and seven durability/recovery-gate regressions. Existing protected THC Release Gate remains the release coordinator.
+
+
+## Audit hardening candidate
+
+The retry-only entry points are `@dtfgenetics/publishing-integrity/retry` and `@dtfgenetics/publishing-integrity/retry-executor`. The root import includes Node-only modules.
+
+Route policy now rejects percent-encoded paths, repeated slashes and routes over 2048 code units. Before upgrading an existing installation, inspect its manifest and journal under write quiescence. Do not silently normalize routes or discard journal entries; reconcile authoritative identities and preserve backups first. Remote readers enforce a 64 MiB per-response limit by default before copying or hashing; adapters must independently enforce a streamed HTTP byte limit before buffering. This does not qualify the missing WordPress transport or server fencing.

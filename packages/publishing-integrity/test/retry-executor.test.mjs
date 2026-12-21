@@ -10,3 +10,11 @@ test('hung write bounded',async()=>assert.equal((await make().execute(()=>new Pr
 test('hung read bounded',async()=>assert.equal((await make({operationSafety:'read-only'}).execute(()=>new Promise(()=>{}))).reason,'timeout'));
 test('preabort',async()=>{const c=new AbortController();c.abort();assert.equal((await make().execute(async()=>assert.fail(),c.signal)).attempts,0)});
 test('policy mutation',async()=>{const p={...policy};const e=new RetryExecutor({policy:p});p.maxAttempts=99;assert.equal((await e.execute(async()=>{throw new RetryableError()})).attempts,3)});
+
+
+test('both retry subpaths resolve directly to the browser-safe module',async()=>{
+ const a=await import('@dtfgenetics/publishing-integrity/retry');
+ const b=await import('@dtfgenetics/publishing-integrity/retry-executor');
+ const direct=await import('../dist/retry-executor.js');
+ if(a.RetryExecutor!==direct.RetryExecutor||b.RetryExecutor!==direct.RetryExecutor)throw Error('retry exports resolve incorrectly');
+});
