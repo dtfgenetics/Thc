@@ -95,3 +95,22 @@ test('reported public availability failure does not get mistaken for a successfu
   assert.equal(failed.ready, false);
   assert.deepEqual(failed.endpoints.map(r => r.status), [503, 503]);
 });
+
+test('update receipt must identify the exact requested page; mismatch is not replayed', async () => {
+  const t = make(ok({ id: 42 }), ok({ id: 41 }));
+  await assert.rejects(t.wp(path + '/41', { method: 'POST', body: '{}' }), /unconfirmed write receipt/);
+  assert.equal(t.calls.length, 1);
+  assert.deepEqual(t.sleeps, []);
+});
+
+test('update with matching page identity returns the receipt', async () => {
+  const t = make(ok({ id: 41 }));
+  assert.deepEqual(await t.wp(path + '/41', { method: 'POST', body: '{}' }), { id: 41 });
+  assert.equal(t.calls.length, 1);
+});
+
+test('unsafe numeric target page identity is refused before any request', async () => {
+  const t = make();
+  await assert.rejects(t.wp(path + '/9007199254740993', { method: 'POST', body: '{}' }), /unsupported Course 1 WordPress page identity/i);
+  assert.equal(t.calls.length, 0);
+});
