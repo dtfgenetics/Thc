@@ -21,3 +21,9 @@ export * from './remote-state-reconciliation.js';
 export * from './structured-failure.js';
 
 export * from './health-report.js';
+
+export * from './wordpress-types.js';
+export * from './wordpress-errors.js';
+export * from './wordpress-validation.js';
+export * from './wordpress-client.js';
+export * from './wordpress-transport.js';

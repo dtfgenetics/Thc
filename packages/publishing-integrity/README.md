@@ -34,3 +34,9 @@ Route policy now rejects percent-encoded paths, repeated slashes and routes over
 ### Reconciliation resource limits
 
 The audit defaults to 1,000 authoritative remote probes, 10,000 raw inventory entries (duplicates and invalid entries count), 10,000 enumerated entries per loaded manifest or journal, and 2,000 findings. `maxRoutes`, `maxInventoryEntries`, `maxLocalEntries`, and `maxFindings` configure these separately. A truncated audit is inconclusive and retains a `scan-limit` finding even when the output budget is full. Counts and findings from a truncated scan describe only processed entries, not an exhaustive inventory. An adapter exception invalidates its completeness claim. The fallback list does not eagerly copy all entries before enforcing its enumeration budget. These are processing and output limits, not a bound on memory already allocated by an adapter or by JSON parsing of local stores. Enforce streamed HTTP limits upstream and provision trusted local manifest/journal storage; local file read/parse size limits remain a separate hardening task. Read-only audits do not repair remote or local state.
+
+### WordPress transport candidate
+See [WORDPRESS-PROTOCOL.md](WORDPRESS-PROTOCOL.md). The custom REST client and
+read-only legacy transport compatibility are staged for an isolated server
+implementation; they are not connected to production publishing. No core REST
+write fallback or client-generated server fence is supported.
