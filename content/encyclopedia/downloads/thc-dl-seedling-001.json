@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-SEEDLING-001",
+  "title": "Early Roots, Emergence, Cotyledons, Light Acclimation, and Watering Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide seedling-development, root-zone, emergence, light, and irrigation records for THC-ENC-031 through THC-ENC-035.",
+  "lessonIds": [
+    "THC-ENC-031",
+    "THC-ENC-032",
+    "THC-ENC-033",
+    "THC-ENC-034",
+    "THC-ENC-035"
+  ],
+  "sections": [
+    {
+      "id": "roots",
+      "supportsLesson": "THC-ENC-031",
+      "title": "Early Root Development and Uptake Record",
+      "fields": [
+        "Plant / stage",
+        "Primary / lateral roots / root hairs",
+        "Root-tip condition",
+        "Media / container",
+        "Moisture / drainage / compaction / temp",
+        "Input / root-zone pH / EC",
+        "Irrigation / nutrient input",
+        "Shoot response",
+        "Handling / recovery"
+      ],
+      "decisionPrompt": "Does root structure and root-zone condition support effective uptake, or is early nutrition being interpreted without root evidence?"
+    },
+    {
+      "id": "emergence",
+      "supportsLesson": "THC-ENC-032",
+      "title": "Hypocotyl Emergence and Seed-Coat Record",
+      "fields": [
+        "Lot / sowing depth / media packing",
+        "Radicle / emergence / hook / cotyledon timing",
+        "Hypocotyl length / diameter / lesions",
+        "Seed-coat status",
+        "Light exposure after emergence",
+        "Temperature / humidity / airflow",
+        "Intervention / outcome"
+      ],
+      "decisionPrompt": "Is elongation or coat retention within normal emergence variation, or does it indicate a correctable light, planting, moisture, or handling problem?"
+    },
+    {
+      "id": "cotyledon",
+      "supportsLesson": "THC-ENC-033",
+      "title": "Cotyledon-to-True-Leaf Transition Record",
+      "fields": [
+        "Cotyledon opening / condition",
+        "True-leaf appearance / expansion",
+        "Shoot apex status",
+        "Development timing",
+        "Root / moisture / temp / pH / EC / PPFD context",
+        "Outcome classification"
+      ],
+      "decisionPrompt": "Is the seedling transitioning normally to photosynthetic growth, delayed but recovering, or persistently abnormal?"
+    },
+    {
+      "id": "light",
+      "supportsLesson": "THC-ENC-034",
+      "title": "Seedling Light-Acclimation Record",
+      "fields": [
+        "PPFD grid / meter / fixture",
+        "Photoperiod / DLI",
+        "Previous vs new dose",
+        "Canopy height / tray position",
+        "Hypocotyl / leaf angle / expansion",
+        "Bleaching / turgor",
+        "Air / leaf temp / VPD",
+        "Root-zone moisture",
+        "Spatial outliers"
+      ],
+      "decisionPrompt": "Can light be increased without causing excessive stretch, heat/water stress, or high-light injury?"
+    },
+    {
+      "id": "watering",
+      "supportsLesson": "THC-ENC-035",
+      "title": "Seedling Irrigation and Root-Oxygen Record",
+      "fields": [
+        "Container / media / root occupancy",
+        "Irrigation volume / method / pH / EC",
+        "Container mass / sensor trend",
+        "Drainage / standing water",
+        "Root / shoot response",
+        "Adjustment / follow-up"
+      ],
+      "decisionPrompt": "Does irrigation match the small active root zone while preserving air-filled pore space?"
+    }
+  ],
+  "qualityRules": [
+    "Root evidence precedes aggressive nutrient changes.",
+    "Do not force retained seed coats without need.",
+    "Keep cotyledon injury separate from systemic deficiency diagnosis.",
+    "Measure seedling light rather than using fixture percentage.",
+    "Irrigation frequency follows root-zone use, not a fixed daily schedule."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
