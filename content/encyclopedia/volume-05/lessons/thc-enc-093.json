@@ -24,11 +24,13 @@
   "coreScience": [
     "Leaching moves soluble ions downward when enough solution passes through the occupied root zone. A simple event leaching fraction is drainage volume divided by applied volume, but interpretation requires a defined collection period and correction for solution already in saucers, channels, or recirculation plumbing.",
     "Drainage composition is shaped by input EC, resident pore solution, evapoconcentration, ion uptake, exchange reactions, dissolution, channeling, and sampling time. The first drainage may be concentrated or may follow a preferential pathway. A grab sample is not automatically the average root-zone solution.",
-    "More runoff is not automatically better. Excess drainage wastes water and nutrients, increases disposal load, can spread pathogens in shared systems, and may not correct poorly wetted pockets. Too little leaching can permit salts to accumulate in systems where ions are added faster than plants remove them."
+    "More runoff is not automatically better. Excess drainage wastes water and nutrients, increases disposal load, can spread pathogens in shared systems, and may not correct poorly wetted pockets. Too little leaching can permit salts to accumulate in systems where ions are added faster than plants remove them.",
+    "Drainage or runoff is the portion of applied solution that exits a container or root zone under a particular irrigation event and sampling method. Its EC and pH reflect water pathways, solute concentration, mixing, and timing, not a uniform sample of all pore water. Preferential flow can allow solution to bypass drier or more saline zones, while evaporation and root uptake create spatial concentration gradients. Leaching fraction is useful for mass-balance reasoning, but high drainage volume alone does not prove that salts were removed uniformly from the active root zone."
   ],
   "cultivationRelevance": [
     "Use the same extraction or leachate method each time. Record input and drainage volumes, pH, EC, collection start and end, and irrigation history. Interpret the trend with substrate water content and plant response rather than reacting to one value.",
-    "When salt accumulation is suspected, first confirm meter calibration and delivery uniformity. Then evaluate input water, recipe, plant uptake, evaporation, container wetting, drainage pathways, and legal wastewater handling before increasing leaching."
+    "When salt accumulation is suspected, first confirm meter calibration and delivery uniformity. Then evaluate input water, recipe, plant uptake, evaporation, container wetting, drainage pathways, and legal wastewater handling before increasing leaching.",
+    "When using drainage to manage salinity, keep input and drainage sampling methods consistent and pair them with root-zone measurements and irrigation uniformity. If one plant drains early or shows a very different EC, investigate channeling, root occupancy, emitter flow, and packing rather than changing the whole crop recipe from a single runoff cup."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Interpretation",
       "requirement": "Trend, distribution, suspected mechanism, corrective action, and follow-up."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record applied volume and input pH/EC/temperature, drainage volume and collection interval, container and substrate, collection method and timing relative to irrigation, leaching-fraction formula, drainage pH/EC with meter calibration, replicate containers and spatial position, irrigation uniformity, root-zone measurements where available, trend over time, and corrective action."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "More leaching always removes salts uniformly: Preferential flow can bypass dry or saline zones."
   ],
   "evidenceLimits": [
-    "Leaching fraction is a water-balance ratio, not a complete nutrient-balance calculation. Recirculating and field systems require different accounting and discharge controls."
+    "Leaching fraction is a water-balance ratio, not a complete nutrient-balance calculation. Recirculating and field systems require different accounting and discharge controls.",
+    "Drainage chemistry is method-dependent and may overrepresent preferential flow paths. It should not be treated as identical to rhizosphere solution or used alone to diagnose nutrient deficiency, toxicity, or uniform salt removal."
   ],
   "crossLinks": "THC-ENC-054-060, THC-ENC-090-092, THC-ENC-191-210, and water-quality compliance.",
   "sourceNotes": [
