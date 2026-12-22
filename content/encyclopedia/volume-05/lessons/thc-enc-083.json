@@ -24,11 +24,13 @@
   "coreScience": [
     "Relative humidity is temperature-dependent. Air can contain the same amount of water vapor while RH rises as it cools and falls as it warms. Dew point is tied more directly to vapor content: when a surface temperature drops to or below the local dew point, condensation becomes possible.",
     "A room can average below 100% RH and still produce wet leaves. Cold exterior walls, chilled supply air, a night-time canopy, uninsulated pipes, dense flowers, and pockets with weak air mixing may have surface temperatures below the sensor-derived dew point. Condensation is therefore a surface-temperature problem as well as a room-humidity problem.",
-    "Wetness duration matters biologically. Liquid films can support spore germination and infection for some pathogens, while persistent high humidity can slow drying and create concealed microclimates. Disease still requires a susceptible host and capable pathogen; dew is a risk factor, not proof that disease will occur."
+    "Wetness duration matters biologically. Liquid films can support spore germination and infection for some pathogens, while persistent high humidity can slow drying and create concealed microclimates. Disease still requires a susceptible host and capable pathogen; dew is a risk factor, not proof that disease will occur.",
+    "Relative humidity is temperature-dependent, whereas dew point is tied to the actual water-vapor content of air. Condensation occurs when a surface cools to or below the local dew point, which means leaves, ducts, walls, pipes, or flower surfaces can become wet even when the room-average RH appears acceptable. Transitions around lights-off, HVAC cycling, irrigation, and outdoor-air exchange can create short local excursions that averages hide. Condensation risk therefore requires paired air-state measurements plus the temperature of the surface of concern."
   ],
   "cultivationRelevance": [
     "Calculate dew point from a verified temperature and RH pair, then compare it with the coldest relevant surfaces. Map lights-off transitions, exterior corners, supply-air paths, and the interior of dense canopies rather than trusting one wall sensor.",
-    "Correct the moisture source and temperature pathway: remove irrigation and standing-water sources where appropriate, improve drainage and mixing, coordinate heating with ventilation or dehumidification, and avoid directing cold or very dry jets at plant tissue."
+    "Correct the moisture source and temperature pathway: remove irrigation and standing-water sources where appropriate, improve drainage and mixing, coordinate heating with ventilation or dehumidification, and avoid directing cold or very dry jets at plant tissue.",
+    "Map likely cold surfaces and dense canopy zones during transitions rather than relying only on controller RH. This is especially useful around lights-off, dehumidifier cycling, irrigation, and seasonal outdoor-air changes. Corrective actions should be verified by repeating the same surface and air measurements and confirming that wetness duration is reduced."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Response",
       "requirement": "Control change, confirmation measurement, and disease-scouting follow-up."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record synchronized air temperature and RH near the target surface, calculate dew point using a documented equation, measure leaf/wall/duct/pipe surface temperature, log equipment and lighting state, note visible wetness or a wetness-sensor result, and preserve time-series data through the transition rather than only daily averages."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A dehumidifier alone removes every wet zone: Distribution, surface temperature, infiltration, and moisture generation can preserve local risk."
   ],
   "evidenceLimits": [
-    "Dew-point formulas are approximations and sensor error propagates into the result. Use calibrated measurements and a safety margin when surfaces are close to the calculated dew point."
+    "Dew-point formulas are approximations and sensor error propagates into the result. Use calibrated measurements and a safety margin when surfaces are close to the calculated dew point.",
+    "Dew-point calculations inherit sensor error and may not represent a distant microclimate. Absence of visible condensation during one inspection does not prove that a surface never crossed dew point earlier or in another canopy zone."
   ],
   "crossLinks": "THC-ENC-084-089, THC-ENC-218-220, THC-ENC-282-300, and dry-room condensation control.",
   "sourceNotes": [
