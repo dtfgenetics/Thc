@@ -24,11 +24,13 @@
   "coreScience": [
     "Leaves release water vapor, absorb radiation, block air streams, and consume CO2 in light. Dense canopies can therefore develop warmer, cooler, wetter, drier, or CO2-depleted pockets even when the room average appears stable. Night transitions can reverse gradients as lights switch off and surfaces cool.",
     "Dead zones arise from facility geometry and changing crop structure: corners, walls, underside layers, tightly packed plants, dense flowers, blocked returns, short-circuiting supply air, failed fans, and loaded filters. A single control sensor may keep the HVAC system stable while the biological canopy experiences a wider distribution.",
-    "Mapping must include operating states. Lights-on peak load, irrigation and evapotranspiration peak, lights-off transition, dehumidification cycles, door openings, and outdoor weather may produce different problem zones. A one-time empty-room test does not qualify a full canopy."
+    "Mapping must include operating states. Lights-on peak load, irrigation and evapotranspiration peak, lights-off transition, dehumidification cycles, door openings, and outdoor weather may produce different problem zones. A one-time empty-room test does not qualify a full canopy.",
+    "Canopy microclimate is created by the interaction of plant architecture, radiation absorption, transpiration, air movement, HVAC supply/return patterns, irrigation, and surrounding surfaces. Dense interior zones can differ from controller locations in temperature, humidity, CO2, leaf temperature, and wetness duration. These gradients change through the photoperiod and as the canopy grows. A single room average can therefore hide biologically important hotspots or stagnant pockets. Mapping requires stable coordinates, synchronized sensors, and equipment-state records so spatial differences are not confused with changes over time."
   ],
   "cultivationRelevance": [
     "Use a repeatable grid with canopy-top, mid-canopy, and lower-canopy points. Log temperature and RH synchronously, add leaf temperature and air movement where risk is high, and compare minimum, median, maximum, and duration outside the accepted envelope.",
-    "Correct root causes in a controlled sequence: restore equipment and filters, remove obstructions, improve spacing or pruning where appropriate, redirect mixing, balance supply and return paths, and retest. Avoid solving a wet pocket by exposing neighboring plants to a damaging dry jet."
+    "Correct root causes in a controlled sequence: restore equipment and filters, remove obstructions, improve spacing or pruning where appropriate, redirect mixing, balance supply and return paths, and retest. Avoid solving a wet pocket by exposing neighboring plants to a damaging dry jet.",
+    "Use a repeatable grid through canopy height and depth to qualify occupied conditions, especially before and after stretch, spacing changes, fan adjustments, or HVAC modifications. Flag zones that repeatedly deviate from the intended envelope, correct the physical cause where possible, and remap rather than assuming a controller set point reached the plants."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Disposition",
       "requirement": "Zone classification, corrective action, remap date, and acceptance result."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record a room/canopy map with stable coordinates and heights, sensor IDs and calibration, synchronized air temperature/RH/dew point/VPD, CO2 where relevant, air movement, leaf temperature and wetness observations, canopy density, and the exact lighting, HVAC, fan, door, and irrigation states during each mapping period."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Average RH captures disease risk: Short wet events and local extremes can disappear in an average."
   ],
   "evidenceLimits": [
-    "Map resolution should match risk and room scale. Sparse maps can miss small flower-zone pockets; very dense maps can create false confidence if sensors are biased or unsynchronized."
+    "Map resolution should match risk and room scale. Sparse maps can miss small flower-zone pockets; very dense maps can create false confidence if sensors are biased or unsynchronized.",
+    "Microclimate maps are snapshots unless repeated over representative operating states. Sensor placement can disturb or miss local conditions, and interpolated maps should not imply precision beyond the measured points or their calibration uncertainty."
   ],
   "crossLinks": "THC-ENC-083, THC-ENC-086-088, THC-ENC-098-100, THC-ENC-281-300, and environmental deviation review.",
   "sourceNotes": [
