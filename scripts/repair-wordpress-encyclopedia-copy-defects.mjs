@@ -182,10 +182,16 @@ for(const row of scanResults){
   const {page,id,storedKinds,publicView,renderedKinds,kinds}=row;
   if(!kinds.length) continue;
   const lesson=byId.get(id);
-  if(!lesson) throw new Error(`${id}: live defective page has no canonical lesson source.`);
+  if(!lesson){
+    blocked.push({id,pageId:page.id,slug:page.slug,kinds,reason:'missing-canonical-source'});
+    continue;
+  }
   const canonicalBlob=JSON.stringify(lesson);
   const canonicalKinds=copyDefectKinds(canonicalBlob);
-  if(canonicalKinds.length) throw new Error(`${id}: canonical source still contains blocked copy defects: ${canonicalKinds.join(', ')}`);
+  if(canonicalKinds.length){
+    blocked.push({id,pageId:page.id,slug:page.slug,kinds,storedKinds,renderedKinds,publicStatus:publicView.status,sourceFile:lesson.__path,reason:'canonical-copy-defect',canonicalKinds});
+    continue;
+  }
   const control=lesson.reviewControl||{};
   const lessonPublicationAuthorized=control.publicationAuthorized ?? lesson.publicationAuthorized ?? false;
   const ownerOverrideEligible=
