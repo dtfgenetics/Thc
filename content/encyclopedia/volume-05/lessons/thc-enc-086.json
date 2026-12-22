@@ -24,11 +24,13 @@
   "coreScience": [
     "A common leaf-VPD estimate is e_s(T_leaf) - [RH/100 x e_s(T_air)]. This treats internal leaf air as saturated at measured leaf temperature and uses the actual vapor pressure of nearby air. If the leaf is warmer than air, leaf VPD exceeds air VPD; if active transpiration or cool radiation keeps it cooler, leaf VPD may be lower.",
     "Leaf temperature is determined by energy balance. Light and long-wave radiation add energy, while convection and transpiration remove it. Water stress, fan changes, fixture position, leaf angle, and canopy location can therefore change leaf VPD even when a wall-mounted temperature and RH sensor is unchanged.",
-    "The calculation becomes misleading when leaf temperature and air measurements come from different zones or times. Sunlit and shaded leaves, upper and lower canopy layers, young and old leaves, and leaves near supply air can differ enough that a single value hides the distribution."
+    "The calculation becomes misleading when leaf temperature and air measurements come from different zones or times. Sunlit and shaded leaves, upper and lower canopy layers, young and old leaves, and leaves near supply air can differ enough that a single value hides the distribution.",
+    "Leaf-to-air VPD uses leaf temperature for the saturation term and nearby air vapor pressure for the surrounding atmosphere. Because radiation, transpiration, air speed, leaf angle, and water status can make leaves warmer or cooler than room air, leaf VPD can differ across the canopy even when one air sensor reports stable conditions. Infrared measurements also sample surfaces rather than internal tissue temperature and can be biased by emissivity, spot size, angle, or background. Interpretation therefore requires spatially paired leaf and air measurements."
   ],
   "cultivationRelevance": [
     "Use representative leaf-temperature measurements when environmental decisions depend on plant demand or condensation risk. Pair each leaf measurement with nearby air temperature and RH, and identify whether the leaf was directly lit, shaded, wet, diseased, or in a strong air stream.",
-    "Maintain both air VPD and leaf VPD labels in records. Do not publish a chart called simply VPD when the underlying calculation silently assumes a fixed leaf offset."
+    "Maintain both air VPD and leaf VPD labels in records. Do not publish a chart called simply VPD when the underlying calculation silently assumes a fixed leaf offset.",
+    "Use leaf VPD when a management question depends on tissue-level evaporative demand, especially across top, middle, shaded, or poorly ventilated canopy zones. Map several leaves rather than selecting only the hottest example, and repeat measurements after lighting, airflow, or irrigation changes to confirm whether the tissue environment actually improved."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Distribution",
       "requirement": "Minimum, median, maximum, mapped zones, and action threshold rationale."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "For each sampled leaf, record plant and canopy position, lit or shaded state, leaf-temperature instrument and emissivity setting, distance and target geometry, synchronized nearby air temperature and RH, equation used for leaf VPD, PPFD, airflow, irrigation/root-zone state, and replicate values including range or uncertainty."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "One leaf represents the canopy: Within-canopy energy and moisture conditions vary spatially."
   ],
   "evidenceLimits": [
-    "Leaf VPD remains an estimate based on assumptions about internal saturation and local air. It is not a direct measurement of stomatal aperture or exact transpiration."
+    "Leaf VPD remains an estimate based on assumptions about internal saturation and local air. It is not a direct measurement of stomatal aperture or exact transpiration.",
+    "Leaf-temperature and leaf-VPD estimates are sensitive to instrument geometry and microclimate. A few leaves cannot represent the entire canopy, and calculated leaf VPD still does not directly measure stomatal conductance or tissue water potential."
   ],
   "crossLinks": "THC-ENC-082, THC-ENC-084-087, THC-ENC-089, THC-ENC-096, and canopy mapping.",
   "sourceNotes": [
