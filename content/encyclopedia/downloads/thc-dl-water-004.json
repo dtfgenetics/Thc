@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-WATER-004",
+  "title": "Heat, Cold, CO2, Sensor QA, and Environmental Setpoint Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide environmental-stress, CO2, sensor-calibration, and control-envelope records for THC-ENC-096 through THC-ENC-100.",
+  "lessonIds": [
+    "THC-ENC-096",
+    "THC-ENC-097",
+    "THC-ENC-098",
+    "THC-ENC-099",
+    "THC-ENC-100"
+  ],
+  "sections": [
+    {
+      "id": "heat",
+      "supportsLesson": "THC-ENC-096",
+      "title": "Heat Exposure and Recovery Record",
+      "fields": [
+        "Air / leaf / root temp",
+        "Duration / rate of change",
+        "PPFD / RH / VPD",
+        "Mapped location",
+        "Plant symptoms",
+        "Water use",
+        "HVAC / fan / lighting / irrigation response",
+        "Recovery / residual injury"
+      ],
+      "decisionPrompt": "Does the tissue-temperature and duration history support heat stress, and what does recovery show about lasting damage?"
+    },
+    {
+      "id": "cold",
+      "supportsLesson": "THC-ENC-097",
+      "title": "Cold / Chilling Investigation Record",
+      "fields": [
+        "Minimum air / leaf / root temp",
+        "Exposure duration",
+        "Cooling / warming rate",
+        "RH / dew point / condensation",
+        "Plant response",
+        "Root condition / water use",
+        "Equipment event",
+        "Recovery / new growth",
+        "CAPA"
+      ],
+      "decisionPrompt": "Is the injury attributable to cold/chilling, condensation, root-zone cooling, or another coincident problem?"
+    },
+    {
+      "id": "co2",
+      "supportsLesson": "THC-ENC-098",
+      "title": "CO2 Supply and Safety Record",
+      "fields": [
+        "Incoming / canopy CO2",
+        "Sensor IDs / calibration",
+        "Ventilation state",
+        "CO2 source / purity / combustion",
+        "Flow / distribution",
+        "Schedule / consumption",
+        "Interlocks / alarms / purge",
+        "PPFD / temp / leaf temp / irrigation / stage",
+        "Spatial map",
+        "Safety-monitor verification"
+      ],
+      "decisionPrompt": "Is CO2 distributed and controlled as a crop input without compromising independent occupational safety systems?"
+    },
+    {
+      "id": "sensors",
+      "supportsLesson": "THC-ENC-099",
+      "title": "Sensor Placement and Calibration Record",
+      "fields": [
+        "Sensor ID / variable / model",
+        "Serial / range / stated accuracy",
+        "Firmware / channel",
+        "Coordinate / height / orientation / shield",
+        "Reference / calibration points",
+        "As-found / as-left error",
+        "Clock sync / gaps / drift",
+        "Quarantine / replacement",
+        "Mapping result"
+      ],
+      "decisionPrompt": "Can the sensor be trusted at this location and time, and how is disagreement with a reference handled?"
+    },
+    {
+      "id": "setpoints",
+      "supportsLesson": "THC-ENC-100",
+      "title": "Stage-Aware Control-Envelope Record",
+      "fields": [
+        "Stage / variable",
+        "Normal / warning / action / emergency bands",
+        "Persistence time",
+        "Control / verification sensors",
+        "PPFD / photoperiod / leaf temp / dew point / VPD",
+        "CO2 / irrigation / airflow",
+        "Equipment capacity / staging / deadband",
+        "Redundancy / fail-safe",
+        "Risk review",
+        "Occupied-map qualification",
+        "Version / approval"
+      ],
+      "decisionPrompt": "Is the environmental envelope qualified for the actual genotype, stage, equipment capacity, and measured tissue conditions?"
+    }
+  ],
+  "qualityRules": [
+    "Define stress by tissue exposure and response, not room setpoint alone.",
+    "Keep CO2 crop control separate from life-safety monitoring.",
+    "Calibrate and map sensors before trusting trends.",
+    "Use multiple canopy zones for environmental qualification.",
+    "Setpoint envelopes require versioned risk review and verification."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

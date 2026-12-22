@@ -19,16 +19,28 @@
     {
       "term": "Intrinsic water-use efficiency",
       "definition": "Ratio of net assimilation to stomatal conductance under a defined measurement context."
+    },
+    {
+      "term": "Mechanotransduction",
+      "definition": "Conversion of a mechanical stimulus into a cellular signal."
+    },
+    {
+      "term": "Phytoacoustics",
+      "definition": "Study of plant responses to vibration and of acoustic emissions from plants."
     }
   ],
   "coreScience": [
     "Guard cells regulate pore aperture by changing ion content, osmotic potential, and turgor. Light, internal CO2, vapor-pressure demand, abscisic acid, leaf water status, temperature, circadian signals, and hydraulic status interact. Opening supports CO2 diffusion into the leaf but also increases water-vapor diffusion outward.",
     "Gas-exchange variables must be interpreted as a set. Net assimilation can fall because stomata close, mesophyll diffusion declines, photosynthetic biochemistry is impaired, or several limits combine. Transpiration depends on conductance and the vapor gradient. Intercellular CO2 can help separate limitation classes, but errors in leaf area, leaks, boundary-layer conductance, or nonuniform stomatal behavior can mislead.",
-    "Cannabis studies show light treatment can change leaf assimilation, conductance, transpiration, water use, and biomass, but responses are cultivar- and environment-specific. A chamber measurement on an acclimated upper leaf does not describe lower shaded leaves or the full crop."
+    "Cannabis studies show light treatment can change leaf assimilation, conductance, transpiration, water use, and biomass, but responses are cultivar- and environment-specific. A chamber measurement on an acclimated upper leaf does not describe lower shaded leaves or the full crop.",
+    "Sound is a mechanical pressure disturbance; substrate vibration is motion transmitted through solids. A 2022 study of Rhoeo discolor reported frequency-dependent changes in stomatal pore area under laboratory acoustic exposure. This is preliminary species-specific evidence, not proof that birdsong regulates stomata in crops. Mechanical deformation could influence ion channels and calcium signaling, but the causal route from airborne sound to guard-cell transport remains unresolved. Calcium signaling can participate in closure as well as other responses; opening cannot be inferred from calcium activation alone.",
+    "Acoustic agriculture studies have reported changes in crop yield and vigor. A 2014 review summarized treatment-associated gains of 37.1% in cucumber, 30.05% in sweet pepper, 13.2% in tomato, and 5.7% in rice. These are historical reports from particular experiments, not expected outcomes or proof of a stomatal mechanism. Changes in aperture, gas exchange, whole-plant growth and harvested yield are distinct endpoints. A 2016 Arabidopsis experiment documented transcriptional, protein and hormone responses to sound vibration, supporting biological responsiveness without establishing a universal acoustic dose.",
+    "Field and commercial evidence must be distinguished. A 2010 Xinjiang cotton report described a mean yield gain of 12.7% over three years, with increased boll number and boll mass; a 2014 review also summarized gains of 19.6% in lettuce, 22.7% in spinach, 11.4% in cotton and 17.0% in wheat. These reports may overlap and are not a pooled estimate. Sonic Bloom's vendor describes a combined acoustic and foliar nutrient system; its grower testimonials cannot isolate the contribution of sound. One testimonial labels harvest weights of 195.05 and 131.75 pounds as a 67% gain, but the relative gain calculated from those weights is approximately 48.0%. Treat these as commercial claims, not validated efficacy."
   ],
   "cultivationRelevance": [
     "When plants wilt with wet media, consider hydraulic failure, root hypoxia, salinity, and high demand—not just irrigation volume. Stomatal closure may be protective rather than the primary defect.",
-    "Measure at a consistent time relative to lights-on and irrigation. Stomata show daily dynamics and can retain a stress history after conditions appear corrected."
+    "Measure at a consistent time relative to lights-on and irrigation. Stomata show daily dynamics and can retain a stress history after conditions appear corrected.",
+    "Evaluate commercial acoustic claims by distinguishing a transient change in pore area from sustained carbon assimilation and total harvest. An opening response may increase water loss without increasing net photosynthesis if biochemical or environmental limitations dominate. Dawn observations also require matched light and humidity because both change stomatal behavior independently of birdsong."
   ],
   "measureAndRecord": [
     {
@@ -50,22 +62,35 @@
     {
       "field": "Time course",
       "requirement": "Time since lights-on, stress onset, correction, equilibration, and recovery."
+    },
+    {
+      "field": "Acoustic research interpretation",
+      "requirement": "Record frequency spectrum, calibrated sound pressure, exposure duration, tissue or substrate vibration, background noise, and matched sham controls. Separate pore area from measured conductance and from yield; account for light, airflow, temperature, water status and independent biological replication."
     }
   ],
   "misconceptions": [
     "Open stomata are always healthy: Excess opening under high demand can accelerate dehydration; closure can be adaptive.",
     "Transpiration and photosynthesis are the same process: They are coupled by diffusion through stomata but have different drivers and outcomes.",
-    "One VPD directly sets stomatal aperture: Leaf water status, CO2, light, hormones, roots, and acclimation also matter."
+    "One VPD directly sets stomatal aperture: Leaf water status, CO2, light, hormones, roots, and acclimation also matter.",
+    "Birdsong always opens stomata: No reliable general relationship has been established. Dawn light and changing humidity can confound observations.",
+    "A larger stomatal pore guarantees a higher harvest: Carbon gain, water loss, respiration, resource allocation and environmental constraints must be considered independently."
   ],
   "evidenceLimits": [
-    "Stomatal responses can vary across a leaf and canopy. Gas-exchange calculations assume a defined leaf area and mixing behavior that must be verified for unusual leaf shapes and chamber fit."
+    "Stomatal responses can vary across a leaf and canopy. Gas-exchange calculations assume a defined leaf area and mixing behavior that must be verified for unusual leaf shapes and chamber fit.",
+    "Historical agricultural acoustic studies and commercial testimonials are not equivalent to independently replicated field evidence. Sound combined with foliar products cannot isolate acoustic effects; airborne sound and substrate motion must be distinguished. No cannabis-specific birdsong yield effect is established by the cited studies."
   ],
   "crossLinks": "THC-ENC-064–066, THC-ENC-077, THC-ENC-081–100, THC-ENC-109–110, and nutrition-stress lessons.",
   "sourceNotes": [
     "Taiz L, Moller IM, Murphy A, and Zeiger E. Plant Physiology and Development. 7th ed. Oxford University Press, 2022.  Publisher record",
     "Rodriguez-Morrison V, Llewellyn D, and Zheng Y. Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science. 2021;12:646020.  Open source",
     "Collado CE et al. Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Crop Growth, and Cutting Production in Cannabis sativa. Frontiers in Plant Science. 2024;15:1371702.  Open source",
-    "Shiponi S and Bernstein N. The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morphophysiology. Frontiers in Plant Science. 2021;12:657323.  Open source"
+    "Shiponi S and Bernstein N. The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morphophysiology. Frontiers in Plant Science. 2021;12:657323.  Open source",
+    "Effect of Sound Vibration towards the Stomata Opening Area via Edge Detection Analysis. Revista Mexicana de Física (2022). https://doi.org/10.31349/RevMexFis.68.051402",
+    "Hassanien RHE et al. Advances in Effects of Sound Waves on Plants. Journal of Integrative Agriculture (2014). https://www.sciencedirect.com/science/article/pii/S209531191360492X",
+    "Ghosh R et al. Exposure to Sound Vibrations Lead to Transcriptomic, Proteomic and Hormonal Changes in Arabidopsis. Scientific Reports (2016). https://doi.org/10.1038/srep33370",
+    "Is plant acoustic communication fact or fiction? New Phytologist (2024). https://doi.org/10.1111/nph.19648",
+    "Influence of acoustic frequency technology on cotton production (2010). https://doi.org/10.3969/j.issn.1002-6819.2010.06.030",
+    "Sonic Bloom official product description and testimonials (commercial sources, not independent research). https://dancarlsonsonicbloom.com/ ; https://dancarlsonsonicbloom.com/testimonials"
   ],
   "slug": "stomata-guard-cells-and-gas-exchange",
   "route": "/learn/encyclopedia/thc-enc-068/",
