@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PHYS-004",
+  "title": "Ethylene, ABA, Defense Signaling, Growth Allocation, and G×E Physiology Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide ethylene, water-stress signaling, defense, growth-allocation, and genotype-by-environment records for THC-ENC-076 through THC-ENC-080.",
+  "lessonIds": [
+    "THC-ENC-076",
+    "THC-ENC-077",
+    "THC-ENC-078",
+    "THC-ENC-079",
+    "THC-ENC-080"
+  ],
+  "sections": [
+    {
+      "id": "ethylene",
+      "supportsLesson": "THC-ENC-076",
+      "title": "Ethylene Event and Response Record",
+      "fields": [
+        "Organ / stage / wound / hypoxia / disease event",
+        "Temp / airflow / ventilation / density",
+        "Ethylene assay / sensor / calibration",
+        "Treatment identity / dose / legal status",
+        "Leaf angle / abscission / senescence / root / sex-expression response"
+      ],
+      "decisionPrompt": "Is ethylene involvement measured, inferred from context, or confounded by another stress response?"
+    },
+    {
+      "id": "aba",
+      "supportsLesson": "THC-ENC-077",
+      "title": "ABA / Water-Stress Signaling Record",
+      "fields": [
+        "Root-zone water / EC",
+        "Air / leaf temp / RH / VPD / PPFD",
+        "Leaf posture / conductance / water potential",
+        "Stress onset / duration / minimum",
+        "Rewatering / recovery",
+        "New growth / biomass / flower response"
+      ],
+      "decisionPrompt": "How does water-stress dose relate to plant response without using ABA as a simple drought-severity number?"
+    },
+    {
+      "id": "defense",
+      "supportsLesson": "THC-ENC-078",
+      "title": "Jasmonate / Salicylate Defense Record",
+      "fields": [
+        "Trigger / pest / pathogen / wound",
+        "Compound / dose / timing",
+        "Species / strain confirmation",
+        "Defense gene / metabolite method",
+        "Symptom / phytotoxicity",
+        "Growth / flower / chemistry endpoints",
+        "Label / PPE / residue / compliance"
+      ],
+      "decisionPrompt": "Does defense activation improve the target outcome enough to justify growth cost and treatment risk?"
+    },
+    {
+      "id": "growth",
+      "supportsLesson": "THC-ENC-079",
+      "title": "Growth Rate and Biomass-Partitioning Record",
+      "fields": [
+        "Developmental milestones",
+        "Height / nodes / branches / canopy area",
+        "Root / stem / leaf / flower dry mass",
+        "Removed / dead tissue",
+        "AGR / RGR / SLA / root:shoot / harvest-index formulas",
+        "Per-plant / area / day basis",
+        "Resource inputs"
+      ],
+      "decisionPrompt": "What changed: size, growth rate, allocation, or harvestable fraction—and are those metrics being kept distinct?"
+    },
+    {
+      "id": "gxe",
+      "supportsLesson": "THC-ENC-080",
+      "title": "Genotype-by-Environment Physiology Record",
+      "fields": [
+        "Genotype / source / health",
+        "Factors / treatment levels",
+        "Blocks / randomization / replicate unit",
+        "Measured light / temp / VPD / CO2 / root-zone variables",
+        "Gas exchange / water / growth / development",
+        "Main effects / interaction / uncertainty",
+        "Transfer limits"
+      ],
+      "decisionPrompt": "Is the response generalizable, genotype-specific, environment-specific, or a reproducible G×E interaction?"
+    }
+  ],
+  "qualityRules": [
+    "Separate measured hormone concentrations from inferred signaling.",
+    "Define stress dose and recovery.",
+    "Defense responses have production costs.",
+    "Use explicit formulas and denominators for growth metrics.",
+    "G×E requires replicated design and measured environments."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
