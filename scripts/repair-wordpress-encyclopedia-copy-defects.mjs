@@ -133,8 +133,8 @@ const counts=new Map();
 for(const id of publishedIds) counts.set(id,(counts.get(id)||0)+1);
 const missing=protectedIds.filter(id=>!counts.has(id));
 const duplicates=[...counts].filter(([,count])=>count>1).map(([id])=>id);
-if(protectedIds.length!==420){
-  throw new Error(`Encyclopedia repair requires all 420 unique core pages; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
+if(protectedIds.length!==420||new Set(protectedIds).size!==420){
+  throw new Error(`Encyclopedia repair requires all 420 unique canonical core sources; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
 }
 const scanConcurrency=Math.max(1,Math.min(24,Number(process.env.ENC_COPY_REPAIR_CONCURRENCY||8)));
 const uniquePages=lessonPages.filter(page=>counts.get(String(page.slug).toUpperCase())===1);
@@ -195,7 +195,7 @@ for(const row of scanResults){
     control.independentApproval!==true &&
     control.safetyHold!==true &&
     lesson.safetyHold!==true;
-  if(lessonPublicationAuthorized!==true && !ownerOverrideEligible){
+  if(control.safetyHold===true || lesson.safetyHold===true || (lessonPublicationAuthorized!==true && !ownerOverrideEligible)){
     blocked.push({
       id,
       pageId:page.id,
