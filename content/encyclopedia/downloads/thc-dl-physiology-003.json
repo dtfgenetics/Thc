@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PHYS-003",
+  "title": "Source–Sink, Canopy Photosynthesis, Auxin, Cytokinin, and Gibberellin Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide allocation, canopy, and hormone-response records for THC-ENC-071 through THC-ENC-075.",
+  "lessonIds": [
+    "THC-ENC-071",
+    "THC-ENC-072",
+    "THC-ENC-073",
+    "THC-ENC-074",
+    "THC-ENC-075"
+  ],
+  "sections": [
+    {
+      "id": "source-sink",
+      "supportsLesson": "THC-ENC-071",
+      "title": "Source Leaf and Sink Tissue Record",
+      "fields": [
+        "Organ class / date",
+        "Leaf area / light / assimilation proxy",
+        "Sink number / size / growth",
+        "Root / stem / leaf / flower dry mass",
+        "Genotype / environment / training",
+        "Replicate"
+      ],
+      "decisionPrompt": "Which organs are acting as sources or sinks at this stage, and how stable is that role under changing environment and development?"
+    },
+    {
+      "id": "canopy",
+      "supportsLesson": "THC-ENC-072",
+      "title": "Canopy Photosynthesis and Self-Shading Record",
+      "fields": [
+        "Canopy area / height / depth",
+        "Plant density",
+        "Leaf-area method",
+        "PPFD / DLI map",
+        "Temp / RH / VPD / airflow / CO2 by depth",
+        "Training / pruning event",
+        "Biomass / flower position / chemistry sample zone"
+      ],
+      "decisionPrompt": "Does additional leaf area increase useful interception or mainly deepen shade and microclimate risk?"
+    },
+    {
+      "id": "auxin",
+      "supportsLesson": "THC-ENC-073",
+      "title": "Auxin / Apical-Dominance / Rooting Record",
+      "fields": [
+        "Genotype / mother / node",
+        "Auxin active ingredient / dose / formulation",
+        "Rooting medium / temp / VPD / PPFD",
+        "Topping position",
+        "Bud break / branch response",
+        "Callus / days to root / root count / survival"
+      ],
+      "decisionPrompt": "What developmental response is attributable to auxin treatment or apex removal, and where does dose or tissue context alter the effect?"
+    },
+    {
+      "id": "cytokinin",
+      "supportsLesson": "THC-ENC-074",
+      "title": "Cytokinin and Shoot-Development Record",
+      "fields": [
+        "Genotype / explant / age",
+        "Cytokinin / auxin identity / dose",
+        "Medium / vessel / light / temp",
+        "Bud break / shoot number / length",
+        "Callus / rooting / hyperhydricity",
+        "Acclimation survival / morphology"
+      ],
+      "decisionPrompt": "How do cytokinin, auxin balance, genotype, and culture conditions interact in the observed shoot response?"
+    },
+    {
+      "id": "gibberellin",
+      "supportsLesson": "THC-ENC-075",
+      "title": "Gibberellin and Elongation Record",
+      "fields": [
+        "Plant architecture baseline",
+        "Photoperiod / flower stage",
+        "Day/night temp / DLI / spectrum",
+        "Root / water / N status",
+        "Regulator identity / dose / legal status",
+        "Elongation / flower timing / abnormalities",
+        "Residue / follow-up if relevant"
+      ],
+      "decisionPrompt": "Is elongation linked to gibberellin treatment, endogenous development, or environmental drivers?"
+    }
+  ],
+  "qualityRules": [
+    "Track allocation with dry-mass or growth endpoints.",
+    "Canopy productivity requires spatial measurements.",
+    "Hormone responses are dose- and tissue-dependent.",
+    "Do not treat colloquial treatment effects as universal.",
+    "Preserve legal and safety context for applied regulators."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
