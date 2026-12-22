@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-DIAG-003",
+  "title": "Low Light, Humidity, Root Hypoxia, Salinity, and pH Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide measurement and differential records for THC-ENC-271 through THC-ENC-275.",
+  "lessonIds": [
+    "THC-ENC-271",
+    "THC-ENC-272",
+    "THC-ENC-273",
+    "THC-ENC-274",
+    "THC-ENC-275"
+  ],
+  "sections": [
+    {
+      "id": "low-light",
+      "supportsLesson": "THC-ENC-271",
+      "title": "Low-Light Stretch and Architecture Record",
+      "fields": [
+        "Plant / genotype ID",
+        "PPFD grid / DLI / photoperiod",
+        "Fixture distance / setting",
+        "Spectral method if used",
+        "Node number",
+        "Internode length by node",
+        "Stem diameter",
+        "Plant height",
+        "Branch number",
+        "Leaf area / canopy spread",
+        "Plant density",
+        "Developmental stage",
+        "Training history",
+        "Air / leaf temperature",
+        "RH / VPD / airflow / CO2",
+        "New internode response after correction"
+      ],
+      "decisionPrompt": "Is elongation better explained by insufficient or uneven light, crowding, genotype, developmental transition, or another environmental factor?"
+    },
+    {
+      "id": "humidity",
+      "supportsLesson": "THC-ENC-272",
+      "title": "Humidity and Transpiration-Imbalance Record",
+      "fields": [
+        "Canopy air temperature / RH",
+        "Sensor type / placement / interval",
+        "Leaf temperature",
+        "Leaf-VPD method if used",
+        "Airflow pattern",
+        "PPFD / canopy density",
+        "Lights-on/off timing",
+        "Irrigation / substrate moisture / drainage",
+        "Root condition / root-zone temperature",
+        "pH / EC",
+        "Dew point",
+        "Condensation / leaf wetness",
+        "Symptom timing / stage",
+        "Controlled correction / response"
+      ],
+      "decisionPrompt": "Do atmospheric demand, leaf temperature, wetness, and root supply together explain the observed response?"
+    },
+    {
+      "id": "hypoxia",
+      "supportsLesson": "THC-ENC-273",
+      "title": "Root-Zone Hypoxia Differential Record",
+      "fields": [
+        "Substrate mass / VWC / solution level",
+        "Saturation duration",
+        "Drainage / compaction",
+        "Irrigation events",
+        "Dissolved oxygen if applicable",
+        "DO meter / calibration / temperature / location",
+        "Aeration state",
+        "Root-zone / solution temperature",
+        "pH / EC",
+        "Root density / color / texture / odor",
+        "Container / channel geometry",
+        "Pathogen diagnostics",
+        "Salinity / chemical exposure",
+        "Wilt / water use / growth response",
+        "Recovery / recurrence"
+      ],
+      "decisionPrompt": "Is oxygen limitation supported, or are pathogen, salinity, drought, temperature, or delivery failure better explanations?"
+    },
+    {
+      "id": "salinity",
+      "supportsLesson": "THC-ENC-274",
+      "title": "Salinity and Osmotic-Stress Record",
+      "fields": [
+        "Input / root-zone / drainage EC",
+        "Sampling or extraction method",
+        "Meter / calibration / temperature compensation",
+        "Sodium / chloride / bicarbonate",
+        "Calcium / magnesium / potassium",
+        "Source-water / fertilizer contribution",
+        "Substrate water content / mass",
+        "Irrigation volume / frequency",
+        "Dryback / drainage / recirculation",
+        "Genotype / stage",
+        "Root condition",
+        "Water use",
+        "Tissue ions if measured",
+        "Growth / chlorosis / wilt / margin injury",
+        "Correction / trend"
+      ],
+      "decisionPrompt": "Does the evidence support total salinity, osmotic stress, ion-specific toxicity, or another imbalance?"
+    },
+    {
+      "id": "ph",
+      "supportsLesson": "THC-ENC-275",
+      "title": "pH-Driven Availability Investigation Record",
+      "fields": [
+        "Sample type / pH method",
+        "Meter / electrode / calibration",
+        "Temperature / time after sampling",
+        "Input / root-zone pH trend",
+        "EC / alkalinity / major ions",
+        "Fertilizer composition / nitrogen forms",
+        "Media / substrate",
+        "Genotype / stage",
+        "Root condition",
+        "Symptom age / location",
+        "Water use",
+        "Tissue analysis if used",
+        "Irrigation / drainage / recirculation",
+        "Source-water / emitter uniformity",
+        "Acid / base / fertilizer change history",
+        "Post-correction chemistry / new growth"
+      ],
+      "decisionPrompt": "Is pH plausibly altering nutrient availability in this system, and what evidence distinguishes that mechanism from unrelated root or environmental stress?"
+    }
+  ],
+  "qualityRules": [
+    "Never interpret pH, EC, or VPD without method and location context.",
+    "Separate aggregate measurements from ion-specific conclusions.",
+    "Use trends and matched locations rather than isolated readings.",
+    "Do not treat generalized nutrient-availability charts as universal diagnostics.",
+    "Verify recovery with chemistry plus biological response."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
