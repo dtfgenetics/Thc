@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANOPY-003",
+  "title": "Leaf Tucking, Supercropping, Reversion, Spacing, and Canopy-Depth Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide non-destructive adjustment, wound, developmental reversion, spacing, and light-attenuation records for THC-ENC-191 through THC-ENC-195.",
+  "lessonIds": [
+    "THC-ENC-191",
+    "THC-ENC-192",
+    "THC-ENC-193",
+    "THC-ENC-194",
+    "THC-ENC-195"
+  ],
+  "sections": [
+    {
+      "id": "tucking",
+      "supportsLesson": "THC-ENC-191",
+      "title": "Leaf-Tucking and Reversible Adjustment Record",
+      "fields": [
+        "Plant / zone",
+        "Reason: light / inspection / airflow",
+        "Branch / node",
+        "Leaf condition",
+        "Petiole angle",
+        "Pinching / tearing / discoloration",
+        "Target PPFD before / after",
+        "Fixture state",
+        "Persistence of position",
+        "Repeated adjustment",
+        "Later leaf / flower response"
+      ],
+      "decisionPrompt": "Did reversible repositioning change the target condition without damaging the leaf, and was that change persistent?"
+    },
+    {
+      "id": "supercrop",
+      "supportsLesson": "THC-ENC-192",
+      "title": "Supercropping Injury and Recovery Record",
+      "fields": [
+        "Plant / stem location",
+        "Stage",
+        "Stem diameter",
+        "Bend direction",
+        "Injury class: softened / crease / crack / split",
+        "Branch angle",
+        "Turgor above injury",
+        "Support required",
+        "Wound closure / discoloration",
+        "Shoot expansion",
+        "Stem stability",
+        "Days to normal growth",
+        "Stop criteria reached?",
+        "Final branch survival / endpoint"
+      ],
+      "decisionPrompt": "Is recovery progressing normally, or has the intervention crossed into meaningful vascular or structural damage?"
+    },
+    {
+      "id": "reversion",
+      "supportsLesson": "THC-ENC-193",
+      "title": "Flowering-Cutting Reversion Record",
+      "fields": [
+        "Cultivar / source plant",
+        "Flowering stage",
+        "Cutting position / date",
+        "Old / new photoperiod",
+        "Root survival / first root date",
+        "Shoot emergence",
+        "Leaf-form changes",
+        "Phyllotaxy",
+        "Branching pattern",
+        "Date sustained vegetative growth begins",
+        "Later matched-genetic comparison"
+      ],
+      "decisionPrompt": "What is the true reversion timeline and survival cost, separate from later performance claims?"
+    },
+    {
+      "id": "spacing",
+      "supportsLesson": "THC-ENC-194",
+      "title": "Spacing and Canopy-Closure Record",
+      "fields": [
+        "Plant count",
+        "Center-to-center spacing",
+        "Row spacing",
+        "Productive area",
+        "Canopy width repeated over time",
+        "Ground-cover criterion",
+        "Closure date",
+        "Interior / edge light",
+        "Interior / edge temp / RH",
+        "Airflow observations",
+        "Yield per plant",
+        "Yield per area"
+      ],
+      "decisionPrompt": "What density produces the best defined per-area outcome while preserving access and canopy health?"
+    },
+    {
+      "id": "attenuation",
+      "supportsLesson": "THC-ENC-195",
+      "title": "Canopy Depth and Light-Attenuation Record",
+      "fields": [
+        "Top / lower canopy boundaries",
+        "Canopy depth",
+        "PPFD at standardized depths",
+        "Fixture state / sensor orientation",
+        "Plant height / width",
+        "Branch distribution / gaps",
+        "Leaf-density notes",
+        "Repeated maps after stretch / training",
+        "Harvest-zone dry mass",
+        "Quality by canopy zone"
+      ],
+      "decisionPrompt": "How rapidly does photon flux decline through this canopy, and which zones remain productive under the measured conditions?"
+    }
+  ],
+  "qualityRules": [
+    "Use reversible methods before destructive ones when the learning question allows it.",
+    "Classify wound severity and stop when function is compromised.",
+    "Normalize density comparisons per area, not only per plant.",
+    "Map light at fixed coordinates and depths.",
+    "Do not treat developmental reversion as a guaranteed yield mechanism."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

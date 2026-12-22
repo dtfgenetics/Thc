@@ -234,6 +234,72 @@ jobs:
           PY
           done
 
+      - name: Verify packaged Light Lab in Chrome
+        shell: bash
+        env:
+          CHROME_PATH: ${{ steps.candidate-chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          fixture="$SUITE_ROOT/ppfd-chart/qa-lightlab.html"
+          # Check the actual imported module URL against the exact packaged bytes.
+          python3 - "$SUITE_ROOT" "$fixture" <<'PY'
+          import hashlib
+          import re
+          import sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          source = (root / 'ppfd-chart/index.html').read_text(encoding='utf-8')
+          candidate = Path('site/public-route-patch/assets/thc-light-lab-reading-v1.mjs').read_bytes()
+          packaged = (root / 'assets/thc-light-lab-reading-v1.mjs').read_bytes()
+          assert packaged == candidate, 'Packaged Light Lab measurement module differs from integration source'
+          version = hashlib.sha256(packaged).hexdigest()[:16]
+          assert "from '/assets/thc-light-lab-reading-v1.mjs?v=" + version + "'" in source, 'Packaged Light Lab imports stale measurement module'
+          script = """<script type="module">
+          window.addEventListener('load', () => {
+            const get = id => document.getElementById(id);
+            const check = (condition,label) => {if(!condition) throw Error(label)};
+            const set = (id,value,event='input') => {
+              get(id).value=value;
+              get(id).dispatchEvent(new Event(event,{bubbles:true}));
+            };
+            try {
+              set('hours','12'); set('ppfd','500');
+              check(get('dliValue').textContent==='21.6','direct PPFD to DLI');
+              set('phoneLightSource','manual','change');
+              set('phoneLightType','reference','change');
+              set('phoneLux','15000'); set('phoneReferenceLux','10000');
+              set('phoneReferencePpfd','200'); set('phoneReferenceContext','QA reference fixture');
+              check(!get('applyPhoneLux').disabled,'manual reference transfer enabled');
+              get('applyPhoneLux').click();
+              check(Number(get('ppfd').value)===300,'manual reference transfer');
+              check(get('dliValue').textContent==='13.0','manual reference DLI');
+              check(get('readingSourceStatus').textContent.includes('Lux reference'),'measurement provenance');
+              get('meterSaveReading').click();
+              const rows=window.THC.load('thc-light-lab-time-log-v1',[]);
+              check(rows.at(-1)?.source==='manual-lux','saved source');
+              check(rows.at(-1)?.verification==='experimental-reference-estimate','saved verification');
+              document.body.dataset.lightlabQa='passed';
+            } catch(error) {document.body.dataset.lightlabQa='failed: '+error.message}
+          },{once:true});
+          </script>"""
+          assert '</body>' in source
+          Path(sys.argv[2]).write_text(source.replace('</body>',script+'</body>',1),encoding='utf-8')
+          PY
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$SUITE_ROOT" >"$RUNNER_TEMP/lightlab-http.log" 2>&1 &
+          server_pid=$!
+          trap 'rm -f "$fixture"; kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >/dev/null
+          for viewport in 1280,800 390,844; do
+            dom="$RUNNER_TEMP/lightlab-${viewport}.html"
+            timeout 45s "$CHROME_PATH" --headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --window-size="$viewport" --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8765/ppfd-chart/qa-lightlab.html >"$dom"
+            grep -Fq 'data-lightlab-qa="passed"' "$dom" || { grep -o 'data-lightlab-qa="[^"]*"' "$dom" || true; echo "::error::Packaged Light Lab interaction failed"; exit 1; }
+          done
+          rm -f "$fixture"
+
       - name: Verify packaged Science Labs in Chrome
         shell: bash
         env:

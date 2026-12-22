@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PHYS-002",
+  "title": "Photorespiration, Respiration, Stomata, Xylem, and Phloem Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide thermal/photorespiratory, respiratory, stomatal, hydraulic, and carbon-allocation records for THC-ENC-066 through THC-ENC-070.",
+  "lessonIds": [
+    "THC-ENC-066",
+    "THC-ENC-067",
+    "THC-ENC-068",
+    "THC-ENC-069",
+    "THC-ENC-070"
+  ],
+  "sections": [
+    {
+      "id": "photorespiration",
+      "supportsLesson": "THC-ENC-066",
+      "title": "Photorespiration and Thermal-Stress Record",
+      "fields": [
+        "Air / leaf / root temp",
+        "Exposure duration / timing",
+        "CO2 / VPD / airflow",
+        "PPFD / DLI / spectrum",
+        "Assimilation / fluorescence",
+        "Wilt / leakage / bleaching",
+        "Genotype / stage / acclimation"
+      ],
+      "decisionPrompt": "Is reduced carbon gain consistent with photorespiratory/thermal constraints, or are water, roots, or light interactions more important?"
+    },
+    {
+      "id": "respiration",
+      "supportsLesson": "THC-ENC-067",
+      "title": "Night Respiration and Carbon-Cost Record",
+      "fields": [
+        "Day/night air / leaf / root temp",
+        "Dark-period length",
+        "DLI / leaf area",
+        "Root-zone moisture / DO",
+        "Night/day elongation",
+        "Biomass / flower / root growth",
+        "HVAC schedule / condensation"
+      ],
+      "decisionPrompt": "How do night temperature and root oxygen affect carbon cost and development without assuming colder is always better?"
+    },
+    {
+      "id": "stomata",
+      "supportsLesson": "THC-ENC-068",
+      "title": "Stomatal Gas-Exchange Record",
+      "fields": [
+        "Assimilation",
+        "Stomatal conductance",
+        "Transpiration",
+        "Intercellular CO2",
+        "Chamber flow / CO2 / PPFD / leaf temp / VPD",
+        "Plant / leaf identity",
+        "Room water / root state",
+        "Time course / recovery"
+      ],
+      "decisionPrompt": "Are stomatal changes adaptive, limiting, or secondary to hydraulic and environmental conditions?"
+    },
+    {
+      "id": "xylem",
+      "supportsLesson": "THC-ENC-069",
+      "title": "Xylem Hydraulic Record",
+      "fields": [
+        "Root system / stem diameter / branch order",
+        "Injury / tie / discoloration points",
+        "Leaf area / PPFD / VPD / airflow",
+        "Root-zone water / EC / temp / oxygen",
+        "Wilt position / timing / recovery",
+        "Intervention / follow-up"
+      ],
+      "decisionPrompt": "Where is hydraulic resistance or failure most likely occurring along the soil-root-stem-leaf path?"
+    },
+    {
+      "id": "phloem",
+      "supportsLesson": "THC-ENC-070",
+      "title": "Phloem Source–Sink Transport Record",
+      "fields": [
+        "Source-leaf age / area / light / health",
+        "Sink organ / stage / growth",
+        "Pruning / topping / bending / girdling event",
+        "Organ dry mass / sugar / starch proxy",
+        "Node / flower / root growth",
+        "Event date / response lag / harvest outcome"
+      ],
+      "decisionPrompt": "How did the source–sink network respond to the vascular or architectural change, and what redistribution claim is actually supported?"
+    }
+  ],
+  "qualityRules": [
+    "Do not reduce heat effects to one room-temperature threshold.",
+    "Respiration occurs day and night.",
+    "Interpret stomata with plant water status.",
+    "Hydraulic supply requires root and xylem context.",
+    "Do not assume removed sinks redirect carbon one-for-one."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

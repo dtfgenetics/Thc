@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/annotorious/annotorious",
+  "revision": "b40af254c19f0201642519f79c3d64928fde85c3",
+  "license": "BSD-3-Clause",
+  "files": [
+    {
+      "path": "packages/annotorious/src/model/core/shapeUtils.ts",
+      "blob": "05dc81c45f4552a6b57de02fcd61c74db0581721"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "837e1fa53f9f776d50886e0c6796d55fc8d7a546"
+    }
+  ],
+  "modifications": "Extract boundsFromPoints, computePolygonArea, isPointInPolygon and pointsToPath; remove TypeScript annotations. No simplify-js dependency or original assets. Local adapter validates simple rings and adds explicit boundary and hole behavior."
+}

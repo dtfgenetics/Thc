@@ -15,6 +15,7 @@ if len(sys.argv) != 2:
     raise SystemExit('usage: assemble-wordpress-suite-resource-aware.py OUTPUT_MJS')
 
 ATLAS_CHLOROSIS_SVG = 'assets/education/infographics/chlorosis-pattern-check.svg'
+GAMES_HUB_WEBP = 'games/assets/high-land-board-hub-720.webp'
 
 ATLAS_TARGETS = ['atlas', 'terpene-atlas', 'ph-meter', 'tds-meter', 'vpd-chart', 'ppfd-chart', 'assets/images/atlas']
 ATLAS_REQUIRED = [
@@ -84,16 +85,17 @@ def add_atlas_scope(text: str) -> str:
     return text
 
 
-def add_atlas_transaction_check(text: str, repo: Path) -> str:
-    """Verify exact Atlas media before the production publisher closes rollback."""
-    payload = (repo / 'site/public-route-patch' / ATLAS_CHLOROSIS_SVG).read_bytes()
-    if not 0 < len(payload) <= 64 * 1024:
-        raise SystemExit('Atlas illustration is missing or exceeds the verification limit')
+def add_media_transaction_check(text: str, repo: Path, *, asset: str, function: str, label: str,
+                                mime_pattern: str, cache_key: str, max_bytes: int) -> str:
+    """Verify exact public media before the production publisher closes rollback."""
+    payload = (repo / 'site/public-route-patch' / asset).read_bytes()
+    if not 0 < len(payload) <= max_bytes:
+        raise SystemExit(f'{label} is missing or exceeds the verification limit')
     anchor = 'async function verifyLive() {\n  const tag = process.env.GITHUB_RUN_ID || Date.now().toString();'
     if text.count(anchor) != 1:
-        raise SystemExit('Atlas illustration transaction hook is missing or ambiguous')
+        raise SystemExit(f'{label} transaction hook is missing or ambiguous')
     verify = r"""
-async function verifyAtlasIllustration(tag) {
+async function __MEDIA_FUNCTION__(tag) {
   const path = __ATLAS_PATH__;
   const expectedSize = __ATLAS_SIZE__;
   const expectedHash = __ATLAS_HASH__;
@@ -101,14 +103,14 @@ async function verifyAtlasIllustration(tag) {
   for (let attempt = 1; attempt <= 6; attempt++) {
     try {
       const url = new URL(siteUrl + path);
-      url.searchParams.set('dtf_atlas_verify', `${tag}-${attempt}`);
+      url.searchParams.set(__MEDIA_CACHE_KEY__, `${tag}-${attempt}`);
       const response = await fetch(url.href, {
         redirect: 'error', signal: AbortSignal.timeout(15_000),
         headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache' },
       });
       if (response.status !== 200 || response.url !== url.href) throw new Error(`unexpected response: HTTP ${response.status}`);
-      if (!/^image\/svg\+xml(?:\s*;|\s*$)/i.test(response.headers.get('content-type') || '')) {
-        throw new Error('response is not SVG');
+      if (!/^__MEDIA_MIME__(?:\s*;|\s*$)/i.test(response.headers.get('content-type') || '')) {
+        throw new Error('unexpected image content type');
       }
       if (!response.body) throw new Error('response body is absent');
       const hash = crypto.createHash('sha256');
@@ -118,21 +120,43 @@ async function verifyAtlasIllustration(tag) {
         if (size > expectedSize) throw new Error('response exceeds packaged byte count');
         hash.update(chunk);
       }
-      if (size !== expectedSize || hash.digest('hex') !== expectedHash) throw new Error('response differs from packaged SVG');
-      console.log(`Verified Atlas illustration ${path} before finalization`);
+      if (size !== expectedSize || hash.digest('hex') !== expectedHash) throw new Error('response differs from the packaged image');
+      console.log(`Verified __MEDIA_LABEL__ ${path} before finalization`);
       return;
     } catch (error) {
       last = error.message;
       if (attempt < 6) await sleep(1800 + attempt * 700);
     }
   }
-  throw new Error(`Atlas illustration ${path} failed verification: ${last}`);
+  throw new Error(`__MEDIA_LABEL__ ${path} failed verification: ${last}`);
 }
 """
-    verify = (verify.replace('__ATLAS_PATH__', json.dumps('/' + ATLAS_CHLOROSIS_SVG))
+    verify = (verify.replace('__MEDIA_FUNCTION__', function)
+                    .replace('__MEDIA_CACHE_KEY__', json.dumps(cache_key))
+                    .replace('__MEDIA_MIME__', mime_pattern)
+                    .replace('__MEDIA_LABEL__', label)
+                    .replace('__ATLAS_PATH__', json.dumps('/' + asset))
                     .replace('__ATLAS_SIZE__', str(len(payload)))
                     .replace('__ATLAS_HASH__', json.dumps(hashlib.sha256(payload).hexdigest())))
-    return text.replace(anchor, verify + '\n' + anchor + '\n  await verifyAtlasIllustration(tag);')
+    return text.replace(anchor, verify + '\n' + anchor + f'\n  await {function}(tag);')
+
+
+def add_atlas_runtime_transaction_check(text: str, repo: Path) -> str:
+    """Prepare the archive readback before mutation; verify before rollback closes."""
+    verifier = (repo / 'scripts/verify-atlas-runtime-live.mjs').read_text(encoding='utf-8')
+    cli = 'export async function verifyAtlas('
+    imports = "import { execFileSync as atlasExecFileSync } from 'node:child_process';"
+    where = 'const auth = '
+    hook = '  await verifyAtlasIllustration(tag);'
+    if verifier.count(cli) != 1 or verifier.count(imports) != 1 or text.count(where) != 1 or text.count(hook) != 1:
+        raise SystemExit('Atlas module transaction hook is missing or ambiguous')
+    core = re.sub(r'^import .*;\n', '', verifier.split(cli, 1)[0], flags=re.M)
+    core = re.sub(r'^export ', '', core, flags=re.M)
+    bundled = ('const packagedAtlasVerifier = (() => {\n' + core
+               + '\nreturn { readPackagedAtlas, verifyAtlasContract };\n})();\n'
+               + 'const packagedAtlas = packagedAtlasVerifier.readPackagedAtlas(archive, siteUrl);\n')
+    return imports + '\n' + text.replace(where, bundled + where).replace(
+        hook, hook + '\n  await packagedAtlasVerifier.verifyAtlasContract(packagedAtlas);')
 
 
 repo = Path(__file__).resolve().parents[1]
@@ -141,7 +165,20 @@ with tempfile.TemporaryDirectory(prefix='dtf-suite-resource-aware-') as temp:
     base = Path(temp) / 'suite-v2.mjs'
     subprocess.run([sys.executable, str(repo / 'scripts/assemble-wordpress-suite-v2.py'), str(base)], cwd=repo, check=True)
     scoped = add_atlas_scope(base.read_text())
-    transformed, report = transform_bridge(add_atlas_transaction_check(scoped, repo), repo)
+    # The Hub references a single shared image; do not admit the games/assets/ tree.
+    for name in ('targets', 'required'):
+        scoped = extend_php_array(scoped, name, [GAMES_HUB_WEBP])
+    exact_marker = '    $exact_files = ['
+    if scoped.count(exact_marker) != 1:
+        raise SystemExit('Games Hub exact-file allowlist hook is missing or ambiguous')
+    scoped = scoped.replace(exact_marker, exact_marker + repr(GAMES_HUB_WEBP) + ',', 1)
+    scoped = add_media_transaction_check(scoped, repo, asset=ATLAS_CHLOROSIS_SVG, function='verifyAtlasIllustration',
+                                         label='Atlas illustration', mime_pattern=r'image\/svg\+xml',
+                                         cache_key='dtf_atlas_verify', max_bytes=64 * 1024)
+    scoped = add_media_transaction_check(scoped, repo, asset=GAMES_HUB_WEBP, function='verifyGamesHubArtwork',
+                                         label='Games Hub artwork', mime_pattern=r'image\/webp',
+                                         cache_key='dtf_hub_art_verify', max_bytes=256 * 1024)
+    transformed, report = transform_bridge(add_atlas_runtime_transaction_check(scoped, repo), repo)
 
     for marker in [*ATLAS_TARGETS, *ATLAS_REQUIRED, *ATLAS_PREFIXES]:
         if repr(marker) not in transformed:

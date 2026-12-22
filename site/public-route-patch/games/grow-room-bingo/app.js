@@ -45,6 +45,7 @@ let mode = 'grow-room';
 let code = '';
 let cells = [];
 let marked = new Set([12]);
+let marksUnsaved = false;
 let clearArmedUntil = 0;
 let clearResetTimer = null;
 
@@ -145,8 +146,14 @@ function validMarkedIndex(index) {
 }
 
 function readSavedMarks(cardMode = mode, cardCode = code) {
+  let raw;
   try {
-    const raw = globalThis.localStorage?.getItem(saveKey(cardMode, cardCode));
+    raw = globalThis.localStorage.getItem(saveKey(cardMode, cardCode));
+  } catch (error) {
+    console.warn('Bingo saved progress unavailable.', error);
+    return { marks: new Set([12]), restored: false, unavailable: true };
+  }
+  try {
     if (!raw) return { marks: new Set([12]), restored: false };
     const payload = JSON.parse(raw);
     if (payload?.version !== SAVE_VERSION || payload.mode !== cardMode || payload.code !== cardCode || !Array.isArray(payload.marked)) {
@@ -164,18 +171,17 @@ function readSavedMarks(cardMode = mode, cardCode = code) {
   }
 }
 
-function persistMarks() {
+function persistMarks(next = marked) {
   try {
-    const payload = { version: SAVE_VERSION, mode, code, marked: [...marked].sort((a, b) => a - b) };
-    if (marked.size <= 1) globalThis.localStorage?.removeItem(saveKey());
-    else globalThis.localStorage?.setItem(saveKey(), JSON.stringify(payload));
+    const payload = { version: SAVE_VERSION, mode, code, marked: [...next].sort((a, b) => a - b) };
+    const storage = globalThis.localStorage;
+    if (next.size <= 1) storage.removeItem(saveKey());
+    else storage.setItem(saveKey(), JSON.stringify(payload));
+    return true;
   } catch (error) {
     console.warn('Bingo autosave unavailable.', error);
+    return false;
   }
-}
-
-function removeSavedMarks() {
-  try { globalThis.localStorage?.removeItem(saveKey()); } catch {}
 }
 
 function safeReplaceUrl() {
@@ -206,11 +212,10 @@ function update() {
     updateCellAccessibility(element, index);
   });
   clearButton.disabled = marked.size <= 1;
-  announce.textContent = completed.length
-    ? `BINGO! ${completed.length} completed line${completed.length === 1 ? '' : 's'}. Progress saved on this device.`
-    : marked.size > 1
-      ? 'Card progress saved on this device.'
-      : 'Mark a square when it happens.';
+  const result = completed.length ? `BINGO! ${completed.length} completed line${completed.length === 1 ? '' : 's'}. ` : '';
+  const progress = marksUnsaved ? 'Browser storage is unavailable. Current marks are not saved.'
+    : marked.size > 1 ? 'Card progress saved on this device.' : 'Mark a square when it happens.';
+  announce.textContent = result + progress;
 }
 
 function render() {
@@ -238,7 +243,7 @@ function render() {
         button.setAttribute('aria-pressed', String(marked.has(index)));
         button.classList.remove('mark-pop');
         requestAnimationFrame(() => button.classList.add('mark-pop'));
-        persistMarks();
+        marksUnsaved = !persistMarks();
         update();
       });
     }
@@ -267,8 +272,14 @@ function clearMarks() {
     clearResetTimer = setTimeout(clearClearArm, 3600);
     return;
   }
-  marked = new Set([12]);
-  removeSavedMarks();
+  const cleared = new Set([12]);
+  if (!persistMarks(cleared)) {
+    clearClearArm();
+    announce.textContent = 'Saved marks could not be cleared. Browser storage is unavailable; the card was kept.';
+    return;
+  }
+  marked = cleared;
+  marksUnsaved = false;
   clearClearArm();
   render();
   announce.textContent = 'Marks cleared for this card.';
@@ -285,6 +296,7 @@ function loadCard(nextCode) {
   cells = makeCard(code);
   const saved = readSavedMarks(mode, code);
   marked = saved.marks;
+  marksUnsaved = saved.unavailable === true;
   render();
   safeReplaceUrl();
   if (saved.restored) announce.textContent = `Saved progress restored for card ${code}.`;

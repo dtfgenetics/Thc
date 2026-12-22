@@ -24,11 +24,13 @@
   "coreScience": [
     "Chromosome doubling can be induced by antimitotic chemicals that disrupt spindle formation, but treatment also causes mortality, chimerism, abnormal growth, and occupational hazards. Large stomata, thick leaves, or altered morphology can suggest polyploidy but cannot confirm it.",
     "Verification should combine calibrated flow cytometry with chromosome counts or another orthogonal method when claims are consequential. Samples from multiple shoots can detect mixoploidy. Stable transmission, pollen fertility, seed set, and offspring ploidy determine whether the material functions as a breeding line.",
-    "Cannabis studies report changed morphology and chemistry after polyploidization, but results differ among genotypes and ploidy levels. Some tetraploids increased particular cannabinoids; other genotypes decreased, and triploids may have lower fertility or different profiles. Whole-genome duplication is not a universal potency switch."
+    "Cannabis studies report changed morphology and chemistry after polyploidization, but results differ among genotypes and ploidy levels. Some tetraploids increased particular cannabinoids; other genotypes decreased, and triploids may have lower fertility or different profiles. Whole-genome duplication is not a universal potency switch.",
+    "Polyploidy changes chromosome-set number and can alter cell size, fertility, morphology, gene dosage, and segregation, but these effects are not uniformly beneficial. Chemical induction can produce chimeric or mixoploid tissues in which different cells have different ploidy levels, so enlarged stomata, thicker leaves, or altered growth are screening clues rather than confirmation. Flow cytometry relative to a verified standard is commonly used to estimate nuclear DNA content, while chromosome counts or other cytogenetic methods can provide additional confirmation. Stability should be checked in more than one tissue or after propagation."
   ],
   "cultivationRelevance": [
     "Treat induced polyploids as experimental germplasm requiring containment, verification, and replicated comparison with the original diploid clone under the same environment.",
-    "Do not recommend chromosome-doubling chemicals as a casual grow technique. Antimitotic agents used in research require qualified laboratory controls, exposure assessment, and legal waste handling."
+    "Do not recommend chromosome-doubling chemicals as a casual grow technique. Antimitotic agents used in research require qualified laboratory controls, exposure assessment, and legal waste handling.",
+    "When testing polyploid material, maintain the original diploid genotype as a matched reference and track survival and off-types through propagation. Verify ploidy before committing space to phenotype trials, then compare fertility, growth, yield, chemistry, and stability rather than selecting only for conspicuous morphology."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Claim",
       "requirement": "Exact trait, effect size, uncertainty, genotype scope, and failed or neutral outcomes."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record starting genotype and tissue, induction agent, concentration and exposure, untreated controls, survival, flow-cytometry instrument and standard, peak positions and coefficients of variation, tissues and dates tested, mixoploidy or ambiguous peaks, chromosome confirmation if performed, propagation history, and matched diploid phenotype, fertility, yield and chemistry."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Triploids are always sterile: Fertility can be reduced but must be measured in the specific material."
   ],
   "evidenceLimits": [
-    "Available cannabis studies cover few cultivars, induction protocols, and environments. Survivorship and selection bias can exaggerate success, and long-term stability remains incompletely characterized."
+    "Available cannabis studies cover few cultivars, induction protocols, and environments. Survivorship and selection bias can exaggerate success, and long-term stability remains incompletely characterized.",
+    "Morphological changes do not prove polyploidy, and verified ploidy does not guarantee improved agronomic performance. Induction response and phenotype can be genotype- and protocol-dependent, while mixoploidy may change after propagation."
   ],
   "crossLinks": "THC-ENC-141-148, THC-ENC-181-200, THC-ENC-261-280, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-004",
+      "title": "Polyploidy, Epigenetics, Identity Testing, Clonal Fidelity, and Genetic-Claims Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

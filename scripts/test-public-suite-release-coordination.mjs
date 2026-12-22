@@ -103,6 +103,12 @@ test('gateway preserves its admitted plan, including a blocked full reconciliati
   assert.match(plan, /Preserve the exact admitted release plan[\s\S]*?uses: actions\/upload-artifact@v4/);
   assert.ok(plan.indexOf('Admit only qualified production plans') < plan.indexOf('Preserve the exact admitted release plan'));
   assert.match(deploy, /Download the original admitted release plan[\s\S]*?uses: actions\/download-artifact@v4/);
+  // A failed-jobs-only retry keeps the completed plan job's outputs. Deriving
+  // the download name from the new run_attempt loses that admitted artifact.
+  assert.match(plan, /artifact_name: \$\{\{ steps.plan.outputs.artifact_name \}\}/);
+  assert.match(plan, /name: \$\{\{ steps.plan.outputs.artifact_name \}\}/);
+  assert.match(deploy, /name: \$\{\{ needs.plan.outputs.artifact_name \}\}/);
+  assert.doesNotMatch(deploy, /name: dtf-release-plan-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}/);
   assert.ok(deploy.indexOf('Verify preserved plan before publication') < deploy.indexOf('Stage canonical WordPress lane'));
   assert.match(deploy, /GITHUB_OUTPUT="\$proof" node scripts\/authorize-dtfseeds-release\.mjs/);
   assert.match(deploy, /Admitted plan lane mismatch/);

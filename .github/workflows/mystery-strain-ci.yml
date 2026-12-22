@@ -66,7 +66,7 @@ jobs:
           grep -Fq './analysis.css' "$root/index.html"
           grep -Fq './guess-confirm-v2.css' "$root/index.html"
           grep -Fq 'id="mystery-strain-data"' "$root/index.html"
-          grep -Fq '<script src="./app.js" defer></script>' "$root/index.html"
+          grep -Fq '<script src="./app.js?v=arcade-20261217-1" defer></script>' "$root/index.html"
           grep -Fq '<script src="./guess-confirm-v2.js" defer></script>' "$root/index.html"
           grep -Fq 'rankedQuestionOptions(state, data)' "$root/runtime.mjs"
           grep -Fq 'Information ${question.informationScore}%' "$root/runtime.mjs"

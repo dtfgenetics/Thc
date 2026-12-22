@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { assertFigureCredit, renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
 
 const root=process.cwd();
 const reportPath=process.env.ENCYCLOPEDIA_VISUAL_PUBLICATION_REPORT;
@@ -16,6 +17,37 @@ const records=publication.updated;
 if(!Array.isArray(records) || records.length===0) throw new Error('No published visual rows: live parity cannot be claimed.');
 if(publication.lessonVisualsAttached!==records.length) throw new Error('Publisher count does not match publication report rows.');
 if(publication.rollback?.attempted) throw new Error('Publication report records a rollback attempt; public parity cannot be certified.');
+const expectedVisuals=new Map();
+const exactMap=process.env.ENCYCLOPEDIA_VISUAL_MAP;
+if(exactMap){
+  const items=JSON.parse(fs.readFileSync(exactMap,'utf8')).items;
+  if(!Array.isArray(items)||items.length!==records.length) throw new Error('The approved visual map does not match publication report scope.');
+  for(const item of items){
+    if(!item||expectedVisuals.has(item.id)||typeof item.altText!=='string'||!item.altText.trim()){
+      throw new Error('The approved visual map has duplicate IDs or missing alternative text.');
+    }
+    renderVisualCredit(item);
+    expectedVisuals.set(item.id,item);
+  }
+}
+
+const lazyPlaceholder='data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=';
+const entities={amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'};
+const htmlValue=value=>value.replace(/&(#(?:x[0-9a-f]+|[0-9]+)|amp|quot|apos|lt|gt);/gi,(original,key)=>{
+  if(key[0]!=='#') return entities[key.toLowerCase()]??original;
+  const hex=key[1].toLowerCase()==='x';
+  const code=Number.parseInt(key.slice(hex?2:1),hex?16:10);
+  return code>0&&code<=0x10ffff&&!(code>=0xd800&&code<=0xdfff)?String.fromCodePoint(code):original;
+});
+function imageAttributes(tag){
+  const attrs=new Map();
+  for(const [,raw,dbl,single,bare] of tag.slice(4,-1).matchAll(/\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g)){
+    const name=raw.toLowerCase();
+    if(attrs.has(name)) throw new Error(`Duplicate image attribute: ${name}`);
+    attrs.set(name,htmlValue(dbl??single??bare??''));
+  }
+  return attrs;
+}
 const results=[],errors=[],seen=new Set();
 const allowLocal=process.env.ENCYCLOPEDIA_VISUAL_ALLOW_LOCALHOST==='1';
 const isLocal=url=>allowLocal && url.protocol==='http:' && ['127.0.0.1','localhost'].includes(url.hostname);
@@ -82,10 +114,30 @@ const verifyRow=async(row)=>{
   if(end<0) throw new Error(`${id}: lesson figure is not closed`);
   const figure=html.slice(start,end);
   const src=imageUrl.toString();
-  const imgTags=figure.match(/<img\b[^>]*>/gi)||[];
+  const markup=figure.replace(/<!--[^]*?-->/g,'');
+  const imgTags=markup.match(/<img\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)||[];
   if(imgTags.length!==1) throw new Error(`${id}: expected one image within the marked lesson figure`);
-  const match=imgTags[0].match(/\bsrc=["']([^"']+)["']/i);
-  if(!match || match[1].replaceAll('&amp;','&')!==src) throw new Error(`${id}: the displayed lesson image src does not match verified publication URL`);
+  const attrs=imageAttributes(imgTags[0]);
+  if(/<picture\b/i.test(markup)||attrs.get('srcset')||attrs.get('data-srcset')){
+    throw new Error(`${id}: unverified alternate image source`);
+  }
+  // A matching data-src is not browser evidence: the script may never replace
+  // the placeholder. Require the actual src to be the verified image URL.
+  const direct=attrs.get('src');
+  const lazy=attrs.get('data-src');
+  if(direct===lazyPlaceholder){
+    throw new Error(`${id}: WordPress still serves a script-dependent placeholder instead of the approved image source`);
+  }
+  if(direct!==src||(lazy!==undefined&&lazy!==src)){
+    throw new Error(`${id}: the displayed lesson image does not match verified publication URL`);
+  }
+  if(exactMap){
+    const approved=expectedVisuals.get(id);
+    if(!approved||approved.assetPath!==filename||attrs.get('alt')!==approved.altText){
+      throw new Error(`${id}: displayed image or alternative text differs from the approved map`);
+    }
+    assertFigureCredit(approved,markup);
+  }
   return {id,mediaSourceUrl:src,lessonUrl:pageUrl.toString(),sha256:actual,bytes:image.body.length,matched:true};
 };
 let next=0;

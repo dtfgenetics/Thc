@@ -1,0 +1,25 @@
+name: Genetic Wars Core
+on:
+  pull_request:
+    paths:
+      - 'games/genetic-wars/**'
+      - 'docs/genetic-wars/**'
+      - '.github/workflows/genetic-wars-core.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/genetic-wars/**'
+      - 'docs/genetic-wars/**'
+      - '.github/workflows/genetic-wars-core.yml'
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test games/genetic-wars/test/*.test.mjs

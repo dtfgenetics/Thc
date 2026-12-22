@@ -92,7 +92,7 @@ function verifyDocument(source, rel) {
     ['href="/games/">Games</a>', 'Games'],
     ['href="/community/" data-dtf-nav-group="community">Community</a>', 'Community'],
   ];
-  if (SITEWIDE_HEADER_HTML.includes('href="/shop/"') || SITEWIDE_HEADER_HTML.includes('href="/cart/"')) {
+  if (['/shop/', '/cart/', '/checkout/', '/my-account/'].some(route => SITEWIDE_HEADER_HTML.includes(`href="${route}"`))) {
     report.failures.push(`${rel}: canonical header must not contain shopping navigation during sales hold`);
   }
   for (const [needle, label] of canonicalNavTokens) {

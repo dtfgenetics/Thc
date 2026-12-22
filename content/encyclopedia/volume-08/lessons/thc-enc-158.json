@@ -24,11 +24,13 @@
   "coreScience": [
     "Identity testing is comparative. A marker panel can show that two samples match within its resolution, differ, or have an estimated relationship; it cannot authenticate a name without a verified reference tied to that name. The same panel may be suitable for clone matching but weak for parentage, population ancestry, or trait prediction.",
     "SSRs are economical and informative but can suffer allele-calling differences between laboratories. SNP panels are scalable but depend on marker selection and reference populations. GBS and whole-genome sequencing provide more loci while adding missing data, mapping, batch, and bioinformatic choices.",
-    "A defensible fingerprint system uses reference plants, duplicate tissue samples, chain of custody, positive and negative controls, replicate thresholds, and predefined match metrics. Closely related siblings can be difficult to distinguish with small panels, while somatic mosaicism can produce low-level differences within a clone."
+    "A defensible fingerprint system uses reference plants, duplicate tissue samples, chain of custody, positive and negative controls, replicate thresholds, and predefined match metrics. Closely related siblings can be difficult to distinguish with small panels, while somatic mosaicism can produce low-level differences within a clone.",
+    "Genetic identity testing is a decision problem: the marker panel, reference set, error model, and similarity threshold must match the question being asked. A small panel may distinguish unrelated samples while failing to separate close relatives, and a database can mislead if reference labels are wrong or population diversity is poorly represented. Technical replicates, missing-data rules, sample swaps, and contamination controls matter because a false mismatch can trigger unnecessary disposal while a false match can propagate mislabeled material. Identity and parentage also require different statistical models."
   ],
   "cultivationRelevance": [
     "Create a controlled reference sample at intake before plants are multiplied or distributed. A later sample labeled by reputation cannot retroactively authenticate earlier inventory.",
-    "Use identity, sex, and chemotype markers as separate modules. A plant can match a clone fingerprint while failing chemistry due to environment or sampling."
+    "Use identity, sex, and chemotype markers as separate modules. A plant can match a clone fingerprint while failing chemistry due to environment or sampling.",
+    "Before using fingerprints to rename, discard, merge, or distribute valuable germplasm, define the acceptable error rate and validate the panel with known duplicates, unrelated samples, and close relatives. Preserve raw assay identifiers and reference samples so future panels can re-evaluate old identity decisions without rewriting history."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Governance",
       "requirement": "Database access, reanalysis rules, naming authority, conflict handling, and retention."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record the identity question, sample IDs and chain of custody, verified reference set, marker panel and coordinates, assay platform, call-rate and missingness thresholds, replicate error rate, similarity or likelihood metric, match/mismatch threshold, expected relatedness, ambiguous class, database version, conflict-resolution rule, and results from known positive and negative controls."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Trait markers are identity markers: Association with a trait and uniqueness of an individual are different requirements."
   ],
   "evidenceLimits": [
-    "Marker performance depends on allele frequencies and relatedness in the tested population. Proprietary panels without disclosed validation, references, or match rules cannot support independently auditable claims."
+    "Marker performance depends on allele frequencies and relatedness in the tested population. Proprietary panels without disclosed validation, references, or match rules cannot support independently auditable claims.",
+    "A genetic match is only as reliable as the marker resolution, reference labels, population coverage, and error model. Matching at a limited panel does not prove whole-genome identity, while close relatives can appear more similar than unrelated reference material."
   ],
   "crossLinks": "THC-ENC-022, THC-ENC-148-153, THC-ENC-159-160, THC-ENC-161-180, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-004",
+      "title": "Polyploidy, Epigenetics, Identity Testing, Clonal Fidelity, and Genetic-Claims Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

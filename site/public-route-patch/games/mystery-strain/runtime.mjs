@@ -11,6 +11,10 @@ import {
   questionsLeft,
   gameScore
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("mystery-strain", "Solve the case in five questions or fewer. Fewer points is better.", "case", "points", true);
+mission(null, false);
 
 function informationScore(option) {
   const yes = Number(option?.yesCount ?? 0);
@@ -265,6 +269,7 @@ function showResult() {
 }
 
 function renderGame() {
+  mission(state.wild ? null : state.code, state.status === 'won' && state.questionsAsked.length <= 5, gameScore(state));
   renderStats();
   renderModifier();
   renderQuestions();
@@ -296,6 +301,7 @@ function startFromControls() {
 }
 
 function resetSetup({ preserveCode = false } = {}) {
+  mission(null, false);
   state = null;
   ui.game.hidden = true;
   ui.result.hidden = true;

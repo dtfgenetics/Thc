@@ -27,6 +27,8 @@ PATHS = package["PAYLOAD_PATHS"]
 PAGE = package["PAGE"]
 INDEX = package["INDEX"]
 SYSTEMS = package["SYSTEMS"]
+STYLE = package["STYLE"]
+FALLBACK = package["FALLBACK"]
 MANIFEST = package["MANIFEST"]
 MAX_FILE = package["MAX_PAYLOAD_FILE"]
 MAX_MANIFEST = 16 * 1024
@@ -76,6 +78,7 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
             ):
                 raise ValueError(f"qualification archive member does not match its manifest: {path}")
         package["require_versioned_landing"](z.read(PAGE), {path: z.read(path) for path in (INDEX, SYSTEMS)})
+        package["require_versioned_style"](z.read(PAGE), z.read(STYLE))
         if manifest["files"][PAGE].get("previousSha256") != package["PRIOR_PAGE_SHA256"]:
             raise ValueError("Unexpected Atlas landing predecessor")
         if manifest["files"][SYSTEMS].get("previousSha256") != package["PRIOR_SYSTEMS_SHA256"]:
@@ -86,7 +89,7 @@ def qualified_manifest(archive: Path, archive_sha: str) -> dict:
 def check_response(origin: str, path: str, expected: dict, token: str, timeout: float = 8.0) -> dict:
     result = {"path": "/" + path, "ok": False}
     public_path = "atlas/" if path == PAGE else path
-    query = "v=" + expected["sha256"][:16] if path in (INDEX, SYSTEMS) else "dtf_atlas_verify=" + token
+    query = "v=" + expected["sha256"][:16] if path in (INDEX, SYSTEMS, STYLE, FALLBACK) else "dtf_atlas_verify=" + token
     url = f"{origin}/{public_path}?{query}"
     request = Request(url, headers={"Accept-Encoding": "identity", "Cache-Control": "no-cache"})
     started = monotonic()
@@ -95,7 +98,9 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             if response.status != 200 or response.geturl() != url:
                 return {**result, "reason": "unexpected-response", "status": response.status}
             mime = response.headers.get_content_type()
-            allowed = {"text/html"} if path == PAGE else ({"image/svg+xml"} if path == package["SVG"] else JAVASCRIPT)
+            allowed = {
+                PAGE: {"text/html"}, STYLE: {"text/css"}, package["SVG"]: {"image/svg+xml"},
+            }.get(path, JAVASCRIPT)
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
             if path in (PAGE, SYSTEMS):

@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const host = document.querySelector('[data-plant-3d]');
 const canvas = document.querySelector('[data-plant-canvas]');
 const fallback = document.querySelector('[data-plant-fallback]');
+const modelStatus = document.querySelector('[data-plant-model-status]');
 const tooltip = document.querySelector('[data-plant-tooltip]');
 const inspector = document.querySelector('[data-plant-inspector]');
 const inspectorKicker = document.querySelector('[data-inspector-kicker]');
@@ -683,6 +684,10 @@ if (!supportsWebGL) {
 
   host.dataset.controlsReady = 'true';
   host.dataset.renderState = 'ready';
+  if (modelStatus) {
+    modelStatus.dataset.state = 'fallback';
+    modelStatus.textContent = 'Simplified 3D specimen';
+  }
 
   window.addEventListener('pagehide', () => {
     renderer.setAnimationLoop(null);

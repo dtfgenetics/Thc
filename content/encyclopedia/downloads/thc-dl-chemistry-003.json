@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CHEM-003",
+  "title": "Minor Volatiles, Pigments, Maturation, Drying, and Storage Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide multicomponent chemistry and postharvest records for THC-ENC-251 through THC-ENC-257.",
+  "lessonIds": [
+    "THC-ENC-251",
+    "THC-ENC-252",
+    "THC-ENC-253",
+    "THC-ENC-254",
+    "THC-ENC-255",
+    "THC-ENC-256",
+    "THC-ENC-257"
+  ],
+  "sections": [
+    {
+      "id": "minor-terpenes",
+      "supportsLesson": "THC-ENC-251",
+      "title": "Minor Terpene Profile Record",
+      "fields": [
+        "Full mono-/sesquiterpene profile",
+        "Units / detection limits",
+        "Unresolved peaks",
+        "Genotype / lot",
+        "Tissue / flower position",
+        "Stage / sample state",
+        "Method / standards / calibration",
+        "Absolute concentration",
+        "Percent-of-profile",
+        "Blinded descriptors / intensity"
+      ],
+      "decisionPrompt": "Are lower-abundance compounds being retained in the interpretation, and is relative rank being confused with sensory importance?"
+    },
+    {
+      "id": "vsc",
+      "supportsLesson": "THC-ENC-252",
+      "title": "Volatile Sulfur Compound Record",
+      "fields": [
+        "Plant / lot ID",
+        "Flower position / stage",
+        "Fresh / dry / cured state",
+        "Sampling method",
+        "GC / detector configuration",
+        "Sulfur-selective detection if used",
+        "Standards / detection limits / units",
+        "Drying / cure / storage",
+        "Oxygen / light / temperature",
+        "Blinded odor descriptors",
+        "Visible disease / microbial context",
+        "Alternative off-odor causes"
+      ],
+      "decisionPrompt": "Does the sulfur-compound evidence explain the aroma observation, or are contamination and other volatile classes still plausible?"
+    },
+    {
+      "id": "pigments",
+      "supportsLesson": "THC-ENC-253",
+      "title": "Flavonoid and Pigment Record",
+      "fields": [
+        "Plant / tissue ID",
+        "Stage / canopy position",
+        "Standardized image / color scale",
+        "Temperature / light / root-zone context",
+        "Stress observations",
+        "Extraction / chromatographic method",
+        "Authentic standard / identification level",
+        "Total-flavonoid assay reagent / calibration",
+        "Cannabinoid / terpene measurements kept separate"
+      ],
+      "decisionPrompt": "Is the evidence about visible pigmentation, specific flavonoids, or an aggregate assay—and are those being kept separate from potency or identity claims?"
+    },
+    {
+      "id": "phenolics",
+      "supportsLesson": "THC-ENC-254",
+      "title": "Phenolic / Antioxidant Assay Record",
+      "fields": [
+        "Genotype / tissue / stage",
+        "Visible stress / environment",
+        "Fresh / dry state",
+        "Sample mass / grinding",
+        "Solvent / extraction time / temperature",
+        "DPPH / ABTS / FRAP / Folin method",
+        "Calibration standard",
+        "Units",
+        "Biological / technical replicates",
+        "Blanks / controls",
+        "Variability / statistics",
+        "Evidence level: extract / plant / animal / human"
+      ],
+      "decisionPrompt": "What exact assay endpoint is supported, and is the conclusion being improperly extended to intact-plant stress tolerance or human health?"
+    },
+    {
+      "id": "maturation",
+      "supportsLesson": "THC-ENC-255",
+      "title": "Aroma Development Across Maturation Record",
+      "fields": [
+        "Flowering-onset definition",
+        "Days / weeks from reference",
+        "Phenological descriptors",
+        "Genotype / plant ID",
+        "Branch / flower position",
+        "Sample mass / replicate",
+        "Headspace / extraction method",
+        "Complete analyte panel / absolute vs relative",
+        "Stigma / trichome observations kept separate",
+        "Harvest time",
+        "Drying / cure / package / storage history"
+      ],
+      "decisionPrompt": "Is a volatile trend truly developmental, or is it confounded by sampling position or postharvest change?"
+    },
+    {
+      "id": "drying",
+      "supportsLesson": "THC-ENC-256",
+      "title": "Drying and Volatile-Loss Record",
+      "fields": [
+        "Temperature / RH time series",
+        "Sensor location / calibration",
+        "Air velocity / fan configuration",
+        "Air-exchange strategy",
+        "Rack / load geometry",
+        "Cultivar / flower size",
+        "Wet / dry mass",
+        "Trim state",
+        "Starting / final moisture or aW",
+        "Pre/post volatile samples",
+        "Matched analytical method",
+        "Elapsed drying time",
+        "Endpoint criterion"
+      ],
+      "decisionPrompt": "Which process variables are associated with absolute volatile retention, and are relative percentages being mistaken for increased compound mass?"
+    },
+    {
+      "id": "storage",
+      "supportsLesson": "THC-ENC-257",
+      "title": "Packaging and Storage Stability Record",
+      "fields": [
+        "Package material / barrier spec",
+        "Closure / fill mass / headspace",
+        "Light transmission",
+        "Gas composition / oxygen measurement",
+        "Package reopen events",
+        "Storage temperature / light / duration",
+        "Moisture / aW context",
+        "Repeated chemistry time points",
+        "Parent compounds / transformation products",
+        "Whole vs ground state",
+        "Lot identity"
+      ],
+      "decisionPrompt": "Which chemical changes are attributable to storage conditions, and what cannot be inferred from one oxidation marker or one package comparison?"
+    }
+  ],
+  "qualityRules": [
+    "Preserve complete profiles rather than dominant-analyte summaries.",
+    "Separate plant maturation from postharvest transformation.",
+    "Use absolute concentration when claiming gain or loss.",
+    "Keep extract assays distinct from physiological or clinical claims.",
+    "Treat package and drying effects as material- and condition-specific."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

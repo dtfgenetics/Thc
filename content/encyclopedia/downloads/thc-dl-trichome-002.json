@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-TRICHOME-002",
+  "title": "Trichome Sampling, Cannabinoid Precursors, and THCA-Synthase Evidence Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide sampling, precursor, flux, branch-point, and synthase evidence records for THC-ENC-226 through THC-ENC-230.",
+  "lessonIds": [
+    "THC-ENC-226",
+    "THC-ENC-227",
+    "THC-ENC-228",
+    "THC-ENC-229",
+    "THC-ENC-230"
+  ],
+  "sections": [
+    {
+      "id": "density-sampling",
+      "supportsLesson": "THC-ENC-226",
+      "title": "Trichome Density and Sampling Record",
+      "fields": [
+        "Target population",
+        "Plant / branch / flower position",
+        "Organ / surface",
+        "Selection rule",
+        "Developmental stage",
+        "Biological replicates",
+        "Microscope / calibration",
+        "Field area",
+        "Focus / illumination",
+        "Gland classes",
+        "Inclusion / exclusion rules",
+        "Ambiguous structures",
+        "Counts per class",
+        "Observer / duplicate count",
+        "Inter-observer agreement",
+        "Matched chemistry identity"
+      ],
+      "decisionPrompt": "Is the count representative of the defined target population, and are density and chemistry being kept as separate endpoints?"
+    },
+    {
+      "id": "precursors",
+      "supportsLesson": "THC-ENC-227",
+      "title": "Hexanoate and Geranyl-Diphosphate Precursor Record",
+      "fields": [
+        "Genotype / tissue / trichome fraction",
+        "Stage / position",
+        "Fresh/dry basis",
+        "Environmental treatment",
+        "Hexanoate / hexanoyl-CoA",
+        "GPP / related intermediates",
+        "Extraction / recovery",
+        "Analytical platform / standards",
+        "CsAAE / GPPS / MEP evidence",
+        "Flux method if used",
+        "Olivetolic acid / CBGA / cannabinoid acids",
+        "Biomass"
+      ],
+      "decisionPrompt": "Which precursor pools were measured, and is pathway flux directly measured or merely inferred from static concentrations?"
+    },
+    {
+      "id": "olivetolic",
+      "supportsLesson": "THC-ENC-228",
+      "title": "Olivetolic Acid Formation Record",
+      "fields": [
+        "Genotype / tissue / stage",
+        "TKS evidence",
+        "OAC evidence",
+        "Transcript / protein / localization / activity method",
+        "Hexanoyl-CoA / malonyl-CoA",
+        "Olivetolic acid",
+        "Reaction conditions",
+        "Standards / controls",
+        "CBGA / downstream cannabinoids",
+        "Time course / isotope / kinetics if rate claimed"
+      ],
+      "decisionPrompt": "Does the evidence demonstrate enzyme chemistry, intact-plant pathway control, or only metabolite abundance?"
+    },
+    {
+      "id": "cbga",
+      "supportsLesson": "THC-ENC-229",
+      "title": "CBGA Branch-Point Record",
+      "fields": [
+        "Genotype / pedigree",
+        "Tissue / position / stage",
+        "CBGA concentration",
+        "Moisture basis",
+        "Extraction / method / standards",
+        "THCA / CBDA / CBCA",
+        "Alternate cannabinoid acids",
+        "Prenyltransferase gene / allele",
+        "Expression / localization / enzyme assay",
+        "Heterologous vs in-plant evidence",
+        "Flux / time-course evidence"
+      ],
+      "decisionPrompt": "Is CBGA being interpreted as a measured pool, a formation-rate proxy, or a branch-point substrate—and which interpretation is actually supported?"
+    },
+    {
+      "id": "thcas",
+      "supportsLesson": "THC-ENC-230",
+      "title": "THCA-Synthase Evidence Record",
+      "fields": [
+        "Plant / pedigree / accession",
+        "Marker / sequence coordinates",
+        "Reference assembly",
+        "Allele / haplotype interpretation",
+        "Validation population",
+        "Coding sequence integrity",
+        "Transcript / protein evidence",
+        "Purified / heterologous enzyme activity",
+        "THCA / THC / CBGA / CBDA profile",
+        "Method / moisture basis / uncertainty",
+        "Tissue / stage / environment",
+        "Claim type: gene presence / function / expression / chemotype / concentration"
+      ],
+      "decisionPrompt": "Which level of THCA-synthase evidence is actually demonstrated, and which quantitative phenotype claims remain unsupported?"
+    }
+  ],
+  "qualityRules": [
+    "Keep gene presence, expression, enzyme function, chemotype, and concentration distinct.",
+    "Use time-course or flux methods for rate claims.",
+    "Record branch products together when interpreting pathway balance.",
+    "Do not infer quantitative chemistry from markers alone.",
+    "Preserve sampling and moisture-basis context for all concentrations."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

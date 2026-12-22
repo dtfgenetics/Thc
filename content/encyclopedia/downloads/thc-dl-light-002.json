@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-LIGHT-002",
+  "title": "Uniformity, Fixture Geometry, Source Comparison, Response Curves, and Saturation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide spatial, geometry, source-comparison, and physiological light-response records for THC-ENC-106 through THC-ENC-110.",
+  "lessonIds": [
+    "THC-ENC-106",
+    "THC-ENC-107",
+    "THC-ENC-108",
+    "THC-ENC-109",
+    "THC-ENC-110"
+  ],
+  "sections": [
+    {
+      "id": "uniformity",
+      "supportsLesson": "THC-ENC-106",
+      "title": "Light Map and Uniformity Record",
+      "fields": [
+        "Room / bench / date",
+        "Fixture revision",
+        "Grid origin / spacing / dimensions",
+        "Measurement plane",
+        "Dimming / channels",
+        "Warm-up / boundaries",
+        "Raw values",
+        "Mean / median / min / max / SD / CV",
+        "Uniformity formula",
+        "Hotspot / low-zone action",
+        "Remap date"
+      ],
+      "decisionPrompt": "What distribution exists beyond the mean, and does the chosen uniformity metric match its stated formula?"
+    },
+    {
+      "id": "geometry",
+      "supportsLesson": "THC-ENC-107",
+      "title": "Fixture Geometry and Distance Record",
+      "fields": [
+        "Fixture dimensions / count",
+        "Coordinates / height / tilt",
+        "Optics",
+        "Wall / curtain / floor / canopy reflectance",
+        "Obstructions",
+        "Dimming / power / thermal state",
+        "PPFD maps at multiple heights",
+        "Manufacturer clearance limits",
+        "Maintenance / safety constraints"
+      ],
+      "decisionPrompt": "Does measured distance response match point-source assumptions, or do array geometry, overlap, and reflectance dominate?"
+    },
+    {
+      "id": "sources",
+      "supportsLesson": "THC-ENC-108",
+      "title": "LED / HID / Fluorescent / Sunlight Comparison Record",
+      "fields": [
+        "Source technology / model",
+        "Lamp / diode age",
+        "Spectrum / optics",
+        "PPF / efficacy",
+        "Installed PPFD / DLI",
+        "Measured kW",
+        "Operating hours",
+        "Driver / ballast location",
+        "HVAC response",
+        "Dimming / maintenance",
+        "Crop stage / cultivar",
+        "Biomass / quality / water use"
+      ],
+      "decisionPrompt": "Which source system performs best under comparable crop-delivery, energy, and operating conditions rather than technology labels alone?"
+    },
+    {
+      "id": "response",
+      "supportsLesson": "THC-ENC-109",
+      "title": "Photosynthetic Light-Response Curve Record",
+      "fields": [
+        "Plant / cultivar",
+        "Leaf rank / age / orientation",
+        "CO2 / leaf temp / VPD",
+        "Flow / fan / spectrum",
+        "Photon sequence",
+        "Stabilization rule",
+        "Replicates",
+        "Dark adaptation",
+        "Calibration / leak check",
+        "Raw photon-assimilation pairs",
+        "Model / parameters / uncertainty"
+      ],
+      "decisionPrompt": "What does the measured leaf response establish, and what cannot be generalized to whole-canopy yield?"
+    },
+    {
+      "id": "saturation",
+      "supportsLesson": "THC-ENC-110",
+      "title": "Compensation and Saturation Record",
+      "fields": [
+        "Operational definition",
+        "Model / criterion",
+        "Plant / leaf identity",
+        "Acclimation / health",
+        "CO2 / temp / VPD / spectrum",
+        "Curve data",
+        "Confidence intervals / residuals",
+        "Top / middle / lower canopy light",
+        "Crop context"
+      ],
+      "decisionPrompt": "Are compensation and saturation estimates method-specific leaf properties or being misused as room-wide production targets?"
+    }
+  ],
+  "qualityRules": [
+    "Report spatial distribution, not mean alone.",
+    "Test geometry with measurements rather than inverse-square assumptions.",
+    "Compare technologies on installed-system metrics.",
+    "Keep leaf gas exchange separate from crop yield.",
+    "State operational definitions for saturation and compensation."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

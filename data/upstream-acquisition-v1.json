@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-12-20",
+  "scope": "First eight upstream candidates; intake only, no live or runtime changes.",
+  "notes": [
+    "Repository commits are observed upstream heads, not assertions that the published npm version was built from that exact commit. Package artifacts are pinned separately by registry SRI and SHA-256.",
+    "Audit findings are point-in-time results against resolved lockfiles, not proof of security or compatibility.",
+    "No package is authorized for production by this manifest. Packaged upstream fixtures, branding and artwork are not approved for reuse."
+  ],
+  "audits": {
+    "baseline": {
+      "packages": [
+        "howler@2.2.4",
+        "dexie@4.4.7",
+        "phaser@4.3.0"
+      ],
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    },
+    "combined": {
+      "packages": [
+        "howler@2.2.4",
+        "dexie@4.4.7",
+        "phaser@4.3.0",
+        "boardgame.io@0.50.2"
+      ],
+      "counts": {
+        "info": 0,
+        "low": 2,
+        "moderate": 3,
+        "high": 5,
+        "critical": 0,
+        "total": 10
+      }
+    },
+    "atlas": {
+      "commit": "1c38bf35c254a891200d3cedecfd57abebe83d8d",
+      "counts": {
+        "info": 0,
+        "low": 1,
+        "moderate": 14,
+        "high": 13,
+        "critical": 6,
+        "total": 34
+      }
+    }
+  },
+  "candidates": [
+    {
+      "id": "howler",
+      "repository": "goldfire/howler.js",
+      "commit": "1d3053576a860e9854645493ad6c4a72c6cc6e45",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "licenseBlob": "29686f511f6fbe01c49365d7cea7469180fe89b3",
+      "disposition": "ACQUIRED_EVALUATION_ONLY",
+      "target": [
+        "dtfgenetics/Thc: High Land / shared audio"
+      ],
+      "decision": "High Land already uses Howler 2.2.4; reuse its existing adapter, do not globally import another copy.",
+      "artifact": {
+        "kind": "npm",
+        "package": "howler",
+        "version": "2.2.4",
+        "path": "packages/howler-2.2.4.tgz",
+        "integrity": "sha512-iARIBPgcQrwtEr+tALF+rapJ8qSc+Set2GJQl7xT1MQzWaVkFebdJhR3alVlSiUf5U7nAANKuj3aWpwerocD5w==",
+        "sha256": "be9d8d09345954e246e932a057de0c9724475c8b58120dc690644432a0ba485f",
+        "sizeBytes": 72709
+      }
+    },
+    {
+      "id": "dexie",
+      "repository": "dexie/Dexie.js",
+      "commit": "c293506814563ee55b5b2f5075370f271c7af87e",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE",
+      "licenseBlob": "e06d2081865a766a8668acc12878f98b27fc9ea0",
+      "disposition": "ACQUIRED_EVALUATION_ONLY",
+      "target": [
+        "dtfgenetics/Thc: shared game saves / GrowLens"
+      ],
+      "decision": "Evaluate versioned storage only for a demonstrated IndexedDB need; preserve existing saves, Apache notice, and privacy boundary. Cloud service excluded.",
+      "artifact": {
+        "kind": "npm",
+        "package": "dexie",
+        "version": "4.4.7",
+        "path": "packages/dexie-4.4.7.tgz",
+        "integrity": "sha512-wemFiCl3DTCnfzyqepUTX1ugbYbkTrw3aEZOG7YjAOUoEQB5g5PrEywPzk5JpbX/SxqQ9IvjUpxCDIEjoOWEfA==",
+        "sha256": "e6d50a205b0b3c1c1321e513ab66158868bafc8e1d28ef84aeb99cf5e58e4628",
+        "sizeBytes": 788918
+      }
+    },
+    {
+      "id": "phaser",
+      "repository": "phaserjs/phaser",
+      "commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "license": "MIT",
+      "licensePath": "LICENSE.md",
+      "licenseBlob": "33aa21b2adf01a08ca6acb55ddaf8fd2dc4b3368",
+      "disposition": "ACQUIRED_EVALUATION_ONLY",
+      "target": [
+        "dtfgenetics/Thc: High Land / Seed Man / arcade games"
+      ],
+      "decision": "High Land already depends on Phaser. 4.3.0 is an evaluation snapshot, not an authorized major upgrade; preserve current working engine until compatibility tests pass.",
+      "artifact": {
+        "kind": "npm",
+        "package": "phaser",
+        "version": "4.3.0",
+        "path": "packages/phaser-4.3.0.tgz",
+        "integrity": "sha512-3/VFxWdV8JAS2CFrvYkvnzVb893g4fKEhFaSpcYCJZ58vxDFYrdVi8/q8dVrI0+bvYON4emLxDf2s0uirufBgQ==",
+        "sha256": "96e20860d1b39f64c2a9f06565d54a47b77c80ec5bb23647836ef2dcd4cd7b5d",
+        "sizeBytes": 21219943
+      }
+    },
+    {
+      "id": "boardgameio",
+      "repository": "boardgameio/boardgame.io",
+      "commit": "47adef2b46e375999931209ba7b41e9654c506e1",
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "licenseBlob": "73286ca8024e1227fc045294fdc1022e449fcb25",
+      "disposition": "QUARANTINED",
+      "target": [
+        "dtfgenetics/Thc-tcg: Genetic Wars",
+        "dtfgenetics/thc-u-know-card-game-"
+      ],
+      "decision": "Do not install or deploy this package. The resolved audit has five high vulnerabilities; evaluate the design selectively without replacing existing authoritative rules or server.",
+      "artifact": {
+        "kind": "npm",
+        "package": "boardgame.io",
+        "version": "0.50.2",
+        "path": "quarantine/packages/boardgame.io-0.50.2.tgz",
+        "integrity": "sha512-oEcgtiDidTk2Mvweg3issGxOxMwOTTPlkHMoLexQ0LTQJXl60P3vA026SLYy313nrHM6s/vK7qE7TavMFxyC0g==",
+        "sha256": "5a6dcda4d487d0b528b5f371eb39c5e5e1e0f9caeb58a4eb7dabec24872831f6",
+        "sizeBytes": 560540
+      }
+    },
+    {
+      "id": "human-atlas",
+      "repository": "ashemag/human-atlas",
+      "commit": "1c38bf35c254a891200d3cedecfd57abebe83d8d",
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "licenseBlob": "11d941f1b306e0b093011a4c1399b9ecf535d1b9",
+      "disposition": "QUARANTINED",
+      "target": [
+        "dtfgenetics/Tools: Plant Atlas"
+      ],
+      "decision": "Code-only reference for GPU batches, picking, interaction and isolation. Human anatomy data has separate CC BY 4.0 terms and is excluded; do not install this lock or execute upstream scripts. Extract small reviewed modules using existing Tools dependencies, original botanical content and new tests.",
+      "artifact": {
+        "kind": "git-archive",
+        "path": "quarantine/reference/human-atlas-1c38bf35-code-only.tar.gz",
+        "sha256": "d38bb9d2c8cf1d5c12306e78634906793d55c8cad76f10c728cb2a371688c0eb",
+        "tarSha256": "0c88cc3ee2746ae9e0da97a40ad087061a43b86ed46783f0d9a9030860858bad",
+        "sizeBytes": 154680,
+        "tree": "b850c550e5a37f2dc545fdfe782c0acdaae7c9d7",
+        "prefix": "human-atlas/",
+        "paths": [
+          "LICENSE",
+          "README.md",
+          "package.json",
+          "package-lock.json",
+          "app",
+          "components/ui",
+          "hooks",
+          "lib",
+          "scripts",
+          "web",
+          "tsconfig.json",
+          "vite.config.ts"
+        ]
+      }
+    },
+    {
+      "id": "body-anatomy-viewer",
+      "repository": "hpfrei/body-anatomy-3d-viewer",
+      "commit": "0fc76a927aaf54c6fcc217cabdc3eb4d561130b7",
+      "license": "CC-BY-SA-4.0",
+      "licensePath": "LICENSE",
+      "licenseBlob": "303fe882ff0340feadc18c621f087b7ba5c45940",
+      "disposition": "REFERENCE_ONLY",
+      "target": [
+        "dtfgenetics/Tools: Plant Atlas"
+      ],
+      "decision": "Share-alike review required before copying. No package, models, or code acquired."
+    },
+    {
+      "id": "nightfall",
+      "repository": "vincenzo-afk/NIGHTFALL",
+      "commit": "a1ae89dd7502a9243c3b13421aebe8ba579a0506",
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "licenseBlob": "a5aa8fef986cee95b1df67991815eb201e5491f3",
+      "disposition": "REFERENCE_ONLY",
+      "target": [
+        "dtfgenetics/Terpocalapse: Terpocalypse"
+      ],
+      "decision": "README states the frontend and authoritative server are not implemented. Not a finished replacement; no code acquired. Retain the original playable canonical runtime."
+    },
+    {
+      "id": "quiz-master",
+      "repository": "chivumarius/Quiz-Master",
+      "commit": "2afb93c1ee4ff1068b2355c3afbcd8e37bd28328",
+      "license": null,
+      "licensePath": null,
+      "licenseBlob": null,
+      "disposition": "LICENSE_HOLD",
+      "target": [
+        "dtfgenetics/Thc: High IQ"
+      ],
+      "decision": "No root license established from checked LICENSE, LICENSE.md or LICENSE.txt paths. Do not acquire or copy; retain original quiz engine."
+    }
+  ]
+}

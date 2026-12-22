@@ -12,6 +12,7 @@ for (const [name, expected] of [
   ['Test exact-build observation without dispatching',1],
   ['Reuse or observe the exact branch build',1],
   ['Download qualified branch artifact',1],
+  ['Verify packaged Light Lab in Chrome',1],
   ['Verify Grow Doc pinned source and reviewed-media payload',1],
   ['Package production archive and enforce protected size limit',1],
   ['Report production package qualification',1],
@@ -33,6 +34,9 @@ ok(!/conclusion="\$\{state#\*\s*\n\s*- name:/.test(text),'workflow step content 
 ok(!text.includes('\\t\'*}'), 'workflow contains leaked shell/YAML corruption token');
 ok(text.trimEnd().endsWith('} >> "$GITHUB_STEP_SUMMARY"'),'workflow has unexpected trailing duplicated content after report step');
 
+const lightLabStep=text.split('- name: Verify packaged Light Lab in Chrome')[1]?.split('\n      - name:')[0]||'';
+for (const fragment of ['packaged == candidate','hashlib.sha256(packaged)','data-lightlab-qa="passed"','1280,800 390,844','meterSaveReading','rm -f "$fixture"']) ok(lightLabStep.includes(fragment),'Light Lab package qualification missing: '+fragment);
+ok(text.indexOf('- name: Verify packaged Light Lab in Chrome')<text.indexOf('- name: Package production archive and enforce protected size limit'),'Light Lab fixture must be removed before packaging');
 if(errors.length){
   console.error(`Public Suite qualification workflow integrity failed with ${errors.length} issue(s):`);
   for(const error of errors) console.error(' - '+error);

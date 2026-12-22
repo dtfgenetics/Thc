@@ -124,7 +124,10 @@ function update() {
   renderWords();
   if (found.size === puzzle.words.length) {
     complete.hidden = false;
-    message.textContent = 'Mission cleared.';
+    if (hintsUsed === 0) {
+      try { localStorage.setItem('dtf-terps-unassisted-v1','true'); } catch {}
+    }
+    message.textContent = hintsUsed === 0 ? 'Mission cleared. No hints used!' : 'Mission cleared.';
     completeSummary.textContent = `Cleared in ${attempts} attempts with ${hintsUsed} hint${hintsUsed === 1 ? '' : 's'} used.`;
     gridEl.classList.add('mission-complete');
   }

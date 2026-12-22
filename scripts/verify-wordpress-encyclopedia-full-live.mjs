@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fingerprintOf } from './lib/encyclopedia-source-fingerprint.mjs';
+import { visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
 const manifestPath=process.env.ENCYCLOPEDIA_FULL_BATCH_FILE||'site/wordpress/education/encyclopedia/full-420-production-batch.generated.json';
@@ -31,12 +32,20 @@ if(ids.length!==420||actualIds.size!==420||missing.length||unexpected.length){
 // The 420-route acceptance must prove content revision parity, not only HTTP 200.
 // Match the fingerprint contract used by the canonical WordPress publisher.
 
-const expectedFingerprints=new Map(manifest.lessonFiles.map(file=>{
+const scope=visualReleaseScope();
+const requestedIds=scope.lessonIds??ids;
+const requestedSet=new Set(requestedIds);
+const requestedFiles=scope.lessonIds
+  ? manifest.lessonFiles.filter(file=>requestedSet.has(path.basename(file,'.json').toUpperCase()))
+  : manifest.lessonFiles;
+if(requestedFiles.length!==requestedIds.length) throw new Error('Requested lesson is missing from the full publication manifest.');
+
+const expectedFingerprints=new Map(requestedFiles.map(file=>{
   const lesson=JSON.parse(fs.readFileSync(file,'utf8'));
-  if(!actualIds.has(lesson.id)) throw new Error(`Unexpected lesson identity in ${file}: ${lesson.id}`);
+  if(!requestedSet.has(lesson.id)) throw new Error(`Unexpected lesson identity in ${file}: ${lesson.id}`);
   return [lesson.id,fingerprintOf(lesson)];
 }));
-const queue=[...ids], failures=[];
+const queue=[...requestedIds], failures=[];
 const succeeded=[];
 const startedAt=new Date().toISOString();
 let verified=0;
@@ -65,9 +74,9 @@ async function worker(){while(queue.length){const id=queue.shift();if(id)await v
 await Promise.all(Array.from({length:concurrency},()=>worker()));
 const evidencePath=process.env.ENCYCLOPEDIA_VERIFY_REPORT;
 if(evidencePath){
-  const report={schemaVersion:1,sourceRevision:process.env.GITHUB_SHA||null,site,startedAt,finishedAt:new Date().toISOString(),expected:ids.length,verified,failed:failures.length,passed:failures.length===0&&verified===420,successfulIds:succeeded.sort(),failures:failures.sort((a,b)=>a.id.localeCompare(b.id))};
+  const report={schemaVersion:1,sourceRevision:process.env.GITHUB_SHA||null,site,startedAt,finishedAt:new Date().toISOString(),releaseMode:scope.mode,expected:requestedIds.length,verified,failed:failures.length,passed:failures.length===0&&verified===requestedIds.length,successfulIds:succeeded.sort(),failures:failures.sort((a,b)=>a.id.localeCompare(b.id))};
   fs.mkdirSync(path.dirname(evidencePath),{recursive:true});
   fs.writeFileSync(evidencePath,JSON.stringify(report,null,2)+'\n');
 }
-if(failures.length||verified!==ids.length){console.error(`Authorized encyclopedia live verification failed: ${failures.length}/${ids.length} route(s).`);for(const row of failures.slice(0,80))console.error(` - ${row.id}: ${row.error}`);process.exit(1);}
-console.log(`Authorized encyclopedia live verification PASS: ${verified}/${ids.length} canonical lesson routes.`);
+if(failures.length||verified!==requestedIds.length){console.error(`Authorized encyclopedia live verification failed: ${failures.length}/${requestedIds.length} route(s).`);for(const row of failures.slice(0,80))console.error(` - ${row.id}: ${row.error}`);process.exit(1);}
+console.log(`Authorized encyclopedia live verification PASS: ${verified}/${requestedIds.length} canonical lesson routes.`);
