@@ -9,6 +9,7 @@ on:
       - 'scripts/run-learning-v3-production.mjs'
       - 'scripts/rebuild-wordpress-learning-experience-v3.mjs'
       - 'scripts/test-learning-v3-home-sales-hold.mjs'
+      - 'scripts/test-home-owner-usability.mjs'
       - 'scripts/lib/reviewed-genetics-media.mjs'
       - 'scripts/test-reviewed-genetics-media.mjs'
       - 'scripts/verify-home-release-artwork.mjs'
@@ -161,6 +162,7 @@ jobs:
             LEARNING_V3_OWNER_AWARE_PUBLISHER="$owner" \
             node scripts/prepare-learning-v3-owner-aware-publisher.mjs
           node --check "$owner"
+          node scripts/test-home-owner-usability.mjs "$owner"
           grep -Fq 'function isRetiredMedia(item)' "$owner"
           grep -Fq '!isRetiredMedia(item) && isApprovedLearningMedia(item)' "$owner"
           grep -Fq 'media.filter(item => item?.source_url && !isRetiredMedia(item) && isApprovedLearningMedia(item))' "$owner"
@@ -201,6 +203,7 @@ jobs:
           node scripts/test-home-release-artwork.mjs
           node scripts/test-home-sales-hold.mjs
           node scripts/test-learning-v3-home-sales-hold.mjs
+          node scripts/test-home-owner-usability.mjs
 
       - name: Regression-test premium post-V3 matchers
         shell: bash

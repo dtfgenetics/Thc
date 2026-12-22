@@ -46,6 +46,7 @@ jobs:
           node-version: 24
       - name: Validate Technician II public-course publishers
         run: |
+          node --test scripts/lib/academy-lesson-access.test.mjs
           node --check scripts/publish-wordpress-tech2-courses-1-8.mjs
           node --check scripts/publish-wordpress-certification-catalog-v6.mjs
           node --check scripts/verify-wordpress-tech2-courses-1-8.mjs

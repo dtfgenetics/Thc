@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THC Arcade Core Pilot</title>
+<style>
+html{color-scheme:dark}
+body{margin:0;background:#09140e;font-family:system-ui,sans-serif;color:#e8fff1}
+main{max-width:56rem;margin:auto;padding:clamp(.5rem,3vw,1.5rem)}
+#arcade{height:clamp(460px,76vh,720px);width:100%;min-width:0;display:block}
+h1{font-size:clamp(1.35rem,4vw,2.125rem)}
+</style>
+<main>
+ <h1>Arcade Core pilot</h1>
+ <p>A local single-player demo. No accounts, production data, or existing games are connected.</p>
+ <p><a href="./test/timing-pilot.html" style="color:#b7ffd0">Try the Center Strike canvas pilot</a></p>
+ <div id="arcade"></div>
+ <noscript>Enable JavaScript to play Pattern Match.</noscript>
+</main>
+<script type="module" src="./dist/demo/main.js"></script>
+</html>

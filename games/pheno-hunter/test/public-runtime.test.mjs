@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -26,7 +27,7 @@ assert.equal(publicEngine,canonicalEngine,'public and canonical deterministic en
 assert.equal(canonicalData.candidates.length,18);
 assert.equal(canonicalData.briefs.length,6);
 assert.match(html,/<link rel="canonical" href="https:\/\/dtfseeds\.com\/games\/pheno-hunter\/">/);
-assert.match(html,/<script type="module" src="\.\/app\.js"><\/script>/);
+assert.match(html,/<script type="module" src="\.\/app\.js\?v=arcade-20261217-1"><\/script>/);
 assert.match(html,/Content boundary:/);
 assert.match(html,/id="candidate-grid"/);
 assert.match(html,/id="hunt-code"/);
@@ -45,3 +46,4 @@ assert.match(canonicalEngine,/SHORTLIST_LIMIT = 3/);
 assert.match(canonicalEngine,/score = Math\.min\(100,/);
 
 console.log('Pheno Hunter public runtime contract passed.');
+assert.equal(app, buildGame('pheno-hunter'), 'Rebuild with node scripts/build-arcade.mjs');

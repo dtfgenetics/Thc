@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PROP-004",
+  "title": "Explant Disinfection, Tissue-Culture Media, Culture Disorders, Acclimation, and Germplasm Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide in-vitro treatment, contamination, disorder, acclimation, and preservation records for THC-ENC-176 through THC-ENC-180.",
+  "lessonIds": [
+    "THC-ENC-176",
+    "THC-ENC-177",
+    "THC-ENC-178",
+    "THC-ENC-179",
+    "THC-ENC-180"
+  ],
+  "sections": [
+    {
+      "id": "explant",
+      "supportsLesson": "THC-ENC-176",
+      "title": "Explant Selection and Surface-Disinfection Record",
+      "fields": [
+        "Donor ID",
+        "Explant type / size",
+        "Prewash",
+        "Agent",
+        "Concentration",
+        "Exposure time",
+        "Rinse",
+        "Operator",
+        "Contamination type / day detected",
+        "Tissue survival",
+        "Shoot recovery",
+        "Untreated / reference condition"
+      ],
+      "decisionPrompt": "Which treatment best reduces external contamination while preserving viable tissue under the tested conditions?"
+    },
+    {
+      "id": "media",
+      "supportsLesson": "THC-ENC-177",
+      "title": "Culture Media and PGR Response Record",
+      "fields": [
+        "Genotype",
+        "Basal salts",
+        "Vitamins / sugar",
+        "Gelling agent",
+        "PGR identity / dose",
+        "pH",
+        "Vessel / ventilation",
+        "Light",
+        "Shoot number / length",
+        "Abnormalities",
+        "Rooting",
+        "Survival",
+        "Passage number"
+      ],
+      "decisionPrompt": "How does genotype interact with the tested medium and PGR treatment, and is the result reproducible?"
+    },
+    {
+      "id": "disorders",
+      "supportsLesson": "THC-ENC-178",
+      "title": "Culture Contamination and Disorder Record",
+      "fields": [
+        "Culture ID",
+        "Donor",
+        "Passage",
+        "Medium / vessel",
+        "Symptom type",
+        "Day detected",
+        "Spatial / session pattern",
+        "Microscopy / identification",
+        "Hyperhydricity / browning / callus score",
+        "Disposal",
+        "Corrective action",
+        "Recurrence"
+      ],
+      "decisionPrompt": "Is the observed abnormality contamination, a physiological culture disorder, or still unresolved?"
+    },
+    {
+      "id": "acclimation",
+      "supportsLesson": "THC-ENC-179",
+      "title": "Ex Vitro Acclimation Record",
+      "fields": [
+        "Plantlet ID",
+        "Size / root status",
+        "Passage",
+        "Transfer method",
+        "Substrate",
+        "Humidity / venting",
+        "Light / temperature",
+        "Irrigation",
+        "Survival by day",
+        "New root / shoot growth",
+        "Loss reason",
+        "Identity / health follow-up"
+      ],
+      "decisionPrompt": "Has the plant established sustained ex-vitro function rather than merely remaining upright?"
+    },
+    {
+      "id": "germplasm",
+      "supportsLesson": "THC-ENC-180",
+      "title": "Germplasm Preservation and Clean-Stock Record",
+      "fields": [
+        "Accession ID",
+        "Genotype / chemotype",
+        "Provenance",
+        "Health tests",
+        "Preservation method",
+        "Storage location",
+        "Protocol ID",
+        "Passage / regeneration date",
+        "Recovery test",
+        "Identity test",
+        "Phenotype check",
+        "Loss event",
+        "Redundant copy location"
+      ],
+      "decisionPrompt": "Is the germplasm collection redundant, recoverable, identity-verified, and health-documented?"
+    }
+  ],
+  "qualityRules": [
+    "Surface disinfection is not internal sterilization.",
+    "Record host-tissue injury as well as contamination control.",
+    "Treat published media recipes as genotype-specific evidence, not universal formulas.",
+    "Differentiate contamination from physiological disorders.",
+    "Preservation requires demonstrated recovery and identity—not storage alone."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

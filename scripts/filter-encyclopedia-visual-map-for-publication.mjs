@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
+import { selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const manifestPath=process.env.ENCYCLOPEDIA_FULL_BATCH_FILE||'site/wordpress/education/encyclopedia/full-420-production-batch.generated.json';
 const fullMapPath=process.env.ENCYCLOPEDIA_FULL_VISUAL_MAP||'site/wordpress/education/encyclopedia/all-visual-map-v1.json';
@@ -14,13 +16,16 @@ const authorizedIds=new Set((manifest.lessonFiles||[]).map(file=>{
 }));
 
 const allAuthorized=(fullMap.items||[]).filter(item=>authorizedIds.has(item.id));
-const publishable=allAuthorized.filter(item=>
+const approved=allAuthorized.filter(item=>
   item?.assetKind==='existing-canonical-raster' &&
   typeof item?.assetPath==='string' &&
   /\.(?:png|jpe?g|webp)$/i.test(item.assetPath)
 );
 
+const scope=visualReleaseScope();
+const publishable=selectApprovedVisualScope(approved,scope);
 for(const item of publishable){
+  renderVisualCredit(item);
   const assetPath=`site/wordpress/assets/infographics/${item.assetPath}`;
   if(!fs.existsSync(assetPath)) throw new Error(`${item.id}: mapped canonical raster does not exist: ${assetPath}`);
 }
@@ -36,6 +41,7 @@ const output={
   schemaVersion:1,
   batch:'encyclopedia-authorized-approved-raster-visuals-v2',
   sourceBatch:fullMap.batch||null,
+  releaseMode:scope.mode,
   generatedAt:new Date().toISOString(),
   fullLessonCount:(fullMap.items||[]).length,
   publicationAuthorizedLessonCount:allAuthorized.length,

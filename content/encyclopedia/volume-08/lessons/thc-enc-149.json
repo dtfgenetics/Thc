@@ -24,11 +24,13 @@
   "coreScience": [
     "Cannabis populations have been shaped by selection for fiber, seed, flowering time, cannabinoids, architecture, and regional adaptation, followed by migration and extensive crossing. Genetic studies commonly separate broad hemp and drug-type pools while also finding admixture, substructure, and inconsistency among names.",
     "Hemp and drug-type are useful legal or production categories, but a regulatory THC threshold is not a species boundary. High-CBD drug-type material can contain hemp-derived genomic regions, and feral or historical accessions can hold mixed ancestry. Population clusters depend on sampling and marker ascertainment.",
-    "Commercial indica, sativa, and hybrid labels do not map cleanly to genome-wide ancestry. One study found those labels genetically indistinct at the whole-genome scale while detecting associations with a small subset of terpene synthase variation. This does not mean every sample is identical; it means the label is a weak substitute for measured identity and chemistry."
+    "Commercial indica, sativa, and hybrid labels do not map cleanly to genome-wide ancestry. One study found those labels genetically indistinct at the whole-genome scale while detecting associations with a small subset of terpene synthase variation. This does not mean every sample is identical; it means the label is a weak substitute for measured identity and chemistry.",
+    "Population-structure analyses summarize patterns of genetic similarity among sampled individuals, but their outputs depend strongly on who was sampled, which markers were retained, and the statistical model. Principal components, clustering algorithms, and ancestry components can reveal gradients, relatedness, bottlenecks, or admixture without defining formal taxonomic groups. Increasing the requested number of clusters can create additional colors even when biology is continuous. Market classes and geographic labels can correlate with structure, but those labels should be tested rather than imposed as if they were genetically discrete populations."
   ],
   "cultivationRelevance": [
     "Choose breeding parents using verified phenotype, pedigree confidence, genotype, and adaptation rather than a broad market category.",
-    "Population-structure correction is essential in association studies because ancestry can create marker-trait correlations that are not causal."
+    "Population-structure correction is essential in association studies because ancestry can create marker-trait correlations that are not causal.",
+    "Use population-structure results to choose diverse parents, detect close relatives, reduce confounding in association studies, and document how representative a germplasm collection is. Preserve outliers and uncertain accessions for review instead of forcing every plant into a named category, and keep commercial names separate from inferred genetic clusters."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Interpretation",
       "requirement": "Ancestry claim, alternative sampling explanation, outliers, and forbidden generalizations."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record accession IDs and provenance, sampling strategy, genotyping platform, marker count before and after filtering, missingness and allele-frequency filters, relatedness handling, PCA or clustering method, model parameters, cross-validation or model-selection result, outliers, uncertainty, and whether phenotype or commercial labels were included only after the genetic analysis."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A cluster plot reveals natural categories: Clusters depend on samples, markers, model choices, and history."
   ],
   "evidenceLimits": [
-    "Published collections are not a random census of global cannabis diversity. Prohibition, proprietary germplasm, duplicate samples, missing provenance, and reference bias constrain population inferences."
+    "Published collections are not a random census of global cannabis diversity. Prohibition, proprietary germplasm, duplicate samples, missing provenance, and reference bias constrain population inferences.",
+    "Structure inferred from one collection may change when additional populations are sampled. Statistical ancestry components are not species designations, and apparent geographic or market clusters can reflect sampling bias, recent breeding, or relatedness."
   ],
   "crossLinks": "THC-ENC-002-005, THC-ENC-148, THC-ENC-150-152, THC-ENC-158-160, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-002",
+      "title": "Phenotypic Plasticity, G×E, Genome Structure, Population Structure, and Naming Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-002.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

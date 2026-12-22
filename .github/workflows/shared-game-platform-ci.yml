@@ -7,6 +7,7 @@ on:
       - .github/workflows/publish-shared-game-platform.yml
       - scripts/publish-shared-game-platform-via-wordpress.mjs
       - scripts/verify-shared-game-platform-live.mjs
+      - scripts/test-shared-game-platform-publish-verifier.mjs
       - scripts/sync-game-shared-platform.mjs
       - games/shared-platform/**
       - site/public-route-patch/games/shared-platform/**
@@ -17,6 +18,7 @@ on:
       - .github/workflows/publish-shared-game-platform.yml
       - scripts/publish-shared-game-platform-via-wordpress.mjs
       - scripts/verify-shared-game-platform-live.mjs
+      - scripts/test-shared-game-platform-publish-verifier.mjs
       - scripts/sync-game-shared-platform.mjs
       - games/shared-platform/**
       - site/public-route-patch/games/shared-platform/**
@@ -43,6 +45,7 @@ jobs:
           node --check scripts/publish-shared-game-platform-via-wordpress.mjs
           node --check scripts/verify-shared-game-platform-live.mjs
           node --check scripts/sync-game-shared-platform.mjs
+          node scripts/test-shared-game-platform-publish-verifier.mjs
       - name: Verify browser module and MIME contract
         shell: bash
         run: |

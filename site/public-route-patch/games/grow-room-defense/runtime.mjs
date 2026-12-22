@@ -7,6 +7,10 @@ import {
   createGame,
   applyAction
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("grow-room-defense", "Defend all 12 rounds without losing a bench.", "defense", "points");
+mission(null, false);
 
 const ui = {
   load: document.querySelector('#load-status'),
@@ -118,6 +122,7 @@ function selectedTool() {
 }
 
 function renderStats() {
+  mission(state.code, state.status === 'won' && state.lanes.every(lane => lane.health > 0), state.score);
   ui.round.textContent = `${state.round} / ${state.maxRounds}`;
   ui.score.textContent = String(state.score);
   ui.resolved.textContent = String(state.resolved);

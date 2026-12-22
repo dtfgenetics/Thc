@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-DIAG-004",
+  "title": "Water Chemistry, Phytotoxicity, Mechanical Injury, Foliar Burn, and Verification Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable exposure, injury, sampling, and corrective-action records for THC-ENC-276 through THC-ENC-280.",
+  "lessonIds": [
+    "THC-ENC-276",
+    "THC-ENC-277",
+    "THC-ENC-278",
+    "THC-ENC-279",
+    "THC-ENC-280"
+  ],
+  "sections": [
+    {
+      "id": "water-chemistry",
+      "supportsLesson": "THC-ENC-276",
+      "title": "Water Alkalinity and Sodium Investigation Record",
+      "fields": [
+        "Water source / date / seasonal context",
+        "Treatment / blending",
+        "Raw vs delivered sample",
+        "Laboratory pH / alkalinity / EC / TDS method",
+        "Hardness / calcium / magnesium",
+        "Sodium / chloride / bicarbonate / carbonate",
+        "Root-zone pH / EC method",
+        "Irrigation / drainage / recirculation",
+        "Media type",
+        "Plant genotype / stage",
+        "Water use / roots",
+        "Tissue analysis if used",
+        "Water-treatment change",
+        "Post-change chemistry / new growth"
+      ],
+      "decisionPrompt": "Which water-chemistry variable is actually driving long-term root-zone change, and what remains only correlated?"
+    },
+    {
+      "id": "phytotoxicity",
+      "supportsLesson": "THC-ENC-277",
+      "title": "Chemical Phytotoxicity Investigation Record",
+      "fields": [
+        "Product / suspected source",
+        "Formulation / lot",
+        "Current label / SDS",
+        "Water source / mixture components",
+        "Equipment identity / cleaning history",
+        "Exposure time / route / treated area",
+        "Neighboring activity / drift / vapor possibility",
+        "Ventilation / irrigation route",
+        "Temperature / RH / light / airflow",
+        "Plant water status / stage",
+        "Pattern map / gradients / protected tissue",
+        "Photographs / sample IDs",
+        "Untreated controls if available",
+        "Analytical results",
+        "New-growth response",
+        "Cause confidence"
+      ],
+      "decisionPrompt": "Does the spatial, temporal, formulation, and exposure evidence support chemical injury without requiring unsafe re-exposure?"
+    },
+    {
+      "id": "mechanical",
+      "supportsLesson": "THC-ENC-278",
+      "title": "Mechanical and Training Injury Record",
+      "fields": [
+        "Plant / organ ID",
+        "Injury location / length / circumference",
+        "Abrasion / tear / compression / girdling",
+        "Contact surface / direction",
+        "Photo angles",
+        "Training / tie / trellis / fan / impact / wind event",
+        "Event-to-symptom interval",
+        "Distal turgor / branch growth",
+        "Stem support / bending / cracking",
+        "Water-use change",
+        "Expanding necrosis / odor / soft rot",
+        "Pest / pathogen evidence",
+        "Root / environment context",
+        "Support / hazard removal",
+        "Wound progression / new growth / final disposition"
+      ],
+      "decisionPrompt": "Is vascular or structural function impaired, and is any later deterioration primary mechanical damage or secondary biological injury?"
+    },
+    {
+      "id": "foliar-burn",
+      "supportsLesson": "THC-ENC-279",
+      "title": "Spray, Residue, and Foliar-Burn Investigation Record",
+      "fields": [
+        "Product / formulation / lot",
+        "Mixture components / source water",
+        "Tank / line history",
+        "Equipment cleaning",
+        "Application time / treated area",
+        "Operator / equipment ID",
+        "Air / leaf temperature",
+        "RH / light / airflow",
+        "Plant water status",
+        "Drying time",
+        "Nearby activities",
+        "Droplet / spot size",
+        "Canopy / leaf surface / overlap edges",
+        "Protected tissue / untreated control",
+        "Sample IDs / custody",
+        "Laboratory question / result",
+        "New-growth recovery",
+        "Final cause confidence"
+      ],
+      "decisionPrompt": "Does the evidence support a foliar exposure pattern, and can the suspected source be distinguished without deliberate repeat injury?"
+    },
+    {
+      "id": "verification",
+      "supportsLesson": "THC-ENC-280",
+      "title": "Diagnostic Sampling and Corrective-Action Verification Record",
+      "fields": [
+        "Case ID",
+        "Crop / genotype / stage / location",
+        "First detection",
+        "Incidence / severity",
+        "Timeline",
+        "Leading / alternate hypotheses",
+        "Sampling units",
+        "Affected / unaffected comparisons",
+        "Plant / organ age / position",
+        "Roots / media included",
+        "Specimen IDs / photographs",
+        "Collector / date / handling / transfers",
+        "Laboratory / requested test / result",
+        "Mechanism targeted",
+        "Exact variable changed",
+        "Responsible person / start time",
+        "Controls / held variables",
+        "Stop / acceptance criteria",
+        "Observation period",
+        "New growth / water use / root-zone / environment trend",
+        "Recurrence / preventive action",
+        "Residual uncertainty / final disposition"
+      ],
+      "decisionPrompt": "Did the corrective action test the hypothesis cleanly enough to support closure, or should the case remain unresolved?"
+    }
+  ],
+  "qualityRules": [
+    "Preserve exposure history and sample custody.",
+    "Avoid unsafe or destructive re-exposure merely to confirm a diagnosis.",
+    "Change as few variables as practical during diagnostic verification.",
+    "Use explicit acceptance and stop criteria.",
+    "Retain uncertainty when evidence cannot discriminate competing causes."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

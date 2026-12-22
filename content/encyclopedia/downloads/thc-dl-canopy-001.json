@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANOPY-001",
+  "title": "Apical Dominance, Architecture, Training Timing, Bending, and Topping Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide measurable architecture, developmental timing, mechanical intervention, and recovery records for THC-ENC-181 through THC-ENC-185.",
+  "lessonIds": [
+    "THC-ENC-181",
+    "THC-ENC-182",
+    "THC-ENC-183",
+    "THC-ENC-184",
+    "THC-ENC-185"
+  ],
+  "sections": [
+    {
+      "id": "apical-dominance",
+      "supportsLesson": "THC-ENC-181",
+      "title": "Apical Dominance and Branching Record",
+      "fields": [
+        "Plant ID",
+        "Developmental stage",
+        "Node count",
+        "Active apex count",
+        "Branch order",
+        "Height / canopy width",
+        "Axillary-bud status",
+        "Intervention date / shoot / node",
+        "Primary apex intact?",
+        "Buds resuming growth",
+        "Time to sustained outgrowth",
+        "Branch elongation",
+        "Light / density / root-zone / irrigation / environment",
+        "Final branch distribution",
+        "Defined yield / quality endpoint"
+      ],
+      "decisionPrompt": "Which branch response followed the change in apical control, and how much of the outcome is architecture versus final crop performance?"
+    },
+    {
+      "id": "architecture",
+      "supportsLesson": "THC-ENC-182",
+      "title": "Plant Architecture Record",
+      "fields": [
+        "Genotype / accession",
+        "Propagation type",
+        "Stage",
+        "Height",
+        "Canopy width axes",
+        "Node count",
+        "Internode lengths",
+        "Primary / secondary branch count",
+        "Branch angles",
+        "Branch order",
+        "Canopy density by zone",
+        "Light readings if available",
+        "Root-zone / lighting / environment / training history",
+        "Outcome denominator"
+      ],
+      "decisionPrompt": "What architectural phenotype is present under these conditions, and what production metric is actually being optimized?"
+    },
+    {
+      "id": "timing",
+      "supportsLesson": "THC-ENC-183",
+      "title": "Node Development and Training Timing Record",
+      "fields": [
+        "Plant ID",
+        "Age / propagation type",
+        "Reference node count",
+        "Exact node / shoot treated",
+        "Stem diameter",
+        "Tissue flexibility / rigidity",
+        "Prior wounds",
+        "Recent growth rate",
+        "Root-zone / irrigation state",
+        "Stress history",
+        "Intervention date / stage",
+        "Time since prior training",
+        "Days to resumed growth",
+        "Bud activation",
+        "Breakage / wilting / chlorosis"
+      ],
+      "decisionPrompt": "Was the intervention timed to tissue and plant developmental status rather than a fixed calendar rule?"
+    },
+    {
+      "id": "bending",
+      "supportsLesson": "THC-ENC-184",
+      "title": "Low-Stress Bending Record",
+      "fields": [
+        "Plant / shoot ID",
+        "Date / stage",
+        "Bend location",
+        "Initial / final orientation",
+        "Restraint duration",
+        "Force once / repeated",
+        "Tissue integrity",
+        "Crease / abrasion / crack / crush",
+        "Turgor",
+        "Time to resumed extension",
+        "Shoot reorientation",
+        "Canopy width / height",
+        "Light change at target zone",
+        "Branch survival / breakage",
+        "Defined endpoint"
+      ],
+      "decisionPrompt": "Did repositioning alter canopy geometry without meaningful tissue injury, and what biological benefit—if any—was actually measured?"
+    },
+    {
+      "id": "topping",
+      "supportsLesson": "THC-ENC-185",
+      "title": "Topping and Meristem-Removal Record",
+      "fields": [
+        "Plant / shoot ID",
+        "Cut date / stage",
+        "Node / position",
+        "Tissue removed",
+        "Pre-cut height / node / branches / canopy",
+        "Cut condition",
+        "Wilting / discoloration / infection concern",
+        "Days to stable growth",
+        "Axillary buds activated",
+        "Replacement shoots",
+        "Leader symmetry",
+        "Final canopy dimensions",
+        "Yield per plant / area",
+        "Chemistry / labor / uniformity kept separate"
+      ],
+      "decisionPrompt": "What architectural change followed apex removal, and did the defined crop outcome improve compared with a reference?"
+    }
+  ],
+  "qualityRules": [
+    "Define training interventions operationally rather than by slang alone.",
+    "Record developmental stage and tissue condition before intervention.",
+    "Separate architecture changes from yield or chemistry claims.",
+    "Use stop criteria for injury and recovery.",
+    "Do not generalize one genotype or schedule as universal."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

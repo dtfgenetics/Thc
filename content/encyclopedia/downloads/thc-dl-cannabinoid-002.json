@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANNA-002",
+  "title": "Cannabinoid Stability, Genetics × Environment, Development, Trichome Color, and Sampling Claims Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide stability, experimental-design, developmental, microscopy, and claims-discipline records for THC-ENC-236 through THC-ENC-240.",
+  "lessonIds": [
+    "THC-ENC-236",
+    "THC-ENC-237",
+    "THC-ENC-238",
+    "THC-ENC-239",
+    "THC-ENC-240"
+  ],
+  "sections": [
+    {
+      "id": "stability",
+      "supportsLesson": "THC-ENC-236",
+      "title": "Cannabinoid Oxidation and Stability Record",
+      "fields": [
+        "Batch / genotype / product",
+        "Whole / ground / extract state",
+        "Mass / moisture",
+        "Starting cannabinoid profile",
+        "Container / barrier / headspace",
+        "Light / temperature / RH or aW",
+        "Storage duration",
+        "Planned time points",
+        "Parent cannabinoids",
+        "Degradation products",
+        "Unaccounted mass",
+        "Extraction / platform / standards",
+        "Replicates / uncertainty"
+      ],
+      "decisionPrompt": "Which chemical changes are observed over time, and are they being reduced incorrectly to a one-step THC-to-CBN model?"
+    },
+    {
+      "id": "gxe",
+      "supportsLesson": "THC-ENC-237",
+      "title": "Genetics × Environment Cannabinoid Record",
+      "fields": [
+        "Clone / accession / pedigree / seed family",
+        "Biological replicates",
+        "Light / photoperiod",
+        "Temperature",
+        "Water / nutrition / density",
+        "Production system",
+        "Controls",
+        "Flowering milestone",
+        "Plant / flower position",
+        "Tissue composition",
+        "Acidic / neutral cannabinoids",
+        "Moisture basis",
+        "Flower biomass / total-content endpoint",
+        "Experimental unit",
+        "Randomization / blocking",
+        "Statistical model",
+        "G / E / G×E terms",
+        "Effect size / uncertainty"
+      ],
+      "decisionPrompt": "Is the observed cannabinoid difference genetic, environmental, interactive, developmental, or sampling-related?"
+    },
+    {
+      "id": "development",
+      "supportsLesson": "THC-ENC-238",
+      "title": "Cannabinoid Accumulation Through Flowering Record",
+      "fields": [
+        "Flowering milestone definition",
+        "Date / days from induction",
+        "Stage criteria",
+        "Plant / branch / flower position",
+        "Tissue composition",
+        "Fresh / dry mass",
+        "Moisture basis",
+        "Total biomass",
+        "Trichome class / density / state",
+        "Acidic / neutral cannabinoid time series",
+        "Replicates / uncertainty",
+        "Disease / pollination / seed / storage status"
+      ],
+      "decisionPrompt": "Does the time series distinguish concentration from total cannabinoid mass and local flower development from whole-plant harvest claims?"
+    },
+    {
+      "id": "color",
+      "supportsLesson": "THC-ENC-239",
+      "title": "Trichome Color Observation Record",
+      "fields": [
+        "Plant / flower position / tissue",
+        "Developmental date",
+        "Fresh / dried state",
+        "Microscope / lens / magnification",
+        "Light source / exposure / white balance",
+        "Color-class definitions",
+        "Heads per class",
+        "Ambiguous / damaged heads",
+        "Fields / observer",
+        "Inter-observer agreement",
+        "Matched chemistry sample",
+        "Acidic / neutral profile",
+        "Decision rule: descriptive / local validated indicator / harvest input"
+      ],
+      "decisionPrompt": "Is trichome color being used as a documented morphology observation or incorrectly as a direct chemical assay?"
+    },
+    {
+      "id": "claims",
+      "supportsLesson": "THC-ENC-240",
+      "title": "Cannabinoid Sampling and Claims Record",
+      "fields": [
+        "Target batch / lot / population",
+        "Boundaries / material form",
+        "Decision supported",
+        "Increment count / mass / locations",
+        "Randomization / stratification",
+        "Tissue included / excluded",
+        "Composite procedure",
+        "Collector / date",
+        "Retained samples",
+        "Sample ID / container / seal / transfers",
+        "Transport / storage / hold time",
+        "Laboratory / method / analytes",
+        "Homogenization / standards / LOD / LOQ / QC",
+        "Moisture basis / uncertainty",
+        "Direct acid/neutral values",
+        "Calculated totals / formula",
+        "Concentration vs total yield",
+        "Exact claim made"
+      ],
+      "decisionPrompt": "How far can this laboratory result be generalized beyond the submitted sample, given the sampling plan and analytical uncertainty?"
+    }
+  ],
+  "qualityRules": [
+    "Do not use CBN as a universal age clock.",
+    "Separate concentration from total cannabinoid mass.",
+    "Keep visual trichome observations separate from chemistry.",
+    "Define the target population before sampling.",
+    "Report uncertainty and the exact scope of any claim."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

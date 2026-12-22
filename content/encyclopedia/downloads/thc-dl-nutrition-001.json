@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-NUTRI-001",
+  "title": "Essential Elements, Nitrogen, Phosphorus, Potassium, and Calcium Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide elemental-input, root-zone, plant-response, and verification records for THC-ENC-121 through THC-ENC-125.",
+  "lessonIds": [
+    "THC-ENC-121",
+    "THC-ENC-122",
+    "THC-ENC-123",
+    "THC-ENC-124",
+    "THC-ENC-125"
+  ],
+  "sections": [
+    {
+      "id": "essentiality",
+      "supportsLesson": "THC-ENC-121",
+      "title": "Essential-Element Inventory Record",
+      "fields": [
+        "Element",
+        "Chemical source",
+        "Guaranteed analysis",
+        "Actual elemental units",
+        "Lot / supplier",
+        "Water / substrate / amendment contribution",
+        "Genotype / stage",
+        "Root-zone system",
+        "Irrigation strategy",
+        "Input analysis",
+        "Tissue / root-zone verification",
+        "Change-control reason / calculation / approver"
+      ],
+      "decisionPrompt": "Is the element actually required, adequately supplied, and verified in this system rather than included because of product marketing?"
+    },
+    {
+      "id": "nitrogen",
+      "supportsLesson": "THC-ENC-122",
+      "title": "Nitrogen Form and Utilization Record",
+      "fields": [
+        "Total N",
+        "Nitrate-N",
+        "Ammonium-N",
+        "Urea / organic N",
+        "Source-water N",
+        "Solution pH / EC",
+        "Irrigation volume / frequency",
+        "Leaching / recirculation",
+        "Root-zone pH / temperature / moisture",
+        "Growth / leaf-color method",
+        "Tissue N",
+        "Applied N / recovered N / output"
+      ],
+      "decisionPrompt": "How do total N and N form affect the crop under the measured root-zone and environmental conditions?"
+    },
+    {
+      "id": "phosphorus",
+      "supportsLesson": "THC-ENC-123",
+      "title": "Phosphorus Supply and Overapplication Record",
+      "fields": [
+        "Elemental P / P2O5 basis",
+        "Conversion",
+        "Source salt",
+        "Final mg/L",
+        "Solution / root-zone pH",
+        "Substrate",
+        "Ca / Fe / alkalinity context",
+        "Stock concentration",
+        "A/B separation",
+        "Precipitate / filter observations",
+        "Tissue P",
+        "Runoff / discharge P if measured",
+        "Growth / harvest outcome"
+      ],
+      "decisionPrompt": "Is phosphorus limiting, adequate, or excessive, and is the diagnosis supported by chemistry rather than visual folklore?"
+    },
+    {
+      "id": "potassium",
+      "supportsLesson": "THC-ENC-124",
+      "title": "Potassium and Osmotic-Regulation Record",
+      "fields": [
+        "Elemental K / K2O basis",
+        "Source / mg/L / total mass",
+        "Ca / Mg / Na / NH4 context",
+        "Total EC",
+        "Substrate moisture / dryback",
+        "Leaf temperature / gas-exchange proxy",
+        "Wilting / recovery",
+        "Tissue K/Ca/Mg",
+        "Controlled K change",
+        "Response / rollback criterion"
+      ],
+      "decisionPrompt": "Does K supply improve a defined physiological or crop endpoint without creating ion imbalance or osmotic stress?"
+    },
+    {
+      "id": "calcium",
+      "supportsLesson": "THC-ENC-125",
+      "title": "Calcium Supply and Transport Record",
+      "fields": [
+        "Water Ca",
+        "Fertilizer Ca source / mg/L",
+        "Counter-ion / EC",
+        "Root-zone moisture / temperature",
+        "VPD / airflow / leaf temperature",
+        "Irrigation timing",
+        "Root color / branching / oxygen context",
+        "Meristem / margin symptom map",
+        "Tissue Ca / B / K / Mg",
+        "Correction / new-growth response"
+      ],
+      "decisionPrompt": "Is the disorder caused by low Ca supply, impaired transport, root dysfunction, or another overlapping stress?"
+    }
+  ],
+  "qualityRules": [
+    "Use elemental units consistently.",
+    "Account for water and substrate background supply.",
+    "Keep visual symptoms separate from analytical confirmation.",
+    "Record total ionic context when changing one nutrient.",
+    "Verify corrective actions using new growth and repeat measurements."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

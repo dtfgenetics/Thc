@@ -24,11 +24,13 @@
   "coreScience": [
     "A typical diploid cannabis plant forms haploid reproductive cells through meiosis. Homologous chromosomes pair, exchange segments through crossing over, and segregate; sister chromatids then separate. Fertilization restores diploidy. The result is not a shuffled copy of a whole parent but a new combination of chromosome segments from both parents.",
     "Independent assortment applies most cleanly to loci on different chromosomes or far apart. Linked loci can travel together, while recombination frequency depends on physical position, chromosome structure, sex, and the cross. Suppressed recombination around differentiated sex-chromosome regions and rearranged cannabinoid-synthase regions can make simple probability assumptions fail.",
-    "A cutting bypasses meiosis and preserves the sampled plant's nuclear genotype far more closely than seed reproduction. Selfing, sibling mating, backcrossing, and outcrossing all pass through meiosis and expose different combinations, homozygosity, linkage blocks, and recessive variation."
+    "A cutting bypasses meiosis and preserves the sampled plant's nuclear genotype far more closely than seed reproduction. Selfing, sibling mating, backcrossing, and outcrossing all pass through meiosis and expose different combinations, homozygosity, linkage blocks, and recessive variation.",
+    "Meiosis creates new allele combinations through chromosome segregation and recombination, but the observable progeny distribution can depart from a simple expectation when loci are linked, gametes or embryos differ in viability, sample size is small, or parent identity is uncertain. Recombination frequency is therefore an estimate tied to the tested interval and population, not a fixed property of an entire chromosome. In breeding records, segregation data are most informative when parent genotypes are verified, every scored progeny is retained in the denominator, missing plants are explained, and unexpected classes are investigated rather than silently removed."
   ],
   "cultivationRelevance": [
     "A breeding record must identify both parents, their sex-expression method, plant IDs, direction of the cross, pollen isolation, seed family, and generation. A cultivar name alone cannot reconstruct the recombination event.",
-    "Observed segregation should be compared with a stated genetic hypothesis, adequate progeny count, and the possibility of linkage, selection, pollen contamination, mislabeling, or scoring error."
+    "Observed segregation should be compared with a stated genetic hypothesis, adequate progeny count, and the possibility of linkage, selection, pollen contamination, mislabeling, or scoring error.",
+    "For a breeding cross, keep parent verification, seed-lot identity, germination losses, sex or fertility losses, marker calls, phenotype scores, and discarded individuals connected in one pedigree record. This makes it possible to distinguish true segregation from contamination or selective survival and prevents a small surviving subset from being treated as the entire family."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Deviations",
       "requirement": "Unexpected classes, suspected contamination, selection before scoring, and corrective action."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "For each segregation analysis, record verified parental genotypes, cross direction, family and generation, number of seeds produced, number germinated, number surviving to the scoring stage, marker and phenotype counts by class, missing or ambiguous calls, and the exact statistical or recombination calculation used."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A selfed seed is a clone: Selfing includes meiosis and produces segregating offspring unless the parent is fully homozygous."
   ],
   "evidenceLimits": [
-    "Recombination landscapes are not equally resolved across cannabis genomes, populations, and sexes. Small families provide unstable segregation and linkage estimates, especially for rare classes."
+    "Recombination landscapes are not equally resolved across cannabis genomes, populations, and sexes. Small families provide unstable segregation and linkage estimates, especially for rare classes.",
+    "Segregation ratios and recombination estimates are conditional on the tested parents, loci, population size, scoring accuracy, survival, and linkage structure. A small family or one cross should not be generalized as a universal inheritance pattern."
   ],
   "crossLinks": "THC-ENC-018, THC-ENC-021, THC-ENC-141, THC-ENC-143-145, and THC-ENC-181-200.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-001",
+      "title": "DNA, Meiosis, Mendelian, Quantitative-Trait, and Heritability Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

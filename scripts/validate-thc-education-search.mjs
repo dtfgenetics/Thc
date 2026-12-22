@@ -63,14 +63,30 @@ if(!errors.length){
    try {
      const rows=Array.from({length:91},(_,i)=>({id:'row-'+i,type:i<90?'Encyclopedia':'Tool',title:'Resource '+i,route:'/resource/'+i+'/',summary:'Example',keywords:[]}));
      const buttons=['all','Encyclopedia','Tool'].map(type=>({dataset:{searchFilter:type},pressed:null,setAttribute(key,value){if(key==='aria-pressed')this.pressed=value;}}));
-     const context={PAGE_SIZE:30,shown:30,ready:true,activeType:'all',input:{value:'light'},status:{},results:{},more:{},filterHost:{querySelectorAll:()=>buttons},normalize:v=>String(v).toLowerCase(),syncUrl:()=>{},esc:String,explainSearchMatch:()=>null,visibleDocs:()=>rows.filter(r=>context.activeType==='all'||r.type===context.activeType)};
+     let focused=null;
+     const context={PAGE_SIZE:30,shown:30,ready:true,activeType:'all',input:{value:'light',focus(){focused='input';}},status:{},results:{querySelectorAll(){return Array.from({length:Math.min(context.shown,91)},(_,i)=>({focus(){focused=i;}}));}},more:{},reset:{},filterHost:{querySelectorAll:()=>buttons},normalize:v=>String(v).toLowerCase(),syncUrl:()=>{},esc:String,explainSearchMatch:()=>null,visibleDocs:()=>rows.filter(r=>context.activeType==='all'||r.type===context.activeType)};
      vm.runInNewContext(renderer+';'+selector+';render()',context);
      if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==30||context.more.hidden||!context.status.textContent.includes('91 results')||!context.status.textContent.includes('showing 30 of 91'))errors.push('initial search pagination or total result count incorrect');
+     if(context.reset.hidden||!context.results.innerHTML.includes('Resource details')||context.results.innerHTML.includes('Open resource →'))errors.push('search cards must retain optional metadata and one accessible result link');
+     const loadMore=runtime.match(/function showMore\(\)\{[\s\S]*?\n\}/)?.[0];
+     const resetFn=runtime.match(/function resetFilters\(\)\{[\s\S]*?\n\}/)?.[0];
+     if(!loadMore||!resetFn)errors.push('search show-more or unified reset function missing');
+     else{
+       vm.runInNewContext(renderer+';'+loadMore+';showMore()',context);
+       if(context.shown!==60||focused!==30||context.more.hidden)errors.push('show more must focus the first new result');
+       context.shown=90;
+       vm.runInNewContext(renderer+';'+loadMore+';showMore()',context);
+       if(!context.more.hidden||focused!==90)errors.push('final page must focus newly revealed item before hiding Show more');
+       context.activeType='Tool'; context.input.value='light'; focused=null;
+       vm.runInNewContext(renderer+';'+selector+';'+resetFn+';resetFilters()',context);
+       if(context.activeType!=='all'||context.input.value!==''||context.shown!==30||!context.reset.hidden||focused!=='input'||buttons[0].pressed!=='true')errors.push('reset must clear query/category, restore initial pagination, hide reset and focus search');
+     }
+     context.input.value='light';
      context.shown=120;
      vm.runInNewContext(renderer+';render()',context);
      if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==91||!context.more.hidden)errors.push('all ranked matches must be reachable');
      vm.runInNewContext(renderer+';'+selector+';selectType("Tool")',context);
-     if(context.shown!==30||buttons[2].pressed!=='true'||buttons[0].pressed!=='false'||!context.more.hidden)errors.push('tool filter must reset pagination and pressed state');
+     if(context.shown!==30||buttons[2].pressed!=='true'||buttons[0].pressed!=='false'||!context.more.hidden||context.reset.hidden||!context.status.textContent.includes('· Tool'))errors.push('tool filter must reset pagination and pressed state');
      vm.runInNewContext(renderer+';'+selector+';selectType("all")',context);
      if(buttons[0].pressed!=='true'||buttons[2].pressed!=='false'||context.more.hidden)errors.push('All filter must clear previous category pressed state');
    }catch(error){errors.push('search pagination/filter regression: '+error.message);}
@@ -143,7 +159,7 @@ if(!errors.length){
  if(!encyclopediaRuntime.includes("Fuse from '/assets/vendor/fuse-7.1.0.min.mjs'")||!encyclopediaRuntime.includes('activePart')) errors.push('encyclopedia runtime missing fuzzy search/topic filtering');
  if(!encyclopediaRuntime.includes("name:'aliases'")||!encyclopediaRuntime.includes('history.replaceState')) errors.push('encyclopedia runtime missing alias/deep-link contract');
  if(!encyclopediaRuntime.includes('Math.max(1000,payload.lessons.length)')||!encyclopediaRuntime.includes('aria-pressed')||!encyclopediaRuntime.includes('resetFilters')) errors.push('encyclopedia runtime missing expandable search limit, accessible topic state, or unified filter reset');
- if(!encyclopediaRuntime.includes('PAGE_SIZE=60')||!encyclopediaRuntime.includes('data-load-more')) errors.push('encyclopedia runtime missing progressive result rendering for large 420+ catalogs');
+ if(!encyclopediaRuntime.includes('PAGE_SIZE=24')||!encyclopediaRuntime.includes('data-load-more')) errors.push('encyclopedia runtime missing progressive result rendering for large 420+ catalogs');
  if(encyclopediaRuntime.includes("q.addEventListener('input',()=>{activePart=null")) errors.push('encyclopedia search must preserve an explicitly selected subject while typing');
  if(!Array.isArray(encyclopediaIndex.lessons)||encyclopediaIndex.lessons.length<420) errors.push('encyclopedia discovery index must contain at least the 420 controlled entries');
  if(!Array.isArray(encyclopediaIndex.topics)||encyclopediaIndex.topics.length<21) errors.push('encyclopedia discovery index must contain at least the 21 controlled base topics');
