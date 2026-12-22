@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CHEM-001",
+  "title": "Metabolism, Isoprenoid Pathways, and Terpene-Synthase Evidence Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable records for metabolic context, precursor-pathway evidence, terpene products, and enzyme/genetic claims across THC-ENC-241 through THC-ENC-245.",
+  "lessonIds": [
+    "THC-ENC-241",
+    "THC-ENC-242",
+    "THC-ENC-243",
+    "THC-ENC-244",
+    "THC-ENC-245"
+  ],
+  "sections": [
+    {
+      "id": "primary-secondary",
+      "supportsLesson": "THC-ENC-241",
+      "title": "Primary vs Specialized Metabolism Record",
+      "fields": [
+        "Genotype / plant ID",
+        "Tissue / organ position",
+        "Developmental stage",
+        "Trichome / gland state",
+        "Biomass / growth endpoint",
+        "Water / nutrient status",
+        "Environmental history",
+        "Visible stress",
+        "Precursor concentrations if measured",
+        "End-product concentrations",
+        "Absolute yield",
+        "Sample basis / extraction / standards",
+        "Transcript / protein / enzyme / isotope evidence",
+        "Claim level: chemical / mechanism / crop outcome"
+      ],
+      "decisionPrompt": "Does the evidence show only a chemical difference, a plausible pathway mechanism, or a demonstrated whole-plant production effect?"
+    },
+    {
+      "id": "isoprenoid",
+      "supportsLesson": "THC-ENC-242",
+      "title": "MEP / Mevalonate Pathway Evidence Record",
+      "fields": [
+        "Genotype / tissue / stage",
+        "Environmental treatment",
+        "IPP / DMAPP / GPP / FPP measured vs inferred",
+        "Isotope / flux method",
+        "Transcript / protein / enzyme assay",
+        "Monoterpene profile",
+        "Sesquiterpene profile",
+        "Standards / units / sample state",
+        "Biomass / absolute volatile output",
+        "Recovery / replicate variation",
+        "Pathway-assignment uncertainty"
+      ],
+      "decisionPrompt": "Which precursor or pathway step was directly measured, and which parts of the pathway remain inferred?"
+    },
+    {
+      "id": "monoterpenes",
+      "supportsLesson": "THC-ENC-243",
+      "title": "Monoterpene Chemistry and Sensory Record",
+      "fields": [
+        "Plant / lot ID",
+        "Tissue / flower position",
+        "Stage",
+        "Fresh / dry state",
+        "Headspace / HS-SPME / extraction method",
+        "Equilibration / preparation",
+        "Analyte / isomer identity",
+        "Standard / calibration / LOD / uncertainty",
+        "Absolute concentration",
+        "Percent-of-profile",
+        "Sensory panel method",
+        "Blinding / descriptors / intensity",
+        "Odor-threshold context"
+      ],
+      "decisionPrompt": "What does the measurement establish about tissue chemistry versus headspace or perceived aroma?"
+    },
+    {
+      "id": "sesquiterpenes",
+      "supportsLesson": "THC-ENC-244",
+      "title": "Sesquiterpene Identity and Transformation Record",
+      "fields": [
+        "Plant / lot ID",
+        "Tissue / position / stage",
+        "Fresh / dry state",
+        "Drying / storage history",
+        "Analyte / isomer",
+        "Authentic standard / spectral evidence",
+        "Retention information",
+        "Absolute concentration",
+        "Relative percent",
+        "Internal-standard recovery",
+        "Oxygen / light exposure",
+        "Oxidation products",
+        "TPS gene / transcript / recombinant product spectrum"
+      ],
+      "decisionPrompt": "Is an apparent sesquiterpene shift due to absolute chemical change, selective loss of other volatiles, or analytical normalization?"
+    },
+    {
+      "id": "tps-genetics",
+      "supportsLesson": "THC-ENC-245",
+      "title": "Terpene-Synthase Genetics and Functional-Assay Record",
+      "fields": [
+        "Accession / clone / pedigree",
+        "Reference assembly",
+        "TPS gene / copy / allele",
+        "Sequence method",
+        "Validation population",
+        "Tissue / stage",
+        "Transcript / protein method",
+        "Normalization / replicates",
+        "Recombinant construct",
+        "Substrate / controls",
+        "Product spectrum",
+        "Single- vs multiproduct enzyme",
+        "Plant volatile phenotype",
+        "Environment / sample state",
+        "Segregation / association statistics",
+        "Outliers / replication"
+      ],
+      "decisionPrompt": "Does the evidence support sequence prediction, functional enzyme capability, expression, inheritance, or an intact-plant phenotype—and which of those levels is actually proven?"
+    }
+  ],
+  "qualityRules": [
+    "Keep concentration, pathway flux, gene expression, and enzyme function as distinct evidence types.",
+    "Preserve absolute yield separately from relative percentage.",
+    "Do not infer genetic identity from chemistry alone.",
+    "Use standards and analytical uncertainty when assigning volatile identity.",
+    "Do not convert pathway evidence into human-effect claims."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
