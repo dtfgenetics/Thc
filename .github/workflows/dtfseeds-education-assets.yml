@@ -87,6 +87,29 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect content-only changes
+        id: scope
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          # Manual runs and unknown baselines always perform the full build.
+          full=true
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch && -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            if git diff --no-renames --name-only -z "$BASE_SHA" HEAD > "$RUNNER_TEMP/education-changes"; then
+              full=false
+              while IFS= read -r -d '' file; do
+                case "$file" in
+                  content/encyclopedia/volume-*/lessons/*.json|content/encyclopedia/downloads/*.json) ;;
+                  *) full=true; break ;;
+                esac
+              done < "$RUNNER_TEMP/education-changes"
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -134,6 +157,7 @@ jobs:
           node scripts/validate-encyclopedia-visual-production-queue.mjs
 
       - name: Build responsive WebP derivatives
+        if: steps.scope.outputs.full == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -143,6 +167,7 @@ jobs:
           python scripts/build-education-image-derivatives.py --source "$EDUCATION_SOURCE" --output "$EDUCATION_WEB_BUILD" --library-page "$EDUCATION_LIBRARY_SOURCE/index.html" --library-json "$EDUCATION_LIBRARY_SOURCE/library.json" --library-output "$EDUCATION_LIBRARY_BUILD" --widths 640 1280 --quality 82
           test -s "$EDUCATION_WEB_BUILD/optimization-manifest.json"
       - name: Upload validated asset package
+        if: steps.scope.outputs.full == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: dtfseeds-education-assets-${{ github.sha }}
