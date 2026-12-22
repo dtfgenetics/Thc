@@ -44,8 +44,9 @@ if(launch&&host&&focus){
    });
    host.dataset.tissueSolidCount=String(meshes.filter(m=>m.geometry.boundingBox.max.z-m.geometry.boundingBox.min.z>.12&&m.geometry.userData.boundaryWalls>0).length);
    host.dataset.tissueBoundaryWalls=String(meshes.reduce((sum,m)=>sum+m.geometry.userData.boundaryWalls,0));
-   const render=()=>renderer.render(scene,camera);
-   const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();};
+   // Hidden scale panels have no viewport; retain the last valid camera and buffer.
+   const render=()=>{if(host.clientWidth>0&&host.clientHeight>0)renderer.render(scene,camera);};
+   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();};
    const update=()=>{for(const [i,mesh] of meshes.entries()){const selected=mesh.userData.tissue===active;mesh.visible=!focus.checked||selected;mesh.material.color.set(selected?'#edc977':colors[i]);}render();};
    renderer.domElement.setAttribute('aria-label','Rotatable conceptual leaf tissue section. Use the tissue buttons for keyboard selection.');
    const taps=createAtlasTapTracker();

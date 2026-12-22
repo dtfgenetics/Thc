@@ -5,12 +5,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildLeafletSurface, sampleLeafletSurface } from './atlas-leaf-geometry.mjs?v=2';
 
 import { buildBractSurface } from './atlas-flower-geometry.mjs?v=1';
+import { createAtlasTapTracker } from './anatomy-explorer/atlas-tap-tracker.mjs?v=2';
 
 const HOTSPOT_URL = '/atlas/data/hotspots-v4.json';
 const MODEL_MANIFEST_URL = '/atlas/models/model-manifest-v4.json';
 const DEFAULT_MODEL_URL = '/atlas/models/cannabis-specimen-v1.glb';
 
-export const PLANT_ATLAS_V4_VERSION = '4.2.12';
+export const PLANT_ATLAS_V4_VERSION = '4.2.13';
 
 const DEFAULT_HOTSPOTS = [
   { id: 'root-system', label: 'Root system', detail: 'Primary, lateral & fine absorbing roots', route: '/atlas/root-system/', copy: 'Primary and lateral roots branch into fine absorbing roots that anchor the plant, acquire water and ions, respire, and interact with the rhizosphere.', anchors: [[0.5, 0.12, 0.5]], radius: 0.13, focus: 0.44 },
@@ -967,7 +968,7 @@ export async function bootPhotorealAtlas() {
   const pointer = new THREE.Vector2(2, 2);
   let hovered = null;
   let selected = null;
-  let pointerDown = null;
+  const taps = createAtlasTapTracker(7);
   let cameraGoal = null;
   let targetGoal = null;
   let active = true;
@@ -1117,7 +1118,7 @@ export async function bootPhotorealAtlas() {
     camera.updateProjectionMatrix();
     homeCamera.copy(fittedHomeCamera(camera.aspect));
     controls.maxDistance = Math.max(18, homeCamera.distanceTo(homeTarget) * 2.35);
-    if (host.dataset.plantInspection === 'whole' && !cameraGoal && !pointerDown) {
+    if (host.dataset.plantInspection === 'whole' && !cameraGoal && !taps.active) {
       camera.position.copy(homeCamera);
       controls.target.copy(homeTarget);
     }
@@ -1129,14 +1130,16 @@ export async function bootPhotorealAtlas() {
     targetGoal = null;
   });
   canvas.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.button !== 0) { pointerDown = null; return; }
-    pointerDown = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    if (controls.enabled === false) return;
+    taps.down(event);
+    if (!event.isPrimary || event.button !== 0) return;
     controls.autoRotate = false;
     cameraGoal = null;
     targetGoal = null;
   });
   canvas.addEventListener('pointermove', (event) => {
-    if (isTouch) return;
+    taps.move(event);
+    if (isTouch || taps.active || controls.enabled === false) return;
     const next = hitTest(event);
     if (next === hovered) return;
     hovered = next;
@@ -1149,18 +1152,18 @@ export async function bootPhotorealAtlas() {
       canvas.style.cursor = 'grab';
     }
   });
-  canvas.addEventListener('pointerleave', () => {
+  canvas.addEventListener('pointerleave', (event) => {
+    if (!canvas.hasPointerCapture(event.pointerId)) taps.cancel(event);
     hovered = null;
     refreshHighlights();
     if (tooltip) tooltip.hidden = true;
     canvas.style.cursor = 'grab';
   });
-  canvas.addEventListener('pointercancel', () => { pointerDown = null; });
+  canvas.addEventListener('pointercancel', (event) => taps.cancel(event));
+  canvas.addEventListener('lostpointercapture', (event) => taps.cancel(event));
+  canvas.addEventListener('blur', () => taps.cancel());
   canvas.addEventListener('pointerup', (event) => {
-    if (!pointerDown || pointerDown.id !== event.pointerId) return;
-    const moved = Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y);
-    pointerDown = null;
-    if (moved > 7) return;
+    if (!taps.up(event) || controls.enabled === false) return;
     const group = hitTest(event);
     if (group) focusSystem(group.userData.meta.id);
   });
@@ -1221,7 +1224,7 @@ export async function bootPhotorealAtlas() {
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
     contextLost = true;
-    pointerDown = null;
+    taps.cancel();
     cameraGoal = null;
     targetGoal = null;
     controls.enabled = false;

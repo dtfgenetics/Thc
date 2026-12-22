@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-SEED-002",
+  "title": "Imbibition, Reserve Mobilization, Temperature, Moisture/Oxygen, and Germination Scoring Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide germination-physiology, environment, and scoring records for THC-ENC-026 through THC-ENC-030.",
+  "lessonIds": [
+    "THC-ENC-026",
+    "THC-ENC-027",
+    "THC-ENC-028",
+    "THC-ENC-029",
+    "THC-ENC-030"
+  ],
+  "sections": [
+    {
+      "id": "imbibition",
+      "supportsLesson": "THC-ENC-026",
+      "title": "Imbibition Record",
+      "fields": [
+        "Lot / medium / container",
+        "Water source / volume",
+        "Drainage / standing water",
+        "Seed-zone temp / aeration",
+        "Swelling / coat change / leakage",
+        "Contamination",
+        "Radicle timing",
+        "Hydrated-but-failed units",
+        "Protocol deviations"
+      ],
+      "decisionPrompt": "Did hydration progress to viable germination, or did water/oxygen/temperature conditions interrupt development?"
+    },
+    {
+      "id": "reserves",
+      "supportsLesson": "THC-ENC-027",
+      "title": "Reserve Mobilization and Seedling Transition Record",
+      "fields": [
+        "Lot / storage history",
+        "Temperature / moisture / aeration",
+        "Radicle / hypocotyl / cotyledon / true-leaf milestones",
+        "Root / cotyledon / apex quality",
+        "Treatment / additive / pH / EC if tested",
+        "Untreated control",
+        "Interpretation"
+      ],
+      "decisionPrompt": "Where does development stall between stored-reserve use and active seedling photosynthesis, and which environmental factor is supported?"
+    },
+    {
+      "id": "temperature",
+      "supportsLesson": "THC-ENC-028",
+      "title": "Germination Temperature Trial Record",
+      "fields": [
+        "Sensor / placement / calibration",
+        "Temperature time series",
+        "Lot / sample / replicates",
+        "Medium / moisture / light",
+        "Newly germinated counts",
+        "Final germination",
+        "Mean/median germination time",
+        "Seedling quality / survival",
+        "Population class / transferability"
+      ],
+      "decisionPrompt": "Which temperature range best balances speed, final germination, and normal establishment for this tested material?"
+    },
+    {
+      "id": "moisture-oxygen",
+      "supportsLesson": "THC-ENC-029",
+      "title": "Seed-Zone Moisture and Aeration Record",
+      "fields": [
+        "Media batch / fill / compaction",
+        "Container / drainage",
+        "Irrigation volume / timing",
+        "Seed-depth moisture",
+        "Temperature",
+        "Standing water / films / algae",
+        "Radicle/root condition",
+        "Emergence / collapse",
+        "Affected vs comparison positions",
+        "Differential cause"
+      ],
+      "decisionPrompt": "Is the seed zone adequately moist while retaining gas exchange, or is saturation/drying producing the observed failures?"
+    },
+    {
+      "id": "scoring",
+      "supportsLesson": "THC-ENC-030",
+      "title": "Germination Scoring Record",
+      "fields": [
+        "Radicle endpoint definition",
+        "Observation interval / final time",
+        "Per-replicate event series",
+        "Cumulative counts",
+        "Non-germinated categories",
+        "Post-germination emergence / normal-seedling fate",
+        "Protocol deviations",
+        "Final percentage / timing metric"
+      ],
+      "decisionPrompt": "Are germination, emergence, and establishment being scored with explicit, repeatable endpoints?"
+    }
+  ],
+  "qualityRules": [
+    "Hydration is not proof of viability.",
+    "Preserve raw event times.",
+    "Use seed-zone rather than room temperature when possible.",
+    "Moisture and oxygen must be considered together.",
+    "Do not compare germination protocols with different endpoints as though they are identical."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
