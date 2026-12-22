@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-FOUND-002",
+  "title": "Life Cycle, Achene, Embryo, Root Architecture, and Stem Anatomy Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide developmental, seed/fruit anatomy, early root, and stem-transport records for THC-ENC-006 through THC-ENC-010.",
+  "lessonIds": [
+    "THC-ENC-006",
+    "THC-ENC-007",
+    "THC-ENC-008",
+    "THC-ENC-009",
+    "THC-ENC-010"
+  ],
+  "sections": [
+    {
+      "id": "life-cycle",
+      "supportsLesson": "THC-ENC-006",
+      "title": "Whole-Plant Developmental Milestone Record",
+      "fields": [
+        "Biological start point",
+        "Propagation method",
+        "Cotyledon / true-leaf / rooting / transplant milestones",
+        "Node / height / branch / canopy development",
+        "Photoperiod schedule",
+        "Preflower / flower / anthesis milestones",
+        "Maturity / senescence criterion",
+        "Environmental context",
+        "Stage-assignment rubric / observer"
+      ],
+      "decisionPrompt": "What biological stage is the plant actually in, and can developmental duration be compared without mixing different start points or propagation histories?"
+    },
+    {
+      "id": "achene",
+      "supportsLesson": "THC-ENC-007",
+      "title": "Cannabis Achene Quality Record",
+      "fields": [
+        "Seed lot / source / generation",
+        "Physical defects",
+        "Size / mass method if used",
+        "Storage history",
+        "Random sample method",
+        "Germination endpoint",
+        "Normal / abnormal / hard / dead categories",
+        "Sample size / uncertainty",
+        "Sex / chemotype claims kept separate"
+      ],
+      "decisionPrompt": "What does the physical and germination evidence establish about the lot without overreading color, size, sex, or genetics?"
+    },
+    {
+      "id": "embryo",
+      "supportsLesson": "THC-ENC-008",
+      "title": "Embryo-to-Seedling Development Record",
+      "fields": [
+        "Lot / germination conditions",
+        "Radicle emergence",
+        "Hypocotyl emergence / injury",
+        "Cotyledon opening / condition",
+        "Shoot apex / true leaves",
+        "Root distribution",
+        "Development intervals",
+        "Abnormality / environment context"
+      ],
+      "decisionPrompt": "Are the embryo structures developing coordinately into a normal seedling, and where does any failure first appear?"
+    },
+    {
+      "id": "roots",
+      "supportsLesson": "THC-ENC-009",
+      "title": "Root Architecture Record",
+      "fields": [
+        "Container / soil / hydroponic geometry",
+        "Water / drainage / air context",
+        "Root distribution by sector",
+        "Root tips / color / firmness / lesions",
+        "Root-zone pH / EC / temperature",
+        "Irrigation uniformity",
+        "Pest / pathogen evidence",
+        "Image scale / sampling method"
+      ],
+      "decisionPrompt": "How does root architecture interact with the physical and chemical root-zone environment, and which observations actually indicate function?"
+    },
+    {
+      "id": "stem",
+      "supportsLesson": "THC-ENC-010",
+      "title": "Stem Anatomy and Transport-Injury Record",
+      "fields": [
+        "Stem position / diameter",
+        "Branch angle / junction / support",
+        "Injury length / depth / girdling / split",
+        "Symptom boundary distal to injury",
+        "Recovery / callus / support dependence",
+        "Irrigation / VPD / training context",
+        "Cross-section image provenance"
+      ],
+      "decisionPrompt": "Does a local structural or vascular injury explain the observed canopy response, and is functional recovery actually demonstrated?"
+    }
+  ],
+  "qualityRules": [
+    "Use biological milestones rather than universal week charts.",
+    "Treat the planted unit as a fruit/seed complex accurately.",
+    "Separate germination from normal establishment.",
+    "Root appearance is not a disease diagnosis.",
+    "Visible wound closure does not prove full vascular or mechanical recovery."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
