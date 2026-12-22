@@ -20,6 +20,9 @@ try {
  let r=run();assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/INHERITED/);
  r=run('--all');assert.equal(r.status,1);
  write(file,{...lesson,coreScience:[]});commit();
+ r=run();assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/ADVISORY/);
+ r=run('--all');assert.equal(r.status,1);
+ fs.rmSync(path.join(dir,file));commit();
  r=run();assert.equal(r.status,1);
- console.log('Metadata-only, strict audit and substantive regression assertions passed');
+ console.log('Metadata-only, strict audit and advisory depth and missing-file assertions passed');
 } finally {fs.rmSync(dir,{recursive:true,force:true});}
