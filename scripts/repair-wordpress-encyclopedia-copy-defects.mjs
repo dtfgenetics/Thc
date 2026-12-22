@@ -164,21 +164,12 @@ async function scanWorker(){
 }
 await Promise.all(Array.from({length:scanConcurrency},()=>scanWorker()));
 
-// A failed public fetch must never be interpreted as a clean published lesson.
-// Stop before constructing a publication manifest when visitor parity is unknown.
+// Unreachable routes are deferred, never treated as clean or written blindly.
 const unreachable=scanResults.filter(row=>row.publicView.status!==200);
-if(unreachable.length){
-  await writeFile('/tmp/encyclopedia-copy-repair-scan.json',JSON.stringify({
-    result:'blocked-public-visibility',
-    scannedPublishedLessons:lessonPages.length,
-    unreachable:unreachable.map(row=>({id:row.id,slug:row.page.slug,status:row.publicView.status,error:row.publicView.error||null}))
-  },null,2)+'\n','utf8');
-  throw new Error(`Encyclopedia repair stopped: ${unreachable.length} published lessons could not be verified with HTTP 200.`);
-}
-
 const candidates=[];
-const blocked=[];
+const blocked=unreachable.map(row=>({id:row.id,pageId:row.page.id,slug:row.page.slug,reason:'public-visibility-unverified',publicStatus:row.publicView.status,error:row.publicView.error||null}));
 for(const row of scanResults){
+  if(row.publicView.status!==200) continue;
   const {page,id,storedKinds,publicView,renderedKinds,kinds}=row;
   if(!kinds.length) continue;
   const lesson=byId.get(id);
@@ -237,6 +228,7 @@ const report={
   defectsFound:candidates.length+blocked.length,
   repairableDefects:candidates.length,
   blockedDefects:blocked.length,
+  unreachableRoutes:unreachable.length,
   blocked,
   runtimeOnlyDefects:candidates.filter(x=>x.runtimeOnly).length,
   storedContentDefects:candidates.filter(x=>x.storedKinds.length>0).length,
@@ -248,7 +240,7 @@ const report={
 await writeFile('/tmp/encyclopedia-copy-repair-scan.json',JSON.stringify(report,null,2)+'\n','utf8');
 
 if(!candidates.length){
-  console.log(JSON.stringify({...report,result:blocked.length?'publication-holds-remain':'no-repair-needed'},null,2));
+  console.log(JSON.stringify({...report,result:blocked.length?'deferred-defects-remain':'no-repair-needed'},null,2));
   process.exit(0);
 }
 
@@ -278,4 +270,4 @@ const child=spawnSync(process.execPath,['scripts/publish-wordpress-encyclopedia-
 });
 if(child.status!==0) process.exit(child.status??1);
 
-console.log(JSON.stringify({...report,result:blocked.length?'repaired-eligible-publication-holds-remain':'repaired-via-canonical-publisher'},null,2));
+console.log(JSON.stringify({...report,result:blocked.length?'repaired-eligible-deferred-defects-remain':'repaired-via-canonical-publisher'},null,2));
