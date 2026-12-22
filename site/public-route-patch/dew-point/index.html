@@ -11,16 +11,15 @@ const THC=window.THC,$=id=>document.getElementById(id);
 const dewOut=$('dewOut'),dewRows=$('dewRows'),air=$('air'),rh=$('rh'),surface=$('surface'),surfaceName=$('surfaceName'),tempUnit=$('tempUnit'),airUnitLabel=$('airUnitLabel'),surfaceUnitLabel=$('surfaceUnitLabel');
 const loadEnv=$('loadEnv'),saveDew=$('saveDew'),saveDewGrowLens=$('saveDewGrowLens'),exportDew=$('exportDew'),clearDew=$('clearDew'),backupDew=$('backupDew'),restoreDew=$('restoreDew'),printDew=$('printDew');
 const key='thc-dew-point-history-v1';let history=[];
-const toC=v=>tempUnit.value==='f'?fahrenheitToCelsius(v):v;
+const toC=v=>Number.isFinite(v)&&tempUnit.value==='f'?fahrenheitToCelsius(v):v;
 const fromC=v=>tempUnit.value==='f'?celsiusToFahrenheit(v):v;
 const unit=()=>tempUnit.value==='f'?'°F':'°C';
 function values(){
-  const displayAir=Number(air.value),h=Number(rh.value),displaySurface=Number(surface.value);
-  const t=toC(displayAir),s=toC(displaySurface);
-  const valid=Number.isFinite(t)&&Number.isFinite(h)&&Number.isFinite(s)&&h>=1&&h<=100;
-  if(!valid)return {valid:false};
-  const d=dewPoint(t,h),margin=s-d;
-  return {valid:Number.isFinite(d)&&Number.isFinite(margin),t,h,s,d,margin,surfaceName:surfaceName.value.trim()||'Unspecified surface'};
+  const record=normalizeDewRecord({
+    at:new Date().toISOString(),surfaceName:surfaceName.value.trim(),
+    t:toC(readMeasurement(air.value)),h:readMeasurement(rh.value),s:toC(readMeasurement(surface.value))
+  });
+  return record?{...record,valid:true}:{valid:false};
 }
 function render(){
   const x=values();
@@ -29,15 +28,14 @@ function render(){
   const risk=x.margin<=0?'Condensation physically possible now':x.margin<2?'Close to dew point':'Surface above dew point';
   dewOut.innerHTML='<strong>'+THC.fmt(fromC(x.d),1)+' '+unit()+' dew point</strong><br>Surface margin '+THC.fmt(tempUnit.value==='f'?x.margin*9/5:x.margin,1)+' '+unit()+' · '+risk+'.<br><span class="muted">Canonical stored values remain in °C so records stay compatible with the rest of the tool suite.</span>';
 }
+function readMeasurement(value){
+  if(typeof value==='number')return value;
+  return typeof value==='string'&&value.trim()!==''?Number(value):NaN;
+}
 function normalizeDewRecord(x){
   if(!x||typeof x!=='object'||typeof x.at!=='string'||!Number.isFinite(Date.parse(x.at)))return null;
   // Older backups may contain numeric strings. Reject missing or nonnumeric readings.
-  const readTemperatureOrHumidity=value=>{
-    if(typeof value==='number')return value;
-    if(typeof value==='string'&&value.trim()!=='')return Number(value);
-    return NaN;
-  };
-  const t=readTemperatureOrHumidity(x.t),h=readTemperatureOrHumidity(x.h),s=readTemperatureOrHumidity(x.s);
+  const t=readMeasurement(x.t),h=readMeasurement(x.h),s=readMeasurement(x.s);
   if(!Number.isFinite(t)||t<-273.15||!Number.isFinite(s)||s<-273.15||!Number.isFinite(h)||h<1||h>100)return null;
   let d;try{d=dewPoint(t,h)}catch{return null}
   const margin=s-d;if(!Number.isFinite(d)||!Number.isFinite(margin))return null;
@@ -51,7 +49,7 @@ tempUnit.addEventListener('change',()=>{
   const previous=tempUnit.dataset.previous||'c',next=tempUnit.value;
   if(previous!==next){
     for(const field of [air,surface]){
-      const v=Number(field.value);if(Number.isFinite(v))field.value=(next==='f'?celsiusToFahrenheit(v):fahrenheitToCelsius(v)).toFixed(1);
+      const v=readMeasurement(field.value);if(Number.isFinite(v))field.value=(next==='f'?celsiusToFahrenheit(v):fahrenheitToCelsius(v)).toFixed(1);
     }
   }
   tempUnit.dataset.previous=next;airUnitLabel.textContent='('+unit()+')';surfaceUnitLabel.textContent='('+unit()+')';render();
@@ -60,10 +58,16 @@ tempUnit.dataset.previous='c';
 loadEnv.onclick=()=>{
   const rows=THC.load('thc-environment-history-v1',[]),latest=Array.isArray(rows)?rows.at(-1):null;
   if(!latest){dewOut.insertAdjacentHTML('beforeend','<p class="muted">No saved Environment reading found on this device.</p>');return}
-  air.value=fromC(Number(latest.t)).toFixed(1);rh.value=latest.rh;
-  if(Number.isFinite(Number(latest.l)))surface.value=fromC(Number(latest.l)).toFixed(1);
-  surfaceName.value=latest.zone?latest.zone+' leaf/canopy':'Leaf / canopy';render();
-  dewOut.insertAdjacentHTML('beforeend','<p class="muted">Loaded latest Environment reading'+(latest.zone?' from '+THC.esc(latest.zone):'')+'.</p>');
+  const t=readMeasurement(latest.t),h=readMeasurement(latest.rh),s=readMeasurement(latest.l);
+  if(!Number.isFinite(t)||t<-273.15||!Number.isFinite(h)||h<1||h>100){
+    dewOut.insertAdjacentHTML('beforeend','<p class="muted">Latest Environment record has no valid air temperature and humidity. Current inputs unchanged.</p>');return;
+  }
+  const hasSurface=Number.isFinite(s)&&s>=-273.15;
+  air.value=fromC(t).toFixed(1);rh.value=h;
+  surface.value=hasSurface?fromC(s).toFixed(1):'';
+  surfaceName.value=hasSurface?(latest.zone?latest.zone+' leaf/canopy':'Leaf / canopy'):'';
+  render();
+  dewOut.insertAdjacentHTML('beforeend','<p class="muted">Loaded latest Environment reading'+(latest.zone?' from '+THC.esc(latest.zone):'')+(hasSurface?'.':'. No measured surface temperature was saved; enter one to check condensation.')+'</p>');
 };
 saveDew.onclick=()=>{
   const x=values();if(!x.valid)return;

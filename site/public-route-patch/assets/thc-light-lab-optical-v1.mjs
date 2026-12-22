@@ -99,7 +99,7 @@ export function cameraSettingsKey(s){
 export function createCameraReferenceSession(settingsKey,setup){
  if(typeof settingsKey!=='string'||!settingsKey||!setup||!['diffuser','spectrum','geometry','reference'].every(k=>typeof setup[k]==='string'&&setup[k].trim()&&setup[k].length<=160))return null;
  const identity=JSON.stringify(setup),fit=[],holdout=[];
- let phase='fit',lastEnd=-1,score=null;
+ let phase='fit',lastEnd=-1,score=null,checkedRange=null;
  function signal(frames,key,now){
   if(key!==settingsKey||!Number.isFinite(now))return null;
   const s=summarizeOpticalWindow(frames);
@@ -115,7 +115,17 @@ export function createCameraReferenceSession(settingsKey,setup){
   }
   return null;
  }
- const state=()=>({phase,fitCount:fit.length,holdoutCount:holdout.length,score:score?{...score}:null});
+ // Only successful, independent validation windows can authorize a signal range.
+ function evaluate(frames,key,now){
+  if(phase!=='ready')return {estimate:null,reason:'not-screened'};
+  const x=signal(frames,key,now);
+  if(x===null)return {estimate:null,reason:'invalid-window'};
+  if(x<checkedRange.min||x>checkedRange.max)return {estimate:null,reason:'outside-validation-range'};
+  const value=interpolate(x);
+  if(value===null||!Number.isFinite(value))return {estimate:null,reason:'outside-fit-range'};
+  return {estimate:{value,basis:'ppfd',status:'experimental-camera-reference-estimate',capturedAt:frames.at(-1).timeMs},reason:null};
+ }
+ const state=()=>({phase,fitCount:fit.length,holdoutCount:holdout.length,score:score?{...score}:null,checkedRange});
  return {
   state,
   matches:(key,currentSetup)=>key===settingsKey&&JSON.stringify(currentSetup)===identity,
@@ -140,12 +150,11 @@ export function createCameraReferenceSession(settingsKey,setup){
    const errors=holdout.map(p=>{const v=interpolate(p.signal);return v===null?Infinity:100*Math.abs(v-p.reference)/p.reference}).sort((a,b)=>a-b);
    score={mape:errors.reduce((a,b)=>a+b,0)/errors.length,p95:errors[Math.ceil(.95*errors.length)-1]};
    if(score.mape>10||score.p95>15)return false;
+   const signals=holdout.map(p=>p.signal);
+   checkedRange=Object.freeze({min:Math.min(...signals),max:Math.max(...signals)});
    phase='ready';return true;
   },
-  measure(frames,key,now){
-   if(phase!=='ready')return null;
-   const x=signal(frames,key,now),value=x===null?null:interpolate(x);
-   return value===null?null:{value,basis:'ppfd',status:'experimental-camera-reference-estimate',capturedAt:frames.at(-1).timeMs};
-  }
+  evaluate,
+  measure(frames,key,now){return evaluate(frames,key,now).estimate;}
  };
 }

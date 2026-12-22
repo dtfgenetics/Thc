@@ -1,4 +1,4 @@
-import {buildBrowserLuxProfile,estimateBrowserLuxPpfd} from './thc-light-lab-browser-calibration-v1.mjs';
+import {buildBrowserLuxProfile,estimateBrowserLuxPpfd,eventStamp} from './thc-light-lab-browser-calibration-v1.mjs?v=bfcd577a2e53afed';
 function sessionModule(buildProfile,estimate){
  const KEY='thc-light-lab-lux-calibration-archive-v1',LIMIT=500000;
  const fields=['localDeviceId','sensorId','browserBuild','diffuserId','spectrumId','geometryId','referenceInstrument','referenceCalibrationId'];
@@ -16,9 +16,9 @@ function sessionModule(buildProfile,estimate){
   if(!ctx||typeof clock!=='function'||typeof id!=='function')return null;
   const ids=new Set();
   function unique(){const value=id();if(!label(value)||ids.has(value))return null;ids.add(value);return value}
-  let phase='fit',session=unique(),capture=null,rows=[],last=-1;
+  let phase='fit',session=unique(),capture=null,rows=[],last=-1,lastEvent=null;
   if(!session)return null;
-  const corpus=()=>({schema:'thc-browser-lux-corpus@1',context:copy(ctx),captures:copy(rows)});
+  const corpus=()=>({schema:'thc-browser-lux-corpus@1',context:copy(ctx),eventEvidenceRequired:true,captures:copy(rows)});
   function state(){const p=phase==='ready'?buildProfile(corpus()):null;return {phase,fitCount:rows.filter(r=>r.phase==='fit').length,holdoutCount:rows.filter(r=>r.phase==='holdout').length,collecting:!!capture,sampleCount:capture?.samples.length||0,profile:p?copy(p):null}}
   function start({reference=null,sameSetupConfirmed=false}={}){
    if(capture||sameSetupConfirmed!==true)return failure('capture-or-setup');
@@ -27,11 +27,16 @@ function sessionModule(buildProfile,estimate){
    capture={id:token,session,context:copy(ctx),sameSetupConfirmed:true,phase,reference,samples:[]};
    return {ok:true,token};
   }
-  function append(token,lux){
+  function append(token,lux,evidence){
    if(!capture||token!==capture.id)return failure('stale-capture');
    const timeMs=Math.floor(clock()),prev=capture.samples.at(-1)?.timeMs??last;
    if(!Number.isSafeInteger(timeMs)||timeMs<0||timeMs<=prev||!Number.isFinite(lux)||lux<=0||lux>200000||capture.samples.length>=30||(capture.samples.length&&(timeMs-prev>1500||timeMs-capture.samples[0].timeMs>30000))){capture=null;return failure('invalid-sensor-window')}
-   capture.samples.push({timeMs,lux});return {ok:true,count:capture.samples.length};
+   const current=eventStamp(evidence);
+   if(!current||(lastEvent&&(current.kind!==lastEvent.kind||current.value<=lastEvent.value))){
+    capture=null;return failure('duplicate-or-invalid-sensor-event');
+   }
+   lastEvent=current;
+   capture.samples.push({timeMs,lux,evidence:{kind:evidence.kind,timestamp:evidence.timestamp}});return {ok:true,count:capture.samples.length};
   }
   function cancel(){capture=null;return state()}
   function finish(token){
