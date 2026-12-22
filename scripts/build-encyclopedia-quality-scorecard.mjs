@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {readPracticalResourceRegistry} from './lib/encyclopedia-practical-resource-registry.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
@@ -18,9 +19,7 @@ const sourceQueue=read('data/encyclopedia-source-resolution-queue.json');
 const rationales=read('data/encyclopedia-assessment-rationale-package.json');
 const visuals=read('content/encyclopedia/visual-production-queue-v1.json');
 const evidencePriority=read('data/encyclopedia-evidence-priority.json');
-const practical=fs.existsSync(path.join(root,'content','encyclopedia','downloads','registry.json'))
-  ? read('content/encyclopedia/downloads/registry.json')
-  : {resources:[]};
+const practical=readPracticalResourceRegistry(root);
 
 const lessons=readCanonicalEncyclopediaLessons(root);
 if(lessons.length!==registryState.totalCount) throw new Error(`Quality scorecard requires ${registryState.totalCount} registered canonical lessons; found ${lessons.length}`);

@@ -24,11 +24,13 @@
   "coreScience": [
     "Transpiration begins with evaporation from wet cell-wall surfaces into internal leaf air spaces, which are commonly treated as nearly saturated. Water vapor then diffuses through stomata and the leaf boundary layer into drier surrounding air. The rate depends on vapor-pressure difference and on stomatal and boundary-layer resistances, not on RH alone.",
     "Stomata respond to light, internal carbon dioxide, abscisic acid, leaf water status, temperature, circadian regulation, and other signals. Opening permits CO2 entry for photosynthesis but also increases water loss. Closing conserves water, yet can reduce carbon assimilation and leaf cooling. These responses are dynamic and may differ among leaves within one canopy.",
-    "Evaporation consumes energy and can cool a transpiring leaf below surrounding air. When roots cannot keep pace, stomata tend to close and leaf temperature may rise. Water use therefore emerges from the interaction of radiation, air temperature, humidity, airflow, leaf area, root supply, and plant regulation."
+    "Evaporation consumes energy and can cool a transpiring leaf below surrounding air. When roots cannot keep pace, stomata tend to close and leaf temperature may rise. Water use therefore emerges from the interaction of radiation, air temperature, humidity, airflow, leaf area, root supply, and plant regulation.",
+    "Transpiration is coupled to stomatal conductance, leaf energy balance, atmospheric vapor-pressure gradient, canopy size, and the hydraulic capacity of roots and xylem. Water loss is therefore not controlled by relative humidity alone. Radiation and airflow can increase leaf temperature or boundary-layer exchange, while stomatal closure can reduce flux even when atmospheric demand remains high. Whole-container water loss also includes evaporation from substrate and surfaces, so gravimetric water use should not automatically be labeled transpiration unless non-plant losses are controlled or estimated."
   ],
   "cultivationRelevance": [
     "Do not interpret a high irrigation total as proof of productive transpiration. Leaks, evaporation, drainage, and luxury application must be separated from actual plant water use. A crop can also show low water use because of low light, high humidity, cold roots, damaged roots, or stomatal closure.",
-    "Trend water input, drainage, substrate storage change, and plant mass when possible. The resulting water balance is more useful than a single room VPD value for detecting changes in crop demand."
+    "Trend water input, drainage, substrate storage change, and plant mass when possible. The resulting water balance is more useful than a single room VPD value for detecting changes in crop demand.",
+    "Track water use as a system balance rather than a fixed daily volume. Relate irrigation and container-mass change to canopy area, PPFD, leaf temperature, RH/VPD, airflow, root condition, and developmental stage. A change in water use can be an early signal, but it requires context before it is treated as stress or improved performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "System changes",
       "requirement": "Lighting, HVAC, fan, irrigation, pruning, or spacing changes before the response."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record applied water, drainage, container or substrate mass change, non-plant evaporation controls when feasible, canopy size, PPFD, photoperiod, air and leaf temperature, RH/VPD, airflow, stomatal or gas-exchange data if available, and the exact time interval used for the water-balance calculation."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "VPD predicts exact water use: VPD is one driver; conductance, leaf area, energy load, and root supply also matter."
   ],
   "evidenceLimits": [
-    "Whole-crop transpiration cannot be calculated accurately from VPD alone. Robust estimates require canopy conductance, energy balance, leaf area, and system-specific validation."
+    "Whole-crop transpiration cannot be calculated accurately from VPD alone. Robust estimates require canopy conductance, energy balance, leaf area, and system-specific validation.",
+    "Container water loss is not identical to plant transpiration unless evaporation and leakage are accounted for. Stomatal and whole-canopy responses vary with genotype, stage, light, roots, and measurement scale, so one water-use target is not universal."
   ],
   "crossLinks": "THC-ENC-068-071, THC-ENC-081, THC-ENC-085-091, and irrigation-water-balance records.",
   "sourceNotes": [
@@ -76,5 +83,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-WATER-001",
+      "title": "Water Potential, Transpiration, Dew Point, Saturation Vapor Pressure, and VPD Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-water-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }
