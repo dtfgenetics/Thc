@@ -139,7 +139,24 @@ Good candidates:
 - advanced configuration
 - supporting definitions
 
-Required actions, safety information, results, and primary lesson content must remain easy to discover.
+Required actions, safety information, results, and primary lesson content must remain visible without opening a secondary panel.
+
+### Page-level disclosure contract
+
+Every public route must make its first useful action and concise purpose obvious. Group extensive *supporting* content in clearly named, initially closed panels; avoid burying the primary tool, required instructions, assessment fields, warning/qualification text, progress, or error states. Keep the page's hierarchy intact. Avoid wrapping existing tabs, accordions, forms or interactive controls in another generic panel.
+
+Prefer native `<details><summary>…</summary></details>` in source-authored content so secondary panels work without JavaScript. Name the section using a meaningful label rather than repeating generic "Read more". For the existing shared shell, legacy eligible sections are explicitly route/heading-scoped; an owner may opt a secondary section in with `data-dtf-collapse="true"` and exclude one with `data-dtf-keep-open`. The enhancer only moves the section's own following sibling content; it skips native disclosures, forms, controls and live regions. No generic auto-collapse based only on content length. Without shell JavaScript the legacy content remains visible.
+
+Deep links and in-page shortcuts must open a targeted closed panel, preserve the URL and reach the destination; opening one panel must not unexpectedly close others. Existing native details and previous disclosure versions must not be wrapped again. Maintain accessible expanded state, clear focus, minimum 44px controls, readable wrapped labels, keyboard activation and high-contrast/reduced-motion support.
+
+For each public route record the following before declaring it verified:
+- canonical source, deployed revision, route class, primary task and secondary panels;
+- unchanged content/links and an explicit test of every required action, including collapsed/open/empty/error states where applicable;
+- initial, expanded, and deep-linked states at narrow mobile (320–420px), larger mobile, tablet and desktop;
+- keyboard/focus, screen-reader semantics, contrast, overflow and asset/runtime checks;
+- exact-head deterministic results and live visitor-facing evidence after protected publication.
+
+A shared component passing its test suite is not evidence that every page is covered. Inventory each route, track explicitly uncovered routes as pending, and use the appropriate canonical owner to remediate them.
 
 ## Accessibility defaults
 

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-GEN-001",
+  "title": "DNA, Meiosis, Mendelian, Quantitative-Trait, and Heritability Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable genetic, segregation, quantitative-trait, and variance-model records for THC-ENC-141 through THC-ENC-145.",
+  "lessonIds": [
+    "THC-ENC-141",
+    "THC-ENC-142",
+    "THC-ENC-143",
+    "THC-ENC-144",
+    "THC-ENC-145"
+  ],
+  "sections": [
+    {
+      "id": "dna",
+      "supportsLesson": "THC-ENC-141",
+      "title": "DNA / Gene / Allele Evidence Record",
+      "fields": [
+        "Plant / lot / clone ID",
+        "Tissue / collector / custody",
+        "Laboratory / platform",
+        "Marker coordinates / reference assembly",
+        "Software / QC thresholds",
+        "Alleles / depth / signal quality",
+        "Missing / ambiguous calls",
+        "Trait definition / stage / environment",
+        "Decision question / acceptance rule",
+        "Reviewer / uncertainty"
+      ],
+      "decisionPrompt": "What molecular observation is actually supported, and how far can it be translated into a phenotype claim?"
+    },
+    {
+      "id": "meiosis",
+      "supportsLesson": "THC-ENC-142",
+      "title": "Cross Segregation and Recombination Record",
+      "fields": [
+        "Seed parent / pollen parent",
+        "Cross direction / date",
+        "Generation",
+        "Seeds produced / plants scored",
+        "Deaths / exclusions",
+        "Marker loci",
+        "Parental calls",
+        "Progeny calls",
+        "Recombination estimate",
+        "Unexpected classes",
+        "Contamination check"
+      ],
+      "decisionPrompt": "Does the progeny pattern support expected segregation and linkage, or are contamination, selection, or small sample size plausible?"
+    },
+    {
+      "id": "mendelian",
+      "supportsLesson": "THC-ENC-143",
+      "title": "Mendelian Model Test Record",
+      "fields": [
+        "Locus model / allele symbols",
+        "Dominance / linkage assumption",
+        "Verified parent genotypes / phenotypes",
+        "Trait scoring rule",
+        "Stage / observer / blinding",
+        "Counts by class",
+        "Expected counts",
+        "Statistical method",
+        "Confidence interval",
+        "Missing / mortality / selection",
+        "Alternative models"
+      ],
+      "decisionPrompt": "Is the simple inheritance model adequate, or do the observed data justify a more complex explanation?"
+    },
+    {
+      "id": "quantitative",
+      "supportsLesson": "THC-ENC-144",
+      "title": "Quantitative-Trait Record",
+      "fields": [
+        "Trait definition / unit",
+        "Sample organ / stage",
+        "Instrument / observer",
+        "Population / pedigree / family",
+        "Sample size / missingness",
+        "Environment / block",
+        "Marker set",
+        "Statistical model",
+        "Covariates",
+        "Effect estimates / uncertainty",
+        "Selection index / retained families",
+        "Validation generation"
+      ],
+      "decisionPrompt": "Which portion of the trait variation is reproducibly associated with genetic effects, environment, or their interaction?"
+    },
+    {
+      "id": "heritability",
+      "supportsLesson": "THC-ENC-145",
+      "title": "Heritability and Variance-Component Record",
+      "fields": [
+        "Population / relatedness",
+        "Sites / rooms / blocks",
+        "Replicates / randomization",
+        "Trait protocol / repeatability",
+        "Genetic / environmental / G×E / residual variance",
+        "Assumptions",
+        "Uncertainty",
+        "Selection differential",
+        "Offspring response",
+        "New-environment validation"
+      ],
+      "decisionPrompt": "What population and environment does the heritability estimate actually describe, and does it predict realized selection response?"
+    }
+  ],
+  "qualityRules": [
+    "Do not equate a variant with a trait.",
+    "Preserve missing and ambiguous genotype calls.",
+    "Define experimental units and denominators.",
+    "Use segregation models as hypotheses, not proof.",
+    "Report variance and uncertainty with population and environment context."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

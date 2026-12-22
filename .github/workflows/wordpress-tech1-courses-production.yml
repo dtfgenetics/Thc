@@ -53,6 +53,7 @@ jobs:
           node-version: 24
       - name: Validate public-course publishers
         run: |
+          node --test scripts/lib/academy-lesson-access.test.mjs
           node --check scripts/publish-wordpress-tech1-courses-2-7-v2.mjs
           node --check scripts/publish-wordpress-certification-catalog-v6.mjs
           node --check scripts/verify-wordpress-tech1-courses-2-7-v2.mjs

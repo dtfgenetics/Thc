@@ -24,11 +24,13 @@
   "coreScience": [
     "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
     "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
-    "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+    "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism.",
+    "Reliable work on nutrient interactions, antagonism, and synergy claims depends on preserving the causal chain from input preparation through root-zone conditions to the measured plant response. Several variables often move together: changing one fertilizer can alter multiple ions, EC, pH, counter-ions, and irrigation behavior; changing a sampling method can alter the reported concentration without changing the crop. Controlled interpretation therefore defines the question in advance, verifies calculations and equipment, keeps treatment and reference conditions comparable, and records contradictory or negative evidence. Root cause should be assigned only after the relevant chemical, hydraulic, environmental, and biological alternatives have been checked."
   ],
   "cultivationRelevance": [
     "When a tissue value falls after another nutrient increases, examine dilution by growth, analytical variability, root-zone change, and absolute supply before declaring antagonism.",
-    "Corrective action should reduce the verified excess or limiting cause when possible rather than stacking more products onto an already high-EC root zone."
+    "Corrective action should reduce the verified excess or limiting cause when possible rather than stacking more products onto an already high-EC root zone.",
+    "Use nutrient interactions, antagonism, and synergy claims as a controlled decision workflow. Record the baseline, change one major variable when safe, specify the expected measurable response and stop criteria, and repeat the same measurements after the intervention. Preserve failed corrections and unexpected results; they are evidence that prevents the same diagnosis from being repeated without support and strengthens future SOPs."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Trial",
       "requirement": "Baseline, single controlled change, replication, duration, response variables, and acceptance criterion."
+    },
+    {
+      "field": "Controlled decision protocol",
+      "requirement": "For nutrient interactions, antagonism, and synergy claims, record the decision question, recipe or process version, source water and product lots, calculations and units, operator and equipment verification, root-zone pH/EC/moisture context, tissue or media sample identity and method, environmental and health observations, ranked competing explanations, exact intervention, acceptance and stop criteria, follow-up date, measured result, recurrence, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Adding the blocked nutrient is always the fix: Reducing the antagonist or correcting pH, salinity, roots, or water flow may be more effective."
   ],
   "evidenceLimits": [
-    "Interaction strength varies with species, genotype, substrate, ion activity, stage, and environment. Many cannabis ratio claims remain anecdotal and lack controlled dose-response evidence."
+    "Interaction strength varies with species, genotype, substrate, ion activity, stage, and environment. Many cannabis ratio claims remain anecdotal and lack controlled dose-response evidence.",
+    "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
   ],
   "crossLinks": "THC-ENC-122-135, THC-ENC-138-140, and THC-GROW-070 and THC-GROW-080.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-NUTRI-004",
+      "title": "Nutrient Interactions, Mixing, Testing, Diagnosis, and CAPA Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-nutrition-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

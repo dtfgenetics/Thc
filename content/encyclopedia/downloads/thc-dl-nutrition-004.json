@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-NUTRI-004",
+  "title": "Nutrient Interactions, Mixing, Testing, Diagnosis, and CAPA Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide interaction, fertigation, sampling, differential-diagnosis, and corrective-action records for THC-ENC-136 through THC-ENC-140.",
+  "lessonIds": [
+    "THC-ENC-136",
+    "THC-ENC-137",
+    "THC-ENC-138",
+    "THC-ENC-139",
+    "THC-ENC-140"
+  ],
+  "sections": [
+    {
+      "id": "interactions",
+      "supportsLesson": "THC-ENC-136",
+      "title": "Nutrient Interaction Record",
+      "fields": [
+        "Absolute elemental supply",
+        "Water contribution",
+        "Substrate pool",
+        "pH / EC / alkalinity",
+        "Ionic forms / chelates",
+        "Precipitation / exchange capacity",
+        "Genotype / stage",
+        "Root / water status",
+        "Interaction hypothesis",
+        "Single controlled change",
+        "Response / acceptance criterion"
+      ],
+      "decisionPrompt": "Is a claimed antagonism or synergy supported, or do absolute supply, pH, roots, or sampling explain the pattern better?"
+    },
+    {
+      "id": "mixing",
+      "supportsLesson": "THC-ENC-137",
+      "title": "Fertigation Mixing and Precipitation Record",
+      "fields": [
+        "Water chemistry",
+        "Product / lot / analysis",
+        "Solubility / compatibility / SDS",
+        "Stock tank",
+        "Water volume",
+        "Product mass",
+        "Mixing sequence",
+        "A/B assignment",
+        "Injector calibration",
+        "Stock appearance",
+        "Filter / emitter pH / EC",
+        "Lab ion check if needed"
+      ],
+      "decisionPrompt": "Did the intended nutrients remain soluble and reach the emitter at the expected concentration?"
+    },
+    {
+      "id": "testing",
+      "supportsLesson": "THC-ENC-138",
+      "title": "Root-Zone and Tissue Testing Record",
+      "fields": [
+        "Sampling population / replicate",
+        "Root-zone method",
+        "Pre-irrigation / wait / collection volume",
+        "Tissue organ / node / age",
+        "Washing / handling",
+        "Sample ID / custody",
+        "Laboratory / digestion / units",
+        "Method-specific reference",
+        "Healthy control",
+        "Action / re-sample date"
+      ],
+      "decisionPrompt": "Are the sampling method and reference population appropriate for the conclusion being drawn?"
+    },
+    {
+      "id": "diagnosis",
+      "supportsLesson": "THC-ENC-139",
+      "title": "Deficiency / Toxicity Differential Record",
+      "fields": [
+        "Case IDs / cultivar / stage",
+        "Symptom pattern / severity",
+        "Meter calibration",
+        "Recipe / injector verification",
+        "Input / root-zone pH / EC",
+        "Irrigation uniformity",
+        "Roots / moisture / oxygen / temperature",
+        "Light / VPD",
+        "Pest / pathogen / spray evidence",
+        "Water / media / tissue analysis",
+        "Ranked causes",
+        "CAPA"
+      ],
+      "decisionPrompt": "Which root cause is best supported after system, root, environmental, biological, and analytical evidence are reconciled?"
+    },
+    {
+      "id": "capa",
+      "supportsLesson": "THC-ENC-140",
+      "title": "Nutrient Trend and CAPA Record",
+      "fields": [
+        "Water source / recipe version / product lots",
+        "Elemental calculation",
+        "Operator / batch volume",
+        "Injector / emitter verification",
+        "Irrigation / drain",
+        "Root-zone trend",
+        "Crop response",
+        "Tissue data",
+        "Yield / quality",
+        "Deviation trigger",
+        "Containment",
+        "Root cause",
+        "Correction",
+        "Owner / due date",
+        "Effectiveness / recurrence check"
+      ],
+      "decisionPrompt": "Did the corrective action solve the root cause sustainably rather than only return one measurement to range?"
+    }
+  ],
+  "qualityRules": [
+    "Test interaction claims with controlled changes.",
+    "Follow product-specific compatibility and safety information.",
+    "Preserve method identity in all root-zone and tissue data.",
+    "Use differential diagnosis rather than symptom charts alone.",
+    "Close CAPA only after effectiveness and recurrence review."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

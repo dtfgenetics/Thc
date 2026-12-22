@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANOPY-002",
+  "title": "FIM, Mainlining, Trellis, Lower-Shoot Pruning, and Defoliation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide repeatable intervention and canopy-outcome records for THC-ENC-186 through THC-ENC-190.",
+  "lessonIds": [
+    "THC-ENC-186",
+    "THC-ENC-187",
+    "THC-ENC-188",
+    "THC-ENC-189",
+    "THC-ENC-190"
+  ],
+  "sections": [
+    {
+      "id": "fim",
+      "supportsLesson": "THC-ENC-186",
+      "title": "Partial Meristem-Injury Record",
+      "fields": [
+        "Plant / shoot ID",
+        "Date / stage",
+        "Node",
+        "Approximate terminal tissue affected",
+        "Before/after images",
+        "Immediate meristem / primordia injury",
+        "Wilting / discoloration",
+        "Growing points retained",
+        "Axillary activation",
+        "Leader symmetry",
+        "Distorted leaves",
+        "Height / branch count / canopy spread",
+        "Defined yield / quality endpoint"
+      ],
+      "decisionPrompt": "How reproducible was the partial-apex treatment, and which observed outcome is directly supported?"
+    },
+    {
+      "id": "mainlining",
+      "supportsLesson": "THC-ENC-187",
+      "title": "Repeated Structural-Training Record",
+      "fields": [
+        "Plant ID",
+        "Each intervention date / node / tissue removed",
+        "Branches retained / repositioned",
+        "Support system",
+        "Recovery between stages",
+        "Days to resumed growth",
+        "Wound status",
+        "Leader count",
+        "Branch order / angle",
+        "Canopy width",
+        "Leader-height variation",
+        "Light / density / root-zone context",
+        "Labor / crop duration / breakage",
+        "Per-plant / area yield"
+      ],
+      "decisionPrompt": "Does the repeated sequence improve a defined endpoint enough to justify its added time, labor, and wound burden?"
+    },
+    {
+      "id": "trellis",
+      "supportsLesson": "THC-ENC-188",
+      "title": "Screen / Trellis System Record",
+      "fields": [
+        "Support type / height / dimensions",
+        "Grid spacing",
+        "Attachment / layer count",
+        "Retained leaders",
+        "Shoot positions",
+        "Canopy width / height variation",
+        "Overlap / empty areas",
+        "PPFD map",
+        "Mechanical loading / abrasion / constriction",
+        "Access to lower canopy",
+        "Airflow / sanitation / pest-disease observations",
+        "Harvest-access constraints"
+      ],
+      "decisionPrompt": "How does the support system change canopy distribution, access, light, and mechanical risk under the actual setup?"
+    },
+    {
+      "id": "lower-pruning",
+      "supportsLesson": "THC-ENC-189",
+      "title": "Lower-Shoot Pruning and Sink-Competition Record",
+      "fields": [
+        "Plant ID",
+        "Date / stage",
+        "Branch order / vertical position removed",
+        "Shoot count removed",
+        "Removed biomass",
+        "Leaf area removed",
+        "Pre/post lower-canopy light",
+        "Retained reproductive shoots",
+        "Branch hierarchy",
+        "Canopy airflow / density",
+        "Yield by position",
+        "Total yield",
+        "Quality / labor / discarded fraction"
+      ],
+      "decisionPrompt": "Did pruning alter distribution or usable output, or only redistribute biomass among retained sinks?"
+    },
+    {
+      "id": "defoliation",
+      "supportsLesson": "THC-ENC-190",
+      "title": "Defoliation Record",
+      "fields": [
+        "Plant / cultivar",
+        "Date / stage",
+        "Leaves removed count / proportion",
+        "Canopy zones affected",
+        "Reason for removal",
+        "Pre-treatment canopy density / light / airflow",
+        "Post-treatment light from same locations",
+        "Recovery / water-use response",
+        "Visible stress",
+        "Final yield / quality / uniformity",
+        "Comparison treatment"
+      ],
+      "decisionPrompt": "Does leaf removal improve a measured canopy or crop endpoint enough to offset lost photosynthetic area and recovery cost?"
+    }
+  ],
+  "qualityRules": [
+    "Operationalize every intervention.",
+    "Keep labor and crop duration as outcomes, not hidden costs.",
+    "Compare pre/post measurements at the same locations.",
+    "Do not infer resource redistribution without endpoint data.",
+    "Use matched reference plants where possible."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

@@ -1,0 +1,50 @@
+name: Encyclopedia visitor transport CI
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/encyclopedia-visual-transport-ci.yml'
+      - 'scripts/wordpress-ipv4-fetch-bootstrap.mjs'
+      - 'scripts/test-encyclopedia-visual-release-scope.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test final response URL and Encyclopedia release safeguards
+        run: |
+          node --test scripts/test-encyclopedia-visual-release-scope.mjs scripts/test-encyclopedia-visual-page-write.mjs
+          node scripts/test-encyclopedia-live-verifier-config.mjs
+      - name: Compare read-only visitor transports
+        shell: bash
+        run: |
+          set -euo pipefail
+          for transport in native ipv4; do
+            args=(--input-type=module)
+            if [[ "$transport" == ipv4 ]]; then args=(--import ./scripts/wordpress-ipv4-fetch-bootstrap.mjs "${args[@]}"); fi
+            TRANSPORT="$transport" node "${args[@]}" - <<'NODE' | tee -a "$GITHUB_STEP_SUMMARY"
+          const label=process.env.TRANSPORT;
+          const expected=new URL('https://dtfseeds.com/learn/encyclopedia/thc-enc-041/');
+          const probe=new URL(expected);
+          probe.searchParams.set('dtf_transport_probe',String(process.env.GITHUB_RUN_ID));
+          const start=Date.now();
+          try {
+            const res=await fetch(probe,{signal:AbortSignal.timeout(15_000),headers:{'Cache-Control':'no-cache'}});
+            const final=new URL(res.url);
+            const body=await res.text();
+            const canonical=final.origin===expected.origin&&final.pathname===expected.pathname&&body.includes('data-thc-encyclopedia-id="THC-ENC-041"');
+            console.log(`${label}: HTTP ${res.status}; canonical lesson: ${canonical}; ${Date.now()-start}ms`);
+          } catch (error) {
+            console.log(`${label}: ${error.name||'Error'} after ${Date.now()-start}ms`);
+          }
+          NODE
+          done

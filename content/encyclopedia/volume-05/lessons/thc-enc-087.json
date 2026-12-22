@@ -24,11 +24,13 @@
   "coreScience": [
     "Infrared instruments measure radiation from a field of view, not an invisible point. If the spot includes background, pot, lamp, wall, or multiple leaves, the result is a mixed surface temperature. The leaf must fill the field of view, and the instrument's distance-to-spot specification must be respected.",
     "Healthy plant leaves generally have high infrared emissivity, but instrument setting, surface wetness, angle, reflections, sensor-body temperature, and protective windows can affect readings. Contact thermocouples provide an alternative check but can shade, compress, or alter the leaf boundary layer. Method comparison is valuable during setup.",
-    "Biological sampling matters as much as instrument precision. Leaf temperature changes with height, orientation, radiation, transpiration, age, water status, and airflow. A repeatable protocol should specify leaf class, canopy zone, time relative to lights and irrigation, and whether a single-leaf or canopy-average method is intended."
+    "Biological sampling matters as much as instrument precision. Leaf temperature changes with height, orientation, radiation, transpiration, age, water status, and airflow. A repeatable protocol should specify leaf class, canopy zone, time relative to lights and irrigation, and whether a single-leaf or canopy-average method is intended.",
+    "Leaf temperature emerges from an energy balance among absorbed radiation, emitted long-wave energy, convection, and latent heat loss through transpiration. It can therefore sit above or below air temperature depending on light load, airflow, stomatal behavior, leaf orientation, and water supply. Infrared thermometers and thermal cameras estimate surface temperature from emitted radiation and require appropriate emissivity and target geometry. A measurement that includes background, stems, or multiple leaves can misrepresent the tissue of interest even when the instrument itself is accurate."
   ],
   "cultivationRelevance": [
     "Build a canopy-temperature map using a defined grid and repeated representative leaves. Compare leaf-to-air temperature over time rather than reacting to one isolated reading. Abrupt warm zones can indicate high radiation, weak water supply, poor mixing, or measurement error.",
-    "Verify instruments against a reference surface or a controlled comparison recommended by the manufacturer. Record emissivity and lens condition; a dirty optical window can create a consistent but unnoticed bias."
+    "Verify instruments against a reference surface or a controlled comparison recommended by the manufacturer. Record emissivity and lens condition; a dirty optical window can create a consistent but unnoticed bias.",
+    "Use leaf temperature as a diagnostic bridge between lighting, airflow, irrigation, and plant response. Compare similar leaves at fixed canopy positions and times, and investigate persistent hot or cool zones against PPFD, air movement, root moisture, and stomatal or water-use indicators before changing environmental set points."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Quality check",
       "requirement": "Replicate readings, reference comparison, outlier rule, and operator."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record instrument model and serial, emissivity, calibration or reference verification, distance-to-spot ratio or thermal-camera geometry, distance and viewing angle, target leaf identity and orientation, synchronized air temperature/RH, PPFD, fan state, irrigation timing, replicate readings, and the rule used to exclude background-contaminated or outlier measurements."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "More decimal places mean more accuracy: Resolution does not eliminate emissivity, targeting, calibration, or sampling error."
   ],
   "evidenceLimits": [
-    "Instrument specifications and verification procedures are model-specific. Follow the current manual and do not transfer one device's emissivity or distance assumptions to another."
+    "Instrument specifications and verification procedures are model-specific. Follow the current manual and do not transfer one device's emissivity or distance assumptions to another.",
+    "Infrared surface temperature is not a direct measure of internal leaf temperature or plant stress severity. Reflections, target size, wet surfaces, emissivity assumptions, and spatial selection can bias readings, so comparisons require consistent geometry and context."
   ],
   "crossLinks": "THC-ENC-086, THC-ENC-088-089, THC-ENC-094-097, and sensor qualification.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-WATER-002",
+      "title": "Leaf VPD, Leaf Temperature, Boundary Layer, Microclimate, and Root-Zone Moisture Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-water-002.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

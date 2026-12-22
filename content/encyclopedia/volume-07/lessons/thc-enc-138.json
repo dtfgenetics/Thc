@@ -24,11 +24,13 @@
   "coreScience": [
     "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
     "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
-    "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+    "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence.",
+    "Reliable work on root-zone and tissue sampling depends on preserving the causal chain from input preparation through root-zone conditions to the measured plant response. Several variables often move together: changing one fertilizer can alter multiple ions, EC, pH, counter-ions, and irrigation behavior; changing a sampling method can alter the reported concentration without changing the crop. Controlled interpretation therefore defines the question in advance, verifies calculations and equipment, keeps treatment and reference conditions comparable, and records contradictory or negative evidence. Root cause should be assigned only after the relevant chemical, hydraulic, environmental, and biological alternatives have been checked."
   ],
   "cultivationRelevance": [
     "Choose one routine root-zone method appropriate to the substrate and container, train operators, and build method-specific control limits from healthy crops.",
-    "Use laboratory tissue and solution testing when routine indicators disagree, when a micronutrient or contaminant is involved, or when a corrective action could create substantial risk."
+    "Use laboratory tissue and solution testing when routine indicators disagree, when a micronutrient or contaminant is involved, or when a corrective action could create substantial risk.",
+    "Use root-zone and tissue sampling as a controlled decision workflow. Record the baseline, change one major variable when safe, specify the expected measurable response and stop criteria, and repeat the same measurements after the intervention. Preserve failed corrections and unexpected results; they are evidence that prevents the same diagnosis from being repeated without support and strengthens future SOPs."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Interpretation",
       "requirement": "Method-specific reference, healthy control, paired pH/EC/ions, uncertainty, action, and re-sample date."
+    },
+    {
+      "field": "Controlled decision protocol",
+      "requirement": "For root-zone and tissue sampling, record the decision question, recipe or process version, source water and product lots, calculations and units, operator and equipment verification, root-zone pH/EC/moisture context, tissue or media sample identity and method, environmental and health observations, ranked competing explanations, exact intervention, acceptance and stop criteria, follow-up date, measured result, recurrence, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A tissue report alone names the cause: Supply, growth dilution, roots, pH, environment, sampling, and interactions still require review."
   ],
   "evidenceLimits": [
-    "Validated cannabis tissue sufficiency ranges are limited and laboratory methods vary. Internal healthy-crop baselines and consistent procedures are often more defensible than generic charts."
+    "Validated cannabis tissue sufficiency ranges are limited and laboratory methods vary. Internal healthy-crop baselines and consistent procedures are often more defensible than generic charts.",
+    "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
   ],
   "crossLinks": "THC-ENC-052, THC-ENC-087-090, THC-ENC-131-140, THC-ENC-327-328, and THC-GROW-080.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-NUTRI-004",
+      "title": "Nutrient Interactions, Mixing, Testing, Diagnosis, and CAPA Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-nutrition-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }
