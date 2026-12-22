@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-LIGHT-004",
+  "title": "Spectrum Morphology, Flower Induction, Light Leaks, Intercanopy Lighting, and Lighting Economics Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide spectrum, flowering, night-integrity, supplemental-lighting, and system-efficiency records for THC-ENC-116 through THC-ENC-120.",
+  "lessonIds": [
+    "THC-ENC-116",
+    "THC-ENC-117",
+    "THC-ENC-118",
+    "THC-ENC-119",
+    "THC-ENC-120"
+  ],
+  "sections": [
+    {
+      "id": "morphology",
+      "supportsLesson": "THC-ENC-116",
+      "title": "Spectrum and Morphology Record",
+      "fields": [
+        "Full SPD / band PFDs",
+        "PPFD / DLI / timing",
+        "Energy",
+        "Cultivar / stage / density",
+        "Prior light / acclimation",
+        "Temp / VPD / CO2",
+        "Irrigation / media / EC",
+        "Height / internodes / branches / leaves",
+        "Dry-matter allocation / yield / defects"
+      ],
+      "decisionPrompt": "Which morphological changes are attributable to spectrum after photon dose and environment are held comparable?"
+    },
+    {
+      "id": "induction",
+      "supportsLesson": "THC-ENC-117",
+      "title": "Photoperiodic Flower-Induction Record",
+      "fields": [
+        "Cultivar / source",
+        "Measured day / night",
+        "Spectrum / twilight / leaks",
+        "DLI",
+        "Switch date",
+        "Preflower / floral-initiation milestone",
+        "Stretch interval",
+        "Plant age / node / size",
+        "Environment / root-zone deviations"
+      ],
+      "decisionPrompt": "What is the genotype-specific interval between light-cycle treatment and defined reproductive milestones?"
+    },
+    {
+      "id": "leaks",
+      "supportsLesson": "THC-ENC-118",
+      "title": "Night-Interruption Audit Record",
+      "fields": [
+        "Audit date / dark-cycle time",
+        "Instrument / detection limit",
+        "Grid",
+        "Equipment states",
+        "Leak source / location",
+        "Spectrum / intensity",
+        "Duration / recurrence",
+        "Crop stage / cultivar",
+        "Flowering / sex-expression observation",
+        "Correction",
+        "Post-repair verification"
+      ],
+      "decisionPrompt": "What night interruption is actually measurable, and is any crop response linked by timing and location rather than assumption?"
+    },
+    {
+      "id": "intercanopy",
+      "supportsLesson": "THC-ENC-119",
+      "title": "Intercanopy / Intracanopy Lighting Record",
+      "fields": [
+        "Fixture layout / spectrum / dimming",
+        "Top / middle / lower maps",
+        "DLI addition vs replacement",
+        "Canopy architecture",
+        "Safety / ingress / cable-irrigation relationship",
+        "Cleaning / spray restriction",
+        "Yield / quality by vertical zone",
+        "Water use / labor / defects",
+        "kWh / economics"
+      ],
+      "decisionPrompt": "Does redistributed light improve productive lower-canopy outcomes enough to justify energy, heat, sanitation, and access costs?"
+    },
+    {
+      "id": "economics",
+      "supportsLesson": "THC-ENC-120",
+      "title": "Lighting Energy / Heat / Crop-Response Record",
+      "fields": [
+        "Room / fixture kW",
+        "Voltage / PF if relevant",
+        "Hours / dimming",
+        "kWh",
+        "PPF / installed PPFD / DLI",
+        "Uniformity / interception proxy",
+        "Thermal load / HVAC response",
+        "Cultivar / area / cycle",
+        "Saleable yield / grade / chemistry / rejects",
+        "Declared efficiency equations",
+        "Capital / maintenance / energy rate"
+      ],
+      "decisionPrompt": "Where in the chain from electricity to photons to saleable output does the system gain or lose performance?"
+    }
+  ],
+  "qualityRules": [
+    "Match spectral comparisons on declared photon and energy bases.",
+    "Separate flower induction from visible flower development.",
+    "Audit dark periods instrumentally when risk matters.",
+    "Account for sanitation and safety in intercanopy systems.",
+    "Use full-system denominators rather than grams-per-watt alone."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
