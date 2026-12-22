@@ -24,11 +24,13 @@
   "coreScience": [
     "Plant height, flowering date, biomass, branch architecture, disease response, and most chemical concentrations vary quantitatively. Many loci contribute small or moderate effects; the environment, development, and measurement process add more variation. A smooth distribution does not mean genes are unimportant, and a significant QTL does not mean one gene controls the trait.",
     "QTL location and effect size depend on the parents, recombination represented in the mapping population, sample size, environment, statistical model, and marker density. Linked causal variants can appear as one broad region. Pleiotropy and tight linkage can also make several traits map together without proving one mechanism.",
-    "Selection on a quantitative trait changes allele frequencies across many loci. Correlated responses can be helpful or costly: selecting later flowering, greater biomass, or a particular cannabinoid profile may shift other traits because of shared biology, linkage, or population structure."
+    "Selection on a quantitative trait changes allele frequencies across many loci. Correlated responses can be helpful or costly: selecting later flowering, greater biomass, or a particular cannabinoid profile may shift other traits because of shared biology, linkage, or population structure.",
+    "Quantitative traits are produced by the combined effects of multiple genetic factors, environment, developmental stage, and measurement error. A marker associated with a trait may track a causal variant, a linked region, or population structure, so association is not automatically mechanism. Trait means also hide distributional information: two families can share the same average while differing in variance, stability, or frequency of desirable individuals. Selection therefore benefits from repeated measurements, defined trait units, family structure, and validation in an independent generation or environment rather than choosing from one unreplicated ranking."
   ],
   "cultivationRelevance": [
     "Define each breeding target numerically before selection. 'Strong,' 'frosty,' or 'fast' must become measurable endpoints with sampling rules, dates, and environmental context.",
-    "Replicated family means, check cultivars, randomized positions, and multi-trait records are more reliable than selecting only the largest individual from an uneven room."
+    "Replicated family means, check cultivars, randomized positions, and multi-trait records are more reliable than selecting only the largest individual from an uneven room.",
+    "Use quantitative records when selecting traits such as architecture, flowering time, yield components, chemistry, or disease response. Standardize the scoring method before selection, preserve rejected as well as selected individuals in the dataset, and compare candidates within the same developmental and environmental context so management differences are not mistaken for heritable superiority."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Selection",
       "requirement": "Index or threshold, correlated traits, retained families, rejected families, and validation generation."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record the trait definition and units, plant or family identity, developmental stage, measurement instrument or scoring rubric, biological replicate count, block or environmental position, missing values, marker or pedigree data, statistical model, effect estimate with uncertainty, and whether the result was reproduced in another family, cycle, or environment."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Polygenic means unpredictable: Prediction is possible, but accuracy depends on training population, heritability, and validation."
   ],
   "evidenceLimits": [
-    "Published cannabis QTL studies represent limited crosses and germplasm. Effect sizes often shrink when tested in new populations or environments, and association is not proof of causation."
+    "Published cannabis QTL studies represent limited crosses and germplasm. Effect sizes often shrink when tested in new populations or environments, and association is not proof of causation.",
+    "Marker effects, trait means, and estimated breeding values depend on the population, environments, model, and measurement protocol used. Associations can shrink or disappear in new genetic backgrounds, and correlation does not by itself identify a causal gene."
   ],
   "crossLinks": "THC-ENC-141-147, THC-ENC-183-200, THC-ENC-341-360, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-001",
+      "title": "DNA, Meiosis, Mendelian, Quantitative-Trait, and Heritability Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

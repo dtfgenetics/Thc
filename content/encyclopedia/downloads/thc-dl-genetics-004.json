@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-GEN-004",
+  "title": "Polyploidy, Epigenetics, Identity Testing, Clonal Fidelity, and Genetic-Claims Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide ploidy, epigenetic, marker-validation, off-type investigation, and claims-governance records for THC-ENC-156 through THC-ENC-160.",
+  "lessonIds": [
+    "THC-ENC-156",
+    "THC-ENC-157",
+    "THC-ENC-158",
+    "THC-ENC-159",
+    "THC-ENC-160"
+  ],
+  "sections": [
+    {
+      "id": "polyploidy",
+      "supportsLesson": "THC-ENC-156",
+      "title": "Polyploidy Verification Record",
+      "fields": [
+        "Starting genotype / tissue",
+        "Induction agent / concentration / exposure",
+        "Controls / survival",
+        "Flow-cytometry or ploidy instrument",
+        "Diploid standard",
+        "Peak ratio / CV",
+        "Multiple tissues / dates",
+        "Mixoploidy",
+        "Chromosome confirmation",
+        "Matched diploid phenotype / fertility / yield / chemistry",
+        "Effect size / uncertainty"
+      ],
+      "decisionPrompt": "Is ploidy verified and stable, and are phenotype claims supported by matched controls rather than morphology alone?"
+    },
+    {
+      "id": "epigenetics",
+      "supportsLesson": "THC-ENC-157",
+      "title": "Epigenetic / Developmental-Memory Record",
+      "fields": [
+        "Mother ID / age / environment",
+        "Stress / nutrition / pathogen history",
+        "Node / passage",
+        "Trait definition",
+        "Persistence under common conditions",
+        "Methylation / chromatin method",
+        "Genomic coverage / controls",
+        "Sequence identity control",
+        "Vegetative passages / sexual generations",
+        "Reset conditions"
+      ],
+      "decisionPrompt": "Does the persistent phenotype have molecular evidence consistent with epigenetic regulation after genetic, health, and environmental alternatives are addressed?"
+    },
+    {
+      "id": "identity",
+      "supportsLesson": "THC-ENC-158",
+      "title": "Genetic Identity-Test Validation Record",
+      "fields": [
+        "Question type",
+        "Verified reference set",
+        "Panel loci / coordinates",
+        "Platform",
+        "Missingness / error rate",
+        "Similarity metric",
+        "Mismatch threshold",
+        "Relatedness model",
+        "Ambiguous class",
+        "Database governance",
+        "Reanalysis rules",
+        "Conflict handling"
+      ],
+      "decisionPrompt": "Is the marker system fit for the specific identity question and known error tolerance?"
+    },
+    {
+      "id": "offtypes",
+      "supportsLesson": "THC-ENC-159",
+      "title": "Clonal Fidelity and Off-Type Investigation Record",
+      "fields": [
+        "Reference mother / ramet",
+        "Cutting position / passage",
+        "Phenotypic deviation",
+        "Onset / tissue / stage",
+        "Images / measurements",
+        "Fingerprint",
+        "Pathogen panel",
+        "Root / nutrition / environment",
+        "Sequence tissues / depth / variant filters",
+        "Replicate validation",
+        "Disposition"
+      ],
+      "decisionPrompt": "Is the off-type caused by identity error, environment, disease, developmental history, or a validated somatic variant?"
+    },
+    {
+      "id": "claims",
+      "supportsLesson": "THC-ENC-160",
+      "title": "Genetic Claims and Naming Governance Record",
+      "fields": [
+        "Exact claim",
+        "Biological unit",
+        "Audience / decision use",
+        "Provenance documents",
+        "Transfers / IDs / custody",
+        "Pedigree",
+        "Genotype",
+        "Chemistry",
+        "Phenotype trials",
+        "Sample size / environment",
+        "Contradictory evidence",
+        "Unresolved gaps",
+        "Approved wording",
+        "Reviewer / effective date",
+        "Superseded claim / correction notice"
+      ],
+      "decisionPrompt": "What claim is supported by reproducible evidence, and what wording correctly preserves the remaining uncertainty?"
+    }
+  ],
+  "qualityRules": [
+    "Verify ploidy instrumentally.",
+    "Do not label unexplained clonal decline as epigenetic by default.",
+    "Validate identity panels against the exact task.",
+    "Investigate off-types through identity, health, environment, and genetics.",
+    "Version-control genetic and naming claims."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

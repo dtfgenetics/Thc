@@ -24,11 +24,13 @@
   "coreScience": [
     "THCAS and CBDAS encode related secreted oxidocyclase enzymes that compete for CBGA in glandular trichome metabolism. Functional presence, sequence, transcription, enzyme activity, substrate supply, trichome development, and whole-pathway flux all affect the final profile. A gene call is not a direct concentration measurement.",
     "The synthase region is structurally complex. Functional genes, related CBCAS-like copies, tandem arrays, and pseudogenes can be closely linked and highly similar. Physical maps and comparative genomics have revised older single-locus interpretations and show why some amplicon or copy-number assays count off-target relatives.",
-    "Major THCA:CBDA ratio classes can often be predicted with validated synthase markers, but prediction can fail in unusual haplotypes, null alleles, recombinants, or unrepresented germplasm. Absolute cannabinoid abundance is additionally controlled by many pathway, developmental, and environmental variables."
+    "Major THCA:CBDA ratio classes can often be predicted with validated synthase markers, but prediction can fail in unusual haplotypes, null alleles, recombinants, or unrepresented germplasm. Absolute cannabinoid abundance is additionally controlled by many pathway, developmental, and environmental variables.",
+    "THCAS- and CBDAS-like loci occur in a duplicated cannabinoid-synthase region where sequence similarity, copy-number variation, pseudogenes, and structural variation complicate simple marker interpretation. A marker can track an allele associated with chemotype without proving that every detected copy is intact, expressed, or catalytically active. Functional interpretation becomes stronger when sequence evidence is combined with expression or enzyme data and matched cannabinoid chemistry from the same biological material. Chemotype ratios are also influenced by substrate availability and analytical sampling, so molecular genotype and measured chemical phenotype should be recorded as related but distinct evidence layers."
   ],
   "cultivationRelevance": [
     "Use a marker only after validation against chemistry in the target germplasm. Include positive, negative, heterozygous, and no-template controls, and retest discordant genotype-chemotype pairs.",
-    "For breeding, preserve the full assay version and reference sequences. A commercial label such as 'THC gene present' is too vague to reproduce or audit."
+    "For breeding, preserve the full assay version and reference sequences. A commercial label such as 'THC gene present' is too vague to reproduce or audit.",
+    "Use synthase markers as one component of breeding and identity decisions rather than a substitute for chemical testing. Preserve reference coordinates, assay version, allele balance, controls, and matched chemistry so unexpected marker–chemotype combinations can be investigated instead of being silently relabeled or discarded."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Interpretation",
       "requirement": "Predicted capacity, unsupported claims, uncertainty, and need for confirmatory chemistry."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record plant ID, reference assembly and locus coordinates, marker or sequencing method, read depth or signal quality, known paralogs or pseudogene risk, allele or haplotype call, controls, matched CBGA/THCA/CBDA chemistry with tissue and stage, pedigree, family segregation, discordant results, and any confirmatory functional evidence."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "The synthase locus explains all cannabinoids: Many upstream, downstream, transport, and developmental processes contribute."
   ],
   "evidenceLimits": [
-    "Models continue to change as haplotype-resolved genomes and pangenomes improve the locus. Assays designed on a narrow sample set may miss structural or sequence diversity."
+    "Models continue to change as haplotype-resolved genomes and pangenomes improve the locus. Assays designed on a narrow sample set may miss structural or sequence diversity.",
+    "Synthase-region markers are validated within particular populations and assay designs. A positive marker does not guarantee enzyme function, concentration, legal classification, or identical chemotype in every genetic background."
   ],
   "crossLinks": "THC-ENC-019, THC-ENC-148-151, THC-ENC-158, THC-ENC-261-280, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-003",
+      "title": "Chemotype, Cannabinoid-Synthase, Sex-Marker, Monoecy, and Intersex Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-003.json",
+      "status": "draft_for_review"
+    }
+  ]
 }
