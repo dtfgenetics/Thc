@@ -24,11 +24,13 @@
   "coreScience": [
     "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
     "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
-    "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+    "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone.",
+    "Vegetative propagation usually preserves the donor genotype, but clonal populations can still develop off-types through labeling errors, contamination, pathogen infection, developmental differences, epigenetic effects, or somatic mutation. A visible deviation is therefore a trigger for investigation rather than immediate proof of mutation. Somatic variants may be confined to one tissue sector and can be difficult to detect in bulk samples, while pathogens or root-zone differences can create stable-looking morphological changes. Establishing a genetic off-type requires verified clone identity, controlled environmental comparison, and reproducible sequence evidence."
   ],
   "cultivationRelevance": [
     "Maintain low-passage, tested reference stock and a custody-controlled mother register. Avoid repeated relabeling or undocumented movement between rooms.",
-    "When an off-type matters, quarantine and preserve a sample before culling. Compare multiple tissues, sibling ramets, the reference mother, chemistry, and health status."
+    "When an off-type matters, quarantine and preserve a sample before culling. Compare multiple tissues, sibling ramets, the reference mother, chemistry, and health status.",
+    "Maintain a reference mother or archived fingerprint for important clones and investigate unusual plants before either discarding them or promoting the difference as a new phenotype. Compare the off-type with matched healthy ramets, review propagation and labeling history, test relevant pathogens, and only then escalate to sequencing when the difference remains unexplained."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Disposition",
       "requirement": "Quarantine, retest, retain, rename, destroy, reference update, and authorized reviewer."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record reference mother and ramet IDs, cutting position and passage, first off-type date, detailed phenotype and images, environment and root-zone conditions, fingerprint result, pathogen panel, propagation and labeling audit, tissues selected for sequencing, depth and variant filters, replicate or orthogonal confirmation, whether the variant is present in reference tissue, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Off-types prove genetic drift: Identity, pathogens, development, and environment must be excluded."
   ],
   "evidenceLimits": [
-    "Mutation-rate estimates vary with propagation system and analytical pipeline. Current studies do not support a universal maximum mother age or passage count for all cultivars and systems."
+    "Mutation-rate estimates vary with propagation system and analytical pipeline. Current studies do not support a universal maximum mother age or passage count for all cultivars and systems.",
+    "Failure to detect a variant does not exclude mosaicism or changes outside the assay's scope, while detection of a sequence difference does not prove it caused the phenotype. Environmental and health explanations must remain in the differential."
   ],
   "crossLinks": "THC-ENC-146-147, THC-ENC-157-158, THC-ENC-161-180, THC-ENC-301-320, and THC-GROW-040.",
   "sourceNotes": [
