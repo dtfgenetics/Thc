@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-NUTRI-002",
+  "title": "Magnesium, Sulfur, Iron, Micronutrient, and Trace-Element Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide micronutrient, sulfur, iron, and trace-element records for THC-ENC-126 through THC-ENC-130.",
+  "lessonIds": [
+    "THC-ENC-126",
+    "THC-ENC-127",
+    "THC-ENC-128",
+    "THC-ENC-129",
+    "THC-ENC-130"
+  ],
+  "sections": [
+    {
+      "id": "magnesium",
+      "supportsLesson": "THC-ENC-126",
+      "title": "Magnesium Diagnostic Record",
+      "fields": [
+        "Mg source / mg/L",
+        "Water contribution",
+        "K / Ca / NH4 / Na",
+        "EC / pH",
+        "Substrate exchange context",
+        "Leaf-age / interveinal pattern",
+        "Canopy position",
+        "Tissue Mg / K / Ca / N",
+        "Correction / route / duration",
+        "New-growth response"
+      ],
+      "decisionPrompt": "Is Mg actually deficient, or does the pattern better fit pH, root, salinity, light, or another nutrient interaction?"
+    },
+    {
+      "id": "sulfur",
+      "supportsLesson": "THC-ENC-127",
+      "title": "Sulfur Supply and Metabolism Record",
+      "fields": [
+        "Sulfur source / chemical form",
+        "Elemental S basis",
+        "Counter-ion",
+        "Water sulfate",
+        "Substrate / amendment contribution",
+        "pH / EC / alkalinity",
+        "Moisture / temperature",
+        "Tissue-age symptom pattern",
+        "Tissue S / N",
+        "Correction / discharge sulfate if measured"
+      ],
+      "decisionPrompt": "Is sulfur supply limiting plant function, or are visual symptoms and aroma claims being overinterpreted?"
+    },
+    {
+      "id": "iron",
+      "supportsLesson": "THC-ENC-128",
+      "title": "Iron Availability and Chlorosis Record",
+      "fields": [
+        "Fe source / chelate",
+        "Elemental Fe mg/L",
+        "Stock age / light exposure",
+        "Input / root-zone pH",
+        "Alkalinity / bicarbonate",
+        "Root oxygen / moisture / temperature",
+        "Young-leaf symptom pattern",
+        "Tissue Fe / Mn / Zn",
+        "Correction",
+        "Newly formed leaf response"
+      ],
+      "decisionPrompt": "Does the evidence support Fe limitation, pH-mediated unavailability, root dysfunction, or another young-leaf chlorosis cause?"
+    },
+    {
+      "id": "micros",
+      "supportsLesson": "THC-ENC-129",
+      "title": "Mn / Zn / Cu / Mo Record",
+      "fields": [
+        "Elemental Mn / Zn / Cu / Mo",
+        "Source compound / chelate",
+        "Injector / dilution verification",
+        "Water / substrate / foliar / pesticide background",
+        "Tissue symptom geometry",
+        "Tissue analysis",
+        "SDS / weighing / PPE",
+        "Batch traceability",
+        "Correction / follow-up"
+      ],
+      "decisionPrompt": "Which micronutrient is implicated by the analytical and system evidence, and is toxicity risk being managed?"
+    },
+    {
+      "id": "trace",
+      "supportsLesson": "THC-ENC-130",
+      "title": "Boron / Chloride / Nickel Record",
+      "fields": [
+        "Water B / Cl / Ni / Na",
+        "Product contribution",
+        "Root-zone pH / EC",
+        "Leaching / recirculation",
+        "Substrate buffering",
+        "Meristem / root / reproductive symptoms",
+        "Tissue results",
+        "Sampling contamination controls",
+        "Lab blanks / custody",
+        "Corrective action"
+      ],
+      "decisionPrompt": "Is a trace element deficient, excessive, or already adequately supplied through water and background inputs?"
+    }
+  ],
+  "qualityRules": [
+    "Treat micronutrients as low-dose but high-consequence inputs.",
+    "Preserve water-background contributions.",
+    "Use method-specific tissue interpretation.",
+    "Do not infer sulfur-aroma relationships without evidence.",
+    "Control sampling contamination for trace elements."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
