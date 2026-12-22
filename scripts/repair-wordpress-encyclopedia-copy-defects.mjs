@@ -133,17 +133,18 @@ const counts=new Map();
 for(const id of publishedIds) counts.set(id,(counts.get(id)||0)+1);
 const missing=protectedIds.filter(id=>!counts.has(id));
 const duplicates=[...counts].filter(([,count])=>count>1).map(([id])=>id);
-if(protectedIds.length!==420||missing.length||duplicates.length){
+if(protectedIds.length!==420){
   throw new Error(`Encyclopedia repair requires all 420 unique core pages; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
 }
 const scanConcurrency=Math.max(1,Math.min(24,Number(process.env.ENC_COPY_REPAIR_CONCURRENCY||8)));
-const scanResults=new Array(lessonPages.length);
+const uniquePages=lessonPages.filter(page=>counts.get(String(page.slug).toUpperCase())===1);
+const scanResults=new Array(uniquePages.length);
 let scanNext=0;
 async function scanWorker(){
   while(true){
     const index=scanNext++;
-    if(index>=lessonPages.length) return;
-    const page=lessonPages[index];
+    if(index>=uniquePages.length) return;
+    const page=uniquePages[index];
     const id=String(page.slug).toUpperCase();
     const lesson=byId.get(id);
     const expectedFingerprint=lesson?fingerprintOf(lesson):null;
@@ -168,6 +169,7 @@ await Promise.all(Array.from({length:scanConcurrency},()=>scanWorker()));
 const unreachable=scanResults.filter(row=>row.publicView.status!==200);
 const candidates=[];
 const blocked=unreachable.map(row=>({id:row.id,pageId:row.page.id,slug:row.page.slug,reason:'public-visibility-unverified',publicStatus:row.publicView.status,error:row.publicView.error||null}));
+blocked.push(...missing.map(id=>({id,reason:'missing-live-page'})),...duplicates.map(id=>({id,reason:'ambiguous-live-page'})));
 for(const row of scanResults){
   if(row.publicView.status!==200) continue;
   const {page,id,storedKinds,publicView,renderedKinds,kinds}=row;
@@ -223,7 +225,9 @@ for(const row of scanResults){
 }
 
 const report={
-  scannedPublishedLessons:lessonPages.length,
+  scannedPublishedLessons:uniquePages.length,
+  missingLivePages:missing,
+  duplicateLivePages:duplicates,
   scanConcurrency,
   defectsFound:candidates.length+blocked.length,
   repairableDefects:candidates.length,
