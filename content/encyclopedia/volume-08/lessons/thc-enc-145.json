@@ -24,11 +24,13 @@
   "coreScience": [
     "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
     "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
-    "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+    "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design.",
+    "Heritability partitions observed variance within a defined population and environment; it is not the percentage of an individual's phenotype that is genetic. Broad-sense and narrow-sense estimates answer different questions because they include different components of genetic variance. The estimate can change when environmental variation, relatedness, measurement precision, or population composition changes. A high estimate can coexist with a small practical trait range, while a low estimate can still allow selection if measurements are improved or environments are controlled. Realized response across generations provides an important check on model-based expectations."
   ],
   "cultivationRelevance": [
     "Selection intensity should follow estimate quality. Traits with weak repeatability need improved measurement and replicated testing before discarding genetics.",
-    "Report prediction accuracy in a new generation or site. A high heritability estimate from the selection environment is not the same as validated gain under production conditions."
+    "Report prediction accuracy in a new generation or site. A high heritability estimate from the selection environment is not the same as validated gain under production conditions.",
+    "When using heritability to guide selection, record the exact population and environment represented by the estimate and keep selection intensity, family contribution, and offspring response linked to the calculation. Compare predicted gain with the next generation rather than treating a single estimated coefficient as permanent evidence that a trait will respond consistently."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Selection response",
       "requirement": "Parental mean, offspring mean, selection differential, realized gain, and new-environment test."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record population structure and relatedness, number of families and individuals, sites or rooms, blocks and randomization, repeated measurements, trait reliability, genetic and environmental variance components, genotype-by-environment terms when modeled, the heritability definition and formula, uncertainty interval, selection differential, and measured offspring response."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Clones remove all noise: Ramets still differ through environment, pathogens, development, sampling, and mutation."
   ],
   "evidenceLimits": [
-    "Reliable cannabis heritability estimates remain trait-, germplasm-, and trial-specific. Estimates from fiber hemp, field trials, or one breeding population should not be transferred directly to indoor drug-type production."
+    "Reliable cannabis heritability estimates remain trait-, germplasm-, and trial-specific. Estimates from fiber hemp, field trials, or one breeding population should not be transferred directly to indoor drug-type production.",
+    "Heritability is specific to the population, trait definition, environment, and statistical model. It does not prove genetic causation for an individual plant and should not be transferred unchanged to unrelated populations or production systems."
   ],
   "crossLinks": "THC-ENC-144, THC-ENC-146-147, THC-ENC-191-200, and THC-ENC-341-360.",
   "sourceNotes": [
