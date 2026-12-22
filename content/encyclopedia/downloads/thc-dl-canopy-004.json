@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANOPY-004",
+  "title": "Canopy Geometry, Airflow, Auto-vs-Photoperiod Training, Recovery, and Yield Interpretation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide canopy-system, airflow, phenology, recovery, and normalized outcome records for THC-ENC-196 through THC-ENC-200.",
+  "lessonIds": [
+    "THC-ENC-196",
+    "THC-ENC-197",
+    "THC-ENC-198",
+    "THC-ENC-199",
+    "THC-ENC-200"
+  ],
+  "sections": [
+    {
+      "id": "geometry",
+      "supportsLesson": "THC-ENC-196",
+      "title": "Horizontal vs Vertical Canopy Record",
+      "fields": [
+        "Canopy height / width / depth",
+        "Productive-surface orientation",
+        "Floor / wall area",
+        "Fixture positions / distances",
+        "Dimming / side lighting",
+        "Reflective boundaries",
+        "Surface-matched PPFD grid",
+        "Support complexity",
+        "Inspection access",
+        "Recurring labor",
+        "Yield per area / volume / time / energy",
+        "Quality metric"
+      ],
+      "decisionPrompt": "Which geometry performs better under equivalent resource denominators and actual surface illumination?"
+    },
+    {
+      "id": "airflow",
+      "supportsLesson": "THC-ENC-197",
+      "title": "Dense-Canopy Airflow Record",
+      "fields": [
+        "Air velocity / movement at top / edge / middle / interior",
+        "Fan / room settings",
+        "Interior / ambient temperature and RH",
+        "Condensation / moisture persistence",
+        "Canopy spacing / depth / closure",
+        "Congested zones",
+        "Leaf posture / drying",
+        "Mechanical damage",
+        "Disease observations after airflow change"
+      ],
+      "decisionPrompt": "Where are the stagnant microclimates, and does the correction improve exchange without causing mechanical stress?"
+    },
+    {
+      "id": "auto-photo",
+      "supportsLesson": "THC-ENC-198",
+      "title": "Auto vs Photoperiod Training Record",
+      "fields": [
+        "Genotype / cultivar",
+        "Germination / propagation date",
+        "Preflower / reproductive-transition dates",
+        "Training dates",
+        "Intervention type / severity",
+        "Leaf turgor / shoot expansion",
+        "Days to resumed growth",
+        "Recovery relative to flowering transition",
+        "Canopy area",
+        "Harvest mass / quality",
+        "Matched comparison"
+      ],
+      "decisionPrompt": "How does the available recovery window affect the cost-benefit of a given intervention in this genotype?"
+    },
+    {
+      "id": "recovery",
+      "supportsLesson": "THC-ENC-199",
+      "title": "Training Recovery and Stop-Criteria Record",
+      "fields": [
+        "Baseline posture / vigor / growth rate",
+        "Irrigation behavior",
+        "Pre-existing injury",
+        "Post-treatment turgor / branch position",
+        "Marked new-growth measurement",
+        "Wound closure / swelling / crack / discoloration",
+        "Necrosis / odor / weakness",
+        "Support required",
+        "Predefined stop criteria",
+        "Date recovery criterion met"
+      ],
+      "decisionPrompt": "Has the plant actually resumed normal function, or is visible survival masking ongoing injury?"
+    },
+    {
+      "id": "mapping",
+      "supportsLesson": "THC-ENC-200",
+      "title": "Canopy Mapping and Yield-Interpretation Record",
+      "fields": [
+        "Canopy footprint / height / depth",
+        "Stable coordinates / zones",
+        "PPFD grid / fixture state / sensor orientation",
+        "Training / spacing / support change log",
+        "Harvest zone identity",
+        "Dry mass by zone",
+        "Quality sample by zone",
+        "Outcome denominator: plant / floor area / canopy area / time / energy",
+        "Replicate ID",
+        "Potential confounders"
+      ],
+      "decisionPrompt": "Are outcome differences robust to denominator choice and replication, or are they only correlations within one plant or zone?"
+    }
+  ],
+  "qualityRules": [
+    "Match measurement geometry to actual productive surfaces.",
+    "Map microclimate inside the canopy, not room averages only.",
+    "Use predefined recovery and stop criteria.",
+    "Normalize yield to the question being asked.",
+    "Do not treat repeated measures on one plant as independent biological replication."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
