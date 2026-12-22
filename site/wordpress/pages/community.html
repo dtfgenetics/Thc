@@ -20,6 +20,11 @@
     .community-v2 .participation-card h3{max-width:13ch;margin:0 0 10px;font-size:clamp(1.45rem,2.1vw,1.85rem);line-height:1.02;letter-spacing:-.035em}
     .community-v2 .participation-card p{margin:0;color:var(--community-muted);line-height:1.68}
     .community-v2 .participation-card .card-link{margin-top:auto;padding-top:24px;font-weight:850}
+    .community-v2 .record-disclosure{border:1px solid var(--community-line);border-radius:16px;background:#fff}
+    .community-v2 .record-disclosure>summary{min-height:48px;padding:14px 18px;box-sizing:border-box;cursor:pointer;color:#173322;font-weight:850;line-height:1.4;overflow-wrap:anywhere}
+    .community-v2 .record-disclosure>summary:focus-visible{outline:3px solid #216c3d;outline-offset:3px}
+    .community-v2 .record-disclosure[open]>.record-flow{margin:0 12px 12px}
+    @media(forced-colors:active){.community-v2 .record-disclosure>summary:focus-visible{outline-color:Highlight}}
     .community-v2 .record-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--community-line);border-radius:22px;overflow:hidden;background:#fff}
     .community-v2 .record-step{position:relative;min-height:230px;padding:28px}
     .community-v2 .record-step+.record-step{border-left:1px solid var(--community-line)}
@@ -88,11 +93,14 @@
   <section class="section section-light">
     <div class="wrap">
       <div class="section-heading"><h2>Bring the record with you.</h2><p>Plant-health discussion improves when photos, plant stage, environment, root-zone context, and recent changes come with the question.</p></div>
+      <details class="record-disclosure" id="community-related-resources">
+        <summary>Related resources</summary>
       <div class="record-flow" aria-label="Community evidence workflow">
         <article class="record-step"><span>01</span><h3>Track</h3><p>Record plants, tasks, readings, photos, irrigation, and harvest details before the context disappears.</p><a class="card-link" href="/growlens/">Open GrowLens →</a></article>
         <article class="record-step"><span>02</span><h3>Diagnose</h3><p>Compare plausible causes using structured evidence instead of guessing from color alone.</p><a class="card-link" href="/thc-grow-doc/">Open Grow Doc →</a></article>
         <article class="record-step"><span>03</span><h3>Learn</h3><p>Connect observations to the plant-science subjects behind them and bring that context back to discussion.</p><a class="card-link" href="/learn/">Open learning center →</a></article>
       </div>
+      </details>
     </div>
   </section>
 

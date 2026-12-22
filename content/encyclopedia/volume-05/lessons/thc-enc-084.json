@@ -24,11 +24,13 @@
   "coreScience": [
     "Saturation vapor pressure rises nonlinearly as temperature rises. A practical horticultural approximation for temperature T in degrees Celsius is e_s(T) = 0.6108 x exp[17.27T/(T + 237.3)], yielding kilopascals over liquid water. Other valid formulas use slightly different constants and temperature ranges, so calculation method must be recorded.",
     "Actual vapor pressure can be estimated as RH/100 x e_s(T_air) when temperature and RH describe the same air parcel. Because e_s changes rapidly with temperature, a small temperature bias changes derived vapor pressure, VPD, and dew point. Mixing an RH reading from one location with temperature from another creates a number that may describe neither location.",
-    "Saturation does not mean air has a fixed maximum mass of water independent of conditions. Vapor pressure is the more precise language. Heating an air parcel without adding or removing moisture raises e_s and lowers RH when pressure changes are negligible; cooling does the reverse until saturation and possible condensation."
+    "Saturation does not mean air has a fixed maximum mass of water independent of conditions. Vapor pressure is the more precise language. Heating an air parcel without adding or removing moisture raises e_s and lowers RH when pressure changes are negligible; cooling does the reverse until saturation and possible condensation.",
+    "Saturation vapor pressure increases nonlinearly with temperature, so vapor-pressure calculations require a defined equation, units, and temperature convention. Actual vapor pressure can then be estimated from relative humidity, and related quantities such as dew point or VPD derived consistently. Different accepted formulations give very similar values across ordinary horticultural temperatures but can diverge at extremes or when liquid-water versus ice conventions differ. Reproducible calculations therefore preserve constants and software version rather than presenting a rounded number without its method."
   ],
   "cultivationRelevance": [
     "Standardize one approved formula, units, rounding rule, and source-temperature pair across dashboards and logs. Confirm whether a controller reports kPa, hPa, mbar, or another unit before comparing values.",
-    "Recalculate a few logged values independently during sensor audits. A polished VPD chart can still be wrong because of Fahrenheit-to-Celsius errors, percent-versus-decimal RH, mismatched sensor locations, or using leaf temperature in only part of the formula."
+    "Recalculate a few logged values independently during sensor audits. A polished VPD chart can still be wrong because of Fahrenheit-to-Celsius errors, percent-versus-decimal RH, mismatched sensor locations, or using leaf temperature in only part of the formula.",
+    "Use one documented vapor-pressure implementation across dashboards, environmental logs, and calculators so operational thresholds are not shifted by hidden formula changes. Store raw temperature and RH alongside the derived result; this allows recalculation after a sensor correction, unit bug, or equation update without losing the original observation."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Exception",
       "requirement": "Missing data, out-of-range input, suspected sensor error, and disposition."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record raw temperature and RH with sensor IDs and units, the saturation-vapor-pressure equation and constants, liquid-water or ice convention, actual-vapor-pressure calculation, derived dew point or VPD, rounding rules, software/version, and an independent spot-check against a trusted calculation for representative conditions."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "RH can be combined with any nearby temperature: The paired readings must represent the same air mass and time."
   ],
   "evidenceLimits": [
-    "The stated equation is a practical approximation over ordinary cultivation temperatures, not a universal thermodynamic standard for every pressure, ice condition, or extreme temperature."
+    "The stated equation is a practical approximation over ordinary cultivation temperatures, not a universal thermodynamic standard for every pressure, ice condition, or extreme temperature.",
+    "Calculated vapor pressure is only as accurate as the temperature and humidity measurements and the chosen convention. It is a derived atmospheric quantity and does not directly measure plant water status, stomatal behavior, or root-zone water availability."
   ],
   "crossLinks": "THC-ENC-083, THC-ENC-085-087, THC-ENC-099, and environmental-data validation.",
   "sourceNotes": [
@@ -76,5 +83,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-WATER-001",
+      "title": "Water Potential, Transpiration, Dew Point, Saturation Vapor Pressure, and VPD Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-water-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

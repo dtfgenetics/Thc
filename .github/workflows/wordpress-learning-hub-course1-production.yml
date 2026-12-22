@@ -17,6 +17,9 @@ on:
       - scripts/sync-wordpress-learning-hub-course1-visuals.mjs
       - scripts/apply-wordpress-learning-hub-course1-supplemental-visuals.mjs
       - scripts/publish-wordpress-learning-hub-course1-v2.mjs
+      - scripts/course1-wordpress-request.mjs
+      - scripts/test-course1-wordpress-request.mjs
+      - scripts/check-course1-wordpress-transport.mjs
       - scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
       - scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs
       - scripts/publish-wordpress-courses-navigation-v2.mjs
@@ -40,6 +43,9 @@ on:
       - scripts/sync-wordpress-learning-hub-course1-visuals.mjs
       - scripts/apply-wordpress-learning-hub-course1-supplemental-visuals.mjs
       - scripts/publish-wordpress-learning-hub-course1-v2.mjs
+      - scripts/course1-wordpress-request.mjs
+      - scripts/test-course1-wordpress-request.mjs
+      - scripts/check-course1-wordpress-transport.mjs
       - scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
       - scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs
       - scripts/publish-wordpress-courses-navigation-v2.mjs
@@ -79,6 +85,7 @@ jobs:
       - name: Validate publisher, guided UI, canonical visuals, responsive layout, catalog, navigation and verifiers
         run: |
           node --check scripts/publish-wordpress-learning-hub-course1-v2.mjs
+          node --test scripts/test-course1-wordpress-request.mjs
           node --check scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
           node --check scripts/apply-wordpress-learning-hub-course1-supplemental-visuals.mjs
           node --check scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs
@@ -93,6 +100,10 @@ jobs:
           node scripts/apply-wordpress-learning-hub-course1-layout-v4.mjs --validate-only
           node scripts/publish-wordpress-courses-navigation-v2.mjs --validate-only
           node scripts/publish-wordpress-certification-catalog-v6.mjs --validate-only
+
+      - name: Observe public WordPress transport without credentials
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-course1-wordpress-transport.mjs
 
   publish:
     if: github.event_name != 'pull_request'
@@ -126,20 +137,10 @@ jobs:
         run: |
           test -n "${WP_API_USERNAME:-}"
           test -n "${WP_API_PASSWORD:-}"
+      - name: Check WordPress reachability before any writes
+        run: node scripts/check-course1-wordpress-transport.mjs --require-ready
       - name: Publish final Course 1 base page tree
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3; do
-            if node scripts/publish-wordpress-learning-hub-course1-v2.mjs; then
-              exit 0
-            fi
-            if [[ "$attempt" -eq 3 ]]; then
-              echo "Course 1 base publisher failed after 3 attempts." >&2
-              exit 1
-            fi
-            sleep $((attempt * 10))
-          done
+        run: node scripts/publish-wordpress-learning-hub-course1-v2.mjs
       - name: Build guided 18-lesson Course 1 learning UI
         run: node scripts/enhance-wordpress-learning-hub-course1-ui-v3.mjs
       - name: Apply responsive three-column Course 1 lesson layout

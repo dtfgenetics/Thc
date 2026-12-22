@@ -1,7 +1,41 @@
+import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import process from 'node:process';
 import { collectPublicLessonIds } from './lib/academy-public-scope.mjs';
 import { lessonAssetBlocks, assetIdFromBlock } from './lib/academy-public-assets.mjs';
+
+const uiMarker = 'dtf-tech1-public-courses-v2';
+const escapeAttribute = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const snapshotMarker = ref => `data-tech1-source-ref="${escapeAttribute(ref)}"`;
+
+function publicSnapshotProblem({ ok, url, html }, expectedUrl, ref) {
+  if (!ok) return 'non-success HTTP status';
+  const finalUrl = new URL(url);
+  if (finalUrl.origin !== expectedUrl.origin || finalUrl.pathname !== expectedUrl.pathname) {
+    return 'redirected away from the expected course route';
+  }
+  if (!html.includes(uiMarker)) return 'missing Technician I UI marker';
+  if (!html.includes(snapshotMarker(ref))) return 'missing exact source snapshot attribute';
+  return '';
+}
+
+if (process.argv.includes('--self-test')) {
+  const expected = new URL('https://example.test/courses/lesson-01/');
+  const ref = 'a'.repeat(40);
+  const html = `<style id="${uiMarker}"></style><main ${snapshotMarker(ref)}></main>`;
+  const valid = { ok: true, url: expected.href + '?verify=1', html };
+  assert.equal(publicSnapshotProblem(valid, expected, ref), '');
+  const stale = html.replace(ref, 'b'.repeat(40)) + `<p>${ref}</p>`;
+  assert.match(publicSnapshotProblem({ ...valid, html: stale }, expected, ref), /exact source snapshot/);
+  assert.match(publicSnapshotProblem({ ...valid, url: expected.href.replace('lesson-01', 'lesson-02') }, expected, ref), /redirected/);
+  assert.match(publicSnapshotProblem({ ...valid, url: expected.href.replace('example.test', 'other.example') }, expected, ref), /redirected/);
+  assert.match(publicSnapshotProblem({ ...valid, html: `<main ${snapshotMarker(ref)}></main>` }, expected, ref), /UI marker/);
+  assert.match(publicSnapshotProblem({ ...valid, ok: false }, expected, ref), /HTTP status/);
+  console.log('Technician I anonymous release verification: six regression cases passed.');
+  process.exit(0);
+}
 
 const site = (process.env.WP_SITE_URL || 'https://dtfseeds.com').replace(/\/$/, '');
 const user = process.env.WP_API_USERNAME || '';
@@ -39,17 +73,20 @@ function expectedAssetIds(lesson) {
   return [...new Set(lessonAssetBlocks(lesson).map(assetIdFromBlock).filter(Boolean))];
 }
 async function anonymousHtml(route, label) {
+  const expectedUrl = new URL(route, site);
   let last = '';
   for (let attempt = 1; attempt <= 8; attempt++) {
     const nonce = `${Date.now()}-${attempt}-${Math.random().toString(36).slice(2)}`;
     try {
       const response = await fetch(`${site}${route}${route.includes('?') ? '&' : '?'}verify=${nonce}`, { headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
-      last = await response.text();
-      if (response.ok && last.includes('dtf-tech1-public-courses-v2')) return last;
+      const html = await response.text();
+      last = publicSnapshotProblem({ ok: response.ok, url: response.url, html }, expectedUrl, sourceRef);
+      if (!last) return html;
+      last = `HTTP ${response.status}: ${last}`;
     } catch (error) { last = String(error?.message || error); }
     if (attempt < 8) await sleep(3000);
   }
-  throw new Error(`${label}: anonymous visitor-facing page did not become readable with v2 UI marker. Last response: ${String(last).slice(0, 240)}`);
+  throw new Error(`${label}: anonymous visitor-facing page did not verify at the expected route and exact source snapshot. Last observation: ${String(last).slice(0, 240)}`);
 }
 
 const program = await find(config.program.slug, null);
@@ -69,12 +106,11 @@ for (const entry of config.courses) {
   must(root && root.status === 'publish', `${entry.id}: course root missing or not published.`);
   const rootHtml = rendered(root.content);
   must(rootHtml.includes('dtf-tech1-public-courses-v2'), `${entry.id}: v2 public UI marker missing.`);
-  must(rootHtml.includes(sourceRef), `${entry.id}: exact source snapshot marker missing from root.`);
+  must(rootHtml.includes(snapshotMarker(sourceRef)), `${entry.id}: exact source snapshot marker missing from root.`);
 
   const rootRoute = `${config.program.route}${entry.slug}/`;
   const anonymousRoot = await anonymousHtml(rootRoute, `${entry.id} root`);
   must(anonymousRoot.includes(`Course ${entry.number}`), `${entry.id}: anonymous root missing course number.`);
-  must(anonymousRoot.includes(sourceRef), `${entry.id}: anonymous root missing exact source snapshot.`);
 
   let expectedAssets = 0;
   for (let index = 0; index < lessonIds.length; index++) {
@@ -87,7 +123,7 @@ for (const entry of config.courses) {
     must(lesson && lesson.status === 'publish', `${entry.id}: lesson ${index + 1} missing or not published.`);
     const lessonHtml = rendered(lesson.content);
     must(lessonHtml.includes('dtf-tech1-public-courses-v2'), `${entry.id}: lesson ${index + 1} v2 UI marker missing.`);
-    must(lessonHtml.includes(sourceRef), `${entry.id}: lesson ${index + 1} exact source snapshot marker missing.`);
+    must(lessonHtml.includes(snapshotMarker(sourceRef)), `${entry.id}: lesson ${index + 1} exact source snapshot marker missing.`);
     for (const id of ids) must(lessonHtml.includes(id), `${entry.id}: lesson ${index + 1} missing governed learner asset marker ${id}.`);
     if (ids.length) must(lessonHtml.includes(rawBase), `${entry.id}: lesson ${index + 1} governed asset URLs are not pinned to the source snapshot.`);
 

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-GEN-002",
+  "title": "Phenotypic Plasticity, G×E, Genome Structure, Population Structure, and Naming Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide genotype–phenotype, genome-reference, population-structure, and naming-integrity records for THC-ENC-146 through THC-ENC-150.",
+  "lessonIds": [
+    "THC-ENC-146",
+    "THC-ENC-147",
+    "THC-ENC-148",
+    "THC-ENC-149",
+    "THC-ENC-150"
+  ],
+  "sections": [
+    {
+      "id": "plasticity",
+      "supportsLesson": "THC-ENC-146",
+      "title": "Genotype, Phenotype, and Plasticity Record",
+      "fields": [
+        "Clone / family ID",
+        "Source / generation",
+        "Trait definition",
+        "Organ / stage / position",
+        "Environment",
+        "Developmental history",
+        "Replicates / randomization",
+        "Control genotype",
+        "Repeat run",
+        "Outcome consistency"
+      ],
+      "decisionPrompt": "Is the phenotype stable across controlled environments, or does plasticity explain the observed variation?"
+    },
+    {
+      "id": "gxe",
+      "supportsLesson": "THC-ENC-147",
+      "title": "Genotype-by-Environment Record",
+      "fields": [
+        "Target environments",
+        "Genotypes / checks",
+        "Replicates / blocks / randomization",
+        "Measured environmental covariates",
+        "Trait endpoints",
+        "Genotype / environment / G×E model",
+        "Rank changes",
+        "Uncertainty",
+        "Broad vs specific adaptation decision"
+      ],
+      "decisionPrompt": "Does genotype ranking change across relevant environments, and is the interaction reproducible enough to guide placement?"
+    },
+    {
+      "id": "genome",
+      "supportsLesson": "THC-ENC-148",
+      "title": "Genome Reference and Variant Record",
+      "fields": [
+        "Assembly / accession / version",
+        "Chromosome naming",
+        "Annotation release",
+        "Assay coordinates",
+        "Target / paralogs / alternate haplotypes",
+        "Coverage / mapping quality",
+        "SNP / indel / CNV / SV class",
+        "Independent validation",
+        "Inheritance check",
+        "Unresolved ambiguity"
+      ],
+      "decisionPrompt": "Is the variant call reliable relative to the chosen reference, and could repeats or paralogs explain the signal?"
+    },
+    {
+      "id": "population",
+      "supportsLesson": "THC-ENC-149",
+      "title": "Population-Structure Record",
+      "fields": [
+        "Accessions / geography / market class",
+        "Genotyping platform / marker density",
+        "Missingness / filtering",
+        "Structure / PCA method",
+        "Cluster assumptions / CV",
+        "Phenotype labels kept separate",
+        "Outliers",
+        "Sampling limitations",
+        "Alternative explanations"
+      ],
+      "decisionPrompt": "Does the structure result reflect biological history, sampling design, or model choice—and which labels are not justified as natural categories?"
+    },
+    {
+      "id": "naming",
+      "supportsLesson": "THC-ENC-150",
+      "title": "Cultivar / Strain / Line / Accession / Clone Record",
+      "fields": [
+        "Displayed name",
+        "Breeder / source",
+        "Date received",
+        "Biological unit type",
+        "Parent IDs / generation",
+        "Mother source / passages",
+        "Reference sample",
+        "Genotype panel",
+        "Chemistry / morphology",
+        "Name changes / authority / reason",
+        "Affected inventory"
+      ],
+      "decisionPrompt": "What biological unit does the name actually refer to, and is that identity reproducibly supported?"
+    }
+  ],
+  "qualityRules": [
+    "Keep commercial labels separate from genetic evidence.",
+    "Reference genomes are coordinate models, not universal genomes.",
+    "Record model assumptions for population structure.",
+    "Use controlled biological-unit terminology.",
+    "Preserve name changes and identity conflicts in version history."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

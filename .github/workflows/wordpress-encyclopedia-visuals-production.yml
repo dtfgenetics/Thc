@@ -1,28 +1,40 @@
 name: Publish Approved THC Encyclopedia Visuals to WordPress Production
 
 on:
-  workflow_run:
-    workflows:
-      - Repair THC Encyclopedia Missing Production Lessons
-    types: [completed]
   push:
     branches:
       - main
     paths:
       - site/wordpress/education/encyclopedia-deployment-target.json
       - scripts/attach-wordpress-encyclopedia-visuals.mjs
+      - scripts/lib/encyclopedia-visual-attribution.mjs
+      - scripts/audit-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/test-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/test-encyclopedia-attribution-map.mjs
       - 'scripts/publish-wordpress-encyclopedia-*.mjs'
       - scripts/build-encyclopedia-full-publication-manifest.mjs
       - content/encyclopedia/review/owner-publication-authorization-2026-10-03.json
       - scripts/verify-wordpress-encyclopedia-full-live.mjs
       - scripts/filter-encyclopedia-visual-map-for-publication.mjs
       - scripts/build-encyclopedia-teaching-visuals.mjs
+      - data/encyclopedia-approved-visual-alt-sources.json
       - scripts/build-encyclopedia-visual-production-queue.mjs
       - package.json
       - 'site/wordpress/education/encyclopedia/**'
       - '.github/workflows/wordpress-encyclopedia-visuals-production.yml'
       - '.github/workflows/wordpress-encyclopedia-production.yml'
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Preview, publish root tip, publish approved Volume 03 figures only, or run the full release
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - root-tip
+          - volume-03
+          - full
 
 concurrency:
   group: dtfseeds-encyclopedia-production
@@ -34,15 +46,41 @@ permissions:
   issues: write
 
 jobs:
+  preview:
+    name: Validate the approved visual plan without production access
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.scope == 'preview'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and validate the plan without WordPress credentials
+        run: |
+          set -euo pipefail
+          node scripts/build-encyclopedia-full-publication-manifest.mjs
+          node scripts/validate-encyclopedia-release-control.mjs site/wordpress/education/encyclopedia/full-420-production-batch.generated.json
+          node scripts/build-encyclopedia-teaching-visuals.mjs
+          node scripts/filter-encyclopedia-visual-map-for-publication.mjs
+          node scripts/test-wordpress-encyclopedia-visual-parity.mjs
+          node scripts/test-encyclopedia-attribution-map.mjs
+          echo 'Preview only. No WordPress writes were attempted.' >> "$GITHUB_STEP_SUMMARY"
+
   publish:
     name: Publish and verify approved encyclopedia lesson visuals
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.scope == 'root-tip' || inputs.scope == 'volume-03' || inputs.scope == 'full')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment:
       name: production
       url: https://dtfseeds.com/learn/encyclopedia/
     env:
+      ENCYCLOPEDIA_VISUAL_RELEASE_MODE: ${{ inputs.scope }}
       WP_SITE_URL: https://dtfseeds.com
       WP_API_USERNAME: ${{ secrets.WP_API_USERNAME }}
       WP_API_PASSWORD: ${{ secrets.WP_API_PASSWORD }}
@@ -55,7 +93,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -74,6 +113,7 @@ jobs:
           node scripts/validate-encyclopedia-release-control.mjs "$ENCYCLOPEDIA_FULL_BATCH_FILE"
 
       - name: Synchronize all publication-authorized encyclopedia pages
+        if: inputs.scope == 'full'
         id: canonical_sync
         shell: bash
         env:
@@ -91,7 +131,7 @@ jobs:
           echo "expected=$expected" >> "$GITHUB_OUTPUT"
           echo "report=$report" >> "$GITHUB_OUTPUT"
 
-      - name: Verify all publication-authorized lesson routes before visual writes
+      - name: Verify the authorized lesson routes in this release before visual writes
         shell: bash
         run: |
           set -euo pipefail
@@ -114,8 +154,9 @@ jobs:
           test -n "${WP_API_USERNAME:-}"
           test -n "${WP_API_PASSWORD:-}"
           node --check scripts/attach-wordpress-encyclopedia-visuals.mjs
-          node - <<'NODE'
-          const fs=require('fs');
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import { assertVisualWriteScope, visualReleaseScope } from './scripts/lib/encyclopedia-visual-release-scope.mjs';
           const map=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_VISUAL_MAP,'utf8'));
           if(map.schemaVersion!==1 || map.batch!=='encyclopedia-authorized-approved-raster-visuals-v2' || !Array.isArray(map.items)) throw new Error('Unexpected approved encyclopedia visual map.');
           const manifest=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_FULL_BATCH_FILE,'utf8'));
@@ -124,6 +165,7 @@ jobs:
           if(new Set(ids).size!==ids.length) throw new Error('Approved visual map contains duplicate lesson IDs.');
           if(ids.some(id=>!authorized.has(id))) throw new Error('Approved visual map contains a lesson that is not publication-authorized.');
           if(map.publishableApprovedRasterCount!==ids.length) throw new Error('Approved visual-map count does not match items.');
+          assertVisualWriteScope(map.items,visualReleaseScope());
           for(const item of map.items){
             if(item.assetKind!=='existing-canonical-raster') throw new Error(`${item.id}: non-canonical visual reached the production map.`);
             const p=`site/wordpress/assets/infographics/${item.assetPath}`;
@@ -131,7 +173,8 @@ jobs:
           }
           console.log(`Validated ${map.items.length} approved canonical lesson-to-visual mappings; review-pending generated candidates remain held.`);
           NODE
-          echo "approved_count=$(node -p \"require('./' + process.env.ENCYCLOPEDIA_VISUAL_MAP).items.length\")" >> "$GITHUB_OUTPUT"
+          approved_count="$(node -p "require('./' + process.env.ENCYCLOPEDIA_VISUAL_MAP).items.length")"
+          echo "approved_count=$approved_count" >> "$GITHUB_OUTPUT"
 
       - name: Attach existing WordPress media to encyclopedia lessons
         if: ${{ steps.validate.outputs.approved_count != '0' }}
@@ -148,7 +191,7 @@ jobs:
           echo "canonical=$(node -p "require(process.argv[1]).existingCanonicalRepositoryAssetsReused||0" "$report")" >> "$GITHUB_OUTPUT"
           echo "uploads=$(node -p "require(process.argv[1]).newMediaUploads" "$report")" >> "$GITHUB_OUTPUT"
 
-      - name: Verify all publication-authorized visitor-facing lesson visuals
+      - name: Verify the released visitor-facing lesson visuals
         if: ${{ steps.publish.outcome == 'success' }}
         id: verify
         shell: bash
@@ -230,7 +273,8 @@ jobs:
           UPLOADS: ${{ steps.publish.outputs.uploads }}
         run: |
           {
-            echo '## THC encyclopedia full canonical + visual production'
+            echo '## THC Encyclopedia visual production'
+            echo "- Release scope: **${ENCYCLOPEDIA_VISUAL_RELEASE_MODE}**"
             echo
             echo "- Result: **${JOB_STATUS:-unknown}**"
             echo "- Canonical authorized-page sync: **${CANONICAL_SYNC:-not-run}**"

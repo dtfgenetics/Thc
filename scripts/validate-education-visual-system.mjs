@@ -111,8 +111,16 @@ assert(!/<img\b/i.test(library),'Static visual library must not reintroduce unap
 const encyclopediaVisualPublisher=fs.readFileSync(path.join(root,'scripts/attach-wordpress-encyclopedia-visuals.mjs'),'utf8');
 assert(encyclopediaVisualPublisher.includes('async function verifyStoredVisual(x)'),'Encyclopedia visual publisher must verify authenticated WordPress storage after each write');
 assert(encyclopediaVisualPublisher.includes('?context=edit'),'Encyclopedia visual publisher must read authenticated raw content after each write');
-assert(encyclopediaVisualPublisher.includes('storedContentVerified:false'),'Encyclopedia visual publisher must track the mutation before storage verification so rollback includes false-positive writes');
-assert(encyclopediaVisualPublisher.includes('mutation.storedContentVerified=true'),'Encyclopedia visual publisher must only mark stored-content verification after the authenticated read passes');
+const encyclopediaVisualWrite=fs.readFileSync(path.join(root,'scripts/lib/encyclopedia-visual-page-write.mjs'),'utf8');
+assert(encyclopediaVisualPublisher.includes('readVerified:verifyStoredVisual'),'Encyclopedia visual writes must use the authenticated storage verifier');
+assert(encyclopediaVisualPublisher.includes('mutatedVisualPages(updated).reverse()'),'Encyclopedia rollback must include writes in reverse order and exclude unchanged lessons');
+assert(encyclopediaVisualWrite.includes('storedContentVerified:false'),'The write report must start unverified');
+const visualWriteStart=encyclopediaVisualWrite.indexOf('const page=await post(x,content);');
+const visualWriteRecorded=encyclopediaVisualWrite.indexOf('records.push(mutation);',visualWriteStart);
+const visualWriteVerified=encyclopediaVisualWrite.indexOf('await readVerified(x);',visualWriteRecorded);
+const visualWriteMarked=encyclopediaVisualWrite.indexOf('mutation.storedContentVerified=true;',visualWriteVerified);
+assert(visualWriteStart>=0&&visualWriteRecorded>visualWriteStart&&visualWriteVerified>visualWriteRecorded&&visualWriteMarked>visualWriteVerified,
+  'Encyclopedia visual writes must enter the rollback record before authenticated readback and be marked verified only after it passes');
 assert(encyclopediaVisualPublisher.includes('WordPress stored-content verification is missing the mapped media URL.'),'Encyclopedia visual publisher must reject stored content that loses the mapped media URL');
 assert(encyclopediaVisualPublisher.includes('WordPress stored-content verification lost the canonical lesson identity marker.'),'Encyclopedia visual publisher must preserve canonical lesson identity during visual writes');
 const transientSetMatch=encyclopediaVisualPublisher.match(/const\s+transientStatuses\s*=\s*new Set\(\[([^\]]+)\]\)/);

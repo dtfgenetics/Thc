@@ -59,7 +59,7 @@ jobs:
           };
           requireText(html, '<link rel="canonical" href="https://dtfseeds.com/games/grow-room-defense/">', 'canonical route');
           requireText(html, 'id="grow-room-defense-data"', 'embedded IPM data');
-          requireText(html, '<script src="./app.js" defer></script>', 'classic deferred entrypoint');
+          requireText(html, '<script src="./app.js?v=arcade-20261217-1" defer></script>', 'classic deferred entrypoint');
           requireText(html, 'Education boundary:', 'education boundary');
           requireText(runtime, 'expected three plant benches', 'lane contract');
           requireText(runtime, 'expected eight pressure types', 'threat contract');

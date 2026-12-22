@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-REPRO-002",
+  "title": "Stretch, Male Flower, Pollen Viability, Transport, and Female Receptivity Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide developmental and reproductive-risk records for THC-ENC-206 through THC-ENC-210.",
+  "lessonIds": [
+    "THC-ENC-206",
+    "THC-ENC-207",
+    "THC-ENC-208",
+    "THC-ENC-209",
+    "THC-ENC-210"
+  ],
+  "sections": [
+    {
+      "id": "stretch",
+      "supportsLesson": "THC-ENC-206",
+      "title": "Early-Flower Stretch Record",
+      "fields": [
+        "Plant ID",
+        "Baseline height",
+        "Marked branch lengths",
+        "Selected internode lengths",
+        "Canopy width",
+        "Repeated measurements",
+        "Actual photoperiod",
+        "PPFD / DLI",
+        "Temperature / RH",
+        "Spacing",
+        "Root-zone state",
+        "Training events",
+        "Absolute change",
+        "Percent change"
+      ],
+      "decisionPrompt": "What is the measured elongation response of this plant or cultivar under the documented conditions?"
+    },
+    {
+      "id": "male-development",
+      "supportsLesson": "THC-ENC-207",
+      "title": "Male Floral Development and Anthesis Record",
+      "fields": [
+        "Plant / branch ID",
+        "Closed floral clusters",
+        "Expanding staminate flowers",
+        "First open flower",
+        "Exposed anthers",
+        "First pollen release",
+        "Date / time of observations",
+        "Temperature / RH / airflow",
+        "Precipitation / irrigation contact",
+        "Pollen test sample ID",
+        "Viability kept separate from appearance"
+      ],
+      "decisionPrompt": "Which reproductive stage is actually observed, and what does it establish about pollen release versus viability?"
+    },
+    {
+      "id": "pollen-viability",
+      "supportsLesson": "THC-ENC-208",
+      "title": "Pollen Structure and Viability Record",
+      "fields": [
+        "Pollen-parent ID",
+        "Collection stage",
+        "Collection date",
+        "Sample age",
+        "Assay method",
+        "Germination medium / conditions",
+        "Scoring definition",
+        "Magnification",
+        "Grains scored",
+        "Germinated / viable count",
+        "Storage temperature",
+        "Desiccation / drying treatment",
+        "Container",
+        "Freeze-thaw events"
+      ],
+      "decisionPrompt": "Does the assay demonstrate functional germination capacity or only structural integrity?"
+    },
+    {
+      "id": "pollen-transport",
+      "supportsLesson": "THC-ENC-209",
+      "title": "Pollen Release, Transport, and Deposition Record",
+      "fields": [
+        "Pollen source ID",
+        "Number / size of pollen-producing plants",
+        "Anthesis stage",
+        "Duration of pollen shed",
+        "Fan / wind direction and speed",
+        "Ventilation / pressure changes",
+        "Source-recipient distance",
+        "Barriers / doors / vents",
+        "Temperature / RH / wetting events",
+        "Deposited-pollen observations",
+        "Later seed set",
+        "Parentage evidence"
+      ],
+      "decisionPrompt": "What is known about pollen movement and deposition, and what still remains unproven about fertilization or parentage?"
+    },
+    {
+      "id": "female-receptivity",
+      "supportsLesson": "THC-ENC-210",
+      "title": "Female Floral Development and Receptivity Record",
+      "fields": [
+        "Plant / branch / node",
+        "Flower cohort",
+        "Fresh-stigma stage",
+        "Older-stigma stage",
+        "Post-pollination / senescence changes",
+        "Pollination date / pollen parent",
+        "Temperature / RH / water stress",
+        "Ovary enlargement",
+        "Seed development",
+        "Parentage record"
+      ],
+      "decisionPrompt": "Does the evidence support exposure, fertilization, or only a visual change in reproductive tissue?"
+    }
+  ],
+  "qualityRules": [
+    "Keep pollen abundance, viability, deposition, and fertilization as separate endpoints.",
+    "Record time and plant position for asynchronous reproductive development.",
+    "Avoid universal isolation distances.",
+    "Do not use stigma color as a direct receptivity assay.",
+    "Use explicit denominators and assay methods for viability."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

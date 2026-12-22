@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CANNA-001",
+  "title": "Cannabinoid Synthases, Varins, Acid/Neutral Forms, and Decarboxylation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide molecular, analytical, and chemical-transformation records for THC-ENC-231 through THC-ENC-235.",
+  "lessonIds": [
+    "THC-ENC-231",
+    "THC-ENC-232",
+    "THC-ENC-233",
+    "THC-ENC-234",
+    "THC-ENC-235"
+  ],
+  "sections": [
+    {
+      "id": "cbdas",
+      "supportsLesson": "THC-ENC-231",
+      "title": "CBDA-Synthase Evidence Record",
+      "fields": [
+        "Plant ID",
+        "Marker / sequence / haplotype",
+        "Validation population",
+        "Coding sequence / transcript / protein / enzyme evidence",
+        "CBGA / CBDA / CBD / THCA / THC",
+        "Analytical platform / standards",
+        "Moisture basis / replicate / uncertainty",
+        "Tissue / position / stage",
+        "Storage / preparation",
+        "Claim type"
+      ],
+      "decisionPrompt": "Is the evidence genetic, functional, or chemical, and are those layers being conflated?"
+    },
+    {
+      "id": "cbcas",
+      "supportsLesson": "THC-ENC-232",
+      "title": "CBCA-Synthase and Minor-Pathway Record",
+      "fields": [
+        "Plant / sample ID",
+        "Minor cannabinoid analyte",
+        "Authentic standard / retention / MS evidence",
+        "Concentration / LOD / LOQ",
+        "Synthase gene / allele",
+        "Locus / expression",
+        "Recombinant / purified enzyme assay",
+        "Substrates / products / controls",
+        "Mechanism class: enzymatic / association / chemical transformation / inference",
+        "Blanks / carryover / raw-data reference"
+      ],
+      "decisionPrompt": "Does the low-level analyte or synthase evidence support a dedicated biological pathway, or is the mechanism still unresolved?"
+    },
+    {
+      "id": "varins",
+      "supportsLesson": "THC-ENC-233",
+      "title": "Varin Cannabinoid and Alternate-Precursor Record",
+      "fields": [
+        "Plant / pedigree / accession",
+        "THCVA / THCV / CBDVA / CBDV / CBGVA",
+        "Corresponding pentyl cannabinoids",
+        "Absolute concentration / ratios",
+        "Analytical method / standards",
+        "Moisture basis",
+        "Stage / tissue / storage",
+        "Synthase marker / sequence",
+        "Parental chemotypes",
+        "Family structure / population size",
+        "Segregation model",
+        "Reconstructed-pathway evidence"
+      ],
+      "decisionPrompt": "Is a C3-rich profile reproducible and inherited, and what does it establish about alternate precursor use?"
+    },
+    {
+      "id": "acid-neutral",
+      "supportsLesson": "THC-ENC-234",
+      "title": "Acidic vs Neutral Cannabinoid Record",
+      "fields": [
+        "Acidic analytes",
+        "Neutral analytes",
+        "LC / GC / other method",
+        "Sample preparation / derivatization",
+        "Standards / calibration",
+        "LOD / LOQ",
+        "Total-potential formula",
+        "Mass-conversion factor",
+        "Tissue / harvest state",
+        "Moisture basis",
+        "Homogenization",
+        "Replicates / uncertainty"
+      ],
+      "decisionPrompt": "Which values are directly measured and which are calculated totals, and are the molecular-mass corrections explicit?"
+    },
+    {
+      "id": "decarb",
+      "supportsLesson": "THC-ENC-235",
+      "title": "Decarboxylation Chemistry Record",
+      "fields": [
+        "Matrix / tissue / extract",
+        "Mass / moisture / particle state",
+        "Starting acid/neutral profile",
+        "Measured sample temperature",
+        "Elapsed time",
+        "Atmosphere / headspace / vessel",
+        "Oxygen / light exposure",
+        "Time-series samples",
+        "Acidic cannabinoids",
+        "Expected neutral products",
+        "Relevant degradants",
+        "Unexplained loss",
+        "Analytical method / standards / uncertainty"
+      ],
+      "decisionPrompt": "Does the data support a kinetic transformation under stated conditions, or only a before/after chemical difference?"
+    }
+  ],
+  "qualityRules": [
+    "Do not equate markers with regulatory or quantitative outcomes.",
+    "Use authentic standards and QC for low-level analytes.",
+    "Keep direct measurements separate from calculated totals.",
+    "Record actual sample temperature rather than set point when interpreting kinetics.",
+    "Do not turn decarboxylation chemistry into an operational processing recipe."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
