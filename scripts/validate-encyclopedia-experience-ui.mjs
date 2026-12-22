@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 
 const read=p=>fs.readFileSync(p,'utf8');
 const html=read('site/public-route-patch/learn/encyclopedia/index.html');
@@ -11,7 +12,9 @@ const requireText=(src,needle,msg)=>{if(!src.includes(needle))errors.push(msg)};
 
 requireText(html,'data-visual-filters','Encyclopedia UI is missing teaching-visual readiness filters.');
 requireText(html,'data-sort','Encyclopedia UI is missing explicit lesson sorting.');
-requireText(html,'class="quick-start"','Encyclopedia UI is missing goal-based fast paths.');
+if(!/class="[^"]*\bquick-start\b[^"]*"/.test(html))errors.push('Encyclopedia UI is missing goal-based fast paths.');
+requireText(html,'data-filter-panel','Missing optional advanced filters.');
+requireText(html,'data-subject-panel','Missing optional subject browser.');
 requireText(html,'registered lessons','Hero stats must label the total as registered lessons.');
 if(/@media\(max-width:940px\)[^{]*\{[^}]*\.nav\{display:none/.test(html))errors.push('Primary navigation must not disappear on tablet/mobile.');
 requireText(html,'overflow-x:auto','Mobile/tablet navigation must remain reachable through horizontal overflow.');
@@ -32,4 +35,5 @@ if(errors.length){
   errors.forEach(x=>console.error(' - '+x));
   process.exit(1);
 }
+execFileSync(process.execPath,['--test','scripts/test/encyclopedia-disclosure.test.mjs'],{stdio:'inherit'});
 console.log('Encyclopedia experience UI PASS: visual readiness, sorting, fast paths, permanent routes, and mobile navigation are protected.');
