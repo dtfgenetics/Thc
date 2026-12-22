@@ -1,21 +1,16 @@
+import {readPracticalResourceRegistry} from './lib/encyclopedia-practical-resource-registry.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const root=process.cwd();
 const encRoot=path.join(root,'content','encyclopedia');
-const registryPath=path.join(encRoot,'downloads','registry.json');
 const errors=[];
 const warnings=[];
 
 const readJson=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const arr=v=>Array.isArray(v)?v:[];
 
-if(!fs.existsSync(registryPath)){
-  console.error('Missing encyclopedia practical-resource registry.');
-  process.exit(1);
-}
-
-const registry=readJson(registryPath);
+const registry=readPracticalResourceRegistry(root);
 const resources=arr(registry.resources);
 const byId=new Map();
 
