@@ -146,3 +146,15 @@ test('IPv4 preflight preserves the final URL for canonical lesson verification',
   `;
   await promisify(execFile)(process.execPath,['--input-type=module','--eval',fixture,bootstrap],{timeout:10000});
 });
+
+ test('content-only fast path retains governance and full builds for unknown scope',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/dtfseeds-education-assets.yml',import.meta.url),'utf8');
+  assert.match(workflow,/fetch-depth: 0/);
+  assert.match(workflow,/full=true/);
+  assert.match(workflow,/git diff --no-renames --name-only -z/);
+  assert.match(workflow,/\*\) full=true; break/);
+  assert.match(workflow,/Validate education visual governance and encyclopedia coverage queue\n\s*shell:/);
+  for(const step of ['Build responsive WebP derivatives','Upload validated asset package']) {
+    assert.ok(workflow.includes(step+"\n        if: steps.scope.outputs.full == 'true'"));
+  }
+});

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {readPracticalResourceRegistry} from './lib/encyclopedia-practical-resource-registry.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { approvedVisualInventory, uniqueApprovedVisuals } from './lib/encyclopedia-approved-visuals.mjs';
@@ -23,9 +24,7 @@ const sourceQueue = read('data/encyclopedia-source-resolution-queue.json');
 const evidencePriority = fs.existsSync(path.join(root,'data','encyclopedia-evidence-priority.json'))
   ? read('data/encyclopedia-evidence-priority.json')
   : { lessons: [] };
-const practicalRegistry = fs.existsSync(path.join(root,'content','encyclopedia','downloads','registry.json'))
-  ? read('content/encyclopedia/downloads/registry.json')
-  : { resources: [] };
+const practicalRegistry=readPracticalResourceRegistry(root);
 
 const byId = (rows,label,requireAll=false) => indexArtifact(rows,registryState.entries,label,requireAll);
 const scoreById = byId(scorecard.lessons,'completion scorecard',true);

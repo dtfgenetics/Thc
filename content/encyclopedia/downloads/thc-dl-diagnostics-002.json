@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-DIAG-002",
+  "title": "Water Balance, Oedema, Heat, Cold, and High-Light Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide environmental and plant-response records for THC-ENC-266 through THC-ENC-270.",
+  "lessonIds": [
+    "THC-ENC-266",
+    "THC-ENC-267",
+    "THC-ENC-268",
+    "THC-ENC-269",
+    "THC-ENC-270"
+  ],
+  "sections": [
+    {
+      "id": "wilting",
+      "supportsLesson": "THC-ENC-266",
+      "title": "Wet-vs-Dry Media Wilt Record",
+      "fields": [
+        "Plant / zone ID",
+        "Container mass / VWC / water-potential method",
+        "Multiple root-zone positions",
+        "Irrigation timing / drainage / dryback",
+        "Root color / texture / odor",
+        "Root-zone temperature / pH / EC",
+        "Air / leaf temperature",
+        "RH / VPD / airflow",
+        "Time of day",
+        "Recovery as demand falls",
+        "Wilt score",
+        "Water use",
+        "Emitter output / distribution",
+        "Runoff / drainage",
+        "Controlled corrective action",
+        "Response"
+      ],
+      "decisionPrompt": "Is wilt driven by water shortage, atmospheric demand, delivery failure, hydraulic interruption, or impaired wet-root uptake?"
+    },
+    {
+      "id": "oedema",
+      "supportsLesson": "THC-ENC-267",
+      "title": "Oedema and Water-Imbalance Record",
+      "fields": [
+        "Plant / tissue ID",
+        "Blister / swelling / rupture / corking / browning stage",
+        "Surface / leaf age",
+        "Image IDs",
+        "Irrigation time",
+        "Substrate moisture / drainage",
+        "Root-zone temperature",
+        "Wet-period duration",
+        "Leaf / air temperature",
+        "RH / dew point / VPD",
+        "Light / airflow / surface wetness",
+        "Pest / pathogen findings",
+        "Spray / residue / salt evidence",
+        "New-lesion trend after correction",
+        "New-growth quality"
+      ],
+      "decisionPrompt": "Does the evidence support a physiological water-imbalance hypothesis, and do new lesions stop when the supported environmental cause is corrected?"
+    },
+    {
+      "id": "heat",
+      "supportsLesson": "THC-ENC-268",
+      "title": "Heat Exposure and Recovery Record",
+      "fields": [
+        "Air / leaf / root / solution temperature",
+        "Sensor / instrument",
+        "Peak / minimum",
+        "Exposure duration",
+        "Rate of change",
+        "PPFD / DLI / photoperiod",
+        "RH / VPD / airflow / CO2 context",
+        "Irrigation / substrate moisture / roots",
+        "pH / EC",
+        "Wilt / curl / necrosis distribution",
+        "Gas exchange / fluorescence if available",
+        "Recovery time",
+        "New-growth quality",
+        "Persistent injury",
+        "Sensor accuracy / sampling interval"
+      ],
+      "decisionPrompt": "Does tissue-temperature exposure plus functional response support heat stress rather than another top-canopy or root-zone disorder?"
+    },
+    {
+      "id": "cold",
+      "supportsLesson": "THC-ENC-269",
+      "title": "Cold, Chilling, and Root-Zone Temperature Record",
+      "fields": [
+        "Air / leaf / root / solution minimums",
+        "Exposure duration",
+        "Cooling / rewarming rate",
+        "Sensor location / calibration",
+        "Genotype / plant age / stage",
+        "Acclimation history",
+        "Immediate / delayed symptom onset",
+        "PPFD / DLI",
+        "RH / dew point / condensation",
+        "Substrate moisture / irrigation",
+        "Root condition / water use",
+        "pH / EC",
+        "Fluorescence / leakage method if used",
+        "New-growth recovery"
+      ],
+      "decisionPrompt": "Does the evidence support chilling, freezing, cold-root limitation, condensation-related injury, or a combined light/cold effect?"
+    },
+    {
+      "id": "high-light",
+      "supportsLesson": "THC-ENC-270",
+      "title": "High-Light and Photoinhibition Record",
+      "fields": [
+        "Calibrated PPFD / ePPFD method",
+        "DLI / photoperiod",
+        "Fixture setting / spatial grid",
+        "Leaf / canopy position",
+        "Spectrum if relevant",
+        "Leaf / air temperature",
+        "RH / VPD / airflow / CO2",
+        "Irrigation / substrate moisture / roots",
+        "pH / EC",
+        "Fv/Fm / gas exchange / chlorophyll protocol if used",
+        "Previous light level",
+        "Rate / date of transition",
+        "Symptom onset",
+        "New-growth response",
+        "Response after correction"
+      ],
+      "decisionPrompt": "Is the injury best explained by photon exposure, thermal load, water limitation, acclimation history, or another interacting cause?"
+    }
+  ],
+  "qualityRules": [
+    "Use measured tissue and root-zone conditions rather than room averages alone.",
+    "Record exposure duration and timing, not just peak values.",
+    "Keep physiological indicators separate from causal diagnosis.",
+    "Document sensor method and uncertainty.",
+    "Judge recovery using new growth and functional response rather than expecting damaged tissue to normalize."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

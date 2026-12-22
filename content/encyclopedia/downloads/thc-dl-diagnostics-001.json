@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-DIAG-001",
+  "title": "Diagnostic Pattern, Chlorosis, Necrosis, and Distortion Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide structured observation, differential-diagnosis, and verification records for THC-ENC-261 through THC-ENC-265.",
+  "lessonIds": [
+    "THC-ENC-261",
+    "THC-ENC-262",
+    "THC-ENC-263",
+    "THC-ENC-264",
+    "THC-ENC-265"
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "supportsLesson": "THC-ENC-261",
+      "title": "Pattern-Before-Product Diagnostic Record",
+      "fields": [
+        "Case ID / date / zone",
+        "Genotype / cultivar",
+        "Plant age / propagation source",
+        "First detection",
+        "Incidence / severity",
+        "Symptom vocabulary",
+        "Plant / organ age",
+        "Canopy position",
+        "Spatial pattern",
+        "Progression",
+        "Matched unaffected control",
+        "Roots / irrigation / moisture / drainage",
+        "Root-zone pH / EC / source water",
+        "Nutrient recipe / recent change",
+        "Air / leaf temperature",
+        "RH / VPD method",
+        "Light / airflow / CO2 context",
+        "Pest / disease signs",
+        "Chemical / cleaner / fertilizer history",
+        "Samples / laboratory results",
+        "Ranked hypotheses",
+        "Discriminating test",
+        "Stop / acceptance criteria",
+        "Response / recurrence"
+      ],
+      "decisionPrompt": "Which hypothesis best explains the complete pattern, and which next observation would most efficiently discriminate it from the alternatives?"
+    },
+    {
+      "id": "distribution",
+      "supportsLesson": "THC-ENC-262",
+      "title": "Tissue-Age and Location Pattern Record",
+      "fields": [
+        "Plant ID",
+        "Propagation age / stage",
+        "Node / branch",
+        "Leaf expansion class",
+        "First affected tissue age",
+        "Canopy height / orientation",
+        "Fixture / fan / wall distance",
+        "Shade / exposure",
+        "Progression direction",
+        "Symmetry",
+        "New-growth response",
+        "Irrigation / airflow / light zone relationship",
+        "pH / EC / root status",
+        "Tissue / media analysis",
+        "Emitter output",
+        "Matched unaffected control"
+      ],
+      "decisionPrompt": "Does symptom location support a developmental or exposure pattern, or is the location being overinterpreted without corroborating evidence?"
+    },
+    {
+      "id": "chlorosis",
+      "supportsLesson": "THC-ENC-263",
+      "title": "Chlorosis Pattern and Analytical Context Record",
+      "fields": [
+        "Plant / leaf ID",
+        "Uniform / interveinal / marginal / mottled / localized pattern",
+        "Affected percentage",
+        "Node / leaf age / canopy position",
+        "Symmetry / orientation",
+        "Progression",
+        "Root condition",
+        "Irrigation / substrate moisture / drainage",
+        "pH / EC / water chemistry",
+        "Nutrient recipe",
+        "Light / air / leaf / root temperature",
+        "Pest / disease inspection",
+        "Tissue / media / solution sample ID",
+        "Laboratory method / units",
+        "Reference comparator",
+        "Biological replication"
+      ],
+      "decisionPrompt": "Which explanations remain plausible after root-zone, environmental, biological, and analytical evidence are considered together?"
+    },
+    {
+      "id": "necrosis",
+      "supportsLesson": "THC-ENC-264",
+      "title": "Necrosis, Scorch, and Margin Injury Record",
+      "fields": [
+        "Plant / tissue ID",
+        "Tip / margin / interveinal / spot / contact / sector pattern",
+        "Lesion size / border / surface",
+        "Leaf age / node",
+        "Canopy / orientation",
+        "Contact / fixture / fan geometry",
+        "Turgor distal to lesion",
+        "Substrate moisture distribution",
+        "Irrigation / drainage",
+        "Root status",
+        "pH / EC / source water",
+        "Leaf / air temperature",
+        "Airflow",
+        "Cold / heat events",
+        "Spray / chemical / cleaner history",
+        "Pest / pathogen evidence",
+        "Matched control"
+      ],
+      "decisionPrompt": "Is the injury pattern better explained by water/root, exposure, chemical, biological, or mechanical evidence, and what remains uncertain?"
+    },
+    {
+      "id": "distortion",
+      "supportsLesson": "THC-ENC-265",
+      "title": "Leaf Curl, Cupping, and Distortion Record",
+      "fields": [
+        "Plant ID",
+        "Upward / downward curl",
+        "Rolling / twisting / puckering / blistering",
+        "Narrow growth / asymmetry / petiole angle",
+        "Severity",
+        "Node / leaf age",
+        "Meristem involvement",
+        "Progression through new leaves",
+        "Air / leaf / root temperature",
+        "Light / RH / VPD / airflow",
+        "Irrigation / root status",
+        "pH / EC / salinity",
+        "Magnified pest inspection",
+        "Disease evidence",
+        "Spray / cleaning / drift history",
+        "Tie / trellis / fan / fixture contact",
+        "Timing"
+      ],
+      "decisionPrompt": "Does the evidence support an active causal process, residual structural damage, or an unresolved differential?"
+    }
+  ],
+  "qualityRules": [
+    "Describe patterns before naming causes.",
+    "Preserve affected and matched unaffected comparisons.",
+    "Do not diagnose nutrient disorders from appearance alone.",
+    "Separate old structural damage from active injury.",
+    "Verify a hypothesis with a discriminating observation or controlled correction before closing the case."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
