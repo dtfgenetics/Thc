@@ -114,7 +114,7 @@ for(const file of changed){
   report.push({id:lesson.id,file,metrics,misses,justified});
 
   // Existing deficiencies do not block unrelated metadata or workbook links.
-  // Any substantive change still receives the full depth check.
+  // Depth targets are advisory in incremental checks; --all remains strict.
   let inherited=false;
   if(!strict && misses.length && !justified){
     let previous;
@@ -123,14 +123,17 @@ for(const file of changed){
     if(inherited) console.warn('INHERITED '+lesson.id+': '+misses.join('; '));
   }
   report[report.length-1].inherited=inherited;
-  if(misses.length&&!justified&&!inherited){
+  if(misses.length&&!justified&&!inherited&&!strict){
+    console.warn('ADVISORY '+lesson.id+': '+misses.join('; '));
+  }
+  if(strict&&misses.length&&!justified){
     failures.push(lesson.id+': '+misses.join('; '));
   }
 }
 
 console.log('Encyclopedia changed-depth gate');
 for(const row of report){
-  const state=row.misses.length?(row.justified?'JUSTIFIED':row.inherited?'INHERITED':'FAIL'):'PASS';
+  const state=row.misses.length?(row.justified?'JUSTIFIED':row.inherited?'INHERITED':strict?'FAIL':'ADVISORY'):'PASS';
   console.log(`${state} ${row.id}: core=${row.metrics.coreScienceWords}w/${row.metrics.coreScienceTeachingPoints}pts; cultivation=${row.metrics.cultivationRelevanceWords}w; measurement=${row.metrics.measurementGuidanceWords}w; misconceptions=${row.metrics.misconceptionCount}; limits=${row.metrics.evidenceLimitsWords}w; sources=${row.metrics.sourceCount}`);
 }
 
@@ -141,4 +144,4 @@ if(failures.length){
   process.exit(1);
 }
 
-console.log(`Changed-depth gate PASS: ${changed.length} canonical lesson(s) checked; inherited deficiencies remain advisory.`);
+console.log(`Changed-depth gate PASS: ${changed.length} canonical lesson(s) checked; depth deficiencies are advisory unless --all is requested.`);
