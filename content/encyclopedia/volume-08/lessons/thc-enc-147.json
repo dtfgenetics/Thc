@@ -24,11 +24,13 @@
   "coreScience": [
     "A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
     "Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
-    "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful."
+    "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful.",
+    "Genotype-by-environment interaction exists when genetic differences do not have the same magnitude or ranking across environments. A crossover interaction is especially important because the genotype that performs best in one environment may not be best in another. Interaction can arise from differences in temperature response, light use, water relations, disease pressure, developmental timing, or many other mechanisms. Detecting it requires replicated genotypes across defined environments and a statistical model that keeps genotype, environment, and their interaction separate; comparing unrelated trials without common checks is much weaker evidence."
   ],
   "cultivationRelevance": [
     "Trial promising cultivars across the real production envelope before scaling. Include a common check genotype and replicated positions so room drift and spatial gradients can be separated from genetics.",
-    "Use matched chemistry sampling and harvest maturity. Comparing one cultivar at peak maturity with another on the same calendar day can create a developmental artifact that looks like GxE."
+    "Use matched chemistry sampling and harvest maturity. Comparing one cultivar at peak maturity with another on the same calendar day can create a developmental artifact that looks like GxE.",
+    "For cultivar or breeding decisions, test candidates across the environments they are expected to encounter rather than selecting solely from one room or season. Stable performance may favor broad adaptation, while consistent superiority in one defined environment can support specific adaptation. Keep environmental measurements with each trial so the interaction can be interpreted biologically."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Decision",
       "requirement": "Broad adaptation, environment-specific placement, retest conditions, and rejected extrapolations."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record genotype identity, environment definitions, common check genotypes, replicate number, block and randomization scheme, light, temperature, humidity, root-zone and management covariates, trait endpoints, statistical model, genotype and environment main effects, interaction effect, rank changes, uncertainty, and whether the pattern repeats in another cycle."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "GxE is just experimental noise: Interactions can be reproducible and central to local adaptation."
   ],
   "evidenceLimits": [
-    "Multi-environment cannabis datasets remain much stronger for hemp than for controlled-environment drug-type germplasm. Environment categories must be measured, not inferred from room labels."
+    "Multi-environment cannabis datasets remain much stronger for hemp than for controlled-environment drug-type germplasm. Environment categories must be measured, not inferred from room labels.",
+    "A significant interaction does not by itself identify the mechanism, and an interaction estimated from a narrow set of environments cannot predict every future condition. Environmental differences must be measured, not inferred only from room or season labels."
   ],
   "crossLinks": "THC-ENC-080, THC-ENC-145-146, THC-ENC-191-200, THC-ENC-341-360, and THC-GROW-030.",
   "sourceNotes": [
