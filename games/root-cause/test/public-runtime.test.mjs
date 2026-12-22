@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -11,8 +12,7 @@ const visualCss = fs.readFileSync('site/public-route-patch/games/root-cause/root
 const responsiveCss = fs.readFileSync('site/public-route-patch/games/root-cause/root-cause-responsive-v3.css', 'utf8');
 
 assert.equal(publicEngine, canonicalEngine, 'public Root Cause engine must match canonical source');
-assert.match(bootstrap, /import\('\.\/runtime\.mjs'\)/);
-assert.ok(bootstrap.length < 1500, 'Root Cause app.js must remain a thin bootstrap');
+assert.equal(bootstrap, buildGame('root-cause'), 'Rebuild with node scripts/build-arcade.mjs');
 assert.match(runtime, /from '\.\/engine\.mjs';/);
 assert.doesNotMatch(html, /src="\.\/engine\.js"/, 'public route must not load the duplicated browser engine');
 assert.equal(fs.existsSync('site/public-route-patch/games/root-cause/engine.js'), false, 'obsolete browser engine duplicate must not be shipped');

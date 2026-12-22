@@ -11,6 +11,10 @@ import {
   selectPhenotype,
   runRank
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("pheno-draft", "Finish six rounds with at least one refresh in reserve.", "draft", "points");
+mission(null, false);
 
 const ui = {
   load: document.querySelector('#load-status'),
@@ -117,6 +121,13 @@ function parentAsLine(card) {
   return { lineId: `card-${card.id}`, label: card.label, family: card.family, hue: card.hue, traits: card.traits };
 }
 
+function projectionSummary(current, parent, goal, data) {
+  const traits = Object.fromEntries(data.traits.map(({ id }) =>
+    [id, (Number(current.traits[id]) + Number(parent.traits[id])) / 2]));
+  const fit = goalFit({ traits }, goal, data);
+  return { fit, delta: fit - goalFit(current, goal, data) };
+}
+
 function projectionFooter(card) {
   const summary = projectionSummary(state.currentLine, card, currentGoal(), data);
   const sign = summary.delta > 0 ? '+' : '';
@@ -125,6 +136,7 @@ function projectionFooter(card) {
 }
 
 function renderStats() {
+  mission(state.code, state.status === 'complete' && state.refreshesRemaining > 0, state.score);
   ui.round.textContent = `${state.round} / ${state.maxRounds}`;
   ui.score.textContent = String(state.score);
   ui.fit.textContent = `${state.currentFit}%`;
@@ -318,6 +330,7 @@ ui.choices.addEventListener('click', (event) => {
     ui.announce.textContent = error instanceof Error ? error.message : String(error);
   } finally {
     actionLocked = false;
+    if (state.phase === "draft") ui.refresh.disabled = state.refreshesRemaining <= 0;
   }
 });
 
@@ -333,6 +346,7 @@ ui.refresh.addEventListener('click', () => {
     ui.announce.textContent = error instanceof Error ? error.message : String(error);
   } finally {
     actionLocked = false;
+    if (state.phase === "draft") ui.refresh.disabled = state.refreshesRemaining <= 0;
   }
 });
 

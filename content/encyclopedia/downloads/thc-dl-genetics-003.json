@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-GEN-003",
+  "title": "Chemotype, Cannabinoid-Synthase, Sex-Marker, Monoecy, and Intersex Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide chemistry/genotype, sex-marker, breeding-system, and reproductive-expression records for THC-ENC-151 through THC-ENC-155.",
+  "lessonIds": [
+    "THC-ENC-151",
+    "THC-ENC-152",
+    "THC-ENC-153",
+    "THC-ENC-154",
+    "THC-ENC-155"
+  ],
+  "sections": [
+    {
+      "id": "chemotype",
+      "supportsLesson": "THC-ENC-151",
+      "title": "Chemotype Classification Record",
+      "fields": [
+        "Plant / tissue / position",
+        "Maturity / date",
+        "Sample mass / drying / storage",
+        "Laboratory / extraction / instrument",
+        "Analyte panel / LOQ / uncertainty",
+        "Fresh/dry basis",
+        "Acid / neutral values",
+        "Total formula",
+        "Chemotype rule / ratios",
+        "Absolute concentrations",
+        "Replicate / historical trend"
+      ],
+      "decisionPrompt": "What chemical phenotype is supported by the sampled material, and is ratio class being confused with potency or yield?"
+    },
+    {
+      "id": "synthase",
+      "supportsLesson": "THC-ENC-152",
+      "title": "THCAS / CBDAS Synthase Evidence Record",
+      "fields": [
+        "Gene / allele / haplotype",
+        "Reference coordinate",
+        "Known paralogs / pseudogenes",
+        "Assay controls / depth",
+        "Allele balance",
+        "Plant ID",
+        "Matched chemistry",
+        "Pedigree / generation",
+        "Segregation counts",
+        "Discordance",
+        "Interpretation / confirmatory chemistry"
+      ],
+      "decisionPrompt": "Does the marker indicate functional capacity, or is matched chemistry required to resolve the phenotype?"
+    },
+    {
+      "id": "sex-marker",
+      "supportsLesson": "THC-ENC-153",
+      "title": "Sex-Linked Marker Record",
+      "fields": [
+        "Plant / sample ID",
+        "Marker names / controls",
+        "Validation population",
+        "Y target / autosomal control",
+        "Replicates / confidence",
+        "Ambiguous / failed calls",
+        "First floral morphology",
+        "Pollen status",
+        "Disposition / retest"
+      ],
+      "decisionPrompt": "Is the assay call valid, and does it predict genetic sex without overclaiming final floral expression?"
+    },
+    {
+      "id": "monoecy",
+      "supportsLesson": "THC-ENC-154",
+      "title": "Monoecy and Sexual-System Record",
+      "fields": [
+        "Population / pedigree",
+        "Marker result",
+        "Staminate / pistillate / bisexual structures",
+        "Node / flower position",
+        "Timing / photoperiod",
+        "Pollen viability",
+        "Seed set",
+        "Progeny sex observations",
+        "Environmental events"
+      ],
+      "decisionPrompt": "Is the observed sexual system stable and heritable, or is the record describing an isolated developmental expression?"
+    },
+    {
+      "id": "intersex",
+      "supportsLesson": "THC-ENC-155",
+      "title": "Intersex Expression Investigation Record",
+      "fields": [
+        "Plant / family ID",
+        "Parents / generation",
+        "Structure type / location / count",
+        "Photo evidence",
+        "Detection timeline",
+        "Light interruptions",
+        "Temperature / water / EC / root injury",
+        "Chemicals / pests / alarms",
+        "Isolation / removal",
+        "Pollen cleanup",
+        "Related-plant inspection",
+        "Progeny follow-up"
+      ],
+      "decisionPrompt": "What is observed, what causal factors are only hypotheses, and how often does the phenotype recur in related material?"
+    }
+  ],
+  "qualityRules": [
+    "Chemotype requires measured chemistry.",
+    "Markers predict within validated scope only.",
+    "Use internal controls for sex assays.",
+    "Separate stable monoecy from sporadic intersex expression.",
+    "Do not assign intersex causation from one stress event."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

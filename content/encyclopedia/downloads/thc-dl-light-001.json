@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-LIGHT-001",
+  "title": "Photon Metrics, Fixture Output, DLI, Photoperiod, and Canopy Measurement Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide photon-band, fixture, DLI, photoperiod, and repeatable canopy-light measurement records for THC-ENC-101 through THC-ENC-105.",
+  "lessonIds": [
+    "THC-ENC-101",
+    "THC-ENC-102",
+    "THC-ENC-103",
+    "THC-ENC-104",
+    "THC-ENC-105"
+  ],
+  "sections": [
+    {
+      "id": "bands",
+      "supportsLesson": "THC-ENC-101",
+      "title": "PAR / ePAR Measurement Record",
+      "fields": [
+        "Measurement band",
+        "Instrument / serial",
+        "Sensor type / cosine response",
+        "Calibration date / correction factor",
+        "Fixture / source",
+        "Dimming / spectrum channels",
+        "Warm-up",
+        "Sensor height / orientation",
+        "Grid location",
+        "Canopy / wall state",
+        "PPFD or ePPFD value",
+        "Timestamp",
+        "Uncertainty"
+      ],
+      "decisionPrompt": "Is the photon value fully specified by wavelength band, instrument, geometry, operating state, and uncertainty?"
+    },
+    {
+      "id": "fixture",
+      "supportsLesson": "THC-ENC-102",
+      "title": "PPF / PPFD Fixture-Delivery Record",
+      "fields": [
+        "Fixture model / age",
+        "Spectrum",
+        "Measured electrical input",
+        "Dimming",
+        "PPF / ePPF basis",
+        "Lab method / test conditions",
+        "Installed fixture count / spacing / height",
+        "PPFD grid",
+        "Mean / min / max",
+        "Crop area",
+        "Photoperiod / kWh",
+        "Biomass / quality endpoint"
+      ],
+      "decisionPrompt": "How much measured fixture output reaches the crop, and what system outcome is being evaluated beyond equipment efficacy?"
+    },
+    {
+      "id": "dli",
+      "supportsLesson": "THC-ENC-103",
+      "title": "Daily Light Integral Record",
+      "fields": [
+        "PAR vs ePAR DLI",
+        "Sensor / calibration",
+        "Logging interval",
+        "Timestamp completeness",
+        "Missing data",
+        "Time-zone / daylight-saving handling",
+        "Sensor location",
+        "Canopy height",
+        "Formula / integration method",
+        "Software version",
+        "Crop stage / photoperiod",
+        "DLI result"
+      ],
+      "decisionPrompt": "Was one complete day integrated correctly from representative photon measurements with consistent units and time boundaries?"
+    },
+    {
+      "id": "photoperiod",
+      "supportsLesson": "THC-ENC-104",
+      "title": "Photoperiod and Daily-Photon Record",
+      "fields": [
+        "Clock-on / off",
+        "Ramps / channel timing",
+        "Time zone",
+        "Measured transitions",
+        "Dark checks",
+        "Sensor threshold / band",
+        "Genotype / source",
+        "Switch date",
+        "First floral marker",
+        "Stretch / milestones",
+        "Day/night environment"
+      ],
+      "decisionPrompt": "What is attributable to photon dose versus light-dark timing, and is the dark period actually intact?"
+    },
+    {
+      "id": "canopy-measurement",
+      "supportsLesson": "THC-ENC-105",
+      "title": "Repeatable Canopy-Light Measurement Record",
+      "fields": [
+        "Purpose / band",
+        "Grid / plane",
+        "Instrument / serial / calibration",
+        "Sensor orientation",
+        "Warm-up",
+        "Fixture IDs / dimming / channels",
+        "Canopy state / height",
+        "Curtain / wall / ambient sunlight state",
+        "Raw grid values",
+        "Mean / min / max / variability",
+        "Map / deviations"
+      ],
+      "decisionPrompt": "Can this map be reproduced later under the same geometry and equipment state?"
+    }
+  ],
+  "qualityRules": [
+    "Always label wavelength band.",
+    "Keep instrument calibration and geometry with every value.",
+    "Do not convert lux to PPFD without source-specific validation.",
+    "Preserve raw grid measurements.",
+    "Do not present phone-camera estimates as universally absolute without calibration evidence."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

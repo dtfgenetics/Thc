@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-TRICHOME-001",
+  "title": "Trichome Development, Morphology, and Secretory Anatomy Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide reproducible microscopy, morphology, developmental-state, and secretory-anatomy records for THC-ENC-221 through THC-ENC-225.",
+  "lessonIds": [
+    "THC-ENC-221",
+    "THC-ENC-222",
+    "THC-ENC-223",
+    "THC-ENC-224",
+    "THC-ENC-225"
+  ],
+  "sections": [
+    {
+      "id": "initiation",
+      "supportsLesson": "THC-ENC-221",
+      "title": "Trichome Initiation and Development Record",
+      "fields": [
+        "Genotype / plant ID",
+        "Organ / surface / position",
+        "Developmental milestone",
+        "Microscope / magnification / calibration",
+        "Illumination / image field",
+        "Fresh vs postharvest state",
+        "Trichome class",
+        "Young / enlarging / mature / senescing / damaged state",
+        "Density denominator",
+        "Head diameter / stalk length",
+        "Matched chemistry sample ID",
+        "Analytical method / moisture basis",
+        "Uncertainty"
+      ],
+      "decisionPrompt": "What developmental state is directly supported by morphology, and what chemical interpretation still requires matched analysis?"
+    },
+    {
+      "id": "bulbous",
+      "supportsLesson": "THC-ENC-222",
+      "title": "Bulbous Trichome Record",
+      "fields": [
+        "Plant / tissue / surface",
+        "Developmental stage",
+        "Microscope / magnification",
+        "Classification criteria",
+        "Ambiguous objects",
+        "Count / calibrated area",
+        "Independent specimens",
+        "Image fields per specimen",
+        "Chemical fraction if isolated",
+        "Analytes / recovery / denominator",
+        "Identification confidence"
+      ],
+      "decisionPrompt": "Is the structure reliably classified as bulbous, and what can its count or chemistry legitimately say about whole-flower composition?"
+    },
+    {
+      "id": "sessile",
+      "supportsLesson": "THC-ENC-223",
+      "title": "Capitate-Sessile Trichome Record",
+      "fields": [
+        "Plant / organ / position",
+        "Developmental date",
+        "Head diameter",
+        "Stalk/base height if resolved",
+        "Classification key",
+        "Sessile count / area",
+        "Stalked count / area",
+        "Ambiguous glands",
+        "Disk-cell organization if visible",
+        "Cavity condition",
+        "Head integrity",
+        "Matched fraction chemistry",
+        "Analytical denominator"
+      ],
+      "decisionPrompt": "Is this a sessile gland by an explicit morphology rule, and is any developmental transition or chemistry claim directly demonstrated?"
+    },
+    {
+      "id": "stalked",
+      "supportsLesson": "THC-ENC-224",
+      "title": "Capitate-Stalked Trichome Record",
+      "fields": [
+        "Fresh / dried / frozen / stored state",
+        "Postharvest elapsed time",
+        "Plant / branch / flower position",
+        "Bract vs leaf",
+        "Surface",
+        "Density / area",
+        "Head diameter",
+        "Stalk length",
+        "Cavity condition",
+        "Developmental / senescence class",
+        "Microscope / calibration",
+        "Matched analytes",
+        "Mass / area denominator",
+        "Biological replicates"
+      ],
+      "decisionPrompt": "Does morphology support a local gland-state observation only, or is there matched chemistry sufficient to support a broader claim?"
+    },
+    {
+      "id": "secretory",
+      "supportsLesson": "THC-ENC-225",
+      "title": "Secretory Disk Cell and Storage-Cavity Record",
+      "fields": [
+        "Trichome class / tissue position",
+        "Plant ID",
+        "Developmental state",
+        "Head integrity / leakage",
+        "Collection method",
+        "Recovered mass / volume",
+        "Microscopy / immunolocalization / transcript / protein / enzyme method",
+        "Measured compartment",
+        "Precursor analytes",
+        "Cannabinoid acids / neutral cannabinoids",
+        "Terpenoids",
+        "Fresh/dry mass / area / gland count denominator",
+        "Recovery / contamination controls"
+      ],
+      "decisionPrompt": "Which cellular compartment and chemical pool were actually measured, and what remains inferred about transport or storage?"
+    }
+  ],
+  "qualityRules": [
+    "Use calibrated area denominators for density.",
+    "Record fresh versus postharvest state.",
+    "Separate morphology from chemical composition.",
+    "Preserve ambiguous or damaged structures rather than forcing classification.",
+    "Do not generalize one gland or image field to an entire plant or lot."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

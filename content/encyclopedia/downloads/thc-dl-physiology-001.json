@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PHYS-001",
+  "title": "Cells, Chloroplasts, Photosynthesis, Carbon Fixation, and Net Carbon Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide cell/tissue, pigment, light-reaction, carbon-fixation, and net-carbon records for THC-ENC-061 through THC-ENC-065.",
+  "lessonIds": [
+    "THC-ENC-061",
+    "THC-ENC-062",
+    "THC-ENC-063",
+    "THC-ENC-064",
+    "THC-ENC-065"
+  ],
+  "sections": [
+    {
+      "id": "cells",
+      "supportsLesson": "THC-ENC-061",
+      "title": "Cell / Tissue / Organ Diagnostic Record",
+      "fields": [
+        "Plant / genotype / stage",
+        "Organ / node / tissue age",
+        "Spatial symptom pattern",
+        "Turgor / leakage / microscopy proxy",
+        "Root / light / temp / EC / pest / pathogen context",
+        "Sample chain / preservation / lab result"
+      ],
+      "decisionPrompt": "Which tissue system is affected first, and what evidence distinguishes descriptive symptoms from a causal diagnosis?"
+    },
+    {
+      "id": "chloroplast",
+      "supportsLesson": "THC-ENC-062",
+      "title": "Chlorophyll and Light-Capture Record",
+      "fields": [
+        "Plant / leaf / node / canopy position",
+        "PPFD / spectrum / DLI history",
+        "Pigment proxy instrument / calibration",
+        "Gas exchange / fluorescence method",
+        "Leaf temp / CO2 context",
+        "N / Mg / pH / EC context"
+      ],
+      "decisionPrompt": "Does leaf greenness correspond to measured photosynthetic function, or are pigment and carbon-assimilation endpoints diverging?"
+    },
+    {
+      "id": "light-reactions",
+      "supportsLesson": "THC-ENC-063",
+      "title": "Light-Reaction and Photoprotection Record",
+      "fields": [
+        "PPFD map / DLI / spectrum",
+        "Leaf age / position / temperature",
+        "Hydration / time since lights-on",
+        "Fluorescence protocol / replicates",
+        "CO2 / VPD / root-water / EC context",
+        "Bleaching / necrosis / recovery"
+      ],
+      "decisionPrompt": "Is photon supply limiting photochemistry, or is downstream constraint causing protective dissipation or injury?"
+    },
+    {
+      "id": "calvin",
+      "supportsLesson": "THC-ENC-064",
+      "title": "Carbon-Fixation Record",
+      "fields": [
+        "Plant / leaf selection",
+        "Assimilation / conductance / Ci / transpiration",
+        "Chamber CO2 / PPFD / leaf temp / VPD",
+        "Leaf age / health / acclimation",
+        "N / P / water status",
+        "Curve protocol / model / uncertainty"
+      ],
+      "decisionPrompt": "Which factor limits carbon fixation under the measured conditions, and what does the leaf-level result not establish about whole-crop production?"
+    },
+    {
+      "id": "net-carbon",
+      "supportsLesson": "THC-ENC-065",
+      "title": "Net vs Gross Carbon Record",
+      "fields": [
+        "Measurement scale",
+        "Exchange instrument / chamber conditions",
+        "Biomass fresh/dry basis",
+        "Organ fractions",
+        "Pruning / abscission / mortality",
+        "Flower dry mass per plant / area",
+        "Energy / time inputs",
+        "Uncertainty"
+      ],
+      "decisionPrompt": "What is being measured—gross fixation, net exchange, organ biomass, or saleable yield—and are those quantities being kept distinct?"
+    }
+  ],
+  "qualityRules": [
+    "Localize symptoms before diagnosing.",
+    "Do not infer photosynthesis from color alone.",
+    "Keep leaf physiology separate from whole-crop yield.",
+    "Record chamber and environmental conditions with gas-exchange data.",
+    "Track carbon losses and biomass allocation, not final weight alone."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

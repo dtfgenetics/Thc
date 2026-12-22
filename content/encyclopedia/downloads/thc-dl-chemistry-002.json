@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CHEM-002",
+  "title": "Individual Terpene Identity, Storage, and Sensory Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide compound-specific analytical and sensory records for THC-ENC-246 through THC-ENC-250.",
+  "lessonIds": [
+    "THC-ENC-246",
+    "THC-ENC-247",
+    "THC-ENC-248",
+    "THC-ENC-249",
+    "THC-ENC-250"
+  ],
+  "sections": [
+    {
+      "id": "myrcene",
+      "supportsLesson": "THC-ENC-246",
+      "title": "Myrcene Record",
+      "fields": [
+        "Plant / lot ID",
+        "Genotype / provenance",
+        "Tissue / position",
+        "Stage",
+        "Fresh / dry state",
+        "Headspace / extraction method",
+        "Standard / calibration / units",
+        "Replicates / uncertainty",
+        "Grinding / drying / cure / storage",
+        "Broader volatile profile",
+        "Blinded sensory descriptors / intensity"
+      ],
+      "decisionPrompt": "What does the myrcene measurement establish chemically, and which cultivar or human-effect claims remain unsupported?"
+    },
+    {
+      "id": "limonene",
+      "supportsLesson": "THC-ENC-247",
+      "title": "Limonene Identity and Oxidation Record",
+      "fields": [
+        "Plant / lot ID",
+        "Tissue / stage",
+        "Fresh / dry state",
+        "Limonene designation",
+        "Stereochemical resolution",
+        "Authentic standard",
+        "Retention / spectral evidence",
+        "Container / oxygen / light / temperature",
+        "Headspace / extraction method",
+        "Calibration / recovery / uncertainty",
+        "Blinded sensory descriptors"
+      ],
+      "decisionPrompt": "Is the result stereochemically resolved and stable enough to support a chemical claim, and what does it not establish about sensory or human response?"
+    },
+    {
+      "id": "pinene",
+      "supportsLesson": "THC-ENC-248",
+      "title": "Alpha- and Beta-Pinene Resolution Record",
+      "fields": [
+        "Plant / lot ID",
+        "Alpha-pinene",
+        "Beta-pinene",
+        "Stereochemical designation if resolved",
+        "Column / method",
+        "Peak separation / coelution risk",
+        "Standards / retention / spectra",
+        "Stage / sample state",
+        "Drying / storage / grinding",
+        "Blinded pine-aroma score",
+        "LOD / uncertainty"
+      ],
+      "decisionPrompt": "Are alpha- and beta-pinene actually resolved, or is a combined signal hiding isomer-specific information?"
+    },
+    {
+      "id": "linalool",
+      "supportsLesson": "THC-ENC-249",
+      "title": "Linalool Analytical and Sensory Record",
+      "fields": [
+        "Plant / lot ID",
+        "Tissue / stage",
+        "Fresh / dry state",
+        "Linalool designation",
+        "Stereochemical capability",
+        "Standard / retention / spectral evidence",
+        "Headspace / extraction conditions",
+        "Instrument / column",
+        "Calibration / recovery / LOD",
+        "Drying / storage / package history",
+        "Blinded sensory descriptors / intensity",
+        "Matrix / unresolved-peak note"
+      ],
+      "decisionPrompt": "What is known about linalool identity and abundance, and what remains unknown about stereochemistry, aroma attribution, or human effects?"
+    },
+    {
+      "id": "caryophyllene",
+      "supportsLesson": "THC-ENC-250",
+      "title": "Beta-Caryophyllene / Humulene / Oxide Record",
+      "fields": [
+        "Plant / lot ID",
+        "Beta-caryophyllene",
+        "Alpha-humulene",
+        "Caryophyllene oxide",
+        "Standards / identification evidence",
+        "Absolute concentration",
+        "Relative percent",
+        "Package / oxygen / light",
+        "Whole vs ground state",
+        "Temperature / time",
+        "Drying / cure history",
+        "Broader volatile profile",
+        "Replicate dispersion / uncertainty"
+      ],
+      "decisionPrompt": "Does the profile indicate parent-compound loss, oxidation, or a relative-percentage shift, and what clinical claims remain outside the evidence?"
+    }
+  ],
+  "qualityRules": [
+    "Separate analytical identity from sensory description.",
+    "Record storage and handling before interpreting volatile differences.",
+    "Do not infer cultivar identity from one analyte.",
+    "Do not infer human effects from a compound concentration.",
+    "Preserve unresolved stereochemistry and coelution as explicit uncertainty."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

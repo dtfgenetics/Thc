@@ -24,11 +24,13 @@
   "coreScience": [
     "Cytogenetic and genomic studies support an XX/XY system in commonly studied dioecious cannabis, with males usually XY and females XX. The X and Y are heteromorphic, and the male-specific region of the Y has reduced recombination and repeat accumulation. This chromosomal framework is not identical to visible flower expression under every sexual system.",
     "Early-sex assays usually detect Y-associated sequence or linked variants. A valid assay includes an autosomal amplification control so failed DNA extraction is not mistaken for an XX result. Sensitivity, specificity, germplasm coverage, sample contamination, and mixed tissue determine the value of the prediction.",
-    "A Y-negative call supports an XX interpretation only within the validated method. It does not prove the plant will remain exclusively pistillate, because XX plants can display monoecious or induced staminate expression. A Y-positive call predicts genetic male status but should still be reconciled with morphology and unusual monoecious material."
+    "A Y-negative call supports an XX interpretation only within the validated method. It does not prove the plant will remain exclusively pistillate, because XX plants can display monoecious or induced staminate expression. A Y-positive call predicts genetic male status but should still be reconciled with morphology and unusual monoecious material.",
+    "Cannabis sex-linked assays generally target Y-associated or sex-linked sequence differences, but a molecular sex call and the final floral phenotype are not the same observation. Assay failure, contamination, low DNA quality, marker recombination, or population-specific variation can produce ambiguous results. Environmental or hormonal treatments can also alter floral expression without changing the underlying genotype. Reliable use therefore requires internal amplification controls, validated reference plants, blinded or replicated calls where practical, and later comparison with reproductive morphology."
   ],
   "cultivationRelevance": [
     "Sex screening can reduce space spent on unwanted male plants, but destructive decisions require sample identity, controls, and a confirmed report.",
-    "Breeding records must distinguish genetic sex, observed floral sex, and chemically induced sex expression. Combining them into one field destroys useful information."
+    "Breeding records must distinguish genetic sex, observed floral sex, and chemically induced sex expression. Combining them into one field destroys useful information.",
+    "Early sex-marker testing can help allocate space and plan breeding, but important decisions should retain the original assay result and later floral confirmation. Failed or ambiguous samples should be retested rather than forced into male/female categories, and treatment-induced sex reversal should be recorded separately from genetic sex."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Disposition",
       "requirement": "Retain, retest, isolate, cull, or breed; decision authority and traceability."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record sample ID and tissue, DNA extraction batch, marker names and target sequences, positive/negative and autosomal internal controls, assay platform, replicate calls, quality thresholds, validation population, Y-linked or other sex-associated result, ambiguous or failed status, first confirmed floral morphology, treatment history, and any discrepancy investigation."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "One marker works in all cannabis: Sequence variation and assay design can change performance across germplasm."
   ],
   "evidenceLimits": [
-    "Marker validation is population- and platform-specific. Monoecious and rare atypical phenotypes expose limits of a binary assay, while contamination can produce false mixed signals."
+    "Marker validation is population- and platform-specific. Monoecious and rare atypical phenotypes expose limits of a binary assay, while contamination can produce false mixed signals.",
+    "Marker accuracy depends on the assay and population in which it was validated. Genetic-sex prediction does not guarantee the exact reproductive phenotype expressed under every environment or after hormonal manipulation."
   ],
   "crossLinks": "THC-ENC-015-018, THC-ENC-142, THC-ENC-148, THC-ENC-154-155, THC-ENC-158, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-003",
+      "title": "Chemotype, Cannabinoid-Synthase, Sex-Marker, Monoecy, and Intersex Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-003.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

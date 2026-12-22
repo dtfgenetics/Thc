@@ -49,3 +49,32 @@ assert.match(css, /@media\(forced-colors:active\)/);
 assert.match(css, /outline:3px solid var\(--green\)/);
 
 console.log('Grow Room Bingo data parity, autosave, share flow, keyboard navigation, mobile layout, and accessibility checks passed.');
+
+const {runInNewContext}=await import('node:vm');
+const persistence=app.slice(app.indexOf('function saveKey('),app.indexOf('function safeReplaceUrl('));
+const clear=app.slice(app.indexOf('function clearMarks('),app.indexOf('function loadCard('));
+let allowRead=true,allowWrite=false, removals=0, renders=0;
+const storage=new Map();
+const ctx={SAVE_PREFIX:'fixture:',SAVE_VERSION:1,mode:'grow-room',code:'CDE234',marked:new Set([0,1,12]),marksUnsaved:false,
+ clearArmedUntil:Date.now()+10000, clearClearArm:()=>{},clearTimeout:()=>{},render:()=>{renders++},
+ announce:{},console:{warn:()=>{}},
+ localStorage:{getItem:key=>{if(!allowRead)throw Error('refused read');return storage.get(key)},
+ setItem:(key,value)=>{if(!allowWrite)throw Error('refused write');storage.set(key,value)},
+ removeItem:key=>{removals++;if(!allowWrite)throw Error('refused remove');storage.delete(key)}}};
+runInNewContext(persistence+'\n'+clear,ctx);
+assert.equal(ctx.persistMarks(),false,'Refused autosave must not be reported as saved');
+ctx.clearMarks();
+assert.deepEqual([...ctx.marked],[0,1,12],'Refused clear must retain visible marks');
+assert.equal(renders,0);
+assert.match(ctx.announce.textContent,/could not be cleared/i);
+allowWrite=true;
+assert.equal(ctx.persistMarks(),true);
+allowRead=false;
+const attempted=removals;
+assert.equal(ctx.readSavedMarks().restored,false);
+assert.equal(removals,attempted,'A storage read failure must not delete saved progress');
+allowRead=true;
+assert.deepEqual([...ctx.readSavedMarks().marks],[0,1,12]);
+ctx.clearMarks();
+assert.deepEqual([...ctx.marked],[12]);
+assert.equal(storage.size,0);

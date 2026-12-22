@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PROP-001",
+  "title": "Clone Identity, Mother Stock, Cutting Competence, Selection, and Root Initiation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable clonal identity, donor health, cutting selection, developmental competence, and adventitious-root records for THC-ENC-161 through THC-ENC-165.",
+  "lessonIds": [
+    "THC-ENC-161",
+    "THC-ENC-162",
+    "THC-ENC-163",
+    "THC-ENC-164",
+    "THC-ENC-165"
+  ],
+  "sections": [
+    {
+      "id": "clone-identity",
+      "supportsLesson": "THC-ENC-161",
+      "title": "Clone Genotype and Biological-History Record",
+      "fields": [
+        "Mother ID",
+        "Clone batch",
+        "Source branch / node",
+        "Date / operator",
+        "Rooting percentage",
+        "Days to root",
+        "Post-establishment morphology",
+        "Off-types",
+        "Pathogen-test records",
+        "Genetic / chemistry confirmation if used",
+        "Environment / treatment history"
+      ],
+      "decisionPrompt": "What evidence supports retained genotype identity, and which performance differences are better explained by biological history or environment?"
+    },
+    {
+      "id": "mother-stock",
+      "supportsLesson": "THC-ENC-162",
+      "title": "Mother-Stock Identity and Health Record",
+      "fields": [
+        "Mother ID / provenance",
+        "Acquisition / quarantine dates",
+        "Genotype / chemotype records",
+        "Pest / disease observations",
+        "Lab sample IDs / results",
+        "Nutrition / environment",
+        "Cuttings produced",
+        "Rooting rate",
+        "Reject rate",
+        "Release / retirement decision",
+        "Reason for decision"
+      ],
+      "decisionPrompt": "Is this mother suitable as propagation stock based on identity, health, and measured propagation performance—not vigor alone?"
+    },
+    {
+      "id": "competence",
+      "supportsLesson": "THC-ENC-163",
+      "title": "Juvenility, Maturity, and Cutting-Competence Record",
+      "fields": [
+        "Mother age / generation",
+        "Vegetative / reproductive history",
+        "Branch position",
+        "Node age",
+        "Rooting percentage",
+        "Days to root",
+        "Root length / mass",
+        "Transplant survival",
+        "Morphology after establishment",
+        "Environment / stress history"
+      ],
+      "decisionPrompt": "Which donor and tissue characteristics are associated with rooting competence under the documented conditions?"
+    },
+    {
+      "id": "selection",
+      "supportsLesson": "THC-ENC-164",
+      "title": "Cutting Selection and Carbohydrate-Context Record",
+      "fields": [
+        "Source branch / node",
+        "Cutting length",
+        "Basal diameter",
+        "Fresh mass if used",
+        "Leaf count / area proxy",
+        "Apex retained / removed",
+        "Time cut-to-insertion",
+        "Tissue maturity",
+        "Donor water / nutrition context",
+        "Rooting / survival outcome"
+      ],
+      "decisionPrompt": "Which measurable cutting traits predict success in this system without relying on a rigid node-count rule?"
+    },
+    {
+      "id": "root-initiation",
+      "supportsLesson": "THC-ENC-165",
+      "title": "Wound Response and Adventitious-Root Record",
+      "fields": [
+        "Cut geometry",
+        "Wounding treatment",
+        "Basal discoloration",
+        "Callus score",
+        "First root date",
+        "Root number",
+        "Root length",
+        "Root distribution",
+        "Visible tissue damage",
+        "Vascular continuity concerns",
+        "Transplant survival"
+      ],
+      "decisionPrompt": "Does the wound response progress to functional adventitious roots, or only callus / injured tissue?"
+    }
+  ],
+  "qualityRules": [
+    "Maintain donor and clone-batch identity continuously.",
+    "Separate visual health from pathogen status.",
+    "Use developmental state and tissue position, not calendar age alone.",
+    "Record rooting as time-to-event plus quality, not percentage alone.",
+    "Do not treat callus as proof of functional rooting."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

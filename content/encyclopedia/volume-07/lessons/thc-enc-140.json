@@ -24,11 +24,13 @@
   "coreScience": [
     "A nutrient log is valuable only when records share units, methods, timing, and identities. Each batch links water source, fertilizer lots, elemental calculation, stock preparation, injector setting, emitter verification, irrigation volume, root-zone sample, environment, cultivar, stage, and plant response.",
     "Trend review is stronger than isolated readings. Use method-specific control bands developed from validated recipes and healthy crops. Review spatial patterns by zone and temporal patterns by stage, dryback, source-water season, stock age, and operator. A statistical alarm still requires biological and operational interpretation.",
-    "Corrective action follows a controlled sequence: contain risk, verify the measurement, define the deviation, identify root cause, approve the smallest change, set a recheck interval, evaluate new growth and measurements, and update prevention controls. A successful crop response without documentation is not a reproducible process."
+    "Corrective action follows a controlled sequence: contain risk, verify the measurement, define the deviation, identify root cause, approve the smallest change, set a recheck interval, evaluate new growth and measurements, and update prevention controls. A successful crop response without documentation is not a reproducible process.",
+    "Reliable work on nutrient trend review and corrective/preventive action depends on preserving the causal chain from input preparation through root-zone conditions to the measured plant response. Several variables often move together: changing one fertilizer can alter multiple ions, EC, pH, counter-ions, and irrigation behavior; changing a sampling method can alter the reported concentration without changing the crop. Controlled interpretation therefore defines the question in advance, verifies calculations and equipment, keeps treatment and reference conditions comparable, and records contradictory or negative evidence. Root cause should be assigned only after the relevant chemical, hydraulic, environmental, and biological alternatives have been checked."
   ],
   "cultivationRelevance": [
     "Good records expose slow drift before a room-wide symptom develops and allow a grower to separate cultivar response from water, injector, irrigation, or formulation changes.",
-    "The same dataset supports training, purchasing, waste reduction, source-water planning, equipment maintenance, research trials, and future cultivar-specific operating ranges."
+    "The same dataset supports training, purchasing, waste reduction, source-water planning, equipment maintenance, research trials, and future cultivar-specific operating ranges.",
+    "Use nutrient trend review and corrective/preventive action as a controlled decision workflow. Record the baseline, change one major variable when safe, specify the expected measurable response and stop criteria, and repeat the same measurements after the intervention. Preserve failed corrections and unexpected results; they are evidence that prevents the same diagnosis from being repeated without support and strengthens future SOPs."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Deviation and CAPA",
       "requirement": "Trigger, containment, root cause, correction, owner, approval, due date, effectiveness check, and closure."
+    },
+    {
+      "field": "Controlled decision protocol",
+      "requirement": "For nutrient trend review and corrective/preventive action, record the decision question, recipe or process version, source water and product lots, calculations and units, operator and equipment verification, root-zone pH/EC/moisture context, tissue or media sample identity and method, environmental and health observations, ranked competing explanations, exact intervention, acceptance and stop criteria, follow-up date, measured result, recurrence, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Corrective action ends when the number returns: Effectiveness includes plant response, recurrence prevention, side effects, and sustained control."
   ],
   "evidenceLimits": [
-    "Internal control ranges require enough consistent healthy-crop data and should be revised when genetics, media, water, lighting, climate, or analytical methods change. Correlation in production records does not by itself prove causation."
+    "Internal control ranges require enough consistent healthy-crop data and should be revised when genetics, media, water, lighting, climate, or analytical methods change. Correlation in production records does not by itself prove causation.",
+    "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
   ],
   "crossLinks": "THC-ENC-001-020, THC-ENC-081-100, THC-ENC-121-139, THC-ENC-325-328, THC-GROW-150, and THC-GROW-160.",
   "sourceNotes": [
@@ -78,5 +85,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-NUTRI-004",
+      "title": "Nutrient Interactions, Mixing, Testing, Diagnosis, and CAPA Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-nutrition-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

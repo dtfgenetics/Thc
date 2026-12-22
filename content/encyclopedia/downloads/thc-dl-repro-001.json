@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-REPRO-001",
+  "title": "Reproductive Transition, Photoperiod, Preflower, and Inflorescence Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable developmental, photoperiod, preflower, and inflorescence records for THC-ENC-201 through THC-ENC-205.",
+  "lessonIds": [
+    "THC-ENC-201",
+    "THC-ENC-202",
+    "THC-ENC-203",
+    "THC-ENC-204",
+    "THC-ENC-205"
+  ],
+  "sections": [
+    {
+      "id": "transition",
+      "supportsLesson": "THC-ENC-201",
+      "title": "Vegetative-to-Reproductive Transition Record",
+      "fields": [
+        "Plant ID / cultivar",
+        "Propagation date / age",
+        "Starting plant size",
+        "Preflower status before treatment",
+        "Actual lights-on / lights-off",
+        "Dark interruptions",
+        "Schedule-change date",
+        "Defined first reproductive marker",
+        "Node / shoot position",
+        "Days to initiation",
+        "Internode elongation",
+        "New floral sites",
+        "Inflorescence expansion",
+        "Temperature / RH / light / root-zone context",
+        "Stress events"
+      ],
+      "decisionPrompt": "What developmental stage changed, when did it change relative to the environmental treatment, and which response metric is being used?"
+    },
+    {
+      "id": "photoperiod",
+      "supportsLesson": "THC-ENC-202",
+      "title": "Critical Night-Length and Photoperiod Response Record",
+      "fields": [
+        "Actual daylength / dark length",
+        "Timer verification",
+        "Night-interruption observations",
+        "Low-light measurement if available",
+        "Flowering endpoint definition",
+        "PPFD / DLI context",
+        "Cultivar / genotype",
+        "Days to initiation",
+        "Stretch response",
+        "Inflorescence development",
+        "Harvest endpoint kept separate"
+      ],
+      "decisionPrompt": "Does the evidence identify a cultivar-specific response threshold or merely one response under one tested schedule?"
+    },
+    {
+      "id": "day-neutral",
+      "supportsLesson": "THC-ENC-203",
+      "title": "Autoflower / Day-Neutral Development Record",
+      "fields": [
+        "Plant ID",
+        "Seed lot / source / generation",
+        "Germination / emergence date",
+        "Node milestones",
+        "Preflower date",
+        "Reproductive-transition date",
+        "Photoperiod history",
+        "Plant height / node count / branch number",
+        "Canopy width",
+        "Transplant / root restriction / training / stress events",
+        "Architecture at flowering"
+      ],
+      "decisionPrompt": "Is the phenotype truly less dependent on daylength, and how much of the timing reflects genetics versus growth history?"
+    },
+    {
+      "id": "preflowers",
+      "supportsLesson": "THC-ENC-204",
+      "title": "Preflower and Developmental-Maturity Record",
+      "fields": [
+        "Plant ID",
+        "Date",
+        "Node / branch position",
+        "Structure classification: pistillate / staminate / uncertain",
+        "Image reference",
+        "Solitary vs multiple nodes",
+        "Terminal / axillary expansion",
+        "Propagation / germination date",
+        "Photoperiod",
+        "Plant size",
+        "Follow-up confirmation",
+        "Later contradictory structures"
+      ],
+      "decisionPrompt": "Is this an isolated reproductive structure, a broader reproductive transition, or still an uncertain observation?"
+    },
+    {
+      "id": "inflorescence",
+      "supportsLesson": "THC-ENC-205",
+      "title": "Inflorescence Architecture Record",
+      "fields": [
+        "Plant / branch ID",
+        "Node / canopy zone",
+        "Terminal / upper / interior / lower position",
+        "Length / diameter method",
+        "Branching pattern",
+        "Floral clustering / gaps",
+        "Small-leaf proportion",
+        "Standardized image",
+        "Moisture / airflow / condensation risk",
+        "Disease / damage observations",
+        "Dry mass / moisture / chemistry linked to position"
+      ],
+      "decisionPrompt": "What architectural trait was measured, and is it being kept separate from maturity, chemistry, and quality claims?"
+    }
+  ],
+  "qualityRules": [
+    "Separate environmental treatment timing from biological response timing.",
+    "Define developmental endpoints before comparing plants.",
+    "Record actual photoperiod rather than timer settings alone.",
+    "Keep visual preflower observations distinct from full-plant flowering.",
+    "Do not infer chemistry or maturity from inflorescence compactness."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
