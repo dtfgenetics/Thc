@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-WATER-001",
+  "title": "Water Potential, Transpiration, Dew Point, Saturation Vapor Pressure, and VPD Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide physical and biological water-relation, vapor-pressure, condensation, and VPD records for THC-ENC-081 through THC-ENC-085.",
+  "lessonIds": [
+    "THC-ENC-081",
+    "THC-ENC-082",
+    "THC-ENC-083",
+    "THC-ENC-084",
+    "THC-ENC-085"
+  ],
+  "sections": [
+    {
+      "id": "water-potential",
+      "supportsLesson": "THC-ENC-081",
+      "title": "Soil-Plant-Atmosphere Water-Potential Record",
+      "fields": [
+        "Substrate type",
+        "Water content / mass",
+        "Matric-potential method if used",
+        "EC / temperature",
+        "Canopy air temp / RH",
+        "Leaf temperature",
+        "Airflow",
+        "Leaf angle / wilt score",
+        "Gas exchange if available",
+        "Irrigation event / drainage",
+        "Limiting-segment hypothesis",
+        "Post-action observation"
+      ],
+      "decisionPrompt": "Which part of the hydraulic pathway is limiting, and what evidence distinguishes root-zone, atmospheric, or transport constraints?"
+    },
+    {
+      "id": "transpiration",
+      "supportsLesson": "THC-ENC-082",
+      "title": "Transpiration and Water-Balance Record",
+      "fields": [
+        "Air / leaf temperature",
+        "RH / VPD method",
+        "PPFD / photoperiod position",
+        "Fan state",
+        "Applied water",
+        "Drainage",
+        "Substrate mass / moisture change",
+        "Canopy size / density",
+        "Plant response",
+        "System changes"
+      ],
+      "decisionPrompt": "How much of the observed water use is explained by atmospheric demand, canopy size, and root supply?"
+    },
+    {
+      "id": "dewpoint",
+      "supportsLesson": "THC-ENC-083",
+      "title": "Relative Humidity, Dew Point, and Condensation Record",
+      "fields": [
+        "Air temperature / RH",
+        "Calculated dew point",
+        "Sensor ID / location",
+        "Leaf / wall / duct / pipe temperature",
+        "Lights / HVAC / irrigation / ventilation state",
+        "Wetness location / duration",
+        "Photo / wetness sensor",
+        "Control change",
+        "Follow-up scouting"
+      ],
+      "decisionPrompt": "Which surfaces cross the dew point under actual transitions, and where does condensation persist?"
+    },
+    {
+      "id": "svp",
+      "supportsLesson": "THC-ENC-084",
+      "title": "Saturation Vapor Pressure Calculation Record",
+      "fields": [
+        "Temperature / unit",
+        "RH",
+        "Location / time",
+        "Equation / constants",
+        "Liquid vs ice convention",
+        "Software version",
+        "SVP / actual vapor pressure",
+        "Dew point / VPD",
+        "Units / rounding",
+        "Independent check",
+        "Out-of-range / sensor-error note"
+      ],
+      "decisionPrompt": "Are the vapor-pressure calculations reproducible from documented inputs and conventions?"
+    },
+    {
+      "id": "vpd",
+      "supportsLesson": "THC-ENC-085",
+      "title": "Air VPD Context Record",
+      "fields": [
+        "Canopy air temperature / RH",
+        "Sensor IDs / time / location",
+        "SVP equation",
+        "Air VPD",
+        "Cultivar / stage",
+        "PPFD",
+        "Irrigation state",
+        "Canopy density",
+        "CO2 state",
+        "Leaf temperature",
+        "Water use / leaf posture",
+        "Adjustment / verified result"
+      ],
+      "decisionPrompt": "What does air VPD explain about atmospheric demand, and what plant or root information is still missing?"
+    }
+  ],
+  "qualityRules": [
+    "Keep paired temperature and RH readings spatially and temporally aligned.",
+    "Use declared vapor-pressure equations and units.",
+    "Treat VPD as an atmospheric variable, not a diagnosis.",
+    "Record leaf temperature separately from air temperature.",
+    "Verify condensation risk with surface temperature and dew point."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
