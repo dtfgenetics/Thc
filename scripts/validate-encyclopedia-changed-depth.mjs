@@ -79,6 +79,9 @@ if(!changed.length){
 }
 
 const failures=[];
+const strict=process.argv.includes('--all');
+const baseRef=process.env.GITHUB_BASE_REF ? git(['merge-base','origin/'+process.env.GITHUB_BASE_REF,'HEAD']) : strict ? null : git(['rev-parse','HEAD^']);
+const depthFields=l=>[coreScience(l),cultivation(l),measurements(l),misconceptions(l),evidenceLimits(l),sources(l)];
 const report=[];
 
 for(const file of changed){
@@ -110,14 +113,24 @@ for(const file of changed){
   const justified=misses.length>0&&Boolean(q.depthOverrideRequiresJustification)&&justification.length>=80;
   report.push({id:lesson.id,file,metrics,misses,justified});
 
-  if(misses.length&&!justified){
+  // Existing deficiencies do not block unrelated metadata or workbook links.
+  // Any substantive change still receives the full depth check.
+  let inherited=false;
+  if(!strict && misses.length && !justified){
+    let previous;
+    try { previous=JSON.parse(git(['show',baseRef+':'+file])); } catch { /* New or unreadable baseline: enforce full gate. */ }
+    inherited=Boolean(previous && JSON.stringify(depthFields(previous))===JSON.stringify(depthFields(lesson)) && JSON.stringify(previous.depthReview??null)===JSON.stringify(lesson.depthReview??null));
+    if(inherited) console.warn('INHERITED '+lesson.id+': '+misses.join('; '));
+  }
+  report[report.length-1].inherited=inherited;
+  if(misses.length&&!justified&&!inherited){
     failures.push(lesson.id+': '+misses.join('; '));
   }
 }
 
 console.log('Encyclopedia changed-depth gate');
 for(const row of report){
-  const state=row.misses.length?(row.justified?'JUSTIFIED':'FAIL'):'PASS';
+  const state=row.misses.length?(row.justified?'JUSTIFIED':row.inherited?'INHERITED':'FAIL'):'PASS';
   console.log(`${state} ${row.id}: core=${row.metrics.coreScienceWords}w/${row.metrics.coreScienceTeachingPoints}pts; cultivation=${row.metrics.cultivationRelevanceWords}w; measurement=${row.metrics.measurementGuidanceWords}w; misconceptions=${row.metrics.misconceptionCount}; limits=${row.metrics.evidenceLimitsWords}w; sources=${row.metrics.sourceCount}`);
 }
 
@@ -128,4 +141,4 @@ if(failures.length){
   process.exit(1);
 }
 
-console.log(`Changed-depth gate PASS: ${changed.length} canonical lesson(s) meet the production depth standard.`);
+console.log(`Changed-depth gate PASS: ${changed.length} canonical lesson(s) checked; inherited deficiencies remain advisory.`);
