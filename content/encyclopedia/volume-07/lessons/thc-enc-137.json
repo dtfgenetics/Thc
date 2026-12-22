@@ -24,11 +24,13 @@
   "coreScience": [
     "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
     "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
-    "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+    "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system.",
+    "Reliable work on fertigation mixing, solubility, and precipitation control depends on preserving the causal chain from input preparation through root-zone conditions to the measured plant response. Several variables often move together: changing one fertilizer can alter multiple ions, EC, pH, counter-ions, and irrigation behavior; changing a sampling method can alter the reported concentration without changing the crop. Controlled interpretation therefore defines the question in advance, verifies calculations and equipment, keeps treatment and reference conditions comparable, and records contradictory or negative evidence. Root cause should be assigned only after the relevant chemical, hydraulic, environmental, and biological alternatives have been checked."
   ],
   "cultivationRelevance": [
     "Precipitation silently changes the delivered formula, clogs emitters, distorts EC, damages injectors, and creates nonuniform deficiency even when the recipe calculation was correct.",
-    "Verification samples should be collected from final delivery points after the system stabilizes, not only from stock tanks or the mixing reservoir."
+    "Verification samples should be collected from final delivery points after the system stabilizes, not only from stock tanks or the mixing reservoir.",
+    "Use fertigation mixing, solubility, and precipitation control as a controlled decision workflow. Record the baseline, change one major variable when safe, specify the expected measurable response and stop criteria, and repeat the same measurements after the intervention. Preserve failed corrections and unexpected results; they are evidence that prevents the same diagnosis from being repeated without support and strengthens future SOPs."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Verification",
       "requirement": "Stock appearance, filters, emitter pH/EC, laboratory ion check when needed, uniformity, and deviation action."
+    },
+    {
+      "field": "Controlled decision protocol",
+      "requirement": "For fertigation mixing, solubility, and precipitation control, record the decision question, recipe or process version, source water and product lots, calculations and units, operator and equipment verification, root-zone pH/EC/moisture context, tissue or media sample identity and method, environmental and health observations, ranked competing explanations, exact intervention, acceptance and stop criteria, follow-up date, measured result, recurrence, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A universal mixing order fits all brands: Formulations, concentrations, water chemistry, acids, and equipment require product-specific instructions."
   ],
   "evidenceLimits": [
-    "This lesson defines controls, not a universal chemical recipe. Site procedures must follow product labels, SDSs, equipment manuals, qualified water analysis, and applicable worker-safety requirements."
+    "This lesson defines controls, not a universal chemical recipe. Site procedures must follow product labels, SDSs, equipment manuals, qualified water analysis, and applicable worker-safety requirements.",
+    "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
   ],
   "crossLinks": "THC-ENC-086, THC-ENC-123-136, THC-ENC-138-140, and THC-GROW-080.",
   "sourceNotes": [
