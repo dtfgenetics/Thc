@@ -24,11 +24,13 @@
   "coreScience": [
     "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
     "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
-    "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+    "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry.",
+    "Phenotypic plasticity occurs when the same genotype produces different observable traits under different environments or developmental histories. Plasticity can be adaptive, neutral, or harmful depending on the trait and context, and a single phenotype does not reveal whether the underlying cause is genetic. Clonal comparisons are useful because they reduce some genetic variation, but clones can still differ in pathogen status, age, rooting history, epigenetic state, and prior stress. Demonstrating plasticity therefore requires the same verified genotype across controlled environments with repeatable trait measurements and enough replication to separate treatment response from normal within-clone variation."
   ],
   "cultivationRelevance": [
     "Use clones as paired environmental tests only when identity and health are confirmed and the ramets are randomized. Otherwise source-plant position, cutting size, or pathogen status can masquerade as treatment plasticity.",
-    "Preserve unusual phenotypes for retest before naming a new line. A stable genetic difference should repeat under common conditions or be supported by identity testing."
+    "Preserve unusual phenotypes for retest before naming a new line. A stable genetic difference should repeat under common conditions or be supported by identity testing.",
+    "Use clonal or closely related material to test whether architecture, flowering behavior, chemistry, or stress responses shift with environment. Keep mother identity, propagation batch, health status, developmental stage, and prior environment in the record so an apparent treatment effect is not actually a propagation-history or disease effect."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Repeat test",
       "requirement": "Replicates, randomization, control genotype, second run, and outcome consistency."
+    },
+    {
+      "field": "Extended evidence protocol",
+      "requirement": "Record verified genotype or clone identity, propagation source and date, treatment environment, developmental stage, trait definition and units, number of independent plants per environment, randomization or block position, relevant environmental covariates, prior stress or pathogen status, and whether the phenotype reverses or persists after transfer to a common environment."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A memorable phenotype is stable: Stability requires repeated expression and an explicit test environment."
   ],
   "evidenceLimits": [
-    "Cannabis plasticity studies cover limited genotypes and traits. Common-environment retesting can separate some causes, but it does not prove the molecular mechanism."
+    "Cannabis plasticity studies cover limited genotypes and traits. Common-environment retesting can separate some causes, but it does not prove the molecular mechanism.",
+    "A difference among clones does not automatically prove plasticity because hidden differences in health, propagation, measurement, or microenvironment may remain. Conversely, one stable trait under a narrow set of conditions does not prove environmental insensitivity."
   ],
   "crossLinks": "THC-ENC-020, THC-ENC-080, THC-ENC-141-147, THC-ENC-159, and THC-GROW-030.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-GEN-002",
+      "title": "Phenotypic Plasticity, G×E, Genome Structure, Population Structure, and Naming Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-genetics-002.json",
+      "status": "draft_for_review"
+    }
+  ]
 }
