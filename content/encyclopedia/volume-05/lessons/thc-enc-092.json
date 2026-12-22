@@ -24,11 +24,13 @@
   "coreScience": [
     "Dryback is not one standardized number. It may mean loss of container mass, decline in VWC percentage points, relative decline from post-irrigation peak, or movement in matric potential. A report of '20% dryback' is uninterpretable unless the numerator, denominator, units, sensor, start time, and end time are stated.",
     "The water-content curve reflects plant uptake, surface evaporation, drainage, redistribution, substrate shrinkage, sensor location, and temperature or EC effects on the probe. Early post-irrigation decline may include free drainage, while later decline may more closely reflect crop water use. Treating both segments as one physiological response can mislead.",
-    "Larger drybacks may increase air exposure in some substrates but can also increase osmotic concentration, reduce hydraulic conductivity, and produce stress. Very small drybacks can reflect frequent irrigation, low demand, oversized containers, poor drainage, or sensor placement. Neither direction is inherently generative or reproductive."
+    "Larger drybacks may increase air exposure in some substrates but can also increase osmotic concentration, reduce hydraulic conductivity, and produce stress. Very small drybacks can reflect frequent irrigation, low demand, oversized containers, poor drainage, or sensor placement. Neither direction is inherently generative or reproductive.",
+    "Dryback is a change in a defined root-zone water metric over a defined interval; it is not one universal physiological variable. Immediately after irrigation, drainage and redistribution can dominate the signal before plant uptake and evaporation become the major drivers. Absolute change, percentage change, container mass, VWC, and matric potential are not interchangeable metrics. Sensor placement and salinity can also alter the apparent trajectory. Meaningful dryback interpretation therefore starts with an explicit reference point, formula, measurement method, and separation of drainage from later depletion."
   ],
   "cultivationRelevance": [
     "Define a standard curve: pre-first irrigation, each post-event peak, last irrigation, lights-off, overnight minimum, and next-day pre-irrigation. Use the same sensor positions and label drainage periods separately.",
-    "Change dryback boundaries slowly and validate with root health, substrate EC, leaf temperature, water use, growth, and final quality. Do not copy branded crop-steering percentages into a different substrate and container system."
+    "Change dryback boundaries slowly and validate with root health, substrate EC, leaf temperature, water use, growth, and final quality. Do not copy branded crop-steering percentages into a different substrate and container system.",
+    "Use dryback trends to compare repeated irrigation cycles under similar plant size and environmental demand, not as an isolated target copied between media or containers. Mark irrigation events and lights-on/off, identify drainage and uptake segments, and revise control thresholds as canopy size, root occupancy, and seasonal demand change."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Decision",
       "requirement": "Boundary rationale, change size, response period, and acceptance result."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record the dryback metric and units, start and end references, absolute or relative formula, sensor or mass method and calibration, container/substrate geometry, sensor location, temperature and EC context, post-irrigation peak, drainage duration, daytime and overnight slopes, PPFD/VPD/crop stage, intervention, and plant response."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "The probe trace is pure plant uptake: Drainage, evaporation, temperature, salinity, and placement also influence it."
   ],
   "evidenceLimits": [
-    "Cannabis research does not validate universal dryback percentages for all media, containers, cultivars, and stages. Use controlled trials and publish the full measurement definition."
+    "Cannabis research does not validate universal dryback percentages for all media, containers, cultivars, and stages. Use controlled trials and publish the full measurement definition.",
+    "Dryback percentages are not comparable when the denominator, sensor method, substrate, container, or reference point differs. The trace combines drainage, redistribution, evaporation, uptake, and sensor behavior; it does not directly isolate plant transpiration."
   ],
   "crossLinks": "THC-ENC-090-095, THC-ENC-193-200, THC-ENC-340, and crop-steering evidence review.",
   "sourceNotes": [
