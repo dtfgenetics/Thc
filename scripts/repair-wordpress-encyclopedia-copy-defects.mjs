@@ -133,17 +133,18 @@ const counts=new Map();
 for(const id of publishedIds) counts.set(id,(counts.get(id)||0)+1);
 const missing=protectedIds.filter(id=>!counts.has(id));
 const duplicates=[...counts].filter(([,count])=>count>1).map(([id])=>id);
-if(protectedIds.length!==420||missing.length||duplicates.length){
-  throw new Error(`Encyclopedia repair requires all 420 unique core pages; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
+if(protectedIds.length!==420||new Set(protectedIds).size!==420){
+  throw new Error(`Encyclopedia repair requires all 420 unique canonical core sources; canonical=${protectedIds.length}, missing=${missing.join(',')||'none'}, duplicates=${duplicates.join(',')||'none'}`);
 }
 const scanConcurrency=Math.max(1,Math.min(24,Number(process.env.ENC_COPY_REPAIR_CONCURRENCY||8)));
-const scanResults=new Array(lessonPages.length);
+const uniquePages=lessonPages.filter(page=>counts.get(String(page.slug).toUpperCase())===1);
+const scanResults=new Array(uniquePages.length);
 let scanNext=0;
 async function scanWorker(){
   while(true){
     const index=scanNext++;
-    if(index>=lessonPages.length) return;
-    const page=lessonPages[index];
+    if(index>=uniquePages.length) return;
+    const page=uniquePages[index];
     const id=String(page.slug).toUpperCase();
     const lesson=byId.get(id);
     const expectedFingerprint=lesson?fingerprintOf(lesson):null;
@@ -164,28 +165,26 @@ async function scanWorker(){
 }
 await Promise.all(Array.from({length:scanConcurrency},()=>scanWorker()));
 
-// A failed public fetch must never be interpreted as a clean published lesson.
-// Stop before constructing a publication manifest when visitor parity is unknown.
+// Unreachable routes are deferred, never treated as clean or written blindly.
 const unreachable=scanResults.filter(row=>row.publicView.status!==200);
-if(unreachable.length){
-  await writeFile('/tmp/encyclopedia-copy-repair-scan.json',JSON.stringify({
-    result:'blocked-public-visibility',
-    scannedPublishedLessons:lessonPages.length,
-    unreachable:unreachable.map(row=>({id:row.id,slug:row.page.slug,status:row.publicView.status,error:row.publicView.error||null}))
-  },null,2)+'\n','utf8');
-  throw new Error(`Encyclopedia repair stopped: ${unreachable.length} published lessons could not be verified with HTTP 200.`);
-}
-
 const candidates=[];
-const blocked=[];
+const blocked=unreachable.map(row=>({id:row.id,pageId:row.page.id,slug:row.page.slug,reason:'public-visibility-unverified',publicStatus:row.publicView.status,error:row.publicView.error||null}));
+blocked.push(...missing.map(id=>({id,reason:'missing-live-page'})),...duplicates.map(id=>({id,reason:'ambiguous-live-page'})));
 for(const row of scanResults){
+  if(row.publicView.status!==200) continue;
   const {page,id,storedKinds,publicView,renderedKinds,kinds}=row;
   if(!kinds.length) continue;
   const lesson=byId.get(id);
-  if(!lesson) throw new Error(`${id}: live defective page has no canonical lesson source.`);
+  if(!lesson){
+    blocked.push({id,pageId:page.id,slug:page.slug,kinds,reason:'missing-canonical-source'});
+    continue;
+  }
   const canonicalBlob=JSON.stringify(lesson);
   const canonicalKinds=copyDefectKinds(canonicalBlob);
-  if(canonicalKinds.length) throw new Error(`${id}: canonical source still contains blocked copy defects: ${canonicalKinds.join(', ')}`);
+  if(canonicalKinds.length){
+    blocked.push({id,pageId:page.id,slug:page.slug,kinds,storedKinds,renderedKinds,publicStatus:publicView.status,sourceFile:lesson.__path,reason:'canonical-copy-defect',canonicalKinds});
+    continue;
+  }
   const control=lesson.reviewControl||{};
   const lessonPublicationAuthorized=control.publicationAuthorized ?? lesson.publicationAuthorized ?? false;
   const ownerOverrideEligible=
@@ -196,7 +195,7 @@ for(const row of scanResults){
     control.independentApproval!==true &&
     control.safetyHold!==true &&
     lesson.safetyHold!==true;
-  if(lessonPublicationAuthorized!==true && !ownerOverrideEligible){
+  if(control.safetyHold===true || lesson.safetyHold===true || (lessonPublicationAuthorized!==true && !ownerOverrideEligible)){
     blocked.push({
       id,
       pageId:page.id,
@@ -226,11 +225,14 @@ for(const row of scanResults){
 }
 
 const report={
-  scannedPublishedLessons:lessonPages.length,
+  scannedPublishedLessons:uniquePages.length,
+  missingLivePages:missing,
+  duplicateLivePages:duplicates,
   scanConcurrency,
   defectsFound:candidates.length+blocked.length,
   repairableDefects:candidates.length,
   blockedDefects:blocked.length,
+  unreachableRoutes:unreachable.length,
   blocked,
   runtimeOnlyDefects:candidates.filter(x=>x.runtimeOnly).length,
   storedContentDefects:candidates.filter(x=>x.storedKinds.length>0).length,
@@ -242,7 +244,7 @@ const report={
 await writeFile('/tmp/encyclopedia-copy-repair-scan.json',JSON.stringify(report,null,2)+'\n','utf8');
 
 if(!candidates.length){
-  console.log(JSON.stringify({...report,result:blocked.length?'publication-holds-remain':'no-repair-needed'},null,2));
+  console.log(JSON.stringify({...report,result:blocked.length?'deferred-defects-remain':'no-repair-needed'},null,2));
   process.exit(0);
 }
 
@@ -272,4 +274,4 @@ const child=spawnSync(process.execPath,['scripts/publish-wordpress-encyclopedia-
 });
 if(child.status!==0) process.exit(child.status??1);
 
-console.log(JSON.stringify({...report,result:blocked.length?'repaired-eligible-publication-holds-remain':'repaired-via-canonical-publisher'},null,2));
+console.log(JSON.stringify({...report,result:blocked.length?'repaired-eligible-deferred-defects-remain':'repaired-via-canonical-publisher'},null,2));

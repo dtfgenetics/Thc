@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-LIGHT-003",
+  "title": "Photoinhibition, Photoreceptors, Spectrum, Green Light, and UV Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide high-light stress, red/far-red, blue-light, green-light, and UV exposure/safety records for THC-ENC-111 through THC-ENC-115.",
+  "lessonIds": [
+    "THC-ENC-111",
+    "THC-ENC-112",
+    "THC-ENC-113",
+    "THC-ENC-114",
+    "THC-ENC-115"
+  ],
+  "sections": [
+    {
+      "id": "photoinhibition",
+      "supportsLesson": "THC-ENC-111",
+      "title": "Photoinhibition and High-Light Investigation Record",
+      "fields": [
+        "Mapped PPFD / ePPFD",
+        "DLI / spectrum / photoperiod",
+        "Fixture distance / duration",
+        "Leaf / flower position",
+        "Images / leaf angle",
+        "Leaf temperature",
+        "Fluorescence protocol if used",
+        "CO2 / VPD / irrigation / root-zone state",
+        "Recent dimming / height / spray / HVAC changes",
+        "Controlled adjustment / recovery"
+      ],
+      "decisionPrompt": "Does the evidence support high-light injury or another overlapping thermal, hydraulic, root, or environmental stress?"
+    },
+    {
+      "id": "phytochrome",
+      "supportsLesson": "THC-ENC-112",
+      "title": "Red / Far-Red Signaling Record",
+      "fields": [
+        "Full SPD",
+        "Red / far-red band definitions",
+        "R:FR calculation",
+        "Absolute PFD",
+        "Channel timing",
+        "Cultivar / stage / density",
+        "Height / internodes / branch angle",
+        "Flowering milestones",
+        "Matched DLI / environment / controls",
+        "Instrument uncertainty"
+      ],
+      "decisionPrompt": "What response is associated with the defined red/far-red treatment after dose and background spectrum are controlled?"
+    },
+    {
+      "id": "blue",
+      "supportsLesson": "THC-ENC-113",
+      "title": "Blue-Light Treatment Record",
+      "fields": [
+        "Blue band definition / peak",
+        "Absolute blue PFD",
+        "Blue fraction",
+        "Total PPFD / DLI",
+        "Full background SPD",
+        "Photoperiod",
+        "Cultivar / stage",
+        "Height / internodes / leaf area",
+        "Water-use / stomatal proxy",
+        "Biomass / quality",
+        "Power / thermal state"
+      ],
+      "decisionPrompt": "Is the response caused by absolute blue dose, spectral fraction, total photons, or another correlated treatment difference?"
+    },
+    {
+      "id": "green",
+      "supportsLesson": "THC-ENC-114",
+      "title": "Green-Light and Canopy-Penetration Record",
+      "fields": [
+        "Full SPD",
+        "Green band / absolute PFD",
+        "Canopy density / height / architecture",
+        "Top / middle / lower light",
+        "Leaf physiology by position",
+        "Leaf temperature",
+        "Cultivar / stage",
+        "Biomass / quality by zone",
+        "Energy / uniformity"
+      ],
+      "decisionPrompt": "Does deeper spectral penetration translate into productive lower-canopy response in this architecture?"
+    },
+    {
+      "id": "uv",
+      "supportsLesson": "THC-ENC-115",
+      "title": "Ultraviolet Exposure and Safety Record",
+      "fields": [
+        "Lamp / spectral emission / band",
+        "Peak wavelength",
+        "Distance / orientation / shielding",
+        "Irradiance or photon flux",
+        "Dose / duration / schedule",
+        "Instrument / uncertainty",
+        "Risk assessment / interlocks",
+        "Access / signage / training / PPE basis",
+        "Crop treatment / control",
+        "Yield / lab outcome",
+        "Material degradation inspection"
+      ],
+      "decisionPrompt": "Is the UV treatment dose-defined, scientifically testable, and controlled so workers are not exposed unnecessarily?"
+    }
+  ],
+  "qualityRules": [
+    "Do not diagnose high-light stress from one visual sign.",
+    "Report absolute spectral dose as well as fractions.",
+    "Treat photoreceptor interpretations as context-dependent.",
+    "Do not assume penetration equals superior crop performance.",
+    "Prioritize engineering controls for UV safety."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
