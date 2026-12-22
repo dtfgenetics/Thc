@@ -1,0 +1,20 @@
+name: Validate editorial page usability
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/wordpress/pages/journal.html'
+      - 'site/wordpress/pages/blog.html'
+      - 'scripts/test-editorial-page-usability.py'
+      - '.github/workflows/editorial-page-usability-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test editorial page navigation and disclosure contracts
+        run: python3 scripts/test-editorial-page-usability.py
