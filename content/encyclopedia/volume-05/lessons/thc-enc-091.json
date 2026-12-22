@@ -24,11 +24,13 @@
   "coreScience": [
     "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
     "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
-    "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+    "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable.",
+    "Irrigation uniformity determines whether plants assigned to the same recipe actually receive comparable water and nutrients. Flow can vary because of pressure loss, emitter manufacturing tolerance, clogging, elevation, line length, valve behavior, and pulse duration. Distribution-uniformity metrics summarize a sample of outlets but do not reveal every hydraulic fault, so the map of low and high emitters matters alongside the summary number. Root-zone response also depends on substrate and plant size, meaning equal emitter volume does not guarantee equal moisture distribution within every container."
   ],
   "cultivationRelevance": [
     "Before changing nutrient concentration or diagnosing cultivar variation, confirm that plants receive comparable solution. Measure representative emitters from the beginning, middle, and end of lines and from high-risk elevations or pressure zones.",
-    "Tie irrigation timing to measured substrate trends and crop demand rather than a clock alone. Use maximum cycle time, minimum pause, pump capacity, drainage response, and lights-off risk as explicit constraints in automation."
+    "Tie irrigation timing to measured substrate trends and crop demand rather than a clock alone. Use maximum cycle time, minimum pause, pump capacity, drainage response, and lights-off risk as explicit constraints in automation.",
+    "Before diagnosing plant-to-plant differences as genetics or nutrition, verify emitter delivery across representative upstream, downstream, edge, and low-performing locations. Recheck after filter service, pressure changes, new emitters, or fertigation maintenance, and connect hydraulic deviations to root-zone moisture and crop observations."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Maintenance",
       "requirement": "Clogs, leaks, flushing, replacements, retest date, and corrective action."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record irrigation start/stop time, pulse count, target volume, pressure where available, emitter IDs and coordinates, collected volume or flow for a defined interval, mean and lowest-quarter mean, distribution-uniformity formula and sample count, pre/post container moisture or mass, drainage timing, clogs/leaks, corrective action, and retest result."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A good average means every plant is supplied: Low-delivery locations can be hidden by high-delivery locations."
   ],
   "evidenceLimits": [
-    "A DU threshold must be chosen for the actual system and crop risk. Field, greenhouse, drip, ebb-and-flow, and hand-watered systems require different sampling designs."
+    "A DU threshold must be chosen for the actual system and crop risk. Field, greenhouse, drip, ebb-and-flow, and hand-watered systems require different sampling designs.",
+    "A distribution-uniformity statistic describes the sampled outlets under the tested operating condition, not every future irrigation. Equal discharge also does not prove identical root-zone wetting because substrate packing, roots, drainage, and container geometry vary."
   ],
   "crossLinks": "THC-ENC-058-060, THC-ENC-090, THC-ENC-092-093, THC-ENC-193-200, and irrigation-system preventive maintenance.",
   "sourceNotes": [
