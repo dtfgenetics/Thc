@@ -24,11 +24,13 @@
   "coreScience": [
     "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
     "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
-    "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+    "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven.",
+    "Root-zone moisture is spatially heterogeneous because irrigation placement, container geometry, substrate pore structure, roots, evaporation, drainage, and preferential flow create wet and dry regions. Volumetric water-content sensors, matric-potential sensors, and container mass describe different properties and require substrate-specific interpretation. Salinity and temperature can affect some sensor technologies, while roots themselves change the sampled volume over time. A single reading near an emitter may therefore disagree with conditions elsewhere in the root system and with plant water status."
   ],
   "cultivationRelevance": [
     "Place multiple sensors where irrigation and roots actually interact, not against container walls or directly under one emitter unless that is the intended sampling zone. Compare sensor trends with pot mass, drainage, root observations, leaf temperature, and plant posture.",
-    "Define upper and lower operational boundaries through crop trials and substrate calibration. Avoid copying a vendor percentage from a different medium, container, probe orientation, or cultivar."
+    "Define upper and lower operational boundaries through crop trials and substrate calibration. Avoid copying a vendor percentage from a different medium, container, probe orientation, or cultivar.",
+    "For irrigation control, validate sensor positions against container mass, gravimetric samples, or multiple locations before automating decisions. Track how the moisture pattern changes as roots fill the container, and pair sensor trends with drainage, root condition, EC, water use, and plant response rather than relying on one threshold indefinitely."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Validation",
       "requirement": "Gravimetric or mass check, root inspection, irrigation test, and recalibration decision."
+    },
+    {
+      "field": "Extended measurement protocol",
+      "requirement": "Record substrate and container geometry, sensor model, calibration and installation depth/orientation, position relative to emitters and roots, water-content or matric-potential values at representative locations, temperature and EC context, timestamps, irrigation events, container mass or gravimetric validation, crop stage, canopy demand, and root/plant response."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "One probe controls the container: A single point can miss vertical and horizontal gradients."
   ],
   "evidenceLimits": [
-    "Sensor factory calibrations may be suitable for trend monitoring but not accurate absolute VWC in every cannabis substrate. Validate the actual medium and installation."
+    "Sensor factory calibrations may be suitable for trend monitoring but not accurate absolute VWC in every cannabis substrate. Validate the actual medium and installation.",
+    "Moisture sensor output is not universally transferable among substrates or placements. Local readings cannot establish whole-container water availability, and a high water-content value does not prove adequate oxygen, low salinity, or normal root hydraulic function."
   ],
   "crossLinks": "THC-ENC-055-060, THC-ENC-081-082, THC-ENC-091-095, and root-zone sensor qualification.",
   "sourceNotes": [
