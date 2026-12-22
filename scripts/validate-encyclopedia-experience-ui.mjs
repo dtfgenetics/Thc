@@ -53,20 +53,5 @@ if(errors.length){
   errors.forEach(x=>console.error(' - '+x));
   process.exit(1);
 }
-console.log('Encyclopedia experience UI PASS: visual readiness, sorting, fast paths, permanent routes, and mobile navigation are protected.');  requireText(src,"activeVisual='all'",name+' missing visual readiness state.');
-  requireText(src,"activeSort='relevance'",name+' missing sort state.');
-  requireText(src,"data-visual",name+' missing visual filter behavior.');
-  requireText(src,'Reviewed visual',name+' missing learner-facing visual readiness labels.');
-  requireText(src,"item.visual||{}",name+' does not render discovery visual state.');
-}
-requireText(builder,'schemaVersion:4','Discovery index must use visual-aware schema v4.');
-requireText(builder,'visualStateFor','Discovery builder must derive controlled visual readiness.');
-requireText(builder,'encyclopediaLessonRoute','Discovery builder must use permanent-ID route helper.');
-
-if(errors.length){
-  console.error('Encyclopedia experience UI validation failed:');
-  errors.forEach(x=>console.error(' - '+x));
-  process.exit(1);
-}
 execFileSync(process.execPath,['--test','scripts/test/encyclopedia-disclosure.test.mjs'],{stdio:'inherit'});
 console.log('Encyclopedia experience UI PASS: visual readiness, sorting, fast paths, permanent routes, and mobile navigation are protected.');
