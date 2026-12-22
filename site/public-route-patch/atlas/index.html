@@ -42,7 +42,7 @@
         <p>Drag to rotate. Scroll or pinch to zoom. Hover a structure to identify it, then click or tap to focus the camera and read what that structure does. Use the module link in the inspector when you want the full lesson.</p>
         <div class="specimen-map-head"><span>Specimen map</span><strong>Focus anatomy</strong></div>
         <div class="anatomy-key" aria-label="Focus plant structure"><button type="button" data-plant-focus="root-system">Roots</button><button type="button" data-plant-focus="stem-vascular">Stem</button><button type="button" data-plant-focus="nodes-branching">Nodes</button><button type="button" data-plant-focus="leaf-module">Leaves</button><button type="button" data-plant-focus="flower-anatomy">Flowers</button><button type="button" data-plant-focus="trichomes-resin">Trichomes</button><button type="button" data-plant-focus="reproductive-biology">Reproductive sites</button></div>
-        <div class="plant-inspector" data-plant-inspector aria-live="polite"><small data-inspector-kicker>Interactive anatomy</small><h3 data-inspector-title>Select a structure</h3><p data-inspector-copy>Inspect the 3D plant directly or use the focus controls above. The viewer keeps you in the specimen until you choose to open the detailed module.</p><a data-inspector-link href="#systems">Explore all plant systems →</a></div>
+        <div class="plant-inspector" data-plant-inspector aria-live="polite"><small data-inspector-kicker>Interactive anatomy</small><h3 data-inspector-title>Select a structure</h3><p data-inspector-copy>Inspect the 3D plant directly or use the focus controls above. Choose a structure to identify it, then use the deeper-view link when available.</p><a data-inspector-link href="#systems">Explore all plant systems →</a><p data-scale-instruction>Choose a structure to see its function and available deeper views.</p><a data-atlas-deeper href="/atlas/anatomy-explorer/?organ=leaf-module&amp;level=tissue#leaf-tissue" hidden>Explore leaf tissues →</a></div>
         <section class="atlas-guided-tour" data-atlas-tour aria-labelledby="atlas-tour-title">
           <div class="atlas-tour-head"><div><small>Guided anatomy</small><h3 id="atlas-tour-title">Whole-plant tour</h3></div><span data-tour-progress>6 stops</span></div>
           <p data-tour-copy>Follow a short route from roots to glandular trichomes. Each stop focuses the same 3D anatomy used by the inspector and ends with a quick learning check.</p>
@@ -169,7 +169,28 @@
     <footer class="footer"><span>THC Living Plant Atlas · DTF Genetics</span><span><a href="/atlas/downloads/">Field cards & downloads</a> · <a href="/learn/">Teaching Healthy Cultivation</a></span></footer>
   </main>
   <!-- Interactive 3D system V4 -->
-  <script type="module" src="/atlas/atlas-3d-bootstrap.js?v=4.2.4"></script>
+  <script>
+  (() => {
+    const link=document.querySelector('[data-atlas-deeper]'),instruction=document.querySelector('[data-scale-instruction]');
+    const leafIds=new Set(['leaf-module','petiole','leaflet','leaf-margin','leaf-blade','leaf-venation','stomatal-surface']);
+    const trichomeIds=new Set(['trichomes-resin','capitate-stalked-trichome','trichome-gland-head','trichome-stalk']);
+    window.addEventListener('plant-atlas:selection',event=>{
+      const id=event.detail?.id;
+      let level,organ,anchor,label;
+      if(leafIds.has(id)){level='tissue';organ='leaf-module';anchor='leaf-tissue';label='Explore leaf tissues →';}
+      else if(trichomeIds.has(id)){level='micro';organ='trichomes-resin';anchor='gland-detail';label='Explore glandular anatomy →';}
+      link.hidden=!level;
+      if(level){
+        const query=new URLSearchParams({organ,level,from:id});
+        if(new URLSearchParams(location.search).get('atlas3d')==='1')query.set('atlas3d','1');
+        link.href='/atlas/anatomy-explorer/?'+query+'#'+anchor;
+        link.textContent=label;
+      }
+      instruction.textContent=level?'Selected structure → deeper anatomical view. Return to the specimen with the same structure selected.':id==='whole'?'Choose a structure to see its function and available deeper views.':'Read the selected structure’s scientific explanation. Additional 3D cutaways are not yet available for this structure.';
+    });
+  })();
+  </script>
+  <script type="module" src="/atlas/atlas-3d-bootstrap.js?v=4.2.12"></script>
   <script type="module" src="/atlas/atlas-anatomy-index-v1.js?v=5363e9cfbdd5f17b"></script>
   <script src="/atlas/atlas-guided-tour-v1.js" defer></script>
   <script src="/atlas/atlas-v3.js?v=48258b0507cdc275" defer></script>

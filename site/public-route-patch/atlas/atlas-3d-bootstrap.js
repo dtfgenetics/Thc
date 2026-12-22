@@ -70,6 +70,7 @@ function bindTextInspector(host) {
       copy.textContent = item.copy;
       link.href = item.route;
       link.textContent = 'Open the detailed module →';
+      window.dispatchEvent(new CustomEvent('plant-atlas:selection', {detail:{id}}));
     } catch {
       if (request !== selection || host.dataset.controlsReady === 'true') return;
       kicker.textContent = 'Anatomy reference';
@@ -94,6 +95,7 @@ function bindTextInspector(host) {
     if (initial.href === null) link.removeAttribute('href');
     else link.setAttribute('href', initial.href);
     link.textContent = initial.linkText;
+    window.dispatchEvent(new CustomEvent('plant-atlas:selection', {detail:{id:'whole'}}));
   });
   window.addEventListener('plant-atlas:focus', event => describe(event.detail?.id));
 }
@@ -101,6 +103,8 @@ function bindTextInspector(host) {
 async function boot() {
   const host = document.querySelector('[data-plant-3d]');
   bindTextInspector(host);
+  const requestedFocus = new URLSearchParams(window.location?.search || '').get('focus');
+  if (requestedFocus) window.dispatchEvent(new CustomEvent('plant-atlas:focus', {detail:{id:requestedFocus}}));
 
   // Lighthouse can hang on the real-time WebGL specimen in constrained CI
   // environments. Audit the complete semantic page while leaving the
@@ -112,7 +116,7 @@ async function boot() {
 
   try {
     await import('/atlas/atlas-performance-governor.js');
-    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js?v=4.2.4');
+    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js?v=4.2.12');
     const started = await bootPlantAtlasV4();
     if (started) return;
   } catch (error) {

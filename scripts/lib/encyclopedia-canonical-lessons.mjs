@@ -21,7 +21,7 @@ export function discoverEncyclopediaVolumes(root = process.cwd()) {
     .sort((a, b) => a.number - b.number);
 }
 
-export function readCanonicalEncyclopediaLessons(root = process.cwd()) {
+export function readCanonicalEncyclopediaLessons(root = process.cwd(), { includeDraftCollections = true } = {}) {
   const encyclopediaRoot = path.join(root, 'content', 'encyclopedia');
   const lessons = [];
 
@@ -44,7 +44,7 @@ export function readCanonicalEncyclopediaLessons(root = process.cwd()) {
       }
     }
 
-    if (foundIndividual) continue;
+    if (foundIndividual || !includeDraftCollections) continue;
     for (const name of fs.readdirSync(volumeRoot).filter(file => /^draft-lessons-\d+-\d+\.json$/.test(file)).sort()) {
       const file = path.join(volumeRoot, name);
       const pack = readJson(file);
@@ -61,3 +61,4 @@ export function readCanonicalEncyclopediaLessons(root = process.cwd()) {
 
   return lessons.sort((a, b) => Number(a.number) - Number(b.number));
 }
+

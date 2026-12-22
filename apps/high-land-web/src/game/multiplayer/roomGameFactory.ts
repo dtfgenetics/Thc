@@ -44,6 +44,10 @@ export function createNamedLocalGame(playerCount: number, playerNames: string | 
   };
 }
 
+export function restartNamedLocalGame(state: GameState): GameState {
+  return createNamedLocalGame(state.players.length, state.players.map((player) => player.name));
+}
+
 function normalizeDisplayName(name: string): string | null {
   const normalized = name.trim().replace(/\s+/g, ' ');
   return normalized.length > 0 ? normalized : null;

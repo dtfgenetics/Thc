@@ -126,11 +126,51 @@ const css=`<style id="dtf-learning-hub-course1-ui-v3">
 @media(max-width:900px){.lhv3-layout{grid-template-columns:1fr}.lhv3-sidebar{display:none}.lhv3-mobile-outline{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}.lhv3-grid{grid-template-columns:1fr}.lhv3-card{grid-template-columns:1fr;gap:8px;padding:18px 0}.lhv3-card>div:last-child{justify-content:flex-start}.lhv3-lesson-row{grid-template-columns:58px 1fr}.lhv3-lesson-row>a{grid-column:2}.lhv3-nextprev{grid-template-columns:1fr}.lhv3-nextprev a:last-child{text-align:left}}
 @media print{.lhv3-sidebar,.lhv3-mobile-outline,.lhv3-complete,.lhv3-nextprev{display:none}.lhv3{background:#fff;padding:0}.lhv3-layout{display:block}}
 </style>`;
+function renderCourse1LessonNavigation(rows, index, courseRoute) {
+  const current = rows[index];
+  const prev = rows[index - 1];
+  const next = rows[index + 1];
+  const atModuleEnd = next?.module !== current.module;
+  const lessonLink = (row, label) => `<a href="${esc(row.route)}"><small>${label}</small><br><strong>${esc(row.lesson)} ${esc(row.title)}</strong></a>`;
+  const nextLink = atModuleEnd
+    ? `<a href="${esc(courseRoute + 'test-module-' + current.module + '/')}"><small>Next</small><br><strong>Take Module ${current.module} learning test</strong></a>`
+    : lessonLink(next, 'Next');
+  const bypass = atModuleEnd && next
+    ? `<a class="lhv3-button secondary" href="${esc(next.route)}">Go to Lesson ${esc(next.lesson)}</a>`
+    : '';
+  return { nav: `<nav class="lhv3-nextprev" aria-label="Lesson navigation">${prev ? lessonLink(prev, 'Previous') : '<span></span>'}${nextLink}</nav>`, bypass };
+}
+
 if (validateOnly) {
   for (const lesson of ui.lessons.filter(x => x.visual.status === 'approved')) await fetchText(sourceAssetUrl(controlledVisualSource(lesson.visual)));
   must(css.includes('object-fit:contain;background:#fff'), 'Approved educational visuals must render uncropped.');
   must(css.includes('@media(max-width:900px)'), 'Tablet-to-mobile single-column breakpoint is missing.');
   must(css.includes('overscroll-behavior-inline:contain'), 'Responsive table scrolling is missing.');
+  const rows = ui.lessons.map(lesson => {
+    const mod = local.modules.find(entry => entry.number === lesson.module);
+    must(mod, `${lesson.id}: no module matches its lesson navigation.`);
+    return { ...lesson, title: lesson.id, route: local.course.route + mod.slug + '/' + lesson.slug + '/' };
+  });
+  for (const [index, row] of rows.entries()) {
+    const next = rows[index + 1];
+    const atModuleEnd = (index + 1) % 3 === 0;
+    must(atModuleEnd === (next?.module !== row.module), `${row.id}: expected three consecutive lessons in each module.`);
+    const { nav, bypass } = renderCourse1LessonNavigation(rows, index, local.course.route);
+    const expectedNext = atModuleEnd ? local.course.route + 'test-module-' + row.module + '/' : next.route;
+    must(nav.includes(`href="${esc(expectedNext)}"`), `${row.id}: incorrect lesson progression link.`);
+    const previous = rows[index - 1];
+    if (previous) {
+      must(nav.includes(`href="${esc(previous.route)}"`), `${row.id}: previous lesson link missing.`);
+    } else {
+      must(!nav.includes('<small>Previous</small>'), `${row.id}: first lesson must not have a previous link.`);
+    }
+    if (atModuleEnd && next) {
+      must(bypass.includes(`href="${esc(next.route)}"`), `${row.id}: optional next-module link missing.`);
+      must(!nav.includes(`href="${esc(next.route)}"`), `${row.id}: primary navigation must not bypass the module learning test.`);
+    } else {
+      must(!bypass, `${row.id}: an alternate progression link should only appear between modules.`);
+    }
+  }
   console.log(JSON.stringify({result:'success', courseId:local.course.id, lessons:ui.lessons.length, approvedVisuals:ui.lessons.filter(x=>x.visual.status==='approved').length}, null, 2));
   process.exit(0);
 }
@@ -178,12 +218,11 @@ for(const mod of moduleSources){
 
   for(const row of rows){
     const globalIndex=lessonRows.findIndex(x=>x.id===row.id);
-    const prev=lessonRows[globalIndex-1];const next=lessonRows[globalIndex+1];
+    const {nav: nextPrev, bypass} = renderCourse1LessonNavigation(lessonRows, globalIndex, local.course.route);
     const toc=row.sections.length?`<nav class="lhv3-toc" aria-label="On this page"><strong>On this page</strong><ul>${row.sections.map(s=>`<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul></nav>`:'';
     const objective=row.objectives.length?`<section class="lhv3-objective"><strong>Learning objective</strong>${row.objectives.map(o=>`<p>${esc(o)}</p>`).join('')}</section>`:'';
     const visual=renderVisual(row.visual);
-    const nextPrev=`<nav class="lhv3-nextprev" aria-label="Lesson navigation">${prev?`<a href="${esc(prev.route)}"><small>Previous</small><br><strong>${esc(prev.lesson)} ${esc(prev.title)}</strong></a>`:'<span></span>'}${next?`<a href="${esc(next.route)}"><small>Next</small><br><strong>${esc(next.lesson)} ${esc(next.title)}</strong></a>`:`<a href="${esc(local.course.route+'test-module-'+mod.number+'/')}"><small>Next</small><br><strong>Module ${mod.number} test</strong></a>`}</nav>`;
-    const lessonContent=shell(`${crumb(`<span>›</span><a href="${esc(local.course.route)}">Course 1</a><span>›</span><a href="${esc(local.course.route+mod.slug+'/')}">Module ${mod.number}</a>`)}${mobileOutline(row.id,lessonRows)}<section class="lhv3-hero"><span class="lhv3-kicker">Module ${mod.number} · Lesson ${row.lesson} · ${globalIndex+1} of 18</span><h1>${esc(row.title)}</h1><p>${esc(row.objectives[0]||'Build a reliable cultivation decision habit from evidence, procedure, and role boundaries.')}</p><div class="lhv3-meta"><span class="lhv3-pill">${row.estimatedMinutes} min</span><span class="lhv3-pill">Worked examples</span><span class="lhv3-pill">Guided practice</span><span class="lhv3-pill">Retrieval check</span></div></section><div class="lhv3-layout"><section class="lhv3-main">${objective}${toc}${visual}<article class="lhv3-content">${row.html}</article><div class="lhv3-actions"><button class="lhv3-complete" type="button" data-lesson-complete="${esc(row.id)}">Mark lesson complete</button><a class="lhv3-button secondary" href="${esc(local.course.route+'workbook/')}">Open workbook</a></div>${nextPrev}</section><aside class="lhv3-sidebar">${outline(row.id,lessonRows)}</aside></div>`);
+    const lessonContent=shell(`${crumb(`<span>›</span><a href="${esc(local.course.route)}">Course 1</a><span>›</span><a href="${esc(local.course.route+mod.slug+'/')}">Module ${mod.number}</a>`)}${mobileOutline(row.id,lessonRows)}<section class="lhv3-hero"><span class="lhv3-kicker">Module ${mod.number} · Lesson ${row.lesson} · ${globalIndex+1} of 18</span><h1>${esc(row.title)}</h1><p>${esc(row.objectives[0]||'Build a reliable cultivation decision habit from evidence, procedure, and role boundaries.')}</p><div class="lhv3-meta"><span class="lhv3-pill">${row.estimatedMinutes} min</span><span class="lhv3-pill">Worked examples</span><span class="lhv3-pill">Guided practice</span><span class="lhv3-pill">Retrieval check</span></div></section><div class="lhv3-layout"><section class="lhv3-main">${objective}${toc}${visual}<article class="lhv3-content">${row.html}</article><div class="lhv3-actions"><button class="lhv3-complete" type="button" data-lesson-complete="${esc(row.id)}">Mark lesson complete</button><a class="lhv3-button secondary" href="${esc(local.course.route+'workbook/')}">Open workbook</a>${bypass}</div>${nextPrev}</section><aside class="lhv3-sidebar">${outline(row.id,lessonRows)}</aside></div>`);
     const page=await upsertPage({slug:row.slug,title:`Lesson ${row.lesson} — ${row.title}`,parent:modulePage.id,content:lessonContent});
     created.push({id:page.id,slug:row.slug,module:mod.number,lesson:row.lesson});
   }

@@ -11,16 +11,18 @@ const routes = [
     description: 'A beginner-friendly starting path for cannabis plant science, safe grow-space setup, environment, root-zone fundamentals, plant health, and recordkeeping.',
     eyebrow: 'Start here',
     heading: 'Build the fundamentals before chasing fixes.',
+    sectionNav: {id: 'learning-path', heading: 'Explore the six steps', prefix: 'step-'},
     intro: 'Teaching Healthy Cultivation works best when the grow is treated as a connected system. Start with plant stage, environment, light, roots, water, sanitation, and records before jumping to a single diagnosis or product.',
     sections: [
-      ['1. Know the plant stage', 'Identify whether the plant is germinating, a seedling, vegetative, transitioning, flowering, finishing, or recovering. Stage changes what should be measured and how symptoms are interpreted.', '/learn/encyclopedia/'],
-      ['2. Make the space safe and measurable', 'Confirm electrical and water safety, airflow, sensor placement, sanitation, access, and emergency shutoffs before optimizing crop performance.', '/learn/setup/'],
-      ['3. Measure the environment', 'Track temperature, relative humidity, leaf temperature when available, VPD, PPFD, DLI, photoperiod, and canopy variation instead of relying on room labels or fixture wattage.', '/learn/environment/'],
-      ['4. Understand the root zone', 'Record media, container, source water, pH, EC, irrigation volume, drainage, dryback, oxygen, and root condition as one interacting system.', '/learn/root-zone/'],
-      ['5. Observe before treating', 'Use symptom location, pattern, progression, plant stage, measurements, pests, roots, irrigation history, and recent changes before deciding what a plant problem is.', '/learn/plant-health/'],
-      ['6. Keep records', 'Photos, dates, environmental readings, irrigation, feed records, plant labels, interventions, and outcomes turn memory into evidence you can compare later.', '/learn/records/']
+      ['1. Know the plant stage', 'Identify whether the plant is germinating, a seedling, vegetative, transitioning, flowering, finishing, or recovering. Stage changes what should be measured and how symptoms are interpreted.', '/learn/encyclopedia/', 'Open the Plant Science Encyclopedia'],
+      ['2. Make the space safe and measurable', 'Confirm electrical and water safety, airflow, sensor placement, sanitation, access, and emergency shutoffs before optimizing crop performance.', '/learn/setup/', 'Read the grow-space setup guide'],
+      ['3. Measure the environment', 'Track temperature, relative humidity, leaf temperature when available, VPD, PPFD, DLI, photoperiod, and canopy variation instead of relying on room labels or fixture wattage.', '/learn/environment/', 'Read the environment and lighting guide'],
+      ['4. Understand the root zone', 'Record media, container, source water, pH, EC, irrigation volume, drainage, dryback, oxygen, and root condition as one interacting system.', '/learn/root-zone/', 'Read the root-zone guide'],
+      ['5. Observe before treating', 'Use symptom location, pattern, progression, plant stage, measurements, pests, roots, irrigation history, and recent changes before deciding what a plant problem is.', '/learn/plant-health/', 'Read the plant health guide'],
+      ['6. Keep records', 'Photos, dates, environmental readings, irrigation, feed records, plant labels, interventions, and outcomes turn memory into evidence you can compare later.', '/learn/records/', 'Open the record templates']
     ],
     actions: [
+      ['#learning-path', 'Browse the six steps'],
       ['/learn/beginner-guides/', 'Open Beginner Guides'],
       ['/learn/search/', 'Search THC Education'],
       ['/thc-grow-doc/', 'Diagnose a Plant'],
@@ -33,17 +35,19 @@ const routes = [
     description: 'Beginner cultivation guides organized around plant biology, grow-space setup, propagation, environment, root-zone care, plant health, harvest, and records.',
     eyebrow: 'Beginner guides',
     heading: 'A practical path from first setup to confident observation.',
+    sectionNav: {id: 'practical-guides', heading: 'Explore the six guides', prefix: 'guide-'},
     intro: 'These guides are organized to prevent the most common beginner mistake: changing several things at once without measuring what the plant is actually experiencing.',
     sections: [
-      ['Before plants enter the space', 'Build the room around safety, drainage, airflow, sensors, sanitation, pest exclusion, and realistic equipment loads.', '/learn/setup/'],
-      ['Seeds, clones, and early plants', 'Learn identity, provenance, germination and propagation concepts, rooting, acclimation, and early-stage observations.', '/learn/propagation/'],
-      ['Light and climate', 'Learn PPFD, DLI, photoperiod, temperature, humidity, VPD, airflow, mapping, and canopy-level measurement.', '/learn/environment/'],
-      ['Water, pH, EC, and media', 'Understand source water, alkalinity, conductivity, media physics, irrigation, drainage, dryback, root oxygen, and nutrient records.', '/learn/root-zone/'],
-      ['Plant health and IPM', 'Use scouting, pattern recognition, pest identification, sanitation, quarantine, lawful controls, and follow-up records.', '/learn/plant-health/'],
-      ['Use references instead of guesses', 'Move into the Encyclopedia, visual library, and search when you need deeper explanations or definitions.', '/learn/encyclopedia/']
+      ['Before plants enter the space', 'Build the room around safety, drainage, airflow, sensors, sanitation, pest exclusion, and realistic equipment loads.', '/learn/setup/', 'Read the grow-space setup guide'],
+      ['Seeds, clones, and early plants', 'Learn identity, provenance, germination and propagation concepts, rooting, acclimation, and early-stage observations.', '/learn/propagation/', 'Read the propagation guide'],
+      ['Light and climate', 'Learn PPFD, DLI, photoperiod, temperature, humidity, VPD, airflow, mapping, and canopy-level measurement.', '/learn/environment/', 'Read the environment and lighting guide'],
+      ['Water, pH, EC, and media', 'Understand source water, alkalinity, conductivity, media physics, irrigation, drainage, dryback, root oxygen, and nutrient records.', '/learn/root-zone/', 'Read the root-zone guide'],
+      ['Plant health and IPM', 'Use scouting, pattern recognition, pest identification, sanitation, quarantine, lawful controls, and follow-up records.', '/learn/plant-health/', 'Read the plant health guide'],
+      ['Use references instead of guesses', 'Move into the Encyclopedia, visual library, and search when you need deeper explanations or definitions.', '/learn/encyclopedia/', 'Open the Plant Science Encyclopedia']
     ],
     actions: [
-      ['/learn/start-here/', 'Start at the beginning'],
+      ['#practical-guides', 'Browse the six guides'],
+      ['/learn/start-here/#step-1', 'Open step 1: Know the plant stage'],
       ['/learn/infographics/', 'Browse Infographics'],
       ['/learn/glossary/', 'Open Glossary'],
       ['/learn/search/', 'Search the Library']
@@ -169,6 +173,7 @@ h1{font-size:clamp(2.35rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.045em;m
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.panel{background:var(--deep);color:white;border-radius:24px;padding:28px;margin:30px 0}.panel p{color:#d8e7dc;line-height:1.7}
 .glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:13px}.term{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.term dt{font-weight:900}.term dd{margin:7px 0 0;color:var(--muted);line-height:1.55}
 .record{break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}.record ul{columns:2;gap:28px}.searchbox{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.searchbox input{min-width:min(100%,520px);flex:1;padding:14px 16px;border:1px solid #afc7b6;border-radius:999px;font-size:1rem}.searchbox button{border:0;border-radius:999px;padding:14px 19px;background:var(--green);color:#fff;font-weight:900}
+.thc-learning-anchor{scroll-margin-top:5rem}
 @media(max-width:640px){main{padding-top:26px}.record ul{columns:1}}@media print{.actions,.searchbox{display:none}body{background:#fff}.record,.card{box-shadow:none}}
 </style>`;
 
@@ -182,7 +187,12 @@ function render(route) {
     body += `<section class="panel"><h2>Search dtfseeds.com</h2><p>Enter a cultivation or plant-science topic. Search results open on DTFSeeds.com.</p><form class="searchbox" action="/" method="get"><input type="search" name="s" placeholder="Try: VPD, pH, roots, germination, trichomes…" aria-label="Search DTFSeeds.com"><input type="hidden" name="post_type" value="page"><button type="submit">Search</button></form></section>`;
   }
   if (route.sections) {
-    body += `<section><h2>Explore</h2><div class="grid">${route.sections.map(([title,text,href])=>`<article class="card"><h3>${esc(title)}</h3><p>${esc(text)}</p><a href="${esc(href)}">Open resource</a></article>`).join('')}</div></section>`;
+    const nav=route.sectionNav;
+    const sectionAnchor=nav?` id="${esc(nav.id)}" tabindex="-1" class="thc-learning-anchor"`:'';
+    body += `<section><h2${sectionAnchor}>${esc(nav?.heading||'Explore')}</h2><div class="grid">${route.sections.map(([title,text,href,label],index)=>{
+      const cardAnchor=nav?` id="${esc(nav.prefix)}${index+1}" tabindex="-1" class="thc-learning-anchor"`:'';
+      return `<article class="card"><h3${cardAnchor}>${esc(title)}</h3><p>${esc(text)}</p><a href="${esc(href)}">${esc(label||'Open resource')}</a></article>`;
+    }).join('')}</div></section>`;
   }
   if (route.glossary) {
     body += `<section><h2>Core terms</h2><dl class="glossary">${route.glossary.map(([term,def])=>`<div class="term"><dt>${esc(term)}</dt><dd>${esc(def)}</dd></div>`).join('')}</dl></section>`;

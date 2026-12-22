@@ -60,11 +60,19 @@ function requestWithIpv4(url, init = {}, redirects = 0) {
       res.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
       res.on('end', () => {
         const responseBody = [204, 205, 304].includes(status) ? null : Buffer.concat(chunks);
-        resolve(new Response(responseBody, {
+        const response = new Response(responseBody, {
           status,
           statusText: res.statusMessage || '',
           headers: responseHeaders(res.headers)
-        }));
+        });
+        // Constructed Responses start without URL metadata. Record the actual
+        // final request, not the first requested route, so readback can reject
+        // an unexpected redirect rather than accept an assumed URL.
+        Object.defineProperties(response, {
+          url: { value: parsed.href },
+          redirected: { value: redirects > 0 }
+        });
+        resolve(response);
       });
     });
 

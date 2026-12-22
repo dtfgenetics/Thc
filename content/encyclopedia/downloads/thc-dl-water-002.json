@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-WATER-002",
+  "title": "Leaf VPD, Leaf Temperature, Boundary Layer, Microclimate, and Root-Zone Moisture Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide leaf-energy, airflow, microclimate, and substrate-moisture records for THC-ENC-086 through THC-ENC-090.",
+  "lessonIds": [
+    "THC-ENC-086",
+    "THC-ENC-087",
+    "THC-ENC-088",
+    "THC-ENC-089",
+    "THC-ENC-090"
+  ],
+  "sections": [
+    {
+      "id": "leaf-vpd",
+      "supportsLesson": "THC-ENC-086",
+      "title": "Leaf-to-Air VPD Record",
+      "fields": [
+        "Plant / leaf / canopy zone",
+        "Lit vs shaded",
+        "Leaf-temperature instrument / emissivity / geometry",
+        "Nearby air temp / RH",
+        "Sensor IDs / synchronized time",
+        "SVP equation",
+        "Air VPD / leaf VPD",
+        "Mapped min / median / max",
+        "Action rationale"
+      ],
+      "decisionPrompt": "How different is leaf VPD from air VPD across the canopy, and is the difference large enough to matter operationally?"
+    },
+    {
+      "id": "leaf-temp",
+      "supportsLesson": "THC-ENC-087",
+      "title": "Leaf Temperature Measurement Record",
+      "fields": [
+        "Instrument / serial",
+        "Emissivity",
+        "Distance-to-spot ratio",
+        "Calibration / verification",
+        "Distance / angle / target diameter",
+        "Leaf ID / orientation",
+        "Lit vs shaded",
+        "Air temp / RH / PPFD",
+        "Fan / irrigation timing",
+        "Replicate readings",
+        "Outlier rule"
+      ],
+      "decisionPrompt": "Is the leaf-temperature measurement targeting the intended tissue accurately enough to support an energy-balance conclusion?"
+    },
+    {
+      "id": "boundary",
+      "supportsLesson": "THC-ENC-088",
+      "title": "Boundary Layer and Air-Movement Record",
+      "fields": [
+        "Fan IDs / settings / direction",
+        "Airflow map / method",
+        "Top / middle / interior zones",
+        "Canopy density",
+        "Leaf movement class",
+        "Leaf temperature",
+        "Mechanical damage",
+        "Drying pattern",
+        "Before/after fan adjustment"
+      ],
+      "decisionPrompt": "Where does airflow alter leaf exchange productively, and where does it remain stagnant or become mechanically excessive?"
+    },
+    {
+      "id": "microclimate",
+      "supportsLesson": "THC-ENC-089",
+      "title": "Canopy Microclimate Mapping Record",
+      "fields": [
+        "Room drawing / grid",
+        "Sensor IDs / heights",
+        "Air temp / RH / dew point / VPD",
+        "CO2 if used",
+        "Air movement",
+        "Leaf temperature",
+        "Canopy density / wetness",
+        "Lights / HVAC / fans / doors / irrigation states",
+        "Zone classification",
+        "Corrective action / remap"
+      ],
+      "decisionPrompt": "Which canopy zones deviate systematically from the controller location, and what equipment or crop geometry explains them?"
+    },
+    {
+      "id": "moisture",
+      "supportsLesson": "THC-ENC-090",
+      "title": "Root-Zone Moisture and Plant-Water Record",
+      "fields": [
+        "Substrate batch / fill method",
+        "Container geometry",
+        "Sensor model / calibration",
+        "Position / depth / orientation",
+        "VWC / matric potential / mass",
+        "Temperature / EC context",
+        "Timestamp / replicates",
+        "Stage / canopy size / PPFD / VPD",
+        "Visible response",
+        "Gravimetric validation / root inspection"
+      ],
+      "decisionPrompt": "Does the moisture reading represent the root zone well enough to explain plant water status, or are placement, salinity, and heterogeneity limiting interpretation?"
+    }
+  ],
+  "qualityRules": [
+    "Map leaf and air conditions separately.",
+    "Record IR measurement geometry and emissivity.",
+    "Airflow requires spatial mapping, not visual leaf movement alone.",
+    "Controller readings do not substitute for canopy maps.",
+    "Moisture sensors require substrate-specific validation."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

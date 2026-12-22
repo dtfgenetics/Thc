@@ -33,8 +33,14 @@ async function fetchRoute(url) {
   throw lastError || new Error("fetch failed");
 }
 
-function looksLikeFallback(body) {
-  return /page not found|nothing found|404 not found/i.test(body.slice(0, 12000));
+function fallbackReason(body, route) {
+  const head = body.slice(0, 12000);
+  // WordPress can serve the games parent page for an unknown child with HTTP 200.
+  // Match the complete parent title, not the "| DTF Game Hub" suffix on real games.
+  if (!/^\/games\/?$/.test(route) && /<title\b[^>]*>\s*DTF Game Hub\s*\|\s*Original Cannabis Browser Games\s*<\/title>/i.test(head)) {
+    return "game-hub";
+  }
+  return /page not found|nothing found|404 not found/i.test(head) ? "not-found" : null;
 }
 
 const candidates = registry.games.filter((game) => {
@@ -50,10 +56,11 @@ for (const game of candidates) {
     const result = await fetchRoute(url.href);
     const html = /<(?:!doctype|html)\b/i.test(result.body);
     const redirected = result.status >= 300 && result.status < 400;
-    const fallback = looksLikeFallback(result.body);
+    const reason = fallbackReason(result.body, route);
+    const fallback = reason !== null;
     const ok = result.status === 200 && html && !fallback;
-    evidence.push({ id: game.id, route, url: new URL(route, site).href, ok, status: result.status, redirected, redirectLocation: result.location, html, fallback, checkedAt: new Date().toISOString() });
-    console.log((ok ? "PASS " : "FAIL ") + game.id + " " + route + " HTTP " + result.status + (result.location ? " -> " + result.location : ""));
+    evidence.push({ id: game.id, route, url: new URL(route, site).href, ok, status: result.status, redirected, redirectLocation: result.location, html, fallback, fallbackReason: reason, checkedAt: new Date().toISOString() });
+    console.log((ok ? "PASS " : "FAIL ") + game.id + " " + route + " HTTP " + result.status + (result.location ? " -> " + result.location : "") + (reason ? " (" + reason + ")" : ""));
   } catch (error) {
     evidence.push({ id: game.id, route, url: new URL(route, site).href, ok: false, error: error instanceof Error ? error.message : String(error), checkedAt: new Date().toISOString() });
     console.error("FAIL " + game.id + " " + route + ": " + (error instanceof Error ? error.message : String(error)));

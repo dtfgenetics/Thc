@@ -68,7 +68,7 @@ jobs:
             if (!source.includes(text)) throw new Error(`missing ${label}: ${text}`);
           };
           need(html, '<link rel="canonical" href="https://dtfseeds.com/games/high-lines/">', 'canonical route');
-          need(html, '<script defer src="./app.js"></script>', 'classic deferred entrypoint');
+          need(html, '<script defer src="./app.js?v=arcade-20261217-1"></script>', 'classic deferred entrypoint');
           need(html, 'id="high-lines-data"', 'embedded canonical scene data');
           need(html, 'Progress autosaves locally.', 'autosave disclosure');
           need(html, 'Game boundary:', 'content boundary');

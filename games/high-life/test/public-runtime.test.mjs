@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -12,7 +13,7 @@ const publicEngine = fs.readFileSync('site/public-route-patch/games/high-life/en
 const canonicalEvents = JSON.parse(fs.readFileSync('games/high-life/data/events.json', 'utf8'));
 
 assert.match(html, /<script id="high-life-events" type="application\/json">/);
-assert.match(html, /<script defer src="\.\/app\.js\?v=20260920-era-journey-v3"><\/script>/);
+assert.match(html, /<script defer src="\.\/app\.js\?v=arcade-20261217-1"><\/script>/);
 assert.match(html, /<script defer src="\.\/high-life-enhancements\.js\?v=20260917-visual-v2"><\/script>/);
 assert.match(html, /high-life-v2\.css/);
 assert.match(html, /class="era-roadmap"/);
@@ -40,8 +41,7 @@ assert.ok(embeddedMatch, 'embedded High Life event data must be present');
 assert.deepEqual(JSON.parse(embeddedMatch[1]), canonicalEvents, 'public embedded High Life events must exactly match canonical events.json');
 
 assert.equal(publicEngine, canonicalEngine, 'public engine.mjs must exactly match the canonical High Life engine');
-assert.match(bootstrap, /import\('\.\/runtime\.mjs'\)/, 'app.js must delegate to runtime.mjs');
-assert.ok(bootstrap.length < 1500, 'app.js must remain a thin compatibility bootstrap, not another rules engine');
+assert.equal(bootstrap, buildGame('high-life'), 'Rebuild with node scripts/build-arcade.mjs');
 assert.match(runtime, /from '\.\/engine\.mjs';/, 'browser runtime must import the canonical public engine module');
 assert.match(runtime, /const SAVE_VERSION = 3/);
 assert.match(runtime, /Number\.isInteger\(saved\.eraIndex\)/, 'save recovery must validate era index');

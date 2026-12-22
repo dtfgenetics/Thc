@@ -1,3 +1,4 @@
+import { buildGame } from '../../../scripts/build-arcade.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -13,8 +14,7 @@ const publicData = JSON.parse(fs.readFileSync('site/public-route-patch/games/hig
 
 assert.deepEqual(publicData, canonicalData, 'public High Lines data must match canonical source');
 assert.equal(publicEngine, canonicalEngine, 'public High Lines engine must match canonical source');
-assert.match(bootstrap, /import\('\.\/runtime\.mjs'\)/);
-assert.ok(bootstrap.length < 1500, 'High Lines app.js must remain a thin bootstrap');
+assert.equal(bootstrap, buildGame('high-lines'), 'Rebuild with node scripts/build-arcade.mjs');
 assert.match(runtime, /from '\.\/engine\.mjs';/);
 for (const forbidden of ['function createExperience(', 'function fillRegion(', 'function undoFill(', 'function resetArtwork(']) {
   assert.equal(runtime.includes(forbidden), false, `runtime must not duplicate canonical rules: ${forbidden}`);

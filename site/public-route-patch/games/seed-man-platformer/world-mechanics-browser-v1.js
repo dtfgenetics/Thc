@@ -3,7 +3,6 @@
 (() => {
   const VERSION = 'seed-man-world-mechanics-browser-v3';
   const SOURCE_CONTRACT = 'seed-man-world-mechanics-runtime-v1';
-  const RECIPE_URL = './data/authored-level-recipes-v1.json';
   const PHENOTYPE_HAZARD_IMMUNITIES = Object.freeze({
     plant: Object.freeze([]),
     fire: Object.freeze(['lava']),
@@ -484,9 +483,8 @@
 
   async function loadRecipes() {
     try {
-      const response=await fetch(RECIPE_URL,{cache:'no-store'});
-      if(!response.ok) throw new Error(`HTTP ${response.status}`);
-      recipeCatalog=await response.json();
+      recipeCatalog = JSON.parse(document.getElementById('seed-man-campaign-data').textContent)['authored-level-recipes-v1.json'];
+      if (!recipeCatalog?.levels) throw new Error('Missing level recipes');
       document.documentElement.dataset.seedManWorldMechanicsRecipes='ready';
       try { if(typeof level!=='undefined'&&level) enrichLevelFromRecipe(level); } catch {}
     } catch(error) {
