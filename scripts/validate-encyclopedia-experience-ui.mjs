@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 
 const read=p=>fs.readFileSync(p,'utf8');
@@ -20,7 +22,23 @@ if(/@media\(max-width:940px\)[^{]*\{[^}]*\.nav\{display:none/.test(html))errors.
 requireText(html,'overflow-x:auto','Mobile/tablet navigation must remain reachable through horizontal overflow.');
 
 for(const [name,src] of [['public runtime',runtime],['WordPress runtime',wpRuntime]]){
-  requireText(src,"activeVisual='all'",name+' missing visual readiness state.');
+  const focusHelpers=src.match(/function focusResultHeading\([\s\S]+?(?=function renderTopics\()/)?.[0];
+ assert.ok(focusHelpers, name+' missing result-focus helpers');
+ const focused=[];
+ const headings=Array.from({length:121},(_,index)=>({
+   setAttribute:(key,value)=>focused.push([index,key,value]),
+   focus:()=>focused.push(index),
+ }));
+ let rendered=0;
+ const scope={renderLimit:60,PAGE_SIZE:60,render:()=>rendered++,
+   library:{querySelectorAll:()=>rendered?headings:[]}};
+ vm.runInNewContext(focusHelpers+';showMoreResults()',scope);
+ assert.equal(scope.renderLimit,120);
+ assert.equal(rendered,1);
+ assert.deepEqual(focused,[[60,'tabindex','-1'],60],name+' must focus the first newly revealed heading after rendering');
+ requireText(src,'focusResultHeading(title);',name+' must focus the new topic results heading.');
+ requireText(src,"loadMore.addEventListener('click',showMoreResults)",name+' must wire the Show more focus behavior.');
+ requireText(src,"activeVisual='all'",name+' missing visual readiness state.');
   requireText(src,"activeSort='relevance'",name+' missing sort state.');
   requireText(src,"data-visual",name+' missing visual filter behavior.');
   requireText(src,'Reviewed visual',name+' missing learner-facing visual readiness labels.');
