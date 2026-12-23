@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-ROOT-002",
+  "title": "Root Exudates, Microbial Evidence, Mycorrhizae, Root Disease, and Soil Structure Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide exudate, rhizosphere, mycorrhizal, root-disease, and soil physical records for THC-ENC-046 through THC-ENC-050.",
+  "lessonIds": [
+    "THC-ENC-046",
+    "THC-ENC-047",
+    "THC-ENC-048",
+    "THC-ENC-049",
+    "THC-ENC-050"
+  ],
+  "sections": [
+    {
+      "id": "exudates",
+      "supportsLesson": "THC-ENC-046",
+      "title": "Root Exudate Evidence Record",
+      "fields": [
+        "Genotype / stage",
+        "Root environment",
+        "Sampling matrix / duration",
+        "Root age / cleaning protocol",
+        "Collection volume",
+        "Biological / blank controls",
+        "Stress during collection",
+        "Preservation",
+        "Analytical method / LOD",
+        "Normalization basis / replicates",
+        "Treatment / outcome"
+      ],
+      "decisionPrompt": "What exudate chemistry was actually measured, and how much collection bias or microbial turnover could alter interpretation?"
+    },
+    {
+      "id": "microbes",
+      "supportsLesson": "THC-ENC-047",
+      "title": "Rhizosphere Microbial-Claim Record",
+      "fields": [
+        "Product organisms / strain / lot",
+        "Rate / carrier / timing",
+        "Baseline media / fertility / disease",
+        "Colonization method",
+        "Sample compartment / time",
+        "Extraction blanks",
+        "Sequencing / culture method",
+        "Read depth / normalization",
+        "Absolute abundance if available",
+        "Crop endpoint / controls"
+      ],
+      "decisionPrompt": "Is a microbial function directly demonstrated, or only inferred from presence or marker-gene data?"
+    },
+    {
+      "id": "mycorrhiza",
+      "supportsLesson": "THC-ENC-048",
+      "title": "Mycorrhizal Colonization and Response Record",
+      "fields": [
+        "Inoculum species / propagules / lot",
+        "Application rate / root contact",
+        "Media pH / EC / phosphorus",
+        "Moisture / pesticide exposure",
+        "Root sample / staining method",
+        "Colonization result",
+        "Root / shoot biomass",
+        "Nutrition / water response",
+        "Yield / chemistry",
+        "Untreated control"
+      ],
+      "decisionPrompt": "Is colonization established, and does colonization produce a measured benefit under this fertility and genotype context?"
+    },
+    {
+      "id": "root-disease",
+      "supportsLesson": "THC-ENC-049",
+      "title": "Root-Decline Differential Record",
+      "fields": [
+        "Plant / cultivar / zone",
+        "Symptom onset / incidence / severity",
+        "Root / crown appearance / odor",
+        "Moisture / temp / oxygen / pH / EC",
+        "Irrigation history",
+        "Water / recirculation / tool pathways",
+        "Sample / lab method / result",
+        "Isolation / disposition / follow-up"
+      ],
+      "decisionPrompt": "Which infectious or abiotic cause is supported after root-zone conditions and diagnostic evidence are reconciled?"
+    },
+    {
+      "id": "soil-structure",
+      "supportsLesson": "THC-ENC-050",
+      "title": "Soil Texture and Structure Record",
+      "fields": [
+        "Site / slope / prior use",
+        "Texture / lab class",
+        "pH / organic matter / CEC",
+        "Infiltration / aggregate stability",
+        "Bulk density / compaction",
+        "Rooting depth / restrictive layers",
+        "Rain / irrigation / ponding",
+        "Tillage / traffic / mulch / cover crop",
+        "Management response"
+      ],
+      "decisionPrompt": "Which physical property—texture, structure, compaction, or drainage—is limiting root function, and what intervention addresses that property?"
+    }
+  ],
+  "qualityRules": [
+    "Use blank and biological controls for exudate work.",
+    "Association does not prove microbial causation.",
+    "Confirm mycorrhizal colonization before benefit claims.",
+    "Separate disease agents from predisposing conditions.",
+    "Keep soil texture distinct from soil structure."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

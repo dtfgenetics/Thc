@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-MEDIA-001",
+  "title": "Organic Matter, CEC, Porosity, Peat, and Coco Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide substrate organic-matter, exchange, physical-property, peat, and coir records for THC-ENC-051 through THC-ENC-055.",
+  "lessonIds": [
+    "THC-ENC-051",
+    "THC-ENC-052",
+    "THC-ENC-053",
+    "THC-ENC-054",
+    "THC-ENC-055"
+  ],
+  "sections": [
+    {
+      "id": "organic-matter",
+      "supportsLesson": "THC-ENC-051",
+      "title": "Organic Matter and Carbon-Cycling Record",
+      "fields": [
+        "Feedstock / source / process / age",
+        "Moisture / maturity / pH / EC",
+        "Lab analysis",
+        "Blend proportion / particle size",
+        "Bulk density",
+        "Settling / shrinkage / temp",
+        "Root condition",
+        "Media / tissue tests",
+        "Corrective action"
+      ],
+      "decisionPrompt": "Is the organic material stable and suitable, and how is decomposition changing physical and nutrient behavior?"
+    },
+    {
+      "id": "cec",
+      "supportsLesson": "THC-ENC-052",
+      "title": "CEC and Nutrient-Buffering Record",
+      "fields": [
+        "Media components / lot",
+        "CEC method / units / pH basis",
+        "Exchangeable Ca / Mg / K / Na / acidity",
+        "Input / root-zone pH / EC method",
+        "Tissue analysis",
+        "Symptoms / growth",
+        "Corrective action"
+      ],
+      "decisionPrompt": "What does measured CEC say about buffering capacity, and what does it not say about balanced nutrient availability?"
+    },
+    {
+      "id": "porosity",
+      "supportsLesson": "THC-ENC-053",
+      "title": "Porosity and Water/Air Capacity Record",
+      "fields": [
+        "Container volume / height / geometry",
+        "Media lot / packing density",
+        "Prewet method",
+        "Saturation volume",
+        "Drain interval",
+        "Captured drainage",
+        "Post-drain mass",
+        "Total porosity",
+        "Air-filled porosity",
+        "Container capacity",
+        "Replicates",
+        "End-cycle retest"
+      ],
+      "decisionPrompt": "How do media physical properties interact with container geometry and packing to determine air-water balance?"
+    },
+    {
+      "id": "peat",
+      "supportsLesson": "THC-ENC-054",
+      "title": "Peat Substrate Qualification Record",
+      "fields": [
+        "Product / lot / grade",
+        "Amendments / manufacture date",
+        "Initial pH / EC / physical properties",
+        "Moisture / wetting behavior",
+        "Preparation / packing",
+        "Mass / water trend",
+        "Shrinkage / channeling",
+        "Root condition",
+        "End-cycle disposition"
+      ],
+      "decisionPrompt": "Does this peat lot retain acceptable physical and chemical behavior through the crop cycle?"
+    },
+    {
+      "id": "coco",
+      "supportsLesson": "THC-ENC-055",
+      "title": "Coco Coir Batch Record",
+      "fields": [
+        "Source / grade / pith-fiber-chip blend",
+        "Wash / buffer declaration",
+        "Expansion / moisture / pH / EC",
+        "Na / Cl / K / Ca / Mg if tested",
+        "Hydration / rinse / conditioning",
+        "Input / root-zone pH / EC",
+        "Irrigation / runoff method",
+        "Tissue Ca / Mg / K",
+        "Lot-sampling protocol"
+      ],
+      "decisionPrompt": "What batch-specific exchange and salt conditions require management, rather than relying on a universal coco supplement rule?"
+    }
+  ],
+  "qualityRules": [
+    "Dark color does not prove organic-matter stability.",
+    "CEC is method-specific and not a fertility score.",
+    "Physical-property tests require defined container/packing procedures.",
+    "Qualify peat and coco by lot.",
+    "Distinguish rinsing from exchange-site buffering."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
