@@ -63,6 +63,17 @@ function filtered(){
  if(activeSort==='alpha')rows=[...rows].sort((a,b)=>String(a.title).localeCompare(String(b.title))||Number(a.number)-Number(b.number));
  return rows;
 }
+function focusResultHeading(heading){
+ if(!heading)return;
+ heading.setAttribute('tabindex','-1');
+ heading.focus();
+}
+function showMoreResults(){
+ const firstNew=renderLimit;
+ renderLimit+=PAGE_SIZE;
+ render();
+ focusResultHeading(library.querySelectorAll('.lesson h3')[firstNew]);
+}
 function renderTopics(){
  topicsHost.innerHTML=payload.topics.map(t=>'<button class="topic" type="button" data-part="'+t.part+'" aria-pressed="'+String(activePart===Number(t.part))+'"><span class="topic-num">Part '+String(t.part).padStart(2,'0')+' · '+t.range[0]+'–'+t.range[1]+'</span><h3>'+esc(t.title)+'</h3><p>'+esc(t.description)+'</p><div class="topic-meta">'+t.publishedCount+' published · '+t.count+' registered</div></button>').join('');
  if(topicHubsHost)topicHubsHost.innerHTML=payload.topics.filter(t=>Number(t.publishedCount||0)>0&&t.slug).map(t=>'<a href="/learn/encyclopedia/'+encodeURIComponent(t.slug)+'/">Part '+String(t.part).padStart(2,'0')+' · '+esc(t.title)+'</a>').join('');
@@ -72,7 +83,7 @@ function renderTopics(){
    activePart=activePart===part?null:part;renderLimit=PAGE_SIZE;
    renderTopics();syncUrl();render();
    if(subjectPanel)subjectPanel.open=false;
-   title.focus();
+   focusResultHeading(title);
   });
  }
 }
@@ -120,7 +131,7 @@ function render(){
   return '<article class="lesson">'+heading+(published?'':'<p class="badge review">In review · full lesson not yet released</p>')+'<p>'+esc(summary)+'</p>'+why+'<details class="lesson-details"><summary>Lesson details</summary><div class="lesson-top"><span class="id">'+esc(item.id)+'</span><span class="badge '+(published?'':'review')+'">'+(published?'Published':'In review')+'</span></div><div class="lesson-signals"><span class="signal '+visualClass+'">'+visualLabel+'</span>'+(Number(ev.claimCount||0)>0?'<span class="signal evidence">Evidence mapped</span>':'<span class="signal needed">Evidence developing</span>')+'</div>'+evidence+'<div class="meta"><span>'+esc(item.topic)+'</span><span>'+esc(item.primaryFormat)+'</span>'+(item.teachingVisual?'<span>'+esc(item.teachingVisual)+'</span>':'')+'</div></details></article>'
  }).join('')+(rows.length>visibleRows.length?'<div class="more-results"><button type="button" data-load-more>Show '+Math.min(PAGE_SIZE,rows.length-visibleRows.length)+' more lessons ('+(rows.length-visibleRows.length)+' remaining)</button></div>':''):'<div class="empty"><strong>No matching encyclopedia entry.</strong><p>Try a broader term, remove one of the filters, or search by symptom, scientific term, measurement, pest, process, or lesson ID.</p><button type="button" data-empty-reset>Show all encyclopedia entries</button></div>';
  const emptyReset=library.querySelector('[data-empty-reset]');if(emptyReset)emptyReset.addEventListener('click',resetFilters);
- const loadMore=library.querySelector('[data-load-more]');if(loadMore)loadMore.addEventListener('click',()=>{const firstNew=visibleRows.length;renderLimit+=PAGE_SIZE;render();const next=library.querySelectorAll('.lesson h3')[firstNew];(next?.querySelector('a')||next||title).focus();});
+ const loadMore=library.querySelector('[data-load-more]');if(loadMore)loadMore.addEventListener('click',showMoreResults);
 }
 document.querySelector('[data-status-filters]').addEventListener('click',e=>{
  const b=e.target.closest('[data-status]');if(!b)return;activeStatus=b.dataset.status;renderLimit=PAGE_SIZE;setPressed(e.currentTarget,b);syncUrl();render();

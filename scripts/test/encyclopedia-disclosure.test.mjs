@@ -74,8 +74,8 @@ test('actual runtime starts with 24 cards, exposes optional metadata and focuses
  assert.equal(count(n.library.innerHTML),24);assert.match(n.library.innerHTML,/Lesson details/);
  assert.match(n.library.innerHTML,/Evidence source/);
  assert.equal((n.library.innerHTML.match(/<a href=/g)||[]).length,24);
- n.library.querySelector('[data-load-more]').click();assert.equal(count(n.library.innerHTML),48);assert.equal(focused,'lesson-24');
- n.library.querySelector('[data-load-more]').click();assert.equal(count(n.library.innerHTML),51);assert.equal(focused,'lesson-48');
+ n.library.querySelector('[data-load-more]').click();assert.equal(count(n.library.innerHTML),48);assert.equal(focused,'heading-24');assert.equal(links[24].attributes.tabindex,'-1');
+ n.library.querySelector('[data-load-more]').click();assert.equal(count(n.library.innerHTML),51);assert.equal(focused,'heading-48');assert.equal(links[48].attributes.tabindex,'-1');
  assert.equal(n.library.querySelector('[data-load-more]'),null);assert.match(n.library.innerHTML,/In review · full lesson not yet released/);
  assert.equal((n.library.innerHTML.match(/<a href=/g)||[]).length,50);
 });
