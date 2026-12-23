@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-MEDIA-002",
+  "title": "Compost, Inert Media, Hydroponics, Containers, and Media Qualification Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide compost/living-soil, inert-media, hydroponic-system, transplant, and media-release records for THC-ENC-056 through THC-ENC-060.",
+  "lessonIds": [
+    "THC-ENC-056",
+    "THC-ENC-057",
+    "THC-ENC-058",
+    "THC-ENC-059",
+    "THC-ENC-060"
+  ],
+  "sections": [
+    {
+      "id": "compost",
+      "supportsLesson": "THC-ENC-056",
+      "title": "Compost and Living-Soil Qualification Record",
+      "fields": [
+        "Feedstocks / process / temp log",
+        "Curing / lot",
+        "Moisture / maturity / pH / EC",
+        "Nutrients / contaminants / pathogens if relevant",
+        "Recipe / amendments / resting period",
+        "Biological inputs",
+        "Root / crop performance",
+        "Reuse history",
+        "Multi-location sampling"
+      ],
+      "decisionPrompt": "Is the material mature, safe, and reproducible enough for use, and which biological claims are actually measured?"
+    },
+    {
+      "id": "inert",
+      "supportsLesson": "THC-ENC-057",
+      "title": "Rockwool / Perlite / Inert-Media Record",
+      "fields": [
+        "Material / brand / lot / dimensions",
+        "Preconditioning / soak",
+        "Water pH / EC",
+        "Emitter flow / DU",
+        "Saturated mass / dryback",
+        "Input / root-zone chemistry",
+        "Drainage sample timing",
+        "Root condition",
+        "Reuse / recycling / waste"
+      ],
+      "decisionPrompt": "Does low buffering improve control in this system, or increase sensitivity to irrigation and solution-management errors?"
+    },
+    {
+      "id": "hydro",
+      "supportsLesson": "THC-ENC-058",
+      "title": "Hydroponic Root-Environment Record",
+      "fields": [
+        "System type / open-closed",
+        "Reservoir volume / plant count",
+        "Pump / air / flow / pressure",
+        "Cycle / emitter / nozzle output",
+        "Solution temp / DO / pH / EC",
+        "Water additions / lab analysis",
+        "Alarm / outage / backup",
+        "Cleaning / maintenance",
+        "Root health / biofilm / disease"
+      ],
+      "decisionPrompt": "Which water, oxygen, chemistry, and reliability risks define this hydroponic system's root environment?"
+    },
+    {
+      "id": "containers",
+      "supportsLesson": "THC-ENC-059",
+      "title": "Container and Transplant Record",
+      "fields": [
+        "Container volume / height / drainage",
+        "Root occupancy / circling / matting",
+        "Plant age / shoot size",
+        "Pretransplant moisture / pH / EC",
+        "New media / lot",
+        "Planting depth / root disturbance",
+        "Post-transplant irrigation",
+        "Wilt / water use / new growth",
+        "Root colonization"
+      ],
+      "decisionPrompt": "Is transplant timing matched to root occupancy and the new container's hydraulic behavior?"
+    },
+    {
+      "id": "qualification",
+      "supportsLesson": "THC-ENC-060",
+      "title": "Media Batch Qualification and Reuse Record",
+      "fields": [
+        "Supplier / formula / lot / storage",
+        "Sampling plan / increments / composite",
+        "pH / EC method",
+        "Physical-property panel",
+        "Nutrients / contaminants / maturity / pathogens",
+        "Release / hold / reject decision",
+        "Reviewer / rationale",
+        "Reuse source history",
+        "Treatment / retest / CAPA"
+      ],
+      "decisionPrompt": "Is the media lot supported for release or reuse by representative sampling and method-specific specifications?"
+    }
+  ],
+  "qualityRules": [
+    "Compost requires process and contaminant controls.",
+    "Low-buffer media require tighter solution management.",
+    "Hydroponic reliability is part of root-zone quality.",
+    "Match container size to root occupancy and irrigation capability.",
+    "Reuse requires source history, retest, and explicit release decision."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
