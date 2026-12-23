@@ -32,3 +32,18 @@ test('exact, subset, conflict and independent deltas',()=>{
   assert.equal(compareChanges(a,changes(base,new Map())).classification,'CONFLICTING_CHANGES');
   assert.equal(compareChanges(a,new Map([['z','x']])).classification,'INDEPENDENT');
 });
+
+test('immutable commit mismatch is rejected',async()=>{
+  await assert.rejects(snapshot('a/b',id(1),async()=>({sha:id(2),commit:{tree:{sha:id(3)}}})),/identity mismatch/);
+});
+test('incomplete evidence cannot establish equivalence',async()=>{
+  const {compareEvidence}=await import('../evidence.mjs');
+  assert.equal(compareEvidence({state:'STALE'},{state:'COMPLETE',delta:[]}).classification,'INCONCLUSIVE');
+});
+test('queue failures remain visible',async()=>{
+  const {analyzeQueue}=await import('../evidence.mjs');
+  const result=await analyzeQueue('a/b',[1,2,1],async()=>{throw new Error('unavailable')});
+  assert.equal(result.state,'PARTIAL');
+  assert.equal(result.results.length,2);
+  assert.equal(result.pairs[0].classification,'INCONCLUSIVE');
+});
