@@ -17,7 +17,7 @@ function put(relative, value, raw=false){
   fs.writeFileSync(file,raw?value:JSON.stringify(value));
 }
 function check(resource, expected){
-  put('content/encyclopedia/downloads/registry.json',{resources:[resource]});
+  put('content/encyclopedia/downloads/registry.json',{schemaVersion:'1.0.0',resources:[resource]});
   put('content/encyclopedia/volume-01/lessons/thc-enc-001.json',{id:lessonId,practicalResources:[{resourceId:id,path:resource.path,status:resource.status}]});
   const result=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
   if(result.error) throw result.error;
@@ -72,11 +72,11 @@ try{
   check({...base,publicationAuthorized:'false'},/publicationAuthorized must be boolean/);
   check({...base,lessonIds:[lessonId,lessonId]},/duplicate lessonIds/);
   check({...base,lessonIds:['wrong-001']},/invalid lesson ID/);
-  for(const registry of [{},{resources:{}},{resources:[]},{resources:[null]}]){
+  for(const registry of [{schemaVersion:'1.0.0'},{schemaVersion:'1.0.0',resources:{}},{schemaVersion:'1.0.0',resources:[]},{schemaVersion:'1.0.0',resources:[null]}]){
     put('content/encyclopedia/downloads/registry.json',registry);
     const result=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
     assert.equal(result.status,1,result.stdout+result.stderr);
-    assert.match(result.stderr,/registry must contain a nonempty resources array|registry entries must be objects/);
+    assert.match(result.stderr,/Invalid practical resource registry|nonempty resources array|Missing resourceId/);
   }
   const lessonPath='content/encyclopedia/volume-01/lessons/thc-enc-001.json';
   const registryPath='content/encyclopedia/downloads/registry.json';
@@ -88,7 +88,7 @@ try{
   put(secondPath,{resourceId:secondId,status:'approved',lessonIds:[lessonId],reviewControl:{publicationAuthorized:true}});
   const secondLink={resourceId:secondId,path:secondPath,status:'approved'};
   function runFixture(resources,lesson,expected){
-    put(registryPath,{resources});
+    put(registryPath,{schemaVersion:'1.0.0',resources});
     put(lessonPath,lesson);
     const result=spawnSync(process.execPath,[validator],{cwd:root,encoding:'utf8'});
     if(result.error) throw result.error;
