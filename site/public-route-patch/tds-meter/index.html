@@ -127,7 +127,7 @@ window.THCMeasurementJournal?.create({
  document.getElementById('backupEcJson').onclick=()=>{const records=THC.load(key,[]);if(!Array.isArray(records)||records.some(r=>!r||typeof r!=='object'||Array.isArray(r)||typeof r.ec!=='number'||!Number.isFinite(r.ec)||r.ec<0||r.ec>20||(r.tempC!=null&&!((typeof r.tempC==='number'||typeof r.tempC==='string')&&(String(r.tempC).trim()===''||(Number.isFinite(Number(r.tempC))&&Number(r.tempC)>=0&&Number(r.tempC)<=60)))))){status.textContent='EC/TDS journal contains invalid measurements; backup was not created. Repair the journal before retrying.';status.setAttribute('role','alert');return}THC.backupJson('thc-ec-measurements-backup.json','thc-ec-measurements',1,records)};
  document.getElementById('restoreEcJson').onclick=()=>file.click();
  document.getElementById('printEcReport').onclick=()=>window.print();
- file.addEventListener('change',async()=>{try{const records=await THC.restoreJson(file.files?.[0],'thc-ec-measurements',1,r=>{if(!r||typeof r!=='object'||Array.isArray(r))return false;const value=r.ec;if(typeof value!=='number')return false;const ec=value;return Number.isFinite(ec)&&ec>=0&&ec<=20&&(r.tempC==null||((typeof r.tempC==='number'||typeof r.tempC==='string')&&(String(r.tempC).trim()===''||(Number.isFinite(Number(r.tempC))&&Number(r.tempC)>=0&&Number(r.tempC)<=60))))},2000);const current=THC.load(key,[]);if((!Array.isArray(current)||current.length>0)&&!confirm('Replace current EC/TDS journal with this JSON backup?'))return;THC.save(key,records);status.textContent='EC/TDS JSON backup restored. Reloading journal…';location.reload()}catch(error){status.textContent=error?.message||'Could not restore EC/TDS backup.';status.setAttribute('role','alert')}finally{file.value=''}});
+ file.addEventListener('change',async()=>{try{const records=await THC.restoreJson(file.files?.[0],'thc-ec-measurements',1,r=>{if(!r||typeof r!=='object'||Array.isArray(r))return false;const value=r.ec;if(typeof value!=='number')return false;const ec=value;return Number.isFinite(ec)&&ec>=0&&ec<=20&&(r.tempC==null||((typeof r.tempC==='number'||typeof r.tempC==='string')&&(String(r.tempC).trim()===''||(Number.isFinite(Number(r.tempC))&&Number(r.tempC)>=0&&Number(r.tempC)<=60))))},2000);const current=THC.load(key,[]);if((!Array.isArray(current)||current.length>0)&&!confirm('Replace current EC/TDS journal with this JSON backup?'))return;if(!THC.save(key,records))throw new Error('Browser storage is unavailable. The backup was not restored.');status.textContent='EC/TDS JSON backup restored. Reloading journal…';location.reload()}catch(error){status.textContent=error?.message||'Could not restore EC/TDS backup.';status.setAttribute('role','alert')}finally{file.value=''}});
 })();
 </script>
 <script type="module">
@@ -137,7 +137,7 @@ mountLiveToolAdapter({container:document.getElementById('liveToolAdapter'),tool:
 <script type="module">
 import {collectManualCultivationMeasurement} from '/assets/thc-cultivation-data-ui-v1.mjs';
 const button=document.getElementById('saveEcRecord');
-button?.addEventListener('click',()=>{
+button?.addEventListener('thc:measurement-journal-saved',()=>{
   const ecInput=document.getElementById('ec');
   const ecText=ecInput.value.trim();
   const raw=ecText===''?NaN:Number(ecText);
