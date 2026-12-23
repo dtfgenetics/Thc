@@ -233,6 +233,21 @@ function buildCompareOptions(){
   a.value=state.catalog.compounds.some(x=>x.id===requestedA)?requestedA:(state.catalog.compounds[0]?.id||'');
   b.value=state.catalog.compounds.some(x=>x.id===requestedB)?requestedB:(state.catalog.compounds[1]?.id||a.value);
   if(a.value===b.value&&state.catalog.compounds.length>1)b.value=state.catalog.compounds.find(x=>x.id!==a.value)?.id||b.value;
+  state.comparison=[a.value,b.value];
+  $('[data-copy-compare]').disabled=a.value===b.value;
+}
+function changeComparison(changed){
+  const controls=[$('[data-compare-a]'),$('[data-compare-b]')];
+  const other=1-changed;
+  if(controls[changed].value===controls[other].value&&state.comparison){
+    controls[other].value=state.comparison[changed];
+  }
+  state.comparison=controls.map(control=>control.value);
+  const status=$('[data-compare-status]'),fallback=$('[data-compare-fallback]');
+  if(status)status.textContent='';
+  if(fallback)fallback.hidden=true;
+  renderCompare();
+  syncCompareUrl();
 }
 function compareCard(x){
   const measured=populationFor(x.id),row=measured[0],derived=formulaDerivedProperties(x.formula);
@@ -253,19 +268,32 @@ function renderCompare(){
   if(!state.catalog)return;
   const a=state.catalog.compounds.find(x=>x.id===$('[data-compare-a]').value)||state.catalog.compounds[0];
   const b=state.catalog.compounds.find(x=>x.id===$('[data-compare-b]').value)||state.catalog.compounds[1]||a;
-  $('[data-compare-grid]').innerHTML=[a,b].map(compareCard).join('');
+  $('[data-compare-grid]').innerHTML=(a.id===b.id?[a]:[a,b]).map(compareCard).join('');
 }
 $('[data-search]').addEventListener('input',e=>{state.query=e.target.value;render()});
 $('[data-clear-search]')?.addEventListener('click',()=>{state.query='';state.family='all';state.scope='all';$('[data-search]').value='';$('[data-class-filter]').value='all';$('[data-scope-filter]').value='all';renderWheel();render();$('[data-search]').focus()});
 $('[data-class-filter]').addEventListener('change',e=>{state.family=e.target.value;renderWheel();render()});
 $('[data-scope-filter]').addEventListener('change',e=>{state.scope=e.target.value;render()});
-$('[data-compare-a]').addEventListener('change',()=>{renderCompare();syncCompareUrl()});
-$('[data-compare-b]').addEventListener('change',()=>{renderCompare();syncCompareUrl()});
+$('[data-compare-a]').addEventListener('change',()=>changeComparison(0));
+$('[data-compare-b]').addEventListener('change',()=>changeComparison(1));
 $('[data-copy-compare]')?.addEventListener('click',async()=>{
-  syncCompareUrl();
-  const status=$('[data-compare-status]'),url=location.href;
-  try{await navigator.clipboard.writeText(url);if(status)status.textContent='Comparison link copied.'}
-  catch{if(status)status.textContent='Copy unavailable. Use the current page URL.'}
+  const status=$('[data-compare-status]'),fallback=$('[data-compare-fallback]');
+  const pair=state.comparison;
+  if(!pair||!pair[0]||!pair[1]||pair[0]===pair[1])return;
+  const url=new URL(location.href);
+  url.searchParams.set('compareA',pair[0]);
+  url.searchParams.set('compareB',pair[1]);
+  url.searchParams.delete('compound');
+  url.hash='compare';
+  if(fallback)fallback.hidden=true;
+  try{
+    await navigator.clipboard.writeText(url.href);
+    if(status&&state.comparison===pair)status.textContent='Comparison link copied.';
+  }catch{
+    if(state.comparison!==pair)return;
+    if(fallback){fallback.href=url.href;fallback.hidden=false;}
+    if(status)status.textContent='Clipboard unavailable. Open the shareable link or copy its address.';
+  }
 });
 load().catch(error=>{$('[data-compound-count]').textContent='Catalog unavailable';$('[data-result-count]').textContent='Data unavailable';unavailable('[data-grid]','Terpene Atlas data could not load. '+error.message);console.error('[Terpene Atlas]',error)});
 function clearCompoundUrl(){
