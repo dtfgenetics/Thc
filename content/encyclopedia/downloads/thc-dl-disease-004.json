@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-DISEASE-004",
+  "title": "Transmission, Reservoir, Postharvest Microbe, Resistance, and Incident Review Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable records for transmission hypotheses, environmental reservoirs, postharvest microbial context, resistance evidence, and disease-incident closure across THC-ENC-316 through THC-ENC-320.",
+  "lessonIds": [
+    "THC-ENC-316",
+    "THC-ENC-317",
+    "THC-ENC-318",
+    "THC-ENC-319",
+    "THC-ENC-320"
+  ],
+  "sections": [
+    {
+      "id": "transmission",
+      "supportsLesson": "THC-ENC-316",
+      "title": "Tool- and Clone-Mediated Transmission Record",
+      "fields": [
+        "Mother ID",
+        "Cutting date",
+        "Clone batch",
+        "Rooting / destination location",
+        "Source pathogen status",
+        "Daughter pathogen status",
+        "Pruning / cutting / training / harvest events",
+        "Equipment / work group",
+        "Tool movement between zones",
+        "Sanitation method",
+        "Source positivity",
+        "Recipient exposure date",
+        "Recipient test result",
+        "Symptom onset",
+        "Alternative pathways",
+        "Route-confidence class"
+      ],
+      "decisionPrompt": "Is the proposed tool or clone route demonstrated, strongly supported, merely plausible, weakly supported, or excluded?"
+    },
+    {
+      "id": "reservoirs",
+      "supportsLesson": "THC-ENC-317",
+      "title": "Water, Media, and Facility Reservoir Record",
+      "fields": [
+        "Water-source / reservoir map",
+        "Return lines / emitters",
+        "Benches / tables / drainage",
+        "Media lots",
+        "Shared plant groups",
+        "Environmental sample ID",
+        "Exact sample location",
+        "Material / volume / area sampled",
+        "Collection method",
+        "Assay / result / controls",
+        "Linked plant IDs",
+        "Plant symptom / test status",
+        "Onset dates",
+        "Upstream / downstream position",
+        "Repeat samples",
+        "Pre/post-sanitation comparison",
+        "Source-attribution confidence"
+      ],
+      "decisionPrompt": "Does an environmental detection support a reservoir hypothesis, and is there evidence connecting that reservoir to plant infection or only co-occurrence?"
+    },
+    {
+      "id": "postharvest",
+      "supportsLesson": "THC-ENC-318",
+      "title": "Postharvest Microbial and Mycotoxin Context Record",
+      "fields": [
+        "Batch / lot ID",
+        "Cultivar / genotype",
+        "Source room",
+        "Harvest date",
+        "Dry / trim / storage locations",
+        "Processing dates",
+        "Visible mold / discoloration / odor / breakdown",
+        "Photo IDs",
+        "Microbial laboratory / method",
+        "TYMC or organism result",
+        "Units / detection limits",
+        "Mycotoxin analytes",
+        "Mycotoxin results / units / limits",
+        "Drying method / conditions",
+        "Handling / sanitation status",
+        "Storage conditions",
+        "Deviations",
+        "Repeat results",
+        "Corrective actions"
+      ],
+      "decisionPrompt": "What does each microbial or toxin measurement actually establish, and where in the process could the observed condition have arisen?"
+    },
+    {
+      "id": "resistance",
+      "supportsLesson": "THC-ENC-319",
+      "title": "Disease Resistance and Tolerance Evidence Record",
+      "fields": [
+        "Cultivar / accession ID",
+        "Source / pedigree / marker context",
+        "Pathogen species / strain / population",
+        "Challenge / natural exposure context",
+        "Disease pressure",
+        "Confirmation method",
+        "Incidence / severity scale",
+        "Pathogen quantification",
+        "Dates / plant stage",
+        "Growth / survival",
+        "Flowering / yield / quality",
+        "Plant / replicate count",
+        "Seasons / environments",
+        "Experimental blocks",
+        "Environmental conditions",
+        "Comparator",
+        "Resistance / tolerance classification",
+        "Evidence uncertainty"
+      ],
+      "decisionPrompt": "Does the evidence support resistance, tolerance, susceptibility, or insufficient exposure, and how stable is the result across environments?"
+    },
+    {
+      "id": "incident",
+      "supportsLesson": "THC-ENC-320",
+      "title": "Disease Incident and Eradication Review Record",
+      "fields": [
+        "Incident ID",
+        "Discovery date / reporter",
+        "Crop / room / field",
+        "Genotype / lot",
+        "Trigger",
+        "Incident status",
+        "Confirmed / probable / suspect / exposed / unaffected counts",
+        "Case map",
+        "Sample IDs",
+        "Assays / labs / results / negatives / retests",
+        "Diagnostic confidence",
+        "Isolation / removal actions",
+        "Workflow / sanitation / irrigation / environment changes",
+        "Dates / scope of interventions",
+        "Source / pathway conclusion",
+        "Corrective actions",
+        "Preventive actions",
+        "Verification data",
+        "Remaining uncertainty",
+        "Recurrence watch period",
+        "Closure criteria",
+        "Closure approver"
+      ],
+      "decisionPrompt": "Is closure supported by verification evidence, or has the incident only stopped producing visible symptoms?"
+    }
+  ],
+  "qualityRules": [
+    "Separate exposure opportunity from demonstrated transmission.",
+    "Environmental detection does not automatically identify the outbreak source.",
+    "Keep microbial counts, organism detection, viability, and mycotoxin measurements conceptually separate.",
+    "Distinguish disease resistance from tolerance and from lack of exposure.",
+    "Close incidents only against explicit verification criteria, not intervention completion alone."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
