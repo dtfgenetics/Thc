@@ -24,11 +24,13 @@
   "coreScience": [
     "Growth is an increase in size or mass; development is progression through organized stages and organ identities. A tall plant may have elongated without accumulating proportionally more dry matter. A flowering plant may continue vegetative growth while reallocating increasing resources to inflorescences. Height, node number, leaf area, dry mass, and stage therefore answer different questions.",
     "Biomass partitioning divides accumulated material among roots, stems, leaves, flowers, and storage pools. Partitioning changes with genotype, stage, light distribution, plant density, nutrition, water, temperature, pruning, and sink demand. A practice that reduces total biomass can still increase the fraction in a target organ, while a higher fraction does not guarantee greater target-organ mass.",
-    "Growth analysis requires repeated measurements or destructive replicate harvests. Relative growth rate is best calculated from logarithms of dry mass over a defined interval. Specific leaf area helps describe thin versus dense leaf construction. Harvest index requires a consistent denominator, drying endpoint, trim standard, and treatment of removed organs."
+    "Growth analysis requires repeated measurements or destructive replicate harvests. Relative growth rate is best calculated from logarithms of dry mass over a defined interval. Specific leaf area helps describe thin versus dense leaf construction. Harvest index requires a consistent denominator, drying endpoint, trim standard, and treatment of removed organs.",
+    "For growth rate, biomass partitioning, and allocation metrics, biological response should be treated as a dynamic system rather than a single marker or final phenotype. Signaling, carbon allocation, tissue age, water status, root function, and environment can change simultaneously, and the same treatment may produce different outcomes across genotypes or developmental stages. Repeated time points help distinguish transient acclimation from sustained change, while dry-mass or physiological endpoints prevent visual size alone from dominating interpretation. Where signaling molecules or molecular markers are measured, their abundance should be kept separate from proof that they caused the whole-plant response."
   ],
   "cultivationRelevance": [
     "Build a measurement schedule before treatments begin. Baseline imbalance cannot be corrected statistically after the fact without assumptions.",
-    "Report yield per plant and per area, plus crop time and relevant inputs. A training or density treatment can change these metrics in opposite directions."
+    "Report yield per plant and per area, plus crop time and relevant inputs. A training or density treatment can change these metrics in opposite directions.",
+    "Use growth rate, biomass partitioning, and allocation metrics to compare defined management strategies under measured conditions rather than as a universal recipe. Establish baseline vigor and environmental state, apply a controlled treatment or observe a documented stress, follow recovery and growth over time, and normalize final outcomes to the appropriate plant, area, time, or resource denominator. Preserve genotypes or treatments that respond differently instead of averaging away potentially meaningful interactions."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Production basis",
       "requirement": "Per plant, per square meter, per day, cultivar, replicate, losses, and resource inputs."
+    },
+    {
+      "field": "Longitudinal response protocol",
+      "requirement": "For growth rate, biomass partitioning, and allocation metrics, record plant/genotype identity, developmental stage, baseline size or physiological status, treatment/stress identity and timing, light/temperature/RH/VPD/CO2/root-zone conditions, repeated response measurements, organ dry mass or other allocation endpoint when relevant, biological replicate and block structure, randomization, model or calculation used, uncertainty, and whether the response persisted after recovery or in a repeat trial."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "One final weight explains growth: It does not reveal timing, allocation shifts, or starting differences."
   ],
   "evidenceLimits": [
-    "Destructive sampling uses different plants across dates and assumes replicates are comparable. Fresh mass is strongly affected by water status; dry mass requires a documented stable endpoint."
+    "Destructive sampling uses different plants across dates and assumes replicates are comparable. Fresh mass is strongly affected by water status; dry mass requires a documented stable endpoint.",
+    "Signaling markers, growth ratios, and genotype-by-environment effects depend on sampling time, tissue, population, and experimental design. A significant association or short-term response does not by itself prove a universal mechanism, long-term yield advantage, or stability across environments."
   ],
   "crossLinks": "THC-ENC-006, THC-ENC-065, THC-ENC-071–072, THC-ENC-080, THC-ENC-221–260, and yield/recordkeeping lessons.",
   "sourceNotes": [
