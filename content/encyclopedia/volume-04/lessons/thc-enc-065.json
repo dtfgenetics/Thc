@@ -24,11 +24,13 @@
   "coreScience": [
     "Gross photosynthesis is not normally observed directly by a standard leaf gas-exchange reading. A chamber reports net exchange: CO2 entering through photosynthetic fixation minus CO2 released by mitochondrial respiration and other processes occurring during the measurement. Different methods estimate gross photosynthesis by combining net exchange with modeled or measured respiration.",
     "Scale changes meaning. A sunlit upper leaf can have positive net assimilation while shaded leaves, stems, roots, and developing tissues consume carbohydrates. Over a dark period the crop is a net respiratory carbon source. Over days, carbon is also lost through leaf drop, root turnover, exudates, volatile compounds, pruning, and harvested or discarded tissue.",
-    "Dry biomass integrates carbon gain and mineral accumulation over time but does not reveal when or where the gain occurred. Flower yield is further separated from total biomass by allocation. A treatment can raise leaf photosynthesis without raising harvestable yield if leaf area, duration, sink capacity, or respiration changes in the opposite direction."
+    "Dry biomass integrates carbon gain and mineral accumulation over time but does not reveal when or where the gain occurred. Flower yield is further separated from total biomass by allocation. A treatment can raise leaf photosynthesis without raising harvestable yield if leaf area, duration, sink capacity, or respiration changes in the opposite direction.",
+    "A stronger interpretation of gross photosynthesis, respiration, net carbon gain, and biomass requires connecting observations across biological scale. A visible leaf or canopy response is the integrated result of cellular processes, tissue transport, organ position, developmental state, and the environment experienced before measurement. The same outward phenotype can arise through different mechanisms, while the same mechanism can produce different visible outcomes depending on genotype and stage. Mechanistic conclusions are therefore strongest when structural observations are paired with direct physiological measurements, appropriate controls, repeated biological samples, and the environmental variables that determine substrate supply, energy balance, gas exchange, and carbon allocation."
   ],
   "cultivationRelevance": [
     "Label measurements precisely: leaf net assimilation at stated chamber settings, whole-plant dry-mass gain over stated dates, or harvested inflorescence dry mass under a defined trim standard.",
-    "When comparing treatments, include leaf area and duration. A rate per square meter of leaf and a crop total per square meter of floor are not interchangeable."
+    "When comparing treatments, include leaf area and duration. A rate per square meter of leaf and a crop total per square meter of floor are not interchangeable.",
+    "For production decisions involving gross photosynthesis, respiration, net carbon gain, and biomass, define the specific function being evaluated and collect a baseline before changing the environment or treatment. Compare equivalent tissues or canopy positions and keep light, temperature, humidity, CO2, irrigation, root-zone state, and developmental stage in the record. This prevents a change in one physiological indicator from being treated automatically as improved whole-crop performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Production result",
       "requirement": "Flower dry mass per plant and area, quality measures, energy/time inputs, and uncertainty."
+    },
+    {
+      "field": "Integrated physiology protocol",
+      "requirement": "For gross photosynthesis, respiration, net carbon gain, and biomass, record plant and genotype identity, organ and canopy position, developmental stage, environmental history, the instrument or assay and calibration, measurement units and timing, biological and technical replicate structure, relevant light/temperature/RH/CO2/root-zone conditions, matched control or reference material, raw values, uncertainty, and the crop-level endpoint used to determine whether the physiological response had practical significance."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Darkness stops plant metabolism: Respiration and transport continue in darkness."
   ],
   "evidenceLimits": [
-    "Methods for estimating daytime respiration and gross photosynthesis use assumptions that can change results. Avoid comparing values produced by different protocols as if they were identical."
+    "Methods for estimating daytime respiration and gross photosynthesis use assumptions that can change results. Avoid comparing values produced by different protocols as if they were identical.",
+    "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
   ],
   "crossLinks": "THC-ENC-064, THC-ENC-066–072, THC-ENC-079, THC-ENC-109–110, and yield-analysis lessons.",
   "sourceNotes": [
