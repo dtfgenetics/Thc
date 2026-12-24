@@ -59,3 +59,13 @@ export function analyteComparisonAllowed(resolved,populationRow,known,registry){
   const other=resolveProfileMeasurement({reportedName:populationRow.reportedName,compoundId:populationRow.compoundId},known,registry);
   return other.identityResolution==='resolved'&&other.item?.id===resolved.item.id;
 }
+
+export function compareStudySamples(a,b){
+ if(validateProfile(a).length||validateProfile(b).length)throw Error('Invalid sample profile');
+ const sameSource=a.source?.doi==='10.1371/journal.pone.0267498'&&a.source.doi===b.source?.doi&&typeof a.source.revision==='string'&&a.source.revision===b.source.revision&&typeof a.source.gitBlobSha1==='string'&&a.source.gitBlobSha1===b.source.gitBlobSha1;
+ if(!sameSource||a.unit!==b.unit||a.matrix!==b.matrix)throw Error('Study source, unit or matrix differs');
+ const columns=['tot_ocimene','camphene','g_terpinene','tot_nerolidol_ct','humulene','caryophyllene','limonene','linalool','myrcene','bisabolol','b_pinene','a_terpinene','terpinolene','a_pinene'];
+ function index(profile){const out=new Map();for(const m of profile.measurements){if(!columns.includes(m.sourceColumn)||out.has(m.sourceColumn))throw Error('Invalid study analyte column');out.set(m.sourceColumn,m);}return out;}
+ const left=index(a),right=index(b);
+ return {mode:'descriptive-study-only',standardizedComparison:false,unit:a.unit,rows:columns.filter(c=>left.has(c)||right.has(c)).map(c=>{const x=left.get(c),y=right.get(c);return {column:c,label:x?.reportedName||y?.reportedName||c,left:x??null,right:y??null};}),limitations:'Preprocessed study values only. Per-sample methods and measurement basis are not established; no standardized comparison, genetic inference or cultivar target is supported.'};
+}
