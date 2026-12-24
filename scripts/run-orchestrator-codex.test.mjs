@@ -241,3 +241,37 @@ test('prompt carries immutable assignment and truthful evidence requirements', (
   assert.match(buildPrompt(packet()), /work\/tools\/fix\/session/)
   assert.match(buildPrompt(packet()), /Do not claim tests passed unless actually run/)
 })
+
+
+test('local provider requires explicit model and rejects unknown providers', () => {
+  assert.throws(() => parseOptions(['--issue=12', '--provider=ollama']), /explicit/)
+  assert.throws(() => parseOptions(['--issue=12', '--provider=unknown']), /Unsupported/)
+  assert.throws(() => parseOptions(['--issue=12', '--provider=ollama', '--model=bad model']), /Invalid/)
+  assert.equal(parseOptions(['--issue=12', '--provider=ollama', '--model=qwen2.5-coder:7b']).model, 'qwen2.5-coder:7b')
+})
+
+test('local provider preflights installed model and launches explicit local coding mode', async t => {
+  const f = fixture(t)
+  Object.assign(f.options, { provider: 'ollama', model: 'qwen2.5-coder:7b' })
+  const report = await executeJob(f.options, f.deps)
+  assert.equal(report.provider, 'ollama')
+  assert.equal(report.model, f.options.model)
+  const probe = f.calls.find(c => c.file === 'ollama')
+  assert.deepEqual(probe.args, ['show', f.options.model])
+  assert.equal(probe.opts.env.OLLAMA_HOST, 'http://127.0.0.1:11434')
+  assert.equal(f.calls.some(c => c.file === 'codex' && c.args[0] === 'login'), false)
+  const worker = f.calls.find(c => c.file === 'codex' && c.args[0] === 'exec')
+  assert.deepEqual(worker.args.slice(1, 6), ['--oss', '--local-provider', 'ollama', '--model', f.options.model])
+  assert.equal(worker.opts.env.OLLAMA_HOST, 'http://127.0.0.1:11434')
+  assert.equal(f.calls.some(c => c.args.includes('--provider=codex-cli-ollama')), true)
+  assert.equal(report.verified, false)
+})
+
+test('unavailable local model stops before claim without hosted fallback', async t => {
+  const f = fixture(t)
+  Object.assign(f.options, { provider: 'ollama', model: 'missing:7b' })
+  const original = f.deps.run
+  f.deps.run = async (file, args, opts) => file === 'ollama' ? { code: 1, stdout: '', stderr: 'model not found' } : original(file, args, opts)
+  await assert.rejects(executeJob(f.options, f.deps), /model not found/)
+  assert.equal(f.calls.some(c => c.args[1] === 'claim' || c.file === 'codex'), false)
+})
