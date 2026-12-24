@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="THC Living Plant Atlas | DTF Genetics">
   <meta name="twitter:description" content="Interactive cannabis anatomy, physiology, lifecycle, diagnostics, and evidence-linked plant science.">
-  <link rel="stylesheet" href="/atlas/atlas-v5.css?v=deabc15fd612dadd">
+  <link rel="stylesheet" href="/atlas/atlas-v5.css?v=f0a9cfe262d83537">
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","/atlas/atlas-3d.js":"/atlas/atlas-3d.js?v=05c60b9f8edb4557"}}
   </script>
@@ -42,7 +42,7 @@
         <p>Drag to rotate. Scroll or pinch to zoom. Hover a structure to identify it, then click or tap to focus the camera and read what that structure does. Use the module link in the inspector when you want the full lesson.</p>
         <div class="specimen-map-head"><span>Specimen map</span><strong>Focus anatomy</strong></div>
         <div class="anatomy-key" aria-label="Focus plant structure"><button type="button" data-plant-focus="root-system">Roots</button><button type="button" data-plant-focus="stem-vascular">Stem</button><button type="button" data-plant-focus="nodes-branching">Nodes</button><button type="button" data-plant-focus="leaf-module">Leaves</button><button type="button" data-plant-focus="flower-anatomy">Flowers</button><button type="button" data-plant-focus="trichomes-resin">Trichomes</button><button type="button" data-plant-focus="reproductive-biology">Reproductive sites</button></div>
-        <div class="plant-inspector" data-plant-inspector aria-live="polite"><small data-inspector-kicker>Interactive anatomy</small><h3 data-inspector-title>Select a structure</h3><p data-inspector-copy>Inspect the 3D plant directly or use the focus controls above. Choose a structure to identify it, then use the deeper-view link when available.</p><a data-inspector-link href="#systems">Explore all plant systems →</a><p data-scale-instruction>Choose a structure to see its function and available deeper views.</p><a data-atlas-deeper href="/atlas/anatomy-explorer/?organ=leaf-module&amp;level=tissue#leaf-tissue" hidden>Explore leaf tissues →</a></div>
+        <div class="plant-inspector" data-plant-inspector aria-live="polite"><small data-inspector-kicker>Interactive anatomy</small><h3 data-inspector-title>Select a structure</h3><p data-inspector-copy>Inspect the 3D plant directly or use the focus controls above. Choose a structure to identify it, then use the deeper-view link when available.</p><a data-inspector-link href="#systems">Explore all plant systems →</a><div class="part-nav"><button type="button" data-plant-prev>← Prev part</button><button type="button" data-plant-next>Next part →</button></div><p data-observation-status role="status">No authorized anatomical observation release is connected to this inspector.</p><p data-scale-instruction>Choose a structure to see its function and available deeper views.</p><a data-atlas-deeper href="/atlas/anatomy-explorer/?organ=leaf-module&amp;level=tissue#leaf-tissue" hidden>Explore leaf tissues →</a></div>
         <section class="atlas-guided-tour" data-atlas-tour aria-labelledby="atlas-tour-title">
           <div class="atlas-tour-head"><div><small>Guided anatomy</small><h3 id="atlas-tour-title">Whole-plant tour</h3></div><span data-tour-progress>6 stops</span></div>
           <p data-tour-copy>Follow a short route from roots to glandular trichomes. Each stop focuses the same 3D anatomy used by the inspector and ends with a quick learning check.</p>
@@ -71,7 +71,7 @@
         <div class="plant-tooltip" data-plant-tooltip hidden></div>
         <div class="viewer-hud" aria-hidden="true"><span>DRAG · ROTATE</span><span>WHEEL/PINCH · ZOOM</span><span>CLICK · INSPECT</span></div>
         <div class="viewer-model-status" data-plant-model-status data-state="loading" aria-live="polite">Loading botanical specimen…</div>
-        <button class="viewer-reset" type="button" data-plant-reset>Reset view</button>
+        <button class="viewer-reset" type="button" data-plant-reset>⟲ Reset view</button>
         <div class="webgl-fallback" data-plant-fallback hidden><strong>3D view unavailable on this device.</strong><p>Use the anatomy buttons and system library to open the same scientific modules without WebGL.</p></div>
       </div>
     </section>
@@ -190,7 +190,8 @@
     });
   })();
   </script>
-  <script type="module" src="/atlas/atlas-3d-bootstrap.js?v=4.2.13"></script>
+  <script type="module" src="/atlas/atlas-observation-status-v1.js"></script>
+  <script type="module" src="/atlas/atlas-3d-bootstrap.js?v=4.3.1"></script>
   <script type="module" src="/atlas/atlas-anatomy-index-v1.js?v=5363e9cfbdd5f17b"></script>
   <script src="/atlas/atlas-guided-tour-v1.js" defer></script>
   <script src="/atlas/atlas-v3.js?v=48258b0507cdc275" defer></script>
