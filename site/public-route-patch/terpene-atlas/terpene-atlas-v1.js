@@ -1,8 +1,8 @@
 import {formulaDerivedProperties} from '../assets/thc-chemistry-formula-v1.mjs';
 import {buildTerpeneSearchIndex,searchTerpenes} from './terpene-search-v1.mjs';
 import {bindMolecularViewer} from './terpene-model-viewer-v1.mjs';
-import {validateProfile,populationComparisonAllowed,resolveProfileMeasurement,analyteComparisonAllowed} from './terpene-profile-v1.mjs';
-import {loadAtlasDatasets} from './terpene-data-loader-v1.mjs';
+import {validateProfile,populationComparisonAllowed,resolveProfileMeasurement,analyteComparisonAllowed,compareStudySamples} from './terpene-profile-v1.mjs';
+import {loadAtlasDatasets,createStudyProfileLoader} from './terpene-data-loader-v1.mjs';
 const state={searchIndex:[],catalog:null,sources:null,population:null,profiles:null,factors:null,evidence:null,query:'',family:'all',scope:'all',factorCategory:'all'};
 const $=(s)=>document.querySelector(s);
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -233,6 +233,21 @@ function buildCompareOptions(){
   a.value=state.catalog.compounds.some(x=>x.id===requestedA)?requestedA:(state.catalog.compounds[0]?.id||'');
   b.value=state.catalog.compounds.some(x=>x.id===requestedB)?requestedB:(state.catalog.compounds[1]?.id||a.value);
   if(a.value===b.value&&state.catalog.compounds.length>1)b.value=state.catalog.compounds.find(x=>x.id!==a.value)?.id||b.value;
+  state.comparison=[a.value,b.value];
+  $('[data-copy-compare]').disabled=a.value===b.value;
+}
+function changeComparison(changed){
+  const controls=[$('[data-compare-a]'),$('[data-compare-b]')];
+  const other=1-changed;
+  if(controls[changed].value===controls[other].value&&state.comparison){
+    controls[other].value=state.comparison[changed];
+  }
+  state.comparison=controls.map(control=>control.value);
+  const status=$('[data-compare-status]'),fallback=$('[data-compare-fallback]');
+  if(status)status.textContent='';
+  if(fallback)fallback.hidden=true;
+  renderCompare();
+  syncCompareUrl();
 }
 function compareCard(x){
   const measured=populationFor(x.id),row=measured[0],derived=formulaDerivedProperties(x.formula);
@@ -253,19 +268,32 @@ function renderCompare(){
   if(!state.catalog)return;
   const a=state.catalog.compounds.find(x=>x.id===$('[data-compare-a]').value)||state.catalog.compounds[0];
   const b=state.catalog.compounds.find(x=>x.id===$('[data-compare-b]').value)||state.catalog.compounds[1]||a;
-  $('[data-compare-grid]').innerHTML=[a,b].map(compareCard).join('');
+  $('[data-compare-grid]').innerHTML=(a.id===b.id?[a]:[a,b]).map(compareCard).join('');
 }
 $('[data-search]').addEventListener('input',e=>{state.query=e.target.value;render()});
 $('[data-clear-search]')?.addEventListener('click',()=>{state.query='';state.family='all';state.scope='all';$('[data-search]').value='';$('[data-class-filter]').value='all';$('[data-scope-filter]').value='all';renderWheel();render();$('[data-search]').focus()});
 $('[data-class-filter]').addEventListener('change',e=>{state.family=e.target.value;renderWheel();render()});
 $('[data-scope-filter]').addEventListener('change',e=>{state.scope=e.target.value;render()});
-$('[data-compare-a]').addEventListener('change',()=>{renderCompare();syncCompareUrl()});
-$('[data-compare-b]').addEventListener('change',()=>{renderCompare();syncCompareUrl()});
+$('[data-compare-a]').addEventListener('change',()=>changeComparison(0));
+$('[data-compare-b]').addEventListener('change',()=>changeComparison(1));
 $('[data-copy-compare]')?.addEventListener('click',async()=>{
-  syncCompareUrl();
-  const status=$('[data-compare-status]'),url=location.href;
-  try{await navigator.clipboard.writeText(url);if(status)status.textContent='Comparison link copied.'}
-  catch{if(status)status.textContent='Copy unavailable. Use the current page URL.'}
+  const status=$('[data-compare-status]'),fallback=$('[data-compare-fallback]');
+  const pair=state.comparison;
+  if(!pair||!pair[0]||!pair[1]||pair[0]===pair[1])return;
+  const url=new URL(location.href);
+  url.searchParams.set('compareA',pair[0]);
+  url.searchParams.set('compareB',pair[1]);
+  url.searchParams.delete('compound');
+  url.hash='compare';
+  if(fallback)fallback.hidden=true;
+  try{
+    await navigator.clipboard.writeText(url.href);
+    if(status&&state.comparison===pair)status.textContent='Comparison link copied.';
+  }catch{
+    if(state.comparison!==pair)return;
+    if(fallback){fallback.href=url.href;fallback.hidden=false;}
+    if(status)status.textContent='Clipboard unavailable. Open the shareable link or copy its address.';
+  }
 });
 load().catch(error=>{$('[data-compound-count]').textContent='Catalog unavailable';$('[data-result-count]').textContent='Data unavailable';unavailable('[data-grid]','Terpene Atlas data could not load. '+error.message);console.error('[Terpene Atlas]',error)});
 function clearCompoundUrl(){
@@ -282,3 +310,69 @@ $('[data-profile-file]')?.addEventListener('change',async e=>{
   try{if(!state.catalog)throw new Error('Atlas data not ready');if(file.size>5*1024*1024)throw new Error('Profile exceeds 5 MB limit');const profile=JSON.parse(await file.text());renderImportedProfile(profile);}
   catch(error){$('[data-profile-status]').innerHTML=`<strong>Profile rejected</strong><p>${esc(error.message)}</p>`; $('[data-profile-result]').hidden=true;}
 });
+function bindStudySearch(){
+ const root=$('[data-study-search]');if(!root)return;
+ const status=root.querySelector('[data-study-status]'),query=root.querySelector('[data-study-query]'),cultivar=root.querySelector('[data-study-cultivar]'),sample=root.querySelector('[data-study-sample]'),open=root.querySelector('[data-study-open]');
+ let loader=null,results=[],generation=0,reference=null;
+ const statsButton=root.querySelector('[data-study-stats]'),statsResult=root.querySelector('[data-study-statistics]');
+ statsButton.addEventListener('click',async()=>{
+  const token=++generation;statsResult.replaceChildren();
+  try{
+   const entry=results[Number(cultivar.value)];if(!entry)throw Error('Select a cultivar');
+   const summary=await loader.getCultivarStatistics(entry.name);if(token!==generation)return;if(!summary)throw Error('No statistics available');
+   const heading=document.createElement('h3');heading.textContent=summary.cultivar+' — '+summary.sampleCount+' study samples';statsResult.append(heading);
+   const note=document.createElement('p');note.textContent='Descriptive preprocessed study values; not a standardized cultivar reference range. Units: '+summary.unit;statsResult.append(note);
+   const table=document.createElement('table'),head=table.createTHead().insertRow();
+   for(const label of ['Analyte','Quantified / total','Median','Q1–Q3','Range']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+   const body=table.createTBody(),fmt=v=>Number.isFinite(v)?Number(v.toPrecision(4)).toString():'Not reported';
+   for(const a of summary.analytes){const tr=body.insertRow();for(const value of [a.column,a.quantified+' / '+summary.sampleCount,fmt(a.median),fmt(a.q1)+' – '+fmt(a.q3),fmt(a.min)+' – '+fmt(a.max)])tr.insertCell().textContent=value;}
+   statsResult.append(table);
+   const chart=document.createElement('div');chart.className='study-distribution-chart';
+   const chartTitle=document.createElement('h4');chartTitle.textContent='Reported concentration distributions';chart.append(chartTitle);
+   const legend=document.createElement('p');legend.textContent='Whiskers: minimum and maximum. Box: first to third quartile. Line: median. Shared scale starts at zero.';chart.append(legend);
+   const valid=summary.analytes.filter(a=>[a.min,a.q1,a.median,a.q3,a.max].every(Number.isFinite)&&a.min>=0&&a.min<=a.q1&&a.q1<=a.median&&a.median<=a.q3&&a.q3<=a.max);
+   const max=Math.max(0,...valid.map(a=>a.max))||1,ns='http://www.w3.org/2000/svg';
+   for(const a of valid){
+    const label=document.createElement('p');label.textContent=a.column+' · n='+a.quantified;chart.append(label);
+    const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 36');svg.setAttribute('width','100%');svg.setAttribute('role','img');svg.setAttribute('aria-label',a.column+' minimum '+a.min+', first quartile '+a.q1+', median '+a.median+', third quartile '+a.q3+', maximum '+a.max+' '+summary.unit);
+    const x=v=>8+304*v/max;
+    const shape=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));svg.append(el);};
+    shape('line',{x1:x(a.min),x2:x(a.max),y1:18,y2:18,stroke:'currentColor'});
+    for(const v of [a.min,a.max])shape('line',{x1:x(v),x2:x(v),y1:10,y2:26,stroke:'currentColor'});
+    shape('rect',{x:x(a.q1),y:7,width:Math.max(0,x(a.q3)-x(a.q1)),height:22,fill:'currentColor','fill-opacity':.18,stroke:'currentColor'});
+    shape('line',{x1:x(a.median),x2:x(a.median),y1:7,y2:29,stroke:'currentColor','stroke-width':2});chart.append(svg);
+   }
+   const scale=document.createElement('p');scale.textContent='Shared scale: 0 – '+fmt(max)+' '+summary.unit;chart.append(scale);
+   if(!valid.length)legend.textContent='No quantified distributions available.';
+   statsResult.append(chart);
+   const d=summary.dominant;
+   if(d&&Number.isSafeInteger(d.eligible)&&d.eligible>=0&&d.counts){
+    const section=document.createElement('section'),title=document.createElement('h4');title.textContent='Dominant reported analyte frequency';section.append(title);
+    const info=document.createElement('p');info.textContent='Eligible: '+d.eligible+' of '+summary.sampleCount+'; incomplete: '+d.incomplete+'; all-zero: '+d.allZero+'; tied: '+d.tied+'. Combined analytes remain combined. Frequencies describe study samples, not genetic identity.';section.append(info);
+    if(d.eligible>0){
+     const entries=[...Object.entries(d.counts),['Tied maximum',d.tied]].filter(([,n])=>Number.isSafeInteger(n)&&n>0&&n<=d.eligible).sort((a,b)=>b[1]-a[1]);
+     for(const [name,n] of entries){const label=document.createElement('p');label.textContent=name+' — '+n+' / '+d.eligible+' ('+(100*n/d.eligible).toFixed(1)+'%)';const meter=document.createElement('meter');meter.min=0;meter.max=d.eligible;meter.value=n;meter.setAttribute('aria-label',label.textContent);section.append(label,meter);}
+    }else{const empty=document.createElement('p');empty.textContent='No complete positive profiles qualify.';section.append(empty);}
+    statsResult.append(section);
+   }
+   for(const [field,title] of [['region','Reported geographic coverage'],['laboratory','Anonymized laboratory coverage']]){
+    const metadata=summary.metadata?.[field];if(!metadata||!Array.isArray(metadata.groups))continue;
+    const details=document.createElement('details'),heading=document.createElement('summary');heading.textContent=title;details.append(heading);
+    const note=document.createElement('p');note.textContent='Unknown: '+metadata.unknown+' of '+summary.sampleCount+' samples. Counts describe coverage, not standardized laboratory or regional comparisons.';details.append(note);
+    const list=document.createElement('ul');for(const group of metadata.groups){const item=document.createElement('li');item.textContent=group.label+': '+group.count+' samples';list.append(item);}details.append(list);statsResult.append(details);
+   }
+   status.textContent='Cultivar statistics loaded.';
+  }catch(error){if(token===generation)status.textContent=error.message;}
+ });
+ const pin=root.querySelector('[data-study-pin]'),compare=root.querySelector('[data-study-compare]'),comparison=root.querySelector('[data-study-comparison]');
+ function clearComparison(){comparison.replaceChildren();}
+ pin.addEventListener('click',async()=>{const token=++generation;try{const profile=await loader.getProfile(sample.value);if(token!==generation)return;reference=profile;compare.disabled=false;clearComparison();status.textContent='Reference sample: '+profile.displayName+' ('+profile.sampleId+')';}catch(error){if(token===generation)status.textContent=error.message;}});
+ compare.addEventListener('click',async()=>{const token=++generation;clearComparison();try{const other=await loader.getProfile(sample.value);if(token!==generation)return;const result=compareStudySamples(reference,other);const heading=document.createElement('h3');heading.textContent=reference.displayName+' vs '+other.displayName;comparison.append(heading);const note=document.createElement('p');note.textContent=result.limitations;comparison.append(note);const table=document.createElement('table');const head=table.createTHead().insertRow();for(const label of ['Analyte',reference.sampleId,other.sampleId]){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}const body=table.createTBody();for(const row of result.rows){const tr=body.insertRow();tr.insertCell().textContent=row.label;for(const m of [row.left,row.right]){const cell=tr.insertCell();if(!m){cell.textContent='Not reported';continue;}cell.textContent=m.value==null?m.qualifier:String(m.value)+' '+result.unit;if(typeof m.value==='number'&&!m.qualifier){const meter=document.createElement('meter');meter.min=0;meter.max=Math.max(1,...result.rows.flatMap(r=>[r.left?.value||0,r.right?.value||0]));meter.value=m.value;meter.setAttribute('aria-label',row.label+' concentration');cell.append(document.createElement('br'),meter);}}}comparison.append(table);status.textContent='Descriptive study comparison loaded.';}catch(error){if(token===generation)status.textContent=error.message;}});
+ const base='/terpene-atlas/data/study-profiles/';
+ function fillSamples(){sample.replaceChildren();const entry=results[Number(cultivar.value)];for(const id of entry?.sampleIds||[])sample.add(new Option(id,id));statsButton.disabled=!sample.value;statsResult.replaceChildren();open.disabled=!sample.value;pin.disabled=!sample.value;compare.disabled=!sample.value||!reference;clearComparison();}
+ function search(){results=loader.listCultivars(query.value);cultivar.replaceChildren();results.forEach((entry,i)=>cultivar.add(new Option(entry.name+' ('+entry.sampleCount+')',String(i))));fillSamples();status.textContent=results.length?'Select a reported cultivar and study sample.':'No matching cultivar labels.';}
+ root.querySelector('[data-study-load]').addEventListener('click',async()=>{const token=++generation;status.textContent='Loading study index…';try{const manifest=await requestDataset(base+'manifest.json');if(manifest.status!=='publication-approved')throw Error('Study dataset not released');loader=createStudyProfileLoader(manifest,async path=>{const response=await fetch(base+path,{signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('HTTP '+response.status);return response.arrayBuffer();});if(token!==generation)return;query.disabled=false;search();}catch(error){if(token===generation)status.textContent='Study profiles are not available: '+error.message;}});
+ query.addEventListener('input',()=>{if(loader){generation++;search();}});cultivar.addEventListener('change',()=>{generation++;fillSamples();});sample.addEventListener('change',()=>{generation++;clearComparison();});
+ open.addEventListener('click',async()=>{const token=++generation;try{if(!state.catalog)throw Error('Atlas data not ready');const profile=await loader.getProfile(sample.value);if(token!==generation)return;renderImportedProfile(profile);status.textContent='Study sample loaded. Reported cultivar names are not verified genetic identities.';}catch(error){if(token===generation)status.textContent=error.message;}});
+}
+bindStudySearch();

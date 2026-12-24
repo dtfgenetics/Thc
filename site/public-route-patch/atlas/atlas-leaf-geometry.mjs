@@ -1,6 +1,6 @@
 // Conceptual botanical leaflet surface; dimensions are specimen units, not measured anatomy.
 export function leafletSurfaceZ(length,t,u){
-  return length*(0.055*Math.sin(Math.PI*t)*(1-u*u)-0.14*t*t);
+  return length*(0.07*Math.sin(Math.PI*t)*(1-u*u)-0.115*t*t-0.02*t*t*Math.abs(u));
 }
 export function leafletHalfWidth(width,t){
   return width*Math.pow(Math.max(0,Math.sin(Math.PI*t)),0.78)*(1-t*0.25);
@@ -11,7 +11,7 @@ export function buildLeafletSurface(length,width,teeth){
   const vertex=(t,u,x)=>{positions.push(x,length*t,leafletSurfaceZ(length,t,u));uvs.push((u+1)/2,t);};
   vertex(0,0,0);
   for(let i=1;i<=samples;i++){
-    const t=i/(samples+1),half=leafletHalfWidth(width,t)*(i%2===0?0.72:1);
+    const t=i/(samples+1),half=leafletHalfWidth(width,t)*(i%2===0?0.81:1);
     vertex(t,-1,-half);vertex(t,0,0);vertex(t,1,half);
   }
   const tip=positions.length/3;vertex(1,0,0);
