@@ -1,4 +1,4 @@
-import {createSession,saveArchive,readArchive,clearArchive} from './thc-light-lab-calibration-session-v1.mjs';
+import {createSession,saveArchive,readArchive,clearArchive} from './thc-light-lab-calibration-session-v1.mjs?v=1381883215cb98e7';
 const el=id=>document.getElementById(id);
 const get=id=>el(id).value.trim();
 const fields=['luxCalSpectrum','luxCalDiffuser','luxCalGeometry','luxCalInstrument','luxCalReferenceId'];
@@ -54,12 +54,12 @@ el('luxCalCapture').addEventListener('click',()=>{
  const r=session.start({reference:get('luxCalReference')===''?null:Number(get('luxCalReference')),sameSetupConfirmed:el('luxCalConfirm').checked});
  if(!r.ok){say('Confirm the setup and enter a valid reference PPFD.');render();return}
  token=r.token;startedAt=now();say('Hold still. Collecting fresh ambient sensor events…');render();
- timeout=setTimeout(()=>{cancelCapture();say('Not enough fresh sensor events. Try again; cached readings are not repeated.');render()},12000);
+ timeout=setTimeout(()=>{cancelCapture();say('Not enough distinct fresh sensor events. Some on-change sensors cannot supply a calibration window; use a reference instrument or a supported acquisition method. Cached readings are not repeated.');render()},12000);
 });
 document.addEventListener('lightlab:lux-reading',event=>{
  if(!sensorRunning())return;
  if(token&&session){
-  const r=session.append(token,event.detail?.lux);
+  const r=session.append(token,event.detail?.lux,event.detail?.evidence);
   if(!r.ok){cancelCapture();say('Invalid sensor window. Capture again.');}
   else if(r.count>=5&&now()-startedAt>=1000){
    const result=session.finish(token);cancelCapture();

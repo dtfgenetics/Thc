@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-FOUND-004",
+  "title": "Male/Female Reproductive Anatomy, Pollination, Trichomes, and Botanical Recordkeeping Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide reproductive anatomy, pollination, trichome, and plant-recordkeeping resources for THC-ENC-016 through THC-ENC-020.",
+  "lessonIds": [
+    "THC-ENC-016",
+    "THC-ENC-017",
+    "THC-ENC-018",
+    "THC-ENC-019",
+    "THC-ENC-020"
+  ],
+  "sections": [
+    {
+      "id": "male",
+      "supportsLesson": "THC-ENC-016",
+      "title": "Male Flower and Pollen Record",
+      "fields": [
+        "Parent / line / generation",
+        "Floral development dates",
+        "Anthesis / anther dehiscence",
+        "Pollen collection batch",
+        "Storage / desiccation",
+        "Viability / seed-set endpoint",
+        "Containment / cleanup",
+        "Image provenance / scale"
+      ],
+      "decisionPrompt": "What is directly known about male floral stage, pollen release, viability, and containment for this parent?"
+    },
+    {
+      "id": "female",
+      "supportsLesson": "THC-ENC-017",
+      "title": "Female Flower and Inflorescence Anatomy Record",
+      "fields": [
+        "Plant / branch / canopy position",
+        "Flower / bract stage",
+        "Stigma state",
+        "Trichome tissue / imaging method",
+        "Internal moisture / lesions / pests",
+        "Pollination / seed evidence",
+        "Lab sample linkage"
+      ],
+      "decisionPrompt": "Which structures and developmental states are observed, and what maturity or chemistry claims require separate analytical evidence?"
+    },
+    {
+      "id": "pollination",
+      "supportsLesson": "THC-ENC-018",
+      "title": "Pollination, Fertilization, and Seed-Set Record",
+      "fields": [
+        "Pollen parent / batch / viability",
+        "Recipient branch / stage",
+        "Pollination date / method",
+        "Containment / negative control",
+        "Ovary / seed development",
+        "Seed harvest / maturity classes",
+        "Filled / defective seed",
+        "Germination test"
+      ],
+      "decisionPrompt": "Can the sequence from pollen exposure through seed set be traced while keeping exposure, fertilization, and viable progeny as separate outcomes?"
+    },
+    {
+      "id": "trichomes",
+      "supportsLesson": "THC-ENC-019",
+      "title": "Trichome Class and Sampling Record",
+      "fields": [
+        "Tissue class / surface",
+        "Canopy / flower position",
+        "Trichome class",
+        "Imaging device / magnification / scale",
+        "Condition / color",
+        "Fields of view",
+        "Original image retention",
+        "Linked chemistry sample"
+      ],
+      "decisionPrompt": "Is trichome morphology being classified reproducibly without converting color or density directly into cannabinoid or effect claims?"
+    },
+    {
+      "id": "records",
+      "supportsLesson": "THC-ENC-020",
+      "title": "Botanical Measurement and Recordkeeping Template",
+      "fields": [
+        "Stable plant / genetic / batch IDs",
+        "Developmental stage rubric",
+        "Operational measurement definition",
+        "Architecture measurements",
+        "Image metadata",
+        "Environment / treatment timestamps",
+        "Calibration / missing values / uncertainty",
+        "Corrections without overwriting originals"
+      ],
+      "decisionPrompt": "Can another observer reconstruct exactly what was measured, where, when, how, and under which biological and environmental context?"
+    }
+  ],
+  "qualityRules": [
+    "Parent identity must remain traceable through pollen and seed records.",
+    "Use precise reproductive anatomy.",
+    "Containment records contribute to parentage confidence.",
+    "Trichome appearance is not a chemical assay.",
+    "Never overwrite raw botanical measurements when later interpretation changes."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

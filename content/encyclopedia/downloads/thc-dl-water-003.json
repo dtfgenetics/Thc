@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-WATER-003",
+  "title": "Irrigation Uniformity, Dryback, Runoff, Drought, and Root-Hypoxia Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide irrigation delivery, dryback, drainage, drought, and overwatering/root-decline records for THC-ENC-091 through THC-ENC-095.",
+  "lessonIds": [
+    "THC-ENC-091",
+    "THC-ENC-092",
+    "THC-ENC-093",
+    "THC-ENC-094",
+    "THC-ENC-095"
+  ],
+  "sections": [
+    {
+      "id": "irrigation",
+      "supportsLesson": "THC-ENC-091",
+      "title": "Irrigation Volume and Distribution Record",
+      "fields": [
+        "Start time / duration",
+        "Target volume / pulses / pauses",
+        "Emitter IDs",
+        "Collected volume / flow / pressure",
+        "Mean / lowest-quarter mean",
+        "DU calculation / sample count",
+        "Pre/post root-zone moisture or mass",
+        "Drainage time",
+        "Clogs / leaks / retest"
+      ],
+      "decisionPrompt": "Is irrigation delivered uniformly enough that crop differences are not simply hydraulic differences?"
+    },
+    {
+      "id": "dryback",
+      "supportsLesson": "THC-ENC-092",
+      "title": "Dryback Definition and Trend Record",
+      "fields": [
+        "Metric / units",
+        "Start / end reference",
+        "Absolute vs relative formula",
+        "Sensor calibration / location",
+        "Substrate / container / EC",
+        "Post-irrigation peak",
+        "Drainage segment",
+        "Day / overnight slopes",
+        "Stage / canopy / PPFD / VPD",
+        "Decision boundary / response"
+      ],
+      "decisionPrompt": "What exactly does this dryback metric represent, and which part of the trace reflects drainage, plant uptake, evaporation, or sensor behavior?"
+    },
+    {
+      "id": "runoff",
+      "supportsLesson": "THC-ENC-093",
+      "title": "Runoff and Leaching Record",
+      "fields": [
+        "Input volume / pH / EC / temp",
+        "Drainage volume / timing",
+        "Collection method",
+        "Leaching-fraction formula",
+        "Drainage pH / EC",
+        "Meter / calibration",
+        "Trend",
+        "Distribution",
+        "Corrective action / follow-up"
+      ],
+      "decisionPrompt": "What does the drainage sample actually represent, and is salt movement uniform or affected by preferential flow?"
+    },
+    {
+      "id": "drought",
+      "supportsLesson": "THC-ENC-094",
+      "title": "Drought Stress and Recovery Record",
+      "fields": [
+        "Last irrigation",
+        "Substrate water state",
+        "EC / root condition",
+        "Environmental demand",
+        "Wilt / leaf temperature / growth response",
+        "Emitter test",
+        "Competing causes",
+        "Recovery volume / rate",
+        "Drainage",
+        "Turgor / water use / growth follow-up"
+      ],
+      "decisionPrompt": "Is water deficit the supported cause, and has physiological recovery occurred beyond temporary turgor restoration?"
+    },
+    {
+      "id": "overwater",
+      "supportsLesson": "THC-ENC-095",
+      "title": "Overwatering / Hypoxia / Root-Decline Record",
+      "fields": [
+        "Irrigation volume / frequency",
+        "Drainage / standing water",
+        "VWC / mass curve",
+        "Substrate / compaction / container",
+        "Root-zone temp",
+        "DO if measured",
+        "Saturation duration",
+        "Wilting / water use",
+        "Root color / texture / odor",
+        "Pathogen evidence",
+        "Hydraulic correction",
+        "New root growth"
+      ],
+      "decisionPrompt": "Does the evidence support prolonged water-filled pore space and root dysfunction rather than simple under-watering or one specific pathogen?"
+    }
+  ],
+  "qualityRules": [
+    "Verify delivery uniformity before interpreting plant-to-plant responses.",
+    "Define dryback mathematically.",
+    "Treat runoff as method-dependent drainage, not a root-zone biopsy.",
+    "Separate drought from root failure.",
+    "Do not diagnose Pythium from brown roots alone."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

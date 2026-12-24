@@ -51,3 +51,65 @@ export function compareSourceRegisters(canonical,integration){
   }
   return {canonicalSources:a.size,integrationSources:b.size,issues,passed:issues.length===0};
 }
+
+// Publication metadata is not part of scientific-payload equality. Expose it
+// as a separate reconciliation queue, never as approval or a copying plan.
+function publicationState(row){
+  const top=row.publicationAuthorized,nested=row.reviewControl?.publicationAuthorized;
+  if(row.safetyHold===true||row.reviewControl?.safetyHold===true)return 'held';
+  if((top!==undefined&&typeof top!=='boolean')||(nested!==undefined&&typeof nested!=='boolean'))return 'invalid';
+  if(typeof top==='boolean'&&typeof nested==='boolean'&&top!==nested)return 'conflicting';
+  if(top===false||nested===false)return 'explicit-denied';
+  if(top===true||nested===true)return 'explicit-authorized';
+  return 'unspecified';
+}
+const registryFields=['number','part','title','primaryFormat','teachingVisual'];
+function sideSummary(row,entry){
+  if(!row)return null;
+  return {
+    path:row.__path??null, part:row.__part??null,
+    title:row.title??null, registryTitle:entry?.title??null,
+    authorization:publicationState(row),
+    topLevelAuthorization:typeof row.publicationAuthorized==='boolean'?row.publicationAuthorized:null,
+    nestedAuthorization:typeof row.reviewControl?.publicationAuthorized==='boolean'?row.reviewControl.publicationAuthorized:null,
+    independentScienceApproval:row.reviewControl?.independentApproval===true,
+    safetyHold:row.safetyHold===true||row.reviewControl?.safetyHold===true
+  };
+}
+export function compareReconciliationMetadata(canonical,integration,canonicalRegistry,integrationRegistry){
+  const a=index(canonical,'canonical'),b=index(integration,'integration');
+  const ar=index(canonicalRegistry,'canonical registry'),br=index(integrationRegistry,'integration registry');
+  const ids=[...new Set([...ar.keys(),...br.keys(),...a.keys(),...b.keys()])].sort((x,y)=>Number(x.slice(8))-Number(y.slice(8)));
+  const rows=ids.map(id=>{
+    const left=a.get(id),right=b.get(id),leftEntry=ar.get(id),rightEntry=br.get(id);
+    const flags=[];
+    const contentFieldsChanged=left&&right?fields.filter(field=>!equal(left[field],right[field])):[];
+    if(contentFieldsChanged.length)flags.push('scientific-payload-drift');
+    const registryFieldsChanged=leftEntry&&rightEntry?registryFields.filter(field=>!equal(leftEntry[field],rightEntry[field])):[];
+    if(registryFieldsChanged.length)flags.push('registry-drift');
+    for(const [label,record,entry] of [['canonical',left,leftEntry],['integration',right,rightEntry]]){
+      if(!entry)flags.push(label+'-registry-missing');
+      if(!record){flags.push(label+'-missing');continue;}
+      if(entry&&(record.title!==entry.title||Number(record.number)!==Number(entry.number)||record.__part!==Number(entry.part)))flags.push(label+'-registry-identity-drift');
+      if(record.__sourceKind!=='individual-canonical')flags.push(label+'-non-individual-source');
+      else if(record.__path!==('content/encyclopedia/volume-'+String(record.__part).padStart(2,'0')+'/lessons/'+id.toLowerCase()+'.json'))flags.push(label+'-file-identity-drift');
+      if(record.safetyHold===true||record.reviewControl?.safetyHold===true)flags.push(label+'-safety-hold');
+      const state=publicationState(record);
+      if(state==='conflicting'||state==='invalid')flags.push(label+'-authorization-conflict');
+    }
+    if(left&&right){
+      if(publicationState(left)!==publicationState(right)||!equal(left.publicationAuthorized,right.publicationAuthorized)||!equal(left.reviewControl?.publicationAuthorized,right.reviewControl?.publicationAuthorized))flags.push('authorization-drift');
+      if(!equal(left.reviewControl,right.reviewControl))flags.push('review-control-drift');
+      // The publisher deliberately maps canonical slug routes to durable ID routes.
+      // Do not flood the review queue for that expected namespace translation.
+      const expectedRouteMapping=typeof left.slug==='string'&&left.route==='/encyclopedia/'+left.slug&&right.route==='/learn/encyclopedia/'+id.toLowerCase()+'/';
+      if(!equal(left.slug,right.slug)||(!equal(left.route,right.route)&&!expectedRouteMapping))flags.push('route-drift');
+      if(!equal(left.visuals,right.visuals))flags.push('visual-metadata-drift');
+    }
+    return {id,canonical:sideSummary(left,leftEntry),integration:sideSummary(right,rightEntry),contentFieldsChanged,registryFieldsChanged,flags};
+  });
+  const affected=rows.filter(row=>row.flags.length);
+  const countsByFlag=Object.create(null);
+  for(const row of affected)for(const flag of row.flags)countsByFlag[flag]=(countsByFlag[flag]??0)+1;
+  return {scope:'advisory-source-reconciliation-not-publication-authorization',requiresReview:affected.length>0,comparedIds:rows.length,affectedIds:affected.length,countsByFlag,rows};
+}

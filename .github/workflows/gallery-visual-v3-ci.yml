@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/finalize-wordpress-gallery-visual-v3.mjs'
+      - 'scripts/test-support-page-usability.mjs'
+      - 'site/wordpress/pages/about.html'
+      - 'site/wordpress/pages/gallery.html'
       - 'site/wordpress/visual-quality-policy.json'
       - '.github/workflows/wordpress-gallery-visual-v3.yml'
       - '.github/workflows/gallery-visual-v3-ci.yml'
@@ -41,6 +44,11 @@ jobs:
           grep -Fq 'visual-quality-policy.json' scripts/finalize-wordpress-gallery-visual-v3.mjs
           grep -Fq 'Deploy DTFSeeds WordPress Pages' .github/workflows/wordpress-gallery-visual-v3.yml
           grep -Fq 'Publish DTF Genetics Library' .github/workflows/wordpress-gallery-visual-v3.yml
+
+      - name: Test About and Gallery usability with isolated publisher fixtures
+        run: |
+          node scripts/test-support-page-usability.mjs
+          node scripts/test-support-page-usability.mjs --empty
 
       - name: Enforce approved-only Gallery media contract
         shell: bash

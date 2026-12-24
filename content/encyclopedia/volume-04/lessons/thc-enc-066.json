@@ -24,11 +24,13 @@
   "coreScience": [
     "Cannabis uses C3 photosynthesis. Rubisco can add oxygen instead of CO2 to RuBP, producing one normal three-carbon product and one two-carbon product. The photorespiratory pathway spans chloroplasts, peroxisomes, and mitochondria to recover much of that carbon, while consuming ATP and reducing net carbon gain.",
     "Oxygenation becomes relatively more important as leaf temperature rises, CO2 availability at Rubisco falls, or stomata restrict diffusion. However, photorespiration is not simply useless waste. It interacts with nitrogen metabolism, redox balance, and dissipation of excess energy; suppressing it without redesigning the system can create other problems.",
-    "Heat stress includes more than photorespiration. Membranes, proteins, photosystems, pollen, roots, respiration, vapor-pressure demand, and water transport respond on different time scales. Air temperature is not leaf temperature, and the same peak can be tolerated differently depending on duration, humidity, airflow, night recovery, water status, acclimation, and genotype."
+    "Heat stress includes more than photorespiration. Membranes, proteins, photosystems, pollen, roots, respiration, vapor-pressure demand, and water transport respond on different time scales. Air temperature is not leaf temperature, and the same peak can be tolerated differently depending on duration, humidity, airflow, night recovery, water status, acclimation, and genotype.",
+    "A stronger interpretation of photorespiration, temperature, and carbon-efficiency limits requires connecting observations across biological scale. A visible leaf or canopy response is the integrated result of cellular processes, tissue transport, organ position, developmental state, and the environment experienced before measurement. The same outward phenotype can arise through different mechanisms, while the same mechanism can produce different visible outcomes depending on genotype and stage. Mechanistic conclusions are therefore strongest when structural observations are paired with direct physiological measurements, appropriate controls, repeated biological samples, and the environmental variables that determine substrate supply, energy balance, gas exchange, and carbon allocation."
   ],
   "cultivationRelevance": [
     "Record leaf and root-zone temperature in addition to air temperature. Diagnose the combined water, light, CO2, and duration context before attributing reduced growth to photorespiration.",
-    "Avoid abrupt temperature changes when comparing treatments. Acclimation history changes the response and can obscure the true cause of injury."
+    "Avoid abrupt temperature changes when comparing treatments. Acclimation history changes the response and can obscure the true cause of injury.",
+    "For production decisions involving photorespiration, temperature, and carbon-efficiency limits, define the specific function being evaluated and collect a baseline before changing the environment or treatment. Compare equivalent tissues or canopy positions and keep light, temperature, humidity, CO2, irrigation, root-zone state, and developmental stage in the record. This prevents a change in one physiological indicator from being treated automatically as improved whole-crop performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Genotype/stage",
       "requirement": "Cultivar or clone, age, reproductive stage, acclimation history, and replicate."
+    },
+    {
+      "field": "Integrated physiology protocol",
+      "requirement": "For photorespiration, temperature, and carbon-efficiency limits, record plant and genotype identity, organ and canopy position, developmental stage, environmental history, the instrument or assay and calibration, measurement units and timing, biological and technical replicate structure, relevant light/temperature/RH/CO2/root-zone conditions, matched control or reference material, raw values, uncertainty, and the crop-level endpoint used to determine whether the physiological response had practical significance."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Higher CO2 eliminates all heat stress: It may alter carbon fixation but does not prevent membrane, reproductive, root, or hydraulic injury."
   ],
   "evidenceLimits": [
-    "Cannabis-specific temperature-response datasets remain narrower than the genetic diversity and production environments in use. Do not turn one cultivar study into a universal threshold."
+    "Cannabis-specific temperature-response datasets remain narrower than the genetic diversity and production environments in use. Do not turn one cultivar study into a universal threshold.",
+    "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
   ],
   "crossLinks": "THC-ENC-064–068, THC-ENC-081–100, THC-ENC-111, and reproductive-stress lessons.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-002",
+      "title": "Photorespiration, Respiration, Stomata, Xylem, and Phloem Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-002.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

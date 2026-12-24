@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-FOUND-001",
+  "title": "Botanical Identity, Taxonomy, Domestication, and Legal-Category Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide botanical-identity, ancestry, provenance, selection-history, and legal-category records for THC-ENC-002 through THC-ENC-005. THC-ENC-001 is intentionally excluded pending controlled identity reconciliation.",
+  "lessonIds": [
+    "THC-ENC-002",
+    "THC-ENC-003",
+    "THC-ENC-004",
+    "THC-ENC-005"
+  ],
+  "sections": [
+    {
+      "id": "identity",
+      "supportsLesson": "THC-ENC-002",
+      "title": "Botanical Identity and Nomenclature Record",
+      "fields": [
+        "Accepted scientific name / authority / review date",
+        "Historical or disputed labels",
+        "Supplied commercial / breeder name",
+        "Source / acquisition date",
+        "Internal accession / lot / clone ID",
+        "Pedigree / chemotype / marker evidence",
+        "Identity discrepancies",
+        "Resolution / quarantine status"
+      ],
+      "decisionPrompt": "Which parts of identity are botanically accepted, commercially supplied, genetically verified, or still unknown?"
+    },
+    {
+      "id": "taxonomy",
+      "supportsLesson": "THC-ENC-003",
+      "title": "Taxonomic and Lineage Evidence Record",
+      "fields": [
+        "Working species baseline",
+        "Population / accession",
+        "Geographic provenance",
+        "Pedigree",
+        "Genomic cluster / marker method",
+        "Sample size",
+        "Phenology",
+        "Architecture / leaf traits",
+        "Chemotype sample / method",
+        "Interpretation: taxonomy / ancestry / phenotype / marketing",
+        "Alternative classification / uncertainty"
+      ],
+      "decisionPrompt": "Does the evidence support ancestry or phenotype differences without incorrectly translating statistical clusters or morphology into separate species?"
+    },
+    {
+      "id": "domestication",
+      "supportsLesson": "THC-ENC-004",
+      "title": "Domestication, Provenance, and Selection-History Record",
+      "fields": [
+        "Immediate source / accession",
+        "Geographic claim / supporting evidence",
+        "Pedigree / generation",
+        "Controlled vs open mating",
+        "Population size",
+        "Male / female / parent contributions",
+        "Selection environment",
+        "Trait criteria / measurement",
+        "Seed / clone / tissue-culture preservation",
+        "Changes across generations"
+      ],
+      "decisionPrompt": "Which historical and breeding claims are documented, which are inferred, and what bottleneck or selection history could explain current traits?"
+    },
+    {
+      "id": "legal-category",
+      "supportsLesson": "THC-ENC-005",
+      "title": "Botanical vs Production vs Legal Category Record",
+      "fields": [
+        "Production purpose",
+        "Material ID / source / generation",
+        "Chemotype laboratory / sample / method",
+        "Jurisdiction",
+        "Controlling rule / version / agency",
+        "Official sampling method",
+        "Raw chemistry result",
+        "Administrative determination",
+        "Disposition / appeal / retest",
+        "Research-transferability limits"
+      ],
+      "decisionPrompt": "Is the statement botanical, chemical, production-oriented, or legal—and is the correct evidence being used for that category?"
+    }
+  ],
+  "qualityRules": [
+    "Keep botanical taxonomy separate from commercial naming.",
+    "Do not infer genetic ancestry from morphology or chemistry alone.",
+    "Preserve unknown pedigree fields as unknown.",
+    "Keep laboratory chemistry separate from administrative legal determination.",
+    "Version jurisdiction-specific rules and review dates."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

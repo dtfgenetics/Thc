@@ -24,11 +24,13 @@
   "coreScience": [
     "Photosynthetic leaves export much of their fixed carbon as sucrose. Loading raises solute concentration in sieve elements, water enters osmotically from nearby xylem, and pressure increases. At sinks, unloading and metabolism reduce solute concentration and pressure. The resulting pressure gradient drives bulk flow through sieve tubes.",
     "Phloem transport is not simply downward. A mature leaf can export to a growing apex, root, branch, or inflorescence according to vascular connections and sink demand. Different source-sink pathways can operate simultaneously, and a developing leaf can shift from importer to exporter as it matures.",
-    "Living sieve elements are vulnerable to crushing, heat, pathogens, and girdling. Wounding triggers sealing responses that limit leakage but also restrict transport. Carbohydrate accumulation above a damaged region and starvation below it may appear later than the injury."
+    "Living sieve elements are vulnerable to crushing, heat, pathogens, and girdling. Wounding triggers sealing responses that limit leakage but also restrict transport. Carbohydrate accumulation above a damaged region and starvation below it may appear later than the injury.",
+    "In phloem transport, source–sink relationships, and assimilate movement, the observed plant response emerges from interacting transport, signaling, developmental, and environmental processes rather than one isolated switch. Spatial position matters because organs can differ in age, vascular connection, light exposure, sink demand, and local hormone or metabolite status. Manipulations such as pruning, training, water stress, exogenous regulators, or environmental change can affect several pathways simultaneously. A mechanistic conclusion should therefore distinguish direct measurement of the signal or transport process from downstream morphology and should preserve the time sequence between intervention, physiological response, and final growth or reproductive outcome."
   ],
   "cultivationRelevance": [
     "Pruning removes both sinks and future source leaves. The result depends on timing, remaining leaf area, vascular connections, plant reserves, and the ability of other sinks to use redirected carbon.",
-    "Do not assume foliar sugar products replace source-leaf function. Entry, concentration, microbial growth, osmotic injury, and metabolism must be demonstrated."
+    "Do not assume foliar sugar products replace source-leaf function. Entry, concentration, microbial growth, osmotic injury, and metabolism must be demonstrated.",
+    "When using phloem transport, source–sink relationships, and assimilate movement to guide cultivation, define the intended endpoint before treatment—for example branch activation, root initiation, canopy carbon gain, recovery, or reproductive timing. Measure the plant before and after the intervention, retain an untreated or matched comparison where possible, and record developmental stage plus light, root-zone, temperature, and water status so a normal stage transition is not mislabeled as a treatment effect."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Timing",
       "requirement": "Event date, photoperiod stage, response lag, recovery, and final harvest outcome."
+    },
+    {
+      "field": "Mechanism-to-outcome protocol",
+      "requirement": "For phloem transport, source–sink relationships, and assimilate movement, record the exact organ and position, plant/genotype ID, developmental stage, baseline morphology or physiology, intervention identity and timing, relevant environmental and root-zone conditions, direct assay or proxy method, measurement units, repeated time points, matched controls, wound or stress status, final architecture/growth/reproductive endpoint, and uncertainty about whether the observed response is direct or secondary."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Sugars are the only phloem cargo: Phloem also carries nitrogen compounds, ions, hormones, RNAs, and defense signals."
   ],
   "evidenceLimits": [
-    "Allocation cannot be proven from appearance alone. Isotopic tracing, repeated organ biomass, metabolite analysis, or transcript data provide stronger evidence than one harvest weight."
+    "Allocation cannot be proven from appearance alone. Isotopic tracing, repeated organ biomass, metabolite analysis, or transcript data provide stronger evidence than one harvest weight.",
+    "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
   ],
   "crossLinks": "THC-ENC-010–014, THC-ENC-071–079, THC-ENC-181–200, and training/reproduction lessons.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-002",
+      "title": "Photorespiration, Respiration, Stomata, Xylem, and Phloem Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-002.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

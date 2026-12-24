@@ -24,11 +24,13 @@
   "coreScience": [
     "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
     "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
-    "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+    "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests.",
+    "Reliable work on deficiency and toxicity differential diagnosis depends on preserving the causal chain from input preparation through root-zone conditions to the measured plant response. Several variables often move together: changing one fertilizer can alter multiple ions, EC, pH, counter-ions, and irrigation behavior; changing a sampling method can alter the reported concentration without changing the crop. Controlled interpretation therefore defines the question in advance, verifies calculations and equipment, keeps treatment and reference conditions comparable, and records contradictory or negative evidence. Root cause should be assigned only after the relevant chemical, hydraulic, environmental, and biological alternatives have been checked."
   ],
   "cultivationRelevance": [
     "The word lockout is not a sufficient diagnosis. Naming the mechanism determines whether the response is to change pH, remove excess salt, repair irrigation, improve roots, alter one ion, or do nothing.",
-    "Necrotic or contaminated material may need removal for sanitation or evaluation, but removal does not correct the underlying cause."
+    "Necrotic or contaminated material may need removal for sanitation or evaluation, but removal does not correct the underlying cause.",
+    "Use deficiency and toxicity differential diagnosis as a controlled decision workflow. Record the baseline, change one major variable when safe, specify the expected measurable response and stop criteria, and repeat the same measurements after the intervention. Preserve failed corrections and unexpected results; they are evidence that prevents the same diagnosis from being repeated without support and strengthens future SOPs."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "CAPA",
       "requirement": "Root cause, containment, correction, owner, deadline, recheck, effectiveness criterion, and recurrence prevention."
+    },
+    {
+      "field": "Controlled decision protocol",
+      "requirement": "For deficiency and toxicity differential diagnosis, record the decision question, recipe or process version, source water and product lots, calculations and units, operator and equipment verification, root-zone pH/EC/moisture context, tissue or media sample identity and method, environmental and health observations, ranked competing explanations, exact intervention, acceptance and stop criteria, follow-up date, measured result, recurrence, and final disposition."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Adding several supplements increases the chance of success: Multiple simultaneous changes hide causality and can raise EC or antagonism."
   ],
   "evidenceLimits": [
-    "Visual and tissue responses vary with genotype, stage, severity, sampling, and combined stress. Laboratory results improve evidence but do not replace interpretation of the living system."
+    "Visual and tissue responses vary with genotype, stage, severity, sampling, and combined stress. Laboratory results improve evidence but do not replace interpretation of the living system.",
+    "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
   ],
   "crossLinks": "THC-ENC-070-080, THC-ENC-121-138, THC-ENC-140, THC-ENC-325-328, and THC-GROW-080.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-NUTRI-004",
+      "title": "Nutrient Interactions, Mixing, Testing, Diagnosis, and CAPA Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-nutrition-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

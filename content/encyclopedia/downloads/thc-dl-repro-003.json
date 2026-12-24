@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-REPRO-003",
+  "title": "Fertilization, Seedless Production, Controlled Pollination, Pollen Storage, and Containment Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide traceable fertilization, parentage, pollen-storage, and containment records for THC-ENC-211 through THC-ENC-215.",
+  "lessonIds": [
+    "THC-ENC-211",
+    "THC-ENC-212",
+    "THC-ENC-213",
+    "THC-ENC-214",
+    "THC-ENC-215"
+  ],
+  "sections": [
+    {
+      "id": "fertilization",
+      "supportsLesson": "THC-ENC-211",
+      "title": "Fertilization and Early Seed Development Record",
+      "fields": [
+        "Cross / exposure ID",
+        "Seed parent",
+        "Pollen parent",
+        "Pollination date",
+        "Branch / flower cohort",
+        "Pollen collection age",
+        "Pollen storage history",
+        "Pollen viability if measured",
+        "Stigma condition",
+        "Ovary enlargement",
+        "Seed-development observations",
+        "Aborted structures",
+        "Temperature / RH / water stress"
+      ],
+      "decisionPrompt": "Which stage—pollination, fertilization, or seed development—is actually supported by the evidence?"
+    },
+    {
+      "id": "seedless",
+      "supportsLesson": "THC-ENC-212",
+      "title": "Seedless-Flower Pollen-Exclusion Record",
+      "fields": [
+        "Crop / zone ID",
+        "Known male / intersex sources",
+        "Adjacent pollen sources",
+        "Airflow links",
+        "Pollen-handling events",
+        "Scouting dates",
+        "Pollen-producing structures found",
+        "Inflorescences sampled",
+        "Mature / immature seed count",
+        "Sample position",
+        "Matched chemistry if studied",
+        "Other environmental events"
+      ],
+      "decisionPrompt": "How effectively was pollen excluded, and what seed-incidence evidence supports the conclusion?"
+    },
+    {
+      "id": "controlled-pollination",
+      "supportsLesson": "THC-ENC-213",
+      "title": "Controlled Pollination and Parent Identity Record",
+      "fields": [
+        "Cross ID",
+        "Seed-parent accession",
+        "Pollen-parent accession",
+        "Receiving plant / branch",
+        "Pollination date",
+        "Pollen batch",
+        "Operator",
+        "Containment method",
+        "Other pollen sources present",
+        "Cleaning / airflow status",
+        "Breach / uncertainty log",
+        "Seed harvest date",
+        "Seed count / weight",
+        "Storage container ID",
+        "Parentage test if performed"
+      ],
+      "decisionPrompt": "Can the intended cross be traced end-to-end without assuming labels alone prove parentage?"
+    },
+    {
+      "id": "pollen-storage",
+      "supportsLesson": "THC-ENC-214",
+      "title": "Pollen Collection and Storage Record",
+      "fields": [
+        "Pollen-parent ID",
+        "Source plant / branch",
+        "Collection date",
+        "Flower / anther stage",
+        "Freshly shed vs older pollen",
+        "Drying / desiccation method",
+        "Carrier / diluent if used",
+        "Container",
+        "Storage temperature / location",
+        "Start date",
+        "Temperature excursions",
+        "Freeze-thaw events",
+        "Viability assay / date / result"
+      ],
+      "decisionPrompt": "What storage condition was actually tested, and how does viability change with sample age and handling history?"
+    },
+    {
+      "id": "containment",
+      "supportsLesson": "THC-ENC-215",
+      "title": "Pollen Containment and Decontamination Record",
+      "fields": [
+        "Pollen source inventory",
+        "Anthesis stage",
+        "Handling dates",
+        "Open-pollen rooms / zones",
+        "Airflow map",
+        "Fans / vents / doors",
+        "Shared tools / clothing routes",
+        "Isolation / filtration actions",
+        "Cleaning / segregation actions",
+        "Breach log",
+        "Pollen monitoring if available",
+        "Later seed-incidence outcome",
+        "Cross-record discrepancies"
+      ],
+      "decisionPrompt": "Which source-pathway-recipient controls were verified, and where does residual uncertainty remain?"
+    }
+  ],
+  "qualityRules": [
+    "Preserve intended parentage separately from confirmed parentage.",
+    "Treat seedless production as pollen-exclusion performance, not a plant type.",
+    "Do not claim indefinite pollen storage.",
+    "Record containment breaches rather than editing them out of history.",
+    "Use later seed set or parentage evidence to evaluate control outcomes."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

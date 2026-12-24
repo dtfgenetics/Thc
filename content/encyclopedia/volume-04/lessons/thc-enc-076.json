@@ -24,11 +24,13 @@
   "coreScience": [
     "Ethylene is synthesized by living tissues and diffuses through air spaces. It participates in seedling responses, cell expansion, root architecture, wound signaling, flooding responses, senescence, abscission, and interactions with pathogens. Production and sensitivity vary by organ, stage, oxygen, injury, and other hormones.",
     "Because ethylene is a gas, measured room concentration reflects tissue production, air mixing, ventilation, leakage, and other removal processes. However, internal synthesis and perception continue even in a ventilated room. Mechanical damage, pathogens, root hypoxia, and senescing tissues can raise local signaling before a room sensor detects anything.",
-    "Cannabis sex expression has been manipulated experimentally with compounds that affect ethylene synthesis or signaling, and ethylene-related genes are part of the reproductive network. These tools do not reduce sex determination to one hormone. Genotype, photoperiod, developmental stage, stress, and interacting pathways remain important."
+    "Cannabis sex expression has been manipulated experimentally with compounds that affect ethylene synthesis or signaling, and ethylene-related genes are part of the reproductive network. These tools do not reduce sex determination to one hormone. Genotype, photoperiod, developmental stage, stress, and interacting pathways remain important.",
+    "In ethylene production, perception, senescence, wounding, and reproductive responses, the observed plant response emerges from interacting transport, signaling, developmental, and environmental processes rather than one isolated switch. Spatial position matters because organs can differ in age, vascular connection, light exposure, sink demand, and local hormone or metabolite status. Manipulations such as pruning, training, water stress, exogenous regulators, or environmental change can affect several pathways simultaneously. A mechanistic conclusion should therefore distinguish direct measurement of the signal or transport process from downstream morphology and should preserve the time sequence between intervention, physiological response, and final growth or reproductive outcome."
   ],
   "cultivationRelevance": [
     "Remove diseased and decomposing plant waste promptly and investigate the cause of premature abscission. Ventilation is useful, but it is not a substitute for root and disease control.",
-    "Treat any chemical manipulation of ethylene signaling as a regulated experimental operation requiring label, exposure, residue, and reproductive-containment review."
+    "Treat any chemical manipulation of ethylene signaling as a regulated experimental operation requiring label, exposure, residue, and reproductive-containment review.",
+    "When using ethylene production, perception, senescence, wounding, and reproductive responses to guide cultivation, define the intended endpoint before treatment—for example branch activation, root initiation, canopy carbon gain, recovery, or reproductive timing. Measure the plant before and after the intervention, retain an untreated or matched comparison where possible, and record developmental stage plus light, root-zone, temperature, and water status so a normal stage transition is not mislabeled as a treatment effect."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Response",
       "requirement": "Leaf angle, abscission, senescence, root response, flower sex expression, and recovery."
+    },
+    {
+      "field": "Mechanism-to-outcome protocol",
+      "requirement": "For ethylene production, perception, senescence, wounding, and reproductive responses, record the exact organ and position, plant/genotype ID, developmental stage, baseline morphology or physiology, intervention identity and timing, relevant environmental and root-zone conditions, direct assay or proxy method, measurement units, repeated time points, matched controls, wound or stress status, final architecture/growth/reproductive endpoint, and uncertainty about whether the observed response is direct or secondary."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Ethylene alone determines cannabis sex: Sex expression is genetic and developmental, with hormonal and environmental modulation."
   ],
   "evidenceLimits": [
-    "Room ethylene measurements can miss local tissue concentrations. Cannabis chemical-manipulation results are treatment- and genotype-specific and may not be lawful for consumable crops."
+    "Room ethylene measurements can miss local tissue concentrations. Cannabis chemical-manipulation results are treatment- and genotype-specific and may not be lawful for consumable crops.",
+    "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
   ],
   "crossLinks": "THC-ENC-015–018, THC-ENC-073–080, THC-ENC-195, and THC-ENC-241–260.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-004",
+      "title": "Ethylene, ABA, Defense Signaling, Growth Allocation, and G×E Physiology Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-004.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

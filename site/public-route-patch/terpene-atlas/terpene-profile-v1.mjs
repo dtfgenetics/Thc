@@ -31,3 +31,41 @@ export function populationComparisonAllowed(profile,population){
   const norm=x=>typeof x==='string'?x.trim().toLowerCase():'';
   return ['unit','matrix','method','basis'].every(key=>norm(profile?.[key])!==''&&norm(profile[key])===norm(population?.[key]));
 }
+
+// Shared strict identity resolution. A navigation mapping is not evidence of stereochemistry.
+export function normalizeProfileAnalyte(label,registry){
+  const raw=typeof label==='string'?label.trim():'',key=raw.toLowerCase().replace(/\s+/g,' ');
+  if(!key)return null;
+  const aliases=Array.isArray(registry?.aliases)?registry.aliases:[];
+  const matches=aliases.filter(x=>typeof x?.reported==='string'&&x.reported.trim().toLowerCase().replace(/\s+/g,' ')===key);
+  return matches.length===1?{...matches[0],reportedOriginal:raw}:null;
+}
+
+export function resolveProfileMeasurement(row,known,registry){
+  const direct=row.compoundId?known.get(row.compoundId):null;
+  const reported=row.reportedName||row.analyte||row.name||row.compoundName||'';
+  const norm=normalizeProfileAnalyte(reported,registry);
+  const mapped=norm?known.get(norm.normalized):null;
+  const status=item=>item?.identityStatus==='verified'?'resolved':item?.identityStatus==='unresolved'?'unresolved':'partial';
+  if(row.compoundId&&(!direct||(norm&&(!mapped||mapped.id!==direct.id))))return {item:null,mode:'conflicting-identity',identityResolution:'unresolved',reportedName:reported||row.compoundId};
+  if(norm&&mapped)return {item:mapped,mode:'normalized-name',identityResolution:norm.identityResolution==='resolved'&&status(mapped)==='resolved'?'resolved':norm.identityResolution==='unresolved'||status(mapped)==='unresolved'?'unresolved':'partial',reportedName:reported,norm};
+  if(direct)return {item:direct,mode:'direct-id',identityResolution:reported?'unresolved':status(direct),reportedName:reported||row.compoundId};
+  return {item:null,mode:'unmapped',identityResolution:'unresolved',reportedName:reported||row.compoundId||'unmapped analyte'};
+}
+
+export function analyteComparisonAllowed(resolved,populationRow,known,registry){
+  if(resolved?.identityResolution!=='resolved'||!resolved.item||!populationRow||populationRow.compoundId!==resolved.item.id)return false;
+  if(!populationRow.reportedName)return false;
+  const other=resolveProfileMeasurement({reportedName:populationRow.reportedName,compoundId:populationRow.compoundId},known,registry);
+  return other.identityResolution==='resolved'&&other.item?.id===resolved.item.id;
+}
+
+export function compareStudySamples(a,b){
+ if(validateProfile(a).length||validateProfile(b).length)throw Error('Invalid sample profile');
+ const sameSource=a.source?.doi==='10.1371/journal.pone.0267498'&&a.source.doi===b.source?.doi&&typeof a.source.revision==='string'&&a.source.revision===b.source.revision&&typeof a.source.gitBlobSha1==='string'&&a.source.gitBlobSha1===b.source.gitBlobSha1;
+ if(!sameSource||a.unit!==b.unit||a.matrix!==b.matrix)throw Error('Study source, unit or matrix differs');
+ const columns=['tot_ocimene','camphene','g_terpinene','tot_nerolidol_ct','humulene','caryophyllene','limonene','linalool','myrcene','bisabolol','b_pinene','a_terpinene','terpinolene','a_pinene'];
+ function index(profile){const out=new Map();for(const m of profile.measurements){if(!columns.includes(m.sourceColumn)||out.has(m.sourceColumn))throw Error('Invalid study analyte column');out.set(m.sourceColumn,m);}return out;}
+ const left=index(a),right=index(b);
+ return {mode:'descriptive-study-only',standardizedComparison:false,unit:a.unit,rows:columns.filter(c=>left.has(c)||right.has(c)).map(c=>{const x=left.get(c),y=right.get(c);return {column:c,label:x?.reportedName||y?.reportedName||c,left:x??null,right:y??null};}),limitations:'Preprocessed study values only. Per-sample methods and measurement basis are not established; no standardized comparison, genetic inference or cultivar target is supported.'};
+}

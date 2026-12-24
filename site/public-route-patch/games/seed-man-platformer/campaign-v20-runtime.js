@@ -144,19 +144,12 @@
   }
 
   async function loadData() {
-    const [campaignResponse,levelsResponse,recipesResponse,worldResponse,powerResponse] = await Promise.all([
-      fetch('./data/campaign.json',{cache:'no-store'}),
-      fetch('./data/levels-20-v1.json',{cache:'no-store'}),
-      fetch('./data/authored-level-recipes-v1.json',{cache:'no-store'}),
-      fetch('./data/world-gameplay-v1.json',{cache:'no-store'}),
-      fetch('./data/powerup-catalog-v1.json',{cache:'no-store'})
-    ]);
-    if (![campaignResponse,levelsResponse,recipesResponse,worldResponse,powerResponse].every((response)=>response.ok)) throw new Error('Seed Man v20 authored campaign data request failed');
-    campaignData=await campaignResponse.json();
-    levelCatalog=await levelsResponse.json();
-    recipeCatalog=await recipesResponse.json();
-    worldGameplay=await worldResponse.json();
-    powerupCatalog=await powerResponse.json();
+    const bank = JSON.parse(document.getElementById('seed-man-campaign-data').textContent);
+    campaignData = bank['campaign.json'];
+    levelCatalog = bank['levels-20-v1.json'];
+    recipeCatalog = bank['authored-level-recipes-v1.json'];
+    worldGameplay = bank['world-gameplay-v1.json'];
+    powerupCatalog = bank['powerup-catalog-v1.json'];
     if (campaignData.levelCount!==20 || !Array.isArray(levelCatalog.levels) || levelCatalog.levels.length!==20) throw new Error('Seed Man campaign must contain exactly 20 levels');
     if (Object.keys(recipeCatalog.levels||{}).length!==19) throw new Error('Seed Man authored recipe catalog must contain the 19 post-1-1 levels');
     if (Object.keys(worldGameplay.worlds||{}).length!==5) throw new Error('Seed Man world gameplay catalog must contain five worlds');
@@ -290,7 +283,12 @@
 
   async function install(){
     if(typeof level==='undefined'||typeof reset!=='function'){installAttempts+=1;if(installAttempts<120)setTimeout(install,25);return;}
-    try{await loadData();}catch(error){console.error('[Seed Man] 20-level authored campaign initialization failed.',error);return;}
+    try{await loadData();}catch(error){
+      console.error('[Seed Man] 20-level authored campaign initialization failed.',error);
+      const status = document.getElementById('load-status');
+      if (status) status.textContent = 'Campaign unavailable. Reload to retry or return to the Game Hub.';
+      return;
+    }
     activeId=entries[0].id;
     const worlds=campaignData.worlds.map((world)=>Object.freeze({...world,levels:Object.freeze(entries.filter((entry)=>entry.worldOrder===world.order).map((entry)=>Object.freeze({...entry})))}));
     const authoredLevelCount=[...generated.values()].filter((entry)=>entry.authoringMode==='authored').length;

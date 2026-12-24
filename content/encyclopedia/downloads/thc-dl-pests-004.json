@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PESTS-004",
+  "title": "Ecological Role, Sampling, Threshold, Biological Control, and Trend Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide decision-quality monitoring and ecological records for THC-ENC-296 through THC-ENC-300.",
+  "lessonIds": [
+    "THC-ENC-296",
+    "THC-ENC-297",
+    "THC-ENC-298",
+    "THC-ENC-299",
+    "THC-ENC-300"
+  ],
+  "sections": [
+    {
+      "id": "secondary-indicators",
+      "supportsLesson": "THC-ENC-296",
+      "title": "Ant, Wasp, and Secondary Indicator Record",
+      "fields": [
+        "Organism taxon / morphology",
+        "Identification confidence",
+        "Observed behavior",
+        "Associated aphids / whiteflies / scales / caterpillars",
+        "Parasitoid mummies / prey capture",
+        "Direct plant injury",
+        "Nest / activity location",
+        "Movement path",
+        "Confirmed pest / beneficial / scavenger / indicator / incidental / unresolved",
+        "Observed vs inferred ecological role"
+      ],
+      "decisionPrompt": "What ecological role is actually supported by observation, and is the conspicuous organism causal, beneficial, incidental, or only an indicator?"
+    },
+    {
+      "id": "sampling-methods",
+      "supportsLesson": "THC-ENC-297",
+      "title": "Sticky Card, Tap Test, Leaf, and Root Sampling Record",
+      "fields": [
+        "Method",
+        "Card color / size / placement / height",
+        "Exposure dates",
+        "Pest / beneficial / unknown captures",
+        "Tap / shake count",
+        "Plant tissue sampled",
+        "Leaves / flowers inspected",
+        "Canopy / surface",
+        "Magnification",
+        "Root / media sample amount",
+        "Sample location",
+        "Life stages",
+        "Method change",
+        "Sampling effort",
+        "Detection limitations"
+      ],
+      "decisionPrompt": "Are repeated counts comparable over time, and what portion of the pest population can this method reasonably detect?"
+    },
+    {
+      "id": "thresholds",
+      "supportsLesson": "THC-ENC-298",
+      "title": "Action-Threshold Decision Record",
+      "fields": [
+        "Exact threshold metric",
+        "Crop stage",
+        "Production goal",
+        "Market / quality requirement",
+        "Affected tissue",
+        "Plant value / time remaining",
+        "Population trend",
+        "Life stages",
+        "Hotspot distribution",
+        "Natural enemies",
+        "Environmental context",
+        "Threshold crossed / not crossed",
+        "Action / rationale",
+        "Expected outcome",
+        "Subsequent pest trend",
+        "Injury / crop-quality outcome",
+        "Local threshold revision note"
+      ],
+      "decisionPrompt": "Is the action threshold evidence-based for this crop and context, and what outcome would justify revising it?"
+    },
+    {
+      "id": "biocontrol",
+      "supportsLesson": "THC-ENC-299",
+      "title": "Biological-Control Compatibility Record",
+      "fields": [
+        "Beneficial species / functional group",
+        "Release / occurrence date",
+        "Target pest / life stage",
+        "Lot / source",
+        "Expected environmental range",
+        "Prior pesticide / residue history",
+        "Active ingredient / product if known",
+        "Application date / area",
+        "Compatibility source consulted",
+        "Beneficial establishment",
+        "Mummies / predation signs",
+        "Prey abundance",
+        "Temperature / humidity / light",
+        "Survival / reproduction / prey suppression",
+        "Unexpected mortality",
+        "Outcome after other management action"
+      ],
+      "decisionPrompt": "Is the beneficial organism establishing and functioning under the actual residue and environmental conditions, and what evidence supports compatibility?"
+    },
+    {
+      "id": "trend-analysis",
+      "supportsLesson": "THC-ENC-300",
+      "title": "Pest Map and Trend Analysis Record",
+      "fields": [
+        "Date / time",
+        "Observer",
+        "Crop stage",
+        "Cultivar / lot",
+        "Stable location ID",
+        "Sampling method / effort",
+        "Magnification",
+        "Taxon",
+        "Life stage",
+        "Count / ordinal score",
+        "Injury",
+        "Specimen / photo reference",
+        "Identification confidence",
+        "Natural enemies",
+        "Interventions / plant movement / environmental changes",
+        "Trend classification",
+        "Sampling-method changes",
+        "Interpretive uncertainty"
+      ],
+      "decisionPrompt": "Does the time series show a biological trend, a spatial hotspot, a response to intervention, or merely a change in sampling method?"
+    }
+  ],
+  "qualityRules": [
+    "Stable denominators, locations, and methods are required for trend interpretation.",
+    "Record beneficial organisms separately from pests.",
+    "Action thresholds are decision tools, not pesticide permissions.",
+    "Compatibility claims require evidence for the specific beneficial, product/residue, and conditions involved.",
+    "Preserve negative observations when the sampling method is documented."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

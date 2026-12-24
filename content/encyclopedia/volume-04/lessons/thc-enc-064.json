@@ -24,11 +24,13 @@
   "coreScience": [
     "In the chloroplast stroma, Rubisco adds carbon dioxide to RuBP. The unstable product yields two three-carbon molecules that are reduced using ATP and NADPH from the light reactions. Some triose phosphate leaves the cycle to support sucrose, starch, amino acids, lipids, cell walls, and specialized metabolism; the remainder regenerates RuBP.",
     "Carbon fixation is coupled to supply and demand. CO2 must diffuse through the boundary layer, stomata, intercellular air spaces, and mesophyll to chloroplasts. Rubisco activation, electron transport, phosphate availability, temperature, water status, nitrogen allocation, and the capacity of sinks to use or store products all affect the measured rate.",
-    "A portable gas-exchange instrument measures net CO2 exchange of a defined leaf area under controlled chamber conditions. Light-response and A-Ci curves can separate broad limitation classes, but parameter fitting requires stable leaves, leak correction, adequate equilibration, and a documented model. Chamber conditions are not automatically the crop environment."
+    "A portable gas-exchange instrument measures net CO2 exchange of a defined leaf area under controlled chamber conditions. Light-response and A-Ci curves can separate broad limitation classes, but parameter fitting requires stable leaves, leak correction, adequate equilibration, and a documented model. Chamber conditions are not automatically the crop environment.",
+    "A stronger interpretation of Calvin-cycle carbon fixation and biochemical limitation requires connecting observations across biological scale. A visible leaf or canopy response is the integrated result of cellular processes, tissue transport, organ position, developmental state, and the environment experienced before measurement. The same outward phenotype can arise through different mechanisms, while the same mechanism can produce different visible outcomes depending on genotype and stage. Mechanistic conclusions are therefore strongest when structural observations are paired with direct physiological measurements, appropriate controls, repeated biological samples, and the environmental variables that determine substrate supply, energy balance, gas exchange, and carbon allocation."
   ],
   "cultivationRelevance": [
     "Do not treat a leaf-level CO2 response as a whole-crop yield prediction. In cannabis, measured leaf gas-exchange response to elevated CO2 varies with genotype and chamber conditions; whole-crop benefit still requires direct testing under the actual light, temperature, water, nutrition, root-zone, and sink context.",
-    "A high intercellular CO2 reading during low assimilation can indicate non-stomatal limitation; a low value can reflect stomatal restriction, but interpretation still requires leaf temperature, VPD, and instrument QA."
+    "A high intercellular CO2 reading during low assimilation can indicate non-stomatal limitation; a low value can reflect stomatal restriction, but interpretation still requires leaf temperature, VPD, and instrument QA.",
+    "For production decisions involving Calvin-cycle carbon fixation and biochemical limitation, define the specific function being evaluated and collect a baseline before changing the environment or treatment. Compare equivalent tissues or canopy positions and keep light, temperature, humidity, CO2, irrigation, root-zone state, and developmental stage in the record. This prevents a change in one physiological indicator from being treated automatically as improved whole-crop performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Curve analysis",
       "requirement": "Protocol, model, corrections, fitted parameters, exclusions, and uncertainty."
+    },
+    {
+      "field": "Integrated physiology protocol",
+      "requirement": "For Calvin-cycle carbon fixation and biochemical limitation, record plant and genotype identity, organ and canopy position, developmental stage, environmental history, the instrument or assay and calibration, measurement units and timing, biological and technical replicate structure, relevant light/temperature/RH/CO2/root-zone conditions, matched control or reference material, raw values, uncertainty, and the crop-level endpoint used to determine whether the physiological response had practical significance."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "CO2 alone sets photosynthesis: Diffusion, light reactions, biochemistry, temperature, water, nutrients, and sinks interact."
   ],
   "evidenceLimits": [
-    "Leaf-chamber results represent a small area over a short interval. Scaling them to daily whole-canopy biomass requires canopy, respiration, time, and allocation information."
+    "Leaf-chamber results represent a small area over a short interval. Scaling them to daily whole-canopy biomass requires canopy, respiration, time, and allocation information.",
+    "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
   ],
   "crossLinks": "THC-ENC-063, THC-ENC-065–072, THC-ENC-098, THC-ENC-109–110, and THC-ENC-121–140.",
   "sourceNotes": [
@@ -78,5 +85,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-001",
+      "title": "Cells, Chloroplasts, Photosynthesis, Carbon Fixation, and Net Carbon Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

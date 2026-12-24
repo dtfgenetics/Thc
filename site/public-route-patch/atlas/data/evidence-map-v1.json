@@ -2,16 +2,522 @@
   "schemaVersion": 1,
   "systems": {
     "genetics-phenotype": {
-      "reviewedScopeTerms": ["genetics", "phenotype", "genotype", "cultivar", "genomics"],
-      "structuredKinds": ["genomics-run", "biosample", "plant-trait"],
+      "reviewedScopeTerms": [
+        "genetics",
+        "phenotype",
+        "genotype",
+        "cultivar",
+        "genomics"
+      ],
+      "structuredKinds": [
+        "genomics-run",
+        "biosample",
+        "plant-trait"
+      ],
       "intro": "Use sequence and phenotype records to study variation and inheritance without treating a public accession as evidence for a DTF cultivar.",
-      "questions": ["Which identifiers tie the observation to a BioProject, BioSample, experiment, or accession?", "Was the reported trait measured, described, or inferred?", "Does the population and environment match the question being asked?"]
+      "questions": [
+        "Which identifiers tie the observation to a BioProject, BioSample, experiment, or accession?",
+        "Was the reported trait measured, described, or inferred?",
+        "Does the population and environment match the question being asked?"
+      ]
     },
     "environmental-physiology": {
-      "reviewedScopeTerms": ["environment", "physiology", "vpd", "temperature", "humidity", "light", "transpiration"],
-      "structuredKinds": ["environment-response", "plant-trait"],
+      "reviewedScopeTerms": [
+        "environment",
+        "physiology",
+        "vpd",
+        "temperature",
+        "humidity",
+        "light",
+        "transpiration"
+      ],
+      "structuredKinds": [
+        "environment-response",
+        "plant-trait"
+      ],
       "intro": "Environmental responses depend on developmental stage, genotype, root-zone conditions, light, temperature, humidity, and measurement method.",
-      "questions": ["What environmental variables were actually measured?", "At what developmental stage and tissue position?", "Which interacting variables limit transfer of the result to another grow?"]
+      "questions": [
+        "What environmental variables were actually measured?",
+        "At what developmental stage and tissue position?",
+        "Which interacting variables limit transfer of the result to another grow?"
+      ]
+    },
+    "seed-germination": {
+      "reviewedScopeTerms": [
+        "seed anatomy",
+        "germination",
+        "radicle",
+        "cotyledon",
+        "seedling",
+        "imbibition"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Seed & Germination must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Was the seed viable before the environmental treatment began?",
+        "Were moisture, oxygen and temperature within a plausible germination range throughout the observation period?",
+        "Is failure occurring before radicle emergence, during emergence, or during seedling establishment?"
+      ]
+    },
+    "root-system": {
+      "reviewedScopeTerms": [
+        "roots",
+        "rhizosphere",
+        "root hairs",
+        "oxygen",
+        "uptake",
+        "dryback"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Root System must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is the symptom localized to roots or reflected throughout the shoot?",
+        "Is water present but uptake impaired by oxygen, salinity, temperature or damage?",
+        "Do root-zone measurements agree with the visible root condition?"
+      ]
+    },
+    "stem-vascular": {
+      "reviewedScopeTerms": [
+        "stem",
+        "xylem",
+        "phloem",
+        "vascular",
+        "internode",
+        "transport"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Stem & Vascular System must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is transport interrupted locally or is the whole plant affected?",
+        "Does the pattern follow a branch, node or vascular pathway?",
+        "Did symptoms begin after mechanical injury, training or environmental stress?"
+      ]
+    },
+    "nodes-branching": {
+      "reviewedScopeTerms": [
+        "nodes",
+        "internodes",
+        "meristem",
+        "branching",
+        "axillary bud",
+        "apical dominance"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Nodes, Meristems & Branching must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is the architecture genetically consistent across comparable plants?",
+        "Are branch differences explained by light distribution or recent manipulation?",
+        "Is apical dominance changing after removal or damage of the shoot apex?"
+      ]
+    },
+    "leaf-module": {
+      "reviewedScopeTerms": [
+        "leaf",
+        "stomata",
+        "chlorosis",
+        "necrosis",
+        "photosynthesis",
+        "transpiration"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Leaf System must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Does the pattern begin on older, newer or all leaves?",
+        "Does discoloration follow veins, margins, tips, spots or whole tissue?",
+        "Can environmental, root-zone or pest evidence explain the pattern before a nutrient label is assigned?"
+      ]
+    },
+    "photosynthesis-carbon": {
+      "reviewedScopeTerms": [
+        "photosynthesis",
+        "carbon",
+        "chlorophyll",
+        "co2",
+        "source sink",
+        "light"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "environment-response"
+      ],
+      "intro": "Research records for Photosynthesis & Carbon must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is light actually limiting, or is another factor constraining carbon gain?",
+        "Are leaf temperature, water status and CO2 context compatible with the observed response?",
+        "Is source-sink demand changing with developmental stage?"
+      ]
+    },
+    "water-relations": {
+      "reviewedScopeTerms": [
+        "water",
+        "transpiration",
+        "turgor",
+        "wilting",
+        "hydraulics",
+        "vpd"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "environment-response"
+      ],
+      "intro": "Research records for Water Relations & Transpiration must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is demand exceeding root supply, or is uptake impaired despite wet media?",
+        "Does the plant recover after irrigation and on what timescale?",
+        "Could salinity, root damage, heat or airflow explain the same wilting pattern?"
+      ]
+    },
+    "mineral-nutrition": {
+      "reviewedScopeTerms": [
+        "nutrition",
+        "nutrients",
+        "nitrogen",
+        "phosphorus",
+        "potassium",
+        "micronutrients",
+        "ph",
+        "ec"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "nutrient"
+      ],
+      "intro": "Research records for Mineral Nutrition & Ion Transport must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is the pattern consistent with element mobility and tissue age?",
+        "Could pH, salinity, root health or water status be limiting uptake rather than supply?",
+        "Does changing nutrition explain the trend better than environmental or pathogen alternatives?"
+      ]
+    },
+    "flower-anatomy": {
+      "reviewedScopeTerms": [
+        "flower",
+        "bract",
+        "stigma",
+        "anther",
+        "inflorescence",
+        "pistillate",
+        "staminate"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Flower & Inflorescence Anatomy must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Which structure is actually being observed: bract, stigma, sugar leaf, anther or other tissue?",
+        "Is the change developmental, pollination-related, environmental or pathological?",
+        "Are dense floral microclimates different from room-average conditions?"
+      ]
+    },
+    "trichomes-resin": {
+      "reviewedScopeTerms": [
+        "trichome",
+        "resin",
+        "gland",
+        "capitate",
+        "microscope",
+        "secretory"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "compound"
+      ],
+      "intro": "Research records for Trichomes & Secretory Biology must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Are the same trichome type and tissue position being compared?",
+        "Could lighting, focus or mechanical damage explain apparent color differences?",
+        "Is the observation being used descriptively rather than as a single-variable harvest rule?"
+      ]
+    },
+    "reproductive-biology": {
+      "reviewedScopeTerms": [
+        "sex",
+        "pollen",
+        "pollination",
+        "fertilization",
+        "seed",
+        "reproduction"
+      ],
+      "structuredKinds": [
+        "plant-trait"
+      ],
+      "intro": "Research records for Sex, Pollen, Fertilization & Seed must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Has the structure been anatomically identified before assigning sex expression?",
+        "Is pollen exposure documented or only suspected?",
+        "Do reproductive changes align with stage, genotype and environmental history?"
+      ]
+    },
+    "hormones-signaling": {
+      "reviewedScopeTerms": [
+        "hormones",
+        "auxin",
+        "cytokinin",
+        "gibberellin",
+        "aba",
+        "ethylene",
+        "jasmonate"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "compound"
+      ],
+      "intro": "Research records for Hormones & Plant Signaling must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Could the observed response arise from multiple interacting signals rather than one hormone?",
+        "Does developmental stage change tissue sensitivity?",
+        "Is the response correlated with environment, injury or reproductive transition?"
+      ]
+    },
+    "stress-defense": {
+      "reviewedScopeTerms": [
+        "stress",
+        "defense",
+        "heat",
+        "cold",
+        "drought",
+        "salinity",
+        "wound",
+        "pathogen"
+      ],
+      "structuredKinds": [
+        "plant-trait",
+        "pathogen",
+        "pest"
+      ],
+      "intro": "Research records for Stress, Defense & Acclimation must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "Is the response reversible acclimation or irreversible damage?",
+        "Are several stresses occurring simultaneously?",
+        "Does symptom timing match the suspected stress event?"
+      ]
+    },
+    "diagnostics": {
+      "reviewedScopeTerms": [
+        "diagnostics",
+        "symptom",
+        "chlorosis",
+        "necrosis",
+        "wilt",
+        "pest",
+        "root",
+        "differential"
+      ],
+      "structuredKinds": [
+        "pathogen",
+        "pest",
+        "plant-trait"
+      ],
+      "intro": "Research records for Observation & Differential Diagnostics must have explicit system attribution. Missing attribution is not evidence of applicability.",
+      "questions": [
+        "What is directly observed versus inferred?",
+        "Which competing explanations fit the location, timing and distribution?",
+        "What measurement or inspection would most efficiently separate the leading explanations?"
+      ]
     }
+  },
+  "attributionPolicy": "explicit-system-id-only",
+  "curatedAttribution": {
+    "status": "atlas-relevance-curation-not-independent-scientific-review",
+    "claimBundleBlob": "c48e3c15fbe431c6a1d1236cc948e59559826afa",
+    "claims": [
+      {
+        "claimHash": "0b9b6039840d28a467f8ad60052c45431dd609f8905e470976926b6bf2ec6fa4",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Cornell eCommons repository abstract",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "Reported marker-assisted selection outcome."
+      },
+      {
+        "claimHash": "86870f0452c332cbba1cf6bac1baf5188d96dd7a692ddc1852147b9250add1fc",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Cornell eCommons repository abstract",
+        "systemIds": [
+          "genetics-phenotype",
+          "reproductive-biology"
+        ],
+        "reason": "Molecular identification of chemotype and sex."
+      },
+      {
+        "claimHash": "adde025553922a56acb3c266c18041fc0257036282cb699f98c7d16cd1e468e6",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Cornell eCommons repository abstract",
+        "systemIds": [
+          "genetics-phenotype",
+          "reproductive-biology"
+        ],
+        "reason": "Reported sex chromosome viability hypothesis."
+      },
+      {
+        "claimHash": "e1020dbe4c047446701992f6ba036bc10f367ba73320129661e44fcbcc2fb9c7",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Cornell eCommons repository abstract",
+        "systemIds": [
+          "genetics-phenotype",
+          "stress-defense"
+        ],
+        "reason": "Study-specific chemotype ratio observations across stress treatments."
+      },
+      {
+        "claimHash": "e1d18e3daac2933279938e11a5ebec98233ef4ec15f5d538b84aa26e402cb231",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Cornell eCommons repository abstract",
+        "systemIds": [
+          "genetics-phenotype",
+          "environmental-physiology",
+          "reproductive-biology"
+        ],
+        "reason": "Reported photoperiod-response variation and possible genetic basis."
+      },
+      {
+        "claimHash": "fc51e1463a817f7845513251a7abe0e459c52c972806e1d2ee189de54df0015d",
+        "sourceId": "cornell_toth_hemp_genetics_2022",
+        "citationLocator": "Abstract (repository record; dissertation p. ii)",
+        "systemIds": [
+          "genetics-phenotype",
+          "reproductive-biology"
+        ],
+        "reason": "Reported flowering-time loci."
+      },
+      {
+        "claimHash": "0296aef6a74a8600442ec84389452d25c34cec6fb2958bec9def1af38ba6d58b",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 3 Architecture",
+        "systemIds": [
+          "nodes-branching",
+          "genetics-phenotype"
+        ],
+        "reason": "Architecture measurement sampling protocol, not an observed phenotype."
+      },
+      {
+        "claimHash": "1fc4e72b5fe26bb456e1a2b6a47961e5c9ea2976e5a47c0f5bb21241cb3a6698",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 8.1 Chemotype",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "Chemotype sampling protocol addressing segregation."
+      },
+      {
+        "claimHash": "260c28f4ba77b5f432e7405c6c9e532f7293ad8bd8664bbbae16c16d57c6cfb7",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 4 Leaf",
+        "systemIds": [
+          "leaf-module",
+          "genetics-phenotype"
+        ],
+        "reason": "Leaf morphology sampling protocol."
+      },
+      {
+        "claimHash": "39b91238271fea948289c92cd9c7f0ec617640e16bb75f28c8c80854894d4370",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 5.3 Phenology",
+        "systemIds": [
+          "reproductive-biology",
+          "genetics-phenotype"
+        ],
+        "reason": "Flowering-time descriptor definition."
+      },
+      {
+        "claimHash": "40a659d2b8adf7fa53fafd3ba3746b0179f3266a321403ec469d3fa2e894c980",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 6.4 Germination & Viability, SPROUT TEST",
+        "systemIds": [
+          "seed-germination"
+        ],
+        "reason": "Seed germination test protocol, not an observed germination percentage."
+      },
+      {
+        "claimHash": "551007784e93f7c8e2252514263ea4f3268af1844eeb4955426f9dd3cd3c7bfc",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 5.4 Inflorescence",
+        "systemIds": [
+          "flower-anatomy",
+          "genetics-phenotype"
+        ],
+        "reason": "Inflorescence length measurement definition."
+      },
+      {
+        "claimHash": "622a0a961c5a228124651327121b7a60aa9b865bc2dc1a717041ee1d04020597",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 8.2 Cannabinoids",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "Analytical sampling and measurement caveat; not a trichome measurement."
+      },
+      {
+        "claimHash": "7b424cbf64cabe37e0543c316729b17a64b4d3226abe21f366c2b868add13657",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 5.3 Phenology",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "Phenology descriptor; preserve source wording and review any sowing/germination distinction separately."
+      },
+      {
+        "claimHash": "bd559693790b5f5023b09d8b82494df0b7be737d610504833c0d10895dbc045a",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 1.2 Objectives",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "Handbook scope and phenotyping objectives."
+      },
+      {
+        "claimHash": "e40ff1ce297ce19e6e2c45de2dcba2bb4901e67fa48c37de7c9659ba2eab531a",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 5.2 Sex ratio",
+        "systemIds": [
+          "reproductive-biology",
+          "genetics-phenotype"
+        ],
+        "reason": "Sex ratio sampling protocol."
+      },
+      {
+        "claimHash": "f12ad5ed0b828e60b9d59b72572989330b94b11ceefac6601418381fa758323d",
+        "sourceId": "usda_hemp_phenotyping_handbook_v4_2025",
+        "citationLocator": "USDA ARS handbook web page, section 6.4 Germination & Viability, VIABILITY TEST summary",
+        "systemIds": [
+          "seed-germination"
+        ],
+        "reason": "Seed viability test interpretation."
+      }
+    ],
+    "records": [
+      {
+        "datasetId": "ncbi-sra-prjna1206134-v1",
+        "recordId": "ncbi-sra:SRR31884228",
+        "sourceId": "ncbi:PRJNA1206134",
+        "kind": "genomics-run",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "NCBI genotype-by-sequencing run metadata; no phenotypic or anatomical values inferred."
+      },
+      {
+        "datasetId": "ncbi-sra-prjna1206134-v1",
+        "recordId": "ncbi-sra:SRR31883762",
+        "sourceId": "ncbi:PRJNA1206134",
+        "kind": "genomics-run",
+        "systemIds": [
+          "genetics-phenotype"
+        ],
+        "reason": "NCBI genotype-by-sequencing run metadata; no phenotypic or anatomical values inferred."
+      }
+    ],
+    "claimBundleSource": "/thc-grow-doc/data/rag_claims_v1.json"
   }
 }

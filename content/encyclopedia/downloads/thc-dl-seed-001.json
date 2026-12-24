@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-SEED-001",
+  "title": "Seed Maturation, Provenance, Viability, Storage, and Dormancy Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide seed-development, lot-identity, viability/vigor, storage, and dormancy records for THC-ENC-021 through THC-ENC-025.",
+  "lessonIds": [
+    "THC-ENC-021",
+    "THC-ENC-022",
+    "THC-ENC-023",
+    "THC-ENC-024",
+    "THC-ENC-025"
+  ],
+  "sections": [
+    {
+      "id": "maturation",
+      "supportsLesson": "THC-ENC-021",
+      "title": "Seed Development and Maturation Record",
+      "fields": [
+        "Seed parent / pollen parent IDs",
+        "Pollination date / branch / pollen lot",
+        "Containment / negative control",
+        "Maternal environment / stress",
+        "Harvest date / position",
+        "Maturity class",
+        "Damage / contamination",
+        "Drying / cleaning / storage entry",
+        "Germination / vigor verification by class"
+      ],
+      "decisionPrompt": "Does the harvested lot contain representative mature seed, and which maternal or positional factors explain within-lot variation?"
+    },
+    {
+      "id": "provenance",
+      "supportsLesson": "THC-ENC-022",
+      "title": "Seed Lot Provenance and Chain-of-Custody Record",
+      "fields": [
+        "Immutable lot ID",
+        "Supplied name / source / generation",
+        "Verified vs supplied vs unknown parentage",
+        "Receipt quantity / package state",
+        "Child-container IDs",
+        "Transfers / aliquots",
+        "Sampling events / selection method",
+        "Evidence links",
+        "Expected vs physical quantity",
+        "Discrepancies / disposition"
+      ],
+      "decisionPrompt": "Can every sample and result be traced back to a specific source lot without overwriting uncertain pedigree claims?"
+    },
+    {
+      "id": "viability",
+      "supportsLesson": "THC-ENC-023",
+      "title": "Seed Viability and Vigor Record",
+      "fields": [
+        "Lot / aliquot",
+        "Sample size / replicates",
+        "Medium / temp / moisture / light",
+        "Germination endpoint",
+        "Time-series counts",
+        "Normal / abnormal / dead / hard / unresolved categories",
+        "Timing / synchrony metric",
+        "Early seedling vigor",
+        "Production emergence / survival",
+        "Uncertainty"
+      ],
+      "decisionPrompt": "Does the lot merely germinate, or does it establish rapidly and uniformly enough for the intended use?"
+    },
+    {
+      "id": "storage",
+      "supportsLesson": "THC-ENC-024",
+      "title": "Seed Storage-Life Record",
+      "fields": [
+        "Lot condition / baseline test",
+        "Conditioning / drying method",
+        "Package / seal / fill date",
+        "Desiccant / indicator",
+        "Storage temp history",
+        "Humidity / excursions",
+        "Access / opening events",
+        "Retest schedule",
+        "Germination / vigor trend",
+        "Regeneration / discard decision"
+      ],
+      "decisionPrompt": "Is storage preserving the measured seed quality, and when should the lot be retested, regenerated, or retired?"
+    },
+    {
+      "id": "dormancy",
+      "supportsLesson": "THC-ENC-025",
+      "title": "Dormancy Differential Record",
+      "fields": [
+        "Baseline germination control",
+        "Prior viability evidence",
+        "Maturity / storage history",
+        "Suspected limitation",
+        "Comparison treatment",
+        "Exact treatment conditions",
+        "Untreated control",
+        "Radicle timing",
+        "Final germination / injuries",
+        "Interpretation confidence"
+      ],
+      "decisionPrompt": "Is non-germination best explained by dormancy, quiescence, poor conditions, physical restriction, deterioration, or unresolved cause?"
+    }
+  ],
+  "qualityRules": [
+    "Keep supplier claims separate from verified identity.",
+    "Treat viability and vigor as different endpoints.",
+    "Use unbiased samples and report n.",
+    "Cold storage does not repair immature seed.",
+    "Diagnose dormancy only after viability and environmental limitations are considered."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

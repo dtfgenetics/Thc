@@ -8,6 +8,10 @@ import {
   createWheel,
   spinWheel
 } from './engine.mjs';
+import { createMission } from '/games/shared-platform/mission.mjs';
+
+const mission = createMission("spin-the-strain", "Reveal all 18 prompts on one wheel.", "wheel", "spins");
+mission(null, false);
 
 const ui = {
   load: document.querySelector('#load-status'),
@@ -175,6 +179,7 @@ function renderHistory() {
 }
 
 function renderResult() {
+  mission(state.mode === 'strain-picker' ? state.code : null, !spinning && state.spinCount >= 18, state.spinCount);
   ui.count.textContent = String(state.spinCount);
   if (spinning) {
     ui.result.classList.remove('revealed');

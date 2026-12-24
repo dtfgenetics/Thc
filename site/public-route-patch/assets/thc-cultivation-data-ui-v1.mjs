@@ -1,4 +1,4 @@
-import {collectCultivationRecord,loadCultivationData} from './thc-cultivation-data-store-v1.mjs';
+import {collectCultivationRecord,CultivationStorageError,loadCultivationData} from './thc-cultivation-data-store-v1.mjs';
 import {
   manualMeasurementToCultivationRecord,
   telemetryPacketToCultivationRecord,
@@ -25,6 +25,32 @@ function valuesWithContext(values,context){
   };
 }
 
+// Some tools have their own independently saved journal. A shared-history
+// failure must not interrupt the remainder of their save/render handler or
+// imply the shared record was saved. Keep the warning separate from route
+// status messages that may be updated after this call.
+function collectForTool(record,options){
+  try{
+    const records=collectCultivationRecord(record,options);
+    return {record,count:records.length,saved:true};
+  }catch(error){
+    if(!(error instanceof CultivationStorageError))throw error;
+    const doc=options.document??globalThis.document;
+    const parent=doc?.querySelector?.('main')??doc?.body;
+    if(!parent)throw error;
+    let warning=doc.getElementById('thc-cultivation-history-warning');
+    if(!warning){
+      warning=doc.createElement('p');
+      warning.id='thc-cultivation-history-warning';
+      warning.setAttribute('role','alert');
+      warning.className='panel';
+      parent.prepend(warning);
+    }
+    warning.textContent='Shared history was not saved. '+error.message+' Do not clear browser storage. Export any available tool records before attempting recovery.';
+    return {record,count:null,saved:false,error};
+  }
+}
+
 export function collectManualCultivationMeasurement(input={},options={}){
   const context=resolvedContext(options.thc);
   const record=manualMeasurementToCultivationRecord({
@@ -36,8 +62,7 @@ export function collectManualCultivationMeasurement(input={},options={}){
     stage:input.stage??context.stage,
     values:valuesWithContext(input.values,context)
   });
-  const records=collectCultivationRecord(record,options);
-  return {record,count:records.length};
+  return collectForTool(record,options);
 }
 
 export function collectCultivationToolResult(input={},options={}){
@@ -51,8 +76,7 @@ export function collectCultivationToolResult(input={},options={}){
     stage:input.stage??context.stage,
     values:valuesWithContext(input.values,context)
   });
-  const records=collectCultivationRecord(record,options);
-  return {record,count:records.length};
+  return collectForTool(record,options);
 }
 
 export function collectTelemetryCultivationPacket(packet,contextInput={},options={}){
@@ -66,8 +90,7 @@ export function collectTelemetryCultivationPacket(packet,contextInput={},options
     stage:contextInput.stage??context.stage,
     values:valuesWithContext(contextInput.values,context)
   });
-  const records=collectCultivationRecord(record,options);
-  return {record,count:records.length};
+  return collectForTool(record,options);
 }
 
 export function cultivationDataCount(options={}){

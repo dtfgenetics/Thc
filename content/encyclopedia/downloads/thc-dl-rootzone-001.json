@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-ROOT-001",
+  "title": "Root Development, Water/Ion Uptake, Exudates, and Rhizosphere Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide root-development, hydraulic, nutrient-transport, exudate, and microbial-evidence records for THC-ENC-041 through THC-ENC-045.",
+  "lessonIds": [
+    "THC-ENC-041",
+    "THC-ENC-042",
+    "THC-ENC-043",
+    "THC-ENC-044",
+    "THC-ENC-045"
+  ],
+  "sections": [
+    {
+      "id": "root-tip",
+      "supportsLesson": "THC-ENC-041",
+      "title": "Root Tip and Meristem Record",
+      "fields": [
+        "Plant / genotype / age",
+        "Propagation method",
+        "Root color / tip density / lesions",
+        "Branching / media adherence",
+        "Transplant / handling event",
+        "Root exposure duration",
+        "Root-zone temp / moisture / EC",
+        "Wilt duration / new growth / survival"
+      ],
+      "decisionPrompt": "Are young root tissues developing normally, or has handling/environment caused measurable loss followed by compensatory branching?"
+    },
+    {
+      "id": "root-architecture",
+      "supportsLesson": "THC-ENC-042",
+      "title": "Lateral Root / Root Hair / Surface-Area Record",
+      "fields": [
+        "Root depth / spread",
+        "Total root length if measured",
+        "Diameter classes / specific root length",
+        "Container geometry",
+        "Root-bound status",
+        "Wet/dry sectors",
+        "Emitter position",
+        "Colonization by sector",
+        "Shoot leaf area / biomass",
+        "Root:shoot ratio if sampled"
+      ],
+      "decisionPrompt": "Does visible architecture correspond to functional surface and favorable contact with water, oxygen, and substrate?"
+    },
+    {
+      "id": "respiration",
+      "supportsLesson": "THC-ENC-043",
+      "title": "Root Respiration and Oxygen-Demand Record",
+      "fields": [
+        "Irrigation volume / interval",
+        "Drainage / saturation duration",
+        "Root-zone temp / moisture",
+        "Dissolved oxygen if measured",
+        "Media porosity / compaction",
+        "Root load / biofilm context",
+        "Wilt / growth / root odor / color",
+        "Pump / aeration / alarm events",
+        "Recovery after correction"
+      ],
+      "decisionPrompt": "Is root oxygen supply adequate relative to temperature, saturation duration, and biological demand?"
+    },
+    {
+      "id": "water-uptake",
+      "supportsLesson": "THC-ENC-044",
+      "title": "Root Water-Uptake Diagnostic Record",
+      "fields": [
+        "Water source / temp / EC / pH",
+        "Irrigation volume / emitter uniformity",
+        "Substrate mass / water content by position",
+        "Runoff / dry pockets",
+        "Stage / canopy / PPFD / VPD",
+        "Leaf posture / wilt / recovery",
+        "Root condition",
+        "Sensor calibration / sample positions"
+      ],
+      "decisionPrompt": "Is hydraulic limitation due to insufficient water, poor distribution, salinity, hypoxia, cold, or root conductance?"
+    },
+    {
+      "id": "ion-uptake",
+      "supportsLesson": "THC-ENC-045",
+      "title": "Ion Uptake and Membrane-Transport Record",
+      "fields": [
+        "Fertilizer formula / lot / mixing order",
+        "Input pH / EC / temperature",
+        "Root-zone pH / EC / moisture",
+        "Water alkalinity / hardness / Na / Cl",
+        "Symptom tissue age / distribution",
+        "Tissue / media analysis",
+        "Root oxygen / temperature",
+        "Corrective action / follow-up"
+      ],
+      "decisionPrompt": "Does solution chemistry translate into plant uptake, or are root-zone, transport, and demand factors limiting the response?"
+    }
+  ],
+  "qualityRules": [
+    "Protect young roots during inspection.",
+    "Separate visible root abundance from uptake function.",
+    "Treat dissolved-oxygen readings as local measurements.",
+    "Map root-zone water spatially.",
+    "Do not equate EC with a specific nutrient profile."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
