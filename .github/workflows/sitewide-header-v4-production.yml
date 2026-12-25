@@ -183,8 +183,9 @@ jobs:
                 --header 'Cache-Control: no-cache, no-store, max-age=0' \
                 --header 'Pragma: no-cache' \
                 "${WP_SITE_URL}${route}?dtf_header_v6=${GITHUB_RUN_ID}-${attempt}-$(date +%s%N)" --output "$out"
-              if node - "$out" "$route" <<'NODE'
-          const fs=require('fs');
+              if node --input-type=module - "$out" "$route" <<'NODE'
+          import fs from 'node:fs';
+          import {assertPublicHeaderNavigation} from './scripts/lib/wordpress-shared-shell-reconcile.mjs';
           const [file,route]=process.argv.slice(2);
           const html=fs.readFileSync(file,'utf8');
           const visibleHtml=html
@@ -194,13 +195,8 @@ jobs:
           const visibleLower=visibleHtml.toLowerCase();
           const header=html.match(/<header\b[^>]*data-dtf-shell=["']header-v6["'][^>]*>[\s\S]*?<\/header>/i)?.[0]||'';
           if(!header) throw new Error(`V6 header fragment missing on ${route}`);
-          const nav=header.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1]||'';
-          const labels=[...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>m[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim());
-          const expected=['Home','Seeds','Learn','Courses','Tools','Games','Community'];
-          if(JSON.stringify(labels)!==JSON.stringify(expected)) throw new Error(`Unexpected V6 navigation on ${route}: ${JSON.stringify(labels)}`);
-          // The sales hold forbids Shop/Cart links even on otherwise valid V6 headers.
-          if(/<a\b[^>]*href\s*=\s*["']\/(?:shop|cart)\/["']/i.test(header)) throw new Error('Commerce navigation in V6 header on '+route);
-          if(/aria-label\s*=\s*["']Cart["']/i.test(header)) throw new Error('Cart utility in V6 header on '+route);
+          try { assertPublicHeaderNavigation(header,{siteUrl:process.env.WP_SITE_URL}); }
+          catch(error){ throw new Error(route+': '+error.message); }
           if(!/canonical-five-v1/.test(header)) throw new Error(`canonical-five-v1 marker missing on ${route}`);
           if(!/dtf-sitewide-header-v6-script/.test(html)) throw new Error(`V6 script missing on ${route}`);
           if(!/dtf-sitewide-mobile-polish-v1-style/.test(html)) throw new Error(`Mobile polish V1 style missing on ${route}`);

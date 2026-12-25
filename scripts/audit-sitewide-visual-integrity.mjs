@@ -1,6 +1,7 @@
 import { setDefaultResultOrder } from 'node:dns';
 import { readFile, writeFile } from 'node:fs/promises';
 import { stripNonRenderedMarkup, duplicateHtmlIds, getHtmlAttribute } from './lib/html-audit-markup.mjs';
+import { assertPublicHeaderNavigation, PUBLIC_HEADER_NAV } from './lib/wordpress-shared-shell-reconcile.mjs';
 
 setDefaultResultOrder('ipv4first');
 
@@ -15,7 +16,8 @@ const MARKDOWN_REPORT=process.env.DTF_VISUAL_AUDIT_MD||'sitewide-visual-integrit
 const navigationRegistry=JSON.parse(await readFile(new URL('../data/public-navigation.json',import.meta.url),'utf8'));
 const expectedNav=(navigationRegistry.primaryNavigation||[]).map(item=>[String(item.label||''),String(item.route||'')]);
 if(!expectedNav.length) throw new Error('Canonical primary navigation registry is empty');
-const obsoletePrimaryLabels=['Genetics','Diagnostic'];
+const publicExpectedNav=expectedNav.filter(([,route])=>route!=='/shop/').map(([label,route])=>[route,label]);
+if(JSON.stringify(publicExpectedNav)!==JSON.stringify(PUBLIC_HEADER_NAV)) throw new Error('Canonical public primary navigation does not match registry during sales hold');
 const seedRoutes=['/','/seeds/','/learn/','/courses/','/tools/','/games/','/projects/','/community/','/shop/'];
 const densityRoutes=new Set(['/learn/','/tools/','/games/','/projects/']);
 const ignoredPrefixes=['/wp-admin/','/wp-json/','/wp-login.php','/feed/','/comments/feed/','/xmlrpc.php'];
@@ -52,10 +54,6 @@ function stripTags(value=''){
 function extractHeader(html){
   const matches=[...html.matchAll(/<header\b[^>]*data-dtf-shell=["']header-v6["'][^>]*>[\s\S]*?<\/header>/gi)];
   return {count:matches.length,html:matches[0]?.[0]||''};
-}
-
-function extractPrimaryNav(headerHtml){
-  return headerHtml.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>[\s\S]*?<\/nav>/i)?.[0]||'';
 }
 
 function extractLinks(html,base){
@@ -144,14 +142,8 @@ function inspectPage(fetched,depth){
   if(!hasViewport(html)) issues.push('Missing width=device-width viewport meta');
 
   if(shell.html){
-    const primary=extractPrimaryNav(shell.html);
-    if(!primary) issues.push('Canonical V6 primary navigation fragment missing');
-    const headerLinks=extractLinks(primary,base);
-    const observed=headerLinks.map(link=>[link.label,link.internal]);
-    if(JSON.stringify(observed)!==JSON.stringify(expectedNav)) issues.push(`Unexpected V6 primary navigation: ${JSON.stringify(observed)}`);
-    for(const stale of obsoletePrimaryLabels){
-      if(headerLinks.some(link=>link.label===stale)) issues.push(`Obsolete primary navigation label remains: ${stale}`);
-    }
+    try{assertPublicHeaderNavigation(shell.html,{siteUrl:BASE_URL});}
+    catch(error){issues.push(error.message);}
   }
 
   const h1=count(rendered,/<h1\b/gi);
