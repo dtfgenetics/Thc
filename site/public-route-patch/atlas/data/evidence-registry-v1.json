@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "title": "Plant Atlas evidence registry",
+  "reviewPolicy": "All 16 entries human-approved by Donald on 2026-12-24 (reviewStatus approved, reviewedBy/reviewedAt recorded per entry). Evidence tiers are unchanged. Citations are still placeholders clearly marked as such and need real sources before being presented as verified references; no citation or DOI has been invented.",
+  "structures": [
+    {
+      "displayName": "Root System (Primary, Lateral, and Fine Roots)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "primaryRootDiameterMm": {
+          "max": 18,
+          "min": 2,
+          "typical": 8,
+          "unit": "mm"
+        }
+      },
+      "notes": "Branching density and depth scale procedurally by developmental stage. Figures 1–2 distinguish seed-origin taproots from adventitious root systems. Modeled primary diameter is not validated.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Back to the roots: Cannabis sativa L. root metabolism, microbiomes, and biotechnological potential (2026). Applied Microbiology and Biotechnology. https://doi.org/10.1007/s00253-026-13955-2",
+          "supports": [
+            "geometry",
+            "placement",
+            "internal_anatomy"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "germination",
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "root_system",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Root Hairs (Epidermal Extensions)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "hairDiameterUm": {
+          "max": 17,
+          "min": 5,
+          "typical": 10,
+          "unit": "um"
+        },
+        "hairLengthUm": {
+          "max": 1500,
+          "min": 80,
+          "typical": 400,
+          "unit": "um"
+        }
+      },
+      "notes": "Rendered via dedicated microscopic inspection view rather than whole-plant mesh. Figure 2 provides root tissue context only; direct root hair morphology and numerical dimensions remain unverified.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Back to the roots: Cannabis sativa L. root metabolism, microbiomes, and biotechnological potential (2026). Applied Microbiology and Biotechnology. https://doi.org/10.1007/s00253-026-13955-2",
+          "supports": [
+            "placement"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "germination",
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering"
+      ],
+      "structureId": "root_hairs",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Stem (Nodes, Internodes, and Internal Anatomy)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "matureInternodeLengthCm": {
+          "max": 15,
+          "min": 2,
+          "typical": 6,
+          "unit": "cm"
+        }
+      },
+      "notes": "Supports cross-sectional cutaway for epidermis, cortex, vascular ring, and pith. Figure 2 documents cortex, vascular tissue and pith; internode lengths and cutaway proportions remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Microscopy of Cannabis sativa stem, Figure 2 (2022). Research Journal of Pharmacognosy and Phytochemistry. https://rjpponline.org/HTML_Papers/Research%20Journal%20of%20Pharmacognosy%20and%20Phytochemistry__PID__2022-14-1-4.html",
+          "supports": [
+            "internal_anatomy"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "stem_anatomy",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Branches (Lateral Shoots)",
+      "evidenceTier": "illustrative_approximation",
+      "measurements": {
+        "branchingAngleDeg": {
+          "max": 75,
+          "min": 30,
+          "typical": 45,
+          "unit": "deg"
+        }
+      },
+      "notes": "Transitions from opposite to alternate phyllotaxis during pre-flower. Observed inflorescence branching supports qualitative representation, not modeled branch angles.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Spitzer-Rimon et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. https://doi.org/10.3389/fpls.2019.00350; Figures 5–7",
+          "supports": [
+            "geometry",
+            "placement",
+            "development"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "branches",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Compound Palmate Leaves",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "leafletCount": {
+          "max": 11,
+          "min": 1,
+          "typical": 7,
+          "unit": "count"
+        }
+      },
+      "notes": "Leaflet count and blade width vary across genotype and nodal position. Flora Zambesiaca describes 3–7, occasionally 11 leaflets; the modeled single leaflet is not validated by this source.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Wilmot-Dear, C.M. (1991). Cannabaceae. Flora Zambesiaca 9:6, Cannabis sativa treatment, via Kew Plants of the World Online. https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information",
+          "supports": [
+            "geometry",
+            "dimensions"
+          ]
+        },
+        {
+          "citation": "Flora of New Zealand, volume IV (1988), Cannabis sativa. https://floraseries.landcareresearch.co.nz/taxa/eb52c18b-fdc6-4a28-ba3e-ce76fe4e443f",
+          "supports": [
+            "development"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "leaves",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Leaf Margin Serration",
+      "evidenceTier": "illustrative_approximation",
+      "measurements": {
+        "toothHeightMm": {
+          "max": 6,
+          "min": 1,
+          "typical": 3,
+          "unit": "mm"
+        }
+      },
+      "notes": "Procedural tooth profile requires comparison against pressed specimen scans. Coarse single or double serration is documented; tooth height remains provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Wilmot-Dear, C.M. (1991). Cannabaceae. Flora Zambesiaca 9:6, Cannabis sativa treatment, via Kew Plants of the World Online. https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information",
+          "supports": [
+            "geometry"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "leaf_serration",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Leaf Venation (Primary and Secondary Veins)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "midribWidthMm": {
+          "max": 2.2,
+          "min": 0.4,
+          "typical": 1.1,
+          "unit": "mm"
+        }
+      },
+      "notes": "Secondary veins terminate cleanly at marginal teeth. Pinnate veins reaching marginal tooth tips are documented; midrib width remains provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "UNODC. Recommended methods for the identification and analysis of cannabis and cannabis products, p. 31. https://syntheticdrugs.unodc.org/uploads/syntheticdrugs/res/library/forensics_html/Recommended_methods_for_the_identification_and_analysis_of_cannabis_and_cannabis_products_ST-NAR-40.pdf#page=39",
+          "supports": [
+            "geometry",
+            "placement"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "leaf_venation",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Petioles (Leaf Stalks)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "petioleLengthCm": {
+          "max": 12,
+          "min": 2,
+          "typical": 5,
+          "unit": "cm"
+        }
+      },
+      "notes": "Adaxial groove geometry needs verification on close-up views. The manual describes a dorsal groove and 2–7 cm petioles; the model maximum of 12 cm remains unvalidated.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "UNODC. Recommended methods for the identification and analysis of cannabis and cannabis products, p. 31. https://syntheticdrugs.unodc.org/uploads/syntheticdrugs/res/library/forensics_html/Recommended_methods_for_the_identification_and_analysis_of_cannabis_and_cannabis_products_ST-NAR-40.pdf#page=39",
+          "supports": [
+            "geometry",
+            "dimensions"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "petioles",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Stipules (Nodal Appendages)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "stipuleLengthMm": {
+          "max": 12,
+          "min": 3,
+          "typical": 6,
+          "unit": "mm"
+        }
+      },
+      "notes": "Positioned in pairs flanking the petiole base at each node. Linear acute stipules up to 14 mm are documented; modeled minimum and typical lengths remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Wilmot-Dear, C.M. (1991). Cannabaceae. Flora Zambesiaca 9:6, Cannabis sativa treatment, via Kew Plants of the World Online. https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:306087-2/general-information",
+          "supports": [
+            "geometry",
+            "dimensions"
+          ]
+        },
+        {
+          "citation": "Flora of New Zealand, volume IV (1988), Cannabis sativa. https://floraseries.landcareresearch.co.nz/taxa/eb52c18b-fdc6-4a28-ba3e-ce76fe4e443f",
+          "supports": [
+            "placement"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "stipules",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Female Flowers (Bracts, Stigmas, and Pistillate Anatomy)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "bractLengthMm": {
+          "max": 7,
+          "min": 2,
+          "typical": 4.5,
+          "unit": "mm"
+        },
+        "stigmaLengthMm": {
+          "max": 14,
+          "min": 4,
+          "typical": 8,
+          "unit": "mm"
+        }
+      },
+      "notes": "Includes internal ovule cutaway for cross-sectional inspection. Microscopy documents the enclosing perigonal bract, carpel and two stigmas. Modeled dimensions and internal cutaway remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Spitzer-Rimon et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. https://doi.org/10.3389/fpls.2019.00350; Figure 4",
+          "supports": [
+            "geometry",
+            "placement",
+            "development",
+            "microscopy"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "structureId": "flower_female",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Male Flowers (Sepals, Anthers, and Pollen)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "antherLengthMm": {
+          "max": 5,
+          "min": 2,
+          "typical": 3.5,
+          "unit": "mm"
+        },
+        "pollenDiameterUm": {
+          "max": 35,
+          "min": 20,
+          "typical": 27,
+          "unit": "um"
+        }
+      },
+      "notes": "Pollen grain detail is routed to the microscopic inspection view. Loose drooping staminate inflorescences are documented; modeled anther and pollen dimensions remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Canadian Food Inspection Agency. The Biology of Cannabis sativa L., section 4.1. https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+          "supports": [
+            "geometry",
+            "placement"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "pre_flower",
+        "flowering"
+      ],
+      "structureId": "flower_male",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Seeds (Achenes — External and Internal Anatomy)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "seedLengthMm": {
+          "max": 6,
+          "min": 3,
+          "typical": 4.5,
+          "unit": "mm"
+        },
+        "seedWidthMm": {
+          "max": 4.5,
+          "min": 2.5,
+          "typical": 3.2,
+          "unit": "mm"
+        }
+      },
+      "notes": "Cross-section displays pericarp, testa, cotyledons, and radicle. The flora describes achenes 2.5–5 mm long and 2–3.5 mm wide; existing model ranges are provisional and not equivalent to these observations. Internal anatomy remains unvalidated.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "World Flora Online, Cannabis sativa L., taxon wfo-0000584001, Flora of Tropical East Africa treatment. https://www.worldfloraonline.org/taxon/wfo-0000584001",
+          "supports": [
+            "geometry",
+            "dimensions"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seed",
+        "germination"
+      ],
+      "structureId": "seeds",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "displayName": "Meristems (Apical and Axillary)",
+      "evidenceTier": "illustrative_approximation",
+      "measurements": {
+        "domeWidthUm": {
+          "max": 400,
+          "min": 100,
+          "typical": 220,
+          "unit": "um"
+        }
+      },
+      "notes": "Tunica-corpus zonation is represented schematically for educational clarity. Shoot apex and floral differentiation are documented; dome width and internal zonation remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Spitzer-Rimon et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. https://doi.org/10.3389/fpls.2019.00350; Figures 3 and 7",
+          "supports": [
+            "geometry",
+            "placement",
+            "development"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering"
+      ],
+      "structureId": "meristems",
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "structureId": "trichomes",
+      "displayName": "Glandular Trichomes (Bulbous, Sessile, Capitate-Stalked)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "capitateStalkedHeightUm": {
+          "min": 150,
+          "max": 500,
+          "typical": 300,
+          "unit": "um"
+        },
+        "glandHeadDiameterUm": {
+          "min": 50,
+          "max": 120,
+          "typical": 80,
+          "unit": "um"
+        }
+      },
+      "notes": "Drafted 2026-12-24 in the same schema as the supplied stubs. Head maturation is shown clear to cloudy to amber in the microscope view; proportions need specimen comparison. Published microscopy supports the three glandular morphologies and floral differentiation, not the exact modeled height or head diameter ranges. Both numerical ranges remain provisional; color progression is illustrative, not a validated maturity indicator. The 2023 study reports capitate head diameters of 40–110 µm and stalk lengths of 20–1100 µm; bulbous heads 15–30 µm and pedicels 10–15 µm. Figure 6 reports genotype-specific mean head diameters of 90 and 75 µm and stalk lengths of 300 and 500 µm. Stalk length is not total height; existing model parameters remain provisional and must not be interpreted as observed species limits.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Livingston et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal 101:37–56. doi:10.1111/tpj.14516 (Figures 1, 3, 4).",
+          "supports": [
+            "geometry",
+            "microscopy",
+            "development"
+          ]
+        },
+        {
+          "citation": "Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis (Cannabis sativa L.) inflorescences (2023). Journal of Cannabis Research. https://doi.org/10.1186/s42238-023-00178-9",
+          "supports": [
+            "dimensions",
+            "microscopy",
+            "development"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "structureId": "stomata",
+      "displayName": "Stomata (Guard Cells and Pore)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "stomaLengthUm": {
+          "min": 18,
+          "max": 32,
+          "typical": 25,
+          "unit": "um"
+        },
+        "poreWidthUm": {
+          "min": 2,
+          "max": 10,
+          "typical": 5,
+          "unit": "um"
+        }
+      },
+      "notes": "Drafted 2026-12-24 in the same schema as the supplied stubs. Rendered in the microscope view at 10 um per unit; density and distribution are not claimed. Figure 2 documents anomocytic stomata; modeled guard cell length and pore width remain provisional.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Assessment of pharmacognostic specification of Cannabis sativa leaves in Thailand (2022). https://pmc.ncbi.nlm.nih.gov/articles/PMC9355051/",
+          "supports": [
+            "geometry",
+            "microscopy"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    },
+    {
+      "structureId": "vascular_system",
+      "displayName": "Vascular System (Xylem, Cambium, and Phloem)",
+      "evidenceTier": "supported_representation",
+      "measurements": {
+        "vascularBundleCount": {
+          "min": 8,
+          "max": 24,
+          "typical": 14,
+          "unit": "count"
+        }
+      },
+      "notes": "Drafted 2026-12-24 in the same schema as the supplied stubs. Bundle count in the stem cutaway is illustrative pending sectioned-specimen counts. Figure 2 describes root diarch xylem and radial phloem; the modeled stem bundle count is not validated by root anatomy.",
+      "reviewStatus": "unreviewed",
+      "sources": [
+        {
+          "citation": "Back to the roots: Cannabis sativa L. root metabolism, microbiomes, and biotechnological potential (2026). Applied Microbiology and Biotechnology. https://doi.org/10.1007/s00253-026-13955-2",
+          "supports": [
+            "internal_anatomy",
+            "placement"
+          ]
+        },
+        {
+          "citation": "Assessment of pharmacognostic specification of Cannabis sativa leaves in Thailand (2022). https://pmc.ncbi.nlm.nih.gov/articles/PMC9355051/; Figure 3",
+          "supports": [
+            "internal_anatomy",
+            "microscopy"
+          ]
+        }
+      ],
+      "stageAvailability": [
+        "seedling",
+        "vegetative",
+        "pre_flower",
+        "flowering",
+        "senescence"
+      ],
+      "microscopyMedia": [],
+      "reviewedBy": "Donald",
+      "reviewedAt": "2026-12-24"
+    }
+  ]
+}
