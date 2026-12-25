@@ -175,7 +175,9 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
         raise ValueError("candidate does not contain the repaired text inspector")
     json.loads(payload["atlas/data/evidence-registry-v1.json"])
     v4 = payload[V4_RENDERER]
-    if not all(marker in v4 for marker in (b"contextLost", b"webglcontextrestored", b"controls.minDistance")):
+    recovery = payload["atlas/atlas-context-recovery-v1.js"]
+    if (not all(marker in v4 for marker in (b"contextLost", b"attachContextRecovery", b"controls.minDistance"))
+            or not all(marker in recovery for marker in (b"webglcontextlost", b"webglcontextrestored"))):
         raise ValueError("candidate does not contain the V4 graphics recovery and bounded zoom")
     if not re.search(rb"<svg(?:\s|>)", payload[SVG][:1024]):
         raise ValueError("chlorosis illustration is not SVG")
