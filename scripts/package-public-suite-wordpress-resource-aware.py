@@ -30,7 +30,6 @@ subprocess.run(
 # drifts away from the seven-link sales-hold shell or the shared progressive-
 # disclosure layer. This keeps production from publishing a mixed shell or a
 # long hub page without the content-density behavior validated by V6.
-expected_labels = ['Home', 'Seeds', 'Learn', 'Courses', 'Tools', 'Games', 'Community']
 for relative in ('tools/index.html', 'games/index.html', 'projects/index.html'):
     candidate = release_dir / relative
     if not candidate.is_file() or candidate.stat().st_size < 1:
@@ -64,28 +63,17 @@ for relative in ('tools/index.html', 'games/index.html', 'projects/index.html'):
                 f'{marker}; found {count}'
             )
 
-    nav_match = re.search(
-        r'<nav\b[^>]*id=["\']dtf-global-primary-nav["\'][^>]*>([\s\S]*?)</nav>',
-        html,
-        re.IGNORECASE,
+    # Revalidate the final file through the canonical seven-parent / dropdown
+    # contract, including the sales hold. The normalizer is not the only gate.
+    subprocess.run(
+        ['node', '--input-type=module', '-e',
+         "import {readFileSync} from 'node:fs'; "
+         "import {assertPublicHeaderNavigation} from './scripts/lib/wordpress-shared-shell-reconcile.mjs'; "
+         "assertPublicHeaderNavigation(readFileSync(process.argv[1], 'utf8'));",
+         str(candidate)],
+        cwd=repo,
+        check=True,
     )
-    if not nav_match:
-        raise SystemExit(f'{relative} is missing canonical primary navigation')
-    labels = [
-        re.sub(r'<[^>]+>', '', match).strip()
-        for match in re.findall(r'<a\b[^>]*>([\s\S]*?)</a>', nav_match.group(1), re.IGNORECASE)
-    ]
-    if labels != expected_labels:
-        raise SystemExit(f'{relative} has unexpected primary navigation: {labels!r}')
-    # Fail closed if a stale commerce link survives template normalization.
-    header = re.search(
-        r'<header\b[^>]*data-dtf-shell=["\']header-v6["\'][^>]*>[\s\S]*?</header>',
-        html, re.IGNORECASE,
-    )
-    if not header or re.search(r'<a\b[^>]*href\s*=\s*["\']/(?:shop|cart)/["\']', header.group(), re.IGNORECASE):
-        raise SystemExit(f'{relative} exposes forbidden sales-hold Shop/Cart header links')
-    if re.search(r'aria-label\s*=\s*["\']Cart["\']', header.group(), re.IGNORECASE):
-        raise SystemExit(f'{relative} exposes forbidden Cart utility during sales hold')
 
 with tempfile.TemporaryDirectory(prefix='dtf-suite-package-resource-aware-') as temp:
     base = Path(temp) / 'suite-base.zip'

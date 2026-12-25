@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { getWordPressSitewideHeaderBlock } from '../lib/sitewide-header-template-v6.mjs';
+
+// A generated, exact-checkout fixture. No live-site writes or external requests.
+const extraStyles = ['responsive-layout-v1', 'sitewide-ux-polish-v1']
+  .map(id=>`<style id="dtf-${id}">${readFileSync(new URL('../../site/wordpress/assets/'+id+'.css', import.meta.url), 'utf8')}</style>`).join('');
+const fixture = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared header test</title></head><body>${getWordPressSitewideHeaderBlock(extraStyles)}<main id="main"><h1>Local navigation fixture</h1><button id="outside">Outside navigation</button></main></body></html>`;
+const server = http.createServer((_req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fixture);});
+await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+const origin = `http://127.0.0.1:${server.address().port}`;
+let browser;
+const groups = ['Learn','Courses','Tools','Community'];
+const widths = [320,390,768,1120,1121,1280];
+const bounds = async (locator, width, label) => {
+  const box=await locator.boundingBox();
+  assert.ok(box && box.width>0 && box.height>0,`${label} not visible at ${width}px`);
+  assert.ok(box.x>=-1 && box.x+box.width<=width+1,`${label} exceeds viewport at ${width}px: ${JSON.stringify(box)}`);
+  return box;
+};
+const checkOverflow=async(page,width)=>{
+  const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+  assert.ok(size.scroll<=size.client+2,`Horizontal overflow at ${width}px: ${JSON.stringify(size)}`);
+};
+try {
+  browser=await chromium.launch({headless:true});
+  for(const width of widths){
+    console.log('Testing shared header at '+width+' CSS px');
+    const page=await browser.newPage({viewport:{width,height:844},hasTouch:width===390});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+    await page.goto(origin+'/learn/',{waitUntil:'load'});
+    const nav=page.locator('#dtf-global-primary-nav');
+    const menu=page.locator('.dtf-global-menu');
+    const search=page.locator('.dtf-global-search>summary');
+    await page.locator('[data-dtf-menu-ready="true"]').waitFor();
+    if(width<=1120){
+      assert.equal(await nav.isVisible(),false,'Mobile navigation must start closed');
+      await menu.click();
+      assert.equal(await menu.getAttribute('aria-expanded'),'true');
+    }
+    const top=nav.locator('a:not([data-dtf-nav-secondary])');
+    assert.equal(await top.count(),7);
+    for(const link of await top.all()) await bounds(link,width,'Primary link');
+    await checkOverflow(page,width);
+    for(const group of groups){
+      const summary=nav.locator(`summary[aria-label="More ${group} destinations"]`);
+      const size=await bounds(summary,width,group+' disclosure');
+      assert.ok(size.width>=43.5 && size.height>=43.5,group+' touch target must be 44px');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      const panel=summary.locator('..').locator('.dtf-global-nav-panel');
+      await panel.waitFor({state:'visible'});
+      await bounds(panel,width,group+' panel');
+      assert.equal(await nav.locator('.dtf-global-nav-disclosure[open]').count(),1);
+      const links=panel.locator('a');
+      assert.ok(await links.count()>0);
+      await page.keyboard.press('Tab');
+      assert.ok(await links.first().evaluate(el=>document.activeElement===el),'Tab must reach first submenu destination');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({state:'hidden'});
+      assert.ok(await summary.evaluate(el=>document.activeElement===el),'Escape must restore disclosure focus');
+      await checkOverflow(page,width);
+    }
+    const learn=nav.locator('summary[aria-label="More Learn destinations"]');
+    const courses=nav.locator('summary[aria-label="More Courses destinations"]');
+    if(width===390){await learn.tap();await courses.tap();}
+    else{await learn.click();await courses.click();}
+    await courses.locator('..').locator('.dtf-global-nav-panel').waitFor({state:'visible',timeout:5000});
+    assert.equal(await learn.locator('..').getAttribute('open'),null,'Only one category should be open');
+    await search.click();
+    await page.locator('.dtf-global-search__panel').waitFor({state:'visible'});
+    assert.equal(await courses.locator('..').getAttribute('open'),null,'Search must dismiss navigation dropdown');
+    if(width<=1120){
+      await page.waitForFunction(()=>document.querySelector('.dtf-global-menu').getAttribute('aria-expanded')==='false',{},{timeout:1500});
+      assert.equal(await menu.getAttribute('aria-expanded'),'false','Search must close mobile navigation');
+    }
+    await bounds(page.locator('.dtf-global-search__panel'),width,'Search panel');
+    await page.keyboard.press('Escape');
+    assert.ok(await search.evaluate(el=>document.activeElement===el),'Search Escape must restore focus');
+    if(width<=1120) await menu.click();
+    await learn.click();
+    await page.locator('#outside').focus();
+    assert.equal(await learn.locator('..').getAttribute('open'),null,'Outside focus must dismiss dropdown');
+    await checkOverflow(page,width);
+    assert.deepEqual(errors,[],`Browser errors at ${width}px`);
+    console.log(JSON.stringify({width,primaryLinks:7,dropdowns:4,keyboard:true,overflow:false}));
+    await page.close();
+  }
+  // Native disclosure and GET search are usable if the runtime never boots.
+  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
+  const page=await context.newPage();
+  await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+  await page.goto(origin+'/');
+  assert.equal(await page.locator('#dtf-global-primary-nav').isVisible(),true);
+  assert.equal(await page.locator('.dtf-global-menu').isVisible(),false);
+  await page.locator('summary[aria-label="More Learn destinations"]').click();
+  assert.equal(await page.locator('.dtf-global-nav-disclosure[open] a').count(),4);
+  await page.locator('summary[aria-label="More Learn destinations"]').click();
+  await page.locator('.dtf-global-search>summary').click();
+  await page.locator('#dtf-global-search-query').fill('fixture search');
+  await Promise.all([page.waitForURL(url=>url.searchParams.get('s')==='fixture search'),page.locator('.dtf-global-search__form button').click()]);
+  await context.close();
+  console.log('Native no-JavaScript navigation and GET search passed.');
+} finally {
+  await browser?.close();
+  await new Promise(resolve=>server.close(resolve));
+}
