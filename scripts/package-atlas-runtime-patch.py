@@ -45,7 +45,7 @@ STYLE = "atlas/atlas-v5.css"
 PRIOR_PAGE_SHA256 = "94e0ac69ca84dd14c45665e3e4209e54fbb6e954e3b8b26534dd10dd77ba720e"
 INDEX = "atlas/atlas-anatomy-index-v1.js"
 EVIDENCE = "atlas/data/evidence-registry-v1.json"
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, SVG, EVIDENCE)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
