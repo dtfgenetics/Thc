@@ -1,6 +1,9 @@
 name: Qualify Atlas Runtime Patch
 
 on:
+  push:
+    branches:
+      - 'work/atlas/visuals-mirror-sync/20261223'
   pull_request:
     paths:
       - '.github/workflows/atlas-runtime-patch-qualification.yml'
@@ -40,7 +43,7 @@ jobs:
           persist-credentials: false
       - run: python scripts/test-atlas-runtime-patch.py
       - run: python scripts/test-atlas-runtime-readback.py
-      - name: Rehearse the nine-file commit and rollback offline
+      - name: Rehearse the scoped commit and rollback offline
         shell: bash
         run: |
           if ! php -r 'exit(class_exists("ZipArchive") ? 0 : 1);'; then
@@ -51,9 +54,9 @@ jobs:
       - name: Exercise the scoped publisher and finalization gate without network access
         run: python scripts/test-atlas-wordpress-transaction.py
       - name: Build only the scoped Atlas files
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         env:
-          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -68,9 +71,9 @@ jobs:
           test "$(git -C "$tools" rev-parse FETCH_HEAD)" = "$tools_sha"
           python scripts/package-atlas-runtime-patch.py "$CANDIDATE_SHA" "$zip" --tools-repo "$tools" | tee "$RUNNER_TEMP/atlas-runtime-patch-receipt.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         with:
-          name: atlas-runtime-review-${{ inputs.candidate_sha }}
+          name: atlas-runtime-review-${{ inputs.candidate_sha || github.sha }}
           path: ${{ runner.temp }}/atlas-runtime-patch.zip
           if-no-files-found: error
           retention-days: 14

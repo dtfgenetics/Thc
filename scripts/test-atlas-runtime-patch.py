@@ -38,11 +38,15 @@ class AtlasPatchTest(unittest.TestCase):
             self.git(repo, "config", "user.name", "Atlas CI")
             self.git(repo, "config", "user.email", "ci@example.invalid")
             self.put(repo, pack.MIRROR_ROOT + pack.STYLE, ".atlas-shell{color:white}")
-            self.put(repo, pack.MIRROR_ROOT + pack.EVIDENCE, '{"structures": []}')
             for path in pack.ATLAS_SCRIPTS:
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
-                         else "contextLost webglcontextrestored controls.minDistance\n")
+                         else "contextLost attachContextRecovery controls.minDistance\n")
+            for path in pack.RUNTIME_DEPENDENCIES:
+                data = "{}" if path.endswith(".json") else "export const fixture = true;\n"
+                if path.endswith("atlas-context-recovery-v1.js"):
+                    data = "webglcontextlost webglcontextrestored\n"
+                self.put(repo, pack.MIRROR_ROOT + path, data)
         for rel in pack.SHELL_FILES:
             self.put(self.thc, rel, (Path(__file__).resolve().parents[1] / rel).read_text())
         script = (self.thc / (pack.MIRROR_ROOT + pack.INDEX)).read_bytes()
@@ -97,6 +101,10 @@ class AtlasPatchTest(unittest.TestCase):
             "atlas/atlas-glb-loader-v1.js",
             "atlas/atlas-perf-monitor-v1.js",
             "atlas/data/evidence-registry-v1.json",
+            "atlas/atlas-leaf-geometry.mjs",
+            "atlas/atlas-flower-geometry.mjs",
+            "atlas/anatomy-explorer/atlas-tap-tracker.mjs",
+            "atlas/atlas-performance-governor.js",
         })
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):

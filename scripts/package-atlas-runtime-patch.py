@@ -14,6 +14,7 @@ import zipfile
 
 MIRROR_ROOT = "site/public-route-patch/"
 TOOLS_PIN = MIRROR_ROOT + "assets/release-source-revisions/tools.txt"
+ATLAS_PIN = MIRROR_ROOT + "assets/release-source-revisions/atlas-runtime.txt"
 V4_RENDERER = "atlas/atlas-3d-v4.js"
 FALLBACK = "atlas/atlas-3d.js"
 SYSTEMS = "atlas/atlas-v3.js"
@@ -26,15 +27,6 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-guided-tour-v1.js",
     V4_RENDERER,
     SYSTEMS,
-    "atlas/atlas-specimen-controller-v1.js",
-    "atlas/atlas-sectioning-v1.js",
-    "atlas/atlas-annotation-v1.js",
-    "atlas/atlas-material-library-v1.js",
-    "atlas/atlas-microscopy-v1.js",
-    "atlas/atlas-context-recovery-v1.js",
-    "atlas/atlas-specimen-ui-v1.js",
-    "atlas/atlas-glb-loader-v1.js",
-    "atlas/atlas-perf-monitor-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"
@@ -44,8 +36,23 @@ STYLE = "atlas/atlas-v5.css"
 # cannot reconstruct the installed landing.
 PRIOR_PAGE_SHA256 = "94e0ac69ca84dd14c45665e3e4209e54fbb6e954e3b8b26534dd10dd77ba720e"
 INDEX = "atlas/atlas-anatomy-index-v1.js"
-EVIDENCE = "atlas/data/evidence-registry-v1.json"
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG)
+RUNTIME_DEPENDENCIES = (
+    "atlas/atlas-specimen-controller-v1.js",
+    "atlas/atlas-sectioning-v1.js",
+    "atlas/atlas-annotation-v1.js",
+    "atlas/atlas-material-library-v1.js",
+    "atlas/atlas-microscopy-v1.js",
+    "atlas/atlas-context-recovery-v1.js",
+    "atlas/atlas-specimen-ui-v1.js",
+    "atlas/atlas-glb-loader-v1.js",
+    "atlas/atlas-perf-monitor-v1.js",
+    "atlas/data/evidence-registry-v1.json",
+    "atlas/atlas-leaf-geometry.mjs",
+    "atlas/atlas-flower-geometry.mjs",
+    "atlas/anatomy-explorer/atlas-tap-tracker.mjs",
+    "atlas/atlas-performance-governor.js",
+)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, *RUNTIME_DEPENDENCIES, PAGE, STYLE, SVG)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -89,7 +96,8 @@ def tracked_file(repo: Path, revision: str, path: str) -> bytes:
 
 
 def tools_pin(thc: Path, revision: str) -> str:
-    lines = tracked_file(thc, revision, TOOLS_PIN).decode().splitlines()
+    atlas_pin_exists = bool(git(thc, "ls-tree", "-z", revision, "--", ATLAS_PIN))
+    lines = tracked_file(thc, revision, ATLAS_PIN if atlas_pin_exists else TOOLS_PIN).decode().splitlines()
     repos = [line.removeprefix("repository=") for line in lines if line.startswith("repository=")]
     commits = [line.removeprefix("commit=") for line in lines if line.startswith("commit=")]
     if repos != ["dtfgenetics/Tools"] or len(commits) != 1 or not SHA.fullmatch(commits[0]):
@@ -160,13 +168,16 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
     revision = exact_commit(thc, revision)
     canonical = exact_commit(tools, tools_pin(thc, revision))
     payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
-    for path in (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE):
+    for path in (*ATLAS_SCRIPTS, *RUNTIME_DEPENDENCIES, PAGE, STYLE):
         if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
         raise ValueError("candidate does not contain the repaired text inspector")
+    json.loads(payload["atlas/data/evidence-registry-v1.json"])
     v4 = payload[V4_RENDERER]
-    if not all(marker in v4 for marker in (b"contextLost", b"webglcontextrestored", b"controls.minDistance")):
+    recovery = payload["atlas/atlas-context-recovery-v1.js"]
+    if (not all(marker in v4 for marker in (b"contextLost", b"attachContextRecovery", b"controls.minDistance"))
+            or not all(marker in recovery for marker in (b"webglcontextlost", b"webglcontextrestored"))):
         raise ValueError("candidate does not contain the V4 graphics recovery and bounded zoom")
     if not re.search(rb"<svg(?:\s|>)", payload[SVG][:1024]):
         raise ValueError("chlorosis illustration is not SVG")
