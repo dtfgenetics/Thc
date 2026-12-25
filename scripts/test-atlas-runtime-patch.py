@@ -38,6 +38,7 @@ class AtlasPatchTest(unittest.TestCase):
             self.git(repo, "config", "user.name", "Atlas CI")
             self.git(repo, "config", "user.email", "ci@example.invalid")
             self.put(repo, pack.MIRROR_ROOT + pack.STYLE, ".atlas-shell{color:white}")
+            self.put(repo, pack.MIRROR_ROOT + pack.EVIDENCE, '{"structures": []}')
             for path in pack.ATLAS_SCRIPTS:
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
@@ -74,7 +75,7 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
-    def test_only_the_nine_approved_paths_ship_including_the_landing(self):
+    def test_only_the_approved_paths_ship_including_the_landing(self):
         _, payload = self.prepare()
         self.assertEqual(set(payload), {
             "atlas/atlas-3d-bootstrap.js",
@@ -86,6 +87,16 @@ class AtlasPatchTest(unittest.TestCase):
             "atlas/index.html",
             "atlas/atlas-v3.js",
             "assets/education/infographics/chlorosis-pattern-check.svg",
+            "atlas/atlas-specimen-controller-v1.js",
+            "atlas/atlas-sectioning-v1.js",
+            "atlas/atlas-annotation-v1.js",
+            "atlas/atlas-material-library-v1.js",
+            "atlas/atlas-microscopy-v1.js",
+            "atlas/atlas-context-recovery-v1.js",
+            "atlas/atlas-specimen-ui-v1.js",
+            "atlas/atlas-glb-loader-v1.js",
+            "atlas/atlas-perf-monitor-v1.js",
+            "atlas/data/evidence-registry-v1.json",
         })
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):

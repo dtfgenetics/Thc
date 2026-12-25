@@ -6,12 +6,21 @@ import { buildLeafletSurface, sampleLeafletSurface } from './atlas-leaf-geometry
 
 import { buildBractSurface } from './atlas-flower-geometry.mjs?v=1';
 import { createAtlasTapTracker } from './anatomy-explorer/atlas-tap-tracker.mjs?v=2';
+import { createSpecimenController, decodeHashState, encodeHashState, explodedOffset, evidenceIdForHotspot } from './atlas-specimen-controller-v1.js?v=1';
+import { createSectioning } from './atlas-sectioning-v1.js?v=1';
+import { createAnnotationEngine } from './atlas-annotation-v1.js?v=1';
+import { createMaterialLibrary } from './atlas-material-library-v1.js?v=1';
+import { createMicroscopicScene, resolvePerfHook } from './atlas-microscopy-v1.js?v=1';
+import { attachContextRecovery } from './atlas-context-recovery-v1.js?v=1';
+import { buildSpecimenControls } from './atlas-specimen-ui-v1.js?v=1';
+import { loadValidatedGlb } from './atlas-glb-loader-v1.js?v=1';
+import { createPerfMonitor, perfRequested } from './atlas-perf-monitor-v1.js?v=1';
 
 const HOTSPOT_URL = '/atlas/data/hotspots-v4.json';
 const MODEL_MANIFEST_URL = '/atlas/models/model-manifest-v4.json';
 const DEFAULT_MODEL_URL = '/atlas/models/cannabis-specimen-v1.glb';
 
-export const PLANT_ATLAS_V4_VERSION = '4.3.2';
+export const PLANT_ATLAS_V4_VERSION = '4.4.1';
 
 const DEFAULT_HOTSPOTS = [
   { id: 'root-system', label: 'Root system', detail: 'Primary, lateral & fine absorbing roots', route: '/atlas/root-system/', copy: 'Primary and lateral roots branch into fine absorbing roots that anchor the plant, acquire water and ions, respire, and interact with the rhizosphere.', anchors: [[0.5, 0.12, 0.5]], radius: 0.13, focus: 0.44 },
@@ -587,7 +596,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   const model = new THREE.Group();
   model.name = 'CannabisSpecimenProceduralPBR';
   model.userData.plantAtlasGenerated = true;
-  model.userData.specimenProvenance = 'self-made procedural specimen v4.3.2, seeded deterministic, no external asset';
+  model.userData.specimenProvenance = 'self-made procedural specimen v4.4.1, seeded deterministic, no external asset';
   model.userData.windTime = windTime;
   model.userData.glintMaterial = glintMaterial;
 
@@ -1202,19 +1211,27 @@ function prepareExternalMaterials(model, renderer) {
 
 async function resolveSpecimen({ renderer, isTouch, manifest, status }) {
   const preferred = manifest?.preferredModel || {};
-  const enabled = preferred.enabled === true && typeof preferred.url === 'string' && preferred.url.length > 0;
-  if (enabled) {
-    status(`Loading ${preferred.label || 'photoreal specimen'}…`, 'loading');
-    try {
-      const loader = new GLTFLoader();
-      const gltf = await loader.loadAsync(preferred.url);
-      if (!gltf?.scene) throw new Error('GLB did not contain a scene.');
-      prepareExternalMaterials(gltf.scene, renderer);
-      return { model: gltf.scene, mode: 'external-glb', source: preferred.url, label: preferred.label || 'Photoreal GLB specimen' };
-    } catch (error) {
-      console.warn('[Plant Atlas V4] Preferred GLB failed; using built-in PBR specimen.', error);
-      status('External specimen unavailable · using built-in PBR model', 'fallback');
+  // External GLB loads only through the validated gates (license, credit,
+  // same-origin URL, SHA-256, size/triangle budgets, named human reviewer).
+  // Currently every gate is disabled, so the self-made procedural specimen
+  // is always used and no GLB is fetched.
+  try {
+    const loader = new GLTFLoader();
+    const result = await loadValidatedGlb({
+      manifest,
+      parse: (buffer) => loader.parseAsync(buffer, '/atlas/models/'),
+    });
+    if (result.status === 'loaded') {
+      prepareExternalMaterials(result.gltf.scene, renderer);
+      return { model: result.gltf.scene, mode: 'external-glb', source: preferred.url, label: preferred.label || 'Photoreal GLB specimen' };
     }
+    if (result.status === 'rejected') {
+      console.warn('[Plant Atlas V4] GLB rejected by validation gates; using built-in PBR specimen.', result.reasons);
+      status('External specimen failed validation · using built-in PBR model', 'fallback');
+    }
+  } catch (error) {
+    console.warn('[Plant Atlas V4] Preferred GLB failed; using built-in PBR specimen.', error);
+    status('External specimen unavailable · using built-in PBR model', 'fallback');
   }
   const label = manifest?.fallback?.label || 'Built-in high-detail PBR botanical specimen';
   return { model: buildProceduralSpecimen({ renderer, isTouch }), mode: 'procedural-pbr', source: 'built-in://plant-atlas-v4', label };
@@ -1511,7 +1528,7 @@ export async function bootPhotorealAtlas() {
   controls.minPolarAngle = 0.12;
   controls.maxPolarAngle = 2.25;
   controls.target.copy(homeTarget);
-  controls.autoRotate = !reducedMotion;
+  controls.autoRotate = !reducedMotion && qualityTier !== 'mobile';
   controls.autoRotateSpeed = 0.2;
 
   const hud = host.querySelector('.viewer-hud');
@@ -1780,6 +1797,7 @@ export async function bootPhotorealAtlas() {
     return hits[0].object.userData.semanticGroup || null;
   }
 
+  let specimenController = null;
   function focusSystem(id) {
     if (host.dataset.controlsReady !== 'true') return;
     if (id === 'whole') return resetView();
@@ -1792,6 +1810,7 @@ export async function bootPhotorealAtlas() {
     controls.autoRotate = false;
     refreshHighlights();
     updateInspectionState(group);
+    specimenController?.setActiveStructure(id);
     describe(group, 'selected');
     focusButtons.forEach((button) => button.classList.toggle('active', button.dataset.plantFocus === id));
     const target = labelAnchor(group);
@@ -1813,7 +1832,8 @@ export async function bootPhotorealAtlas() {
     if (host.dataset.controlsReady !== 'true') return;
     selected = null;
     hovered = null;
-    controls.autoRotate = !reducedMotion;
+    specimenController?.setActiveStructure(null);
+    controls.autoRotate = !reducedMotion && qualityTier !== 'mobile';
     updateInspectionState(null);
     refreshHighlights();
     focusButtons.forEach((button) => button.classList.remove('active'));
@@ -1983,6 +2003,160 @@ export async function bootPhotorealAtlas() {
   window.addEventListener('plant-atlas:focus', externalFocusHandler);
   resetButton?.addEventListener('click', resetView);
 
+  // --- Sectioning / specimen controller / annotation / microscopy (v4.4) ---
+  // One annotation system: DOM gold-ring markers replace the sprites.
+  markers.forEach((marker) => { marker.visible = false; });
+  canvas.style.touchAction = 'none'; // orbit/pinch own the gesture; pins use manipulation
+  let needsRender = true;
+  const requestRender = () => { needsRender = true; };
+  controls.addEventListener('change', requestRender);
+  // ?perf=1 turns on the calibrated-budget perf monitor + overlay and
+  // exposes window.plantAtlasPerf.report() for human device telemetry.
+  if (perfRequested(location.search)) {
+    window.plantAtlasPerf = createPerfMonitor({ renderer, tier: qualityTier, host });
+  }
+  const perf = resolvePerfHook(window);
+  const materialLibrary = createMaterialLibrary(THREE, { tier: qualityTier, reducedMotion });
+  const sectioning = createSectioning(THREE, { renderer, scene, isMobile: qualityTier === 'mobile', requestRender });
+  const microscopy = createMicroscopicScene(THREE, { renderer, materialLibrary, requestRender, perf });
+  const organGroups = {
+    root_system: model.getObjectByName('Roots'),
+    stem_anatomy: model.getObjectByName('StemAndBranches'),
+    vascular_system: model.getObjectByName('StemAndBranches'),
+    branches: model.getObjectByName('StemAndBranches'),
+    meristems: model.getObjectByName('Nodes'),
+    leaves: model.getObjectByName('FanLeaves'),
+    flower_female: model.getObjectByName('Flowers'),
+    trichomes: model.getObjectByName('Flowers'),
+  };
+  // Closed seed proxy: the mature specimen has no seed mesh, so seed and
+  // germination stages show this instead of pretending the plant is a seed.
+  const seedProxy = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), materialLibrary.get('seed_pericarp'));
+  seedProxy.name = 'SeedProxy';
+  seedProxy.scale.set(0.8, 1.05, 0.62);
+  seedProxy.position.copy(center).setY(bounds.min.y + size.y * 0.32);
+  seedProxy.visible = false;
+  scene.add(seedProxy);
+  organGroups.seeds = seedProxy;
+  const restPositions = new Map();
+  for (const group of new Set(Object.values(organGroups).filter(Boolean))) {
+    restPositions.set(group, group.position.clone());
+  }
+  let explodedAmount = 0;
+  const evidenceById = new Map();
+  const hashState = decodeHashState(location.hash);
+  specimenController = createSpecimenController({
+    evidence: [],
+    initial: hashState,
+    onChange: (state, reason) => applySpecimenState(state, reason),
+  });
+  const annotationEngine = createAnnotationEngine(THREE, {
+    host, camera, evidenceById,
+    onSelect: (id, { mode } = {}) => { focusSystem(id); if (mode) specimenController.setMode(mode); },
+    requestRender,
+  });
+  const specimenUI = buildSpecimenControls(host, {
+    controller: specimenController,
+    evidenceFor: (id) => specimenController.evidenceFor(id),
+    onCutaway: (state, offset) => {
+      if (offset !== undefined) sectioning.setOffset(offset);
+      else applySectioning(state);
+      requestRender();
+    },
+    onMicroscope: (id, maturation) => {
+      if (!id) { microscopy.clear(); host.dataset.plantViewMode = 'macro'; }
+      else {
+        host.dataset.plantViewMode = 'micro';
+        if (maturation) microscopy.setMaturation(maturation);
+        else microscopy.show(id);
+      }
+      specimenUI.sync(specimenController.state);
+      requestRender();
+    },
+  });
+  host.dataset.plantViewMode = 'macro';
+
+  function applySectioning(state) {
+    if (!state.sectioningActive || !state.sectionOrgan) { sectioning.deactivate(); return; }
+    const organ = state.sectionOrgan;
+    const group = organGroups[organ];
+    const anchor = organ === 'seeds'
+      ? seedProxy.position.clone()
+      : (selected?.userData?.anchors?.[0]?.clone() || center.clone());
+    const normal = organ === 'leaves'
+      ? new THREE.Vector3(0.8, 0.25, 0.4).normalize() // perpendicular to the midrib
+      : organ === 'flower_female' || organ === 'seeds'
+        ? new THREE.Vector3(0, 0, 1)
+        : new THREE.Vector3(0, 1, 0);
+    sectioning.setActive(organ, {
+      anchor, normal, radius: Math.max(0.22, size.y * 0.07), organRoot: group || null,
+    });
+    host.dataset.sectioningOrgan = organ;
+    host.dataset.sectioningEligibility = sectioning.eligibility(organ) || '';
+  }
+
+  function applySpecimenState(state, reason) {
+    const stage = state.stage;
+    const showSeed = stage === 'seed' || stage === 'germination';
+    seedProxy.visible = showSeed;
+    const visibility = {
+      root_system: stage !== 'seed',
+      stem_anatomy: !showSeed,
+      branches: ['vegetative', 'pre_flower', 'flowering', 'senescence'].includes(stage),
+      meristems: !showSeed,
+      leaves: !showSeed,
+      flower_female: ['pre_flower', 'flowering', 'senescence'].includes(stage),
+      trichomes: ['pre_flower', 'flowering', 'senescence'].includes(stage),
+    };
+    for (const [id, group] of Object.entries(organGroups)) {
+      if (!group || id === 'seeds' || id === 'vascular_system') continue;
+      group.visible = visibility[id] !== false;
+    }
+    if (state.mode === 'isolated' && state.activeStructureId) {
+      const keep = organGroups[evidenceIdForHotspot(state.activeStructureId)];
+      for (const group of new Set(Object.values(organGroups).filter(Boolean))) {
+        if (group !== keep && group !== seedProxy) group.visible = false;
+      }
+      if (keep) keep.visible = true;
+    }
+    materialLibrary.applyStage(stage);
+    annotationEngine.syncWithSpecimenState(state);
+    specimenUI.sync(state);
+    if (['sectioning', 'stage', 'mode', 'selection'].includes(reason)) applySectioning(state);
+    host.dataset.specimenStage = stage;
+    host.dataset.specimenMode = state.mode;
+    try { history.replaceState(null, '', encodeHashState(state)); } catch { /* hash is best-effort */ }
+    requestRender();
+  }
+
+  loadJSON('/atlas/data/evidence-registry-v1.json', { structures: [] }).then((doc) => {
+    const entries = Array.isArray(doc?.structures) ? doc.structures : [];
+    for (const entry of entries) evidenceById.set(entry.structureId, entry);
+    specimenController.setEvidence(entries);
+    host.dataset.evidenceEntries = String(entries.length);
+    host.dataset.evidenceUnreviewed = String(entries.filter((e) => e.reviewStatus === 'unreviewed').length);
+    annotationEngine.setAnnotations(
+      [...semantic.entries()]
+        .filter(([id]) => PRIMARY_MARKERS.has(id))
+        .map(([id, group]) => ({
+          structureId: id,
+          label: group.userData.meta?.label,
+          anchor: group.userData.anchors[0],
+        })),
+    );
+    specimenUI.sync(specimenController.state);
+    requestRender();
+  });
+  applySpecimenState(specimenController.state, 'init');
+  if (hashState.activeStructureId && semantic.has(hashState.activeStructureId)) {
+    focusSystem(hashState.activeStructureId);
+  }
+  if (hashState.sectioningActive) specimenController.setSectioning(true);
+  if (hashState.microscope) {
+    host.dataset.plantViewMode = 'micro';
+    microscopy.show(hashState.microscope);
+  }
+
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
   resize();
@@ -1998,39 +2172,52 @@ export async function bootPhotorealAtlas() {
   if (requestedFocus && semantic.has(requestedFocus)) focusSystem(requestedFocus);
 
   let contextLost = false;
-  canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault();
-    contextLost = true;
-    taps.cancel();
-    cameraGoal = null;
-    targetGoal = null;
-    controls.enabled = false;
-    host.dataset.renderState = 'context-lost';
-    host.dataset.controlsReady = 'false';
-    if (fallback) fallback.hidden = false;
-    setStatus('3D graphics interrupted · anatomy reference remains available', 'error');
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
-    if (disposed || !contextLost) return;
-    try {
-      renderer.render(scene, camera);
-    } catch (error) {
-      console.warn('[Plant Atlas V4] Graphics recovery failed.', error);
-      setStatus('3D recovery failed · reload to retry', 'error');
-      return;
-    }
-    contextLost = false;
-    controls.enabled = true;
-    if (fallback) fallback.hidden = true;
-    host.dataset.controlsReady = 'true';
-    host.dataset.renderState = 'ready';
-    setStatus(`${specimen.label} · restored`, 'ready');
+  const contextRecovery = attachContextRecovery({
+    canvas, renderer, scene, host, requestRender,
+    renderFrame: () => (host.dataset.plantViewMode === 'micro'
+      ? microscopy.render() : renderer.render(scene, camera)),
+    stopLoop: () => {},
+    startLoop: () => {},
+    onLost: () => {
+      contextLost = true;
+      taps.cancel();
+      cameraGoal = null;
+      targetGoal = null;
+      controls.enabled = false;
+      host.dataset.controlsReady = 'false';
+      if (fallback) fallback.hidden = false;
+      setStatus('3D graphics interrupted · anatomy reference remains available', 'error');
+    },
+    onRestored: () => {
+      if (disposed) return;
+      contextLost = false;
+      controls.enabled = true;
+      if (fallback) fallback.hidden = true;
+      host.dataset.controlsReady = 'true';
+      setStatus(`${specimen.label} · restored`, 'ready');
+      requestRender();
+    },
   });
 
   renderer.setAnimationLoop((time) => {
     if (!active || disposed || contextLost) return;
     if (time - lastRenderAt < frameInterval) return;
+    const microActive = host.dataset.plantViewMode === 'micro';
+    const explodedTarget = specimenController.state.mode === 'exploded' ? 1 : 0;
+    const animating = Boolean(cameraGoal) || Math.abs(explodedTarget - explodedAmount) > 0.002
+      || materialLibrary.tick(1 / 60);
+    // Zero-idle on mobile: no frame unless something asked for one.
+    if (qualityTier === 'mobile' && !needsRender && !animating && !microActive) return;
+    needsRender = false;
     lastRenderAt = time;
+    if (Math.abs(explodedTarget - explodedAmount) > 0.002) {
+      explodedAmount += (explodedTarget - explodedAmount) * (reducedMotion ? 1 : 0.09);
+      for (const [id, group] of Object.entries(organGroups)) {
+        if (!group || !restPositions.has(group)) continue;
+        const [x, y, z] = explodedOffset(id, explodedAmount, size.y * 0.09);
+        group.position.copy(restPositions.get(group)).add(new THREE.Vector3(x, y, z));
+      }
+    }
     if (cameraGoal && targetGoal) {
       camera.position.lerp(cameraGoal, 0.075);
       controls.target.lerp(targetGoal, 0.09);
@@ -2077,7 +2264,16 @@ export async function bootPhotorealAtlas() {
       });
     }
     updateAnatomyLabel();
-    renderer.render(scene, camera);
+    if (microActive) {
+      microscopy.camera.aspect = camera.aspect;
+      microscopy.camera.updateProjectionMatrix();
+      microscopy.render();
+      specimenUI.setScaleBar(microscopy.scaleBar(host.getBoundingClientRect().height));
+    } else {
+      perf.tick('macro');
+      sectioning.render(camera);
+      annotationEngine.update();
+    }
   });
 
   function dispose() {
@@ -2087,6 +2283,12 @@ export async function bootPhotorealAtlas() {
     resizeObserver.disconnect();
     visibilityObserver.disconnect();
     controls.dispose();
+    contextRecovery.dispose();
+    annotationEngine.dispose();
+    specimenUI.dispose();
+    sectioning.dispose();
+    microscopy.dispose();
+    materialLibrary.dispose();
     window.removeEventListener('plant-atlas:focus', externalFocusHandler);
     anatomyLabel.remove();
     environment?.dispose();
