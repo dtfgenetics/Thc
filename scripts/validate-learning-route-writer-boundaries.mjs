@@ -187,6 +187,52 @@ assert.equal(expTransport,v4Transport,'Both owner followups must retain identica
 assert.ok(expansionSource.includes("const changed = page.content.raw !== content;")&&expansionSource.includes("storedContent !== content"));
 console.log('Connected map and expanded-reference composition are repeatable without duplicate markup or whitespace drift.');
 
+// Execute the base V3 updater against isolated REST and backup fixtures.
+const v3Source=fs.readFileSync('scripts/rebuild-wordpress-learning-experience-v3.mjs','utf8');
+const v3Request=v3Source.slice(v3Source.indexOf('async function request('),v3Source.indexOf('async function fetchAllMedia('));
+const v3Update=v3Source.slice(v3Source.indexOf('async function updatePage('),v3Source.indexOf('function mediaText('));
+assert.ok(v3Request&&v3Update);
+const fixturePage={id:42,slug:'learn',parent:0,status:'publish',title:{raw:'Learning'},content:{raw:'old'},password:'must-not-export'};
+async function v3WriteFixture({page=fixturePage,desired='new',failBackup=false,failPost=false,mismatch=false,apply=true}={}){
+ const calls=[],backups=[];
+ const context={
+  apply,siteUrl:'https://example.invalid',headers:{},sleep:async()=>{},AbortSignal:{timeout:ms=>ms},
+  backupDir:'/fixture',join:(...parts)=>parts.join('/'),console:{log(){}},
+  writeFile:async(path,data,options)=>{
+   if(failBackup)throw Error('backup refused');
+   backups.push({path,data:JSON.parse(data),options});
+  },
+  fetch:async(url,options)=>{
+   calls.push(options.method||'GET');
+   assert.equal(options.redirect,'error');
+   if(options.method==='POST'&&failPost)throw Error('ambiguous write');
+   const body=options.method==='POST'?{id:42}:{...page,content:{raw:mismatch?'wrong':desired}};
+   return {ok:true,status:200,text:async()=>JSON.stringify(body)};
+  }
+ };
+ runInNewContext(v3Request+'\n'+v3Update,context);
+ let error=null;
+ try{await context.updatePage(page,desired,'Learning');}catch(e){error=e;}
+ return {calls,backups,error};
+}
+const unchangedV3=await v3WriteFixture({desired:'old'});
+assert.equal(unchangedV3.error,null);assert.equal(unchangedV3.calls.length,0);assert.equal(unchangedV3.backups.length,0);
+const changedV3=await v3WriteFixture();
+assert.equal(changedV3.error,null);assert.deepEqual(changedV3.calls,['POST','GET']);
+assert.equal(changedV3.backups.length,1);assert.equal(changedV3.backups[0].data.content.raw,'old');
+assert.equal(changedV3.backups[0].data.password,undefined);assert.equal(changedV3.backups[0].options.flush,true);
+const refusedBackup=await v3WriteFixture({failBackup:true});
+assert.match(refusedBackup.error.message,/backup refused/);assert.equal(refusedBackup.calls.length,0);
+const uncertainWrite=await v3WriteFixture({failPost:true});
+assert.match(uncertainWrite.error.message,/ambiguous write/);assert.deepEqual(uncertainWrite.calls,['POST']);assert.equal(uncertainWrite.backups.length,1);
+const incorrectReadback=await v3WriteFixture({mismatch:true});
+assert.match(incorrectReadback.error.message,/exact stored-content verification/);
+const noRaw=await v3WriteFixture({page:{...fixturePage,content:{rendered:'old'}}});
+assert.match(noRaw.error.message,/authoritative edit-context/);assert.equal(noRaw.calls.length,0);
+assert.equal((await v3WriteFixture({apply:false})).calls.length,0);
+assert.ok(v3Source.indexOf("await updatePage(learn, buildLearn()")>v3Source.indexOf("await updatePage(page, buildTopic(topic)"));
+console.log('Base Learning V3 mutation snapshots, exact readback, no replay and deferred Learn root tests passed.');
+
 if(errors.length){
   console.error(`Learning route writer boundary validation failed with ${errors.length} issue(s):`);
   for(const e of errors) console.error(' - '+e);
