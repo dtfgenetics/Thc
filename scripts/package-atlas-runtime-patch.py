@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a review-only nine-file Atlas patch from an exact, canonical-mirrored commit."""
+"""Build a review-only Atlas runtime patch from an exact, canonical-mirrored commit."""
 from __future__ import annotations
 
 import argparse
@@ -26,6 +26,15 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-guided-tour-v1.js",
     V4_RENDERER,
     SYSTEMS,
+    "atlas/atlas-specimen-controller-v1.js",
+    "atlas/atlas-sectioning-v1.js",
+    "atlas/atlas-annotation-v1.js",
+    "atlas/atlas-material-library-v1.js",
+    "atlas/atlas-microscopy-v1.js",
+    "atlas/atlas-context-recovery-v1.js",
+    "atlas/atlas-specimen-ui-v1.js",
+    "atlas/atlas-glb-loader-v1.js",
+    "atlas/atlas-perf-monitor-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"
@@ -35,7 +44,8 @@ STYLE = "atlas/atlas-v5.css"
 # cannot reconstruct the installed landing.
 PRIOR_PAGE_SHA256 = "94e0ac69ca84dd14c45665e3e4209e54fbb6e954e3b8b26534dd10dd77ba720e"
 INDEX = "atlas/atlas-anatomy-index-v1.js"
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, SVG)
+EVIDENCE = "atlas/data/evidence-registry-v1.json"
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, SVG, EVIDENCE)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -150,7 +160,7 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
     revision = exact_commit(thc, revision)
     canonical = exact_commit(tools, tools_pin(thc, revision))
     payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
-    for path in (*ATLAS_SCRIPTS, PAGE, STYLE):
+    for path in (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE):
         if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
