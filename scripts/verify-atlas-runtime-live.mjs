@@ -21,6 +21,7 @@ const links = [
   ['atlas/anatomy-explorer/cell-explorer.mjs','atlas/anatomy-explorer/cell-parts.mjs'],
   ['atlas/anatomy-explorer/cell-explorer.mjs','atlas/anatomy-explorer/vendor/cellbook/material-policy.mjs']
 ];
+const expandedLinks = [["atlas/atlas-3d-v4.js","atlas/atlas-specimen-controller-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-sectioning-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-annotation-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-material-library-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-microscopy-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-context-recovery-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-specimen-ui-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-glb-loader-v1.js"],["atlas/atlas-3d-v4.js","atlas/atlas-perf-monitor-v1.js"]];
 const floralLink = ['atlas/atlas-3d-v4.js','atlas/atlas-flower-geometry.mjs'];
 
 // V4.2.2 has no floral helper. Require it from V4.2.3 onward, or
@@ -62,7 +63,7 @@ with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as
 export function readPackagedAtlas(archive, base) {
   if (!Buffer.isBuffer(archive) || archive.length < 22 || archive.length > 64 * 1024 * 1024) throw Error('Invalid Atlas archive bytes');
   const paths = [...new Set([...links.flat(), 'atlas/.htaccess'])];
-  const sources = JSON.parse(atlasExecFileSync('python3', ['-I', '-c', atlasArchiveReader, JSON.stringify(paths), JSON.stringify([floralLink[1]])], {
+  const sources = JSON.parse(atlasExecFileSync('python3', ['-I', '-c', atlasArchiveReader, JSON.stringify(paths), JSON.stringify([floralLink[1], ...expandedLinks.map(([, target]) => target)])], {
     input: archive, encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024, stdio: ['pipe','pipe','pipe']
   }));
   const files = new Map(Object.entries(sources).map(([path, bytes]) => [path, Buffer.from(bytes, 'base64')]));
@@ -114,7 +115,7 @@ function atlasRuntimeContract(read, base) {
   const urls = new Map();
   const pages = new Map();
   const renderer = read(floralLink[0]).toString('utf8');
-  const runtimeLinks = requiresFloralHelper(renderer) ? [...links, floralLink] : links;
+  const runtimeLinks = [...links, ...(requiresFloralHelper(renderer) ? [floralLink] : []), ...expandedLinks.filter(([, target]) => renderer.includes(target.split('/').pop()))];
   for (const [parent, target] of runtimeLinks) {
     const url = importUrl(read(parent).toString('utf8'), parent, target, base);
     if (parent.endsWith('/index.html')) {
