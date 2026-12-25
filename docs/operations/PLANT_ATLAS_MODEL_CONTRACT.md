@@ -53,3 +53,19 @@ Before setting `preferredModel.enabled` to `true`:
 7. Run `npm run validate:plant-atlas:v4` and the complete GrowLens verification suite.
 
 If any external-model gate fails, keep the manifest disabled. The built-in PBR specimen remains the production-safe model.
+
+## Self-made specimen provenance (v4.3.0)
+
+The built-in specimen is generated entirely by our own deterministic code in
+`atlas-3d-v4.js` (seeded; same plant every load): phyllotaxis-arranged
+branches, palmate fan leaves with petiolules and twist/camber blade variants,
+bract-cluster inflorescences with a dense core, cream/amber/rust stigmas,
+instanced glandular trichomes, and a recursive exposed root system with
+root-hair points. All PBR textures (color, relief, normal, roughness) are
+canvas-generated at load. No external model, texture, or asset is used, so
+there is no license or attribution obligation. The external GLB path above
+remains available but disabled.
+
+v4.3.1 adds lifelike wind motion (shader sway/flutter, reduced-motion safe),
+instanced bracts/stigmas/sugar leaves/leaflets, baked cola shading,
+anthocyanin and senescence color variation, and warmer sunlit lighting.
