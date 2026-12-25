@@ -116,11 +116,11 @@ async function boot() {
 
   try {
     await import('/atlas/atlas-performance-governor.js');
-    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js?v=4.3.1');
+    const { bootPlantAtlasV4 } = await import('/atlas/atlas-3d-v4.js?v=4.3.2');
     const started = await bootPlantAtlasV4();
     if (started) return;
   } catch (error) {
-    console.error('[Plant Atlas] V4 failed to start; loading V3 emergency renderer.', error);
+    console.error('[Plant Atlas] V4 failed to start; loading V3 emergency renderer. ' + (error instanceof Error ? (error.stack || error.message) : String(error)));
   }
 
   if (host) {
