@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-08T02:29:00Z",
+  "updatedAt": "2026-12-06T19:21:06Z",
   "items": [
     {
       "workItemId": "project-os.queue-contract-v1",
@@ -559,7 +559,7 @@
         "collisionRisk": 1,
         "score": 72
       },
-      "state": "review",
+      "state": "release",
       "dependencies": [
         "project-os.acceptance-manifests-v1"
       ],
@@ -596,9 +596,19 @@
       "lease": null,
       "tests": [
         {
-          "name": "exact-head CI",
-          "status": "running",
-          "evidence": "PR #2101"
+          "name": "Project OS Quality Gate",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853978"
+        },
+        {
+          "name": "Public Suite Build Qualification",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853737"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/37447853700"
         }
       ],
       "deployment": {
@@ -606,15 +616,19 @@
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": "Exact-head CI is running.",
-      "lastAction": "Replayed release fingerprint/watchdog implementation on current main without queue collision.",
-      "nextAction": "Merge only after Project OS/build/deploy/security gates are green.",
+      "blocker": "Merged implementation and historical exact-head CI verified; current deployed fingerprint and watchdog behavior not independently verified.",
+      "lastAction": "PR #2101 merged as 3406d8e899f7aaf150f829c56dcf9cc95277a958; historical CI no longer running.",
+      "nextAction": "Release Gate: verify current deployment fingerprint and watchdog drift detection against the deployed bundle; reconcile acceptance criteria with exact evidence.",
       "evidence": [
-        "PR #2101"
+        "PR #2101",
+        "https://github.com/dtfgenetics/Thc/commit/3406d8e899f7aaf150f829c56dcf9cc95277a958",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853978",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853737",
+        "https://github.com/dtfgenetics/Thc/actions/runs/37447853700"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:09:02Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T15:26:00Z",
         "completedAt": null
       }
     },
@@ -632,7 +646,7 @@
         "collisionRisk": 1,
         "score": 47
       },
-      "state": "review",
+      "state": "live_verification",
       "dependencies": [],
       "acceptanceCriteria": [
         {
@@ -654,32 +668,54 @@
           "evidence": null
         }
       ],
-      "branch": "work/games/pheno-hunter-core/20261006-r3",
-      "pullRequest": 2102,
-      "baseSha": "f7917aae3b6c1e58c472fd73fbd088c08e21a9ca",
-      "headSha": "91a48f8b0d010d368189c01c32f74937112b3f26",
+      "branch": "fix/pheno-hunter-mainline-20261009",
+      "pullRequest": 2362,
+      "baseSha": "0b1a915e1f748f900528b8beac0185da0bb22547",
+      "headSha": "588d724dfd46df60e07889de1f302bad23b8d7e8",
       "lease": null,
       "tests": [
         {
-          "name": "exact-head CI",
-          "status": "running",
-          "evidence": "PR #2102"
+          "name": "Pheno Hunter CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399674"
+        },
+        {
+          "name": "Game Portfolio Quality Gate",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399633"
+        },
+        {
+          "name": "Public Suite Build Qualification",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399671"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/38016399672"
         }
       ],
       "deployment": {
-        "state": "not_deployed",
+        "state": "pending",
         "fingerprint": null,
         "verifiedAt": null
       },
-      "blocker": "Exact-head CI is queued.",
-      "lastAction": "Replayed project-contained Pheno Hunter core on latest main without stale shared registries.",
-      "nextAction": "Merge core only after exact-head gates pass; registry/release integration remains separate.",
+      "blocker": "Successor engine and runtime merged; current deployed identity and functional desktop/mobile play-through not established.",
+      "lastAction": "Closed unmerged #2102 replaced by merged #2357 (f25878e5119021bfda88e35633ae4f952188ce3f) and #2362 (6f3b6f7e27838a0efc7e9d09f84ab1d7e512c792).",
+      "nextAction": "Game engineering / independent QA: verify deployed fingerprint, controls, play-through, reset and mobile behavior before closing this existing package.",
       "evidence": [
-        "PR #2102"
+        "PR #2102",
+        "https://github.com/dtfgenetics/Thc/pull/2357",
+        "https://github.com/dtfgenetics/Thc/pull/2362",
+        "https://github.com/dtfgenetics/Thc/commit/6f3b6f7e27838a0efc7e9d09f84ab1d7e512c792",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399674",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399633",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399671",
+        "https://github.com/dtfgenetics/Thc/actions/runs/38016399672"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:09:20Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T15:26:00Z",
         "completedAt": null
       }
     },
@@ -727,8 +763,8 @@
       "tests": [
         {
           "name": "Dtf420 Verify",
-          "status": "running",
-          "evidence": "Dtf420 PR #290"
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Dtf420/actions/runs/37448172923"
         }
       ],
       "deployment": {
@@ -737,16 +773,621 @@
         "verifiedAt": null
       },
       "blocker": "Dtf420 still has migration-pending routes, Dtf420-owned overlay-live routes, and review-and-port-unique migration lanes.",
-      "lastAction": "Opened PR #290 to make archival readiness fail closed and machine-readable.",
-      "nextAction": "Complete migrations before repository archive; do not archive yet.",
+      "lastAction": "Archive-readiness guard merged via Dtf420 #290 at 2ac0c0b65ea02730c12231d35cc68a8f7345d08b; exact head ff3851607b66796631bd4c715ed02e88c05ec98a Verify passed.",
+      "nextAction": "Legacy migration owner: reconcile the current route/migration manifests and demonstrate independent integration before archive; do not archive while any migration or live overlay remains.",
       "evidence": [
         "dtfgenetics/Dtf420#290",
         "docs/CONSOLIDATION_MIGRATION_QUEUE.json",
-        "configuration/route-ownership.json"
+        "configuration/route-ownership.json",
+        "https://github.com/dtfgenetics/Dtf420/pull/290",
+        "https://github.com/dtfgenetics/Dtf420/commit/2ac0c0b65ea02730c12231d35cc68a8f7345d08b",
+        "https://github.com/dtfgenetics/Dtf420/actions/runs/37448172923"
       ],
       "timestamps": {
         "createdAt": "2026-10-06T10:11:54Z",
-        "updatedAt": "2026-10-06T10:13:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.release-safety",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 5,
+        "userImpact": 4,
+        "productionExposure": 5,
+        "unblockValue": 5,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 76
+      },
+      "state": "queued",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "release-safety-1",
+          "description": "Verify #2731 exact head, merge commit and that the gateway-only merge queues no production dispatch.",
+          "status": "passed",
+          "evidence": "PR #2731 squash 35a0a93da0d78f938f80c7b60e92e178401319fb; exact-head gateway validation 47027121180; no production gateway on the merge push."
+        },
+        {
+          "id": "release-safety-2",
+          "description": "Prove exclusive production publisher ownership across main pushes, scheduled jobs and manual dispatches.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "release-safety-3",
+          "description": "Repair verified gateway failures without bypassing mandatory checks; test mixed and maintenance-only changes separately.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "release-safety-4",
+          "description": "Verify checkpoint advances only after successful independent production acceptance, and test rollback behavior.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Infrastructure / Release Gate: Validate gateway commit and address remaining failed release lanes without dispatching an unqualified release.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2731",
+        "https://github.com/dtfgenetics/Thc/issues/2513",
+        "https://github.com/dtfgenetics/Thc/pull/2732"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.wordpress-write-safety",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 5,
+        "userImpact": 4,
+        "productionExposure": 5,
+        "unblockValue": 5,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 76
+      },
+      "state": "review",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "wordpress-write-safety-1",
+          "description": "Compare canonical content hashes against verified current WordPress state; prove unchanged content generates zero POSTs.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "wordpress-write-safety-2",
+          "description": "Verify route ownership, serialization and stop-on-ambiguous failure, including cleanup and coordinator retry paths.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "wordpress-write-safety-3",
+          "description": "Verify one unpublished save/read-back, then a one-page canary before bulk publishing.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": "dot/wordpress-v4-stop-write-retries-20261203",
+      "pullRequest": 2734,
+      "baseSha": "95a04e61d4bff15bc63badd3c67d933e4137c766",
+      "headSha": "b7afe7b5610bd07f4e948ff27eb513754f683454",
+      "lease": null,
+      "tests": [
+        {
+          "name": "Project OS Change-Aware CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757618"
+        },
+        {
+          "name": "CodeQL Security",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757522"
+        },
+        {
+          "name": "Publishability Contract CI",
+          "status": "passed",
+          "evidence": "https://github.com/dtfgenetics/Thc/actions/runs/47672757568"
+        }
+      ],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": "Safe unpublished save/read-back and one-page canary not established; cross-publisher cleanup/coordinator retry policy remains unresolved.",
+      "lastAction": "Idempotency #2735 merged at 90c4a8ec79285de27c0240eae7ef8952661832b2; #2734 remains the open write-safety PR at its recorded exact head.",
+      "nextAction": "Infrastructure / Release Gate: verify database write recovery and one unpublished save/read-back, then a narrow qualified canary; reconcile coordinator/cleanup retries before any bulk publication.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2734",
+        "https://github.com/dtfgenetics/Thc/pull/2735",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47010648367",
+        "https://github.com/dtfgenetics/Thc/commit/90c4a8ec79285de27c0240eae7ef8952661832b2",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47328958943",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757618",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757522",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47672757568"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.database-recovery",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 5,
+        "userImpact": 4,
+        "productionExposure": 5,
+        "unblockValue": 5,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 76
+      },
+      "state": "queued",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "database-recovery-1",
+          "description": "Repair inventory configuration and record measured MySQL size and top table sizes without reading rows.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "database-recovery-2",
+          "description": "Verify latest backup with an isolated restore and document recovery; never restore over production as a test.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "database-recovery-3",
+          "description": "Record exact write-recovery and rollback evidence for the release owner.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Infrastructure with independent QA: Use the existing read-only inventory workflow; verify access and isolated backup restoration.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2729",
+        "https://github.com/dtfgenetics/Thc/issues/2615"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.delivery-ownership",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "queued",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "delivery-ownership-1",
+          "description": "Consolidate defect registers into Project OS with distinct work IDs, one active owner and leased scope for each package.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "delivery-ownership-2",
+          "description": "Detect overlapping active PR paths and semantic scopes, surface independent packages for parallel work, and avoid duplicate PRs.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "delivery-ownership-3",
+          "description": "Ship reusable local regression commands and automated exact-head merge-readiness reporting with commit and test evidence.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "delivery-ownership-4",
+          "description": "Measure throughput by closed acceptance packages, not PR counts; flag regressions and unavailable evidence.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "delivery-ownership-5",
+          "description": "Revalidate retirement manifest entries and preserve unique commits before archiving obsolete repositories, branches and workflows.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "CI runner diagnostics #2755 merged at 158d12c52721bcd4fec6c8c97a9374f6b5eae069; exact head 2bfffa7fcfe1d8acb07ff5dbcbc0e150a9172c2a Project OS CI and CodeQL passed. This is partial infrastructure evidence only.",
+      "nextAction": "Completion Dashboard / QA: integrate existing queue validation, exact-head ownership and deduplicated blockers through #2736; Release Gate must verify production-neutral rollout.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2176",
+        "data/project-os/definitions-of-done.json",
+        "https://github.com/dtfgenetics/Thc/pull/2755",
+        "https://github.com/dtfgenetics/Thc/commit/158d12c52721bcd4fec6c8c97a9374f6b5eae069",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47666149099",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47666149098",
+        "https://github.com/dtfgenetics/Thc/pull/2736"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.shared-assets",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "blocked",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "shared-assets-1",
+          "description": "Document duplicate implementation and remove only verified unused dependencies.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "shared-assets-2",
+          "description": "Measure package sizes and verify route-specific asset loading and shared navigation or chart components where used.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "shared-assets-3",
+          "description": "Optimize scientific images and 3D models without removing approved originals; validate missing paths in deployed artifacts.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "shared-assets-4",
+          "description": "Finish responsive homepage artwork and record mobile and desktop performance against the prior Lighthouse baseline.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": "Atlas exact-content verifier #2770 reports the qualification ZIP mismatches live files: three JS lengths differ and SVG is 404. Current deployed parity not established.",
+      "lastAction": "Merged read-only Atlas verifier #2770 at 4b5185a57122b755980c83f5cc658b40932674ea; exact head e8401f45ae5f4f1e60bdc4a293a11863094b5462 qualification and CodeQL succeeded. PR-reported readback failure is not live acceptance.",
+      "nextAction": "Release Gate / Atlas owner: use the existing four-file qualification and exact readback gate after a protected release; homepage responsive artwork remains under #2733.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2733",
+        "https://github.com/dtfgenetics/Thc/issues/2308",
+        "https://github.com/dtfgenetics/Thc/pull/2726",
+        "https://github.com/dtfgenetics/Thc/pull/2770",
+        "https://github.com/dtfgenetics/Thc/commit/4b5185a57122b755980c83f5cc658b40932674ea",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47671100999",
+        "https://github.com/dtfgenetics/Thc/actions/runs/47671101225"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-06T19:21:06Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.education-acceptance",
+      "project": "education",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "queued",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "education-acceptance-1",
+          "description": "Verify 420 lesson routes, 21 hubs and search against the source manifest on mobile and desktop.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "education-acceptance-2",
+          "description": "Complete the shared Academy engine: timed grading, saved answers, identity and printable certificate with end-to-end regression.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "education-acceptance-3",
+          "description": "Use reusable scientific visualization where appropriate; keep general educational lessons ungraded.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Education engineering / independent QA: Reconcile existing lesson PRs before opening new work; validate the canonical lesson manifest and Academy workflow.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Thc/pull/2724",
+        "https://github.com/dtfgenetics/Thc/pull/2725",
+        "https://dtfseeds.com/sitemap.xml"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.applications-acceptance",
+      "project": "tools",
+      "ownerRepo": "dtfgenetics/Tools",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "queued",
+      "dependencies": [
+        "growlens.measured-context-r3"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "applications-acceptance-1",
+          "description": "Validate pH, VPD, EC/TDS, PPFD and DLI numerical accuracy with independent fixtures and shared calculation code where appropriate.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "applications-acceptance-2",
+          "description": "Complete GrowLens evidence and uncertainty reasoning without superseding the existing measured-context verification, and validate data recovery.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "applications-acceptance-3",
+          "description": "Finish Plant and Terpene Atlases and interactive Science Labs; verify shared charts and mobile interactions.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Application engineering / independent QA: Reuse active application heads; complete one full workflow at a time.",
+      "evidence": [
+        "https://github.com/dtfgenetics/Tools",
+        "https://dtfseeds.com/tools/"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.games-acceptance",
+      "project": "games",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "queued",
+      "dependencies": [
+        "games.high-lines-control-bridge-r4",
+        "games.pheno-hunter-core-r3"
+      ],
+      "acceptanceCriteria": [
+        {
+          "id": "games-acceptance-1",
+          "description": "Complete functional play-throughs on desktop and mobile for each game, including controls, reset and recovery.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "games-acceptance-2",
+          "description": "Reuse shared rendering, input and save infrastructure without duplicating active game packages.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "games-acceptance-3",
+          "description": "Verify release fingerprints and document recovery per game.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Game engineering / independent QA: Use existing owned game PRs and finish play-throughs before classifying games as complete.",
+      "evidence": [
+        "https://dtfseeds.com/games/"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
+        "completedAt": null
+      }
+    },
+    {
+      "workItemId": "thc-control.release-acceptance",
+      "project": "platform",
+      "ownerRepo": "dtfgenetics/Thc",
+      "priority": {
+        "severity": 3,
+        "userImpact": 4,
+        "productionExposure": 3,
+        "unblockValue": 3,
+        "ageDays": 0,
+        "complexity": 3,
+        "collisionRisk": 2,
+        "score": 46
+      },
+      "state": "queued",
+      "dependencies": [],
+      "acceptanceCriteria": [
+        {
+          "id": "release-acceptance-1",
+          "description": "Run route crawl, browser interactions, numerical and accessibility regression and desktop/mobile performance for affected applications.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "release-acceptance-2",
+          "description": "Validate database and API security; verify seed purchases stay disabled without creating orders.",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "release-acceptance-3",
+          "description": "Require exact commit, local and CI results, independent production acceptance and rollback evidence; no critical open defect or HTTP-only completion.",
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "branch": null,
+      "pullRequest": null,
+      "baseSha": null,
+      "headSha": null,
+      "lease": null,
+      "tests": [],
+      "deployment": {
+        "state": "not_verified",
+        "fingerprint": null,
+        "verifiedAt": null
+      },
+      "blocker": null,
+      "lastAction": "Mapped existing work into the canonical queue; no application marked complete.",
+      "nextAction": "Quality assurance and Security, independent of release writer: Use the existing acceptance contracts; record exact production bundles and observed behavior.",
+      "evidence": [
+        "data/project-os/acceptance-manifests.json",
+        "data/project-os/deployment-fingerprint-contract.json"
+      ],
+      "timestamps": {
+        "createdAt": "2026-12-03T03:28:00Z",
+        "updatedAt": "2026-12-03T03:28:00Z",
         "completedAt": null
       }
     }
