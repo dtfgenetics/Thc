@@ -30,7 +30,20 @@ await mkdir(backupDir, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const esc = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 const rendered = value => typeof value === 'string' ? value : (value?.rendered || value?.raw || '');
-const plain = (value = '') => String(value).replace(/<[^>]+>/g, ' ').replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
+// Tag removal by index scanning, not regex (js/bad-tag-filter).
+const plain = (value = '') => {
+  const text = String(value);
+  let out = '', cursor = 0;
+  for (;;) {
+    const open = text.indexOf('<', cursor);
+    if (open === -1) { out += text.slice(cursor); break; }
+    out += text.slice(cursor, open) + ' ';
+    const close = text.indexOf('>', open);
+    if (close === -1) break;
+    cursor = close + 1;
+  }
+  return out.replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
+};
 
 async function request(path, options = {}) {
   if (typeof path !== 'string' || !path.startsWith('/wp-json/')) {
@@ -111,17 +124,19 @@ async function updatePage(page, content, title) {
   }
   // The snapshot filename is built from API-returned id/slug; validate
   // both so a malformed slug can never traverse out of backupDir.
-  if (!Number.isSafeInteger(page.id) || page.id <= 0 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug || '')) {
-    throw new Error(`Learning V3 page identity is not filename-safe (id=${page.id}, slug=${page.slug}); refusing to snapshot or mutate.`);
+  const pageId = page.id;
+  const pageSlug = page.slug;
+  if (!Number.isSafeInteger(pageId) || pageId <= 0 || typeof pageSlug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pageSlug)) {
+    throw new Error(`Learning V3 page identity is not filename-safe (id=${pageId}, slug=${pageSlug}); refusing to snapshot or mutate.`);
   }
-  const snapshot = {id:page.id,slug:page.slug,parent:page.parent,status:page.status,title:{raw:page.title.raw},content:{raw:page.content.raw}};
-  await writeFile(join(backupDir, `page-${page.id}-${page.slug}-before.json`), `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
-  await request(`/wp-json/wp/v2/pages/${page.id}`, {
+  const snapshot = {id:pageId,slug:pageSlug,parent:page.parent,status:page.status,title:{raw:page.title.raw},content:{raw:page.content.raw}};
+  await writeFile(join(backupDir, `page-${pageId}-${pageSlug}-before.json`), `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
+  await request(`/wp-json/wp/v2/pages/${pageId}`, {
     method: 'POST',
     body: JSON.stringify({ content, title, status: 'publish' })
   });
-  const {body:stored} = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
-  if (Number(stored?.id) !== Number(page.id) || stored?.status !== 'publish' ||
+  const {body:stored} = await request(`/wp-json/wp/v2/pages/${pageId}?context=edit`);
+  if (Number(stored?.id) !== pageId || stored?.status !== 'publish' ||
       stored?.content?.raw !== content || stored?.title?.raw !== title) {
     throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification; stop publication and retain recovery snapshot.`);
   }
