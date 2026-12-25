@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
+import { isUnchangedPublishedPage, updateOwnedLayer, wordpressPublisherRequest } from './lib/wordpress-publisher-request.mjs';
 import {buildWordPressPageQuery,requireSingleWordPressPage} from './wordpress-learning-page-query.mjs';
 
 const site=(process.env.WP_SITE_URL||'https://dtfseeds.com').replace(/\/$/,'');
@@ -12,23 +13,12 @@ const literaturePath=process.env.TOPIC_LITERATURE_PATH||'site/wordpress/educatio
 const backupRoot=process.env.BACKUP_ROOT||'/tmp/dtf-topic-expansions-v4';
 if(!user||!pass) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are required');
 const auth=`Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`;
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=(v='')=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
 const rendered=v=>typeof v==='string'?v:(v?.raw||v?.rendered||'');
 
-async function request(path,options={}){
-  let last;
-  for(let attempt=1;attempt<=6;attempt+=1){
-    try{
-      const response=await fetch(`${site}${path}`,{...options,redirect:'follow',signal:AbortSignal.timeout(60000),headers:{Authorization:auth,Accept:'application/json','User-Agent':'DTFSeeds-Topic-Expansion-V4/1.0',...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
-      const text=await response.text();let body=text;try{body=text?JSON.parse(text):null}catch{}
-      if((response.status===429||response.status>=500)&&attempt<6){await sleep(attempt*1500);continue}
-      if(!response.ok) throw new Error(`${options.method||'GET'} ${path} failed (${response.status}): ${typeof body==='string'?body.slice(0,600):JSON.stringify(body).slice(0,600)}`);
-      return body;
-    }catch(error){last=error;if(attempt<6)await sleep(attempt*1500)}
-  }
-  throw last;
-}
+const request = wordpressPublisherRequest({
+  site, headers: { Authorization: auth, Accept: 'application/json', 'User-Agent': 'DTFSeeds-Topic-Expansion-V4/1.0' }
+});
 
 const expansions=JSON.parse(await readFile(expansionPath,'utf8'));
 const literature=JSON.parse(await readFile(literaturePath,'utf8'));
@@ -72,6 +62,12 @@ function insertBeforeVisuals(content,newBlock){
   }
   return `${css}${content.slice(0,at)}${newBlock}\n${content.slice(at)}`;
 }
+function renderLayer(current, nextBlock) {
+  return updateOwnedLayer(current,
+    /<style\s+id=["']dtf-learning-v4-expansion-style["'][^>]*>[\s\S]*?<\/style>/gi,
+    /<!-- dtf-topic-expansion-v4:start -->[\s\S]*?<!-- dtf-topic-expansion-v4:end -->/gi,
+    css, nextBlock, () => insertBeforeVisuals(strip(current), nextBlock));
+}
 async function getPage(slug,parentId=null){const rows=await request(buildWordPressPageQuery(slug,{parentId,perPage:10}));return requireSingleWordPressPage(rows,{slug,parentId})}
 const stamp=new Date().toISOString().replace(/[-:.]/g,'');const backupDir=join(backupRoot,`topic-expansions-v4-${stamp}`);await mkdir(backupDir,{recursive:true});
 const learnPage=await getPage('learn');
@@ -80,9 +76,14 @@ for(const [id,item] of Object.entries(expansions.topics)){
   const topic=topicIndex.get(id);const slug=String(topic.route||'').split('/').filter(Boolean).at(-1);if(!slug)throw new Error(`${id}: invalid route`);
   const page=await getPage(slug,learnPage.id);let content=strip(rendered(page.content));
   if(!content.includes(`data-dtf-topic="${id}"`))throw new Error(`${id}: current page is not the expected V3 topic owner`);
-  const next=insertBeforeVisuals(content,block(id,item));
+  const next=renderLayer(rendered(page.content),block(id,item));
   await writeFile(join(backupDir,`${id}-before.json`),`${JSON.stringify(page,null,2)}\n`);
-  if(apply)await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
-  results.push({id,route:topic.route,pageId:page.id,sections:item.sections.length});
+  const action = !apply ? 'dry-run' : isUnchangedPublishedPage(page,next) ? 'unchanged' : 'updated';
+  if(action === 'updated') {
+    await request(`/wp-json/wp/v2/pages/${page.id}`,{method:'POST',body:JSON.stringify({content:next,status:'publish'})});
+    const fresh = await request(`/wp-json/wp/v2/pages/${page.id}?context=edit`);
+    if (!isUnchangedPublishedPage(fresh, next)) throw new Error(`${id}: published content failed read-back verification; stopping publisher`);
+  }
+  results.push({id,route:topic.route,pageId:page.id,sections:item.sections.length,action});
 }
 const report={generatedAt:new Date().toISOString(),apply,topicCount:results.length,results};await writeFile(join(backupRoot,'topic-expansions-v4-report.json'),`${JSON.stringify(report,null,2)}\n`);await writeFile(join(backupDir,'topic-expansions-v4-report.json'),`${JSON.stringify(report,null,2)}\n`);console.log(JSON.stringify(report,null,2));
