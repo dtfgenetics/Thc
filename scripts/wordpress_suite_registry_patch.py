@@ -49,6 +49,7 @@ SHARED_EXACT_FILES = (
     "assets/thc-fertigation-audit-v1.mjs",
     "assets/thc-history-core-v1.mjs",
     "assets/thc-light-lab-math-v1.mjs",
+    "assets/thc-light-lab-device-policy-v1.mjs",
     "assets/thc-light-lab-browser-calibration-v1.mjs",
     "assets/thc-light-lab-calibration-session-v1.mjs",
     "assets/thc-light-lab-calibration-ui-v1.mjs",
