@@ -49,17 +49,21 @@ function bindAnatomyIndex(root){
       document.querySelector('#interactive-plant')?.scrollIntoView({block:'start'});
     }
   };
+  // Plain words people actually type, mapped to the technical terms in data.
+  const synonyms={roots:'root',hairs:'root hair',leaf:'leaflet blade',leaves:'leaflet blade',flower:'inflorescence bract stigma',flowers:'inflorescence bract stigma',bud:'axillary bud inflorescence',buds:'axillary bud inflorescence',resin:'trichome gland',crystals:'trichome gland',crystal:'trichome gland',stem:'vascular xylem phloem',trunk:'stem vascular',joint:'node',joints:'node',veins:'vein vascular',vein:'vascular',water:'xylem root',food:'phloem assimilate',sugar:'phloem stigma',pollen:'reproductive stigma',seed:'reproductive',smell:'trichome terpene'};
+  const expandQuery=(q)=>q.split(/\s+/).filter(Boolean).flatMap(word=>[word,...(synonyms[word]||'').split(' ')]).filter(Boolean);
   const render=(items)=>{
     const q=(search.value||'').trim().toLowerCase();
+    const terms=expandQuery(q);
     const wantedScale=scale.value;
     const wantedRep=representation.value;
     const visible=items.filter(item=>{
       const hay=[item.label,item.detail,item.copy,item.id,item.systemId,item.limitation,item.representation,item.scale].join(' ').toLowerCase();
-      return (selectedId ? item.id===selectedId : !q||hay.includes(q))&&(wantedScale==='all'||wantedScale===item.scale)&&(wantedRep==='all'||wantedRep===item.representation);
+      return (selectedId ? item.id===selectedId : !terms.length||terms.some(term=>hay.includes(term)))&&(wantedScale==='all'||wantedScale===item.scale)&&(wantedRep==='all'||wantedRep===item.representation);
     });
     count.textContent=`${visible.length} of ${items.length} structures`;
     if(!visible.length){
-      grid.innerHTML='<p>No matching structures. Try another term or reset the filters.</p>';
+      grid.innerHTML='<p>No matching structures. Try a plain word like roots, leaves, flower, or resin — or reset the filters.</p>';
       return;
     }
     grid.innerHTML=visible.map(item=>{const related=items.filter(x=>x.systemId===item.systemId&&x.id!==item.id).slice(0,3);return `<article class="anatomy-index-card" data-structure-id="${esc(item.id)}" tabindex="-1"><div class="anatomy-badges"><span class="anatomy-scale">${esc(labelFor(item.scale))}</span><span class="anatomy-representation ${esc(item.representation)}">${esc(labelFor(item.representation))}</span></div><h3>${esc(item.label)}</h3><p class="anatomy-detail">${esc(item.detail||'')}</p><p>${esc(item.copy||'')}</p><p class="anatomy-limitation"><strong>Representation:</strong> ${esc(item.limitation||'')}</p>${related.length?`<p class="anatomy-detail"><strong>Related:</strong> ${related.map(x=>`<button type="button" data-related-id="${esc(x.id)}" aria-label="Show ${esc(x.label)}">${esc(x.label)}</button>`).join(' · ')}</p>`:''}<div><button type="button" data-focus-id="${esc(item.id)}">Inspect structure</button><a href="${esc(item.route)}">Open system →</a></div></article>`}).join('');
