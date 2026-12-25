@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-CHEM-004",
+  "title": "Terpene Analytics, Chemovar Classification, and Evidence-Language Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide sampling, analytical-comparability, classification, and evidence-language records for THC-ENC-258 through THC-ENC-260.",
+  "lessonIds": [
+    "THC-ENC-258",
+    "THC-ENC-259",
+    "THC-ENC-260"
+  ],
+  "sections": [
+    {
+      "id": "analytical-variation",
+      "supportsLesson": "THC-ENC-258",
+      "title": "Terpene Sampling and Analytical Comparability Record",
+      "fields": [
+        "Target lot / population",
+        "Plants / units sampled",
+        "Locations / tissue positions",
+        "Mass / randomization / compositing",
+        "Biological replicates",
+        "Fresh / dry basis",
+        "Moisture / aW",
+        "Grinding / homogenization",
+        "Storage before analysis",
+        "Headspace / extraction method",
+        "Instrument / column / program",
+        "Standards / internal standards",
+        "Calibration range",
+        "Analyte list",
+        "Retention / spectral evidence",
+        "Isomer resolution",
+        "LOD / LOQ",
+        "Recovery / precision / uncertainty",
+        "Absolute concentration",
+        "Percent-of-profile",
+        "Normalization / moisture correction"
+      ],
+      "decisionPrompt": "Are two terpene datasets analytically comparable enough for a biological interpretation?"
+    },
+    {
+      "id": "chemovar",
+      "supportsLesson": "THC-ENC-259",
+      "title": "Chemovar Classification Record",
+      "fields": [
+        "Plant / lot ID",
+        "Propagation source",
+        "Clone / seed lot",
+        "Breeder / source claim",
+        "Pedigree documentation",
+        "Chain of custody",
+        "Cannabinoid profile",
+        "Volatile profile",
+        "Units / sample plan / lab / date",
+        "Postharvest state",
+        "Variables included in model",
+        "Scaling / transformation",
+        "Distance / model method",
+        "Cluster definition",
+        "Training / validation procedure",
+        "Marker / sequencing evidence if genetics claimed",
+        "Commercial label",
+        "Chemical cluster",
+        "Sensory description",
+        "Effect report"
+      ],
+      "decisionPrompt": "Is the classification chemical, genetic, commercial, or sensory—and are those categories being kept distinct?"
+    },
+    {
+      "id": "entourage",
+      "supportsLesson": "THC-ENC-260",
+      "title": "Entourage-Claim Evidence Record",
+      "fields": [
+        "Named compounds / extract",
+        "Dose / concentration",
+        "Ratio",
+        "Route / timing",
+        "Comparator",
+        "Endpoint",
+        "Proposed mechanism",
+        "Evidence level",
+        "Additivity / antagonism / potentiation / synergy model",
+        "Pharmacokinetic / pharmacodynamic distinction",
+        "Sample size",
+        "Effect estimate",
+        "Variability / interval",
+        "Multiplicity",
+        "Replication",
+        "Prespecified vs exploratory",
+        "Translation boundary to whole flower / product"
+      ],
+      "decisionPrompt": "What exact interaction was tested, at what evidence level, and how far can the result responsibly be generalized?"
+    }
+  ],
+  "qualityRules": [
+    "A certificate describes the tested sample and method, not every unit in a lot.",
+    "Check units, sample basis, preparation, and analytical method before comparing labs.",
+    "Keep chemovar, genotype, pedigree, product name, and effect reports separate.",
+    "Define interaction models rather than using 'entourage' as a catch-all conclusion.",
+    "State translation limits explicitly when evidence comes from isolated compounds, cells, animals, or specific human dosing."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

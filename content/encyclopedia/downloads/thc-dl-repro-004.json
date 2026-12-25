@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-REPRO-004",
+  "title": "Seed Maturation, Intersex Monitoring, Reversion, Flower Maturity, and Reproductive Records Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide seed-lot, reproductive-stability, reversion, maturity, and lineage records for THC-ENC-216 through THC-ENC-220.",
+  "lessonIds": [
+    "THC-ENC-216",
+    "THC-ENC-217",
+    "THC-ENC-218",
+    "THC-ENC-219",
+    "THC-ENC-220"
+  ],
+  "sections": [
+    {
+      "id": "seed-maturation",
+      "supportsLesson": "THC-ENC-216",
+      "title": "Seed Maturation and Harvest Record",
+      "fields": [
+        "Cross ID",
+        "Seed parent / pollen parent",
+        "Pollination date / exposure window",
+        "Inflorescence positions sampled",
+        "Mature / semi-mature / immature / damaged / aborted seed",
+        "Harvest date",
+        "Plant / branch ID",
+        "Single-pass / staggered harvest",
+        "Drying interval",
+        "Cleaning method",
+        "Container ID",
+        "Storage start date",
+        "Germination / viability sample size",
+        "Test conditions / result"
+      ],
+      "decisionPrompt": "Is seed maturity supported by representative lot observations and viability testing rather than appearance alone?"
+    },
+    {
+      "id": "intersex",
+      "supportsLesson": "THC-ENC-217",
+      "title": "Intersex Monitoring Record",
+      "fields": [
+        "Genotype / plant ID",
+        "Prior instability history",
+        "Date / branch / flower position",
+        "Structure type / abundance",
+        "Photo reference",
+        "Photoperiod interruptions",
+        "Temperature / water / root-zone events",
+        "Pruning / injury / disease pressure",
+        "Anthesis / visible pollen release",
+        "Recipient zones potentially exposed",
+        "Isolation / removal action",
+        "Recurrence",
+        "Seed incidence",
+        "Related-plant observations"
+      ],
+      "decisionPrompt": "What reproductive phenotype was observed, and is any proposed causal factor supported or merely temporally associated?"
+    },
+    {
+      "id": "reversion",
+      "supportsLesson": "THC-ENC-218",
+      "title": "Reversion and Reflowering Record",
+      "fields": [
+        "Genotype / plant ID",
+        "Flower-induction dates / photoperiod",
+        "Return-to-long-day date",
+        "Later reflowering date / photoperiod",
+        "Internode length",
+        "Branch emergence",
+        "Leaf-form changes",
+        "Old floral tissue status",
+        "Pruning / root-zone / health changes",
+        "New inflorescence timing / location"
+      ],
+      "decisionPrompt": "What developmental features reverted, what persisted from prior flowering, and how does the second transition differ from the first?"
+    },
+    {
+      "id": "maturity",
+      "supportsLesson": "THC-ENC-219",
+      "title": "Flower Senescence and Maturity Record",
+      "fields": [
+        "Plant / flower ID",
+        "Developmental-age reference",
+        "Branch / flower position",
+        "Microscope / magnification",
+        "Clear / cloudy / amber / collapsed / missing trichome counts",
+        "Stigma-color score",
+        "Photo reference",
+        "Matched chemistry sample date",
+        "Laboratory / method",
+        "Analytes / concentrations / moisture basis",
+        "Harvest objective"
+      ],
+      "decisionPrompt": "Which maturity indicators are morphological and which are analytical, and how are they being combined for the stated harvest objective?"
+    },
+    {
+      "id": "records",
+      "supportsLesson": "THC-ENC-220",
+      "title": "Reproductive and Seed-Batch Documentation Record",
+      "fields": [
+        "Seed-parent ID",
+        "Pollen-parent ID",
+        "Source / generation / pedigree",
+        "Cross ID",
+        "Pollination date",
+        "Pollen batch",
+        "Receiving branch / plant",
+        "Containment method",
+        "Contamination risk",
+        "Harvest date",
+        "Seed-lot ID",
+        "Maturity observations",
+        "Seed count / weight",
+        "Cleaning / sorting",
+        "Storage container / location / conditions",
+        "Germination / viability test",
+        "Progeny population size",
+        "Selection decisions",
+        "Retained / discarded plant IDs"
+      ],
+      "decisionPrompt": "Can every progeny plant be traced back to a documented seed lot and reproductive event without filling unknown ancestry from memory?"
+    }
+  ],
+  "qualityRules": [
+    "Record asynchronous seed maturation rather than forcing one lot-wide visual label.",
+    "Treat intersex cause as a hypothesis unless evidence supports causation.",
+    "Preserve developmental history through reversion and reflowering.",
+    "Keep trichome/stigma observations separate from chemical assays.",
+    "Unknown parentage remains unknown until evidence resolves it."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

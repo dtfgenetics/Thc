@@ -13,9 +13,23 @@ more.type='button';
 more.className='search-load-more';
 more.textContent='Show more resources';
 more.hidden=true;
-more.setAttribute('aria-label','Show more education resources');
 results.after(more);
-more.addEventListener('click',()=>{shown+=PAGE_SIZE;render()});
+function showMore(){
+  const firstNew=shown;
+  shown+=PAGE_SIZE;
+  render();
+  // Newly revealed results precede the button in tab order. Start there,
+  // including when the last page hides the button.
+  results.querySelectorAll('.search-card h2 a')[firstNew]?.focus();
+}
+more.addEventListener('click',showMore);
+const reset=document.createElement('button');
+reset.type='button';
+reset.textContent='Reset search';
+reset.hidden=true;
+reset.dataset.searchReset='';
+filterHost.append(reset);
+reset.addEventListener('click',resetFilters);
 let documents=[];
 let fuse=null;
 let activeType='all';
@@ -77,19 +91,22 @@ function render(){
   status.textContent=q
     ? `${count} result${count===1?'':'s'} for “${q}”`
     : `${count} education resource${count===1?'':'s'} available`;
+  if(activeType!=='all')status.textContent+=` · ${activeType}`;
   if(rows.length<count)status.textContent+=` · showing ${rows.length} of ${count}`;
+  reset.hidden=!q&&activeType==='all';
   more.hidden=rows.length>=count;
   more.textContent=`Show more resources (${Math.max(0,count-rows.length)} remaining)`;
   results.innerHTML=rows.length?rows.map(item=>{const match=q?explainSearchMatch(item,q):null;return `
     <article class="search-card">
-      <div class="search-meta"><span>${esc(item.type)}</span><code>${esc(item.id)}</code></div>
+      <div class="search-meta"><span>${esc(item.type)}</span></div>
       <h2><a href="${esc(item.route)}">${esc(item.title)}</a></h2>
       <p>${esc(item.summary)}</p>
       ${match?`<p class="search-match"><strong>Why this matched:</strong> ${esc(match.label)} · ${esc(match.snippet)}</p>`:''}
-      <div class="search-keywords">${(item.keywords||[]).slice(0,6).map(k=>`<span>${esc(k)}</span>`).join('')}</div>
-      <a class="open-link" href="${esc(item.route)}">Open resource →</a>
+      <details class="search-details"><summary>Resource details</summary><code>${esc(item.id)}</code>
+        <div class="search-keywords">${(item.keywords||[]).slice(0,6).map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+      </details>
     </article>`}).join('')
-    : '<div class="empty"><strong>No matching resource found.</strong><span>Try a broader term such as roots, VPD, pests, lighting, cloning, pH, EC, trichomes or breeding.</span></div>';
+    : '<div class="empty"><strong>No matching resource found.</strong><span>Try a shorter term, choose All, or reset your search.</span></div>';
 }
 
 function selectType(type){
@@ -100,6 +117,11 @@ function selectType(type){
   });
   syncUrl();
   render();
+}
+function resetFilters(){
+  input.value='';
+  selectType('all');
+  input.focus();
 }
 filterHost.addEventListener('click',event=>{
   const button=event.target.closest('[data-search-filter]');

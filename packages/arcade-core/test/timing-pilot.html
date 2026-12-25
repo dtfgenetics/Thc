@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Core | Center Strike</title>
+<style>body{margin:0;background:#081810;color:white;font:1rem system-ui}main{max-width:900px;margin:auto}#game{height:75dvh;min-height:340px}</style>
+<main><h1>Center Strike</h1><p>Press Strike when the marker is in the center zone. Five hits on separate passes win. A miss resets your streak.</p><div id="game"></div><p><button id="diagnostics" type="button">Read diagnostics</button> <button id="restart" type="button">Remount engine</button></p><pre id="output" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></main>
+<script type="module">
+import { CenterStrike } from '../dist/demo/CenterStrike.js';
+import { Engine } from '../dist/index.js';
+const host = document.querySelector('#game'), output = document.querySelector('#output');
+const cueBase = new URL('./assets/', location.href).href;
+let engine = new Engine(host, new CenterStrike(cueBase));
+const read = () => { output.textContent = JSON.stringify(engine.getDiagnostics(), null, 2); };
+document.querySelector('#diagnostics').addEventListener('click', read);
+document.querySelector('#restart').addEventListener('click', () => {
+  engine.destroy();
+  engine = new Engine(host, new CenterStrike(cueBase));
+  read();
+});
+window.addEventListener('pagehide', event => { if (!event.persisted) engine.destroy(); });
+</script></html>

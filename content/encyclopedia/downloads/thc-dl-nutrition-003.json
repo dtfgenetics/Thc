@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-NUTRI-003",
+  "title": "Symptom Location, pH, Alkalinity, EC, and PPM/TDS Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide method-controlled diagnostic and water/solution chemistry records for THC-ENC-131 through THC-ENC-135.",
+  "lessonIds": [
+    "THC-ENC-131",
+    "THC-ENC-132",
+    "THC-ENC-133",
+    "THC-ENC-134",
+    "THC-ENC-135"
+  ],
+  "sections": [
+    {
+      "id": "mobility",
+      "supportsLesson": "THC-ENC-131",
+      "title": "Symptom Location and Nutrient-Mobility Record",
+      "fields": [
+        "Plant / node / leaf age",
+        "Upper / lower canopy",
+        "Vein / margin / interveinal pattern",
+        "Population / irrigation-zone map",
+        "Input / root-zone pH / EC",
+        "Roots / moisture / temperature",
+        "Tissue / solution analysis",
+        "Correction date",
+        "New-growth response",
+        "Residual uncertainty"
+      ],
+      "decisionPrompt": "How much diagnostic weight should tissue age and symptom position receive relative to system measurements?"
+    },
+    {
+      "id": "ph",
+      "supportsLesson": "THC-ENC-132",
+      "title": "Solution and Root-Zone pH Record",
+      "fields": [
+        "Meter / probe",
+        "Calibration buffers / slope",
+        "Sample type",
+        "Collection / extraction method",
+        "Temperature / timing",
+        "Alkalinity / fertilizer N form",
+        "Substrate / lime",
+        "Irrigation fraction",
+        "pH trend",
+        "Correction / recheck"
+      ],
+      "decisionPrompt": "Are pH values comparable by method and location, and what does the trend mean for this root-zone system?"
+    },
+    {
+      "id": "alkalinity",
+      "supportsLesson": "THC-ENC-133",
+      "title": "Alkalinity / Hardness / Acid-Requirement Record",
+      "fields": [
+        "Water pH",
+        "Alkalinity",
+        "Bicarbonate / carbonate",
+        "Hardness / Ca / Mg / Na / Cl / sulfate",
+        "Target residual alkalinity",
+        "Batch / flow volume",
+        "Acid product / density / equivalents",
+        "Independent calculation check",
+        "Injector / material compatibility",
+        "Safety controls",
+        "Treated-water verification"
+      ],
+      "decisionPrompt": "What acid demand is supported by the water analysis, and is the calculation independently verified and safely controlled?"
+    },
+    {
+      "id": "ec",
+      "supportsLesson": "THC-ENC-134",
+      "title": "EC and Salinity Record",
+      "fields": [
+        "Meter / cell constant",
+        "Calibration standard",
+        "Reference temperature",
+        "Sample location / method",
+        "Raw EC",
+        "pH / temperature",
+        "Source-water ions",
+        "Fertilizer formula",
+        "Substrate / recirculation",
+        "Crop moisture / wilting / roots",
+        "Correction / recheck"
+      ],
+      "decisionPrompt": "Does elevated EC reflect fertilizer concentration, background salts, water loss, or another ionic source?"
+    },
+    {
+      "id": "ppm",
+      "supportsLesson": "THC-ENC-135",
+      "title": "PPM/TDS Conversion Record",
+      "fields": [
+        "Displayed unit",
+        "Raw EC retained",
+        "Conversion factor",
+        "Meter model / mode",
+        "Defined substance",
+        "Elemental vs oxide basis",
+        "Product analysis",
+        "Density / dilution",
+        "Final volume",
+        "Independent calculation"
+      ],
+      "decisionPrompt": "Is the reported ppm a true mass concentration of a named substance or merely an EC-derived display value?"
+    }
+  ],
+  "qualityRules": [
+    "Record method with every pH/EC value.",
+    "Retain raw EC before TDS conversion.",
+    "Do not compare root-zone methods as though they are interchangeable.",
+    "Separate alkalinity from pH and hardness.",
+    "Use independent checks for acid calculations."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

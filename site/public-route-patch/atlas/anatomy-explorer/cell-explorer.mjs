@@ -61,9 +61,10 @@ if(launch&&host&&controls&&status&&focus){
    const cellCenter=cellBounds.getCenter(new THREE.Vector3());
    const cellRadius=cellBounds.getBoundingSphere(new THREE.Sphere()).radius;
    let fittedDistance=0;
-   function render(){renderer.render(scene,camera);}
+   // Do not fit the camera or render against a collapsed scale panel.
+   function render(){if(host.clientWidth>0&&host.clientHeight>0)renderer.render(scene,camera);}
    function resize(){
-    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;
+    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;
     const vertical=THREE.MathUtils.degToRad(camera.fov)/2,horizontal=Math.atan(Math.tan(vertical)*camera.aspect);
     const fit=1.08*cellRadius/Math.sin(Math.min(vertical,horizontal));
     const direction=camera.position.clone().sub(orbit.target).normalize();

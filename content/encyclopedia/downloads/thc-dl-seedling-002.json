@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-SEEDLING-002",
+  "title": "Seedling Nutrition, Damping-Off, Abnormality, Transplant, and Germination Failure Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide seedling chemistry, disease, classification, transplant, and failure-analysis records for THC-ENC-036 through THC-ENC-040.",
+  "lessonIds": [
+    "THC-ENC-036",
+    "THC-ENC-037",
+    "THC-ENC-038",
+    "THC-ENC-039",
+    "THC-ENC-040"
+  ],
+  "sections": [
+    {
+      "id": "nutrition",
+      "supportsLesson": "THC-ENC-036",
+      "title": "Seedling Nutrition and Salinity Record",
+      "fields": [
+        "Water / alkalinity",
+        "Fertilizer / batch / rate",
+        "Input pH / EC / temp",
+        "Meter calibration",
+        "Media charge / container",
+        "Root-zone pH / EC / sampling method",
+        "Root / cotyledon / leaf response",
+        "Correction / repeat measurement"
+      ],
+      "decisionPrompt": "Is the seedling response limited by nutrient supply, salinity, pH, root condition, or another stress?"
+    },
+    {
+      "id": "damping-off",
+      "supportsLesson": "THC-ENC-037",
+      "title": "Damping-Off Investigation Record",
+      "fields": [
+        "Incidence / total by tray / lot",
+        "Root / crown / hypocotyl symptoms",
+        "Media moisture / drainage / temp / RH / airflow",
+        "Seed / media / tray / water / tool pathways",
+        "Diagnostic sample / lab result",
+        "Isolation / sanitation / environmental correction",
+        "Follow-up incidence"
+      ],
+      "decisionPrompt": "Which organism or environmental condition is supported as the cause or predisposing factor for the damping-off syndrome?"
+    },
+    {
+      "id": "abnormality",
+      "supportsLesson": "THC-ENC-038",
+      "title": "Normal / Weak / Abnormal Seedling Record",
+      "fields": [
+        "Predefined class rule",
+        "Root / hypocotyl / cotyledon / apex / leaf structure",
+        "Development timeline",
+        "Growth trend",
+        "Seed lot / planting / moisture / pH / EC / disease evidence",
+        "Disposition / follow-up"
+      ],
+      "decisionPrompt": "Is the seedling merely delayed, structurally abnormal, diseased, environmentally injured, or unresolved?"
+    },
+    {
+      "id": "transplant",
+      "supportsLesson": "THC-ENC-039",
+      "title": "Transplant Readiness and Hardening Record",
+      "fields": [
+        "True-leaf growth / apex",
+        "Root occupancy / plug integrity",
+        "Pest/disease check",
+        "Destination media / pH / EC / light / wind",
+        "Acclimation schedule",
+        "Transplant depth / disturbance / irrigation",
+        "Recovery / survival / new growth",
+        "Deviation / adjustment"
+      ],
+      "decisionPrompt": "Can the seedling transition to the destination system without preventable hydraulic, light, or root injury?"
+    },
+    {
+      "id": "failure",
+      "supportsLesson": "THC-ENC-040",
+      "title": "Germination Test and Failure-Map Record",
+      "fields": [
+        "Decision question / sample / replicates",
+        "Protocol / environment / endpoint",
+        "Raw germination / emergence / seedling event data",
+        "Final germination / emergence / normal-seedling / survival metrics",
+        "Failure stage categories",
+        "Disposition / CAPA / retest"
+      ],
+      "decisionPrompt": "At which stage is the lot failing, and which evidence supports seed quality versus method/environment as the root cause?"
+    }
+  ],
+  "qualityRules": [
+    "EC is not nutrient identity.",
+    "Treat damping-off as a syndrome until evidence identifies cause.",
+    "Classify abnormalities with time-series evidence.",
+    "Transplant readiness is developmental, not calendar-based.",
+    "Failure analysis must preserve raw stage-specific counts."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

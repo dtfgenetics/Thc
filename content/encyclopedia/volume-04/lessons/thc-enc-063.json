@@ -24,11 +24,13 @@
   "coreScience": [
     "The light reactions occur in thylakoid membranes. Photosystem II absorbs photons and drives oxidation of water, releasing electrons, protons, and molecular oxygen. Electrons pass through carriers that help build a proton gradient. Photosystem I re-excites the electrons, supporting formation of NADPH, while ATP synthase uses the proton gradient to produce ATP. ATP and NADPH then power carbon fixation and other metabolism.",
     "Photon absorption can exceed the capacity to use excitation energy. Plants respond by adjusting antenna organization, redirecting electron flow, dissipating energy through non-photochemical quenching, and repairing damaged photosystem components. If input repeatedly exceeds protective and repair capacity, photoinhibition and oxidative damage can reduce performance.",
-    "Chlorophyll fluorescence can estimate how absorbed light is partitioned among photochemistry, regulated dissipation, and other losses. A single fluorescence value is not a universal stress score. Dark-adapted maximum quantum yield, operating efficiency, electron-transport estimates, and quenching parameters require different protocols and interpretations."
+    "Chlorophyll fluorescence can estimate how absorbed light is partitioned among photochemistry, regulated dissipation, and other losses. A single fluorescence value is not a universal stress score. Dark-adapted maximum quantum yield, operating efficiency, electron-transport estimates, and quenching parameters require different protocols and interpretations.",
+    "A stronger interpretation of photosynthetic light reactions, electron transport, and photoprotection requires connecting observations across biological scale. A visible leaf or canopy response is the integrated result of cellular processes, tissue transport, organ position, developmental state, and the environment experienced before measurement. The same outward phenotype can arise through different mechanisms, while the same mechanism can produce different visible outcomes depending on genotype and stage. Mechanistic conclusions are therefore strongest when structural observations are paired with direct physiological measurements, appropriate controls, repeated biological samples, and the environmental variables that determine substrate supply, energy balance, gas exchange, and carbon allocation."
   ],
   "cultivationRelevance": [
     "Increase light in steps after transplant, defoliation, environmental change, or low-light propagation. Acclimation changes pigment, leaf thickness, enzymes, and photoprotective capacity.",
-    "High PPFD risk rises when CO2 supply, leaf temperature, water status, root function, or nutrient supply constrains downstream carbon use. Light cannot be managed independently from the rest of physiology."
+    "High PPFD risk rises when CO2 supply, leaf temperature, water status, root function, or nutrient supply constrains downstream carbon use. Light cannot be managed independently from the rest of physiology.",
+    "For production decisions involving photosynthetic light reactions, electron transport, and photoprotection, define the specific function being evaluated and collect a baseline before changing the environment or treatment. Compare equivalent tissues or canopy positions and keep light, temperature, humidity, CO2, irrigation, root-zone state, and developmental stage in the record. This prevents a change in one physiological indicator from being treated automatically as improved whole-crop performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Outcome",
       "requirement": "Growth, bleaching, necrosis, leaf angle, recovery, and biomass response."
+    },
+    {
+      "field": "Integrated physiology protocol",
+      "requirement": "For photosynthetic light reactions, electron transport, and photoprotection, record plant and genotype identity, organ and canopy position, developmental stage, environmental history, the instrument or assay and calibration, measurement units and timing, biological and technical replicate structure, relevant light/temperature/RH/CO2/root-zone conditions, matched control or reference material, raw values, uncertainty, and the crop-level endpoint used to determine whether the physiological response had practical significance."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "More light always increases photochemistry: Downstream limits can cause saturation, protective dissipation, or damage."
   ],
   "evidenceLimits": [
-    "Apparent electron-transport rates are model-based estimates and depend on assumptions about absorption and energy partitioning. Whole-canopy carbon gain cannot be inferred from one top-leaf reading."
+    "Apparent electron-transport rates are model-based estimates and depend on assumptions about absorption and energy partitioning. Whole-canopy carbon gain cannot be inferred from one top-leaf reading.",
+    "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
   ],
   "crossLinks": "THC-ENC-062, THC-ENC-064–066, THC-ENC-072, and THC-ENC-101–120.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-001",
+      "title": "Cells, Chloroplasts, Photosynthesis, Carbon Fixation, and Net Carbon Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PESTS-003",
+  "title": "Leafminer, Caterpillar, Leafhopper, Root-Pest, and Mollusk Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide injury, organism, vector, and differential records for THC-ENC-291 through THC-ENC-295.",
+  "lessonIds": [
+    "THC-ENC-291",
+    "THC-ENC-292",
+    "THC-ENC-293",
+    "THC-ENC-294",
+    "THC-ENC-295"
+  ],
+  "sections": [
+    {
+      "id": "leafminers",
+      "supportsLesson": "THC-ENC-291",
+      "title": "Leafminer Injury and Organism Record",
+      "fields": [
+        "Plant / leaf ID",
+        "Serpentine / blotch mine",
+        "Leaf surface",
+        "Vein association",
+        "Frass pattern",
+        "Mine length / area",
+        "Active expansion",
+        "Larva / pupa / adult emergence",
+        "Morphology / magnification",
+        "Taxonomic confidence",
+        "Mined leaves per sample",
+        "Canopy position",
+        "Hotspot map",
+        "New active mines",
+        "Old empty mines",
+        "Caterpillar / beetle / abrasion / disease differential"
+      ],
+      "decisionPrompt": "Is an active leafminer present, which taxon is supported, and how much of the visible injury is historical?"
+    },
+    {
+      "id": "caterpillars",
+      "supportsLesson": "THC-ENC-292",
+      "title": "Caterpillar and Bud-Feeding Larva Record",
+      "fields": [
+        "Plant / flower ID",
+        "Larvae per defined sample",
+        "Approximate instar / size",
+        "Morphology",
+        "Feeding site",
+        "Identification confidence",
+        "Defoliation",
+        "Bud / seed feeding",
+        "Frass",
+        "Entry holes / tunneling",
+        "Stem swelling / wilt / breakage",
+        "Pheromone trap / lure / location",
+        "Adult catch / interval",
+        "Adult-to-larval lag",
+        "Field edge / interior",
+        "Cultivar / flower stage",
+        "Differentials"
+      ],
+      "decisionPrompt": "Which larval taxon and feeding mode are supported, and do adult trap data correspond with direct larval injury?"
+    },
+    {
+      "id": "leafhoppers",
+      "supportsLesson": "THC-ENC-293",
+      "title": "Beet Leafhopper and BCTV Evidence Record",
+      "fields": [
+        "Trap / sweep method",
+        "Leafhopper count / interval",
+        "Location / edge-interior",
+        "Identification confidence",
+        "Plant symptoms",
+        "Symptom onset / stage",
+        "BCTV assay / laboratory",
+        "Plant sample date",
+        "Strain info if available",
+        "Nearby hosts / weeds",
+        "Wind / movement timing",
+        "Vector present",
+        "Vector viruliferous evidence",
+        "Plant infected",
+        "Causal-link confidence"
+      ],
+      "decisionPrompt": "Which evidence state is established—vector present, viruliferous vector, infected plant, or epidemiologically linked transmission?"
+    },
+    {
+      "id": "root-pests",
+      "supportsLesson": "THC-ENC-294",
+      "title": "Root Aphid and Soil-Dwelling Invertebrate Record",
+      "fields": [
+        "Root / media sample ID",
+        "Organisms per defined sample",
+        "Life stage",
+        "Location / magnification",
+        "Taxonomic confidence",
+        "Root color / branching / lesions / sloughing",
+        "Crown condition",
+        "Alates / sticky-card captures",
+        "Aboveground symptoms",
+        "Substrate / irrigation / moisture",
+        "EC / pH context",
+        "Propagation / source links",
+        "Root-pathogen evidence",
+        "Non-pest soil organisms considered"
+      ],
+      "decisionPrompt": "Is the organism a demonstrated root-associated pest, an incidental soil inhabitant, or an unresolved finding relative to the root symptoms?"
+    },
+    {
+      "id": "mollusks",
+      "supportsLesson": "THC-ENC-295",
+      "title": "Slug, Snail, and Seedling-Injury Record",
+      "fields": [
+        "Seedling / plot ID",
+        "Irregular holes / edge feeding",
+        "Severed / collapsed seedlings",
+        "Plant age",
+        "Live slug / snail observation",
+        "Slime trails",
+        "Eggs / size",
+        "Observation time",
+        "Shelter sites",
+        "Rain / irrigation",
+        "Surface moisture",
+        "Mulch / residue / shade",
+        "Temperature",
+        "Spatial pattern",
+        "Caterpillar / cutworm / beetle / earwig evidence",
+        "Damping-off evidence",
+        "Mechanical-weather evidence"
+      ],
+      "decisionPrompt": "Does direct nocturnal and injury evidence support mollusk feeding, or is another seedling-loss mechanism better supported?"
+    }
+  ],
+  "qualityRules": [
+    "Separate vector capture from confirmed pathogen infection.",
+    "Count active injury separately from persistent historical damage.",
+    "Use direct organism evidence before assigning pest identity.",
+    "Treat root and seedling symptoms as differential-diagnosis problems, not single-cause visual diagnoses.",
+    "Do not generalize thresholds or treatment instructions across crops or jurisdictions."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

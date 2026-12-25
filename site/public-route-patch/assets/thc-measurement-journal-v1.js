@@ -6,12 +6,17 @@ const safeJson=(raw,fallback)=>{try{const v=JSON.parse(raw);return Array.isArray
 function create(config){
  const key=config.storageKey;
  const limit=Math.max(25,Number(config.limit)||250);
- let rows=safeJson(localStorage.getItem(key),[]).map(config.normalizeRecord).filter(Boolean).slice(-limit);
+ let rows=[],readFailed=false;
+ try{rows=safeJson(localStorage.getItem(key),[]).map(config.normalizeRecord).filter(Boolean).slice(-limit)}
+ catch{readFailed=true}
  let plot=null;
  const status=q(config.statusId),body=q(config.tableBodyId),wrap=q(config.chartWrapId),host=q(config.chartHostId),count=q(config.countId);
- function persist(){
-  try{localStorage.setItem(key,JSON.stringify(rows.slice(-limit)));return true}
-  catch{if(status)status.textContent='Browser storage is unavailable. Export the log before leaving this page.';return false}
+ function commit(next){
+  try{
+   if(readFailed)throw new Error('Existing log could not be read');
+   localStorage.setItem(key,JSON.stringify(next));
+  }catch{if(status)status.textContent='Browser storage is unavailable. The measurement log was not changed.';return false}
+  rows=next;return true;
  }
  function draw(){
   if(!wrap||!host)return;
@@ -30,18 +35,20 @@ function create(config){
  function render(){
   if(count)count.textContent=String(rows.length);
   if(body)body.innerHTML=rows.slice().reverse().map(r=>'<tr>'+config.columns.map(c=>'<td>'+esc(c.format?c.format(r[c.key],r):r[c.key])+'</td>').join('')+'</tr>').join('');
-  if(status)status.textContent=rows.length?rows.length+' measurement record'+(rows.length===1?'':'s')+' saved locally in this browser.':'No measurements saved yet.';
+  if(status)status.textContent=readFailed?'Browser storage is unavailable. The measurement log could not be read.':rows.length?rows.length+' measurement record'+(rows.length===1?'':'s')+' saved locally in this browser.':'No measurements saved yet.';
   draw();
  }
  function save(){
   const record=config.normalizeRecord(config.getRecord());
   if(!record){if(status)status.textContent='Enter a valid measurement before saving.';return}
-  rows=[...rows,record].slice(-limit);persist();render();
+  if(!commit([...rows,record].slice(-limit)))return;
+  render();
+  q(config.saveBtnId)?.dispatchEvent(new Event('thc:measurement-journal-saved'));
  }
  function clear(){
   if(!rows.length)return;
   if(!confirm('Clear this local measurement log? Export it first if you need a copy.'))return;
-  rows=[];persist();render();
+  if(commit([]))render();
  }
  function exportCsv(){
   const headers=config.columns.map(c=>c.header);
@@ -67,7 +74,9 @@ function create(config){
     const mapped={};for(const c of config.columns)mapped[c.key]=row[c.header]??row[c.key];
     return config.normalizeRecord(mapped);
    }).filter(Boolean);
-   rows=[...rows,...imported].slice(-limit);persist();render();
+   if(!imported.length){if(status)status.textContent='No valid measurements were found in this CSV. The log was not changed.';return}
+   if(!commit([...rows,...imported].slice(-limit)))return;
+   render();
    if(status)status.textContent='Imported '+imported.length+' valid record'+(imported.length===1?'':'s')+'. '+rows.length+' total saved locally.';
   }catch(error){if(status)status.textContent=error?.message||'Could not import this CSV.'}
  }

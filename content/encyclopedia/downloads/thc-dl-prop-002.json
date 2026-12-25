@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PROP-002",
+  "title": "Rooting Hormone, Media, Humidity, Light, and Sanitation Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide treatment, root-zone, microclimate, light, and tool-sanitation records for THC-ENC-166 through THC-ENC-170.",
+  "lessonIds": [
+    "THC-ENC-166",
+    "THC-ENC-167",
+    "THC-ENC-168",
+    "THC-ENC-169",
+    "THC-ENC-170"
+  ],
+  "sections": [
+    {
+      "id": "auxin",
+      "supportsLesson": "THC-ENC-166",
+      "title": "Rooting-Hormone Treatment Record",
+      "fields": [
+        "Product / active ingredient",
+        "Concentration",
+        "Exposure method / duration",
+        "Genotype",
+        "Cutting morphology",
+        "Rooting percentage",
+        "Days to root",
+        "Root number / length / mass",
+        "Callus",
+        "Injury",
+        "Post-transplant growth",
+        "Untreated / reference condition"
+      ],
+      "decisionPrompt": "What treatment response is actually supported, and is there evidence of a non-linear dose or injury effect?"
+    },
+    {
+      "id": "media",
+      "supportsLesson": "THC-ENC-167",
+      "title": "Rooting Media, Moisture, and Oxygen Record",
+      "fields": [
+        "Medium composition / lot",
+        "Plug dimensions",
+        "Pre-wet method",
+        "Water content / mass",
+        "Drainage",
+        "Temperature",
+        "EC / pH context",
+        "Compression / porosity notes",
+        "Rooting percentage",
+        "Days to root",
+        "Transplant outcome"
+      ],
+      "decisionPrompt": "Does the medium provide a favorable balance of water and gas exchange for this genotype and setup?"
+    },
+    {
+      "id": "humidity",
+      "supportsLesson": "THC-ENC-168",
+      "title": "Humidity and Transpiration-Control Record",
+      "fields": [
+        "Air temperature",
+        "Leaf temperature",
+        "RH",
+        "VPD method",
+        "Dome state",
+        "Condensation / wetness duration",
+        "Airflow",
+        "Rooting stage",
+        "Wilt score",
+        "Recovery after venting",
+        "Root presence / absence",
+        "Acclimation progress"
+      ],
+      "decisionPrompt": "Is humidity management reducing excessive water loss without creating persistent wetness or delayed acclimation?"
+    },
+    {
+      "id": "light",
+      "supportsLesson": "THC-ENC-169",
+      "title": "Propagation-Light Record",
+      "fields": [
+        "PPFD map",
+        "DLI",
+        "Photoperiod",
+        "Fixture / spectrum",
+        "Leaf temperature",
+        "Tray position",
+        "Rooting time",
+        "Wilt",
+        "Bleaching",
+        "Elongation",
+        "Transplant performance",
+        "Fixture distance / geometry"
+      ],
+      "decisionPrompt": "Is the light level supporting carbon gain without driving excessive leaf temperature or water demand?"
+    },
+    {
+      "id": "sanitation",
+      "supportsLesson": "THC-ENC-170",
+      "title": "Propagation Tool and Workflow Sanitation Record",
+      "fields": [
+        "Tool ID / disposable status",
+        "Cleaning / disinfection agent",
+        "Product lot",
+        "Concentration",
+        "Contact time",
+        "Organic-load / pre-cleaning note",
+        "Operator",
+        "Donor / batch sequence",
+        "Deviation",
+        "Incident / test result",
+        "Tool replacement / disposal"
+      ],
+      "decisionPrompt": "Was the sanitation process applied under documented, product-specific conditions, and what evidence verifies control performance?"
+    }
+  ],
+  "qualityRules": [
+    "Treat auxin formulations as treatments, not guarantees.",
+    "Record media physical state, not brand alone.",
+    "Measure both leaf and air conditions when interpreting water loss.",
+    "Map actual light exposure.",
+    "Do not call a process sterilization unless the endpoint is demonstrated."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

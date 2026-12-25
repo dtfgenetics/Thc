@@ -154,6 +154,9 @@
     }
   
     .tool-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 18px;padding:14px;border:1px solid rgba(17,43,28,.11);border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(17,43,28,.05)}
+    .tool-category-controls{margin-top:12px}
+    .tool-category-controls select{width:100%;min-height:46px;padding:9px 13px;border:1px solid #cbd7cd;border-radius:12px;background:var(--paper);color:var(--ink);font:inherit}
+    .tool-category-controls select:focus-visible{outline:3px solid #26784a;outline-offset:2px}
     .tool-search label{display:block;margin-bottom:6px;font-weight:850}
     .tool-search input{width:100%;min-height:46px;padding:10px 13px;border:1px solid #cbd7cd;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
     .tool-search input:focus{outline:3px solid rgba(38,120,74,.18);border-color:var(--leaf)}
@@ -208,11 +211,11 @@
 
     <section class="section" id="expanded-tools">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">THC Tool Suite</p><h2>Find a tool</h2></div><p>Browse the full toolbox by task: water and irrigation, environment and light, plant health, lifecycle, and genetics. Start with GrowLens or Grow Doc if you are not sure which tool you need.</p></div><div class="tool-search"><div><label for="toolSearch">Find a tool</label><input id="toolSearch" type="search" placeholder="Try: pH, irrigation, light, breeding, dryback…" autocomplete="off" aria-describedby="toolSearchHelp toolSearchStatus"><p id="toolSearchHelp" class="muted" style="font-size:.85rem;margin:6px 0 0">Search by task, measurement, or symptom. Press Enter to open the best match, Escape to clear, or / to focus search.</p></div><div><div id="toolSearchStatus" class="tool-search-status" aria-live="polite">Tool count updates automatically</div><div class="actions"><a id="toolSearchBest" class="button primary tool-hidden">Open best match</a><button id="toolSearchReset" class="button tool-hidden" type="button">Clear search</button></div></div></div><div id="toolSearchEmpty" class="tool-hidden" role="status" style="padding:20px;margin-bottom:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px"><strong>No tools matched that search.</strong><p>Try a broader subject such as water, light, environment, or plant health.</p></div>
-        <details class="tool-group" open><summary>Records & plant science</summary><div class="measure-panel">
+        <div class="section-heading"><div><p class="eyebrow">THC Tool Suite</p><h2>Find a tool</h2></div><p>Browse the full toolbox by task: water and irrigation, environment and light, plant health, lifecycle, and genetics. Start with GrowLens or Grow Doc if you are not sure which tool you need.</p></div><div class="tool-search"><div><label for="toolSearch">Find a tool</label><input id="toolSearch" type="search" placeholder="Try: how much light, pH, yellow leaves…" autocomplete="off" aria-describedby="toolSearchHelp toolSearchStatus"><div id="toolCategoryControls" class="tool-category-controls tool-hidden"><label for="toolCategory">Browse by category</label><select id="toolCategory" aria-describedby="toolSearchStatus"><option value="">All categories</option><option value="records">Records &amp; plant science</option><option value="water">Water, nutrition &amp; irrigation</option><option value="environment">Environment &amp; light</option><option value="health">Plant health, lifecycle &amp; genetics</option></select></div><p id="toolSearchHelp" class="muted" style="font-size:.85rem;margin:6px 0 0">Choose a category, search by name, or combine both. Press Enter to open the best match, Escape to clear text, or / to focus search.</p></div><div><div id="toolSearchStatus" class="tool-search-status" aria-live="polite">Tool count updates automatically</div><div class="actions"><a id="toolSearchBest" class="button primary tool-hidden">Open best match</a><button id="toolSearchReset" class="button tool-hidden" type="button">Reset filters</button></div></div></div><div id="toolSearchEmpty" class="tool-hidden" role="status" style="padding:20px;margin-bottom:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px"><strong>No tools matched that search.</strong><p>Try a broader subject or choose All categories.</p></div>
+        <details class="tool-group" data-tool-category="records" open><summary>Records & plant science</summary><div class="measure-panel">
         <article><strong>THC GrowLens</strong><p>Open your grow journal, observation history and plant records.</p><a class="text-link" href="/growlens/">Open GrowLens →</a></article>
         <article><strong>Plant Atlas</strong><p>Explore interactive plant anatomy and structure.</p><a class="text-link" href="/atlas/">Open Plant Atlas →</a></article></div></details>
-        <details class="tool-group" open><summary>Water, nutrition & irrigation</summary><div class="measure-panel">
+        <details class="tool-group" data-tool-category="water" open><summary>Water, nutrition & irrigation</summary><div class="measure-panel">
         <article><strong>pH Meter</strong><p>Log pH readings, calibration context, and measurement uncertainty.</p><a class="text-link" href="/ph-meter/">Open pH Meter →</a></article>
         <article><strong>TDS / EC Meter</strong><p>Interpret conductivity readings and distinguish EC from meter-dependent ppm scales.</p><a class="text-link" href="/tds-meter/">Open TDS / EC Meter →</a></article>
         <article><strong>Water Quality Lab</strong><p>Keep pH, EC, alkalinity, hardness and major ions together.</p><a class="text-link" href="/water-quality-lab/">Open Water Lab →</a></article>
@@ -221,7 +224,7 @@
         <article><strong>Substrate & Container Calculator</strong><p>Plan media volume, blend components and bag counts.</p><a class="text-link" href="/substrate-calculator/">Open Substrate Calculator →</a></article>
         <article><strong>Solution Dilution Calculator</strong><p>Use C₁V₁ = C₂V₂ with visible assumptions.</p><a class="text-link" href="/dilution-calculator/">Open Dilution Calculator →</a></article>
         <article><strong>Cultivation Unit Converter</strong><p>Convert common cultivation temperature, volume, length and EC units.</p><a class="text-link" href="/unit-converter/">Open Unit Converter →</a></article></div></details>
-        <details class="tool-group"><summary>Environment & light</summary><div class="measure-panel">
+        <details class="tool-group" data-tool-category="environment"><summary>Environment & light</summary><div class="measure-panel">
         <article><strong>VPD Chart & Simulator</strong><p>Explore air humidity, leaf temperature, and live vapor pressure deficit with explicit assumptions.</p><a class="text-link" href="/vpd-chart/">Open VPD Chart →</a></article>
         <article><strong>Environmental Control Center</strong><p>View leaf VPD, dew point, DLI and root-zone context together.</p><a class="text-link" href="/environment-control/">Open Environment Center →</a></article>
         <article><strong>Dew Point & Condensation Lab</strong><p>Compare dew point with measured leaf or surface temperature.</p><a class="text-link" href="/dew-point/">Open Dew Point Lab →</a></article>
@@ -229,7 +232,7 @@
         <article><strong>Photoperiod & Lighting Schedule</strong><p>Compare clock timing, photoperiod and calculated DLI.</p><a class="text-link" href="/photoperiod-planner/">Open Photoperiod Tool →</a></article>
         <article><strong>Root-Zone Temperature Reference</strong><p>Compare root-zone, air and irrigation temperatures.</p><a class="text-link" href="/root-zone-temperature/">Open Root-Zone Tool →</a></article>
         <article><strong>PPFD / DLI Light Lab</strong><p>Measure, map and compare canopy light exposure.</p><a class="text-link" href="/ppfd-chart/">Open Light Lab →</a></article></div></details>
-        <details class="tool-group"><summary>Plant health, lifecycle & genetics</summary><div class="measure-panel">
+        <details class="tool-group" data-tool-category="health"><summary>Plant health, lifecycle & genetics</summary><div class="measure-panel">
         <article><strong>Terpene Atlas</strong><p>Search terpene chemistry, aroma and evidence-rated plant science.</p><a class="text-link" href="/terpene-atlas/">Open Terpene Atlas →</a></article>
         <article><strong>Science Labs</strong><p>Explore interactive plant-science concepts and learning demonstrations.</p><a class="text-link" href="/science-labs/">Open Science Labs →</a></article>
         <article><strong>IPM Scout</strong><p>Build repeatable scouting records and trend counts.</p><a class="text-link" href="/ipm-scout/">Open IPM Scout →</a></article>
@@ -338,8 +341,16 @@
   const bestLink=document.getElementById('toolSearchBest');
   const empty=document.getElementById('toolSearchEmpty');
   const reset=document.getElementById('toolSearchReset');
+  const category=document.getElementById('toolCategory');
+  const categoryControls=document.getElementById('toolCategoryControls');
   const groups=[...document.querySelectorAll('#expanded-tools .tool-group')];
   if(!input||!status||!groups.length)return;
+  // Match common visitor goals without indexing filler words in every tool.
+  const goalRoutes=new Map([
+    ['how much light','/ppfd-chart/'],
+    ['check my water ph','/ph-meter/'],
+    ['why are my leaves yellow','/thc-grow-doc/']
+  ]);
   const searchAliases={
     '/growlens/':'growlens grow journal diary records notes photos observations management tasks history',
     '/atlas/':'plant atlas anatomy structure 3d botanical specimen organs tissues morphology',
@@ -384,6 +395,7 @@
   function scoreCard(item,query){
     if(!isSafeToolHref(item.href))return 0;
     if(!query)return 1;
+    if(goalRoutes.get(query)===item.href)return 200;
     const tokens=query.split(/\s+/).filter(Boolean);
     let score=0;
     const phrase=query;
@@ -401,14 +413,20 @@
     }
     return score;
   }
+  function selectedCategory(){return category?.value||'';}
+  function rankedCards(query){
+    const selected=selectedCategory();
+    return cards.map(item=>({...item,score:!selected||item.group.dataset.toolCategory===selected?scoreCard(item,query):0}));
+  }
   const initialGroupState=new Map(groups.map(group=>[group,group.open]));
   let searching=false;
   function apply(){
     const q=normalizeSearch(input.value);
-    if(q&&!searching){for(const group of groups)initialGroupState.set(group,group.open);}
-    if(!q&&searching){for(const group of groups)group.open=initialGroupState.get(group);}
-    searching=Boolean(q);
-    const scored=cards.map(item=>({...item,score:scoreCard(item,q)}));
+    const active=Boolean(q||selectedCategory());
+    if(active&&!searching){for(const group of groups)initialGroupState.set(group,group.open);}
+    if(!active&&searching){for(const group of groups)group.open=initialGroupState.get(group);}
+    searching=active;
+    const scored=rankedCards(q);
     const visible=scored.filter(item=>item.score>0);
     for(const item of scored)item.card.classList.toggle('tool-hidden',item.score<=0);
     for(const group of groups){
@@ -421,13 +439,15 @@
       }
       const hasVisible=groupItems.some(item=>item.score>0);
       group.classList.toggle('tool-hidden',!hasVisible);
-      if(q&&hasVisible)group.open=true;
+      if(active&&hasVisible)group.open=true;
     }
-    reset?.classList?.toggle('tool-hidden',!input.value);
+    reset?.classList?.toggle('tool-hidden',!input.value&&!selectedCategory());
     if(bestLink){bestLink.classList.add('tool-hidden');bestLink.removeAttribute('href');}
     if(!q){
-      if(empty)empty.classList.add('tool-hidden');
-      status.textContent=cards.length+' tools available';
+      if(empty)empty.classList.toggle('tool-hidden',!selectedCategory()||visible.length>0);
+      if(selectedCategory())status.textContent=visible.length+' tool'+(visible.length===1?'':'s')+' in selected category';
+      else if(cards.length===1)status.textContent='1 tool available';
+      else status.textContent=cards.length+' tools available';
       return;
     }
     if(empty)empty.classList.toggle('tool-hidden',visible.length>0);
@@ -439,7 +459,7 @@
     }
     status.textContent=visible.length?(visible.length+' matching tool'+(visible.length===1?'':'s')+(best?' · best: '+best.title:'')):'No matching tools';
   }
-  reset?.addEventListener('click',()=>{input.value='';apply();input.focus()});
+  reset?.addEventListener('click',()=>{input.value='';if(category)category.value='';apply();input.focus()});
   input.addEventListener('keydown',event=>{
     if(event.isComposing||event.keyCode===229)return;
     if(event.key==='Escape'&&input.value){input.value='';apply();event.preventDefault();return}
@@ -449,7 +469,7 @@
       event.preventDefault();
       const query=normalizeSearch(input.value);
       if(!query)return;
-      const best=cards.map(item=>({...item,score:scoreCard(item,query)}))
+      const best=rankedCards(query)
         .filter(item=>item.score>0&&isSafeToolHref(item.href))
         .sort((a,b)=>b.score-a.score||a.order-b.order)[0];
       if(best){event.preventDefault();window.location.assign(best.href)}
@@ -464,6 +484,7 @@
   });
   input.addEventListener('input',apply);
   input.addEventListener('search',apply);
+  if(category&&categoryControls){category.addEventListener('change',apply);categoryControls.classList.toggle('tool-hidden',false);}
   apply();
 })();
 </script></body>

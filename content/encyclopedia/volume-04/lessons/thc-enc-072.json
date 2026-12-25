@@ -24,11 +24,13 @@
   "coreScience": [
     "Canopy carbon gain depends on intercepted photons and how efficiently leaves at different depths use them. Upper leaves receive more direct light and can saturate or overheat while lower leaves remain below useful rates. Leaf angle, size, spacing, internode length, branch distribution, plant density, spectrum, and fixture geometry shape the light profile.",
     "Adding leaf area initially increases interception, but gains diminish as overlap increases. Very dense canopies create persistent shade, high humidity, weak airflow, and low-productivity leaves. Excessive removal has the opposite cost: less photon interception, fewer reserves, and reduced capacity to support roots and flowers.",
-    "A cannabis density experiment found that plant density and architecture changed yield per plant, yield per area, lower-canopy leaf drying and light deprivation, and cannabinoid uniformity under the tested system. Those outcomes are system-specific. A high top-canopy PPFD reading cannot establish uniform exposure, and more grams per plant can coincide with fewer grams per area."
+    "A cannabis density experiment found that plant density and architecture changed yield per plant, yield per area, lower-canopy leaf drying and light deprivation, and cannabinoid uniformity under the tested system. Those outcomes are system-specific. A high top-canopy PPFD reading cannot establish uniform exposure, and more grams per plant can coincide with fewer grams per area.",
+    "In canopy photosynthesis, self-shading, and vertical resource distribution, the observed plant response emerges from interacting transport, signaling, developmental, and environmental processes rather than one isolated switch. Spatial position matters because organs can differ in age, vascular connection, light exposure, sink demand, and local hormone or metabolite status. Manipulations such as pruning, training, water stress, exogenous regulators, or environmental change can affect several pathways simultaneously. A mechanistic conclusion should therefore distinguish direct measurement of the signal or transport process from downstream morphology and should preserve the time sequence between intervention, physiological response, and final growth or reproductive outcome."
   ],
   "cultivationRelevance": [
     "Map light on a grid at the actual canopy plane and repeat after major training or stretch. Include lower-canopy measurements when vertical uniformity matters.",
-    "Use pruning and spacing to create a functional canopy, not a naked stem. Preserve enough healthy leaf area for interception while removing clearly unproductive, diseased, or airflow-blocking material under a defined plan."
+    "Use pruning and spacing to create a functional canopy, not a naked stem. Preserve enough healthy leaf area for interception while removing clearly unproductive, diseased, or airflow-blocking material under a defined plan.",
+    "When using canopy photosynthesis, self-shading, and vertical resource distribution to guide cultivation, define the intended endpoint before treatment—for example branch activation, root initiation, canopy carbon gain, recovery, or reproductive timing. Measure the plant before and after the intervention, retain an untreated or matched comparison where possible, and record developmental stage plus light, root-zone, temperature, and water status so a normal stage transition is not mislabeled as a treatment effect."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Outcome",
       "requirement": "Biomass per plant/area, flower position, chemistry sampling position, and disease incidence."
+    },
+    {
+      "field": "Mechanism-to-outcome protocol",
+      "requirement": "For canopy photosynthesis, self-shading, and vertical resource distribution, record the exact organ and position, plant/genotype ID, developmental stage, baseline morphology or physiology, intervention identity and timing, relevant environmental and root-zone conditions, direct assay or proxy method, measurement units, repeated time points, matched controls, wound or stress status, final architecture/growth/reproductive endpoint, and uncertainty about whether the observed response is direct or secondary."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "Top-canopy PPFD describes the crop: A map and canopy-depth profile are required."
   ],
   "evidenceLimits": [
-    "Leaf-area index and canopy photosynthesis are method-dependent. Destructive leaf-area measurements, image segmentation, and light-extinction models each carry sampling and geometry errors."
+    "Leaf-area index and canopy photosynthesis are method-dependent. Destructive leaf-area measurements, image segmentation, and light-extinction models each carry sampling and geometry errors.",
+    "Transport and hormone responses vary with tissue, concentration, developmental stage, genotype, and environment. Exogenous treatments or local measurements do not prove the same mechanism controls every intact-plant response, and a morphological change alone cannot establish the concentration or activity of a specific signal."
   ],
   "crossLinks": "THC-ENC-062–065, THC-ENC-071, THC-ENC-079, THC-ENC-101–120, and THC-ENC-221–240.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-003",
+      "title": "Source–Sink, Canopy Photosynthesis, Auxin, Cytokinin, and Gibberellin Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-003.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-FOUND-003",
+  "title": "Nodes, Leaves, Meristems, Structural Growth, and Sexual-System Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide repeatable architectural, leaf, meristem, structural-support, and sexual-expression records for THC-ENC-011 through THC-ENC-015.",
+  "lessonIds": [
+    "THC-ENC-011",
+    "THC-ENC-012",
+    "THC-ENC-013",
+    "THC-ENC-014",
+    "THC-ENC-015"
+  ],
+  "sections": [
+    {
+      "id": "nodes",
+      "supportsLesson": "THC-ENC-011",
+      "title": "Node, Internode, and Branch-Attachment Record",
+      "fields": [
+        "Node-count rule",
+        "Plant / stage",
+        "Main-stem node number",
+        "Removed / obscured nodes",
+        "Internode positions / lengths",
+        "Branch order / origin / angle",
+        "Training / support",
+        "Light / temp / density / root context",
+        "Repeatable photo node map"
+      ],
+      "decisionPrompt": "Is architecture being measured consistently across time, or are changing node definitions and positions creating false differences?"
+    },
+    {
+      "id": "leaves",
+      "supportsLesson": "THC-ENC-012",
+      "title": "Leaf Morphology and Phyllotaxy Record",
+      "fields": [
+        "Plant / node / branch / leaf age",
+        "Leaflet count / central leaflet dimensions",
+        "Petiole / leaf angle",
+        "Phyllotaxy",
+        "Symptom pattern",
+        "Upper / lower surface inspection",
+        "Image scale / lighting / color reference",
+        "Environment / treatment context",
+        "Phenotyping metadata"
+      ],
+      "decisionPrompt": "Which leaf traits are normal developmental morphology, which are symptoms, and what context is needed before assigning cause or ancestry?"
+    },
+    {
+      "id": "meristems",
+      "supportsLesson": "THC-ENC-013",
+      "title": "Meristem and Apical-Dominance Record",
+      "fields": [
+        "Pre-action node / apex / bud map",
+        "Training action / exact location",
+        "Remaining growth points",
+        "Bud IDs",
+        "Days to bud release / sustained outgrowth",
+        "Wound / recovery",
+        "Canopy dimensions",
+        "Yield / quality endpoints kept separate"
+      ],
+      "decisionPrompt": "How did a defined apex intervention alter branch activation, and does architecture change translate into any measured production benefit?"
+    },
+    {
+      "id": "structure",
+      "supportsLesson": "THC-ENC-014",
+      "title": "Primary Growth and Structural-Support Record",
+      "fields": [
+        "Axis extension",
+        "Stem diameter at marked point",
+        "Branch order / attachment angle",
+        "Support contacts",
+        "Airflow / wind / loading events",
+        "Failure location",
+        "Wound / recovery",
+        "Measurement repeatability",
+        "Yield claims kept separate"
+      ],
+      "decisionPrompt": "How do elongation, thickening, loading, and support interact, and what evidence actually supports a strength claim?"
+    },
+    {
+      "id": "sexual-system",
+      "supportsLesson": "THC-ENC-015",
+      "title": "Dioecy, Monoecy, and Intersex Observation Record",
+      "fields": [
+        "Predominant phenotype",
+        "Node / branch / flower position",
+        "Floral structures",
+        "Developmental timing",
+        "Line / family / treatment context",
+        "Environmental / stress context",
+        "Pollen release / function",
+        "Seed set",
+        "Recurrence / related plants",
+        "Disposition"
+      ],
+      "decisionPrompt": "What sexual phenotype is directly observed, and what genetic, environmental, or treatment causes remain hypotheses rather than established explanations?"
+    }
+  ],
+  "qualityRules": [
+    "Use stable node and bud identifiers.",
+    "Record leaf position and developmental age.",
+    "Separate architecture outcomes from yield claims.",
+    "Do not infer mechanical strength from diameter alone.",
+    "Separate flower morphology, pollen function, and genetic sex as distinct evidence levels."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

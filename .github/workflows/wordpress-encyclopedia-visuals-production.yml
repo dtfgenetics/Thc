@@ -7,6 +7,10 @@ on:
     paths:
       - site/wordpress/education/encyclopedia-deployment-target.json
       - scripts/attach-wordpress-encyclopedia-visuals.mjs
+      - scripts/lib/encyclopedia-visual-attribution.mjs
+      - scripts/audit-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/test-wordpress-encyclopedia-visual-parity.mjs
+      - scripts/test-encyclopedia-attribution-map.mjs
       - 'scripts/publish-wordpress-encyclopedia-*.mjs'
       - scripts/build-encyclopedia-full-publication-manifest.mjs
       - content/encyclopedia/review/owner-publication-authorization-2026-10-03.json
@@ -22,13 +26,14 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Preview only, publish the root-tip figure, or run the full release
+        description: Preview, publish root tip, publish approved Volume 03 figures only, or run the full release
         type: choice
         required: true
         default: preview
         options:
           - preview
           - root-tip
+          - volume-03
           - full
 
 concurrency:
@@ -62,11 +67,13 @@ jobs:
           node scripts/validate-encyclopedia-release-control.mjs site/wordpress/education/encyclopedia/full-420-production-batch.generated.json
           node scripts/build-encyclopedia-teaching-visuals.mjs
           node scripts/filter-encyclopedia-visual-map-for-publication.mjs
+          node scripts/test-wordpress-encyclopedia-visual-parity.mjs
+          node scripts/test-encyclopedia-attribution-map.mjs
           echo 'Preview only. No WordPress writes were attempted.' >> "$GITHUB_STEP_SUMMARY"
 
   publish:
     name: Publish and verify approved encyclopedia lesson visuals
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.scope == 'root-tip' || inputs.scope == 'full')
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && (inputs.scope == 'root-tip' || inputs.scope == 'volume-03' || inputs.scope == 'full')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment:
@@ -147,8 +154,9 @@ jobs:
           test -n "${WP_API_USERNAME:-}"
           test -n "${WP_API_PASSWORD:-}"
           node --check scripts/attach-wordpress-encyclopedia-visuals.mjs
-          node - <<'NODE'
-          const fs=require('fs');
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          import { assertVisualWriteScope, visualReleaseScope } from './scripts/lib/encyclopedia-visual-release-scope.mjs';
           const map=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_VISUAL_MAP,'utf8'));
           if(map.schemaVersion!==1 || map.batch!=='encyclopedia-authorized-approved-raster-visuals-v2' || !Array.isArray(map.items)) throw new Error('Unexpected approved encyclopedia visual map.');
           const manifest=JSON.parse(fs.readFileSync(process.env.ENCYCLOPEDIA_FULL_BATCH_FILE,'utf8'));
@@ -157,7 +165,7 @@ jobs:
           if(new Set(ids).size!==ids.length) throw new Error('Approved visual map contains duplicate lesson IDs.');
           if(ids.some(id=>!authorized.has(id))) throw new Error('Approved visual map contains a lesson that is not publication-authorized.');
           if(map.publishableApprovedRasterCount!==ids.length) throw new Error('Approved visual-map count does not match items.');
-          if(process.env.ENCYCLOPEDIA_VISUAL_RELEASE_MODE==='root-tip'&&(ids.length!==1||ids[0]!=='THC-ENC-041')) throw new Error('Refusing to publish anything outside root-tip canary scope.');
+          assertVisualWriteScope(map.items,visualReleaseScope());
           for(const item of map.items){
             if(item.assetKind!=='existing-canonical-raster') throw new Error(`${item.id}: non-canonical visual reached the production map.`);
             const p=`site/wordpress/assets/infographics/${item.assetPath}`;

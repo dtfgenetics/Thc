@@ -127,7 +127,7 @@ window.THCMeasurementJournal?.create({
  document.getElementById('backupPhJson').onclick=()=>THC.backupJson('thc-ph-measurements-backup.json','thc-ph-measurements',1,THC.load(key,[]));
  document.getElementById('restorePhJson').onclick=()=>file.click();
  document.getElementById('printPhReport').onclick=()=>window.print();
- file.addEventListener('change',async()=>{try{const records=await THC.restoreJson(file.files?.[0],'thc-ph-measurements',1,r=>r&&r.ph!==null&&r.ph!==undefined&&String(r.ph).trim()!==''&&Number.isFinite(Number(r.ph))&&Number(r.ph)>=0&&Number(r.ph)<=14&&(r.tempC===null||r.tempC===undefined||(typeof r.tempC==='string'&&r.tempC.trim()==='')||((typeof r.tempC==='number'||typeof r.tempC==='string')&&Number.isFinite(Number(r.tempC))&&Number(r.tempC)>=0&&Number(r.tempC)<=60)),2000);if(THC.load(key,[]).length&&!confirm('Replace current pH journal with this JSON backup?'))return;THC.save(key,records);status.textContent='pH JSON backup restored. Reloading journal…';location.reload()}catch(error){status.textContent=error?.message||'Could not restore pH backup.'}finally{file.value=''}});
+ file.addEventListener('change',async()=>{try{const records=await THC.restoreJson(file.files?.[0],'thc-ph-measurements',1,r=>r&&r.ph!==null&&r.ph!==undefined&&String(r.ph).trim()!==''&&Number.isFinite(Number(r.ph))&&Number(r.ph)>=0&&Number(r.ph)<=14&&(r.tempC===null||r.tempC===undefined||(typeof r.tempC==='string'&&r.tempC.trim()==='')||((typeof r.tempC==='number'||typeof r.tempC==='string')&&Number.isFinite(Number(r.tempC))&&Number(r.tempC)>=0&&Number(r.tempC)<=60)),2000);if(THC.load(key,[]).length&&!confirm('Replace current pH journal with this JSON backup?'))return;if(!THC.save(key,records))throw new Error('Browser storage is unavailable. The backup was not restored.');status.textContent='pH JSON backup restored. Reloading journal…';location.reload()}catch(error){status.textContent=error?.message||'Could not restore pH backup.'}finally{file.value=''}});
 })();
 </script>
 <script type="module">
@@ -137,7 +137,7 @@ mountLiveToolAdapter({container:document.getElementById('liveToolAdapter'),tool:
 <script type="module">
 import {collectManualCultivationMeasurement} from '/assets/thc-cultivation-data-ui-v1.mjs';
 const button=document.getElementById('savePhRecord');
-button?.addEventListener('click',()=>{
+button?.addEventListener('thc:measurement-journal-saved',()=>{
   const raw=document.getElementById('ph').value.trim();
   const value=Number(raw);
   if(raw===''||!Number.isFinite(value)||value<0||value>14)return;

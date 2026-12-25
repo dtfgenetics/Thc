@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PESTS-002",
+  "title": "Aphid, Whitefly, Fungus Gnat, and Shore Fly Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide structured monitoring and differential records for THC-ENC-286 through THC-ENC-290.",
+  "lessonIds": [
+    "THC-ENC-286",
+    "THC-ENC-287",
+    "THC-ENC-288",
+    "THC-ENC-289",
+    "THC-ENC-290"
+  ],
+  "sections": [
+    {
+      "id": "cannabis-aphids",
+      "supportsLesson": "THC-ENC-286",
+      "title": "Cannabis Aphid Colony Record",
+      "fields": [
+        "Plant / sample ID",
+        "Live nymphs / adults",
+        "Winged vs wingless",
+        "Leaf / stem / flower / growing-point location",
+        "Canopy position",
+        "Propagation lot",
+        "Honeydew / sooty mold",
+        "Exuviae",
+        "Ants / predators / parasitoid mummies",
+        "Yellowing / wilting / growth response",
+        "Magnification",
+        "Specimen characters",
+        "Tentative / confirmed species",
+        "Voucher / specialist confirmation",
+        "Virus-like symptoms",
+        "Plant-test result"
+      ],
+      "decisionPrompt": "Is Phorodon cannabis actually supported by specimen evidence, and what is the measured colony trend?"
+    },
+    {
+      "id": "other-aphids",
+      "supportsLesson": "THC-ENC-287",
+      "title": "Other Aphid Species and Host-Suitability Record",
+      "fields": [
+        "Specimen ID",
+        "Morphology / magnification",
+        "Taxonomic confidence",
+        "Molecular / specialist confirmation",
+        "Nymph production",
+        "Repeated counts",
+        "Wing form",
+        "Feeding zone",
+        "Honeydew / sooty mold",
+        "Root / canopy response",
+        "Matched unaffected plant",
+        "Virus test result",
+        "Host persistence over time",
+        "Alternate-host context"
+      ],
+      "decisionPrompt": "Is the aphid merely present, temporarily probing, or reproducing successfully enough to establish host suitability and pest significance?"
+    },
+    {
+      "id": "whiteflies",
+      "supportsLesson": "THC-ENC-288",
+      "title": "Whitefly Adult and Immature-Stage Record",
+      "fields": [
+        "Location / plant ID",
+        "Sticky-card adult count / interval",
+        "Card placement",
+        "Eggs / crawlers / nymphs / puparia",
+        "Defined leaf area / sample",
+        "Honeydew / sooty mold / yellowing",
+        "Underside colony distribution",
+        "Taxonomic confidence",
+        "Species-complex / lab confirmation",
+        "Virus-like symptoms",
+        "Plant-test result",
+        "Adult-vs-immature sampling units",
+        "Sampling uncertainty"
+      ],
+      "decisionPrompt": "What do adult captures and immature-stage observations each establish, and is any disease claim independently supported?"
+    },
+    {
+      "id": "fungus-gnats",
+      "supportsLesson": "THC-ENC-289",
+      "title": "Fungus Gnat Adult/Larval and Root-Zone Record",
+      "fields": [
+        "Sticky-card adults / interval",
+        "Card position",
+        "Hotspot map",
+        "Larvae per defined media sample / bait",
+        "Black head capsule confirmation",
+        "Larval depth / location",
+        "Media moisture / drainage",
+        "Algae / organic residue",
+        "Media age",
+        "Irrigation pattern",
+        "Root-zone oxygen concern",
+        "Root condition",
+        "Stunting / yellowing / wilting",
+        "Matched unaffected plant",
+        "Root-pathogen evidence",
+        "Taxonomic confidence"
+      ],
+      "decisionPrompt": "Is plant risk supported by direct larval and root-zone evidence, or are only nuisance adults being observed?"
+    },
+    {
+      "id": "shore-flies",
+      "supportsLesson": "THC-ENC-290",
+      "title": "Shore Fly and Moisture-Source Record",
+      "fields": [
+        "Adult morphology",
+        "Wing spots",
+        "Magnification",
+        "Fungus-gnat differential",
+        "Larvae near algae",
+        "Black head capsule absent / present",
+        "Posterior breathing-tube feature",
+        "Algae / puddling / runoff",
+        "Wet-media / drains / benches",
+        "Adult resting sites",
+        "Fecal spots",
+        "Direct feeding injury evidence",
+        "Pathogen evidence",
+        "Taxonomic confidence"
+      ],
+      "decisionPrompt": "Does the record support shore flies as an algae-associated nuisance indicator, and what moisture or algae source sustains them?"
+    }
+  ],
+  "qualityRules": [
+    "Keep adult trap counts separate from immature population measurements.",
+    "Do not infer virus infection from vector presence.",
+    "Distinguish nuisance occurrence from direct plant injury.",
+    "Preserve host-suitability evidence separately from taxonomic identity.",
+    "Record moisture and substrate conditions when interpreting root-zone arthropods."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}

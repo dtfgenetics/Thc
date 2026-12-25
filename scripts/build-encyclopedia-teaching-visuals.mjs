@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
+import { renderVisualCredit } from './lib/encyclopedia-visual-attribution.mjs';
 
 const root=process.cwd();
 const renderPng=process.argv.includes('--render-png');
@@ -126,7 +127,9 @@ for(const lesson of lessons){
   const curated=curatedVisualById.get(lesson.id)||null;
   if(curated){
     if(curated.title&&clean(curated.title)!==clean(lesson.title)) throw new Error(`${lesson.id}: curated visual title does not match canonical lesson title.`);
-    items.push({id:lesson.id,title:lesson.title,assetPath:curated.assetPath,assetKind:'existing-canonical-raster',assetSource:`curated:${curated.mapFile}`,...curatedAlt(curated)});
+    renderVisualCredit(curated);
+    const credit=curated.attribution===undefined?{}:{attribution:curated.attribution};
+    items.push({id:lesson.id,title:lesson.title,assetPath:curated.assetPath,assetKind:'existing-canonical-raster',assetSource:`curated:${curated.mapFile}`,...curatedAlt(curated),...credit});
     reused+=1;
     continue;
   }

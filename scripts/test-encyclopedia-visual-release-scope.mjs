@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { assertVisualWriteScope, ROOT_TIP_LESSON, selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
+import { assertVisualWriteScope, ROOT_TIP_LESSON, VOLUME_03_VISUAL_IDS, selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const first={id:ROOT_TIP_LESSON,assetKind:'existing-canonical-raster'};
 const second={id:'THC-ENC-042',assetKind:'existing-canonical-raster'};
@@ -20,12 +20,26 @@ test('a canary selects one existing approved figure, never a different or ambigu
   assert.throws(()=>assertVisualWriteScope([{...first,assetKind:'generated-raster-review-pending'}],scope),/approved/);
 });
 
+test('Volume 03 selects exactly the approved 20 lesson images',()=>{
+  const scope=visualReleaseScope('volume-03');
+  const rows=VOLUME_03_VISUAL_IDS.map(id=>({id,assetKind:'existing-canonical-raster'}));
+  const outside={id:'THC-ENC-061',assetKind:'existing-canonical-raster'};
+  assert.equal(rows.length,20);
+  assert.equal(rows[0].id,'THC-ENC-041');
+  assert.equal(rows.at(-1).id,'THC-ENC-060');
+  assert.deepEqual(selectApprovedVisualScope([outside,...rows],scope),rows);
+  for(const bad of [rows.slice(1),[...rows,outside],[rows[0],...rows.slice(0,-1)],[{...rows[0],assetKind:'generated-raster-review-pending'},...rows.slice(1)]]){
+    assert.throws(()=>assertVisualWriteScope(bad,scope),/exactly the 20/);
+  }
+  assert.throws(()=>selectApprovedVisualScope([outside,...rows.slice(1)],scope),/exactly the 20/);
+});
+
 test('only a protected explicit main dispatch may write and a canary cannot launch the full sync or downstream writer',()=>{
   const workflow=readFileSync(new URL('../.github/workflows/wordpress-encyclopedia-visuals-production.yml',import.meta.url),'utf8');
   const writer=workflow.slice(workflow.indexOf('\n  publish:'));
   const preview=workflow.slice(workflow.indexOf('\n  preview:'),workflow.indexOf('\n  publish:'));
   assert.match(workflow,/default: preview/);
-  assert.match(writer,/github.ref == 'refs\/heads\/main' && github.event_name == 'workflow_dispatch' && \(inputs.scope == 'root-tip' \|\| inputs.scope == 'full'\)/);
+  assert.match(writer,/github.ref == 'refs\/heads\/main' && github.event_name == 'workflow_dispatch' && \(inputs.scope == 'root-tip' \|\| inputs.scope == 'volume-03' \|\| inputs.scope == 'full'\)/);
   assert.match(writer,/environment:\s*\n\s*name: production/);
   assert.match(writer,/Synchronize all publication-authorized encyclopedia pages\n\s*if: inputs.scope == 'full'/);
   assert.match(writer,/verify-wordpress-encyclopedia-full-live\.mjs/);
@@ -94,4 +108,53 @@ test('only obsolete checks for the same pull request may be canceled',()=>{
   assert.match(assetCI,/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
   assert.doesNotMatch(assetCI,/^\s*environment:\s*production/m);
   assert.match(assetCI,/Build responsive WebP derivatives/);
+});
+
+test('IPv4 preflight preserves the final URL for canonical lesson verification',async()=>{
+  const [{execFile},{promisify},{fileURLToPath}]=await Promise.all([
+    import('node:child_process'),import('node:util'),import('node:url')
+  ]);
+  const bootstrap=fileURLToPath(new URL('./wordpress-ipv4-fetch-bootstrap.mjs', import.meta.url));
+  const fixture=`
+    import https from 'node:https';
+    import { EventEmitter } from 'node:events';
+    import assert from 'node:assert/strict';
+    const seen=[];
+    https.request = (url, options, receive) => {
+      seen.push({url:url.href,family:options.family});
+      const request = new EventEmitter();
+      request.end = () => queueMicrotask(() => {
+        const response = new EventEmitter();
+        response.resume=()=>{};
+        response.statusCode = url.pathname === '/from/' ? 302 : 200;
+        response.headers = response.statusCode===302 ? {location:'/learn/encyclopedia/thc-enc-041/'} : {'content-type':'text/html'};
+        receive(response);
+        if(response.statusCode===200) { response.emit('data','protected readback'); response.emit('end'); }
+      });
+      return request;
+    };
+    await import(process.argv[1]);
+    const final='https://dtfseeds.com/learn/encyclopedia/thc-enc-041/';
+    const direct=await fetch(final);
+    assert.equal(direct.url,final);
+    assert.equal(direct.redirected,false);
+    assert.equal(await direct.text(),'protected readback');
+    const redirected=await fetch('https://dtfseeds.com/from/');
+    assert.equal(redirected.url,final);
+    assert.equal(redirected.redirected,true);
+    assert.deepEqual(seen.map(row=>row.family),[4,4,4]);
+  `;
+  await promisify(execFile)(process.execPath,['--input-type=module','--eval',fixture,bootstrap],{timeout:10000});
+});
+
+ test('content-only fast path retains governance and full builds for unknown scope',()=>{
+  const workflow=readFileSync(new URL('../.github/workflows/dtfseeds-education-assets.yml',import.meta.url),'utf8');
+  assert.match(workflow,/fetch-depth: 0/);
+  assert.match(workflow,/full=true/);
+  assert.match(workflow,/git diff --no-renames --name-only -z/);
+  assert.match(workflow,/\*\) full=true; break/);
+  assert.match(workflow,/Validate education visual governance and encyclopedia coverage queue\n\s*shell:/);
+  for(const step of ['Build responsive WebP derivatives','Upload validated asset package']) {
+    assert.ok(workflow.includes(step+"\n        if: steps.scope.outputs.full == 'true'"));
+  }
 });

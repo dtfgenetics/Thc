@@ -24,11 +24,13 @@
   "coreScience": [
     "A cannabis plant is a hierarchy: organelles operate inside cells; cells specialize into tissues; tissues form roots, stems, leaves, and reproductive organs; and those organs exchange water, minerals, carbon, energy, and signals. Plant cells share nuclei, mitochondria, ribosomes, and membranes with other eukaryotes, but their cellulose-rich walls, plastids, and large vacuoles are central to plant function. Turgor presses the living cell contents against the wall, supporting soft tissues without making the wall itself metabolically active.",
     "Dermal tissues regulate the plant-environment boundary. Ground tissues perform photosynthesis, storage, secretion, and support. Xylem and phloem move water, minerals, sugars, and signals over distance. Meristems preserve populations of dividing cells that produce new organs and vascular connections. The same organ contains several tissue systems, so a leaf spot, wilt, or malformed shoot can arise from surface injury, vascular failure, mesophyll stress, meristem damage, or multiple processes at once.",
-    "Cell death is not one category. Developmental cell death helps form functional xylem; localized defense can sacrifice infected cells; uncontrolled necrosis follows severe injury; and senescence is an organized remobilization program. A brown tissue is therefore an observation, not a mechanism."
+    "Cell death is not one category. Developmental cell death helps form functional xylem; localized defense can sacrifice infected cells; uncontrolled necrosis follows severe injury; and senescence is an organized remobilization program. A brown tissue is therefore an observation, not a mechanism.",
+    "A stronger interpretation of cell, tissue, and organ-level plant diagnosis requires connecting observations across biological scale. A visible leaf or canopy response is the integrated result of cellular processes, tissue transport, organ position, developmental state, and the environment experienced before measurement. The same outward phenotype can arise through different mechanisms, while the same mechanism can produce different visible outcomes depending on genotype and stage. Mechanistic conclusions are therefore strongest when structural observations are paired with direct physiological measurements, appropriate controls, repeated biological samples, and the environmental variables that determine substrate supply, energy balance, gas exchange, and carbon allocation."
   ],
   "cultivationRelevance": [
     "Project diagnostic standard: begin by locating the affected organ, tissue region, age class, and spatial distribution before assigning a cause. Damage restricted to growing points suggests a different process from damage beginning on older leaves or along vascular paths.",
-    "Sample living transition tissue as well as the dead center of a lesion. Completely dead material often contains secondary colonizers and little evidence of the initiating process."
+    "Sample living transition tissue as well as the dead center of a lesion. Completely dead material often contains secondary colonizers and little evidence of the initiating process.",
+    "For production decisions involving cell, tissue, and organ-level plant diagnosis, define the specific function being evaluated and collect a baseline before changing the environment or treatment. Compare equivalent tissues or canopy positions and keep light, temperature, humidity, CO2, irrigation, root-zone state, and developmental stage in the record. This prevents a change in one physiological indicator from being treated automatically as improved whole-crop performance."
   ],
   "measureAndRecord": [
     {
@@ -50,6 +52,10 @@
     {
       "field": "Sample chain",
       "requirement": "Date, sampler, tissue boundary, preservation, images, laboratory request, and result."
+    },
+    {
+      "field": "Integrated physiology protocol",
+      "requirement": "For cell, tissue, and organ-level plant diagnosis, record plant and genotype identity, organ and canopy position, developmental stage, environmental history, the instrument or assay and calibration, measurement units and timing, biological and technical replicate structure, relevant light/temperature/RH/CO2/root-zone conditions, matched control or reference material, raw values, uncertainty, and the crop-level endpoint used to determine whether the physiological response had practical significance."
     }
   ],
   "misconceptions": [
@@ -58,7 +64,8 @@
     "A symptom name is a diagnosis: Chlorosis, necrosis, wilt, and distortion describe appearance; they do not identify cause."
   ],
   "evidenceLimits": [
-    "Most macroscopic cultivation observations cannot resolve individual cell processes or identify a causal organism. Microscopy, histology, culturing, serological or molecular tests, and controlled comparisons may be required to distinguish mechanisms."
+    "Most macroscopic cultivation observations cannot resolve individual cell processes or identify a causal organism. Microscopy, histology, culturing, serological or molecular tests, and controlled comparisons may be required to distinguish mechanisms.",
+    "Physiological measurements are scale- and method-dependent. A response measured in one leaf, tissue sample, chamber, or time point does not automatically represent the whole canopy or crop cycle, and correlation among environment, physiology, and yield does not by itself identify the causal mechanism."
   ],
   "crossLinks": "THC-ENC-009–019, THC-ENC-068–071, THC-ENC-141–160, and disease-diagnosis lessons.",
   "sourceNotes": [
@@ -77,5 +84,13 @@
     "externalReview": "pending_not_recorded",
     "websiteAction": "publish_with_review_notice",
     "releaseTimeReview": "completed_2026-10-04_repository_quality_evidence_structure_accessibility_and_release_boundary_checked"
-  }
+  },
+  "practicalResources": [
+    {
+      "resourceId": "THC-DL-PHYS-001",
+      "title": "Cells, Chloroplasts, Photosynthesis, Carbon Fixation, and Net Carbon Workbook",
+      "path": "content/encyclopedia/downloads/thc-dl-physiology-001.json",
+      "status": "draft_for_review"
+    }
+  ]
 }

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceId": "THC-DL-PROP-003",
+  "title": "Rooting Success, Hardening, Clone Intake, Mother Rotation, and Tissue-Culture Workflow Workbook",
+  "status": "draft_for_review",
+  "purpose": "Provide propagation-performance, acclimation, quarantine, stock-rotation, and tissue-culture workflow records for THC-ENC-171 through THC-ENC-175.",
+  "lessonIds": [
+    "THC-ENC-171",
+    "THC-ENC-172",
+    "THC-ENC-173",
+    "THC-ENC-174",
+    "THC-ENC-175"
+  ],
+  "sections": [
+    {
+      "id": "success",
+      "supportsLesson": "THC-ENC-171",
+      "title": "Rooting Success and Failure-Diagnosis Record",
+      "fields": [
+        "Cuttings started",
+        "Viable count by observation date",
+        "First-root date",
+        "Rooting percentage",
+        "Root quality score",
+        "Callus / rot",
+        "Spatial map",
+        "Transplant survival",
+        "Reject reason",
+        "Mother ID",
+        "Operator",
+        "Environment / treatment history"
+      ],
+      "decisionPrompt": "Where in the propagation sequence are failures occurring, and which factor best explains the pattern?"
+    },
+    {
+      "id": "hardening",
+      "supportsLesson": "THC-ENC-172",
+      "title": "Hardening-Off Record",
+      "fields": [
+        "Root stage",
+        "Venting schedule",
+        "RH / VPD",
+        "Leaf temperature",
+        "Light transition",
+        "Irrigation",
+        "Wilt / recovery",
+        "Transplant survival",
+        "New root growth",
+        "New shoot growth",
+        "Days to stable acclimation"
+      ],
+      "decisionPrompt": "Can the rooted cutting sustain the production environment without repeated hydraulic collapse?"
+    },
+    {
+      "id": "intake",
+      "supportsLesson": "THC-ENC-173",
+      "title": "Clone Intake and Quarantine Record",
+      "fields": [
+        "Supplier / provenance",
+        "Clone count / IDs",
+        "Arrival condition",
+        "Quarantine location / dates",
+        "Pest observations",
+        "Sample IDs",
+        "Chain of custody",
+        "Laboratory / method",
+        "Results",
+        "Retest",
+        "Release / reject / destroy decision",
+        "Decision rationale"
+      ],
+      "decisionPrompt": "Is release supported by provenance, quarantine, representative testing, and explicit decision criteria?"
+    },
+    {
+      "id": "mother-rotation",
+      "supportsLesson": "THC-ENC-174",
+      "title": "Mother-Stock Rotation Record",
+      "fields": [
+        "Mother ID / age / lineage",
+        "Cutting cycles",
+        "Rooting trend",
+        "Reject trend",
+        "Health tests",
+        "Off-types",
+        "Crop performance",
+        "Identity / chemistry checks",
+        "Replacement date",
+        "Retirement rationale",
+        "Successor stock ID"
+      ],
+      "decisionPrompt": "Does measured propagation or health performance justify retaining, replacing, or retiring this mother stock?"
+    },
+    {
+      "id": "tc-workflow",
+      "supportsLesson": "THC-ENC-175",
+      "title": "Tissue-Culture Workflow Record",
+      "fields": [
+        "Donor ID / status",
+        "Explant type / size",
+        "Establishment date",
+        "Medium / PGRs",
+        "Vessel",
+        "Passage number",
+        "Multiplication outcome",
+        "Contamination",
+        "Rooting",
+        "Acclimation",
+        "Identity / health tests",
+        "Final plant ID"
+      ],
+      "decisionPrompt": "Can every in-vitro plant be traced from donor through establishment, multiplication, rooting, and acclimation?"
+    }
+  ],
+  "qualityRules": [
+    "Use multiple success metrics, not rooting percentage alone.",
+    "Separate rooting from acclimation.",
+    "Quarantine release requires explicit evidence.",
+    "Rotate mother stock based on measured performance and health, not folklore.",
+    "Preserve donor-to-acclimatized-plant traceability in tissue culture."
+  ],
+  "reviewControl": {
+    "scientificReview": "pending",
+    "accessibilityReview": "pending",
+    "publicationAuthorized": false,
+    "deployed": false,
+    "live": false
+  }
+}
