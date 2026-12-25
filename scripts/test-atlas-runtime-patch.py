@@ -41,7 +41,12 @@ class AtlasPatchTest(unittest.TestCase):
             for path in pack.ATLAS_SCRIPTS:
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
-                         else "contextLost webglcontextrestored controls.minDistance\n")
+                         else "contextLost attachContextRecovery controls.minDistance\n")
+            for path in pack.RUNTIME_DEPENDENCIES:
+                data = "{}" if path.endswith(".json") else "export const fixture = true;\n"
+                if path.endswith("atlas-context-recovery-v1.js"):
+                    data = "webglcontextlost webglcontextrestored\n"
+                self.put(repo, pack.MIRROR_ROOT + path, data)
         for rel in pack.SHELL_FILES:
             self.put(self.thc, rel, (Path(__file__).resolve().parents[1] / rel).read_text())
         script = (self.thc / (pack.MIRROR_ROOT + pack.INDEX)).read_bytes()
@@ -74,7 +79,7 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
-    def test_only_the_nine_approved_paths_ship_including_the_landing(self):
+    def test_only_the_approved_paths_ship_including_the_landing(self):
         _, payload = self.prepare()
         self.assertEqual(set(payload), {
             "atlas/atlas-3d-bootstrap.js",
@@ -86,6 +91,20 @@ class AtlasPatchTest(unittest.TestCase):
             "atlas/index.html",
             "atlas/atlas-v3.js",
             "assets/education/infographics/chlorosis-pattern-check.svg",
+            "atlas/atlas-specimen-controller-v1.js",
+            "atlas/atlas-sectioning-v1.js",
+            "atlas/atlas-annotation-v1.js",
+            "atlas/atlas-material-library-v1.js",
+            "atlas/atlas-microscopy-v1.js",
+            "atlas/atlas-context-recovery-v1.js",
+            "atlas/atlas-specimen-ui-v1.js",
+            "atlas/atlas-glb-loader-v1.js",
+            "atlas/atlas-perf-monitor-v1.js",
+            "atlas/data/evidence-registry-v1.json",
+            "atlas/atlas-leaf-geometry.mjs",
+            "atlas/atlas-flower-geometry.mjs",
+            "atlas/anatomy-explorer/atlas-tap-tracker.mjs",
+            "atlas/atlas-performance-governor.js",
         })
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):
