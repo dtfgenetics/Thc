@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { encyclopediaStructuredDataHtml } from './lib/encyclopedia-structured-data.mjs';
 import { assertVisualWriteScope, ROOT_TIP_LESSON, VOLUME_03_VISUAL_IDS, selectApprovedVisualScope, visualReleaseScope } from './lib/encyclopedia-visual-release-scope.mjs';
 
 const first={id:ROOT_TIP_LESSON,assetKind:'existing-canonical-raster'};
@@ -63,7 +64,7 @@ test('live verifier requires the full 420-entry authorization manifest but only 
   const server=createServer((req,res)=>{
     requests.push(new URL(req.url,'http://localhost').pathname);
     res.setHeader('content-type','text/html');
-    res.end('<main data-thc-encyclopedia-id="'+lesson.id+'" data-thc-source-fingerprint="'+fingerprint+'">Key concepts · Terms to know<script type="application/ld+json">{"identifier":"'+lesson.id+'"}</script></main>');
+    res.end('<main data-thc-encyclopedia-id="'+lesson.id+'" data-thc-source-fingerprint="'+fingerprint+'">Key concepts · Terms to know</main>'+encyclopediaStructuredDataHtml(lesson,{site:'http://127.0.0.1:'+server.address().port}));
   });
   try{
     await writeFile(path.join(dir,ids[40]),JSON.stringify(lesson));
