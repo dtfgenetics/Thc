@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import crypto from 'node:crypto';
 import process from 'node:process';
 
@@ -130,7 +130,9 @@ async function updatePage(page, content, title) {
     throw new Error(`Learning V3 page identity is not filename-safe (id=${pageId}, slug=${pageSlug}); refusing to snapshot or mutate.`);
   }
   const snapshot = {id:pageId,slug:pageSlug,parent:page.parent,status:page.status,title:{raw:page.title.raw},content:{raw:page.content.raw}};
-  await writeFile(join(backupDir, `page-${pageId}-${pageSlug}-before.json`), `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
+  const snapshotPath = resolve(backupDir, `page-${pageId}-${encodeURIComponent(pageSlug)}-before.json`);
+  if (!snapshotPath.startsWith(resolve(backupDir) + sep)) throw new Error('Learning V3 snapshot path escaped the backup directory; refusing to snapshot or mutate.');
+  await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
   await request(`/wp-json/wp/v2/pages/${pageId}`, {
     method: 'POST',
     body: JSON.stringify({ content, title, status: 'publish' })

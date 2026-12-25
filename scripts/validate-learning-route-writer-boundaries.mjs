@@ -197,7 +197,7 @@ async function v3WriteFixture({page=fixturePage,desired='new',failBackup=false,f
  const calls=[],backups=[];
  const context={
   apply,siteUrl:'https://example.invalid',URL,headers:{},sleep:async()=>{},AbortSignal:{timeout:ms=>ms},
-  backupDir:'/fixture',join:(...parts)=>parts.join('/'),console:{log(){}},
+  backupDir:'/fixture',join:(...parts)=>parts.join('/'),resolve:(...parts)=>parts.join('/'),sep:'/',console:{log(){}},
   writeFile:async(path,data,options)=>{
    if(failBackup)throw Error('backup refused');
    backups.push({path,data:JSON.parse(data),options});
