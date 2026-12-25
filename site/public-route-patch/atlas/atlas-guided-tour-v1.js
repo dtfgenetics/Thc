@@ -16,6 +16,13 @@
 
   // Let keyboard and screen reader users land on the newly revealed step,
   // not on a hidden control or at the top of the page.
+  progress.setAttribute('role', 'status');
+  const progressBar = document.createElement('div');
+  progressBar.className = 'atlas-tour-progressbar';
+  progressBar.setAttribute('aria-hidden', 'true');
+  progressBar.innerHTML = '<span></span>';
+  progress.after(progressBar);
+  const progressFill = progressBar.firstElementChild;
   title.tabIndex = -1;
   title.setAttribute('role', 'heading');
   title.setAttribute('aria-level', '4');
@@ -43,7 +50,8 @@
     start.hidden = copy.hidden = active;
 
     if (!active) {
-      progress.textContent = `${steps.length} stops`;
+      progress.textContent = completed ? 'Tour complete' : `${steps.length} stops`;
+      progressFill.style.width = completed ? '100%' : '0%';
       copy.textContent = completed ? 'Tour complete. You can explore a plant system or start the tour again.' : introduction;
       if (completed) start.setAttribute('aria-label', 'Start tour again (tour complete)');
       else if (startLabel === null) start.removeAttribute('aria-label');
@@ -55,7 +63,8 @@
     }
 
     const step = steps[index];
-    progress.textContent = `${index + 1} / ${steps.length}`;
+    progress.textContent = `Stop ${index + 1} of ${steps.length}`;
+    progressFill.style.width = `${((index + 1) / steps.length) * 100}%`;
     title.textContent = step.title;
     description.textContent = step.description;
     question.textContent = step.question;

@@ -677,3 +677,14 @@ html[data-plant-atlas-automated-browser="true"] .specimen-plaque{display:none}
 .part-nav button:hover,.part-nav button:focus-visible{border-color:rgba(159,232,112,.55);background:rgba(159,232,112,.14)}
 .plant-viewport canvas:focus-visible{outline:3px solid var(--atlas-accent);outline-offset:-3px}
 @media(max-width:820px){.viewer-reset{font-size:.85rem}.part-nav button{min-height:52px}}
+
+/* Improve round 2026-12-24: tour targets/progress + contrast. */
+.atlas-tour-check button{min-height:44px;font-size:.8rem;padding:10px 12px}
+.atlas-tour-controls button{font-size:.8rem;padding:10px 14px}
+.atlas-tour-head small{color:#a9c2ae;font-size:.62rem}
+.atlas-tour-head>span{font-size:.78rem;font-weight:800;color:#cfe3d2}
+.atlas-tour-progressbar{height:6px;border-radius:999px;background:rgba(159,232,112,.14);overflow:hidden;margin-top:10px}
+.atlas-tour-progressbar span{display:block;height:100%;width:0;border-radius:999px;background:#b7e26b;transition:width .35s ease}
+@media(prefers-reduced-motion:reduce){.atlas-tour-progressbar span{transition:none}}
+.anatomy-index-controls input,.anatomy-index-controls select{min-height:48px;font-size:1rem}
+.anatomy-index-card button,.anatomy-index-card a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px}
