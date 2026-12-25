@@ -14,6 +14,7 @@ import zipfile
 
 MIRROR_ROOT = "site/public-route-patch/"
 TOOLS_PIN = MIRROR_ROOT + "assets/release-source-revisions/tools.txt"
+ATLAS_PIN = MIRROR_ROOT + "assets/release-source-revisions/atlas-runtime.txt"
 V4_RENDERER = "atlas/atlas-3d-v4.js"
 FALLBACK = "atlas/atlas-3d.js"
 SYSTEMS = "atlas/atlas-v3.js"
@@ -95,7 +96,8 @@ def tracked_file(repo: Path, revision: str, path: str) -> bytes:
 
 
 def tools_pin(thc: Path, revision: str) -> str:
-    lines = tracked_file(thc, revision, TOOLS_PIN).decode().splitlines()
+    atlas_pin_exists = bool(git(thc, "ls-tree", "-z", revision, "--", ATLAS_PIN))
+    lines = tracked_file(thc, revision, ATLAS_PIN if atlas_pin_exists else TOOLS_PIN).decode().splitlines()
     repos = [line.removeprefix("repository=") for line in lines if line.startswith("repository=")]
     commits = [line.removeprefix("commit=") for line in lines if line.startswith("commit=")]
     if repos != ["dtfgenetics/Tools"] or len(commits) != 1 or not SHA.fullmatch(commits[0]):
