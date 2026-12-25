@@ -6,11 +6,13 @@ import { createServer } from 'node:http';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { encyclopediaStructuredDataHtml } from './lib/encyclopedia-structured-data.mjs';
 
 const root=mkdtempSync(path.join(tmpdir(),'thc-live-fingerprint-'));
 const lessons=new Map();
 let corruptId=null;
 let missingId=null;
+let malformedRoutes=false;
 const fingerprintOf=a=>createHash('sha256').update(JSON.stringify({
   id:a.id,title:a.title,objective:a.objective,terms:a.terms,
   coreScience:a.coreScience,cultivationRelevance:a.cultivationRelevance,
@@ -36,9 +38,13 @@ const server=createServer((req,res)=>{
   if(!id||!lessons.has(id)){res.writeHead(404).end('Not found');return;}
   const fingerprint=id===corruptId?'000000000000000000000000':lessons.get(id).fingerprint;
   const fingerprintAttribute=id===missingId?'':' data-thc-source-fingerprint="'+fingerprint+'"';
-  res.setHeader('Content-Type','text/html; charset=utf-8');
-  res.end('<main data-thc-encyclopedia-id="'+id+'"'+fingerprintAttribute+'>Key concepts · Terms to know</main>'+
-    '<script type="application/ld+json">{"identifier":"'+id+'"}</script>');
+  const host='http://127.0.0.1:'+server.address().port;
+  let structured=encyclopediaStructuredDataHtml(lessons.get(id).lesson,{site:host});
+  if(malformedRoutes && id==='THC-ENC-212') structured=structured.replaceAll('thc-enc-212','thc-enc-999');
+  if(malformedRoutes && id==='THC-ENC-213') structured=structured.replace('</script>',',broken</script>');
+  if(malformedRoutes && id==='THC-ENC-214') structured='<!--'+structured+'-->';
+  res.setHeader('Content-Type',malformedRoutes&&id==='THC-ENC-215'?'text/plain':'text/html; charset=utf-8');
+  res.end('<main data-thc-encyclopedia-id="'+id+'"'+fingerprintAttribute+'>Key concepts · Terms to know</main>'+structured);
 });
 async function run(site,report){
   return new Promise((resolve,reject)=>{
@@ -82,7 +88,17 @@ try{
   assert.equal(absentReport.passed,false);
   assert.equal(absentReport.failures[0].id,missingId);
   assert.match(absentReport.failures[0].error,/source fingerprint mismatch:.*observed missing/);
-  console.log('420-route fingerprint acceptance: matching source passes; stale and missing fingerprints fail');
+  missingId=null;
+  malformedRoutes=true;
+  const malformed=await run(site,path.join(root,'malformed.json'));
+  assert.notEqual(malformed.code,0,'wrong, invalid, commented or non-HTML lesson metadata must fail acceptance');
+  const malformedReport=JSON.parse(readFileSync(path.join(root,'malformed.json'),'utf8'));
+  assert.equal(malformedReport.verified,416);
+  assert.equal(malformedReport.passed,false);
+  assert.deepEqual(malformedReport.failures.map(row=>row.id),['THC-ENC-212','THC-ENC-213','THC-ENC-214','THC-ENC-215']);
+  for(const row of malformedReport.failures.slice(0,3))assert.match(row.error,/canonical structured-data identity/);
+  assert.match(malformedReport.failures[3].error,/expected HTML/);
+  console.log('420-route acceptance: matching source passes; stale fingerprints and invalid lesson metadata fail');
 } finally {
   await new Promise(resolve=>server.close(resolve));
   rmSync(root,{recursive:true,force:true});

@@ -50,21 +50,64 @@ const succeeded=[];
 const startedAt=new Date().toISOString();
 let verified=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function stripHtmlComments(markup){
+  // Index scanning instead of regex tag filtering: commented-out structured
+  // data must never count, and regex comment/script stripping is exactly the
+  // incomplete-sanitization pattern CodeQL flags (js/bad-tag-filter).
+  let out='',cursor=0;
+  for(;;){
+    const start=markup.indexOf('<!--',cursor);
+    if(start===-1){out+=markup.slice(cursor);break;}
+    out+=markup.slice(cursor,start);
+    const end=markup.indexOf('-->',start+4);
+    if(end===-1) break;
+    cursor=end+3;
+  }
+  return out;
+}
+function hasLessonStructuredData(html,id,canonicalUrl){
+  const markup=stripHtmlComments(html);
+  const lower=markup.toLowerCase();
+  let cursor=0;
+  for(;;){
+    const open=lower.indexOf('<script',cursor);
+    if(open===-1) break;
+    const tagEnd=markup.indexOf('>',open);
+    if(tagEnd===-1) break;
+    const close=lower.indexOf('</script',tagEnd+1);
+    if(close===-1) break;
+    const attrs=markup.slice(open+7,tagEnd);
+    const body=markup.slice(tagEnd+1,close);
+    cursor=close+8;
+    if(!/(?:^|\s)type\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json'|application\/ld\+json(?=\s|$))/i.test(attrs)) continue;
+    let parsed;
+    try{parsed=JSON.parse(body);}catch{continue;}
+    const entries=Array.isArray(parsed?.['@graph'])?parsed['@graph']:Array.isArray(parsed)?parsed:[parsed];
+    if(entries.some(entry=>[entry?.['@type']].flat().includes('LearningResource')&&
+      entry.identifier===id&&entry.url===canonicalUrl&&entry.mainEntityOfPage===canonicalUrl)) return true;
+  }
+  return false;
+}
 async function verify(id){
   const slug=id.toLowerCase();
+  const canonical=new URL(`${site}/learn/encyclopedia/${slug}/`);
   let last='';
   for(let attempt=1;attempt<=attempts;attempt++){
     try{
-      const res=await fetch(`${site}/learn/encyclopedia/${slug}/?dtf_full_verify=${Date.now()}-${attempt}`,{headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},redirect:'follow',signal:AbortSignal.timeout(30_000)});
-      const html=await res.text();
+      const res=await fetch(`${canonical.href}?dtf_full_verify=${Date.now()}-${attempt}`,{headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'},redirect:'follow',signal:AbortSignal.timeout(30_000)});
       if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      const finalPath=new URL(res.url).pathname.replace(/\/+$/,'/');
-      if(finalPath!==`/learn/encyclopedia/${slug}/`) throw new Error(`unexpected redirect target: ${finalPath}`);
+      const finalUrl=new URL(res.url);
+      if(finalUrl.origin!==canonical.origin||finalUrl.pathname.replace(/\/+$/,'/')!==canonical.pathname){
+        throw new Error(`unexpected redirect target: ${finalUrl.origin}${finalUrl.pathname}`);
+      }
+      const contentType=res.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase();
+      if(contentType!=='text/html') throw new Error(`expected HTML lesson, received ${contentType||'no content type'}`);
+      const html=await res.text();
       if(!html.includes(`data-thc-encyclopedia-id="${id}"`)) throw new Error('missing canonical lesson marker');
       if(!html.includes('Key concepts · Terms to know')) throw new Error('missing key concepts / terms section');
       const observed=html.match(/data-thc-source-fingerprint=["']([0-9a-f]{24})["']/i)?.[1]||null;
       if(observed!==expectedFingerprints.get(id)) throw new Error(`canonical source fingerprint mismatch: expected ${expectedFingerprints.get(id)}, observed ${observed||'missing'}`);
-      if(!html.includes('application/ld+json')||!html.includes('"identifier":"'+id+'"')) throw new Error('canonical structured-data identity missing');
+      if(!hasLessonStructuredData(html,id,canonical.href)) throw new Error('canonical structured-data identity missing or invalid');
       verified+=1; succeeded.push(id); return;
     }catch(error){last=String(error?.message||error); if(attempt<attempts) await sleep(1200*attempt);}
   }
