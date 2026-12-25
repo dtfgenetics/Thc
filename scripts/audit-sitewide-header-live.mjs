@@ -1,5 +1,6 @@
 import { setDefaultResultOrder } from 'node:dns';
 import { readFile, writeFile } from 'node:fs/promises';
+import { assertPublicHeaderNavigation, PUBLIC_HEADER_NAV } from './lib/wordpress-shared-shell-reconcile.mjs';
 
 setDefaultResultOrder('ipv4first');
 
@@ -32,36 +33,13 @@ const NON_HEADER_ROUTES = new Set([
 
 const RESOURCE_OWNED_ROUTES = new Set();
 
-function escapeRegExp(value) {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function hasNavLink(text, href, label) {
-  const hrefPattern = escapeRegExp(href);
-  const labelPattern = escapeRegExp(label);
-  return new RegExp(`<a\\b(?=[^>]*href=["']${hrefPattern}["'])[^>]*>\\s*${labelPattern}\\s*<\\/a>`, 'i').test(text);
-}
-
-const CANONICAL_NAV = [
-  ['/', 'Home'],
-  ['/seeds/', 'Seeds'],
-  ['/learn/', 'Learn'],
-  ['/courses/', 'Courses'],
-  ['/tools/', 'Tools'],
-  ['/games/', 'Games'],
-  ['/community/', 'Community'],
-];
+const CANONICAL_NAV = PUBLIC_HEADER_NAV;
 
 const REQUIRED = [
   { label: 'data-dtf-shell="header-v6"', test: body => body.includes('data-dtf-shell="header-v6"') },
   { label: 'data-dtf-sitewide-header="canonical-five-v1"', test: body => body.includes('data-dtf-sitewide-header="canonical-five-v1"') },
-  ...CANONICAL_NAV.map(([href, label]) => ({ label: `<a href="${href}">${label}</a>`, test: body => hasNavLink(body, href, label) })),
   { label: 'Teaching', test: body => body.includes('Teaching') },
   { label: 'Healthy Cultivation', test: body => body.includes('Healthy Cultivation') }
-];
-const OBSOLETE_PRIMARY = [
-  ['/seeds/', 'Genetics'],
-  ['/tools/', 'Diagnostic'],
 ];
 const seeds = new Set([
   '/', '/seeds/', '/learn/', '/courses/', '/tools/', '/games/', '/community/', '/shop/',
@@ -101,10 +79,6 @@ function linksFromHtml(html) {
 
 function sitemapLocs(xml) {
   return [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map(m => m[1].replaceAll('&amp;', '&'));
-}
-
-function primaryNavFragment(body) {
-  return body.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>[\s\S]*?<\/nav>/i)?.[0] || '';
 }
 
 async function fetchText(url, accept = 'text/html,*/*') {
@@ -207,17 +181,8 @@ async function inspect({ path, depth }) {
   if (!response.ok) issues.push(`HTTP ${response.status}`);
   if (response.ok) {
     for (const check of REQUIRED) if (!check.test(body)) issues.push(`missing header marker: ${check.label}`);
-    const primary = primaryNavFragment(body);
-    // The published V6 template has seven primary links while seed sales are on hold.
-    const header = body.match(/<header\b[^>]*data-dtf-shell=["\']header-v6["\'][^>]*>[\s\S]*?<\/header>/i)?.[0] || "";
-    if (!primary) issues.push("missing V6 primary navigation");
-    if ([...primary.matchAll(/<a\b/gi)].length !== CANONICAL_NAV.length) issues.push("sales-hold primary navigation must contain exactly seven links");
-    for (const [href, label] of CANONICAL_NAV) if (!hasNavLink(primary, href, label)) issues.push(`missing canonical primary navigation: ${label} ${href}`);
-    if (/<a\b[^>]*href\s*=\s*["\']\/(?:shop|cart)\/["\']/i.test(header)) issues.push("sales-hold header still exposes Shop/Cart link");
-    if (/aria-label\s*=\s*["\']Cart["\']/i.test(header)) issues.push("sales-hold header still exposes Cart control");
-    for (const [href, label] of OBSOLETE_PRIMARY) {
-      if (hasNavLink(primary, href, label)) issues.push(`obsolete primary navigation remains: ${label}`);
-    }
+    try { assertPublicHeaderNavigation(body,{siteUrl:BASE.href}); }
+    catch(error) { issues.push(error.message); }
   }
   results.push({ path, status: response.status, html: true, passed: issues.length === 0, skipped: false, issues });
 
@@ -262,7 +227,7 @@ const md = [
   `Discovered same-origin routes: **${report.discoveredRoutes}**`,'',
   `Skipped out-of-scope routes: **${report.skippedRoutes}**`,'',
   failures.length ? '## Failures' : '## Result','',
-  failures.length ? failures.map(x => `- \`${x.path}\` — ${x.issues.join('; ')}`).join('\n') : 'Every managed public HTML route exposes the canonical V6 seven-link sales-hold header contract.'
+  failures.length ? failures.map(x => `- \`${x.path}\` — ${x.issues.join('; ')}`).join('\n') : 'Every managed public HTML route exposes the canonical V6 seven-parent, four-dropdown sales-hold header contract.'
 ].join('\n');
 await writeFile(MD_PATH, `${md}\n`);
 console.log(md);
