@@ -63,9 +63,9 @@ export const MORPHOTYPES = {
 // Male pollen sacs are an illustrative proxy cluster, not a scan.
 export const SEXES = {
   female: { label: 'Female', focusId: 'pistillate-flower',
-    copy: 'Female: bracts wrap each ovary and paired stigmas reach out to catch pollen. The flower clusters are modelled in 3D; bract and stigma are marker locations — open the panel for the plate detail.' },
+    copy: 'Female: bracts wrap each ovary and paired stigmas (the hairs) reach out to catch pollen. The gold rings on single bracts and stigmas are markers — tap a flower cluster to see the picture and details.' },
   male: { label: 'Male', focusId: 'reproductive-biology',
-    copy: 'Male: clusters of pollen sacs hang at the nodes and open to shed pollen — no bracts or stigmas. The sacs shown are an illustrative proxy, not separately modelled anatomy; compare the reproductive plate in the panel.' },
+    copy: 'Male: clusters of pollen sacs hang at the joints and open to shed pollen — no bracts or stigma hairs. The sacs are an illustrative proxy, drawn simply; tap one to see the picture.' },
 };
 
 // Concepts highlight every related structure at once; chips focus one and
@@ -88,7 +88,7 @@ export const CONCEPTS = [
     copy: 'The shoot apex adds nodes; internodes space them out, and axillary buds at each node can grow into branches.' },
   { id: 'resin-trichomes', label: 'Resin & trichomes',
     structures: ['trichomes-resin', 'capitate-stalked-trichome', 'trichome-gland-head', 'trichome-stalk', 'bract', 'sugar-leaf'],
-    copy: 'Glandular trichomes — stalk plus secretory gland head — coat bracts and sugar leaves. Their detail is microscopic: the 3D rings are location markers, the plates show the real scale.' },
+    copy: 'Resin glands — a tiny stalk with a round head — coat the bracts and sugar leaves. They are microscopic: the gold rings only mark where they are, and the pictures show them enlarged.' },
   { id: 'roots-uptake', label: 'Roots & uptake',
     structures: ['root-system', 'root-crown', 'lateral-root', 'fine-roots', 'root-tip'],
     copy: 'The root crown anchors stem to root; lateral and fine roots explore the soil, and growing root tips do most of the absorbing.' },
@@ -151,7 +151,7 @@ export function mountStandardFeatures(host, { labels = {}, durationMs = 14000, n
   host.append(el('h2', null, 'Explore the plant'));
   host.append(el('p', 'atlas-std-note',
     'Tip: drag the plant to turn it. Click a part to learn what it does. ' +
-    'Use the simple choices on the left — plant type, sex, and growth stage.'));
+    'Use the simple choices below — plant type, sex, and growth stage. Sizes and shapes are illustrative, not measurements of a real plant.'));
   const grid = el('div', 'atlas-std-grid'); host.append(grid);
 
   // --- Timelapse ---
@@ -171,10 +171,10 @@ export function mountStandardFeatures(host, { labels = {}, durationMs = 14000, n
 
   // --- Concepts ---
   const conceptBox = el('div');
-  const cLabel = el('label', null, 'Concept — highlight related structures');
+  const cLabel = el('label', null, 'Learn a topic — light up the related parts');
   cLabel.htmlFor = 'atlas-std-concept';
   const select = document.createElement('select'); select.id = 'atlas-std-concept';
-  const none = el('option', null, 'Choose a concept…'); none.value = ''; select.append(none);
+  const none = el('option', null, 'Choose a topic…'); none.value = ''; select.append(none);
   for (const c of CONCEPTS) { const o = el('option', null, c.label); o.value = c.id; select.append(o); }
   const conceptCopy = el('p', 'atlas-std-copy');
   const chips = el('div', 'atlas-std-chips');

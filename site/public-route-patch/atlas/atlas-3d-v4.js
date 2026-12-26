@@ -395,6 +395,8 @@ function buildProceduralTextures(isTouch) {
     rootNormal: createNormalTexture('root', reliefSize, 1.8),
     flowerNormal: createNormalTexture('flower', reliefSize, 2.2),
     leafRoughness: createRoughnessTexture('leaf', reliefSize, roughRandom),
+    stemRoughness: createRoughnessTexture('stem', reliefSize, roughRandom),
+    rootRoughness: createRoughnessTexture('root', reliefSize, roughRandom),
     flowerRoughness: createRoughnessTexture('flower', reliefSize, roughRandom) };
 }
 
@@ -539,14 +541,14 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     return material;
   };
   const random = createSeededRandom(0xc4aab15);
-  const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, bumpMap: textures.rootRelief, bumpScale: 0.008, normalMap: textures.rootNormal, normalScale: new THREE.Vector2(0.55, 0.55), color: 0xe1d0b6, roughness: 0.93, metalness: 0 });
+  const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, bumpMap: textures.rootRelief, bumpScale: 0.008, normalMap: textures.rootNormal, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: textures.rootRoughness, color: 0xe1d0b6, roughness: 1, metalness: 0 });
   // Fine absorbing roots sit paler than structural roots: instant depth cue.
   const fineRootMaterial = rootMaterial.clone();
   fineRootMaterial.color.setHex(0xf2e7d2);
   fineRootMaterial.roughness = 0.88;
-  const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, bumpMap: textures.stemRelief, bumpScale: 0.009, normalMap: textures.stemNormal, normalScale: new THREE.Vector2(0.6, 0.6), color: 0x758d58, roughness: 0.72, metalness: 0 });
-  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, bumpMap: textures.leafRelief, bumpScale: 0.004, normalMap: textures.leafNormal, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: textures.leafRoughness, color: 0xd7e8c8, roughness: 1, metalness: 0, clearcoat: 0.14, clearcoatRoughness: 0.5, sheen: 0.55, sheenRoughness: 0.55, sheenColor: 0x9fd47a, side: THREE.DoubleSide, thickness: 0.32, attenuationColor: new THREE.Color(0x7fb85a), attenuationDistance: 0.55, specularIntensity: 0.65 });
-  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, bumpMap: textures.flowerRelief, bumpScale: 0.005, normalMap: textures.flowerNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughnessMap: textures.flowerRoughness, color: 0xdce8c4, roughness: 1, metalness: 0, clearcoat: 0.16, clearcoatRoughness: 0.45, sheen: 0.7, sheenRoughness: 0.45, sheenColor: 0xcfe39a });
+  const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, bumpMap: textures.stemRelief, bumpScale: 0.009, normalMap: textures.stemNormal, normalScale: new THREE.Vector2(0.6, 0.6), roughnessMap: textures.stemRoughness, color: 0x758d58, roughness: 1, metalness: 0 });
+  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, bumpMap: textures.leafRelief, bumpScale: 0.004, normalMap: textures.leafNormal, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: textures.leafRoughness, color: 0xd7e8c8, roughness: 1, metalness: 0, clearcoat: 0.14, clearcoatRoughness: 0.5, sheen: 0.55, sheenRoughness: 0.55, sheenColor: 0x9fd47a, side: THREE.DoubleSide, thickness: 0.32, thicknessMap: textures.leafRelief, attenuationColor: new THREE.Color(0x7fb85a), attenuationDistance: 0.55, specularIntensity: 0.65 });
+  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, bumpMap: textures.flowerRelief, bumpScale: 0.005, normalMap: textures.flowerNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughnessMap: textures.flowerRoughness, color: 0xdce8c4, roughness: 1, metalness: 0, clearcoat: 0.16, clearcoatRoughness: 0.45, sheen: 0.7, sheenRoughness: 0.45, sheenColor: 0xcfe39a, thickness: 0.24, thicknessMap: textures.flowerRelief, attenuationColor: new THREE.Color(0x8fbc62), attenuationDistance: 0.45 });
   // Bract tone variants so clusters read as many flowers, not one blob.
   const flowerPaleMaterial = flowerMaterial.clone();
   flowerPaleMaterial.color.setHex(0xeef0cd);
@@ -561,7 +563,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   const stigmaCream = stigmaMaterial.clone(); stigmaCream.color.setHex(0xf7ead2);
   const stigmaRust = stigmaMaterial.clone(); stigmaRust.color.setHex(0xc97a3d);
   const stigmaMaterials = [stigmaCream, stigmaMaterial, stigmaMaterial, stigmaRust];
-  const trichomeMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transmission: 0.12, transparent: true, opacity: 0.9, clearcoat: 0.6, iridescence: 0.55, iridescenceIOR: 1.3, emissive: 0x2a3316, emissiveIntensity: 0.22 });
+  const trichomeMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transmission: 0.45, thickness: 0.05, ior: 1.4, transparent: true, opacity: 0.92, clearcoat: 0.6, iridescence: 0.4, iridescenceIOR: 1.3, emissive: 0x2a3316, emissiveIntensity: 0.22 });
   const veinMaterial = new THREE.LineBasicMaterial({ color: 0xcdeaab, transparent: true, opacity: 0.55 });
   const glintTexture = createCanvasTexture((ctx, w, h) => {
     const gradient = ctx.createRadialGradient(w / 2, h / 2, 1, w / 2, h / 2, w / 2);
@@ -1000,7 +1002,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     core.position.y = 0.42;
     cluster.add(core);
     const bracts = [];
-    const bractCount = isTouch ? 24 : 38;
+    const bractCount = isTouch ? 28 : 46;
     const clusterLean = (flowerRandom() - 0.5) * 0.16;
     const bractTransforms = [];
     const stigmaTransforms = [];
@@ -1081,7 +1083,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     trichomes.name = 'VisibleTrichomes';
     const bractPositions = bractGeometry.getAttribute('position');
     const bractNormals = bractGeometry.getAttribute('normal');
-    const glandCount = isTouch ? 36 : 64;
+    const glandCount = isTouch ? 48 : 96;
     const stalkInstances = new THREE.InstancedMesh(stalkGeometry, trichomeMaterial, glandCount);
     stalkInstances.name = 'TrichomeStalk';
     const headInstances = new THREE.InstancedMesh(headGeometry, trichomeMaterial, glandCount);
@@ -1340,7 +1342,7 @@ export async function bootPhotorealAtlas() {
     }
   })();
   scene.environment = environment;
-  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.5;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.62;
 
   const [hotspots, manifest] = await Promise.all([loadHotspots(), loadModelManifest()]);
   const specimen = await resolveSpecimen({ renderer, isTouch: qualityTier === 'mobile', manifest, status: setStatus });
@@ -1472,13 +1474,15 @@ export async function bootPhotorealAtlas() {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  scene.add(new THREE.HemisphereLight(0xfff3d9, 0x24402a, 1.85));
+  scene.add(new THREE.HemisphereLight(0xfff3d9, 0x24402a, 1.6));
   const key = new THREE.DirectionalLight(0xffe9c4, qualityTier === 'mobile' ? 3.3 : 4.25);
   key.position.set(4.8, 8.8, 5.4);
   key.castShadow = qualityTier !== 'mobile';
   key.shadow.mapSize.set(qualityTier === 'mobile' ? 1024 : 2048, qualityTier === 'mobile' ? 1024 : 2048);
   key.shadow.camera.near = 0.1;
   key.shadow.camera.far = 30;
+  key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+  key.shadow.camera.top = 5; key.shadow.camera.bottom = -3;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.025;
   scene.add(key);
@@ -1507,7 +1511,7 @@ export async function bootPhotorealAtlas() {
     const horizontalFov = 2 * Math.atan(Math.tan(verticalFov * 0.5) * safeAspect);
     const fitHeight = size.y / (2 * Math.tan(verticalFov * 0.5));
     const fitWidth = Math.hypot(size.x, size.z) / (2 * Math.tan(horizontalFov * 0.5));
-    const distance = Math.max(fitHeight, fitWidth, sphere.radius * 1.75) * 1.16;
+    const distance = Math.max(fitHeight, fitWidth, sphere.radius * 1.5) * 1.04;
     return homeTarget.clone().add(homeDirection.clone().multiplyScalar(distance));
   };
   const initialRect = host.getBoundingClientRect();

@@ -23,7 +23,7 @@ async function decodePayload(url, fetchFn) {
   const type = url.endsWith('.webp.b64') ? 'image/webp' : url.endsWith('.png.b64') ? 'image/png' : 'application/octet-stream';
   return URL.createObjectURL(new Blob([bytes], { type }));
 }
-export function renderVisualSlotCard(slot, doc = globalThis.document, content = null, basePath = VISUAL_BASE_PATH) {
+export function renderVisualSlotCard(slot, doc = globalThis.document, content = null, basePath = VISUAL_BASE_PATH, { eager = false } = {}) {
   if (!slot || slot.approvalStatus !== 'approved' || slot.enabled !== true) return null;
   const fig = doc.createElement('figure');
   fig.className = 'atlas-visual-slot atlas-media-card';
@@ -33,15 +33,17 @@ export function renderVisualSlotCard(slot, doc = globalThis.document, content = 
   img.alt = slot.alt ?? '';
   if (slot.widthPx) img.width = slot.widthPx;
   if (slot.heightPx) img.height = slot.heightPx;
-  img.loading = 'lazy'; img.decoding = 'async';
-  img.src = `${basePath}${slot.fileName}`;
+  img.loading = eager ? 'eager' : 'lazy'; img.decoding = 'async';
   if (slot.payloadFile && typeof fetch === 'function') {
+    // Listener before src: a fast/cached 404 must not race past it, or the
+    // .webp.b64 payload fallback never runs and the plate is broken.
     img.addEventListener('error', () => {
       decodePayload(`${basePath}${slot.payloadFile}`, fetch)
         .then((u) => { img.src = u; })
         .catch(() => { fig.classList.add('atlas-visual-slot--missing'); });
     }, { once: true });
   }
+  img.src = `${basePath}${slot.fileName}`;
   fig.appendChild(img);
   if (slot.scaleOverlay) {
     const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
