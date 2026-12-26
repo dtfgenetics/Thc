@@ -19,6 +19,8 @@ describe('High Land responsive production shell', () => {
   });
 
   it('keeps room entry and setup navigation visible in production', () => {
+    expect(app).toContain('Play on This Device');
+    expect(app).toContain('Create Online Room');
     expect(app).toContain('Join a Room');
     expect(app).toContain("onCancel={() => setScreenMode('landing')}");
     expect(productionControls).not.toContain('.controls-card .button-row > button:last-child');
