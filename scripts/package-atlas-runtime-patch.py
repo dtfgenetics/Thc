@@ -35,6 +35,13 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-specimen-ui-v1.js",
     "atlas/atlas-glb-loader-v1.js",
     "atlas/atlas-perf-monitor-v1.js",
+    "atlas/atlas-specimen-context-v1.mjs",
+    "atlas/atlas-learning-panel-v1.mjs",
+    "atlas/atlas-specimen-generator-v1.mjs",
+    "atlas/atlas-standard-features-v1.mjs",
+    "atlas/atlas-visual-assets-v1.mjs",
+    "atlas/atlas-pbr-textures-v1.mjs",
+    "atlas/atlas-observation-status-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"
@@ -45,7 +52,58 @@ STYLE = "atlas/atlas-v5.css"
 PRIOR_PAGE_SHA256 = "94e0ac69ca84dd14c45665e3e4209e54fbb6e954e3b8b26534dd10dd77ba720e"
 INDEX = "atlas/atlas-anatomy-index-v1.js"
 EVIDENCE = "atlas/data/evidence-registry-v1.json"
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG)
+VISUAL_MANIFEST = "atlas/assets/atlas-visual-manifest-v1.json"
+VISUAL_PAYLOADS = (
+    "atlas/assets/ANA-001-STEM-TRANSVERSE-V02.webp.b64",
+    "atlas/assets/ANA-002-STEM-NODE-LONGITUDINAL-V03.webp.b64",
+    "atlas/assets/ANA-003-ROOT-TRANSVERSE-V02.webp.b64",
+    "atlas/assets/ANA-004-LEAF-TISSUE-BLOCK-V02.webp.b64",
+    "atlas/assets/ANA-005-PISTILLATE-FLOWER-V02.webp.b64",
+    "atlas/assets/ANA-006-MALE-FLOWER-POLLEN-V03.webp.b64",
+    "atlas/assets/ANA-007-STIPULES-V01.webp.b64",
+    "atlas/assets/ANA-008-PETIOLE-SECTION-V01.webp.b64",
+    "atlas/assets/ANA-009-AXILLARY-BUD-V02.webp.b64",
+    "atlas/assets/ANA-010-APICAL-MERISTEM-V01.webp.b64",
+    "atlas/assets/ANA-011-XYLEM-PHLOEM-V01.webp.b64",
+    "atlas/assets/ANA-012-OVARY-OVULE-V02.webp.b64",
+    "atlas/assets/ANA-013-ROOT-CROWN-TAPROOT-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-014-STEM-FIBER-HURD-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-015-FEMALE-MALE-HERMAPHRODITE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-016-LEAF-ABSCISSION-NODE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-FLOWER-TRICHOME-V03.webp.b64",
+    "atlas/assets/ATLAS-REF-LEAF-ANATOMY-V03.webp.b64",
+    "atlas/assets/ATLAS-REF-ROOT-ARCH-V03.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-V02.webp.b64",
+    "atlas/assets/DEV-001-SEED-ACHENE-EMBRYO-V03.webp.b64",
+    "atlas/assets/DEV-002-GERMINATION-SEQUENCE-V02.webp.b64",
+    "atlas/assets/DEV-003-SEEDLING-EMERGENCE-V01.webp.b64",
+    "atlas/assets/DEV-004-VEGETATIVE-STAGES-V03.webp.b64",
+    "atlas/assets/DEV-005-FLOWERING-TRANSITION-PREFLOWER-V02.webp.b64",
+    "atlas/assets/DEV-006-FLOWERING-WHOLE-PLANT-V02.webp.b64",
+    "atlas/assets/DEV-007-SEED-DEVELOPMENT-V01.webp.b64",
+    "atlas/assets/DEV-008-SENESCENCE-V02.webp.b64",
+    "atlas/assets/DEV-009-POLLINATION-SEED-DEVELOPMENT-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DEV-010-SEEDLING-VEGETATIVE-SEQUENCE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DEV-011-SEED-GERMINATION-EMBRYO-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-001-SPIDER-MITES-THRIPS-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-002-POWDERY-MILDEW-BOTRYTIS-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-003-ROOT-STEM-ROT-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-004-RUSSET-MITE-OEDEMA-SYMPTOMS-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-005-NUTRIENT-DEFICIENCY-PATTERNS-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-006-DAMPING-OFF-COMPARISON-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-007-HEALTHY-SPECIMEN-TRAY-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-008-APHIDS-WHITEFLY-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-009-VASCULAR-WILT-SIGNS-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DIA-010-NUTRIENT-DEFICIENCY-LEAVES-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/MIC-001-LEAF-CYSTOLITH-HAIRS-SECTION-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/MIC-002-TRICHOME-MATURATION-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/MIC-003-STOMATA-LEAF-SECTION-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/PHY-001-PHOTOSYNTHESIS-V01.webp.b64",
+    "atlas/assets/PHY-002-TRANSPIRATION-STOMATA-V01.webp.b64",
+    "atlas/assets/PHY-003-VASCULAR-TRANSPORT-V01.webp.b64",
+    "atlas/assets/PHY-004-ROOT-WATER-UPTAKE-V01.webp.b64",
+)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -58,7 +116,7 @@ SHELL_FILES = (
     "site/wordpress/assets/sitewide-ux-polish-v1.css",
 )
 SHA = re.compile(r"[0-9a-f]{40}")
-MAX_PAYLOAD_FILE = 512 * 1024
+MAX_PAYLOAD_FILE = 2 * 1024 * 1024  # WebP .b64 plate payloads exceed 512KiB
 MANIFEST = ".dtf-atlas-patch.json"
 
 

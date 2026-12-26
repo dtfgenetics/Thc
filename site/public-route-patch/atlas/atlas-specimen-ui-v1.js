@@ -36,6 +36,12 @@ const STYLE = `
 .atlas-scale-bar{position:absolute;z-index:8;right:16px;bottom:16px;color:#e8f2e4;font-size:.75rem;
   text-align:center}
 .atlas-scale-bar .atlas-scale-line{height:4px;background:#e8f2e4;border-radius:2px;margin-bottom:3px}
+@media (max-width:820px){
+  .atlas-specimen-controls{left:8px;top:8px;max-width:calc(100% - 158px)}
+  .atlas-specimen-controls .atlas-stage-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .atlas-specimen-controls .atlas-stage-row button{flex:0 0 auto}
+  .atlas-evidence-hud{font-size:.78rem}
+}
 @media (prefers-reduced-motion: reduce){.atlas-annotation-marker{transition:none}}
 `;
 
@@ -53,7 +59,7 @@ export function buildSpecimenControls(host, {
   root.dataset.atlasSpecimenControls = '';
 
   const stageRow = document.createElement('div');
-  stageRow.className = 'atlas-control-row';
+  stageRow.className = 'atlas-control-row atlas-stage-row';
   stageRow.setAttribute('role', 'group');
   stageRow.setAttribute('aria-label', 'Growth stage');
   const stageButtons = STAGES.map((stage) => {
@@ -74,7 +80,7 @@ export function buildSpecimenControls(host, {
   const modeButtons = MODES.map((mode) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = MODE_LABELS[mode];
+    button.textContent = { whole: 'Whole plant', isolated: 'One part', exploded: 'Spread out' }[mode] ?? MODE_LABELS[mode];
     button.dataset.mode = mode;
     button.setAttribute('aria-pressed', 'false');
     button.addEventListener('click', () => controller.setMode(mode));
@@ -86,7 +92,7 @@ export function buildSpecimenControls(host, {
   cutRow.className = 'atlas-control-row';
   const cutToggle = document.createElement('button');
   cutToggle.type = 'button';
-  cutToggle.textContent = 'Cutaway';
+  cutToggle.textContent = 'Cut open';
   cutToggle.dataset.cutawayToggle = '';
   cutToggle.setAttribute('aria-pressed', 'false');
   const cutSlider = document.createElement('input');
@@ -95,7 +101,7 @@ export function buildSpecimenControls(host, {
   cutSlider.max = '100';
   cutSlider.value = '50';
   cutSlider.dataset.cutawaySlider = '';
-  cutSlider.setAttribute('aria-label', 'Cutaway depth');
+  cutSlider.setAttribute('aria-label', 'How deep to cut');
   cutSlider.disabled = true;
   cutToggle.addEventListener('click', () => {
     const next = !controller.state.sectioningActive;
@@ -108,7 +114,7 @@ export function buildSpecimenControls(host, {
   microRow.className = 'atlas-control-row';
   const microToggle = document.createElement('button');
   microToggle.type = 'button';
-  microToggle.textContent = 'Microscope view';
+  microToggle.textContent = 'Close-up view';
   microToggle.dataset.microscopeToggle = '';
   microToggle.setAttribute('aria-pressed', 'false');
   const microChoices = document.createElement('span');
@@ -158,7 +164,27 @@ export function buildSpecimenControls(host, {
   scaleBar.innerHTML = '<div class="atlas-scale-line"></div><span></span>';
   host.appendChild(scaleBar);
 
-  root.append(stageRow, modeRow, cutRow, microRow, hud);
+  // Few clear choices first: growth stage stays visible; view tools and the
+  // evidence line sit behind one plain "More views" button so the plant is
+  // not covered by controls (especially on phones).
+  const moreToggle = document.createElement('button');
+  moreToggle.type = 'button';
+  moreToggle.textContent = 'More views';
+  moreToggle.dataset.moreViewsToggle = '';
+  moreToggle.setAttribute('aria-expanded', 'false');
+  const moreBox = document.createElement('div');
+  moreBox.className = 'atlas-more-views';
+  moreBox.hidden = true;
+  moreBox.append(modeRow, cutRow, microRow, hud);
+  moreToggle.addEventListener('click', () => {
+    moreBox.hidden = !moreBox.hidden;
+    moreToggle.setAttribute('aria-expanded', String(!moreBox.hidden));
+    moreToggle.textContent = moreBox.hidden ? 'More views' : 'Fewer views';
+  });
+  const moreRow = document.createElement('div');
+  moreRow.className = 'atlas-control-row';
+  moreRow.append(moreToggle);
+  root.append(stageRow, moreRow, moreBox);
   host.appendChild(root);
 
   return {
@@ -169,10 +195,11 @@ export function buildSpecimenControls(host, {
       cutToggle.setAttribute('aria-pressed', String(state.sectioningActive));
       cutSlider.disabled = !state.sectioningActive;
       const entry = state.activeStructureId ? evidenceFor(state.activeStructureId) : null;
+      const tierPlain = { measured: 'Measured on real plants', supported_representation: 'Backed by published sources', illustrative_approximation: 'Illustrative, not measured' }[entry?.evidenceTier];
+      const reviewPlain = { approved: 'checked by a person', in_review: 'being checked', unreviewed: 'not yet checked by a person' }[entry?.reviewStatus ?? 'unreviewed'];
       hud.textContent = entry
-        ? `${entry.displayName} · ${TIER_LABELS[entry.evidenceTier] || entry.evidenceTier} · ${entry.reviewStatus}`
-          + (entry.sources?.length ? ` · Source: ${entry.sources[0].citation}` : '')
-        : 'Evidence: select a part to see how well supported it is. Entries are human-reviewed; citations still need real sources.';
+        ? `How sure are we? ${tierPlain || TIER_LABELS[entry.evidenceTier] || entry.evidenceTier} · ${reviewPlain}. Sources are in the panel below.`
+        : 'Tap a gold ring on the plant to learn about that part.';
       scaleBar.hidden = !state.microscope;
     },
     setScaleBar(bar) {
