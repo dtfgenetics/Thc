@@ -17,6 +17,7 @@
   let soundOn = storageGet(SOUND_KEY) !== 'off';
   let reconnecting = false;
   let lastAnnouncedChatId = null;
+  const liveOps = () => globalThis.BudOrBluffLiveOps || null;
 
   const $ = (id) => document.getElementById(id);
   const els = {
@@ -75,8 +76,29 @@
   async function request(action,options={}){
     const qs=new URLSearchParams({action});if(session?.code)qs.set('code',session.code);
     const headers={'Content-Type':'application/json','X-DTF-Game-Protocol':String(PROTOCOL_VERSION)};if(session?.playerId)headers['X-Player-Id']=session.playerId;if(session?.token)headers['X-Player-Token']=session.token;
-    const res=await fetch(`${API}?${qs}`,{method:options.method||'GET',headers,body:options.body?JSON.stringify(options.body):undefined,cache:'no-store'});
-    const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'The room server rejected that request.');if(data.protocolVersion!=null&&data.protocolVersion!==PROTOCOL_VERSION)throw new Error('This Bud or Bluff client is out of date. Refresh before continuing.');return data;
+    const startedAt=Date.now();
+    const ops=liveOps();
+    let res;
+    try{
+      res=await fetch(`${API}?${qs}`,{method:options.method||'GET',headers,body:options.body?JSON.stringify(options.body):undefined,cache:'no-store'});
+    }catch(error){
+      ops?.recordTiming(action,Date.now()-startedAt,{ok:false,status:0});
+      ops?.applyHttpError({action,status:0,error});
+      throw error;
+    }
+    const data=await res.json().catch(()=>({}));
+    ops?.recordTiming(action,Date.now()-startedAt,{ok:res.ok,status:res.status});
+    if(!res.ok){
+      const resolved=ops?.applyHttpError({action,status:res.status,payload:data,retryAfterHeader:res.headers?.get?.('Retry-After')??null});
+      const err=new Error(data.error||'The room server rejected that request.');
+      err.status=res.status;
+      if(resolved?.isLiveOpsBlock)err.liveOpsMode=resolved.multiplayer.mode;
+      throw err;
+    }
+    if(action==='health')ops?.applyHealthPayload(data);
+    else ops?.clearLiveOpsBlock?.();
+    if(data.protocolVersion!=null&&data.protocolVersion!==PROTOCOL_VERSION)throw new Error('This Bud or Bluff client is out of date. Refresh before continuing.');
+    return data;
   }
 
   function setConnection(ok,label){reconnecting=!ok;if(!els.connection)return;els.connection.textContent=label||(ok?'Connected':'Reconnecting…');els.connection.classList.toggle('bad',!ok);}
@@ -86,8 +108,11 @@
   async function enterSession(auth){saveSession(auth);syncUrl(auth.code);setHidden(els.home,true);setHidden(els.room,false);setHidden(els.leave,false);setHidden(els.shareTop,false);await refresh();startPolling();}
   async function leaveRoom(){if(session){try{await request('leave',{method:'POST',body:{}})}catch{}}stopPolling();room=null;lastEventId=null;lastRevision=-1;lastAnnouncedChatId=null;saveSession(null);syncUrl(null);setHidden(els.room,true);setHidden(els.home,false);setHidden(els.leave,true);setHidden(els.shareTop,true);els.joinCode.value='';}
   function startPolling(){stopPolling();pollTimer=setInterval(()=>refresh(true),POLL_MS);ticker=setInterval(updateTimer,100);}
+  function startPollingObserved(){stopPolling();pollTimer=setInterval(()=>refreshWithObservability(true),POLL_MS);ticker=setInterval(updateTimer,100);}
   function stopPolling(){if(pollTimer)clearInterval(pollTimer);if(ticker)clearInterval(ticker);pollTimer=ticker=null;}
   async function refresh(silent=false){if(!session)return;try{const next=await request('state');clockOffset=(next.serverNow||Date.now())-Date.now();setConnection(true);const changed=next.revision!==lastRevision||next.status!==room?.status;room=next;if(changed){lastRevision=next.revision;render();}else{updateTimer();}}catch(err){setConnection(false);if(!silent)showError(els.roomError,err.message);if(/not found|expired|session/i.test(err.message))leaveRoom();}}
+  async function checkServiceHealth(){try{const health=await request('health');const avail=liveOps()?.availability?.();if(avail&&!avail.available)showError(els.homeError,avail.state.message||'Bud or Bluff multiplayer is temporarily unavailable.');return health;}catch(err){if(err.liveOpsMode)showError(els.homeError,err.message);return null;}}
+  async function refreshWithObservability(silent=false){const ops=liveOps();const wasReconnecting=reconnecting;if(wasReconnecting)ops?.recordReconnectAttempt?.('poll');const startedAt=Date.now();await refresh(silent);if(wasReconnecting){if(!reconnecting)ops?.recordReconnectSuccess?.(Date.now()-startedAt,'poll');else ops?.recordReconnectFailure?.(null,'poll');}}
 
   function render(){if(!room)return;els.copyCode.textContent=room.code;els.playerCounter.textContent=`${activePlayers().length} / 10`;setHidden(els.endGame,!(isHost()&&['voting','reveal'].includes(room.status)));renderScoreboard();renderChat();const eid=room.lastEvent?.id;if(eid&&eid!==lastEventId){if(room.lastEvent.type==='round-start'){animateCard();audioPulse('tap')}if(room.lastEvent.type==='round-reveal'){animateCard();audioPulse('reveal')}if(room.lastEvent.type==='game-finished')audioPulse('win');lastEventId=eid}if(room.status==='lobby')renderLobby();else if(room.status==='voting'||room.status==='reveal')renderPlay();else if(room.status==='finished')renderFinish();}
 
@@ -128,5 +153,6 @@
 
   function inviteRoomFromUrl(){const value=new URL(location.href).searchParams.get('room')?.trim().toUpperCase()||'';return /^[A-Z0-9]{6}$/.test(value)?value:''}
   async function boot(){session=loadSession();const invite=inviteRoomFromUrl();if(invite&&session?.code?.toUpperCase()!==invite){session=null;document.querySelector('[data-tab="join"]').click();els.joinCode.value=invite;return}if(invite&&!session){document.querySelector('[data-tab="join"]').click();els.joinCode.value=invite;return}if(!session)return;setHidden(els.home,true);setHidden(els.room,false);setHidden(els.leave,false);setHidden(els.shareTop,false);try{await refresh();startPolling()}catch{leaveRoom()}}
-  boot();
+  async function bootObserved(){checkServiceHealth();await boot();if(session&&pollTimer)startPollingObserved();}
+  bootObserved();
 })();

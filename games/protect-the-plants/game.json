@@ -82,16 +82,30 @@
     "migrationPolicy": "Missing header is accepted during v1 migration; explicit incompatible versions receive HTTP 409."
   },
   "liveOps": {
+    "enabledEnv": "DTF_BURN_BUDS_ENABLED",
     "maintenanceEnv": "DTF_BURN_BUDS_MAINTENANCE_MODE",
     "multiplayerEnabledEnv": "DTF_BURN_BUDS_MULTIPLAYER_ENABLED",
+    "messageEnv": "DTF_BURN_BUDS_LIVEOPS_MESSAGE",
+    "retryAfterEnv": "DTF_BURN_BUDS_RETRY_AFTER_SECONDS",
     "healthAction": "api.php?action=health",
+    "presenceEndpoint": "presence.php",
+    "clientAdapter": "site/public-route-patch/games/protect-the-plants/liveops-v1.js",
+    "sharedPlatformModule": "games/shared-platform/src/online-liveops.mjs",
+    "metricsSchemaVersion": 1,
     "operationalMetrics": [
       "requests",
       "create",
       "join",
       "state",
       "fire",
-      "chat"
+      "chat",
+      "errors",
+      "room_create_failed",
+      "room_join_failed",
+      "runtime_error",
+      "lastRequestDurationMs",
+      "requestDurationTotalMs",
+      "requestDurationCount"
     ]
   }
 }
