@@ -14,13 +14,35 @@ const BOB_ROUND_OPTIONS = [8,12,16,20];
 const BOB_PROTOCOL_VERSION = 1;
 
 function liveops_state(): array {
+    $gameEnabledRaw = getenv('DTF_BOB_ENABLED');
+    $enabled = $gameEnabledRaw === false || $gameEnabledRaw === '' || $gameEnabledRaw !== 'false';
     $maintenance = getenv('DTF_BOB_MAINTENANCE_MODE') === 'true';
-    $enabledRaw = getenv('DTF_BOB_MULTIPLAYER_ENABLED');
-    $multiplayerEnabled = $enabledRaw === false || $enabledRaw === '' || $enabledRaw !== 'false';
+    $mpEnabledRaw = getenv('DTF_BOB_MULTIPLAYER_ENABLED');
+    $multiplayerEnabled = $mpEnabledRaw === false || $mpEnabledRaw === '' || $mpEnabledRaw !== 'false';
+    $messageRaw = getenv('DTF_BOB_LIVEOPS_MESSAGE');
+    $message = is_string($messageRaw) ? cut(trim($messageRaw), 240) : '';
+    $retryRaw = getenv('DTF_BOB_RETRY_AFTER_SECONDS');
+    $retryAfterSeconds = ($retryRaw !== false && $retryRaw !== '' && is_numeric($retryRaw) && intval($retryRaw) >= 0) ? intval($retryRaw) : null;
+    $mode = !$enabled ? 'disabled' : ($maintenance ? 'maintenance' : (!$multiplayerEnabled ? 'multiplayer-disabled' : 'normal'));
     return [
+        'enabled' => $enabled,
         'maintenance' => $maintenance,
         'multiplayerEnabled' => $multiplayerEnabled,
+        'mode' => $mode,
+        'available' => $mode === 'normal',
+        'message' => $message,
+        'retryAfterSeconds' => $retryAfterSeconds,
     ];
+}
+function fail_liveops(array $liveops, string $defaultMessage): void {
+  if ($liveops['retryAfterSeconds'] !== null) {
+    header('Retry-After: ' . strval($liveops['retryAfterSeconds']));
+  }
+  out([
+    'error' => $liveops['message'] !== '' ? $liveops['message'] : $defaultMessage,
+    'mode' => $liveops['mode'],
+    'retryAfterSeconds' => $liveops['retryAfterSeconds'],
+  ], 503);
 }
 
 function out(array $p,int $s=200):void{http_response_code($s);echo json_encode($p,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);exit;}
@@ -36,15 +58,36 @@ function room_code():string{$a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$s='';for($i=0
 function ops_increment(string $name):void{
   $key='bob2_ops';
   $ops=store_get($key);
-  if(!is_array($ops))$ops=['requests'=>0,'create'=>0,'join'=>0,'state'=>0,'chat'=>0,'updatedAt'=>now_ms()];
+  if(!is_array($ops))$ops=['requests'=>0,'create'=>0,'join'=>0,'state'=>0,'chat'=>0,'errors'=>0,'room_create_failed'=>0,'room_join_failed'=>0,'runtime_error'=>0,'lastRequestDurationMs'=>null,'requestDurationTotalMs'=>0,'requestDurationCount'=>0,'updatedAt'=>now_ms()];
   $ops['requests']=intval($ops['requests']??0)+1;
   if(array_key_exists($name,$ops))$ops[$name]=intval($ops[$name]??0)+1;
   $ops['updatedAt']=now_ms();
   store_set($key,$ops,BOB_TTL);
 }
+function ops_record_error(string $action):void{
+  $ops=store_get('bob2_ops');
+  if(!is_array($ops))$ops=['requests'=>0,'create'=>0,'join'=>0,'state'=>0,'chat'=>0,'errors'=>0,'room_create_failed'=>0,'room_join_failed'=>0,'runtime_error'=>0,'lastRequestDurationMs'=>null,'requestDurationTotalMs'=>0,'requestDurationCount'=>0,'updatedAt'=>now_ms()];
+  $ops['errors']=intval($ops['errors']??0)+1;
+  $ops['runtime_error']=intval($ops['runtime_error']??0)+1;
+  if($action==='create')$ops['room_create_failed']=intval($ops['room_create_failed']??0)+1;
+  if($action==='join')$ops['room_join_failed']=intval($ops['room_join_failed']??0)+1;
+  $ops['updatedAt']=now_ms();
+  store_set('bob2_ops',$ops,BOB_TTL);
+}
+function ops_record_timing(int $durationMs):void{
+  if($durationMs<0)return;
+  $ops=store_get('bob2_ops');
+  if(!is_array($ops))return;
+  $ops['lastRequestDurationMs']=$durationMs;
+  $ops['requestDurationTotalMs']=intval($ops['requestDurationTotalMs']??0)+$durationMs;
+  $ops['requestDurationCount']=intval($ops['requestDurationCount']??0)+1;
+  $ops['updatedAt']=now_ms();
+  store_set('bob2_ops',$ops,BOB_TTL);
+}
 function ops_snapshot():array{
   $ops=store_get('bob2_ops');
-  return is_array($ops)?$ops:['requests'=>0,'create'=>0,'join'=>0,'state'=>0,'chat'=>0,'updatedAt'=>null];
+  $defaults=['requests'=>0,'create'=>0,'join'=>0,'state'=>0,'chat'=>0,'errors'=>0,'room_create_failed'=>0,'room_join_failed'=>0,'runtime_error'=>0,'lastRequestDurationMs'=>null,'requestDurationTotalMs'=>0,'requestDurationCount'=>0,'updatedAt'=>null];
+  return is_array($ops)?array_merge($defaults,$ops):$defaults;
 }
 function enforce_protocol():void{$raw=$_SERVER['HTTP_X_DTF_GAME_PROTOCOL']??'';if($raw==='')return;$version=intval($raw);if($version!==BOB_PROTOCOL_VERSION)fail('Client protocol is incompatible with this room server.',409);}
 header('X-DTF-Game-Protocol: '.strval(BOB_PROTOCOL_VERSION));
@@ -121,22 +164,35 @@ function public_state(array $r,int $me):array{$status=$r['status'];$card=null;if
 function validate_setting($v,array $allowed,string $label):int{$n=intval($v);if(!in_array($n,$allowed,true))fail('Invalid '.$label.'.');return $n;}
 
 $action=$_GET['action']??'state';if($_SERVER['REQUEST_METHOD']==='OPTIONS')out([],204);enforce_protocol();
+$bobRequestStartedAt=now_ms();
 $liveops=liveops_state();
 if($action==='health'){
   out([
     'ok'=>true,
     'service'=>'bud-or-bluff',
     'protocolVersion'=>BOB_PROTOCOL_VERSION,
+    'enabled'=>$liveops['enabled'],
     'maintenance'=>$liveops['maintenance'],
     'multiplayerEnabled'=>$liveops['multiplayerEnabled'],
+    'mode'=>$liveops['mode'],
+    'message'=>$liveops['message'],
+    'retryAfterSeconds'=>$liveops['retryAfterSeconds'],
+    'liveOps'=>$liveops,
+    'metricsSchemaVersion'=>1,
     'storage'=>$useWp?'wordpress-transients':'temporary-files',
     'metrics'=>ops_snapshot(),
     'serverNow'=>now_ms()
   ]);
 }
-if($liveops['maintenance'])fail('Bud or Bluff is temporarily under maintenance.',503);
-if(!$liveops['multiplayerEnabled'])fail('Bud or Bluff multiplayer is temporarily disabled.',503);
+if(!$liveops['enabled'])fail_liveops($liveops,'Bud or Bluff is temporarily disabled.');
+if($liveops['maintenance'])fail_liveops($liveops,'Bud or Bluff is temporarily under maintenance.');
+if(!$liveops['multiplayerEnabled'])fail_liveops($liveops,'Bud or Bluff multiplayer is temporarily disabled.');
 ops_increment($action);
+register_shutdown_function(static function()use($action,$bobRequestStartedAt):void{
+  $status=http_response_code();
+  if(is_int($status)&&$status>=400)ops_record_error($action);
+  ops_record_timing(max(0,now_ms()-$bobRequestStartedAt));
+});
 if($action==='create'&&$_SERVER['REQUEST_METHOD']==='POST'){rate_limit('create',6,60);$b=body();$name=clean_name($b['name']??'');$rounds=validate_setting($b['rounds']??12,BOB_ROUND_OPTIONS,'round count');$vote=validate_setting($b['voteSeconds']??24,BOB_VOTE_OPTIONS,'vote timer');$reveal=validate_setting($b['revealSeconds']??9,BOB_REVEAL_OPTIONS,'reveal timer');do{$code=room_code();$exists=store_get('bob2_room_'.$code);}while($exists);$p=player_new($name,true);presence_touch($p['id']);$deck=cards();$r=['code'=>$code,'status'=>'lobby','hostId'=>$p['id'],'players'=>[$p],'round'=>0,'roundLimit'=>min($rounds,count($deck)),'deckOrder'=>shuffle_idx(count($deck)),'voteSeconds'=>$vote,'revealSeconds'=>$reveal,'autoAdvance'=>!isset($b['autoAdvance'])||!empty($b['autoAdvance']),'joinLocked'=>false,'voteEndsAt'=>null,'revealEndsAt'=>null,'roundSummary'=>null,'chat'=>[],'lastEvent'=>null,'revision'=>0,'createdAt'=>now_ms(),'updatedAt'=>now_ms()];system_msg($r,$name.' opened the room.');room_save($r);out(['protocolVersion'=>BOB_PROTOCOL_VERSION,'code'=>$code,'playerId'=>$p['id'],'token'=>$p['token']]);}
 if($action==='join'&&$_SERVER['REQUEST_METHOD']==='POST'){rate_limit('join',30,60);$b=body();$code=code6($b['code']??'');$name=clean_name($b['name']??'');$result=with_lock($code,function()use($code,$name){$r=room_get($code);if($r['status']!=='lobby'||!empty($r['joinLocked']))fail('This lobby is locked.');if(count(active_players($r))>=BOB_MAX_PLAYERS)fail('This room is full.');foreach($r['players'] as $p)if(!empty($p['active'])&&strcasecmp($p['name'],$name)===0)fail('That player name is already in this room.');$p=player_new($name,false);presence_touch($p['id']);$r['players'][]=$p;system_msg($r,$name.' joined the room.');room_save($r);return ['code'=>$code,'playerId'=>$p['id'],'token'=>$p['token']];});out($result);}
 

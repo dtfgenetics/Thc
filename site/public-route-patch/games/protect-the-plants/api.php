@@ -13,10 +13,37 @@ const PTP_PROTOCOL_VERSION = 1;
 
 function liveops_state(): array
 {
+    $enabledRaw = getenv('DTF_BURN_BUDS_ENABLED');
+    $enabled = $enabledRaw === false || $enabledRaw === '' || $enabledRaw !== 'false';
+    $maintenance = getenv('DTF_BURN_BUDS_MAINTENANCE_MODE') === 'true';
+    $mpEnabledRaw = getenv('DTF_BURN_BUDS_MULTIPLAYER_ENABLED');
+    $multiplayerEnabled = $mpEnabledRaw === false || $mpEnabledRaw === '' || $mpEnabledRaw !== 'false';
+    $messageRaw = getenv('DTF_BURN_BUDS_LIVEOPS_MESSAGE');
+    $message = is_string($messageRaw) ? cut_text(trim($messageRaw), 240) : '';
+    $retryRaw = getenv('DTF_BURN_BUDS_RETRY_AFTER_SECONDS');
+    $retryAfterSeconds = ($retryRaw !== false && $retryRaw !== '' && is_numeric($retryRaw) && intval($retryRaw) >= 0) ? intval($retryRaw) : null;
+    $mode = !$enabled ? 'disabled' : ($maintenance ? 'maintenance' : (!$multiplayerEnabled ? 'multiplayer-disabled' : 'normal'));
     return [
-        'maintenance' => getenv('DTF_BURN_BUDS_MAINTENANCE_MODE') === 'true',
-        'multiplayerEnabled' => getenv('DTF_BURN_BUDS_MULTIPLAYER_ENABLED') !== 'false'
+        'enabled' => $enabled,
+        'maintenance' => $maintenance,
+        'multiplayerEnabled' => $multiplayerEnabled,
+        'mode' => $mode,
+        'available' => $mode === 'normal',
+        'message' => $message,
+        'retryAfterSeconds' => $retryAfterSeconds,
     ];
+}
+
+function fail_liveops(array $liveops, string $defaultMessage): void
+{
+    if ($liveops['retryAfterSeconds'] !== null) {
+        header('Retry-After: ' . strval($liveops['retryAfterSeconds']));
+    }
+    out([
+        'error' => $liveops['message'] !== '' ? $liveops['message'] : $defaultMessage,
+        'mode' => $liveops['mode'],
+        'retryAfterSeconds' => $liveops['retryAfterSeconds'],
+    ], 503);
 }
 const PTP_FORMATIONS = [
     ['id' => 'mother-row', 'name' => 'Mother Row', 'size' => 5],
@@ -178,7 +205,7 @@ function ops_increment(string $name): void
     $key = 'ptp_ops';
     $ops = store_get($key);
     if (!is_array($ops)) {
-        $ops = ['requests' => 0, 'create' => 0, 'join' => 0, 'state' => 0, 'fire' => 0, 'chat' => 0, 'updatedAt' => null];
+        $ops = ['requests' => 0, 'create' => 0, 'join' => 0, 'state' => 0, 'fire' => 0, 'chat' => 0, 'errors' => 0, 'room_create_failed' => 0, 'room_join_failed' => 0, 'runtime_error' => 0, 'lastRequestDurationMs' => null, 'requestDurationTotalMs' => 0, 'requestDurationCount' => 0, 'updatedAt' => null];
     }
     $ops['requests'] = intval($ops['requests'] ?? 0) + 1;
     if (array_key_exists($name, $ops)) {
@@ -188,12 +215,49 @@ function ops_increment(string $name): void
     store_set($key, $ops, PTP_TTL);
 }
 
+function ops_record_error(string $action): void
+{
+    $key = 'ptp_ops';
+    $ops = store_get($key);
+    if (!is_array($ops)) {
+        $ops = ['requests' => 0, 'create' => 0, 'join' => 0, 'state' => 0, 'fire' => 0, 'chat' => 0, 'errors' => 0, 'room_create_failed' => 0, 'room_join_failed' => 0, 'runtime_error' => 0, 'lastRequestDurationMs' => null, 'requestDurationTotalMs' => 0, 'requestDurationCount' => 0, 'updatedAt' => null];
+    }
+    $ops['errors'] = intval($ops['errors'] ?? 0) + 1;
+    $ops['runtime_error'] = intval($ops['runtime_error'] ?? 0) + 1;
+    if ($action === 'create') {
+        $ops['room_create_failed'] = intval($ops['room_create_failed'] ?? 0) + 1;
+    }
+    if ($action === 'join') {
+        $ops['room_join_failed'] = intval($ops['room_join_failed'] ?? 0) + 1;
+    }
+    $ops['updatedAt'] = now_ms();
+    store_set($key, $ops, PTP_TTL);
+}
+
+function ops_record_timing(int $durationMs): void
+{
+    if ($durationMs < 0) {
+        return;
+    }
+    $key = 'ptp_ops';
+    $ops = store_get($key);
+    if (!is_array($ops)) {
+        return;
+    }
+    $ops['lastRequestDurationMs'] = $durationMs;
+    $ops['requestDurationTotalMs'] = intval($ops['requestDurationTotalMs'] ?? 0) + $durationMs;
+    $ops['requestDurationCount'] = intval($ops['requestDurationCount'] ?? 0) + 1;
+    $ops['updatedAt'] = now_ms();
+    store_set($key, $ops, PTP_TTL);
+}
+
 function ops_snapshot(): array
 {
     $ops = store_get('ptp_ops');
+    $defaults = ['requests' => 0, 'create' => 0, 'join' => 0, 'state' => 0, 'fire' => 0, 'chat' => 0, 'errors' => 0, 'room_create_failed' => 0, 'room_join_failed' => 0, 'runtime_error' => 0, 'lastRequestDurationMs' => null, 'requestDurationTotalMs' => 0, 'requestDurationCount' => 0, 'updatedAt' => null];
     return is_array($ops)
-        ? $ops
-        : ['requests' => 0, 'create' => 0, 'join' => 0, 'state' => 0, 'fire' => 0, 'chat' => 0, 'updatedAt' => null];
+        ? array_merge($defaults, $ops)
+        : $defaults;
 }
 
 function room_get(string $code): array
@@ -451,26 +515,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     out([], 204);
 }
 enforce_protocol();
+$ptpRequestStartedAt = now_ms();
 $liveops = liveops_state();
 if ($action === 'health') {
     out([
         'ok' => true,
         'service' => 'burn-buds',
         'protocolVersion' => PTP_PROTOCOL_VERSION,
+        'enabled' => $liveops['enabled'],
         'maintenance' => $liveops['maintenance'],
         'multiplayerEnabled' => $liveops['multiplayerEnabled'],
+        'mode' => $liveops['mode'],
+        'message' => $liveops['message'],
+        'retryAfterSeconds' => $liveops['retryAfterSeconds'],
+        'liveOps' => $liveops,
+        'metricsSchemaVersion' => 1,
         'storage' => $useWp ? 'wordpress-transients' : 'temporary-files',
         'metrics' => ops_snapshot(),
         'serverNow' => now_ms(),
     ]);
 }
+if (!$liveops['enabled']) {
+    fail_liveops($liveops, 'Burn Buds is temporarily disabled.');
+}
 if ($liveops['maintenance']) {
-    fail('Burn Buds is temporarily under maintenance.', 503);
+    fail_liveops($liveops, 'Burn Buds is temporarily under maintenance.');
 }
 if (!$liveops['multiplayerEnabled']) {
-    fail('Burn Buds multiplayer is temporarily disabled.', 503);
+    fail_liveops($liveops, 'Burn Buds multiplayer is temporarily disabled.');
 }
 ops_increment($action);
+register_shutdown_function(static function () use ($action, $ptpRequestStartedAt): void {
+    $status = http_response_code();
+    if (is_int($status) && $status >= 400) {
+        ops_record_error($action);
+    }
+    ops_record_timing(max(0, now_ms() - $ptpRequestStartedAt));
+});
 
 if ($action === 'create' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $b = body();
