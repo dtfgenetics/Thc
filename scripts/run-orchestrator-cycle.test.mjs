@@ -269,3 +269,32 @@ test('publication failure preserves the existing candidate instead of launching 
   assert.equal(f.calls.filter(call => call.args[1] === 'dispatch').length, 1)
   assert.equal(f.calls.some(call => call.args.includes('reset') || call.args.includes('clean')), false)
 })
+
+
+test('cycle propagates local provider only after model preflight', async () => {
+  const f = fixture()
+  Object.assign(f.options, { provider: 'ollama', model: 'qwen2.5-coder:7b' })
+  const original = f.deps.run
+  f.deps.run = async (file, args, opts) => {
+    if (file === 'ollama') {
+      f.calls.push({ file, args, options: opts })
+      return { code: 0, stdout: 'installed', stderr: '' }
+    }
+    return original(file, args, opts)
+  }
+  await runCycle(f.options, f.deps)
+  assert.equal(f.executed[0].options.provider, 'ollama')
+  assert.equal(f.executed[0].options.model, 'qwen2.5-coder:7b')
+  assert.ok(f.calls.findIndex(c => c.file === 'ollama') < f.calls.findIndex(c => c.args[1] === 'dispatch'))
+  assert.equal(f.calls.some(c => c.file === 'codex' && c.args[0] === 'login'), false)
+})
+
+test('cycle refuses unavailable local model before dispatch', async () => {
+  const f = fixture()
+  Object.assign(f.options, { provider: 'ollama', model: 'missing:7b' })
+  const original = f.deps.run
+  f.deps.run = async (file, args, opts) => file === 'ollama' ? { code: 1, stdout: '', stderr: 'model missing' } : original(file, args, opts)
+  await assert.rejects(runCycle(f.options, f.deps), /model missing/)
+  assert.equal(f.calls.some(c => c.args[1] === 'dispatch'), false)
+  assert.equal(f.executed.length, 0)
+})
