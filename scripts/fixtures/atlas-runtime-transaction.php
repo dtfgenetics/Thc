@@ -76,14 +76,14 @@ $GLOBALS['callbacks'] = [];
 $GLOBALS['scenario'] = $scenario;
 $paths = json_decode($paths_json, true, flags: JSON_THROW_ON_ERROR);
 $GLOBALS['interrupted_target'] = 'atlas/atlas-3d-v4.js';
-$svg = $paths[count($paths) - 1];
+$svg = 'assets/education/infographics/chlorosis-pattern-check.svg';
 $old = [];
 $only_changed = match($scenario) {
     'only-landing' => ['atlas/index.html'],
     'landing-and-v3' => ['atlas/atlas-v3.js', 'atlas/index.html'],
     default => [],
 };
-foreach (($only_changed ? $paths : array_slice($paths, 0, -1)) as $rel) {
+foreach (($only_changed ? $paths : array_filter($paths, fn($p) => $p !== $svg)) as $rel) {
     $old[$rel] = $only_changed && !in_array($rel, $only_changed, true) ? "candidate: $rel\n" : "original: $rel\n";
     if ($scenario === 'landing-drift' && $rel === 'atlas/index.html') $old[$rel] = "unreviewed newer landing";
     if ($scenario === 'v3-drift' && $rel === 'atlas/atlas-v3.js') $old[$rel] = "unreviewed newer script";
