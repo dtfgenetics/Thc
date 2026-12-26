@@ -46,15 +46,28 @@
     "migrationPolicy": "Missing header is accepted during v1 migration; explicit incompatible versions receive HTTP 409."
   },
   "liveOps": {
+    "enabledEnv": "DTF_BOB_ENABLED",
     "maintenanceEnv": "DTF_BOB_MAINTENANCE_MODE",
     "multiplayerEnabledEnv": "DTF_BOB_MULTIPLAYER_ENABLED",
+    "messageEnv": "DTF_BOB_LIVEOPS_MESSAGE",
+    "retryAfterEnv": "DTF_BOB_RETRY_AFTER_SECONDS",
     "healthAction": "api-v2.php?action=health",
+    "clientAdapter": "site/public-route-patch/games/bud-or-bluff/liveops-v1.js",
+    "sharedPlatformModule": "games/shared-platform/src/online-liveops.mjs",
+    "metricsSchemaVersion": 1,
     "operationalMetrics": [
       "requests",
       "create",
       "join",
       "state",
-      "chat"
+      "chat",
+      "errors",
+      "room_create_failed",
+      "room_join_failed",
+      "runtime_error",
+      "lastRequestDurationMs",
+      "requestDurationTotalMs",
+      "requestDurationCount"
     ]
   }
 }

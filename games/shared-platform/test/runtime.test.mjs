@@ -37,6 +37,8 @@ import {
   resolveMultiplayerAvailability,
   createGameObservability,
   RECOMMENDED_OPERATIONAL_METRICS,
+  extractLiveOpsStateFromPayload,
+  createOnlineLiveOpsAdapter,
   LoadingTaskError,
   runLoadTasks,
   loadingResultsToObject,
@@ -697,6 +699,65 @@ class FakeAudioContext {
   assert.equal(emitted[2].attributes.playerName, undefined);
   assert.equal(emitted[2].attributes.errorCode, 'E_TEST');
   assert.ok(RECOMMENDED_OPERATIONAL_METRICS.includes('rooms_active'));
+}
+
+{
+  const transitions = [];
+  const emitted = [];
+  let now = 2000;
+  const adapter = createOnlineLiveOpsAdapter({
+    gameId: 'online-adapter-test',
+    releaseVersion: '1.0.0',
+    now: () => ++now,
+    sink: { emit(record) { emitted.push(record); } },
+    onAvailabilityChange(next) { transitions.push(next.mode); },
+  });
+  assert.equal(adapter.availability().available, true);
+
+  const health = adapter.applyHealthPayload({
+    ok: true,
+    enabled: true,
+    maintenance: false,
+    multiplayerEnabled: true,
+    roomsStored: 4,
+  });
+  assert.equal(health.mode, 'normal');
+
+  const maintenance = adapter.applyHttpError({
+    action: 'create',
+    status: 503,
+    payload: { error: 'Game is temporarily under maintenance.', mode: 'maintenance', retryAfterSeconds: 60 },
+  });
+  assert.equal(maintenance.isLiveOpsBlock, true);
+  assert.equal(adapter.availability().mode, 'maintenance');
+  assert.equal(adapter.availability().state.retryAfterSeconds, 60);
+  assert.deepEqual(transitions, ['maintenance']);
+
+  const disabled = extractLiveOpsStateFromPayload(
+    { error: 'Multiplayer is temporarily disabled.' },
+    { httpStatus: 503, retryAfterHeader: '120' },
+  );
+  assert.equal(disabled.multiplayer.mode, 'multiplayer-disabled');
+  assert.equal(disabled.state.retryAfterSeconds, 120);
+
+  const fullyDisabled = extractLiveOpsStateFromPayload(
+    { mode: 'disabled', enabled: false },
+    { httpStatus: 503 },
+  );
+  assert.equal(fullyDisabled.game.mode, 'disabled');
+
+  adapter.recordTiming('create', 37, { ok: false, status: 503 });
+  adapter.recordReconnectAttempt('poll');
+  adapter.recordReconnectSuccess(21, 'poll');
+  adapter.recordReconnectFailure({ code: 'E_NET' }, 'poll');
+  adapter.clearLiveOpsBlock();
+  assert.equal(adapter.availability().mode, 'normal');
+  assert.equal(emitted.some((r) => r.name === 'room_create_failed'), true);
+  assert.equal(emitted.some((r) => r.name === 'request_duration_ms' && r.value === 37), true);
+  assert.equal(emitted.some((r) => r.name === 'rooms_active' && r.value === 4), true);
+  assert.equal(emitted.some((r) => r.name === 'reconnect_success'), true);
+  assert.equal(emitted.some((r) => r.name === 'reconnect_failed'), true);
+  assert.equal(adapter.snapshot().metricsCount, emitted.length);
 }
 
 console.log('shared game platform runtime tests passed');

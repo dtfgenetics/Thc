@@ -1,6 +1,7 @@
 import type { RoomTransport, RoomTransportSnapshot } from './roomTransport';
 import type { HighLandGameEvent } from '../events/gameEvents';
 import { defaultWebsiteRoomApiBase, getWebsiteRoomApi, postWebsiteRoomApi } from './websiteRoomApi';
+import { createRoomLiveOpsAdapter, type RoomLiveOpsAdapter } from './roomLiveOpsAdapter';
 
 export type WebsiteRoomTransportOptions = {
   apiBaseUrl?: string;
@@ -9,6 +10,7 @@ export type WebsiteRoomTransportOptions = {
   credentialProvider?: () => string;
   credentialStorage?: Storage | null;
   legacyCredentialStorage?: Storage | null;
+  liveOps?: RoomLiveOpsAdapter;
 };
 
 const WEBSITE_ROOM_CREDENTIAL_KEY = 'high-land-room-credential-v1';
@@ -21,6 +23,7 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
   const credentialProvider = options.credentialProvider ?? generateWebsiteRoomCredential;
   const credentialStorage = options.credentialStorage === undefined ? resolveSessionStorage() : options.credentialStorage;
   const legacyCredentialStorage = options.legacyCredentialStorage === undefined ? resolveLocalStorage() : options.legacyCredentialStorage;
+  const liveOps = options.liveOps ?? createRoomLiveOpsAdapter({ gameId: gameSlug });
   const runtimeCredentials = new Map<string, string>();
 
   function rememberCredential(roomCode: string, playerId: string, credential: string): void {
@@ -83,7 +86,7 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
         color: hostPlayer.color,
         credential,
         state: null
-      });
+      }, { liveOps });
       rememberCredential(room.code, hostPlayer.id, credential);
       return room;
     },
@@ -93,7 +96,7 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
       let credential = readScopedCredential(normalizedRoomCode, player.id);
 
       if (!credential) {
-        const room = await getWebsiteRoomApi(apiBaseUrl, normalizedRoomCode);
+        const room = await getWebsiteRoomApi(apiBaseUrl, normalizedRoomCode, { liveOps });
         const reconnectingExistingPlayer = room.players.some((roomPlayer) => roomPlayer.id === player.id);
         credential = reconnectingExistingPlayer ? readLegacyCredential() : null;
         credential ??= credentialProvider();
@@ -106,7 +109,7 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
         token: player.token,
         color: player.color,
         credential
-      });
+      }, { liveOps });
       rememberCredential(room.code, player.id, credential);
       return room;
     },
@@ -119,7 +122,7 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
         status: gameState.winnerId ? 'complete' : 'playing',
         state: gameState,
         expectedRevision
-      });
+      }, { liveOps });
     },
 
     async appendEvent(roomCode, event, requestingPlayerId) {
@@ -132,21 +135,34 @@ export function createWebsiteRoomTransport(options: WebsiteRoomTransportOptions 
         playerId,
         credential: requireCredential(roomCode, playerId),
         event
-      });
+      }, { liveOps });
     },
 
     subscribe(roomCode, onSnapshot) {
       let active = true;
       let timer: number | undefined;
+      let reconnecting = false;
 
       const poll = async () => {
         if (!active) return;
+        const startedAt = Date.now();
+        if (reconnecting) {
+          liveOps.recordReconnectAttempt('poll');
+        }
         try {
-          const room = await getWebsiteRoomApi(apiBaseUrl, roomCode);
+          const room = await getWebsiteRoomApi(apiBaseUrl, roomCode, { liveOps });
           if (!active) return;
+          if (reconnecting) {
+            reconnecting = false;
+            liveOps.recordReconnectSuccess(Date.now() - startedAt, 'poll');
+          }
           onSnapshot({ status: 'connected', room, error: null });
         } catch (error) {
           if (!active) return;
+          if (reconnecting) {
+            liveOps.recordReconnectFailure(error, 'poll');
+          }
+          reconnecting = true;
           onSnapshot({ status: 'error', room: null, error: error instanceof Error ? error.message : 'Could not load room.' });
         }
         if (active) timer = window.setTimeout(poll, pollMs);

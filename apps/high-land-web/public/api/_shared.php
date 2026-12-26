@@ -16,20 +16,62 @@ const THC_GAME_CREDENTIAL_MIN_LENGTH = 32;
 
 function api_liveops_state(): array
 {
+    $enabledRaw = getenv('HIGH_LAND_ENABLED');
+    $enabled = $enabledRaw === false || $enabledRaw === '' || $enabledRaw !== 'false';
+    $maintenance = getenv('HIGH_LAND_MAINTENANCE_MODE') === 'true';
+    $mpEnabledRaw = getenv('HIGH_LAND_MULTIPLAYER_ENABLED');
+    $multiplayerEnabled = $mpEnabledRaw === false || $mpEnabledRaw === '' || $mpEnabledRaw !== 'false';
+    $messageRaw = getenv('HIGH_LAND_LIVEOPS_MESSAGE');
+    $message = is_string($messageRaw) ? api_clean_string($messageRaw, 240) : '';
+    $retryRaw = getenv('HIGH_LAND_RETRY_AFTER_SECONDS');
+    $retryAfterSeconds = ($retryRaw !== false && $retryRaw !== '' && is_numeric($retryRaw) && (int)$retryRaw >= 0) ? (int)$retryRaw : null;
+    $mode = !$enabled ? 'disabled' : ($maintenance ? 'maintenance' : (!$multiplayerEnabled ? 'multiplayer-disabled' : 'normal'));
     return [
-        'maintenance' => getenv('HIGH_LAND_MAINTENANCE_MODE') === 'true',
-        'multiplayerEnabled' => getenv('HIGH_LAND_MULTIPLAYER_ENABLED') !== 'false'
+        'enabled' => $enabled,
+        'maintenance' => $maintenance,
+        'multiplayerEnabled' => $multiplayerEnabled,
+        'mode' => $mode,
+        'available' => $mode === 'normal',
+        'message' => $message,
+        'retryAfterSeconds' => $retryAfterSeconds
     ];
 }
 
 function api_require_multiplayer_available(): void
 {
     $state = api_liveops_state();
+    if (!$state['enabled']) {
+        if ($state['retryAfterSeconds'] !== null) {
+            header('Retry-After: ' . (string)$state['retryAfterSeconds']);
+        }
+        api_send_json([
+            'ok' => false,
+            'error' => $state['message'] !== '' ? $state['message'] : 'High Land multiplayer is temporarily disabled.',
+            'mode' => $state['mode'],
+            'retryAfterSeconds' => $state['retryAfterSeconds']
+        ], 503);
+    }
     if ($state['maintenance']) {
-        api_send_json(['ok' => false, 'error' => 'High Land multiplayer is temporarily under maintenance.'], 503);
+        if ($state['retryAfterSeconds'] !== null) {
+            header('Retry-After: ' . (string)$state['retryAfterSeconds']);
+        }
+        api_send_json([
+            'ok' => false,
+            'error' => $state['message'] !== '' ? $state['message'] : 'High Land multiplayer is temporarily under maintenance.',
+            'mode' => $state['mode'],
+            'retryAfterSeconds' => $state['retryAfterSeconds']
+        ], 503);
     }
     if (!$state['multiplayerEnabled']) {
-        api_send_json(['ok' => false, 'error' => 'High Land multiplayer is temporarily disabled.'], 503);
+        if ($state['retryAfterSeconds'] !== null) {
+            header('Retry-After: ' . (string)$state['retryAfterSeconds']);
+        }
+        api_send_json([
+            'ok' => false,
+            'error' => $state['message'] !== '' ? $state['message'] : 'High Land multiplayer is temporarily disabled.',
+            'mode' => $state['mode'],
+            'retryAfterSeconds' => $state['retryAfterSeconds']
+        ], 503);
     }
 }
 
@@ -40,6 +82,19 @@ function api_metrics_path(): string
 
 function api_record_operation(string $name): void
 {
+    static $shutdownRegistered = false;
+    $startedAtMs = (int)round(microtime(true) * 1000);
+    if (!$shutdownRegistered) {
+        $shutdownRegistered = true;
+        register_shutdown_function(static function () use ($name, $startedAtMs): void {
+            $status = http_response_code();
+            if (is_int($status) && $status >= 400) {
+                api_record_error($name);
+            }
+            $elapsed = (int)round(microtime(true) * 1000) - $startedAtMs;
+            api_record_timing(max(0, $elapsed));
+        });
+    }
     $path = api_metrics_path();
     $lock = fopen($path . '.lock', 'c');
     if ($lock === false) {
@@ -58,11 +113,71 @@ function api_record_operation(string $name): void
     fclose($lock);
 }
 
+function api_record_error(string $operation): void
+{
+    $path = api_metrics_path();
+    $lock = fopen($path . '.lock', 'c');
+    if ($lock === false) {
+        return;
+    }
+    flock($lock, LOCK_EX);
+    $current = is_file($path) ? json_decode(file_get_contents($path) ?: '{}', true) : [];
+    if (!is_array($current)) {
+        $current = [];
+    }
+    $current['errors'] = ((int)($current['errors'] ?? 0)) + 1;
+    $current['runtime_error'] = ((int)($current['runtime_error'] ?? 0)) + 1;
+    if ($operation === 'create') {
+        $current['room_create_failed'] = ((int)($current['room_create_failed'] ?? 0)) + 1;
+    }
+    if ($operation === 'join') {
+        $current['room_join_failed'] = ((int)($current['room_join_failed'] ?? 0)) + 1;
+    }
+    $current['updatedAt'] = api_now();
+    @file_put_contents($path, json_encode($current, JSON_UNESCAPED_SLASHES), LOCK_EX);
+    flock($lock, LOCK_UN);
+    fclose($lock);
+}
+
+function api_record_timing(int $durationMs): void
+{
+    if ($durationMs < 0) {
+        return;
+    }
+    $path = api_metrics_path();
+    $lock = fopen($path . '.lock', 'c');
+    if ($lock === false) {
+        return;
+    }
+    flock($lock, LOCK_EX);
+    $current = is_file($path) ? json_decode(file_get_contents($path) ?: '{}', true) : [];
+    if (!is_array($current)) {
+        $current = [];
+    }
+    $current['lastRequestDurationMs'] = $durationMs;
+    $current['requestDurationTotalMs'] = ((int)($current['requestDurationTotalMs'] ?? 0)) + $durationMs;
+    $current['requestDurationCount'] = ((int)($current['requestDurationCount'] ?? 0)) + 1;
+    $current['updatedAt'] = api_now();
+    @file_put_contents($path, json_encode($current, JSON_UNESCAPED_SLASHES), LOCK_EX);
+    flock($lock, LOCK_UN);
+    fclose($lock);
+}
+
 function api_operation_metrics(): array
 {
     $path = api_metrics_path();
     $current = is_file($path) ? json_decode(file_get_contents($path) ?: '{}', true) : [];
-    return is_array($current) ? $current : [];
+    $defaults = [
+        'requests' => 0,
+        'errors' => 0,
+        'room_create_failed' => 0,
+        'room_join_failed' => 0,
+        'runtime_error' => 0,
+        'lastRequestDurationMs' => null,
+        'requestDurationTotalMs' => 0,
+        'requestDurationCount' => 0
+    ];
+    return is_array($current) ? array_merge($defaults, $current) : $defaults;
 }
 
 function api_send_json(array $payload, int $statusCode = 200): void
