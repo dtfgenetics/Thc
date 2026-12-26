@@ -395,6 +395,8 @@ function buildProceduralTextures(isTouch) {
     rootNormal: createNormalTexture('root', reliefSize, 1.8),
     flowerNormal: createNormalTexture('flower', reliefSize, 2.2),
     leafRoughness: createRoughnessTexture('leaf', reliefSize, roughRandom),
+    stemRoughness: createRoughnessTexture('stem', reliefSize, roughRandom),
+    rootRoughness: createRoughnessTexture('root', reliefSize, roughRandom),
     flowerRoughness: createRoughnessTexture('flower', reliefSize, roughRandom) };
 }
 
@@ -539,14 +541,14 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     return material;
   };
   const random = createSeededRandom(0xc4aab15);
-  const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, bumpMap: textures.rootRelief, bumpScale: 0.008, normalMap: textures.rootNormal, normalScale: new THREE.Vector2(0.55, 0.55), color: 0xe1d0b6, roughness: 0.93, metalness: 0 });
+  const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, bumpMap: textures.rootRelief, bumpScale: 0.008, normalMap: textures.rootNormal, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: textures.rootRoughness, color: 0xe1d0b6, roughness: 1, metalness: 0 });
   // Fine absorbing roots sit paler than structural roots: instant depth cue.
   const fineRootMaterial = rootMaterial.clone();
   fineRootMaterial.color.setHex(0xf2e7d2);
   fineRootMaterial.roughness = 0.88;
-  const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, bumpMap: textures.stemRelief, bumpScale: 0.009, normalMap: textures.stemNormal, normalScale: new THREE.Vector2(0.6, 0.6), color: 0x758d58, roughness: 0.72, metalness: 0 });
-  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, bumpMap: textures.leafRelief, bumpScale: 0.004, normalMap: textures.leafNormal, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: textures.leafRoughness, color: 0xd7e8c8, roughness: 1, metalness: 0, clearcoat: 0.14, clearcoatRoughness: 0.5, sheen: 0.55, sheenRoughness: 0.55, sheenColor: 0x9fd47a, side: THREE.DoubleSide, thickness: 0.32, attenuationColor: new THREE.Color(0x7fb85a), attenuationDistance: 0.55, specularIntensity: 0.65 });
-  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, bumpMap: textures.flowerRelief, bumpScale: 0.005, normalMap: textures.flowerNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughnessMap: textures.flowerRoughness, color: 0xdce8c4, roughness: 1, metalness: 0, clearcoat: 0.16, clearcoatRoughness: 0.45, sheen: 0.7, sheenRoughness: 0.45, sheenColor: 0xcfe39a });
+  const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, bumpMap: textures.stemRelief, bumpScale: 0.009, normalMap: textures.stemNormal, normalScale: new THREE.Vector2(0.6, 0.6), roughnessMap: textures.stemRoughness, color: 0x758d58, roughness: 1, metalness: 0 });
+  const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, bumpMap: textures.leafRelief, bumpScale: 0.004, normalMap: textures.leafNormal, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: textures.leafRoughness, color: 0xd7e8c8, roughness: 1, metalness: 0, clearcoat: 0.14, clearcoatRoughness: 0.5, sheen: 0.55, sheenRoughness: 0.55, sheenColor: 0x9fd47a, side: THREE.DoubleSide, thickness: 0.32, thicknessMap: textures.leafRelief, attenuationColor: new THREE.Color(0x7fb85a), attenuationDistance: 0.55, specularIntensity: 0.65 });
+  const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, bumpMap: textures.flowerRelief, bumpScale: 0.005, normalMap: textures.flowerNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughnessMap: textures.flowerRoughness, color: 0xdce8c4, roughness: 1, metalness: 0, clearcoat: 0.16, clearcoatRoughness: 0.45, sheen: 0.7, sheenRoughness: 0.45, sheenColor: 0xcfe39a, thickness: 0.24, thicknessMap: textures.flowerRelief, attenuationColor: new THREE.Color(0x8fbc62), attenuationDistance: 0.45 });
   // Bract tone variants so clusters read as many flowers, not one blob.
   const flowerPaleMaterial = flowerMaterial.clone();
   flowerPaleMaterial.color.setHex(0xeef0cd);
@@ -561,7 +563,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   const stigmaCream = stigmaMaterial.clone(); stigmaCream.color.setHex(0xf7ead2);
   const stigmaRust = stigmaMaterial.clone(); stigmaRust.color.setHex(0xc97a3d);
   const stigmaMaterials = [stigmaCream, stigmaMaterial, stigmaMaterial, stigmaRust];
-  const trichomeMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transmission: 0.12, transparent: true, opacity: 0.9, clearcoat: 0.6, iridescence: 0.55, iridescenceIOR: 1.3, emissive: 0x2a3316, emissiveIntensity: 0.22 });
+  const trichomeMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transmission: 0.45, thickness: 0.05, ior: 1.4, transparent: true, opacity: 0.92, clearcoat: 0.6, iridescence: 0.4, iridescenceIOR: 1.3, emissive: 0x2a3316, emissiveIntensity: 0.22 });
   const veinMaterial = new THREE.LineBasicMaterial({ color: 0xcdeaab, transparent: true, opacity: 0.55 });
   const glintTexture = createCanvasTexture((ctx, w, h) => {
     const gradient = ctx.createRadialGradient(w / 2, h / 2, 1, w / 2, h / 2, w / 2);
@@ -1000,7 +1002,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     core.position.y = 0.42;
     cluster.add(core);
     const bracts = [];
-    const bractCount = isTouch ? 24 : 38;
+    const bractCount = isTouch ? 28 : 46;
     const clusterLean = (flowerRandom() - 0.5) * 0.16;
     const bractTransforms = [];
     const stigmaTransforms = [];
@@ -1081,7 +1083,7 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
     trichomes.name = 'VisibleTrichomes';
     const bractPositions = bractGeometry.getAttribute('position');
     const bractNormals = bractGeometry.getAttribute('normal');
-    const glandCount = isTouch ? 36 : 64;
+    const glandCount = isTouch ? 48 : 96;
     const stalkInstances = new THREE.InstancedMesh(stalkGeometry, trichomeMaterial, glandCount);
     stalkInstances.name = 'TrichomeStalk';
     const headInstances = new THREE.InstancedMesh(headGeometry, trichomeMaterial, glandCount);
@@ -1340,7 +1342,7 @@ export async function bootPhotorealAtlas() {
     }
   })();
   scene.environment = environment;
-  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.5;
+  if ('environmentIntensity' in scene) scene.environmentIntensity = 0.62;
 
   const [hotspots, manifest] = await Promise.all([loadHotspots(), loadModelManifest()]);
   const specimen = await resolveSpecimen({ renderer, isTouch: qualityTier === 'mobile', manifest, status: setStatus });
@@ -1472,13 +1474,15 @@ export async function bootPhotorealAtlas() {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  scene.add(new THREE.HemisphereLight(0xfff3d9, 0x24402a, 1.85));
+  scene.add(new THREE.HemisphereLight(0xfff3d9, 0x24402a, 1.6));
   const key = new THREE.DirectionalLight(0xffe9c4, qualityTier === 'mobile' ? 3.3 : 4.25);
   key.position.set(4.8, 8.8, 5.4);
   key.castShadow = qualityTier !== 'mobile';
   key.shadow.mapSize.set(qualityTier === 'mobile' ? 1024 : 2048, qualityTier === 'mobile' ? 1024 : 2048);
   key.shadow.camera.near = 0.1;
   key.shadow.camera.far = 30;
+  key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+  key.shadow.camera.top = 5; key.shadow.camera.bottom = -3;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.025;
   scene.add(key);
@@ -1507,7 +1511,7 @@ export async function bootPhotorealAtlas() {
     const horizontalFov = 2 * Math.atan(Math.tan(verticalFov * 0.5) * safeAspect);
     const fitHeight = size.y / (2 * Math.tan(verticalFov * 0.5));
     const fitWidth = Math.hypot(size.x, size.z) / (2 * Math.tan(horizontalFov * 0.5));
-    const distance = Math.max(fitHeight, fitWidth, sphere.radius * 1.75) * 1.16;
+    const distance = Math.max(fitHeight, fitWidth, sphere.radius * 1.5) * 1.04;
     return homeTarget.clone().add(homeDirection.clone().multiplyScalar(distance));
   };
   const initialRect = host.getBoundingClientRect();
@@ -1703,6 +1707,7 @@ export async function bootPhotorealAtlas() {
   let active = true;
   let disposed = false;
   let lastRenderAt = -Infinity;
+  const conceptHighlightIds = new Set(); // standard-features concept halos
 
   function setHaloState(group, state) {
     group?.traverse((object) => {
@@ -1712,15 +1717,15 @@ export async function bootPhotorealAtlas() {
   }
 
   function refreshHighlights() {
-    semantic.forEach((group) => {
+    semantic.forEach((group, id) => {
       if (group === selected) setHaloState(group, 'selected');
-      else if (group === hovered) setHaloState(group, 'hover');
+      else if (group === hovered || conceptHighlightIds.has(id)) setHaloState(group, 'hover');
       else setHaloState(group, 'off');
     });
     markers.forEach((marker) => {
       const group = marker.userData.markerGroup;
       const isSelected = group === selected;
-      marker.material.color.set(isSelected ? 0x9fe870 : 0xffffff);
+      marker.material.color.set(isSelected || conceptHighlightIds.has(group?.userData?.meta?.id) ? 0x9fe870 : 0xffffff);
       marker.userData.baseOpacity = selected && !isSelected ? 0.4 : 0.95;
       marker.material.opacity = marker.userData.baseOpacity;
       marker.userData.stateScale = isSelected ? 1.45 : group === hovered ? 1.25 : 1;
@@ -2050,8 +2055,9 @@ export async function bootPhotorealAtlas() {
     initial: hashState,
     onChange: (state, reason) => applySpecimenState(state, reason),
   });
+  const plateLinks = new Map();
   const annotationEngine = createAnnotationEngine(THREE, {
-    host, camera, evidenceById,
+    host, camera, evidenceById, plateLinks,
     onSelect: (id, { mode } = {}) => { focusSystem(id); if (mode) specimenController.setMode(mode); },
     requestRender,
   });
@@ -2126,12 +2132,110 @@ export async function bootPhotorealAtlas() {
     host.dataset.specimenStage = stage;
     host.dataset.specimenMode = state.mode;
     try { history.replaceState(null, '', encodeHashState(state)); } catch { /* hash is best-effort */ }
+    applyStandardState(); // timelapse/morphotype/sex transforms survive stage+mode changes
+    if (reason === 'stage') window.dispatchEvent(new CustomEvent('plant-atlas:stage', { detail: { stage } }));
     requestRender();
   }
+
+  // --- Standard features (timelapse / morphotype / sex / concepts) ---
+  // Driven by atlas-standard-features-v1.mjs via window events. All factors
+  // are unitless illustrative proportions, not measurements. Organ groups
+  // share the crown origin, so scaling grows the shoot up / roots down.
+  const maleProxy = (() => {
+    // Illustrative pollen-sac clusters hanging at node heights; marker-level
+    // proxy geometry, not separately modelled male anatomy.
+    const group = new THREE.Group();
+    group.name = 'MaleInflorescenceProxy';
+    const rand = createSeededRandom(0x9a1e);
+    const sacGeo = new THREE.SphereGeometry(0.055, 10, 8);
+    const stalkGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.16, 5);
+    const sacMat = materialLibrary.get('bract_female');
+    const stalkMat = materialLibrary.get('stem_green');
+    for (let node = 0; node < 7; node += 1) {
+      const y = center.y + size.y * (0.02 + node * 0.065);
+      const count = 5 + node;
+      for (let i = 0; i < count; i += 1) {
+        const angle = rand() * Math.PI * 2;
+        const r = 0.14 + rand() * 0.3;
+        const x = Math.cos(angle) * r, z = Math.sin(angle) * r;
+        const stalk = new THREE.Mesh(stalkGeo, stalkMat);
+        stalk.position.set(x, y - 0.06, z);
+        stalk.rotation.z = Math.cos(angle) * 0.5;
+        stalk.rotation.x = -Math.sin(angle) * 0.5;
+        const sac = new THREE.Mesh(sacGeo, sacMat);
+        sac.name = 'PollenSacProxy';
+        sac.scale.set(0.75, 1.35, 0.75); // hanging teardrop sac
+        sac.position.set(x * 1.15, y - 0.16 - rand() * 0.08, z * 1.15);
+        group.add(stalk, sac);
+      }
+    }
+    group.visible = false;
+    scene.add(group);
+    return group;
+  })();
+  let standardDetail = null;
+  function applyStandardState() {
+    if (!standardDetail) return;
+    const p = standardDetail.params;
+    const height = Math.max(0.001, p.shoot * Math.sqrt(p.stature * p.internode));
+    const shootGroups = [organGroups.stem_anatomy, organGroups.meristems].filter(Boolean);
+    for (const g of new Set(shootGroups)) g.scale.set(p.spread, height, p.spread);
+    if (organGroups.leaves) {
+      organGroups.leaves.scale.set(
+        Math.max(0.001, p.spread * p.leaf * p.leafletWidth), height,
+        Math.max(0.001, p.spread * p.leaf * p.leafletWidth));
+    }
+    const flowerScale = Math.max(0.001, p.flower);
+    if (organGroups.flower_female) {
+      organGroups.flower_female.scale.set(p.spread * flowerScale, height * flowerScale, p.spread * flowerScale);
+    }
+    maleProxy.scale.set(p.spread * flowerScale, height * flowerScale, p.spread * flowerScale);
+    if (organGroups.root_system) organGroups.root_system.scale.setScalar(Math.max(0.001, p.root));
+    seedProxy.scale.set(0.8 * Math.max(0.001, p.seed), 1.05 * Math.max(0.001, p.seed), 0.62 * Math.max(0.001, p.seed));
+    materialLibrary.setSenescenceFactor(p.senescence);
+    const isolated = specimenController?.state.mode === 'isolated';
+    if (!isolated) {
+      seedProxy.visible = p.seed > 0.02;
+      if (organGroups.root_system) organGroups.root_system.visible = p.root > 0.02;
+      for (const g of new Set([...shootGroups, organGroups.leaves].filter(Boolean))) g.visible = p.shoot > 0.02;
+      if (organGroups.flower_female) organGroups.flower_female.visible = p.flower > 0.02 && standardDetail.sex === 'female';
+      maleProxy.visible = p.flower > 0.02 && standardDetail.sex === 'male';
+    } else if (organGroups.flower_female?.visible || maleProxy.visible) {
+      // Isolated flower view follows the sex toggle.
+      if (organGroups.flower_female) organGroups.flower_female.visible = standardDetail.sex === 'female';
+      maleProxy.visible = standardDetail.sex === 'male';
+    }
+    host.dataset.standardStage = standardDetail.stage;
+    host.dataset.standardSex = standardDetail.sex;
+    host.dataset.standardMorphotype = standardDetail.morphotype;
+    requestRender();
+  }
+  const standardHandler = (event) => {
+    if (!event?.detail?.params) return;
+    standardDetail = event.detail;
+    if (specimenController && specimenController.state.stage !== standardDetail.stage) {
+      specimenController.setStage(standardDetail.stage); // re-enters applySpecimenState -> applyStandardState
+    } else applyStandardState();
+  };
+  const highlightHandler = (event) => {
+    conceptHighlightIds.clear();
+    for (const id of event?.detail?.ids ?? []) if (semantic.has(id)) conceptHighlightIds.add(id);
+    host.dataset.conceptHighlight = [...conceptHighlightIds].join(',');
+    refreshHighlights();
+    requestRender();
+  };
+  window.addEventListener('plant-atlas:standard', standardHandler);
+  window.addEventListener('plant-atlas:highlight', highlightHandler);
 
   loadJSON('/atlas/data/evidence-registry-v1.json', { structures: [] }).then((doc) => {
     const entries = Array.isArray(doc?.structures) ? doc.structures : [];
     for (const entry of entries) evidenceById.set(entry.structureId, entry);
+    loadJSON('/atlas/assets/atlas-visual-manifest-v1.json', { slots: [] }).then((manifest) => {
+      for (const slot of manifest.slots || []) {
+        if (slot.approvalStatus !== 'approved' || slot.enabled !== true) continue;
+        for (const id of slot.structureIds || []) if (!plateLinks.has(id)) plateLinks.set(id, `#plate-${slot.slotId.toLowerCase()}`);
+      }
+    }).catch(() => {});
     specimenController.setEvidence(entries);
     host.dataset.evidenceEntries = String(entries.length);
     host.dataset.evidenceUnreviewed = String(entries.filter((e) => e.reviewStatus === 'unreviewed').length);
@@ -2290,6 +2394,8 @@ export async function bootPhotorealAtlas() {
     microscopy.dispose();
     materialLibrary.dispose();
     window.removeEventListener('plant-atlas:focus', externalFocusHandler);
+    window.removeEventListener('plant-atlas:standard', standardHandler);
+    window.removeEventListener('plant-atlas:highlight', highlightHandler);
     anatomyLabel.remove();
     environment?.dispose();
     pmrem?.dispose();
