@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="THC Living Plant Atlas | DTF Genetics">
   <meta name="twitter:description" content="Interactive cannabis anatomy, physiology, lifecycle, diagnostics, and evidence-linked plant science.">
-  <link rel="stylesheet" href="/atlas/atlas-v5.css?v=b351ad4005e0afbe">
+  <link rel="stylesheet" href="/atlas/atlas-v5.css?v=d8081368259734a1">
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","/atlas/atlas-3d.js":"/atlas/atlas-3d.js?v=05c60b9f8edb4557"}}
   </script>
@@ -39,10 +39,11 @@
       <div class="plant-lab-copy">
         <p class="eyebrow">3D anatomy explorer</p>
         <h2>Learn from the plant itself</h2>
-        <p>Drag to rotate. Scroll or pinch to zoom. Hover a structure to identify it, then click or tap to focus the camera and read what that structure does. Use the module link in the inspector when you want the full lesson.</p>
+        <p><strong>Tip:</strong> drag to turn the plant — dragging will not open a part. Click a part to learn what it does. Drag to rotate. Scroll or pinch to zoom. Hover a structure to identify it, then click or tap to focus the camera and read what that structure does. Use the module link in the inspector when you want the full lesson.</p>
         <div class="specimen-map-head"><span>Specimen map</span><strong>Focus anatomy</strong></div>
         <div class="anatomy-key" aria-label="Focus plant structure"><button type="button" data-plant-focus="root-system">Roots</button><button type="button" data-plant-focus="stem-vascular">Stem</button><button type="button" data-plant-focus="nodes-branching">Nodes</button><button type="button" data-plant-focus="leaf-module">Leaves</button><button type="button" data-plant-focus="flower-anatomy">Flowers</button><button type="button" data-plant-focus="trichomes-resin">Trichomes</button><button type="button" data-plant-focus="reproductive-biology">Reproductive sites</button></div>
         <div class="plant-inspector" data-plant-inspector aria-live="polite"><small data-inspector-kicker>Interactive anatomy</small><h3 data-inspector-title>Select a structure</h3><p data-inspector-copy>Inspect the 3D plant directly or use the focus controls above. Choose a structure to identify it, then use the deeper-view link when available.</p><a data-inspector-link href="#systems">Explore all plant systems →</a><div class="part-nav"><button type="button" data-plant-prev>← Prev part</button><button type="button" data-plant-next>Next part →</button></div><p data-observation-status role="status">No authorized anatomical observation release is connected to this inspector.</p><p data-scale-instruction>Choose a structure to see its function and available deeper views.</p><a data-atlas-deeper href="/atlas/anatomy-explorer/?organ=leaf-module&amp;level=tissue#leaf-tissue" hidden>Explore leaf tissues →</a></div>
+        <section class="atlas-learning-panel" data-learning-panel hidden aria-label="Expanded structure learning panel"></section>
         <section class="atlas-guided-tour" data-atlas-tour aria-labelledby="atlas-tour-title">
           <div class="atlas-tour-head"><div><small>Guided anatomy</small><h3 id="atlas-tour-title">Whole-plant tour</h3></div><span data-tour-progress>6 stops</span></div>
           <p data-tour-copy>Follow a short route from roots to glandular trichomes. Each stop focuses the same 3D anatomy used by the inspector and ends with a quick learning check.</p>
@@ -75,6 +76,8 @@
         <div class="webgl-fallback" data-plant-fallback hidden><strong>3D view unavailable on this device.</strong><p>Use the anatomy buttons and system library to open the same scientific modules without WebGL.</p></div>
       </div>
     </section>
+
+    <section class="atlas-standard" data-standard-features aria-label="Explore the plant: plant type, sex, growth stage, timelapse and concepts"></section>
 
     <section class="scale-rail" aria-labelledby="scale-title">
       <div class="scale-intro"><p class="eyebrow">Explore by scale</p><h2 id="scale-title">Move from architecture to microscopic detail</h2><p>Start broad, then narrow the question. The Atlas keeps whole-plant structure, organ function, and surface anatomy connected instead of teaching each layer in isolation.</p></div>
@@ -160,6 +163,12 @@
       </div>
     </section>
 
+    <section class="section atlas-plate-gallery" id="reference-plates">
+      <div class="section-head"><div><p class="eyebrow">Botanical reference plates</p><h2>Approved plates: whole plant, leaf, root, flower, and tissue cutaways</h2></div><p>Classical scientific plates approved by Donald. Labels are accessible HTML, never baked into the image. Evidence tier and limits are shown on every plate; supported representation is not a measurement.</p></div>
+      <div class="atlas-media-grid" data-plate-gallery aria-live="polite"></div>
+      <noscript><p>Plate gallery needs JavaScript; plate files are listed in assets/atlas-visual-manifest-v1.json.</p></noscript>
+    </section>
+
     <section class="section" id="lifecycle">
       <div class="section-head"><div><p class="eyebrow">Developmental context</p><h2>The same tissue means different things at different stages</h2></div><p>Development changes source-sink relationships, architecture, reproductive priorities, tissue age, water demand, and the meaning of visible symptoms.</p></div>
       <div class="life-grid"><div class="life"><i>1</i><strong>Seed</strong><span>Embryo protected inside the seed coat.</span></div><div class="life"><i>2</i><strong>Germination</strong><span>Imbibition, radicle emergence, shoot establishment.</span></div><div class="life"><i>3</i><strong>Seedling</strong><span>Cotyledons transition toward true-leaf photosynthesis.</span></div><div class="life"><i>4</i><strong>Vegetative growth</strong><span>Rapid leaf, root, stem, node, and branch expansion.</span></div><div class="life"><i>5</i><strong>Flower transition</strong><span>Meristem identity and source-sink priorities change.</span></div><div class="life"><i>6</i><strong>Reproductive development</strong><span>Flowers, pollen, fertilization, seed, and maturation pathways.</span></div></div>
@@ -190,6 +199,9 @@
     });
   })();
   </script>
+  <script type="module">import { mountPlateGallery } from '/atlas/atlas-visual-assets-v1.mjs'; const host=document.querySelector('[data-plate-gallery]'); if(host) mountPlateGallery(host,{basePath:'/atlas/assets/',dataPath:'/atlas/data/'}).catch(()=>{host.textContent='Reference plates could not load.';});</script>
+  <script type="module">import { mountLearningPanel } from '/atlas/atlas-learning-panel-v1.mjs'; import { evidenceIdForHotspot } from '/atlas/atlas-specimen-controller-v1.js'; import { contextFromSearch, createSpecimenContext } from '/atlas/atlas-specimen-context-v1.mjs'; const specimenContext=createSpecimenContext(contextFromSearch(location.search).context); window.plantAtlasContext=specimenContext; const host=document.querySelector('[data-learning-panel]'); const loadJSON=async(u,f)=>{try{const r=await fetch(u);return r.ok?await r.json():f;}catch{return f;}}; if(host) mountLearningPanel(host,{loadJSON,evidenceIdFor:evidenceIdForHotspot,context:specimenContext});</script>
+  <script type="module">import { mountStandardFeatures } from '/atlas/atlas-standard-features-v1.mjs'; import { createSpecimen, specimenParamsFromContext, getSelectableMeshes, STRUCTURE_IDS } from '/atlas/atlas-specimen-generator-v1.mjs'; window.plantAtlasSpecimenGenerator = { createSpecimen, specimenParamsFromContext, getSelectableMeshes, STRUCTURE_IDS }; const host=document.querySelector('[data-standard-features]'); if(host){let labels={}; try{const r=await fetch('/atlas/data/hotspots-v4.json'); if(r.ok) labels=Object.fromEntries(((await r.json()).hotspots??[]).map(h=>[h.id,h.label]));}catch{} mountStandardFeatures(host,{labels});}</script>
   <script type="module" src="/atlas/atlas-observation-status-v1.js"></script>
   <script type="module" src="/atlas/atlas-3d-bootstrap.js?v=4.4.1"></script>
   <script type="module" src="/atlas/atlas-anatomy-index-v1.js?v=57448ac81f8c1256"></script>

@@ -21,7 +21,7 @@ const escapeHTML = (value) => String(value ?? '')
   .replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
 export function createAnnotationEngine(THREE, {
-  host, camera, evidenceById = new Map(), onSelect = () => {}, requestRender = () => {},
+  host, camera, evidenceById = new Map(), onSelect = () => {}, requestRender = () => {}, plateLinks = new Map(),
 } = {}) {
   const layer = document.createElement('div');
   layer.className = 'atlas-annotation-layer';
@@ -67,6 +67,7 @@ export function createAnnotationEngine(THREE, {
       <p>${escapeHTML(entry?.notes || '')}</p>
       ${citations ? `<ul class="atlas-citations">${citations}</ul>` : ''}
       ${media ? `<ul class="atlas-media">${media}</ul>` : '<p class="atlas-media-empty">No microscopy media yet.</p>'}
+      ${plateLinks.get(item.structureId) ? `<p><a class="atlas-annotation-plate" href="${escapeHTML(plateLinks.get(item.structureId))}">See reference plate</a></p>` : ''}
       <button type="button" class="atlas-annotation-isolate">Isolate this part</button>`;
     popover.hidden = false;
     popover.querySelector('.atlas-annotation-close')?.addEventListener('click', () => closePopover());
