@@ -42,6 +42,9 @@ class AtlasPatchTest(unittest.TestCase):
             self.put(repo, pack.MIRROR_ROOT + pack.VISUAL_MANIFEST, '{"slots": []}')
             for payload_path in pack.VISUAL_PAYLOADS:
                 self.put(repo, pack.MIRROR_ROOT + payload_path, "AAAA")
+            self.put(repo, pack.MIRROR_ROOT + pack.PHOTO_TEXTURE_MANIFEST, '{"textures": []}')
+            for payload_path in pack.PHOTO_TEXTURE_PAYLOADS:
+                self.put(repo, pack.MIRROR_ROOT + payload_path, "AAAA")
             for path in pack.ATLAS_SCRIPTS:
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
