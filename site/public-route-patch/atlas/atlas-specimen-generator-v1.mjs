@@ -174,15 +174,17 @@ export function serratedLeafletGeometry(THREE, teeth = 12) {
   const positions = [], uvs = [], indices = [];
   for (let i = 0; i <= rows; i += 1) {
     const t = i / rows;
-    const envelope = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, t * 1.04))), 0.72) * (1 - t * 0.18);
-    const tooth = i % 2 === 0 ? 1 : 0.78; // sawtooth margin
+    // Lanceolate envelope matching the renderer: widest near 38% from the
+    // base, long tapering tip, deep sawtooth margin.
+    const envelope = Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(t, 0.72))), 0.8) * (1 - t * 0.18);
+    const tooth = i % 2 === 0 ? 1 : 0.7; // sawtooth margin
     for (const u of cols) {
       const edge = Math.abs(u) === 1;
       const half = 0.5 * envelope * (edge ? tooth : 1);
       const x = u * half;
       const y = t + (edge && i % 2 === 0 ? 0.012 : 0); // teeth angle toward tip
       const z = -Math.abs(u) * 0.055 * envelope + (u === 0 ? 0.018 : 0)
-        + Math.sin(Math.PI * t) * 0.03 - t * t * 0.16;
+        + Math.sin(Math.PI * t) * 0.025 - t * t * t * 0.1;
       positions.push(x, y, z);
       uvs.push((u + 1) / 2, t);
     }

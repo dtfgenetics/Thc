@@ -42,6 +42,7 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-visual-assets-v1.mjs",
     "atlas/atlas-pbr-textures-v1.mjs",
     "atlas/atlas-photo-textures-v1.mjs",
+    "atlas/atlas-leaf-geometry.mjs",
     "atlas/atlas-observation-status-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
