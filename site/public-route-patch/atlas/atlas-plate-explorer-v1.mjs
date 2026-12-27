@@ -6,7 +6,8 @@
 // photorealistic generated imagery, not a photograph; markers are regions
 // on the image, and microscopic parts say so in their panel copy.
 import { buildPanelModel, RELATED_STRUCTURES } from './atlas-learning-panel-v1.mjs';
-import { getApprovedVisuals, renderVisualSlotCard } from './atlas-visual-assets-v1.mjs';
+import { getApprovedVisuals } from './atlas-visual-assets-v1.mjs';
+import { renderStructureGallery } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
 
 export const PLATE_SLOT_ID = 'ATLAS-REF-005';
@@ -112,12 +113,9 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     panel.append(el('h4', null, 'What it does'), el('p', null, m.function ?? ''));
     if (m.whenYouSeeIt) panel.append(el('h4', null, 'When you see it'), el('p', null, m.whenYouSeeIt));
     panel.append(el('p', 'plate-panel-note', m.stageNote));
-    const detailPlate = getApprovedVisuals(data.manifest, id).find((s) => !s.slotId.startsWith('ATLAS-REF')) ?? m.plate;
-    if (detailPlate) {
-      panel.append(el('h4', null, 'Picture'));
-      const card = renderVisualSlotCard(detailPlate, doc, data.content.plates?.[detailPlate.slotId], basePath, { eager: true });
-      if (card) panel.appendChild(card);
-    }
+    panel.appendChild(renderStructureGallery(doc, {
+      manifest: data.manifest, content: data.content, structureId: id, label: m.label, basePath,
+    }));
     panel.append(el('h4', null, 'How sure are we?'),
       el('p', null, m.evidenceEmpty
         ? 'No sources have been added for this part yet. Treat this as a plain-words overview.'

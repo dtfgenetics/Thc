@@ -39,6 +39,7 @@ class AtlasPatchTest(unittest.TestCase):
             self.git(repo, "config", "user.email", "ci@example.invalid")
             self.put(repo, pack.MIRROR_ROOT + pack.STYLE, ".atlas-shell{color:white}")
             self.put(repo, pack.MIRROR_ROOT + pack.PLATE_STYLE, ".plate{}")
+            self.put(repo, pack.MIRROR_ROOT + pack.GALLERY_STYLE, ".gallery{}")
             self.put(repo, pack.MIRROR_ROOT + pack.PLATE_CONTENT, '{"plates": {}}')
             self.put(repo, pack.MIRROR_ROOT + pack.EVIDENCE, '{"structures": []}')
             self.put(repo, pack.MIRROR_ROOT + pack.VISUAL_MANIFEST, '{"slots": []}')

@@ -3,7 +3,8 @@
 // tier + sources), related parts, and the full lesson link.
 // Honesty rules: marker vs modeled is stated plainly; unreviewed evidence
 // is never described as human-checked; missing plates/evidence say so.
-import { getApprovedVisuals, renderVisualSlotCard } from './atlas-visual-assets-v1.mjs';
+import { getApprovedVisuals } from './atlas-visual-assets-v1.mjs';
+import { galleryForStructure, renderStructureGallery } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
 import { normalizeContext, stageLabel, contextToSearch } from './atlas-specimen-context-v1.mjs';
 export const REPRESENTATION_LABELS = {
@@ -91,7 +92,7 @@ export function buildPanelModel(id, { hotspots = [], anatomy = [], evidenceById 
     tier: entry?.evidenceTier ?? null, reviewStatus: entry?.reviewStatus ?? 'unreviewed',
     notes: entry?.notes ?? null,
     citations: (entry?.sources ?? []).map((s) => s.citation).filter(Boolean),
-    plate: plates[0] ?? null, plateCount: plates.length,
+    plate: plates[0] ?? null, plateCount: plates.length, plates: manifest ? galleryForStructure(manifest, id) : plates,
     related: (RELATED_STRUCTURES[id] ?? []).map((rid) => ({ id: rid, label: labelFor(rid) })),
   };
 }
@@ -142,14 +143,9 @@ export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = nu
     }
     host.append(el('p', 'atlas-panel-stage', m.stageNote));
     host.append(el('p', 'atlas-panel-representation', m.representationLabel + '.' + (m.limitation ? ` ${m.limitation}` : '')));
-    host.append(el('h4', 'atlas-panel-heading', 'Picture'));
-    if (m.plate) {
-      const card = renderVisualSlotCard(m.plate, document, data.content.plates?.[m.plate.slotId], '/atlas/assets/', { eager: true }); // payloadFile kept: plates ship as .png.b64, card decodes on PNG 404
-      if (card) host.appendChild(card);
-      if (m.plateCount > 1) host.append(el('p', 'atlas-panel-note', `${m.plateCount} approved pictures show this part; the first is shown here.`));
-    } else {
-      host.append(el('p', 'atlas-panel-note', 'No approved picture for this part yet.'));
-    }
+    host.appendChild(renderStructureGallery(document, {
+      manifest: data.manifest, content: data.content, structureId: m.id, label: m.label,
+    }));
     host.append(el('h4', 'atlas-panel-heading', 'How sure are we?'));
     if (m.evidenceEmpty) {
       host.append(el('p', 'atlas-panel-evidence', 'No sources have been added for this part yet. Treat this as a plain-words overview.'));
