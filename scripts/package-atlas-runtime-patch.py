@@ -47,6 +47,8 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-plate-explorer-v1.mjs",
     "atlas/atlas-structure-gallery-v1.mjs",
     "atlas/atlas-journey-v1.mjs",
+    "atlas/atlas-structure-science-v1.mjs",
+    "atlas/atlas-wire-map-v1.mjs",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"

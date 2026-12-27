@@ -6,6 +6,7 @@
 import { getApprovedVisuals } from './atlas-visual-assets-v1.mjs';
 import { galleryForStructure, renderStructureGallery } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
+import { structureScience } from './atlas-structure-science-v1.mjs';
 import { normalizeContext, stageLabel, contextToSearch } from './atlas-specimen-context-v1.mjs';
 export const REPRESENTATION_LABELS = {
   'direct-3d': 'Built in 3D — a lifelike model, not a scan of a real plant',
@@ -93,8 +94,37 @@ export function buildPanelModel(id, { hotspots = [], anatomy = [], evidenceById 
     notes: entry?.notes ?? null,
     citations: (entry?.sources ?? []).map((s) => s.citation).filter(Boolean),
     plate: plates[0] ?? null, plateCount: plates.length, plates: manifest ? galleryForStructure(manifest, id) : plates,
+    science: structureScience(id),
     related: (RELATED_STRUCTURES[id] ?? []).map((rid) => ({ id: rid, label: labelFor(rid) })),
   };
+}
+// Scientific expansion shared by the plate wire-map panel and the 3D
+// learning panel: terminology, location, development, function, common
+// identification mistakes, then evidence and sources exactly as the
+// registry states them (tier + review status, never upgraded).
+export function renderScienceSections(doc, m) {
+  const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const out = [];
+  const section = (heading, text) => { if (text) out.push(el('h4', 'atlas-panel-heading', heading), el('p', null, text)); };
+  section('Terminology', m.science?.terminology);
+  section('Where it is', m.science?.location);
+  section('Development', m.science?.development);
+  section('Function — What it does', m.function);
+  if (m.whenYouSeeIt) section('When you see it', m.whenYouSeeIt);
+  section('Common identification mistakes', m.science?.mistakes);
+  out.push(el('h4', 'atlas-panel-heading', 'Evidence — How sure are we?'));
+  out.push(el('p', 'atlas-panel-evidence', m.evidenceEmpty
+    ? 'No sources have been added for this part yet. Treat this as a plain-words overview.'
+    : `${m.tierLabel}. This entry is ${m.reviewLabel}.` + (m.notes ? ` ${m.notes}` : '')));
+  out.push(el('p', 'atlas-panel-representation',
+    m.representationLabel + '.' + (m.limitation ? ` ${m.limitation}` : '')));
+  if (m.citations?.length) {
+    out.push(el('h4', 'atlas-panel-heading', 'Sources'));
+    const ul = el('ul', 'atlas-panel-citations');
+    for (const c of m.citations) ul.append(el('li', null, c));
+    out.push(ul);
+  }
+  return out;
 }
 export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = null, updateUrl = true } = {}) {
   const specimenContext = context && typeof context.get === 'function' ? context : null;
@@ -135,30 +165,13 @@ export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = nu
     close.addEventListener('click', () => { host.hidden = true; lastFocus?.focus?.(); });
     host.append(close, el('h3', null, m.title));
     host.append(el('p', 'atlas-panel-detail', m.definition ?? ''));
-    host.append(el('h4', 'atlas-panel-heading', 'What it does'));
-    host.append(el('p', null, m.function ?? ''));
-    if (m.whenYouSeeIt) {
-      host.append(el('h4', 'atlas-panel-heading', 'When you see it'));
-      host.append(el('p', 'atlas-panel-when', m.whenYouSeeIt));
-    }
     host.append(el('p', 'atlas-panel-stage', m.stageNote));
-    host.append(el('p', 'atlas-panel-representation', m.representationLabel + '.' + (m.limitation ? ` ${m.limitation}` : '')));
     host.appendChild(renderStructureGallery(document, {
       manifest: data.manifest, content: data.content, structureId: m.id, label: m.label,
+      onTopic: (id) => show(id),
+      topicLabel: (id) => data.hotspots.find((h) => h.id === id)?.label ?? structureInfo(id)?.title ?? id,
     }));
-    host.append(el('h4', 'atlas-panel-heading', 'How sure are we?'));
-    if (m.evidenceEmpty) {
-      host.append(el('p', 'atlas-panel-evidence', 'No sources have been added for this part yet. Treat this as a plain-words overview.'));
-    } else {
-      host.append(el('p', 'atlas-panel-evidence',
-        `${m.tierLabel}. This entry is ${m.reviewLabel}.` + (m.notes ? ` ${m.notes}` : '')));
-      if (m.citations.length) {
-        host.append(el('p', 'atlas-panel-note', 'Sources:'));
-        const ul = el('ul', 'atlas-panel-citations');
-        for (const c of m.citations) ul.append(el('li', null, c));
-        host.appendChild(ul);
-      }
-    }
+    host.append(...renderScienceSections(document, m));
     if (m.related.length) {
       host.append(el('h4', 'atlas-panel-heading', 'Related parts'));
       const row = el('div', 'atlas-panel-related');
