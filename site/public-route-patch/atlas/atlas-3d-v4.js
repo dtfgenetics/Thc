@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildLeafletSurface, sampleLeafletSurface } from './atlas-leaf-geometry.mjs?v=2';
 
 import { buildBractSurface } from './atlas-flower-geometry.mjs?v=1';
+import { loadPhotoTextures, applyPhotoTextures } from './atlas-photo-textures-v1.mjs?v=1';
 import { createAtlasTapTracker } from './anatomy-explorer/atlas-tap-tracker.mjs?v=2';
 import { createSpecimenController, decodeHashState, encodeHashState, explodedOffset, evidenceIdForHotspot } from './atlas-specimen-controller-v1.js?v=1';
 import { createSectioning } from './atlas-sectioning-v1.js?v=1';
@@ -544,19 +545,19 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   const rootMaterial = new THREE.MeshStandardMaterial({ map: textures.root, bumpMap: textures.rootRelief, bumpScale: 0.008, normalMap: textures.rootNormal, normalScale: new THREE.Vector2(0.55, 0.55), roughnessMap: textures.rootRoughness, color: 0xe1d0b6, roughness: 1, metalness: 0 });
   // Fine absorbing roots sit paler than structural roots: instant depth cue.
   const fineRootMaterial = rootMaterial.clone();
-  fineRootMaterial.color.setHex(0xf2e7d2);
+  fineRootMaterial.color.setHex(0xf2e7d2); fineRootMaterial.userData.photoTint = 0xf5ead6;
   fineRootMaterial.roughness = 0.88;
   const stemMaterial = new THREE.MeshStandardMaterial({ map: textures.stem, bumpMap: textures.stemRelief, bumpScale: 0.009, normalMap: textures.stemNormal, normalScale: new THREE.Vector2(0.6, 0.6), roughnessMap: textures.stemRoughness, color: 0x758d58, roughness: 1, metalness: 0 });
   const leafMaterial = new THREE.MeshPhysicalMaterial({ map: textures.leaf, bumpMap: textures.leafRelief, bumpScale: 0.004, normalMap: textures.leafNormal, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: textures.leafRoughness, color: 0xd7e8c8, roughness: 1, metalness: 0, clearcoat: 0.14, clearcoatRoughness: 0.5, sheen: 0.55, sheenRoughness: 0.55, sheenColor: 0x9fd47a, side: THREE.DoubleSide, thickness: 0.32, thicknessMap: textures.leafRelief, attenuationColor: new THREE.Color(0x7fb85a), attenuationDistance: 0.55, specularIntensity: 0.65 });
   const flowerMaterial = new THREE.MeshPhysicalMaterial({ map: textures.flower, bumpMap: textures.flowerRelief, bumpScale: 0.005, normalMap: textures.flowerNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughnessMap: textures.flowerRoughness, color: 0xdce8c4, roughness: 1, metalness: 0, clearcoat: 0.16, clearcoatRoughness: 0.45, sheen: 0.7, sheenRoughness: 0.45, sheenColor: 0xcfe39a, thickness: 0.24, thicknessMap: textures.flowerRelief, attenuationColor: new THREE.Color(0x8fbc62), attenuationDistance: 0.45 });
   // Bract tone variants so clusters read as many flowers, not one blob.
   const flowerPaleMaterial = flowerMaterial.clone();
-  flowerPaleMaterial.color.setHex(0xeef0cd);
+  flowerPaleMaterial.color.setHex(0xeef0cd); flowerPaleMaterial.userData.photoTint = 0xf2f4da;
   const flowerDeepMaterial = flowerMaterial.clone();
-  flowerDeepMaterial.color.setHex(0xb9cfa0);
+  flowerDeepMaterial.color.setHex(0xb9cfa0); flowerDeepMaterial.userData.photoTint = 0xc4d6ac;
   const flowerMaterials = [flowerMaterial, flowerMaterial, flowerPaleMaterial, flowerDeepMaterial];
   const sugarLeafMaterial = leafMaterial.clone();
-  sugarLeafMaterial.color.setHex(0xe2eecb);
+  sugarLeafMaterial.color.setHex(0xe2eecb); sugarLeafMaterial.userData.photoTint = 0xe8f2d4;
   sugarLeafMaterial.roughness = 0.92;
   const stigmaMaterial = new THREE.MeshPhysicalMaterial({ color: 0xf6b98a, roughness: 0.42, sheen: 0.8, sheenRoughness: 0.4, sheenColor: 0xffd9b0, emissive: 0x5a2408, emissiveIntensity: 0.14 });
   // Pistils mature cream -> amber -> rust; a real cola shows all three.
@@ -579,11 +580,11 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   // Senescence hint: oldest fans yellow from the margins as chlorophyll
   // breaks down late in flower — a real mature plant is never uniform green.
   const senescentMaterial = leafMaterial.clone();
-  senescentMaterial.color.setHex(0xd8d9a4);
+  senescentMaterial.color.setHex(0xd8d9a4); senescentMaterial.userData.photoTint = 0xe3e0ae;
   senescentMaterial.sheenColor = new THREE.Color(0xe6d98f);
   for (const tint of [0xc4dcb2, 0xe4efc9, 0xb9d6ae]) {
     const variant = leafMaterial.clone();
-    variant.color.setHex(tint);
+    variant.color.setHex(tint); variant.userData.photoTint = tint;
     leafMaterials.push(variant);
   }
   applyWind(stemMaterial, 0.004, 0.001);
@@ -594,6 +595,22 @@ function buildProceduralSpecimen({ renderer, isTouch }) {
   stigmaMaterials.forEach((material) => applyWind(material, 0.01, 0.006));
   let fanLeafCounter = 0;
   Object.values(textures).forEach((texture) => { texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); });
+  // Plate-derived PBR layer: real approved-plate pixels (veins, trichome
+  // frost, stem ribs, root fibre) swap in over the procedural canvas maps
+  // when they load; failure keeps the procedural specimen untouched.
+  // Base materials go near-white because albedo carries plate colour.
+  rootMaterial.userData.photoTint = 0xffffff;
+  stemMaterial.userData.photoTint = 0xeef2e2;
+  leafMaterial.userData.photoTint = 0xffffff;
+  flowerMaterial.userData.photoTint = 0xffffff;
+  loadPhotoTextures(THREE, { anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) })
+    .then((photo) => applyPhotoTextures(photo, {
+      leaf: [...leafMaterials, sugarLeafMaterial, senescentMaterial],
+      flower: flowerMaterials,
+      stem: [stemMaterial],
+      root: [rootMaterial, fineRootMaterial],
+    }))
+    .catch(() => {});
 
   const model = new THREE.Group();
   model.name = 'CannabisSpecimenProceduralPBR';

@@ -41,6 +41,7 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-standard-features-v1.mjs",
     "atlas/atlas-visual-assets-v1.mjs",
     "atlas/atlas-pbr-textures-v1.mjs",
+    "atlas/atlas-photo-textures-v1.mjs",
     "atlas/atlas-observation-status-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
@@ -103,7 +104,22 @@ VISUAL_PAYLOADS = (
     "atlas/assets/PHY-003-VASCULAR-TRANSPORT-V01.webp.b64",
     "atlas/assets/PHY-004-ROOT-WATER-UPTAKE-V01.webp.b64",
 )
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS)
+PHOTO_TEXTURE_MANIFEST = "atlas/assets/atlas-photo-textures-v1.json"
+PHOTO_TEXTURE_PAYLOADS = (
+    "atlas/assets/atlas-tex-flower-albedo.webp.b64",
+    "atlas/assets/atlas-tex-flower-normal.webp.b64",
+    "atlas/assets/atlas-tex-flower-roughness.webp.b64",
+    "atlas/assets/atlas-tex-leaf-albedo.webp.b64",
+    "atlas/assets/atlas-tex-leaf-normal.webp.b64",
+    "atlas/assets/atlas-tex-leaf-roughness.webp.b64",
+    "atlas/assets/atlas-tex-root-albedo.webp.b64",
+    "atlas/assets/atlas-tex-root-normal.webp.b64",
+    "atlas/assets/atlas-tex-root-roughness.webp.b64",
+    "atlas/assets/atlas-tex-stem-albedo.webp.b64",
+    "atlas/assets/atlas-tex-stem-normal.webp.b64",
+    "atlas/assets/atlas-tex-stem-roughness.webp.b64",
+)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
