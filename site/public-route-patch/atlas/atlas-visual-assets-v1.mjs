@@ -9,6 +9,12 @@ export function getApprovedVisuals(manifest, structureId = null) {
     return Array.isArray(s.structureIds) && s.structureIds.includes(structureId);
   });
 }
+export function getApprovedVisualsByTag(manifest, tag, value) {
+  return getApprovedVisuals(manifest).filter((s) => {
+    const v = s.tags?.[tag];
+    return Array.isArray(v) ? v.includes(value) : v === value;
+  });
+}
 export function plateHrefForStructure(manifest, structureId) {
   const [slot] = getApprovedVisuals(manifest, structureId);
   return slot ? `#plate-${slot.slotId.toLowerCase()}` : null;
@@ -71,7 +77,7 @@ export function renderVisualSlotCard(slot, doc = globalThis.document, content = 
   }
   if (content?.limits) { const s = doc.createElement('small'); s.textContent = `Limits: ${content.limits}`; cap.appendChild(s); }
   const meta = doc.createElement('small');
-  meta.textContent = `${slot.slotId} · ${tier} · Approved visual (Donald, ${slot.approvedAt ?? '2026-12-25'}) · DTF Genetics / THC — Teaching Healthy Cultivation`;
+  meta.textContent = `${slot.slotId} · ${tier} · ${(slot.medium ?? 'generated imagery').replace(/-/g, ' ')} · not a photograph · no scale claimed · Approved visual (Donald, ${slot.approvedAt ?? '2026-12-25'}) · DTF Genetics / THC — Teaching Healthy Cultivation`;
   cap.appendChild(meta);
   fig.appendChild(cap);
   return fig;
