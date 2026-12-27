@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             elif self.server.case == "other-page":
                 data = old_page + b"site drift"
         mime = "text/html" if url.path == "/atlas/" else "image/svg+xml" if url.path.endswith(".svg") else "application/javascript; charset=utf-8"
-        mime = {".webp": "image/webp", ".css": "text/css", ".json": "application/json", ".b64": "text/plain"}.get(Path(url.path).suffix, mime)
+        mime = {".html": "text/html", ".webp": "image/webp", ".css": "text/css", ".json": "application/json", ".b64": "text/plain"}.get(Path(url.path).suffix, mime)
         if url.path == "/" + style:
             mime = "text/plain" if self.server.case == "wrong-css-mime" else "text/css"
             if self.server.case == "stale-css":

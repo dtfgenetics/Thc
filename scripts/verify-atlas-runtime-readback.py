@@ -100,7 +100,7 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             mime = response.headers.get_content_type()
             allowed = {
                 PAGE: {"text/html"}, STYLE: {"text/css"}, package["SVG"]: {"image/svg+xml"},
-            }.get(path, {".webp": {"image/webp"}, ".css": {"text/css"},
+            }.get(path, {".html": {"text/html"}, ".webp": {"image/webp"}, ".css": {"text/css"},
                          ".json": {"application/json"}, ".b64": {"text/plain", "application/octet-stream"}}.get(Path(path).suffix, JAVASCRIPT))
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
