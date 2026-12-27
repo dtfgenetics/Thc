@@ -88,9 +88,23 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     showIntro();
     return data;
   })();
+  function journeyButton(id) {
+    const b = el('button', 'plate-related-btn', id ? 'Explore close-ups & lessons →' : 'Open guided tour · Roots to flowers →');
+    b.type = 'button';
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        const { openJourney } = await import('./atlas-journey-v1.mjs');
+        if (b.isConnected) openJourney(doc, id);
+      } catch {
+        b.textContent = 'Lessons unavailable · Retry';
+      } finally { b.disabled = false; }
+    });
+    return b;
+  }
   function showIntro() {
     panel.replaceChildren(
-      el('h3', null, 'Click the plant'),
+      el('h3', null, 'Click the plant'), journeyButton(),
       el('p', null, 'Tap any marker — flower, leaf, stem, node or roots — and this panel expands with what that part is, what it does, when you see it, and where to learn more.'));
   }
   async function select(id, pin = null) {
@@ -110,6 +124,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     close.type = 'button'; close.setAttribute('aria-label', 'Close part details');
     close.addEventListener('click', closePanel);
     panel.append(close, el('h3', null, m.title), el('p', 'plate-panel-def', m.definition ?? ''));
+    panel.append(journeyButton(id));
     panel.append(el('h4', null, 'What it does'), el('p', null, m.function ?? ''));
     if (m.whenYouSeeIt) panel.append(el('h4', null, 'When you see it'), el('p', null, m.whenYouSeeIt));
     panel.append(el('p', 'plate-panel-note', m.stageNote));
@@ -146,7 +161,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     for (const p of host.querySelectorAll('.plate-pin')) { p.classList.remove('is-selected'); p.setAttribute('aria-expanded', 'false'); }
     showIntro(); lastPin?.focus?.();
   }
-  const onKey = (e) => { if (e.key === 'Escape' && selected) closePanel(); };
+  const onKey = (e) => { if (e.key === 'Escape' && selected && !doc.querySelector('dialog.atlas-tour[open]')) closePanel(); };
   window.addEventListener('keydown', onKey);
   return { ready, select, closePanel, dispose: () => window.removeEventListener('keydown', onKey) };
 }
@@ -179,3 +194,4 @@ export function mountViewToggle(toggleHost, plateHost, viewport, { initialPlate 
   return { set };
 }
 export { RELATED_STRUCTURES, structureInfo };
+

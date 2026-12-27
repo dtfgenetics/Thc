@@ -24,3 +24,7 @@
   .plate-panel{max-height:none;position:sticky;bottom:0;background:#0d1f14}
 }
 @media (prefers-reduced-motion:reduce){.plate-pin-dot{transition:none}}
+/* Keep the visible center above neighboring transparent tap areas. */
+.plate-pin{transform:none;margin:-22px 0 0 -22px}
+.plate-pin-dot{position:relative;z-index:1}
+@media(max-width:820px){.plate-panel{position:static;color:#f6f7ed}.plate-panel a{color:#cbf8b4}}
