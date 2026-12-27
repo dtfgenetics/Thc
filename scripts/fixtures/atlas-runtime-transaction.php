@@ -92,7 +92,7 @@ foreach (($only_changed ? $paths : array_filter($paths, fn($p) => $p !== $svg)) 
 $unrelated = [
     'games/index.html' => 'games unchanged',
     'learn/index.html' => 'lessons unchanged',
-    'atlas/data/hotspots-v4.json' => 'atlas data unchanged',
+    'atlas/data/atlas-not-in-payload.json' => 'atlas data unchanged',
     'seeds/index.html' => 'purchasing disabled',
 ];
 foreach ($unrelated as $rel => $contents) seed_file(ABSPATH . $rel, $contents);

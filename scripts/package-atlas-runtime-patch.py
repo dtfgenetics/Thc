@@ -44,6 +44,9 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-photo-textures-v1.mjs",
     "atlas/atlas-leaf-geometry.mjs",
     "atlas/atlas-observation-status-v1.js",
+    "atlas/atlas-plate-explorer-v1.mjs",
+    "atlas/atlas-structure-gallery-v1.mjs",
+    "atlas/atlas-journey-v1.mjs",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"
@@ -52,6 +55,7 @@ PLATE_STYLE = "atlas/atlas-plate-explorer-v1.css"
 GALLERY_STYLE = "atlas/atlas-structure-gallery-v1.css"
 PLATE_CONTENT = "atlas/data/atlas-plate-content-v1.json"
 SPECIMEN_PAGE = "atlas/specimen/index.html"
+SPECIMEN_VIEWER = "atlas/specimen/viewer.html"
 # Exact unversioned landing produced for ba9dbeee and observed in production.
 # The current shared shell has changed; stripping versions from the new page
 # cannot reconstruct the installed landing.
@@ -215,7 +219,7 @@ LESSON_FILES = (
     "atlas/data/anatomy-registry-v1.json",
     "atlas/data/hotspots-v4.json",
 )
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, PLATE_STYLE, GALLERY_STYLE, PLATE_CONTENT, SPECIMEN_PAGE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, PLATE_STYLE, GALLERY_STYLE, PLATE_CONTENT, SPECIMEN_PAGE, SPECIMEN_VIEWER, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
