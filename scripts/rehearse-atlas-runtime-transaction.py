@@ -43,10 +43,10 @@ def scope_bridge(php: str, purpose: str) -> str:
     for name, value in (("targets", paths), ("required", paths), ("exact_files", paths), ("prefixes", "[]")):
         php = replace_once(php, rf"^    \${name} = \[.*?\];", f"    ${name} = {value};")
     php = replace_once(php, r"^    \$allowed_dir = .*?^    };", "    $allowed_dir = static fn($rel) => false;")
-    php = replace_once(php, r"^    \$max_archive = .*?;", "    $max_archive = 3 * 1024 * 1024;")
-    php = replace_once(php, r"^    \$max_uncompressed = .*?;", "    $max_uncompressed = 3 * 1024 * 1024;")
+    php = replace_once(php, r"^    \$max_archive = .*?;", "    $max_archive = 6 * 1024 * 1024;")
+    php = replace_once(php, r"^    \$max_uncompressed = .*?;", "    $max_uncompressed = 6 * 1024 * 1024;")
     php = replace_once(php, r"^    \$max_file = .*?;", f"    $max_file = {atlas_package.MAX_PAYLOAD_FILE};")
-    php = replace_once(php, r"^    \$max_manifest = .*?;", "    $max_manifest = 16 * 1024;")
+    php = replace_once(php, r"^    \$max_manifest = .*?;", "    $max_manifest = 32 * 1024;")
     php = replace_once(php, r"^    \$max_files = .*?;", f"    $max_files = {len(PATHS)};")
     php = replace_once(php, r"'dtfseeds-public-apps-only'", "'" + purpose + "'")
     # Reject directories and linked target/parent paths before the first swap.

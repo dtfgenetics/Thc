@@ -1,0 +1,30 @@
+/* Clickable plate explorer: plate left/top, panel side (desktop) / below (mobile). */
+.atlas-view-toggle{display:flex;gap:.5rem;margin:.75rem 0}
+.atlas-view-btn{min-height:44px;padding:.6rem 1.1rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.atlas-view-btn.is-on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.atlas-view-btn:focus-visible,.plate-pin:focus-visible,.plate-related-btn:focus-visible,.plate-panel-close:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.plate-explorer{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:1rem;align-items:start}
+.plate-figure{margin:0}
+.plate-wrap{position:relative}
+.plate-img{display:block;width:100%;height:auto;border-radius:12px}
+.plate-caption{font-size:.9rem;opacity:.85;padding:.5rem .25rem}
+.plate-pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.plate-pin-dot{width:18px;height:18px;border-radius:50%;background:rgba(46,125,50,.9);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45);transition:transform .15s}
+.plate-pin:hover .plate-pin-dot,.plate-pin:focus-visible .plate-pin-dot{transform:scale(1.25)}
+.plate-pin.is-selected .plate-pin-dot{background:#f2c14e;transform:scale(1.45)}
+.plate-panel{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:1rem;max-height:85vh;overflow:auto}
+.plate-panel h3{margin:.2rem 0 .5rem}.plate-panel h4{margin:1rem 0 .3rem}
+.plate-panel-close{min-height:44px;padding:.5rem .9rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;float:right}
+.plate-panel img{max-width:100%;height:auto;border-radius:8px}
+.plate-related{display:flex;flex-wrap:wrap;gap:.5rem}
+.plate-related-btn{min-height:44px;padding:.55rem .9rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.plate-lesson{display:inline-block;margin-top:1rem;min-height:44px;line-height:44px}
+@media (max-width:820px){
+  .plate-explorer{grid-template-columns:1fr}
+  .plate-panel{max-height:none;position:sticky;bottom:0;background:#0d1f14}
+}
+@media (prefers-reduced-motion:reduce){.plate-pin-dot{transition:none}}
+/* Keep the visible center above neighboring transparent tap areas. */
+.plate-pin{transform:none;margin:-22px 0 0 -22px}
+.plate-pin-dot{position:relative;z-index:1}
+@media(max-width:820px){.plate-panel{position:static;color:#f6f7ed}.plate-panel a{color:#cbf8b4}}

@@ -148,10 +148,13 @@ if(canonicalRootArg){
       }
     }
     const supersededAlternate=rel=>rel.startsWith('atlas/assets/')&&/\.b64$/i.test(rel)&&!enabledPayloads.has(rel);
+    // Journey close-up WebPs are binary; snapshot pushes are UTF-8 only, so
+    // they are copied by the sync-canonical-tools workflow, not this PR.
+    const journeyBinary=rel=>/^atlas\/assets\/atlas-closeups\/[^/]+\.webp$/i.test(rel);
 
     for(const ownedRoot of ownedRoots){
-      const canonicalFiles=walk(canonicalPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel));
-      const mirrorFiles=walk(mirrorPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel));
+      const canonicalFiles=walk(canonicalPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel)&&!journeyBinary(rel));
+      const mirrorFiles=walk(mirrorPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel)&&!journeyBinary(rel));
       const canonicalSet=new Set(canonicalFiles);
       const mirrorSet=new Set(mirrorFiles);
 

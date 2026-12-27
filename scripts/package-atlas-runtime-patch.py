@@ -43,11 +43,17 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-pbr-textures-v1.mjs",
     "atlas/atlas-photo-textures-v1.mjs",
     "atlas/atlas-leaf-geometry.mjs",
+    "atlas/atlas-plate-explorer-v1.mjs",
+    "atlas/atlas-structure-gallery-v1.mjs",
+    "atlas/atlas-journey-v1.mjs",
     "atlas/atlas-observation-status-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
 PAGE = "atlas/index.html"
 STYLE = "atlas/atlas-v5.css"
+PLATE_STYLE = "atlas/atlas-plate-explorer-v1.css"
+GALLERY_STYLE = "atlas/atlas-structure-gallery-v1.css"
+PLATE_CONTENT = "atlas/data/atlas-plate-content-v1.json"
 # Exact unversioned landing produced for ba9dbeee and observed in production.
 # The current shared shell has changed; stripping versions from the new page
 # cannot reconstruct the installed landing.
@@ -104,6 +110,12 @@ VISUAL_PAYLOADS = (
     "atlas/assets/PHY-002-TRANSPIRATION-STOMATA-V01.webp.b64",
     "atlas/assets/PHY-003-VASCULAR-TRANSPORT-V01.webp.b64",
     "atlas/assets/PHY-004-ROOT-WATER-UPTAKE-V01.webp.b64",
+    "atlas/assets/ANA-017-ROOT-SYSTEM-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-018-TAPROOT-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-019-ROOT-MACRO-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-020-APICAL-MERISTEM-QUAD-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-BLOCK-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-GLASS-V01.webp.b64",
 )
 PHOTO_TEXTURE_MANIFEST = "atlas/assets/atlas-photo-textures-v1.json"
 PHOTO_TEXTURE_PAYLOADS = (
@@ -120,7 +132,7 @@ PHOTO_TEXTURE_PAYLOADS = (
     "atlas/assets/atlas-tex-stem-normal.webp.b64",
     "atlas/assets/atlas-tex-stem-roughness.webp.b64",
 )
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, PLATE_STYLE, GALLERY_STYLE, PLATE_CONTENT, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -282,7 +294,7 @@ def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None
     with zipfile.ZipFile(out) as archive:
         if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
             raise ValueError("Atlas archive paths do not exactly match the exact Atlas release scope")
-        if archive.getinfo(MANIFEST).file_size > 16 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
+        if archive.getinfo(MANIFEST).file_size > 32 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
             raise ValueError("Atlas archive provenance or checksums do not match")
         for path, expected in payload.items():
             if archive.getinfo(path).file_size != len(expected) or archive.read(path) != expected:
