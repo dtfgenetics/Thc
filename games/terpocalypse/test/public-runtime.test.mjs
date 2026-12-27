@@ -36,14 +36,14 @@ assert.match(mobileCss, /bottom: calc\(var\(--terp-mobile-hud-reserve\)/);
 assert.match(visibilityPause, /releaseHeldKeyboardControls/);
 assert.match(visibilityPause, /visibilitychange/);
 assert.match(sourceRevision, /repository=dtfgenetics\/Terpocalapse/);
-assert.match(sourceRevision, /commit=4783d230a9e860707f8c5f8fcad412c7987e7f93/);
+assert.match(sourceRevision, /commit=f4cdf6909ea95d7c79218e7d3d9a7491376e1ed1/);
 
 const sourceHashes = {
-  "index.html": "e7baf027aa3a5ee4e165d8d02f17856ee100a1a4ce39b9b54d0fd5e3396f7137",
-  "main.js": "b147c50f78987bb419f33db4817f3e0f96f8f3a907a7d4682dd9e5eb1245b474",
+  "index.html": "8c063cd24dd23ce8b4b37fa60b3eaf26b2efdbc6212b746cd9a81d41f53aab8b",
+  "main.js": "44bd20261ed98e68f65c4b8487b12b4edeb8e47061fddeb6ceeb256ddd99979f",
   "game-data.js": "267fcde45dd9f05636d4bf5e0beaea8f2aff9f913f46c77ab9a7d634e1b90ce7",
-  "styles.css": "3c905c71e74d00807d56daef87b423e18af9945857f080b34e634db3ab8b051e",
-  "mobile-gameplay-v2.css": "f6eed3b21264bf740007331931e440e3ef6a946a9dc769600f8e83a2f5ed601e",
+  "styles.css": "3823e67313d374506d3438913293dce69863f12fa94450e4f262882a284dd361",
+  "mobile-gameplay-v2.css": "886b1cfe3ef070f2a71c1f19324fa453ff6c5211809218a7378f2070c7efb586",
   "visibility-pause-v1.js": "ae869fe54fa2e4a274f37fdc08f12672d54c80e1377ce8f4f5a142ea7e4c869b"
 };
 for(const [name,expected] of Object.entries(sourceHashes)){

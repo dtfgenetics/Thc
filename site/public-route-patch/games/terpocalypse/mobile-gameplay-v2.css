@@ -15,43 +15,41 @@
 
   .touch-controls button {
     border-color: rgba(232, 255, 229, 0.24);
-    background: rgba(3, 11, 6, 0.82);
+    background: rgba(3, 11, 6, 0.8);
     box-shadow:
-      0 10px 26px rgba(0, 0, 0, 0.42),
-      inset 0 1px rgba(255, 255, 255, 0.07);
+      0 8px 20px rgba(0, 0, 0, 0.4),
+      inset 0 1px rgba(255, 255, 255, 0.08);
   }
 
   .touch-controls button.active {
-    border-color: rgba(120, 255, 102, 0.78);
-    background: rgba(70, 180, 74, 0.34);
+    border-color: rgba(120, 255, 102, 0.82);
+    background: rgba(68, 178, 72, 0.36);
     box-shadow:
-      0 0 0 2px rgba(120, 255, 102, 0.12),
-      0 8px 24px rgba(0, 0, 0, 0.42);
+      0 0 0 2px rgba(120, 255, 102, 0.14),
+      0 6px 18px rgba(0, 0, 0, 0.4);
   }
 
   .touch-right .fire-action {
-    border-color: rgba(255, 122, 112, 0.76);
-    background: rgba(125, 31, 29, 0.84);
+    border-color: rgba(255, 122, 112, 0.8);
+    background: rgba(132, 32, 28, 0.86);
   }
 
   .touch-right .burst-action {
-    border-color: rgba(198, 151, 255, 0.7);
-    background: rgba(71, 40, 105, 0.84);
+    border-color: rgba(198, 151, 255, 0.74);
+    background: rgba(74, 42, 110, 0.86);
   }
 
   .toast {
-    bottom: calc(
-      var(--terp-mobile-hud-reserve) +
-      var(--terp-touch-stack-reserve) +
-      max(12px, env(safe-area-inset-bottom))
-    );
-    max-width: min(86vw, 520px);
+    top: max(96px, calc(env(safe-area-inset-top) + 88px));
+    bottom: auto;
+    max-width: min(86vw, 420px);
+    padding: 5px 12px;
   }
 
   .objective {
-    border-color: rgba(120, 255, 102, 0.2);
-    background: rgba(3, 10, 5, 0.88);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    border-color: rgba(120, 255, 102, 0.24);
+    background: rgba(3, 10, 5, 0.86);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   }
 }
 
@@ -64,12 +62,12 @@
   .touch-controls button {
     width: 42px;
     height: 42px;
-    border-radius: 13px;
+    border-radius: 10px;
   }
 
   .touch-right .small-action {
     width: 52px;
-    height: 34px;
+    height: 36px;
   }
 
   .touch-right .fire-action,
@@ -85,6 +83,16 @@
   .touch-right > div {
     gap: 5px;
     margin-top: 5px;
+  }
+
+  .objective {
+    top: max(10px, env(safe-area-inset-top));
+  }
+
+  .toast {
+    top: max(48px, calc(env(safe-area-inset-top) + 42px));
+    bottom: auto;
+    padding: 4px 10px;
   }
 }
 
