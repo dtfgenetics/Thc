@@ -42,7 +42,7 @@ const sourceHashes = {
   "index.html": "8c063cd24dd23ce8b4b37fa60b3eaf26b2efdbc6212b746cd9a81d41f53aab8b",
   "main.js": "44bd20261ed98e68f65c4b8487b12b4edeb8e47061fddeb6ceeb256ddd99979f",
   "game-data.js": "267fcde45dd9f05636d4bf5e0beaea8f2aff9f913f46c77ab9a7d634e1b90ce7",
-  "styles.css": "3823e67313d374506d3438913293dce69863f12fa94450e4f262882a284dd361",
+  "styles.css": "e05461fb1c4a912f52c7b56f0aabda1e485050ae15bbf2209f413a106fb73b1c",
   "mobile-gameplay-v2.css": "886b1cfe3ef070f2a71c1f19324fa453ff6c5211809218a7378f2070c7efb586",
   "visibility-pause-v1.js": "ae869fe54fa2e4a274f37fdc08f12672d54c80e1377ce8f4f5a142ea7e4c869b"
 };

@@ -4,7 +4,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#020503;col
 button,a,summary{font:inherit}
 button,summary{cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-#game{display:block;width:100vw;height:100vh;background:#050805;image-rendering:pixelated}
+#game{display:block;width:100vw;height:100vh;height:100dvh;background:#050805;image-rendering:pixelated}
 
 .hub-back,.sound-toggle{min-height:44px;display:inline-flex;align-items:center;position:fixed;z-index:9;top:max(10px,env(safe-area-inset-top));border:1px solid rgba(255,255,255,.16);background:rgba(4,11,6,.76);backdrop-filter:blur(10px);color:#eaffea;border-radius:10px;padding:.45rem .8rem;font-weight:800;text-decoration:none;font-size:.76rem;letter-spacing:.01em;transition:border-color .15s,background .15s}
 .hub-back{left:max(12px,env(safe-area-inset-left))}
@@ -91,6 +91,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .touch-right>div:first-child button{height:44px}
 .mission-end{display:grid;gap:12px}
 
+/* responsive-exception: matches upstream Terpocalapse and mobile-gameplay-v2.css 760px breakpoint pending upstream alignment to 700px */
 @media(pointer:coarse),(max-width:760px){
   .mission-briefing{grid-template-columns:1fr;gap:6px}
   .mission-briefing span{display:grid;grid-template-columns:28px 1fr;column-gap:9px;align-items:center;padding:8px 10px}
