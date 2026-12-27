@@ -41,8 +41,12 @@ class AtlasPatchTest(unittest.TestCase):
             self.put(repo, pack.MIRROR_ROOT + pack.PLATE_STYLE, ".plate{}")
             self.put(repo, pack.MIRROR_ROOT + pack.GALLERY_STYLE, ".gallery{}")
             self.put(repo, pack.MIRROR_ROOT + pack.PLATE_CONTENT, '{"plates": {}}')
+            self.put(repo, pack.MIRROR_ROOT + pack.SPECIMEN_PAGE, "<!doctype html><title>Specimen</title>")
+            self.put(repo, pack.MIRROR_ROOT + pack.SPECIMEN_VIEWER, "<!doctype html><title>Viewer</title>")
             self.put(repo, pack.MIRROR_ROOT + pack.EVIDENCE, '{"structures": []}')
             self.put(repo, pack.MIRROR_ROOT + pack.VISUAL_MANIFEST, '{"slots": []}')
+            for payload_path in pack.LESSON_FILES:
+                self.put(repo, pack.MIRROR_ROOT + payload_path, "lesson fixture")
             for payload_path in pack.VISUAL_PAYLOADS:
                 self.put(repo, pack.MIRROR_ROOT + payload_path, "AAAA")
             self.put(repo, pack.MIRROR_ROOT + pack.PHOTO_TEXTURE_MANIFEST, '{"textures": []}')

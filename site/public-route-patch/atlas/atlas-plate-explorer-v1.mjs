@@ -1,37 +1,30 @@
-// Clickable plate explorer: Donald's approved whole-plant plate (glass tank,
-// roots exposed) as the accurate visual. Tap a marker -> the learning panel
-// expands beside the plate (desktop) or below it (mobile) with definition,
-// function, quick fact, related parts, picture and lesson link, reusing
-// buildPanelModel so plate and 3D teach the same content. The plate is
-// photorealistic generated imagery, not a photograph; markers are regions
-// on the image, and microscopic parts say so in their panel copy.
+// Selected flowering specimen. Percent coordinates refer to the full untrimmed PNG.
 import { buildPanelModel, RELATED_STRUCTURES } from './atlas-learning-panel-v1.mjs';
-import { getApprovedVisuals } from './atlas-visual-assets-v1.mjs';
 import { renderStructureGallery } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
 
 export const PLATE_SLOT_ID = 'ATLAS-REF-005';
-// Marker positions measured on the glass plate, percent of image w/h.
+// Marker positions measured on the selected specimen, percent of image w/h.
 export const PLATE_HOTSPOTS = Object.freeze([
-  { id: 'flower-anatomy', x: 51, y: 11, label: 'Top flower (cola)' },
-  { id: 'stigma', x: 45, y: 7, label: 'Stigmas' },
-  { id: 'trichomes-resin', x: 57, y: 16, label: 'Resin glands' },
-  { id: 'bract', x: 48, y: 20, label: 'Bracts' },
-  { id: 'sugar-leaf', x: 63, y: 25, label: 'Sugar leaf' },
-  { id: 'pistillate-flower', x: 68, y: 30, label: 'Side flower' },
-  { id: 'leaf-module', x: 24, y: 43, label: 'Fan leaf' },
-  { id: 'petiole', x: 34, y: 38, label: 'Leaf stalk' },
-  { id: 'leaflet', x: 74, y: 54, label: 'Leaflets' },
-  { id: 'leaf-margin', x: 88, y: 58, label: 'Leaf edge' },
-  { id: 'preflower-site', x: 57, y: 46, label: 'Preflower site' },
-  { id: 'nodes-branching', x: 51, y: 55, label: 'Node' },
-  { id: 'internode', x: 51, y: 49, label: 'Internode' },
-  { id: 'stem-vascular', x: 51, y: 62, label: 'Stem' },
-  { id: 'root-crown', x: 51, y: 71, label: 'Root crown' },
-  { id: 'root-system', x: 51, y: 82, label: 'Root system' },
-  { id: 'lateral-root', x: 64, y: 80, label: 'Side roots' },
-  { id: 'fine-roots', x: 34, y: 88, label: 'Fine roots' },
-  { id: 'root-tip', x: 47, y: 94, label: 'Root tips' },
+  { id: 'flower-anatomy', x: 50, y: 9, label: 'Top flower (cola)' },
+  { id: 'stigma', x: 24, y: 17, label: 'Stigmas' },
+  { id: 'trichomes-resin', x: 72, y: 16, label: 'Resin glands' },
+  { id: 'bract', x: 44, y: 29, label: 'Bracts' },
+  { id: 'sugar-leaf', x: 60, y: 13, label: 'Sugar leaf' },
+  { id: 'pistillate-flower', x: 82, y: 36, label: 'Side flower' },
+  { id: 'leaf-module', x: 18, y: 45, label: 'Fan leaf' },
+  { id: 'petiole', x: 33, y: 51, label: 'Leaf stalk' },
+  { id: 'leaflet', x: 71, y: 51, label: 'Leaflets' },
+  { id: 'leaf-margin', x: 90, y: 46, label: 'Leaf edge' },
+  { id: 'preflower-site', x: 54, y: 39, label: 'Preflower site' },
+  { id: 'nodes-branching', x: 49, y: 55, label: 'Node' },
+  { id: 'internode', x: 50, y: 47, label: 'Internode' },
+  { id: 'stem-vascular', x: 50, y: 64, label: 'Stem' },
+  { id: 'root-crown', x: 50, y: 71, label: 'Root crown' },
+  { id: 'root-system', x: 49, y: 82, label: 'Root system' },
+  { id: 'lateral-root', x: 63, y: 79, label: 'Side roots' },
+  { id: 'fine-roots', x: 34, y: 87, label: 'Fine roots' },
+  { id: 'root-tip', x: 49, y: 97, label: 'Root tips' },
 ].map(Object.freeze));
 
 export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, context = null, basePath = '/atlas/assets/' } = {}) {
@@ -55,19 +48,15 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     data = { hotspots: hot.hotspots ?? [], anatomy: ana.structures ?? [],
       evidenceById: new Map((ev.structures ?? []).map((e) => [e.structureId, e])),
       manifest: man, content, evidenceIdFor, context: context?.get ? context.get() : context };
-    const slot = getApprovedVisuals(man).find((s) => s.slotId === PLATE_SLOT_ID);
-    if (!slot) { stage.append(el('p', 'plate-missing', 'The clickable plate could not load. Use the 3D view and anatomy buttons instead.')); return data; }
     const fig = el('figure', 'plate-figure');
     const img = el('img', 'plate-img');
-    img.alt = slot.alt; img.width = slot.widthPx; img.height = slot.heightPx; img.decoding = 'async';
+    img.alt = 'Flowering cannabis illustration with exposed roots';
+    img.width = 1024; img.height = 1536; img.decoding = 'async';
+    img.style.backgroundColor = '#000';
     img.addEventListener('error', () => {
-      fetch(`${basePath}${slot.payloadFile}`).then((r) => r.text()).then((b64) => {
-        const bin = atob(b64.trim()); const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        img.src = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
-      }).catch(() => fig.classList.add('plate-figure--missing'));
+      img.src = '/wp-content/uploads/2026/12/specimen.png';
     }, { once: true });
-    img.src = `${basePath}${slot.fileName}`;
+    img.src = '/atlas/specimen/specimen.png';
     const wrap = el('div', 'plate-wrap');
     wrap.appendChild(img);
     fig.appendChild(wrap);
@@ -84,6 +73,9 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     const cap = el('figcaption', 'plate-caption',
       'Tap a marker to learn about that part. Photorealistic generated imagery, not a photograph; sizes are illustrative.');
     fig.appendChild(cap);
+    const compare = el('a', 'plate-related-btn', 'Compare flower types');
+    compare.href = '/plant-atlas-video/#flower-types';
+    fig.appendChild(compare);
     stage.appendChild(fig);
     showIntro();
     return data;
