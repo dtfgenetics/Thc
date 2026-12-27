@@ -120,7 +120,56 @@ PHOTO_TEXTURE_PAYLOADS = (
     "atlas/assets/atlas-tex-stem-normal.webp.b64",
     "atlas/assets/atlas-tex-stem-roughness.webp.b64",
 )
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
+LESSON_FILES = (
+    "atlas/assets/ANA-017-ROOT-SYSTEM-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-018-TAPROOT-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-019-ROOT-MACRO-QUAD-V01.webp.b64",
+    "atlas/assets/ANA-020-APICAL-MERISTEM-QUAD-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-BLOCK-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-GLASS-V01.webp.b64",
+    "atlas/assets/atlas-closeups/01-root-system-reconstruction.webp",
+    "atlas/assets/atlas-closeups/02-primary-root-reconstruction.webp",
+    "atlas/assets/atlas-closeups/03-lateral-roots-reconstruction.webp",
+    "atlas/assets/atlas-closeups/04-root-hairs-Arabidopsis-micrograph.webp",
+    "atlas/assets/atlas-closeups/05-root-tip-comparative-micrograph.webp",
+    "atlas/assets/atlas-closeups/06-main-stem-reconstruction.webp",
+    "atlas/assets/atlas-closeups/07-lateral-branch-reconstruction.webp",
+    "atlas/assets/atlas-closeups/08-stem-node-reconstruction.webp",
+    "atlas/assets/atlas-closeups/09-internode-reconstruction.webp",
+    "atlas/assets/atlas-closeups/10-axillary-bud-reconstruction.webp",
+    "atlas/assets/atlas-closeups/11-shoot-apex-reconstruction.webp",
+    "atlas/assets/atlas-closeups/12-internal-stem-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/13-fan-leaf-reconstruction.webp",
+    "atlas/assets/atlas-closeups/14-leaflet-reconstruction.webp",
+    "atlas/assets/atlas-closeups/15-leaf-serration-reconstruction.webp",
+    "atlas/assets/atlas-closeups/16-leaf-venation-reconstruction.webp",
+    "atlas/assets/atlas-closeups/17-petiole-reconstruction.webp",
+    "atlas/assets/atlas-closeups/18-stipules-reconstruction.webp",
+    "atlas/assets/atlas-closeups/19-stomata-bok-choy-micrograph.webp",
+    "atlas/assets/atlas-closeups/20-internal-leaf-comparative-micrograph.webp",
+    "atlas/assets/atlas-closeups/21-female-inflorescence-reconstruction.webp",
+    "atlas/assets/atlas-closeups/22-individual-female-flower-reconstruction.webp",
+    "atlas/assets/atlas-closeups/23-floral-bract-reconstruction.webp",
+    "atlas/assets/atlas-closeups/24-stigmas-reconstruction.webp",
+    "atlas/assets/atlas-closeups/25-sugar-leaf-reconstruction.webp",
+    "atlas/assets/atlas-closeups/26-male-flowers-reconstruction.webp",
+    "atlas/assets/atlas-closeups/27-pollen-grains-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/28-seed-achene-reconstruction.webp",
+    "atlas/assets/atlas-closeups/29-capitate-stalked-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/30-sessile-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/31-bulbous-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/32-non-glandular-Cannabis-micrograph.webp",
+    "atlas/atlas-journey-v1.mjs",
+    "atlas/atlas-plate-explorer-v1.css",
+    "atlas/atlas-plate-explorer-v1.mjs",
+    "atlas/data/atlas-plate-content-v1.json",
+    "atlas/atlas-structure-gallery-v1.mjs",
+    "atlas/atlas-structure-gallery-v1.css",
+    "atlas/atlas-structure-info-v1.mjs",
+    "atlas/data/anatomy-registry-v1.json",
+    "atlas/data/hotspots-v4.json",
+)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -235,7 +284,7 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
     revision = exact_commit(thc, revision)
     canonical = exact_commit(tools, tools_pin(thc, revision))
     payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
-    for path in (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE):
+    for path in (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, EVIDENCE):
         if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
@@ -282,7 +331,8 @@ def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None
     with zipfile.ZipFile(out) as archive:
         if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
             raise ValueError("Atlas archive paths do not exactly match the exact Atlas release scope")
-        if archive.getinfo(MANIFEST).file_size > 16 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
+        expected_manifest = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+        if archive.getinfo(MANIFEST).file_size != len(expected_manifest) or archive.read(MANIFEST) != expected_manifest:
             raise ValueError("Atlas archive provenance or checksums do not match")
         for path, expected in payload.items():
             if archive.getinfo(path).file_size != len(expected) or archive.read(path) != expected:
