@@ -31,7 +31,7 @@ STYLE = package["STYLE"]
 FALLBACK = package["FALLBACK"]
 MANIFEST = package["MANIFEST"]
 MAX_FILE = package["MAX_PAYLOAD_FILE"]
-MAX_MANIFEST = 32 * 1024
+MAX_MANIFEST = 4096 + 256 * len(PATHS)
 MAX_ZIP = MAX_FILE * len(PATHS) + 2 * MAX_MANIFEST
 ORIGIN = "https://dtfseeds.com"
 SHA256 = re.compile(r"[a-f0-9]{64}")
@@ -100,7 +100,8 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
             mime = response.headers.get_content_type()
             allowed = {
                 PAGE: {"text/html"}, STYLE: {"text/css"}, package["SVG"]: {"image/svg+xml"},
-            }.get(path, JAVASCRIPT)
+            }.get(path, {".html": {"text/html"}, ".webp": {"image/webp"}, ".css": {"text/css"},
+                         ".json": {"application/json"}, ".b64": {"text/plain", "application/octet-stream"}}.get(Path(path).suffix, JAVASCRIPT))
             if mime not in allowed:
                 return {**result, "reason": "unexpected-content-type", "contentType": mime}
             if path in (PAGE, SYSTEMS):
@@ -151,7 +152,7 @@ def check_response(origin: str, path: str, expected: dict, token: str, timeout: 
 
 def verify_public(manifest: dict, origin: str = ORIGIN) -> list[dict]:
     token = uuid4().hex
-    with ThreadPoolExecutor(max_workers=len(PATHS)) as pool:
+    with ThreadPoolExecutor(max_workers=min(6, len(PATHS))) as pool:
         return list(pool.map(lambda path: check_response(origin, path, manifest["files"][path], token), PATHS))
 
 

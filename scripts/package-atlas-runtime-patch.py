@@ -43,9 +43,6 @@ ATLAS_SCRIPTS = (
     "atlas/atlas-pbr-textures-v1.mjs",
     "atlas/atlas-photo-textures-v1.mjs",
     "atlas/atlas-leaf-geometry.mjs",
-    "atlas/atlas-plate-explorer-v1.mjs",
-    "atlas/atlas-structure-gallery-v1.mjs",
-    "atlas/atlas-journey-v1.mjs",
     "atlas/atlas-observation-status-v1.js",
 )
 SVG = "assets/education/infographics/chlorosis-pattern-check.svg"
@@ -54,6 +51,7 @@ STYLE = "atlas/atlas-v5.css"
 PLATE_STYLE = "atlas/atlas-plate-explorer-v1.css"
 GALLERY_STYLE = "atlas/atlas-structure-gallery-v1.css"
 PLATE_CONTENT = "atlas/data/atlas-plate-content-v1.json"
+SPECIMEN_PAGE = "atlas/specimen/index.html"
 # Exact unversioned landing produced for ba9dbeee and observed in production.
 # The current shared shell has changed; stripping versions from the new page
 # cannot reconstruct the installed landing.
@@ -62,6 +60,10 @@ INDEX = "atlas/atlas-anatomy-index-v1.js"
 EVIDENCE = "atlas/data/evidence-registry-v1.json"
 VISUAL_MANIFEST = "atlas/assets/atlas-visual-manifest-v1.json"
 VISUAL_PAYLOADS = (
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-V02.webp.b64",
+    "atlas/assets/ATLAS-REF-LEAF-ANATOMY-V03.webp.b64",
+    "atlas/assets/ATLAS-REF-ROOT-ARCH-V03.webp.b64",
+    "atlas/assets/ATLAS-REF-FLOWER-TRICHOME-V03.webp.b64",
     "atlas/assets/ANA-001-STEM-TRANSVERSE-V02.webp.b64",
     "atlas/assets/ANA-002-STEM-NODE-LONGITUDINAL-V03.webp.b64",
     "atlas/assets/ANA-003-ROOT-TRANSVERSE-V02.webp.b64",
@@ -74,14 +76,6 @@ VISUAL_PAYLOADS = (
     "atlas/assets/ANA-010-APICAL-MERISTEM-V01.webp.b64",
     "atlas/assets/ANA-011-XYLEM-PHLOEM-V01.webp.b64",
     "atlas/assets/ANA-012-OVARY-OVULE-V02.webp.b64",
-    "atlas/assets/ANA-013-ROOT-CROWN-TAPROOT-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/ANA-014-STEM-FIBER-HURD-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/ANA-015-FEMALE-MALE-HERMAPHRODITE-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/ANA-016-LEAF-ABSCISSION-NODE-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/ATLAS-REF-FLOWER-TRICHOME-V03.webp.b64",
-    "atlas/assets/ATLAS-REF-LEAF-ANATOMY-V03.webp.b64",
-    "atlas/assets/ATLAS-REF-ROOT-ARCH-V03.webp.b64",
-    "atlas/assets/ATLAS-REF-WHOLE-PLANT-V02.webp.b64",
     "atlas/assets/DEV-001-SEED-ACHENE-EMBRYO-V03.webp.b64",
     "atlas/assets/DEV-002-GERMINATION-SEQUENCE-V02.webp.b64",
     "atlas/assets/DEV-003-SEEDLING-EMERGENCE-V01.webp.b64",
@@ -90,9 +84,11 @@ VISUAL_PAYLOADS = (
     "atlas/assets/DEV-006-FLOWERING-WHOLE-PLANT-V02.webp.b64",
     "atlas/assets/DEV-007-SEED-DEVELOPMENT-V01.webp.b64",
     "atlas/assets/DEV-008-SENESCENCE-V02.webp.b64",
-    "atlas/assets/DEV-009-POLLINATION-SEED-DEVELOPMENT-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/DEV-010-SEEDLING-VEGETATIVE-SEQUENCE-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/DEV-011-SEED-GERMINATION-EMBRYO-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/PHY-001-PHOTOSYNTHESIS-V01.webp.b64",
+    "atlas/assets/PHY-002-TRANSPIRATION-STOMATA-V01.webp.b64",
+    "atlas/assets/PHY-003-VASCULAR-TRANSPORT-V01.webp.b64",
+    "atlas/assets/PHY-004-ROOT-WATER-UPTAKE-V01.webp.b64",
+    "atlas/assets/MIC-001-LEAF-CYSTOLITH-HAIRS-SECTION-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-001-SPIDER-MITES-THRIPS-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-002-POWDERY-MILDEW-BOTRYTIS-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-003-ROOT-STEM-ROT-PHOTOREAL-V01.webp.b64",
@@ -100,22 +96,72 @@ VISUAL_PAYLOADS = (
     "atlas/assets/DIA-005-NUTRIENT-DEFICIENCY-PATTERNS-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-006-DAMPING-OFF-COMPARISON-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-007-HEALTHY-SPECIMEN-TRAY-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DEV-009-POLLINATION-SEED-DEVELOPMENT-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/DEV-010-SEEDLING-VEGETATIVE-SEQUENCE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/MIC-002-TRICHOME-MATURATION-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-008-APHIDS-WHITEFLY-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-009-VASCULAR-WILT-SIGNS-PHOTOREAL-V01.webp.b64",
     "atlas/assets/DIA-010-NUTRIENT-DEFICIENCY-LEAVES-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/MIC-001-LEAF-CYSTOLITH-HAIRS-SECTION-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/MIC-002-TRICHOME-MATURATION-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-013-ROOT-CROWN-TAPROOT-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-014-STEM-FIBER-HURD-PHOTOREAL-V01.webp.b64",
     "atlas/assets/MIC-003-STOMATA-LEAF-SECTION-PHOTOREAL-V01.webp.b64",
-    "atlas/assets/PHY-001-PHOTOSYNTHESIS-V01.webp.b64",
-    "atlas/assets/PHY-002-TRANSPIRATION-STOMATA-V01.webp.b64",
-    "atlas/assets/PHY-003-VASCULAR-TRANSPORT-V01.webp.b64",
-    "atlas/assets/PHY-004-ROOT-WATER-UPTAKE-V01.webp.b64",
+    "atlas/assets/DEV-011-SEED-GERMINATION-EMBRYO-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-015-FEMALE-MALE-HERMAPHRODITE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ANA-016-LEAF-ABSCISSION-NODE-PHOTOREAL-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-GLASS-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-BLOCK-V01.webp.b64",
     "atlas/assets/ANA-017-ROOT-SYSTEM-QUAD-V01.webp.b64",
     "atlas/assets/ANA-018-TAPROOT-QUAD-V01.webp.b64",
     "atlas/assets/ANA-019-ROOT-MACRO-QUAD-V01.webp.b64",
     "atlas/assets/ANA-020-APICAL-MERISTEM-QUAD-V01.webp.b64",
-    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-BLOCK-V01.webp.b64",
-    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-GLASS-V01.webp.b64",
+    "atlas/assets/ANA-021-MALE-PREFLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-022-FEMALE-PREFLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-023-WHOLE-MALE-PLANT-HABIT-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-024-WHOLE-FEMALE-PLANT-HABIT-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-025-OPENING-POLLEN-SACS-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-026-MONOECIOUS-NODE-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-027-SEEDED-FLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-028-UNSEEDED-FLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-029-MALE-FLOWER-DISSECTION-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-030-FEMALE-FLOWER-DISSECTION-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-031-SATIVA-TYPE-WHOLE-PLANT-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-032-SATIVA-TYPE-FAN-LEAF-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-033-SATIVA-TYPE-FLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-034-SATIVA-TYPE-NODE-AND-INTERNODE-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-035-SATIVA-TYPE-SEED-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-036-INDICA-TYPE-WHOLE-PLANT-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-037-INDICA-TYPE-FAN-LEAF-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-038-INDICA-TYPE-FLOWER-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-039-INDICA-TYPE-NODE-AND-INTERNODE-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-040-INDICA-TYPE-SEED-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-005-OPTIMAL-ENVIRONMENT-PHENOTYPE-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-006-COLD-AND-UV-ENVIRONMENT-PHENOTYPE-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-007-LOW-LIGHT-ENVIRONMENT-PHENOTYPE-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-008-DROUGHT-AND-LOW-NITROGEN-PHENOTYPE-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-009-BROAD-LEAF-GENOTYPE-WARM-ENVIRONMENT-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-010-NARROW-LEAF-GENOTYPE-WARM-ENVIRONMENT-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-011-BROAD-LEAF-GENOTYPE-COLD-ENVIRONMENT-GEMINI-V01.webp.b64",
+    "atlas/assets/PHY-012-NARROW-LEAF-GENOTYPE-COLD-ENVIRONMENT-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-004-TRICHOME-TYPES-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-005-CAPITATE-STALKED-TRICHOME-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-006-STOMATA-SURFACE-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-007-STOMA-GUARD-CELLS-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-008-POLLEN-GRAINS-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/MIC-009-POLLEN-GRAINS-LIGHT-VIEW-SIMULATED-MICROGRAPH-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-012-TIMELAPSE-FRAME-GERMINATION-AND-EMERGENCE-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-013-TIMELAPSE-FRAME-SEEDLING-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-014-TIMELAPSE-FRAME-VEGETATIVE-GROWTH-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-015-TIMELAPSE-FRAME-PRE-FLOWERING-TRANSITION-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-016-TIMELAPSE-FRAME-EARLY-FLOWERING-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-017-TIMELAPSE-FRAME-PEAK-BLOOM-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-018-TIMELAPSE-FRAME-MATURITY-AND-SENESCENCE-START-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-019-TIMELAPSE-FRAME-LATE-SENESCENCE-GEMINI-V01.webp.b64",
+    "atlas/assets/ANA-041-MONOECIOUS-STEM-FEMALE-ABOVE-MALE-BELOW-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-020-TIMELAPSE-EARLY-FRAME-GERMINATION-HOOK-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-021-TIMELAPSE-EARLY-FRAME-COTYLEDONS-OPEN-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-022-TIMELAPSE-EARLY-FRAME-FIRST-TRUE-LEAVES-GEMINI-V01.webp.b64",
+    "atlas/assets/DEV-023-TIMELAPSE-EARLY-FRAME-YOUNG-SEEDLING-GEMINI-V01.webp.b64",
+    "atlas/assets/ATLAS-REF-WHOLE-PLANT-ROOTS-WHITE-V01.webp.b64",
 )
 PHOTO_TEXTURE_MANIFEST = "atlas/assets/atlas-photo-textures-v1.json"
 PHOTO_TEXTURE_PAYLOADS = (
@@ -132,7 +178,44 @@ PHOTO_TEXTURE_PAYLOADS = (
     "atlas/assets/atlas-tex-stem-normal.webp.b64",
     "atlas/assets/atlas-tex-stem-roughness.webp.b64",
 )
-PAYLOAD_PATHS = (*ATLAS_SCRIPTS, PAGE, STYLE, PLATE_STYLE, GALLERY_STYLE, PLATE_CONTENT, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
+LESSON_FILES = (
+    "atlas/assets/atlas-closeups/01-root-system-reconstruction.webp",
+    "atlas/assets/atlas-closeups/02-primary-root-reconstruction.webp",
+    "atlas/assets/atlas-closeups/03-lateral-roots-reconstruction.webp",
+    "atlas/assets/atlas-closeups/04-root-hairs-Arabidopsis-micrograph.webp",
+    "atlas/assets/atlas-closeups/05-root-tip-comparative-micrograph.webp",
+    "atlas/assets/atlas-closeups/06-main-stem-reconstruction.webp",
+    "atlas/assets/atlas-closeups/07-lateral-branch-reconstruction.webp",
+    "atlas/assets/atlas-closeups/08-stem-node-reconstruction.webp",
+    "atlas/assets/atlas-closeups/09-internode-reconstruction.webp",
+    "atlas/assets/atlas-closeups/10-axillary-bud-reconstruction.webp",
+    "atlas/assets/atlas-closeups/11-shoot-apex-reconstruction.webp",
+    "atlas/assets/atlas-closeups/12-internal-stem-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/13-fan-leaf-reconstruction.webp",
+    "atlas/assets/atlas-closeups/14-leaflet-reconstruction.webp",
+    "atlas/assets/atlas-closeups/15-leaf-serration-reconstruction.webp",
+    "atlas/assets/atlas-closeups/16-leaf-venation-reconstruction.webp",
+    "atlas/assets/atlas-closeups/17-petiole-reconstruction.webp",
+    "atlas/assets/atlas-closeups/18-stipules-reconstruction.webp",
+    "atlas/assets/atlas-closeups/19-stomata-bok-choy-micrograph.webp",
+    "atlas/assets/atlas-closeups/20-internal-leaf-comparative-micrograph.webp",
+    "atlas/assets/atlas-closeups/21-female-inflorescence-reconstruction.webp",
+    "atlas/assets/atlas-closeups/22-individual-female-flower-reconstruction.webp",
+    "atlas/assets/atlas-closeups/23-floral-bract-reconstruction.webp",
+    "atlas/assets/atlas-closeups/24-stigmas-reconstruction.webp",
+    "atlas/assets/atlas-closeups/25-sugar-leaf-reconstruction.webp",
+    "atlas/assets/atlas-closeups/26-male-flowers-reconstruction.webp",
+    "atlas/assets/atlas-closeups/27-pollen-grains-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/28-seed-achene-reconstruction.webp",
+    "atlas/assets/atlas-closeups/29-capitate-stalked-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/30-sessile-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/31-bulbous-Cannabis-micrograph.webp",
+    "atlas/assets/atlas-closeups/32-non-glandular-Cannabis-micrograph.webp",
+    "atlas/atlas-structure-info-v1.mjs",
+    "atlas/data/anatomy-registry-v1.json",
+    "atlas/data/hotspots-v4.json",
+)
+PAYLOAD_PATHS = (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, PLATE_STYLE, GALLERY_STYLE, PLATE_CONTENT, SPECIMEN_PAGE, EVIDENCE, SVG, VISUAL_MANIFEST, *VISUAL_PAYLOADS, PHOTO_TEXTURE_MANIFEST, *PHOTO_TEXTURE_PAYLOADS)
 SHELL_FILES = (
     "scripts/apply-sitewide-header.mjs",
     "scripts/lib/sitewide-header-template-v6.mjs",
@@ -247,7 +330,7 @@ def prepare(thc: Path, revision: str, tools: Path) -> tuple[dict, dict[str, byte
     revision = exact_commit(thc, revision)
     canonical = exact_commit(tools, tools_pin(thc, revision))
     payload = {path: tracked_file(thc, revision, MIRROR_ROOT + path) for path in PAYLOAD_PATHS}
-    for path in (*ATLAS_SCRIPTS, PAGE, STYLE, EVIDENCE):
+    for path in (*ATLAS_SCRIPTS, *LESSON_FILES, PAGE, STYLE, SPECIMEN_PAGE, EVIDENCE):
         if payload[path] != tracked_file(tools, canonical, MIRROR_ROOT + path):
             raise ValueError(f"canonical Tools bytes do not match the THC mirror: {path}")
     if b"bindTextInspector" not in payload[ATLAS_SCRIPTS[0]]:
@@ -294,7 +377,8 @@ def verify_archive(out: Path, manifest: dict, payload: dict[str, bytes]) -> None
     with zipfile.ZipFile(out) as archive:
         if sorted(archive.namelist()) != sorted((*PAYLOAD_PATHS, MANIFEST)):
             raise ValueError("Atlas archive paths do not exactly match the exact Atlas release scope")
-        if archive.getinfo(MANIFEST).file_size > 32 * 1024 or json.loads(archive.read(MANIFEST)) != manifest:
+        expected_manifest = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+        if archive.getinfo(MANIFEST).file_size != len(expected_manifest) or archive.read(MANIFEST) != expected_manifest:
             raise ValueError("Atlas archive provenance or checksums do not match")
         for path, expected in payload.items():
             if archive.getinfo(path).file_size != len(expected) or archive.read(path) != expected:
