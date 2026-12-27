@@ -183,38 +183,6 @@ PHOTO_TEXTURE_PAYLOADS = (
     "atlas/assets/atlas-tex-stem-roughness.webp.b64",
 )
 LESSON_FILES = (
-    "atlas/assets/atlas-closeups/01-root-system-reconstruction.webp",
-    "atlas/assets/atlas-closeups/02-primary-root-reconstruction.webp",
-    "atlas/assets/atlas-closeups/03-lateral-roots-reconstruction.webp",
-    "atlas/assets/atlas-closeups/04-root-hairs-Arabidopsis-micrograph.webp",
-    "atlas/assets/atlas-closeups/05-root-tip-comparative-micrograph.webp",
-    "atlas/assets/atlas-closeups/06-main-stem-reconstruction.webp",
-    "atlas/assets/atlas-closeups/07-lateral-branch-reconstruction.webp",
-    "atlas/assets/atlas-closeups/08-stem-node-reconstruction.webp",
-    "atlas/assets/atlas-closeups/09-internode-reconstruction.webp",
-    "atlas/assets/atlas-closeups/10-axillary-bud-reconstruction.webp",
-    "atlas/assets/atlas-closeups/11-shoot-apex-reconstruction.webp",
-    "atlas/assets/atlas-closeups/12-internal-stem-Cannabis-micrograph.webp",
-    "atlas/assets/atlas-closeups/13-fan-leaf-reconstruction.webp",
-    "atlas/assets/atlas-closeups/14-leaflet-reconstruction.webp",
-    "atlas/assets/atlas-closeups/15-leaf-serration-reconstruction.webp",
-    "atlas/assets/atlas-closeups/16-leaf-venation-reconstruction.webp",
-    "atlas/assets/atlas-closeups/17-petiole-reconstruction.webp",
-    "atlas/assets/atlas-closeups/18-stipules-reconstruction.webp",
-    "atlas/assets/atlas-closeups/19-stomata-bok-choy-micrograph.webp",
-    "atlas/assets/atlas-closeups/20-internal-leaf-comparative-micrograph.webp",
-    "atlas/assets/atlas-closeups/21-female-inflorescence-reconstruction.webp",
-    "atlas/assets/atlas-closeups/22-individual-female-flower-reconstruction.webp",
-    "atlas/assets/atlas-closeups/23-floral-bract-reconstruction.webp",
-    "atlas/assets/atlas-closeups/24-stigmas-reconstruction.webp",
-    "atlas/assets/atlas-closeups/25-sugar-leaf-reconstruction.webp",
-    "atlas/assets/atlas-closeups/26-male-flowers-reconstruction.webp",
-    "atlas/assets/atlas-closeups/27-pollen-grains-Cannabis-micrograph.webp",
-    "atlas/assets/atlas-closeups/28-seed-achene-reconstruction.webp",
-    "atlas/assets/atlas-closeups/29-capitate-stalked-Cannabis-micrograph.webp",
-    "atlas/assets/atlas-closeups/30-sessile-Cannabis-micrograph.webp",
-    "atlas/assets/atlas-closeups/31-bulbous-Cannabis-micrograph.webp",
-    "atlas/assets/atlas-closeups/32-non-glandular-Cannabis-micrograph.webp",
     "atlas/atlas-structure-info-v1.mjs",
     "atlas/data/anatomy-registry-v1.json",
     "atlas/data/hotspots-v4.json",
@@ -232,7 +200,7 @@ SHELL_FILES = (
     "site/wordpress/assets/sitewide-ux-polish-v1.css",
 )
 SHA = re.compile(r"[0-9a-f]{40}")
-MAX_PAYLOAD_FILE = 2 * 1024 * 1024  # WebP .b64 plate payloads exceed 512KiB
+MAX_PAYLOAD_FILE = 3 * 1024 * 1024  # WebP .b64 plate payloads exceed 512KiB
 MANIFEST = ".dtf-atlas-patch.json"
 
 
