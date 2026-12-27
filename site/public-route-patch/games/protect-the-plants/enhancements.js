@@ -51,6 +51,7 @@
 
   function sfx(name) {
     if (!prefs.sound) return;
+    if (window.BurnBudsAudio?.play && window.BurnBudsAudio.play(name)) return;
     if (name === 'place') {
       tone(320, 0.06, 0, 'triangle', 0.025);
       tone(440, 0.08, 0.04, 'triangle', 0.02);
@@ -86,6 +87,7 @@
 
   function vibrate(pattern) {
     if (!prefs.haptics || !navigator.vibrate) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     try { navigator.vibrate(pattern); } catch {}
   }
 

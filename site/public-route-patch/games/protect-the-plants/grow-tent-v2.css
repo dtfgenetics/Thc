@@ -1,0 +1,1117 @@
+/* Burn Buds — Grow-Tent Battleship v2 Overhaul
+ * Authoritative visual, responsive, single-header, and animation layer.
+ * Uses only canonical responsive bands (420 / 700 / 900 / 1120px) and 100dvh.
+ */
+
+:root {
+  --gt-bg-deep: #040a07;
+  --gt-panel: rgba(8, 20, 14, 0.88);
+  --gt-panel-strong: rgba(6, 15, 11, 0.94);
+  --gt-border: rgba(132, 214, 134, 0.24);
+  --gt-border-gold: rgba(233, 200, 106, 0.36);
+  --gt-emerald: #63d86b;
+  --gt-lime: #a9f062;
+  --gt-gold: #f0c965;
+  --gt-ember: #ff8c32;
+  --gt-hot: #ffd872;
+  --gt-danger: #ff5d38;
+  --gt-smoke: #b6c0ba;
+  --gt-text: #eef8f0;
+  --gt-muted: #9eb9a6;
+}
+
+/* -------------------------------------------------------------------------
+ * 1. Atmospheric Grow-Tent Mylar Backdrop (replaces flat dark fill)
+ * ------------------------------------------------------------------------- */
+html {
+  background: var(--gt-bg-deep);
+}
+
+body {
+  background:
+    radial-gradient(ellipse 72% 44% at 50% -4%, rgba(255, 206, 116, 0.2), transparent 58%),
+    radial-gradient(ellipse 90% 60% at 50% 108%, rgba(22, 68, 38, 0.28), transparent 62%),
+    linear-gradient(180deg, rgba(4, 10, 7, 0.56) 0%, rgba(4, 10, 7, 0.72) 52%, rgba(3, 8, 5, 0.9) 100%),
+    url('./assets/grow-tent/grow-tent-bg.webp') center top / cover no-repeat fixed,
+    var(--gt-bg-deep) !important;
+  color: var(--gt-text);
+  min-height: 100dvh;
+}
+
+/* Subtle diamond-mylar ambient vignette overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 95% 88% at 50% 42%, transparent 45%, rgba(2, 6, 4, 0.72) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(170, 224, 195, 0.014) 0 1px,
+      transparent 1px 18px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(170, 224, 195, 0.014) 0 1px,
+      transparent 1px 18px
+    );
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh !important;
+}
+
+/* Always hide static SEO route summary once JS boots so no double header flashes */
+html[data-burn-buds="1"] > body > section[data-public-product="Burn Buds"] {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. SINGLE Crisp Unified Header (fixes double stacked headers)
+ * ------------------------------------------------------------------------- */
+.sitebar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px clamp(12px, 2.2vw, 28px);
+  background: linear-gradient(180deg, rgba(6, 15, 11, 0.96), rgba(5, 13, 9, 0.9)) !important;
+  border-bottom: 1px solid var(--gt-border-gold) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 224, 138, 0.08) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-lockup .brand-mark {
+  width: 34px;
+  height: 34px;
+  color: var(--gt-lime);
+  filter: drop-shadow(0 0 8px rgba(169, 240, 98, 0.35));
+}
+
+.brand-copy small {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gt-gold);
+}
+
+.brand-copy strong {
+  font-size: 1.05rem;
+  color: var(--gt-text);
+  letter-spacing: 0.02em;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.navlinks .navlink,
+.navlinks .ptp-tool-button,
+.bb-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px !important;
+  min-width: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 224, 156, 0.18);
+  background: rgba(12, 28, 19, 0.72);
+  color: #e4f4e7;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.navlinks .navlink:hover,
+.navlinks .navlink:focus-visible,
+.bb-sound-toggle:hover,
+.bb-sound-toggle:focus-visible {
+  border-color: var(--gt-gold);
+  background: rgba(24, 52, 33, 0.88);
+}
+
+.navlinks .navlink.active {
+  border-color: rgba(169, 240, 98, 0.55);
+  background: linear-gradient(180deg, rgba(46, 98, 42, 0.75), rgba(20, 48, 24, 0.85));
+  color: #f4ffe8;
+}
+
+.navlinks span.navlink {
+  display: none !important;
+}
+
+/* Keep Game Hub, Sound toggle, and Settings visible across ALL breakpoints */
+.navlinks .navlink[href="/games/"],
+.navlinks .bb-sound-toggle,
+.navlinks [data-ptp-action="settings"] {
+  display: inline-flex !important;
+}
+
+@media (max-width: 900px) {
+  .navlinks .navlink[href="/games/"],
+  .navlinks .bb-sound-toggle,
+  .navlinks [data-ptp-action="settings"] {
+    display: inline-flex !important;
+  }
+}
+
+.ptp-nav-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ptp-network {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(99, 216, 107, 0.3);
+  background: rgba(9, 28, 16, 0.8);
+  color: #c8f5cb;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bb-sound-toggle.is-muted {
+  border-color: rgba(255, 140, 50, 0.42);
+  color: #ffd1a6;
+}
+
+/* Battle mode: collapse .battle-top into a sleek NON-redundant match status ribbon */
+.battle-top {
+  position: relative !important;
+  top: auto !important;
+  z-index: 10 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 14px !important;
+  margin: 0 0 12px !important;
+  background: linear-gradient(180deg, rgba(10, 26, 17, 0.88), rgba(6, 16, 11, 0.92)) !important;
+  border: 1px solid var(--gt-border-gold) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+/* Hide duplicate Burn Buds logo inside battle strip — ONE brand header only! */
+.battle-top .battle-brand {
+  display: none !important;
+}
+
+.battle-top .status-pill {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.battle-top .room-hud,
+.battle-top .opponent-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(4, 12, 8, 0.65);
+}
+
+.battle-top .room-hud small,
+.battle-top .opponent-hud small {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gt-muted);
+}
+
+.battle-top .btn {
+  min-height: 44px;
+}
+
+/* Keep desktop battle rail compact so chat SEND button stays visible in 1440x900 */
+.battle-log .event-list {
+  max-height: 148px !important;
+}
+
+.side-rail {
+  grid-template-rows: auto minmax(280px, 1fr) !important;
+  gap: 8px !important;
+}
+
+.burn-live-status {
+  padding: 8px 12px !important;
+  margin-bottom: 8px !important;
+}
+
+.bb-scoreboard,
+.burn-scoreboard {
+  margin-bottom: 8px !important;
+}
+
+.room-actions {
+  margin-top: 6px !important;
+  margin-bottom: 8px !important;
+  padding: 6px 10px !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Lobby Panels — Remove Ghost Wireframe SVGs & Elevate Grow-Tent Glass
+ * ------------------------------------------------------------------------- */
+.hero-lobby {
+  padding: clamp(18px, 3vw, 34px) 0 clamp(14px, 2vw, 22px) !important;
+}
+
+.hero-title {
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.7), 0 0 36px rgba(169, 240, 98, 0.22);
+}
+
+.hero-title span {
+  color: var(--gt-lime);
+}
+
+.hero-tagline {
+  color: var(--gt-gold) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 850;
+}
+
+.hero-sub {
+  color: #cfe4d4 !important;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* Kill faint ghost phone/card wireframes behind CREATE / JOIN / CHAT / ACTIVE */
+.lobby-center > .action-panel::before,
+.active-card::before,
+.lobby-chat::before,
+.chat::before {
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+.mobile-tabs {
+  background-image: none !important;
+}
+
+.ornament-panel,
+.panel,
+.board-card,
+.formation-card,
+.active-card,
+.lobby-center > .action-panel,
+.lobby-chat,
+.chat {
+  background: linear-gradient(180deg, rgba(10, 25, 17, 0.9), rgba(5, 13, 9, 0.94)) !important;
+  border: 1px solid rgba(132, 214, 134, 0.26) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(233, 200, 106, 0.06) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lobby-center > .action-panel {
+  min-height: 0 !important;
+  padding: clamp(16px, 2vw, 22px) !important;
+}
+
+.lobby-center > .action-panel:first-of-type {
+  border-color: rgba(130, 224, 102, 0.36) !important;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(169, 240, 98, 0.16) !important;
+}
+
+.lobby-center > .action-panel:nth-of-type(2) {
+  border-color: rgba(240, 201, 101, 0.34) !important;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(240, 201, 101, 0.14) !important;
+}
+
+.panel-title {
+  color: #edf9ef !important;
+  letter-spacing: 0.04em;
+}
+
+/* Crisp DTF botanical/gold/ember buttons >= 44px */
+.btn,
+.plant-pick,
+.mobile-tab,
+.input,
+.navlink {
+  min-height: 44px !important;
+}
+
+.btn.primary {
+  background: linear-gradient(180deg, #56a83a 0%, #2f6c22 100%) !important;
+  border: 1px solid #a9f062 !important;
+  color: #f6fff0 !important;
+  font-weight: 800;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(235, 255, 198, 0.32) !important;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #65bd45 0%, #387f29 100%) !important;
+  box-shadow:
+    0 8px 22px rgba(99, 216, 107, 0.24),
+    inset 0 1px 0 rgba(245, 255, 214, 0.42) !important;
+}
+
+.btn.ghost {
+  background: rgba(12, 26, 18, 0.8) !important;
+  border: 1px solid rgba(233, 200, 106, 0.28) !important;
+  color: #e9f5eb !important;
+}
+
+.btn.ghost:hover:not(:disabled) {
+  border-color: var(--gt-gold) !important;
+  background: rgba(24, 48, 32, 0.88) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Illustrated Formation Cards (fixes colliding brown bars on TRELLIS ROW)
+ * ------------------------------------------------------------------------- */
+.formation-card[data-formation="trellis-row"] .formation-visual {
+  background: none !important;
+  border-bottom: none !important;
+}
+
+.formation-visual {
+  height: 76px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 4px;
+  overflow: visible !important;
+}
+
+.bb-formation-sprite {
+  width: 100%;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.formation-card:hover .bb-formation-sprite {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 8px 16px rgba(169, 240, 98, 0.22));
+}
+
+.formation-card h4 {
+  color: var(--gt-gold) !important;
+}
+
+/* Remove legacy colliding brown pseudo-bar behind trellis plant token in grid */
+.plant-token.formation-trellis-row::before {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Unlabeled Empty Green Chat Send Button Fix
+ * ------------------------------------------------------------------------- */
+.chat-form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+  align-items: center !important;
+  margin-top: 10px !important;
+}
+
+.chat-form .input {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.chat-form .bb-chat-send-btn,
+.chat-form button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 78px !important;
+  min-height: 44px !important;
+  padding: 0 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  color: #f6fff0 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  border-radius: 10px !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 6. 15x15 Grow-Tent Battleship Grids, Reticle & Unmistakable Cell States
+ * ------------------------------------------------------------------------- */
+.coordinate-grid {
+  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-rows: 22px minmax(0, 1fr);
+  gap: 4px;
+}
+
+.col-labels,
+.row-labels {
+  color: var(--gt-gold) !important;
+  font-weight: 800;
+  font-size: clamp(0.5rem, 0.72vw, 0.68rem);
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+.board {
+  border: 2px solid rgba(233, 200, 106, 0.42) !important;
+  border-radius: 10px !important;
+  gap: 1px !important;
+  background:
+    repeating-linear-gradient(0deg, rgba(169, 240, 98, 0.04) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(169, 240, 98, 0.03) 0 1px, transparent 1px 16px),
+    radial-gradient(circle at 50% 0%, rgba(255, 198, 94, 0.14), transparent 55%),
+    #07100b !important;
+  box-shadow:
+    inset 0 0 28px rgba(0, 0, 0, 0.75),
+    0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.cell {
+  position: relative;
+  border-radius: 3px;
+  border: 1px solid rgba(154, 214, 148, 0.12) !important;
+}
+
+.cell.planted {
+  background: linear-gradient(145deg, rgba(42, 92, 46, 0.72), rgba(18, 42, 22, 0.92)) !important;
+  border-color: rgba(169, 240, 98, 0.38) !important;
+}
+
+/* Crisp crosshair targeting reticle on hover / focus */
+.cell.can-fire:hover,
+.cell.can-fire:focus-visible,
+.cell.target-armed {
+  background: rgba(255, 196, 86, 0.18) !important;
+  box-shadow:
+    inset 0 0 0 2px var(--gt-hot),
+    0 0 14px rgba(255, 140, 50, 0.55) !important;
+}
+
+.cell.can-fire:hover::before,
+.cell.can-fire:focus-visible::before,
+.cell.target-armed::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border: 2px solid var(--gt-hot);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 140, 50, 0.65);
+}
+
+/* Hit / burning bud marker using custom WebP flame sprite */
+.cell.hit {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(255, 160, 48, 0.5), rgba(120, 26, 8, 0.75) 68%, rgba(20, 8, 6, 0.94)) !important;
+  border-color: rgba(255, 152, 54, 0.85) !important;
+  box-shadow: inset 0 0 10px rgba(255, 120, 32, 0.65), 0 0 10px rgba(255, 110, 30, 0.35) !important;
+}
+
+.cell.hit::after {
+  content: "";
+  position: absolute;
+  inset: 2% !important;
+  border-radius: 0 !important;
+  background: url('./assets/grow-tent/marker-flame-burn.webp') center / contain no-repeat !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  pointer-events: none;
+  z-index: 4 !important;
+  animation: bb-flame-flicker 1.3s ease-in-out infinite alternate !important;
+  filter: drop-shadow(0 0 6px rgba(255, 140, 40, 0.7));
+}
+
+.cell.hit::before,
+.cell.lost::before,
+.cell.miss::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Completely burned / sunk formation cell using custom scorched ash WebP sprite */
+.cell.lost {
+  background:
+    radial-gradient(circle at 50% 60%, rgba(112, 42, 18, 0.58), rgba(24, 18, 16, 0.95)) !important;
+  border-color: rgba(176, 86, 44, 0.62) !important;
+}
+
+.cell.lost::after {
+  content: "";
+  position: absolute;
+  inset: 2% !important;
+  border-radius: 0 !important;
+  background: url('./assets/grow-tent/marker-scorched-ash.webp') center / contain no-repeat !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  pointer-events: none;
+  z-index: 4 !important;
+  animation: none !important;
+  filter: drop-shadow(0 0 4px rgba(255, 90, 24, 0.55));
+}
+
+.cell.lost .plant-token {
+  opacity: 0.25 !important;
+}
+
+/* Miss smoke puff marker */
+.cell.miss {
+  background: linear-gradient(145deg, rgba(44, 52, 48, 0.62), rgba(22, 28, 25, 0.85)) !important;
+  border-color: rgba(188, 204, 194, 0.26) !important;
+}
+
+.cell.miss::after {
+  content: "";
+  position: absolute;
+  inset: 28% !important;
+  border-radius: 50%;
+  border: 2px solid rgba(214, 224, 218, 0.62) !important;
+  background: radial-gradient(circle, rgba(222, 232, 226, 0.42), rgba(164, 178, 170, 0.08) 65%, transparent 100%) !important;
+  box-shadow: 0 0 6px rgba(205, 218, 210, 0.22);
+  animation: none !important;
+}
+
+.cell.bb-hit-flash {
+  animation: bb-cell-impact 0.55s ease-out both;
+}
+
+@keyframes bb-flame-flicker {
+  0% { transform: scale(0.95) rotate(-3deg); filter: brightness(0.96) drop-shadow(0 0 5px rgba(255, 130, 35, 0.65)); }
+  100% { transform: scale(1.06) rotate(3deg); filter: brightness(1.18) drop-shadow(0 0 10px rgba(255, 195, 70, 0.88)); }
+}
+
+@keyframes bb-cell-impact {
+  0% { transform: scale(1.28); box-shadow: 0 0 28px rgba(255, 190, 68, 0.95); }
+  100% { transform: scale(1); }
+}
+
+.boards.bb-grid-shake {
+  animation: bb-grid-shake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes bb-grid-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-2px, 1px, 0); }
+  80% { transform: translate3d(2px, -1px, 0); }
+}
+
+/* -------------------------------------------------------------------------
+ * 7. Dedicated Canvas Smoke / Ember FX Layer
+ * ------------------------------------------------------------------------- */
+.bb-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 110;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------
+ * 8. End-of-Match Win / Loss Full Grow-Tent Overlays
+ * ------------------------------------------------------------------------- */
+.bb-result-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  min-height: 100dvh;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.bb-result-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bb-result-overlay.is-win {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 42%, rgba(96, 214, 108, 0.3), rgba(240, 201, 101, 0.14) 42%, rgba(4, 12, 7, 0.92) 82%),
+    rgba(3, 9, 6, 0.86);
+}
+
+.bb-result-overlay.is-loss {
+  background:
+    radial-gradient(ellipse 80% 62% at 50% 44%, rgba(255, 104, 34, 0.34), rgba(84, 24, 12, 0.56) 44%, rgba(12, 10, 10, 0.95) 86%),
+    rgba(10, 8, 8, 0.9);
+}
+
+.bb-result-smoke {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bb-smoke-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.42;
+  animation: bb-smoke-drift 11s ease-in-out infinite alternate;
+}
+
+.bb-result-overlay.is-win .bb-smoke-cloud.c1 {
+  width: 55vw; height: 42vh; left: -12vw; bottom: -10vh;
+  background: radial-gradient(circle, rgba(132, 232, 118, 0.45), transparent 72%);
+}
+.bb-result-overlay.is-win .bb-smoke-cloud.c2 {
+  width: 58vw; height: 46vh; right: -10vw; top: 8vh;
+  background: radial-gradient(circle, rgba(240, 201, 101, 0.38), transparent 72%);
+  animation-delay: -3s;
+}
+.bb-result-overlay.is-win .bb-smoke-cloud.c3 {
+  width: 48vw; height: 40vh; left: 26vw; top: -8vh;
+  background: radial-gradient(circle, rgba(188, 244, 178, 0.25), transparent 72%);
+  animation-delay: -6s;
+}
+.bb-result-overlay.is-win .bb-smoke-cloud.c4 {
+  width: 42vw; height: 34vh; right: 16vw; bottom: -6vh;
+  background: radial-gradient(circle, rgba(255, 214, 110, 0.28), transparent 72%);
+  animation-delay: -4.5s;
+}
+
+.bb-result-overlay.is-loss .bb-smoke-cloud.c1 {
+  width: 68vw; height: 52vh; left: -14vw; bottom: -10vh;
+  background: radial-gradient(circle, rgba(92, 96, 94, 0.68), transparent 70%);
+}
+.bb-result-overlay.is-loss .bb-smoke-cloud.c2 {
+  width: 66vw; height: 54vh; right: -14vw; bottom: 0;
+  background: radial-gradient(circle, rgba(64, 68, 66, 0.78), transparent 72%);
+  animation-delay: -2.8s;
+}
+.bb-result-overlay.is-loss .bb-smoke-cloud.c3 {
+  width: 60vw; height: 44vh; left: 20vw; top: -10vh;
+  background: radial-gradient(circle, rgba(255, 96, 30, 0.28), transparent 72%);
+  animation-delay: -5.2s;
+}
+.bb-result-overlay.is-loss .bb-smoke-cloud.c4 {
+  width: 54vw; height: 42vh; right: 20vw; bottom: 18vh;
+  background: radial-gradient(circle, rgba(124, 128, 125, 0.44), transparent 70%);
+  animation-delay: -7s;
+}
+
+@keyframes bb-smoke-drift {
+  0% { transform: translate3d(-24px, 12px, 0) scale(1); }
+  100% { transform: translate3d(28px, -24px, 0) scale(1.12); }
+}
+
+.bb-result-card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  padding: clamp(22px, 4vw, 34px);
+  border-radius: 22px;
+  text-align: center;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: bb-result-pop 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+
+.bb-result-overlay.is-win .bb-result-card {
+  background: linear-gradient(180deg, rgba(12, 34, 21, 0.94), rgba(6, 17, 11, 0.97));
+  border: 2px solid rgba(169, 240, 98, 0.62);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62), 0 0 60px rgba(132, 232, 118, 0.24);
+}
+
+.bb-result-overlay.is-loss .bb-result-card {
+  background: linear-gradient(180deg, rgba(36, 16, 12, 0.94), rgba(14, 10, 10, 0.97));
+  border: 2px solid rgba(255, 124, 52, 0.62);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 64px rgba(255, 96, 30, 0.26);
+}
+
+@keyframes bb-result-pop {
+  from { opacity: 0; transform: translateY(20px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bb-result-emblem-wrap {
+  width: clamp(148px, 28vw, 198px);
+  height: clamp(148px, 28vw, 198px);
+  margin: -10px auto 6px;
+  display: grid;
+  place-items: center;
+}
+
+.bb-result-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+}
+
+.bb-result-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bb-result-overlay.is-win .bb-result-eyebrow { color: var(--gt-gold); }
+.bb-result-overlay.is-loss .bb-result-eyebrow { color: #ff9c66; }
+
+.bb-result-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 4.6vw, 2.55rem);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.bb-result-overlay.is-win .bb-result-title {
+  color: #f4ffe8;
+  text-shadow: 0 0 28px rgba(169, 240, 98, 0.36);
+}
+
+.bb-result-overlay.is-loss .bb-result-title {
+  color: #ffe8d9;
+  text-shadow: 0 0 28px rgba(255, 108, 40, 0.48);
+}
+
+.bb-result-sub {
+  margin: 0 auto 18px;
+  max-width: 44ch;
+  color: #d6e2d9;
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+
+.bb-result-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.bb-result-stats > div {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: rgba(4, 10, 7, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bb-result-stats strong {
+  display: block;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+.bb-result-stats span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gt-muted);
+}
+
+.bb-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.bb-result-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px !important;
+  min-width: 158px;
+  padding: 0 20px !important;
+  font-size: 0.92rem !important;
+  border-radius: 12px !important;
+}
+
+.bb-result-dismiss {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: none;
+  color: var(--gt-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.bb-result-dismiss:hover,
+.bb-result-dismiss:focus-visible {
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+ * 9. Responsive Bands (canonical 900px / 700px / 420px only)
+ * ------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .sitebar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .bb-sound-label,
+  .bb-settings-label {
+    display: none;
+  }
+
+  .navlinks .navlink,
+  .navlinks .ptp-tool-button,
+  .bb-sound-toggle {
+    padding: 0 10px;
+  }
+
+  .ptp-nav-tools {
+    width: auto !important;
+    margin: 0 !important;
+    gap: 6px !important;
+  }
+
+  .battle-top {
+    padding: 8px 10px !important;
+    gap: 6px 8px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .battle-top .status-pill,
+  .battle-top .room-hud,
+  .battle-top .opponent-hud,
+  .battle-top > .btn {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    white-space: nowrap !important;
+  }
+
+  .mobile-tabs {
+    top: 62px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .brand-copy small {
+    display: none;
+  }
+
+  .brand-copy strong {
+    font-size: 0.96rem;
+  }
+
+  .navlinks .navlink[href="/games/"] {
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
+  .navlinks .navlink[data-action="lobby"] {
+    display: none !important;
+  }
+
+  .navlinks .bb-sound-toggle,
+  .navlinks [data-ptp-action="settings"] {
+    padding: 0 !important;
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .ptp-network {
+    font-size: 0.65rem;
+    padding: 0 8px;
+    min-height: 32px;
+  }
+
+  .coordinate-grid {
+    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-rows: 16px minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .col-labels,
+  .row-labels {
+    font-size: 0.44rem;
+  }
+
+  .bb-result-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bb-result-actions {
+    flex-direction: column;
+  }
+
+  .bb-result-btn {
+    width: 100%;
+  }
+
+  .battle-top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding: 8px !important;
+  }
+
+  .battle-top .status-pill {
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+    font-size: 0.68rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .battle-top .room-hud {
+    padding: 4px 8px !important;
+    gap: 4px !important;
+    flex: 0 0 auto !important;
+  }
+
+  .battle-top .room-hud strong {
+    font-size: 0.85rem !important;
+  }
+
+  .battle-top .opponent-hud {
+    display: none !important;
+  }
+
+  .battle-top > .btn {
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    font-size: 0.72rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  .room-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .room-actions .btn {
+    flex: 1 1 0 !important;
+    min-width: 112px !important;
+    font-size: 0.72rem !important;
+    padding: 0 8px !important;
+  }
+
+  .burn-target-readout {
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin: 6px 0 8px !important;
+    padding: 6px 10px !important;
+  }
+
+  .burn-target-readout > strong {
+    font-size: 0.88rem !important;
+  }
+
+  .burn-target-readout > small {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .sitebar {
+    padding-inline: 8px;
+  }
+
+  .brand-lockup .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ptp-network {
+    display: none;
+  }
+
+  .navlinks .navlink[href="/games/"] {
+    font-size: 0.68rem;
+    padding: 0 8px;
+  }
+
+  .bb-formation-sprite {
+    height: 58px;
+  }
+}
+
+/* Reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .cell.hit::after,
+  .cell.bb-hit-flash,
+  .boards.bb-grid-shake,
+  .bb-smoke-cloud,
+  .bb-result-card {
+    animation: none !important;
+  }
+  .bb-fx-canvas {
+    display: none !important;
+  }
+}
