@@ -69,5 +69,5 @@ assert.match(runtimeV4, /@media\(forced-colors:active\)/);
 assert.match(runtimeV4, /@media\(prefers-reduced-motion:reduce\)/);
 assert.match(runtimeV4, /\.ability-text\{/);
 
-fs.rmSync(bundlePath, { force: true });
+assert.equal(fs.existsSync(bundlePath), true, 'generated browser-bundle.json must remain present for static serving');
 console.log('Strain Showdown bundled runtime, match isolation, restart guard, final responsive UI and accessibility checks passed.');
