@@ -1,9 +1,15 @@
 // Conceptual botanical leaflet surface; dimensions are specimen units, not measured anatomy.
 export function leafletSurfaceZ(length,t,u){
-  return length*(0.07*Math.sin(Math.PI*t)*(1-u*u)-0.115*t*t-0.02*t*t*Math.abs(u));
+  // V-fold along the midrib plus a gravity droop that grows toward the tip:
+  // the blade cups upward at the base and arcs down at the apex, instead of
+  // lying in one flat plane like a cut-out card.
+  return length*(0.045*Math.sin(Math.PI*t)*(1-u*u)-0.1*t*t*t-0.028*t*t*Math.abs(u));
 }
 export function leafletHalfWidth(width,t){
-  return width*Math.pow(Math.max(0,Math.sin(Math.PI*t)),0.78)*(1-t*0.25);
+  // Lanceolate outline: narrow cuneate base, widest about 38% from the base,
+  // then a long tapering run to an acuminate tip. A symmetric sine envelope
+  // read as an oval petal, not a cannabis leaflet.
+  return width*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(t,0.72))),0.8)*(1-t*0.18);
 }
 export function buildLeafletSurface(length,width,teeth){
   if(!Number.isFinite(length)||length<=0||!Number.isFinite(width)||width<=0||!Number.isInteger(teeth)||teeth<2||teeth>64)throw new RangeError('Invalid leaflet dimensions');
@@ -11,7 +17,7 @@ export function buildLeafletSurface(length,width,teeth){
   const vertex=(t,u,x)=>{positions.push(x,length*t,leafletSurfaceZ(length,t,u));uvs.push((u+1)/2,t);};
   vertex(0,0,0);
   for(let i=1;i<=samples;i++){
-    const t=i/(samples+1),half=leafletHalfWidth(width,t)*(i%2===0?0.81:1);
+    const t=i/(samples+1),half=leafletHalfWidth(width,t)*(i%2===0?0.68:1);
     vertex(t,-1,-half);vertex(t,0,0);vertex(t,1,half);
   }
   const tip=positions.length/3;vertex(1,0,0);
