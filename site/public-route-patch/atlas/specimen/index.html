@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>THC · Plant Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7ee;color:#163e32;font:16px system-ui}header,nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header{justify-content:space-between;padding:12px 4%;border-bottom:1px solid #ced9cc}b,small{font:bold 12px system-ui;letter-spacing:2px}button{cursor:pointer;font:600 14px system-ui;background:#fff;color:inherit;border:1px solid #cbd8cb;padding:10px 14px;border-radius:24px;min-height:44px}button:hover,button[aria-pressed=true],.go{color:white;background:#164735}main{display:grid;grid-template-columns:55% 45%;max-width:1200px;margin:auto}section{display:grid;place-items:center;background:radial-gradient(#fcfdf6,#dce8d8);padding:14px}figure{position:relative;margin:0;width:min(100%,52svh);aspect-ratio:2/3}img{width:100%;display:block}.pin{position:absolute;transform:translate(-50%,-50%);background:transparent!important;border:none;width:44px;padding:0;display:grid;place-items:center}.pin span{display:grid;place-items:center;background:#123f33;color:white;border:2px solid white;width:26px;height:26px;border-radius:50%;box-shadow:0 1px 7px #0006}.pin[aria-pressed=true] span,.pin:hover span{background:#dafa87;color:#123f33}aside{padding:6%}h1{font:normal clamp(30px,4vw,50px) Georgia;margin:12px 0}p{line-height:1.55}#zoom{height:clamp(145px,26svh,320px);border-radius:16px;background-color:#dce8d8;background-repeat:no-repeat;margin:16px 0}iframe{width:100%;height:85svh;border:0}dialog{border:none;background:#091719;padding:0;width:min(96vw,50svh);color:inherit;border-radius:20px}dialog::backdrop{background:#092b24ed}video{display:block;width:100%}footer{padding:10px;text-align:center} [hidden]{display:none!important}@media(max-width:700px){main{display:block}figure{width:min(85%,31svh)}aside{padding:16px}header{padding:7px}button{padding:8px 10px}b{font-size:10px}#tabs{gap:4px}}
+</style><header><b>THC / PLANT ATLAS</b><nav><button id=photo aria-pressed=true>Image</button><button id=model>3D</button><button id=replay>Intro ↻</button></nav></header>
+<main><section><figure><img alt="Illustrated flowering cannabis plant with exposed roots" src="specimen.png"></figure></section><aside><small id=step>BOTANICAL GUIDE</small><h1>Explore the plant</h1><nav id=tabs></nav><div id=zoom hidden></div><p id=copy>Tap a numbered marker or choose a structure. Follow the guided tour from the roots to the flowering tip.</p><nav><button id=back hidden>← Back</button><button class=go id=next>Start tour →</button></nav><p style="font-size:13px">AI illustration · The 3D view uses a separate teaching model. Branch positions differ.</p></aside></main>
+<iframe hidden title="Interactive Blender specimen"></iframe>
+<dialog><video muted playsinline preload=none src="portrait.mp4"></video><footer><button id=skip>Explore plant →</button></footer></dialog>
+<script>
+const data=[
+['Roots',499,1265,'The thick primary root continues below the stem. Follow the thinner lateral roots outward to see how the plant branches underground.'],
+['Stem',506,995,'The upright stem supports the canopy. Inside it, xylem carries water and minerals while phloem distributes sugars.'],
+['Node',506,846,'Look where the side branch meets the main stem. This junction is a node. The length of stem between two nodes is an internode.'],
+['Petiole',339,790,'Trace the slender stalk from the base of the leaflets to the branch. This stalk is the petiole.'],
+['Fan leaf',726,766,'Several toothed leaflets spread from a common point. Together they form one palmately compound leaf.'],
+['Flowers',511,149,'The flowering tip is a cluster of many small flowers. The fine threads represent stigmas, which receive pollen.']];
+const $=s=>document.querySelector(s),hist=[],pins=[],tabs=[];let at=-1;
+function show(i,push=true){
+if(push&&i!==at)hist.push(at);at=i;
+pins.forEach((p,k)=>[p,tabs[k]].forEach(b=>b.setAttribute('aria-pressed',k===i)));
+$('#back').hidden=!hist.length;$('#zoom').hidden=i<0;
+$('#step').textContent=i<0?'BOTANICAL GUIDE':'STRUCTURE 0'+(i+1)+' / 06';
+$('h1').textContent=i<0?'Explore the plant':data[i][0];
+$('#copy').textContent=i<0?'Choose a marker or follow the guided tour.':data[i][3];
+$('#next').textContent=i<0?'Start tour →':i===5?'Finish tour':'Next · '+data[i+1][0]+' →';
+if(i>=0){zoomIn();if(innerWidth<=700)$('aside').scrollIntoView({block:'nearest'})}else scrollTo(0,0)}
+function zoomIn(){if(at<0)return;let z=$('#zoom'),[,x,y]=data[at],r=z.clientWidth/(at===5?325:450);z.style.backgroundImage='url('+ $('img').src+')';z.style.backgroundSize=1024*r+'px auto';z.style.backgroundPosition=(z.clientWidth/2-x*r)+'px '+(z.clientHeight/2-y*r)+'px'}
+onresize=zoomIn;
+data.forEach(([name,x,y],i)=>{let p=document.createElement('button'),t=document.createElement('button');p.className='pin';p.style.left=x/10.24+'%';p.style.top=y/15.36+'%';p.innerHTML='<span>'+(i+1)+'</span>';p.setAttribute('aria-label',name);t.textContent=name;p.onclick=t.onclick=()=>show(i);$('figure').append(p);$('#tabs').append(t);pins.push(p);tabs.push(t)});
+$('#back').onclick=()=>show(hist.pop(),false);$('#next').onclick=()=>{if(at===5)hist.length=0;show(at===5?-1:at+1,at!==5)};
+const frame=$('iframe'),v=$('video'),d=$('dialog');
+function mode(m){$('main').hidden=m;frame.hidden=!m;$('#model').setAttribute('aria-pressed',m);$('#photo').setAttribute('aria-pressed',!m);if(m&&!frame.hasAttribute('src'))frame.src='viewer.html';if(!m)zoomIn()}
+$('#model').onclick=()=>mode(true);$('#photo').onclick=()=>mode(false);
+function intro(){d.showModal();v.currentTime=0;v.play().catch(()=>v.controls=true)}
+d.onclose=()=>v.pause();$('#skip').onclick=v.onended=v.onerror=()=>d.close();$('#replay').onclick=intro;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)intro()
+</script></html>
