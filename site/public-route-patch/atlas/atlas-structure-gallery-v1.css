@@ -14,3 +14,12 @@
 .atlas-gallery-thumb--missing img{display:none}
 .atlas-gallery-btn:focus-visible,.atlas-gallery-thumb:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.atlas-gallery-thumbs{scroll-behavior:auto}}
+/* Thumbnail pop-up dialog with topic click-through chips. */
+.atlas-gallery-dialog{border:0;border-radius:14px;padding:1rem;width:min(560px,94vw);max-height:88vh;overflow:auto;background:#10241a;color:#f6f7ed}
+.atlas-gallery-dialog::backdrop{background:rgba(4,18,12,.72)}
+.atlas-gallery-dialog img{max-width:100%;height:auto;border-radius:10px}
+.atlas-gallery-dialog-close{min-height:44px;padding:.5rem .9rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;float:right}
+.atlas-gallery-topics{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
+.atlas-gallery-topics-label{font-weight:600}
+.atlas-gallery-topic{min-height:44px;padding:.55rem .9rem;border-radius:999px;border:1px solid #8ee08a;background:rgba(46,125,50,.35);color:inherit;font:inherit;cursor:pointer}
+.atlas-gallery-topic:focus-visible,.atlas-gallery-dialog-close:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}

@@ -23,7 +23,7 @@ export function galleryForStructure(manifest, structureId) {
       || a.slotId.localeCompare(b.slotId));
 }
 
-export function renderStructureGallery(doc, { manifest, content = null, structureId, label = 'this part', basePath = '/atlas/assets/' } = {}) {
+export function renderStructureGallery(doc, { manifest, content = null, structureId, label = 'this part', basePath = '/atlas/assets/', onTopic = null, topicLabel = (id) => id } = {}) {
   const slots = galleryForStructure(manifest, structureId);
   const el = (tag, cls, text) => { const n = doc.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const section = el('section', 'atlas-gallery');
@@ -69,7 +69,7 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
     }
     img.src = `${basePath}${slot.fileName}`;
     b.append(img, el('span', 'atlas-gallery-thumb-label', slot.title ?? slot.slotId));
-    b.addEventListener('click', () => show(i));
+    b.addEventListener('click', () => { show(i); openPopUp(i, b); });
     thumbs.appendChild(b);
     return b;
   });
@@ -93,7 +93,62 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
     show(index + (e.key === 'ArrowRight' ? 1 : -1));
     thumbBtns[index].focus();
   });
-  section.append(stage, nav, thumbs);
+  // Small pop-up dialog: a thumbnail opens the picture large with its
+  // explanation, prev/next, and chips for every topic the picture shows.
+  // Clicking a topic closes the pop-up and jumps the panel to that part.
+  const dialog = el('dialog', 'atlas-gallery-dialog');
+  dialog.setAttribute('aria-label', `Picture pop-up: ${label}`);
+  let lastThumb = null;
+  function openPopUp(i, thumb = null) {
+    if (typeof dialog.showModal !== 'function') return; // inline stage already shows it
+    lastThumb = thumb ?? thumbBtns[index];
+    fillPopUp(i);
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.atlas-gallery-dialog-close')?.focus?.();
+  }
+  function fillPopUp(i) {
+    show(i);
+    const slot = slots[index];
+    const close = el('button', 'atlas-gallery-dialog-close', '× Close');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close picture pop-up');
+    close.addEventListener('click', () => dialog.close());
+    const card = renderVisualSlotCard(slot, doc, content?.plates?.[slot.slotId], basePath, { eager: true });
+    if (card) card.removeAttribute('id');
+    const topics = (slot.structureIds ?? []).filter((id) => id !== structureId);
+    const topicRow = el('div', 'atlas-gallery-topics');
+    if (topics.length && onTopic) {
+      topicRow.append(el('span', 'atlas-gallery-topics-label', 'Also in this picture:'));
+      for (const id of topics) {
+        const chip = el('button', 'atlas-gallery-topic', topicLabel(id));
+        chip.type = 'button';
+        chip.dataset.structure = id;
+        chip.addEventListener('click', () => { dialog.close(); onTopic(id); });
+        topicRow.appendChild(chip);
+      }
+    }
+    const dPrev = el('button', 'atlas-gallery-btn', '← Previous');
+    const dNext = el('button', 'atlas-gallery-btn', 'Next →');
+    dPrev.type = dNext.type = 'button';
+    dPrev.disabled = dNext.disabled = slots.length < 2;
+    dPrev.addEventListener('click', () => fillPopUp(index - 1));
+    dNext.addEventListener('click', () => fillPopUp(index + 1));
+    const dNav = el('div', 'atlas-gallery-nav');
+    dNav.append(dPrev, el('span', 'atlas-gallery-counter', `Picture ${index + 1} of ${slots.length}`), dNext);
+    dialog.replaceChildren(close, ...(card ? [card] : []), topicRow, dNav);
+  }
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => lastThumb?.focus?.());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') fillPopUp(index + 1);
+    if (e.key === 'ArrowLeft') fillPopUp(index - 1);
+  });
+  const popBtn = el('button', 'atlas-gallery-btn', '⤢ Pop-up');
+  popBtn.type = 'button';
+  popBtn.setAttribute('aria-label', 'Open this picture in a pop-up');
+  popBtn.addEventListener('click', () => openPopUp(index, popBtn));
+  nav.appendChild(popBtn);
+  section.append(stage, nav, thumbs, dialog);
   show(0);
   return section;
 }
