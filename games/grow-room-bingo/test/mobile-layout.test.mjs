@@ -38,7 +38,18 @@ try {
         for (const mode of ['grow-room', 'bongwater', 'mixed']) {
           doc.documentElement.dataset.mode = mode;
           const clipped = [...board.querySelectorAll('.cell')].filter(cell => cell.scrollWidth > cell.clientWidth || cell.scrollHeight > cell.clientHeight).map(cell => cell.textContent);
-          results.push({mode, clipped, overflow: doc.documentElement.scrollWidth > frame.contentWindow.innerWidth});
+          const [plain, marked, line, free] = board.querySelectorAll('.cell');
+          marked.setAttribute('aria-pressed', 'true');
+          line.setAttribute('aria-pressed', 'true');
+          line.classList.add('line');
+          free.classList.add('free');
+          const background = cell => frame.contentWindow.getComputedStyle(cell).backgroundImage;
+          const stateBackgrounds = [plain, marked, line, free].map(background);
+          marked.removeAttribute('aria-pressed');
+          line.removeAttribute('aria-pressed');
+          line.classList.remove('line');
+          free.classList.remove('free');
+          results.push({mode, clipped, stateBackgrounds, overflow: doc.documentElement.scrollWidth > frame.contentWindow.innerWidth});
         }
         document.querySelector('#layout-result').textContent = JSON.stringify(results);
       };
@@ -56,6 +67,9 @@ try {
     for (const result of results) {
       assert.deepEqual(result.clipped, [], `${width}px ${result.mode}: prompt text must fit inside its cell`);
       assert.equal(result.overflow, false, `${width}px ${result.mode}: the game must fit the viewport width`);
+      for (const [index, name] of ['marked', 'winning line', 'free space'].entries()) {
+        assert.notEqual(result.stateBackgrounds[index + 1], result.stateBackgrounds[0], `${width}px ${result.mode}: ${name} must remain visually distinct from an unmarked cell`);
+      }
     }
   }
   console.log('All Bingo prompts fit without clipping or horizontal page overflow at 320, 390, 430, and 680px in all three modes.');
