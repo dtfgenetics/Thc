@@ -174,7 +174,8 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     setMode(mode);
     showIntro();
     const startPart = params.get('atlasPart');
-    if (startPart && PLATE_REGIONS.some((r) => r.id === startPart)) select(startPart);
+    const focusPart = startPart ?? params.get('focus');
+    if (focusPart && data.hotspots.some((h) => h.id === focusPart)) select(focusPart);
     return data;
   })();
   function journeyButton(id) {
@@ -192,9 +193,17 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     return b;
   }
   function showIntro() {
+    const picker = el('select', 'plate-part-picker');
+    picker.setAttribute('aria-label', 'Find a plant part');
+    const first = el('option', null, 'Find a part…'); first.value = '';
+    picker.appendChild(first);
+    for (const h of [...(data?.hotspots ?? [])].sort((a, b) => a.label.localeCompare(b.label))) {
+      const o = el('option', null, h.label); o.value = h.id; picker.appendChild(o);
+    }
+    picker.addEventListener('change', () => { if (picker.value) select(picker.value); });
     panel.replaceChildren(
-      el('h3', null, 'Click the plant'), journeyButton(),
-      el('p', null, 'Click any outlined region — flower, leaf, stem, node or roots — and this panel expands with its terminology, location, development, function, common identification mistakes, evidence and sources. Switch to Transparent or Internal to click inside parts like the xylem and phloem.'));
+      el('h3', null, 'Click the plant'), journeyButton(), picker,
+      el('p', null, 'Click any outlined region — flower, leaf, stem, node or roots — and this panel expands with its terminology, location, development, function, common identification mistakes, evidence and sources. Switch to Transparent or Internal to click inside parts like the xylem and phloem. Every picture pop-up opens its topics — concepts, growth stage, sex and plant type — with more pictures to explore.'));
   }
   async function select(id, region = null) {
     await ready;
@@ -203,6 +212,8 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     const m = buildPanelModel(id, data);
     if (!m) return null;
     selected = id;
+    try { const u = new URL(doc.location.href); u.searchParams.set('atlasPart', id);
+      doc.defaultView?.history?.replaceState(null, '', u); } catch {}
     lastRegion = region ?? host.querySelector(`.plate-region[data-structure="${id}"]`);
     for (const p of host.querySelectorAll('.plate-region')) {
       const on = p.dataset.structure === id;
@@ -222,10 +233,10 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     panel.append(el('p', 'plate-panel-note', m.stageNote));
     panel.appendChild(renderStructureGallery(doc, {
       manifest: data.manifest, content: data.content, structureId: id, label: m.label, basePath,
-      onTopic: (topicId) => {
-        if (PLATE_REGIONS.some((r) => r.id === topicId)) select(topicId);
-        else window.dispatchEvent(new CustomEvent('plant-atlas:focus', { detail: { id: topicId } }));
-      },
+      // Every topic expands here, region or not (microscopic parts have
+      // no surface region but still have a full panel).
+      onTopic: (topicId) => select(topicId),
+      explore: { related: m.related, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
       topicLabel: (topicId) => data.hotspots.find((h) => h.id === topicId)?.label ?? structureInfo(topicId)?.title ?? topicId,
     }));
     panel.append(...renderScienceSections(doc, m));
