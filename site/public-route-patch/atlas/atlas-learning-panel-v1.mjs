@@ -133,16 +133,17 @@ export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = nu
   host.setAttribute('aria-live', 'polite');
   let data = null;
   const ready = (async () => {
-    const [hot, ana, ev, man, content] = await Promise.all([
+    const [hot, ana, ev, man, content, sys] = await Promise.all([
       loadJSON('/atlas/data/hotspots-v4.json', { hotspots: [] }),
       loadJSON('/atlas/data/anatomy-registry-v1.json', { structures: [] }),
       loadJSON('/atlas/data/evidence-registry-v1.json', { structures: [] }),
       loadJSON('/atlas/assets/atlas-visual-manifest-v1.json', { slots: [] }),
       loadJSON('/atlas/data/atlas-plate-content-v1.json', { plates: {} }),
+      loadJSON('/atlas/data/systems.json', { systems: [] }),
     ]);
     data = { hotspots: hot.hotspots ?? [], anatomy: ana.structures ?? [],
       evidenceById: new Map((ev.structures ?? []).map((e) => [e.structureId, e])),
-      manifest: man, content, evidenceIdFor, context: specimenContext ? specimenContext.get() : context };
+      manifest: man, content, systems: sys.systems ?? [], evidenceIdFor, context: specimenContext ? specimenContext.get() : context };
     return data;
   })();
   let showToken = 0;
@@ -171,7 +172,7 @@ export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = nu
       manifest: data.manifest, content: data.content, structureId: m.id, label: m.label,
       onTopic: (id) => show(id),
       topicLabel: (id) => data.hotspots.find((h) => h.id === id)?.label ?? structureInfo(id)?.title ?? id,
-      explore: { related: m.related, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
+      explore: { related: m.related, systems: data.systems, evidenceById: data.evidenceById, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
     }));
     host.append(...renderScienceSections(document, m));
     if (m.related.length) {

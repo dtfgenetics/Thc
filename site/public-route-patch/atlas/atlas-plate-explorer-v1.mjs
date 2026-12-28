@@ -3,7 +3,7 @@
 // wire map, transparent, internal anatomy, and an exploded schematic.
 // Percent coordinates refer to the full untrimmed PNG.
 import { buildPanelModel, RELATED_STRUCTURES, renderScienceSections } from './atlas-learning-panel-v1.mjs';
-import { renderStructureGallery } from './atlas-structure-gallery-v1.mjs';
+import { renderStructureGallery, buildTopicView, EXTRA_TOPICS, extraTopicById, systemTopic } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
 import { PLATE_REGIONS, WIRE_MAP_MODES, polygonPoints, regionCentroid, isMode } from './atlas-wire-map-v1.mjs';
 
@@ -48,16 +48,17 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
   const params = new URLSearchParams(doc.location?.search ?? '');
   if (isMode(params.get('atlasMode'))) mode = params.get('atlasMode');
   const ready = (async () => {
-    const [hot, ana, ev, man, content] = await Promise.all([
+    const [hot, ana, ev, man, content, sys] = await Promise.all([
       loadJSON('/atlas/data/hotspots-v4.json', { hotspots: [] }),
       loadJSON('/atlas/data/anatomy-registry-v1.json', { structures: [] }),
       loadJSON('/atlas/data/evidence-registry-v1.json', { structures: [] }),
       loadJSON('/atlas/assets/atlas-visual-manifest-v1.json', { slots: [] }),
       loadJSON('/atlas/data/atlas-plate-content-v1.json', { plates: {} }),
+      loadJSON('/atlas/data/systems.json', { systems: [] }),
     ]);
     data = { hotspots: hot.hotspots ?? [], anatomy: ana.structures ?? [],
       evidenceById: new Map((ev.structures ?? []).map((e) => [e.structureId, e])),
-      manifest: man, content, evidenceIdFor, context: context?.get ? context.get() : context };
+      manifest: man, content, systems: sys.systems ?? [], evidenceIdFor, context: context?.get ? context.get() : context };
     const fig = el('figure', 'plate-figure');
     const modeBar = el('div', 'plate-mode-bar');
     modeBar.setAttribute('role', 'group');
@@ -175,7 +176,8 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     showIntro();
     const startPart = params.get('atlasPart');
     const focusPart = startPart ?? params.get('focus');
-    if (focusPart && data.hotspots.some((h) => h.id === focusPart)) select(focusPart);
+    if (focusPart?.startsWith('topic:')) showTopic(focusPart.slice(6));
+    else if (focusPart && data.hotspots.some((h) => h.id === focusPart)) select(focusPart);
     return data;
   })();
   function journeyButton(id) {
@@ -197,13 +199,31 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     picker.setAttribute('aria-label', 'Find a plant part');
     const first = el('option', null, 'Find a part…'); first.value = '';
     picker.appendChild(first);
+    const partGroup = el('optgroup'); partGroup.label = 'Plant parts';
     for (const h of [...(data?.hotspots ?? [])].sort((a, b) => a.label.localeCompare(b.label))) {
-      const o = el('option', null, h.label); o.value = h.id; picker.appendChild(o);
+      const o = el('option', null, h.label); o.value = h.id; partGroup.appendChild(o);
     }
-    picker.addEventListener('change', () => { if (picker.value) select(picker.value); });
+    picker.appendChild(partGroup);
+    // Topics with no clickable region of their own, comparisons,
+    // disorders, maturity, and all 16 plant systems.
+    const topicGroup = el('optgroup'); topicGroup.label = 'Topics & comparisons';
+    for (const t of EXTRA_TOPICS) {
+      const o = el('option', null, t.label); o.value = `topic:${t.id}`; topicGroup.appendChild(o);
+    }
+    picker.appendChild(topicGroup);
+    const systemGroup = el('optgroup'); systemGroup.label = 'Plant systems';
+    for (const sys of data?.systems ?? []) {
+      const o = el('option', null, sys.title); o.value = `topic:system:${sys.id}`; systemGroup.appendChild(o);
+    }
+    picker.appendChild(systemGroup);
+    picker.addEventListener('change', () => {
+      if (!picker.value) return;
+      if (picker.value.startsWith('topic:')) showTopic(picker.value.slice(6));
+      else select(picker.value);
+    });
     panel.replaceChildren(
       el('h3', null, 'Click the plant'), journeyButton(), picker,
-      el('p', null, 'Click any outlined region — flower, leaf, stem, node or roots — and this panel expands with its terminology, location, development, function, common identification mistakes, evidence and sources. Switch to Transparent or Internal to click inside parts like the xylem and phloem. Every picture pop-up opens its topics — concepts, growth stage, sex and plant type — with more pictures to explore.'));
+      el('p', null, 'Click any outlined region — flower, leaf, stem, node or roots — and this panel expands with its terminology, location, development, function, common identification mistakes, evidence and sources. Switch to Transparent or Internal to click inside parts like the xylem and phloem. Every picture pop-up opens its topics — concepts, growth stage, sex, plant type and plant systems — with more pictures to explore. The picker also opens male flower & pollen, seed & germination, stipules, side-by-side comparisons, disorders and maturity signs.'));
   }
   async function select(id, region = null) {
     await ready;
@@ -236,7 +256,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       // Every topic expands here, region or not (microscopic parts have
       // no surface region but still have a full panel).
       onTopic: (topicId) => select(topicId),
-      explore: { related: m.related, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
+      explore: { related: m.related, systems: data.systems, evidenceById: data.evidenceById, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
       topicLabel: (topicId) => data.hotspots.find((h) => h.id === topicId)?.label ?? structureInfo(topicId)?.title ?? topicId,
     }));
     panel.append(...renderScienceSections(doc, m));
@@ -263,6 +283,33 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     panel.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     return m;
   }
+  // Topic panel (orphan topics, comparisons, disorders, maturity, and
+  // the 16 systems): same view as the picture pop-up, in the panel.
+  async function showTopic(key) {
+    await ready;
+    if (!data) return null;
+    const topic = key.startsWith('system:')
+      ? systemTopic((data.systems ?? []).find((x) => x.id === key.slice(7)))
+      : extraTopicById(key, data.systems ?? []);
+    if (!topic) return null;
+    selected = `topic:${key}`;
+    try { const u = new URL(doc.location.href); u.searchParams.set('atlasPart', `topic:${key}`);
+      doc.defaultView?.history?.replaceState(null, '', u); } catch {}
+    if (host._plateStatus) host._plateStatus.textContent = `Selected: ${topic.label}`;
+    panel.replaceChildren();
+    const close = el('button', 'plate-panel-close', '× Close');
+    close.type = 'button'; close.setAttribute('aria-label', 'Close topic details');
+    close.addEventListener('click', closePanel);
+    panel.append(close);
+    panel.append(...buildTopicView(doc, { manifest: data.manifest, content: data.content, topic,
+      systems: data.systems ?? [], evidenceById: data.evidenceById, basePath,
+      onStructure: (id) => select(id),
+      onTopic: (t) => showTopic(t.kind === 'system' ? `system:${t.id}` : t.id),
+      topicLabel: (id) => data.hotspots.find((h) => h.id === id)?.label ?? structureInfo(id)?.title ?? id }));
+    const reduced = doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    panel.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    return topic;
+  }
   function closePanel() {
     selected = null;
     for (const p of host.querySelectorAll('.plate-region')) {
@@ -276,7 +323,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
   }
   const onKey = (e) => { if (e.key === 'Escape' && selected && !doc.querySelector('dialog[open]')) closePanel(); };
   window.addEventListener('keydown', onKey);
-  return { ready, select, closePanel, setMode: (m) => host._setPlateMode?.(m), dispose: () => window.removeEventListener('keydown', onKey) };
+  return { ready, select, showTopic, closePanel, setMode: (m) => host._setPlateMode?.(m), dispose: () => window.removeEventListener('keydown', onKey) };
 }
 
 // Plate / 3D toggle: one clear choice, 44px, aria-pressed.
