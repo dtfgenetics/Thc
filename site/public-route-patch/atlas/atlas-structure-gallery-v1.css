@@ -23,3 +23,21 @@
 .atlas-gallery-topics-label{font-weight:600}
 .atlas-gallery-topic{min-height:44px;padding:.55rem .9rem;border-radius:999px;border:1px solid #8ee08a;background:rgba(46,125,50,.35);color:inherit;font:inherit;cursor:pointer}
 .atlas-gallery-topic:focus-visible,.atlas-gallery-dialog-close:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+/* Explore further: concept chips, topic views, zoom/pan, filter. */
+.atlas-gallery-concepts{margin:.25rem 0 .5rem}
+.atlas-gallery-explore{border-top:1px solid rgba(255,255,255,.18);padding-top:.6rem}
+.atlas-gallery-lesson{text-decoration:none;display:inline-flex;align-items:center}
+.atlas-gallery-topic-title{margin:.2rem 0 .4rem}
+.atlas-gallery-topic-copy{line-height:1.55}
+.atlas-gallery-topic-pics{display:flex;flex-wrap:wrap;gap:.5rem}
+.atlas-gallery-topic-pic{width:104px}
+.atlas-gallery-dialog .atlas-visual-slot{overflow:hidden;border-radius:10px}
+.atlas-gallery-dialog .atlas-visual-slot.is-zoomed img{transform:scale(2);cursor:grab;touch-action:none}
+.atlas-gallery-dialog .atlas-visual-slot img{transition:transform .18s ease}
+.atlas-gallery-zoom,.atlas-gallery-back{margin:.4rem .4rem .4rem 0}
+.atlas-gallery-filter{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}
+.atlas-gallery-search{min-height:44px;flex:1 1 160px;padding:.5rem .8rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}
+.atlas-gallery-mainonly[aria-pressed="true"]{background:#2c5a34;color:#fff}
+.atlas-gallery-thumb[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.atlas-gallery-dialog .atlas-visual-slot img{transition:none}}
+@media (max-width:640px){.atlas-gallery-dialog{width:96vw;max-height:92dvh}}

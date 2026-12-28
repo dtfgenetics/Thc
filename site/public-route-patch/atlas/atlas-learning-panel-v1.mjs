@@ -171,6 +171,7 @@ export function mountLearningPanel(host, { loadJSON, evidenceIdFor, context = nu
       manifest: data.manifest, content: data.content, structureId: m.id, label: m.label,
       onTopic: (id) => show(id),
       topicLabel: (id) => data.hotspots.find((h) => h.id === id)?.label ?? structureInfo(id)?.title ?? id,
+      explore: { related: m.related, lesson: m.route ? { href: m.route, label: `Open the full ${m.label} lesson →` } : null },
     }));
     host.append(...renderScienceSections(document, m));
     if (m.related.length) {
