@@ -75,6 +75,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     const img = el('img', 'plate-img');
     img.alt = 'Flowering cannabis illustration with exposed roots';
     img.width = 1024; img.height = 1536; img.decoding = 'async';
+    img.fetchPriority = 'high'; img.loading = 'eager';
     img.style.backgroundColor = '#000';
     img.addEventListener('error', () => {
       img.src = '/wp-content/uploads/2026/12/specimen.png';
@@ -92,6 +93,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', 'Clickable wire-map regions of the plant');
     const status = el('p', 'plate-region-status', 'Click a region of the plant.');
+    host._plateStatus = status;
     status.setAttribute('aria-live', 'polite');
     for (const r of PLATE_REGIONS) {
       const poly = doc.createElementNS(SVG_NS, 'polygon');
@@ -104,6 +106,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       poly.setAttribute('role', 'button');
       poly.setAttribute('aria-label', `Learn about ${r.label}`);
       poly.setAttribute('aria-expanded', 'false');
+      poly.setAttribute('aria-pressed', 'false');
       const title = doc.createElementNS(SVG_NS, 'title');
       title.textContent = r.label;
       poly.appendChild(title);
@@ -117,7 +120,19 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       const activate = () => select(r.id, poly);
       poly.addEventListener('click', activate);
       poly.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); return; }
+        // Arrow keys cycle the visible regions (hidden internal regions
+        // are skipped); Home/End jump to the first/last visible region.
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step === undefined && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const visible = [...svg.querySelectorAll('.plate-region:not(.is-hidden-region)')];
+        if (!visible.length) return;
+        const i = visible.indexOf(poly);
+        const next = e.key === 'Home' ? visible[0]
+          : e.key === 'End' ? visible[visible.length - 1]
+          : visible[((i + step) % visible.length + visible.length) % visible.length];
+        next.focus();
       });
       const announce = () => { status.textContent = r.label; };
       poly.addEventListener('pointerenter', announce);
@@ -193,8 +208,11 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       const on = p.dataset.structure === id;
       p.classList.toggle('is-selected', on);
       p.setAttribute('aria-expanded', on ? 'true' : 'false');
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
       p.nextElementSibling?.classList?.toggle('is-selected', on);
     }
+    if (host._plateStatus) host._plateStatus.textContent = `Selected: ${m.label ?? m.title}`;
     panel.replaceChildren();
     const close = el('button', 'plate-panel-close', '× Close');
     close.type = 'button'; close.setAttribute('aria-label', 'Close part details');
@@ -230,7 +248,8 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       const a = el('a', 'plate-lesson', `Open the full ${m.label} lesson →`);
       a.href = m.route; panel.appendChild(a);
     }
-    panel.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    const reduced = doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    panel.scrollIntoView?.({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     return m;
   }
   function closePanel() {
@@ -238,6 +257,8 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
     for (const p of host.querySelectorAll('.plate-region')) {
       p.classList.remove('is-selected');
       p.setAttribute('aria-expanded', 'false');
+      p.setAttribute('aria-pressed', 'false');
+      p.removeAttribute('aria-current');
       p.nextElementSibling?.classList?.remove('is-selected');
     }
     showIntro(); lastRegion?.focus?.();
