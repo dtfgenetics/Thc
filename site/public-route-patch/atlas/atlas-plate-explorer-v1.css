@@ -40,6 +40,8 @@
 .plate-region--flower{stroke:#ffd166}.plate-region--leaf{stroke:#8ee08a}
 .plate-region--stem{stroke:#f2c14e}.plate-region--root{stroke:#e8c39e}
 .plate-region:hover,.plate-region:focus{fill:rgba(242,193,78,.38);stroke-width:2.6}
+.plate-region:focus-visible{fill:rgba(242,193,78,.45);stroke:#f2c14e;stroke-width:4;stroke-dasharray:2.2 1.1}
+.plate-region:hover + .plate-region-label,.plate-region:focus + .plate-region-label,.plate-region:focus-visible + .plate-region-label{opacity:1}
 .plate-region.is-selected{fill:rgba(242,193,78,.5);stroke:#fff;stroke-width:3}
 .plate-region.is-hidden-region{display:none}
 .plate-region-label{font-size:1.7px;font-weight:700;fill:#fff;stroke:rgba(0,0,0,.65);stroke-width:.35;paint-order:stroke;pointer-events:none;opacity:0;transition:opacity .15s}

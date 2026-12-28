@@ -49,7 +49,7 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
   const thumbs = el('div', 'atlas-gallery-thumbs');
   thumbs.setAttribute('role', 'group');
   thumbs.setAttribute('aria-label', 'Choose a picture');
-  let index = 0;
+  let index = 0; let shownOnce = false;
   const thumbBtns = slots.map((slot, i) => {
     const b = el('button', 'atlas-gallery-thumb');
     b.type = 'button';
@@ -58,6 +58,7 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
     b.setAttribute('aria-pressed', 'false');
     const img = el('img');
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.width = 88; img.height = 56;
     if (slot.payloadFile && typeof fetch === 'function') {
       img.addEventListener('error', () => {
         fetch(`${basePath}${slot.payloadFile}`).then((r) => r.text()).then((b64) => {
@@ -76,7 +77,10 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
   function show(i) {
     index = ((i % slots.length) + slots.length) % slots.length;
     const slot = slots[index];
-    const card = renderVisualSlotCard(slot, doc, content?.plates?.[slot.slotId], basePath, { eager: true });
+    // Only the first stage picture is eager; later prev/next pictures
+    // load lazily so paging does not compete with the plate image.
+    const card = renderVisualSlotCard(slot, doc, content?.plates?.[slot.slotId], basePath, { eager: !shownOnce });
+    shownOnce = true;
     stage.replaceChildren(...(card ? [card] : []));
     counter.textContent = `Picture ${index + 1} of ${slots.length}: ${slot.title ?? slot.slotId}`;
     thumbBtns.forEach((b, j) => {
@@ -140,8 +144,9 @@ export function renderStructureGallery(doc, { manifest, content = null, structur
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => lastThumb?.focus?.());
   dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') fillPopUp(index + 1);
-    if (e.key === 'ArrowLeft') fillPopUp(index - 1);
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    fillPopUp(index + (e.key === 'ArrowRight' ? 1 : -1));
   });
   const popBtn = el('button', 'atlas-gallery-btn', '⤢ Pop-up');
   popBtn.type = 'button';

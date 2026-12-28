@@ -2,6 +2,15 @@
 // Plates ship as .webp.b64 text payloads (binary cannot be snapshot-pushed);
 // runtime tries the materialized WebP first, falls back to decoding the payload.
 export const VISUAL_BASE_PATH = './assets/';
+// Honest medium label for captions: simulated micrographs are generated
+// imagery in a microscopy style, never authentic/calibrated microscopy.
+export function mediumHonestyLabel(slot) {
+  const medium = slot?.medium ?? 'generated imagery';
+  if (String(medium).includes('simulated')) {
+    return 'simulated micrograph (generated imagery, not authentic microscopy)';
+  }
+  return String(medium).replace(/-/g, ' ');
+}
 export function getApprovedVisuals(manifest, structureId = null) {
   return (manifest?.slots ?? []).filter((s) => {
     if (s.approvalStatus !== 'approved' || s.enabled !== true || !s.fileName) return false;
@@ -77,7 +86,7 @@ export function renderVisualSlotCard(slot, doc = globalThis.document, content = 
   }
   if (content?.limits) { const s = doc.createElement('small'); s.textContent = `Limits: ${content.limits}`; cap.appendChild(s); }
   const meta = doc.createElement('small');
-  meta.textContent = `${slot.slotId} · ${tier} · ${(slot.medium ?? 'generated imagery').replace(/-/g, ' ')} · not a photograph · no scale claimed · Approved visual (Donald, ${slot.approvedAt ?? '2026-12-25'}) · DTF Genetics / THC — Teaching Healthy Cultivation`;
+  meta.textContent = `${slot.slotId} · ${tier} · ${mediumHonestyLabel(slot)} · not a photograph · not calibrated microscopy · no scale claimed · Approved visual (Donald, ${slot.approvedAt ?? '2026-12-25'}) · DTF Genetics / THC — Teaching Healthy Cultivation`;
   cap.appendChild(meta);
   fig.appendChild(cap);
   return fig;

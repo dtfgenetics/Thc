@@ -149,7 +149,8 @@ export function configureSpecimenRenderer(THREE, renderer, { mobile = false } = 
 export function createSpecimenLighting(THREE, { shadows = true } = {}) {
   const group = new THREE.Group();
   group.name = 'SpecimenLighting';
-  group.add(new THREE.HemisphereLight(0xfff3d9, 0x24402a, 1.5));
+  // Olive-leaning ground bounce to sit closer to the specimen plate.
+  group.add(new THREE.HemisphereLight(0xfff3d9, 0x33402a, 1.5));
   const key = new THREE.DirectionalLight(0xffe9c4, 3.6);
   key.position.set(3.2, 5.5, 3.6);
   key.castShadow = shadows;
@@ -334,7 +335,8 @@ export function createSpecimen(THREE, input = {}) {
     applyWindShader(m, 0.014, 0.006, windTime);
     return m;
   });
-  const leafTints = tintVariants(mats.leaf, [[1, 1, 1], [0.88, 0.97, 0.82], [0.97, 1, 0.88], [0.82, 0.92, 0.78]]);
+  // Slight olive shift toward the plate specimen (still stylized).
+  const leafTints = tintVariants(mats.leaf, [[0.96, 1, 0.86], [0.86, 0.96, 0.74], [0.94, 1, 0.8], [0.8, 0.9, 0.68]]);
   const leafLowerTints = tintVariants(mats.leafLower, [[1, 1, 1], [0.9, 0.98, 0.85], [0.95, 1, 0.9]]);
 
   const add = (id, mesh, representation) => {
