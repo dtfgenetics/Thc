@@ -276,7 +276,7 @@ function initUI(E) {
     return 'Captured by White: ' + (lost('b') || '—') + ' · by Black: ' + (lost('w') || '—') + (diff ? ' · ' + (diff > 0 ? 'White +' + diff : 'Black +' + (-diff)) : '');
   }
   function render() {
-    const g = cur(), board = $('board'); board.innerHTML = '';
+    const g = cur(), board = $('board'); board.replaceChildren();
     board.setAttribute('aria-label', (state.game === 'chess' ? 'Chess' : 'Checkers') + ' board. ' + statusText());
     const targets = state.sel ? state.legal.filter((m) => m.fr === state.sel[0] && m.fc === state.sel[1]) : [];
     const rows = state.flip ? [7,6,5,4,3,2,1,0] : [0,1,2,3,4,5,6,7];
@@ -307,7 +307,9 @@ function initUI(E) {
     $('status').textContent = statusText();
     $('captured').textContent = capturedText();
     const hist = g.history || [];
-    $('moves').innerHTML = hist.map((h, i) => i % 2 === 0 ? '<li>' + h + (hist[i + 1] ? ' ' + hist[i + 1] : '') + '</li>' : '').join('') || '<li class="dim">No moves yet</li>';
+    const movesEl = $('moves'); movesEl.replaceChildren();
+    if (!hist.length) { const li = document.createElement('li'); li.className = 'dim'; li.textContent = 'No moves yet'; movesEl.appendChild(li); }
+    for (let i = 0; i < hist.length; i += 2) { const li = document.createElement('li'); li.textContent = hist[i] + (hist[i + 1] ? ' ' + hist[i + 1] : ''); movesEl.appendChild(li); }
     $('moves').scrollTop = $('moves').scrollHeight;
     document.querySelectorAll('[data-game]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === state.game)));
     try { localStorage.setItem('dtf-chess-checkers', JSON.stringify({ game: state.game, mode: state.mode, level: state.level, chess: state.chess, checkers: state.checkers, over: state.over })); } catch (e) { /* private mode */ }
