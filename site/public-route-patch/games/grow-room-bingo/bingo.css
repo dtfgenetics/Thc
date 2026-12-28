@@ -56,7 +56,7 @@ body{min-height:100vh;background:radial-gradient(circle at 14% 0%,rgba(128,211,1
 .cell:focus-visible,.controls button:focus-visible,.mode-btn:focus-visible,.controls input:focus-visible,.back:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 html[data-mode=bongwater]{--accent:#e6a4ff;--green:#c9a1e8;--panel-hi:#281a30}
 html[data-mode=bongwater] .bingo-hero{background:radial-gradient(circle at 90% 8%,rgba(201,161,232,.18),transparent 18rem),radial-gradient(circle at 74% 118%,rgba(223,189,98,.12),transparent 22rem),linear-gradient(145deg,#2d1c34,#120d19)}
-html[data-mode=bongwater] .cell{background:radial-gradient(circle at 82% 10%,rgba(201,161,232,.08),transparent 40%),linear-gradient(145deg,#2c1e32,#160f1b)}
+html[data-mode=bongwater] .cell:not([aria-pressed=true]):not(.free):not(.line){background:radial-gradient(circle at 82% 10%,rgba(201,161,232,.08),transparent 40%),linear-gradient(145deg,#2c1e32,#160f1b)}
 html[data-mode=mixed]{--accent:#8fd9ff;--green:#9fd4a8}
 html[data-mode=mixed] .bingo-hero{background:radial-gradient(circle at 90% 8%,rgba(143,217,255,.15),transparent 18rem),radial-gradient(circle at 18% 115%,rgba(169,229,119,.11),transparent 24rem),linear-gradient(145deg,#17302d,#091917)}
 @keyframes mark-pop{0%{transform:scale(.965)}70%{transform:scale(1.025)}100%{transform:scale(1)}}

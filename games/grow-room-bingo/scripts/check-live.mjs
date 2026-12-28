@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const sourceRoot = new URL('../../../site/public-route-patch/games/grow-room-bingo/', import.meta.url);
 const requested = new URL(process.env.BINGO_LIVE_URL || 'https://dtfseeds.com/games/grow-room-bingo/');
 if (!requested.pathname.endsWith('/')) requested.pathname += '/';
-const assets = ['bingo.css', 'app.js', 'keyboard-nav.js'];
+const assets = ['bingo.css', 'app.js', 'keyboard-nav.js', 'favicon.svg'];
 const errors = [];
 
 async function request(url) {
@@ -38,6 +38,9 @@ try {
   for (const marker of ['Grow Room Bingo', ...assets]) {
     if (!html.includes(marker)) throw new Error(`public route is missing ${marker}`);
   }
+  if (!html.includes('id="progress-title"') || !html.includes('aria-labelledby="progress-title"')) {
+    throw new Error('public route is missing the accessible progress-bar label');
+  }
   console.log(`PASS public Bingo route: ${response.url}`);
 } catch (error) {
   errors.push(`public Bingo route: ${error.message}`);
@@ -60,5 +63,5 @@ if (errors.length) {
   for (const error of errors) console.error(`FAIL ${error}`);
   process.exitCode = 1;
 } else {
-  console.log('Bingo release check passed: route and CSS/JavaScript assets match this checkout.');
+  console.log('Bingo release check passed: route markers, CSS, JavaScript, and favicon match this checkout.');
 }
