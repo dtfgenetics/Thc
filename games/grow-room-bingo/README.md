@@ -27,6 +27,12 @@ A community/event bingo game for DTF Genetics. The first browser build creates r
 - `scripts/validate-data.mjs` — validates prompt uniqueness, mode coverage, and public-data synchronization.
 - `site/public-route-patch/games/grow-room-bingo/` — self-hosted browser vertical slice.
 
+## Release checks
+
+Run `node games/grow-room-bingo/scripts/check-live.mjs` from the repository root to verify that the public route loads and its CSS and JavaScript match this checkout. Set `BINGO_LIVE_URL` to check another deployment. This read-only check does not replace playing the public game.
+
+The CI browser regressions check title contrast against a conflicting site-shell text color and ensure all prompts fit at mobile viewport widths. They require Chromium or Chrome on the path, or `CHROME_BIN` set to the browser executable.
+
 ## Current status
 
 `browser-vertical-slice`. Production Hub/deployment registration, event playtesting, final art direction, and broader prompt expansion remain open gates.
