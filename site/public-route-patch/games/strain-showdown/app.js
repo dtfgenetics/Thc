@@ -14,18 +14,30 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const FAMILY_IDS = ['kush', 'haze', 'skunk', 'gas', 'cookies', 'fruit', 'purple', 'frost'];
 const RECORD_KEY = 'dtf-strain-showdown-record';
+const FAMILY_CRESTS = {
+  kush: './assets/kush.webp',
+  haze: './assets/haze.webp',
+  skunk: './assets/skunk.webp',
+  gas: './assets/gas.webp',
+  cookies: './assets/cookies.webp',
+  fruit: './assets/fruit.webp',
+  purple: './assets/purple.webp',
+  frost: './assets/frost.webp'
+};
 
 const els = {
   familyScreen: $('#familyScreen'), battleScreen: $('#battleScreen'), familyGrid: $('#familyGrid'), recordStrip: $('#recordStrip'),
-  runtimeStatus: $('#runtimeStatus'), cpuFamilyName: $('#cpuFamilyName'), playerFamilyName: $('#playerFamilyName'), cpuGarden: $('#cpuGarden'),
+  runtimeStatus: $('#runtimeStatus'), cpuSummary: $('#cpuSummary'), playerSummary: $('#playerSummary'), cpuCrest: $('#cpuCrest'), playerCrest: $('#playerCrest'),
+  cpuFamilyName: $('#cpuFamilyName'), playerFamilyName: $('#playerFamilyName'), cpuGarden: $('#cpuGarden'),
   playerGarden: $('#playerGarden'), cpuGardenBar: $('#cpuGardenBar'), playerGardenBar: $('#playerGardenBar'), cpuFocus: $('#cpuFocus'),
   playerFocus: $('#playerFocus'), cpuDeck: $('#cpuDeck'), playerDeck: $('#playerDeck'), turnBadge: $('#turnBadge'), roundLabel: $('#roundLabel'),
   matchupLabel: $('#matchupLabel'), cpuPassive: $('#cpuPassive'), cpuPassiveText: $('#cpuPassiveText'), playerPassive: $('#playerPassive'),
-  playerPassiveText: $('#playerPassiveText'), cpuLanes: $('#cpuLanes'), playerLanes: $('#playerLanes'), hand: $('#hand'), selectionHint: $('#selectionHint'),
+  playerPassiveText: $('#playerPassiveText'), cpuPassiveBox: $('#cpuPassiveBox'), playerPassiveBox: $('#playerPassiveBox'),
+  cpuLanes: $('#cpuLanes'), playerLanes: $('#playerLanes'), hand: $('#hand'), selectionHint: $('#selectionHint'),
   cancelSelection: $('#cancelSelection'), endTurnButton: $('#endTurnButton'), battleLog: $('#battleLog'), rulesButton: $('#rulesButton'),
   rulesDialog: $('#rulesDialog'), closeRules: $('#closeRules'), soundButton: $('#soundButton'), toast: $('#toast'), restartButton: $('#restartButton'),
-  resultOverlay: $('#resultOverlay'), resultTitle: $('#resultTitle'), resultText: $('#resultText'), resultStats: $('#resultStats'), rematchButton: $('#rematchButton'),
-  changeFamilyButton: $('#changeFamilyButton'), arena: $('#arena')
+  resultOverlay: $('#resultOverlay'), resultCrest: $('#resultCrest'), resultTitle: $('#resultTitle'), resultText: $('#resultText'), resultStats: $('#resultStats'),
+  rematchButton: $('#rematchButton'), changeFamilyButton: $('#changeFamilyButton'), arena: $('#arena')
 };
 
 let cards = [];
@@ -46,6 +58,12 @@ let restartResetTimer = null;
 let matchToken = 0;
 
 const familyName = (id) => families.find((family) => family.id === id)?.name || id;
+const familyCrest = (id) => FAMILY_CRESTS[id] || './assets/kush.webp';
+const prefersReducedMotion = () => Boolean(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
+function scrollToTop() {
+  globalThis.scrollTo?.({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
 
 function readRecord() {
   try {
@@ -75,25 +93,54 @@ function renderRecord() {
   els.recordStrip.textContent = `Match record: ${record.wins} W / ${record.losses} L${record.draws ? ` / ${record.draws} D` : ''}`;
 }
 
+function playTone(ctx, startAt, freqStart, freqEnd, duration, peakGain, waveform = 'triangle') {
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+  oscillator.type = waveform;
+  oscillator.frequency.setValueAtTime(freqStart, startAt);
+  if (freqEnd !== freqStart) {
+    oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), startAt + duration);
+  }
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.linearRampToValueAtTime(peakGain, startAt + Math.min(0.012, duration * 0.25));
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+  oscillator.connect(gain).connect(ctx.destination);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.02);
+}
+
 function sound(type = 'tap') {
   if (!soundOn) return;
   try {
     const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!AudioContextClass) return;
     audioContext ||= new AudioContextClass();
+    if (audioContext.state === 'suspended') {
+      audioContext.resume().catch(() => {});
+    }
     const now = audioContext.currentTime;
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const settings = {
-      tap: [240, .035, .025], play: [330, .06, .04], evolve: [520, .11, .05], hit: [120, .07, .05], win: [660, .18, .055], lose: [150, .18, .05]
-    }[type] || [240, .04, .03];
-    oscillator.frequency.setValueAtTime(settings[0], now);
-    if (type === 'evolve' || type === 'win') oscillator.frequency.exponentialRampToValueAtTime(settings[0] * 1.5, now + settings[1]);
-    gain.gain.setValueAtTime(settings[2], now);
-    gain.gain.exponentialRampToValueAtTime(.0001, now + settings[1]);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + settings[1]);
+    if (type === 'tap') {
+      playTone(audioContext, now, 320, 240, 0.045, 0.032, 'triangle');
+    } else if (type === 'play') {
+      playTone(audioContext, now, 280, 410, 0.085, 0.048, 'triangle');
+      playTone(audioContext, now + 0.025, 420, 520, 0.075, 0.025, 'sine');
+    } else if (type === 'evolve') {
+      playTone(audioContext, now, 440, 554, 0.14, 0.045, 'triangle');
+      playTone(audioContext, now + 0.06, 554, 659, 0.16, 0.042, 'sine');
+      playTone(audioContext, now + 0.12, 659, 880, 0.22, 0.038, 'sine');
+    } else if (type === 'hit') {
+      playTone(audioContext, now, 165, 62, 0.11, 0.068, 'sawtooth');
+      playTone(audioContext, now, 110, 48, 0.13, 0.052, 'triangle');
+    } else if (type === 'win') {
+      playTone(audioContext, now, 523.25, 523.25, 0.16, 0.045, 'triangle');
+      playTone(audioContext, now + 0.1, 659.25, 659.25, 0.18, 0.048, 'triangle');
+      playTone(audioContext, now + 0.21, 783.99, 1046.5, 0.34, 0.052, 'sine');
+    } else if (type === 'lose') {
+      playTone(audioContext, now, 293.66, 261.63, 0.18, 0.042, 'triangle');
+      playTone(audioContext, now + 0.14, 220, 146.83, 0.28, 0.048, 'sawtooth');
+    } else {
+      playTone(audioContext, now, 240, 240, 0.04, 0.03, 'triangle');
+    }
   } catch {}
 }
 
@@ -126,11 +173,22 @@ function nextMatchSeed() {
 function renderFamilyChoices() {
   els.familyGrid.innerHTML = families.map((family) => {
     const passive = FAMILY_PASSIVES[family.id];
+    const crest = familyCrest(family.id);
     return `<button class="family-choice" data-family="${family.id}" type="button">
-      <span class="section-kicker">${family.identity.replaceAll('-', ' ')}</span>
-      <div class="family-name">${family.name}</div>
+      <div class="family-card-top">
+        <div class="family-crest-wrap" aria-hidden="true">
+          <img class="family-crest" src="${crest}" alt="" width="88" height="88" decoding="async">
+        </div>
+        <div class="family-heading">
+          <span class="section-kicker">${family.identity.replaceAll('-', ' ')}</span>
+          <div class="family-name">${family.name}</div>
+        </div>
+      </div>
       <p>${family.design}</p>
-      <strong>${passive.name} <span>→</span></strong>
+      <div class="family-passive-pill">
+        <strong>${passive.name}</strong>
+        <span class="family-cta" aria-hidden="true">Select →</span>
+      </div>
     </button>`;
   }).join('');
   $$('.family-choice').forEach((button) => button.addEventListener('click', () => startNewMatch(button.dataset.family)));
@@ -145,7 +203,10 @@ function clearRestartArm() {
   restartArmedUntil = 0;
   clearTimeout(restartResetTimer);
   restartResetTimer = null;
-  if (els.restartButton) els.restartButton.textContent = 'Restart Match';
+  if (els.restartButton) {
+    els.restartButton.textContent = 'Restart Match';
+    els.restartButton.setAttribute('aria-pressed', 'false');
+  }
 }
 
 function startNewMatch(playerFamily, cpuFamily = null) {
@@ -164,7 +225,15 @@ function startNewMatch(playerFamily, cpuFamily = null) {
   els.battleScreen.hidden = false;
   sound('play');
   render();
-  globalThis.scrollTo?.({ top: 0, behavior: 'smooth' });
+  scrollToTop();
+}
+
+function focusCostForHand(card) {
+  if (!state?.player) return card.stage;
+  if (state.player.family === 'cookies' && card.stage === 1 && !state.player.flags?.cookiesDiscount) {
+    return Math.max(0, card.stage - 1);
+  }
+  return card.stage;
 }
 
 function cardMarkup(card, { unit = false, side = 'player', lane = -1, handIndex = -1, playable = true } = {}) {
@@ -172,23 +241,39 @@ function cardMarkup(card, { unit = false, side = 'player', lane = -1, handIndex 
   const canAttack = unit && side === 'player' && state?.turn === 'player' && !state?.winner && !cpuRunning && !card.exhausted;
   const vigorText = unit ? `${Math.max(0, card.currentVigor)}/${card.maxVigor}` : `${card.vigor}`;
   const shield = unit && card.shield ? `<span class="shield-pill">Shield ${card.shield}</span>` : '';
-  const classes = ['card', selected ? 'selected' : '', unit && card.exhausted ? 'exhausted' : '', !unit && !playable ? 'unplayable' : ''].filter(Boolean).join(' ');
+  const stageLabel = card.stage === 1 ? 'Base' : card.stage === 2 ? 'Select' : 'Elite';
+  const focusCost = !unit ? focusCostForHand(card) : card.stage;
+  const discounted = !unit && focusCost < card.stage;
+  const crest = familyCrest(card.family);
+  const classes = ['card', `stage-${card.stage}`, selected ? 'selected' : '', unit && card.exhausted ? 'exhausted' : '', !unit && !playable ? 'unplayable' : '', !unit && playable ? 'playable' : ''].filter(Boolean).join(' ');
   const handAttrs = !unit
-    ? `data-hand-index="${handIndex}" role="button" tabindex="0" aria-disabled="${playable ? 'false' : 'true'}" aria-label="${card.name}, Stage ${card.stage}, Vigor ${card.vigor}, Power ${card.power}${playable ? '' : ', currently not playable'}"`
+    ? `data-hand-index="${handIndex}" role="button" tabindex="0" aria-disabled="${playable ? 'false' : 'true'}" aria-label="${card.name}, Stage ${card.stage} ${stageLabel}, Cost ${focusCost} Focus, Vigor ${card.vigor}, Power ${card.power}${playable ? '' : ', currently not playable'}"`
     : '';
-  return `<article class="${classes}" data-family="${card.family}" ${handAttrs}>
-    <div class="card-head"><div class="card-stage"><span>Stage ${card.stage}</span><span>${card.stage === 1 ? 'Base' : card.stage === 2 ? 'Select' : 'Elite'}</span></div><h3>${card.name}</h3></div>
-    <div class="card-art" aria-hidden="true"></div>
-    <div class="card-body"><div class="stat-box">Vigor<b>${vigorText}</b></div><div class="stat-box">Power<b>${card.power}</b></div><div class="stat-box role-tag">Role<b>${card.roleTag.replaceAll('-', ' ')}</b></div></div>
+  return `<article class="${classes}" data-family="${card.family}" data-stage="${card.stage}" ${handAttrs}>
+    <div class="card-head">
+      <div class="card-stage">
+        <span class="stage-pill stage-pill-${card.stage}">S${card.stage} · ${stageLabel}</span>
+        ${!unit ? `<span class="cost-gem${discounted ? ' discounted' : ''}" title="Focus cost">${focusCost}</span>` : ''}
+      </div>
+      <h3>${card.name}</h3>
+    </div>
+    <div class="card-art" aria-hidden="true">
+      <img class="card-crest" src="${crest}" alt="" width="76" height="76" decoding="async">
+    </div>
+    <div class="card-body">
+      <div class="stat-box stat-vigor"><span>Vigor</span><b>${vigorText}</b></div>
+      <div class="stat-box stat-power"><span>Power</span><b>${card.power}</b></div>
+      <div class="stat-box role-tag"><span>Role</span><b>${card.roleTag.replaceAll('-', ' ')}</b></div>
+    </div>
     <div class="ability-text"><strong>${card.abilityName}</strong><span>${card.effectRulesText}</span></div>
     ${unit ? `<div class="unit-footer"><span>${card.nameSource === 'DTF Genetics catalog' ? 'DTF Genetics' : familyName(card.family)}</span>${shield}</div>` : ''}
-    ${unit && side === 'player' ? `<button class="attack-button" type="button" data-attack-lane="${lane}" ${canAttack ? '' : 'disabled'}>Attack lane ${lane + 1}</button>` : ''}
+    ${unit && side === 'player' ? `<button class="attack-button" type="button" data-attack-lane="${lane}" ${canAttack ? '' : 'disabled'}>Attack ${lane + 1}</button>` : ''}
   </article>`;
 }
 
 function laneMarkup(unit, side, lane) {
   const valid = side === 'player' && selectedHandIndex !== null && state?.turn === 'player' && !cpuRunning && legalPlay(state, 'player', selectedHandIndex, lane).ok;
-  return `<div class="lane ${valid ? 'valid-target' : ''}" data-lane="${lane}" data-side="${side}">
+  return `<div class="lane ${valid ? 'valid-target' : ''}" data-lane="${lane}" data-side="${side}"${valid ? ' role="button" tabindex="0"' : ''}>
     <span class="lane-index">0${lane + 1}</span>
     ${unit ? cardMarkup(unit, { unit: true, side, lane }) : `<span class="empty-lane">${valid ? 'Play here' : 'Open lane'}</span>`}
   </div>`;
@@ -197,11 +282,19 @@ function laneMarkup(unit, side, lane) {
 function renderBoard() {
   els.cpuLanes.innerHTML = state.cpu.lanes.map((unit, lane) => laneMarkup(unit, 'cpu', lane)).join('');
   els.playerLanes.innerHTML = state.player.lanes.map((unit, lane) => laneMarkup(unit, 'player', lane)).join('');
-  $$('#playerLanes .lane').forEach((lane) => lane.addEventListener('click', (event) => {
-    if (event.target.closest('.attack-button')) return;
-    if (selectedHandIndex === null || state.turn !== 'player' || cpuRunning) return;
-    tryPlaySelected(Number(lane.dataset.lane));
-  }));
+  $$('#playerLanes .lane').forEach((lane) => {
+    lane.addEventListener('click', (event) => {
+      if (event.target.closest('.attack-button')) return;
+      if (selectedHandIndex === null || state.turn !== 'player' || cpuRunning) return;
+      tryPlaySelected(Number(lane.dataset.lane));
+    });
+    lane.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      if (!lane.classList.contains('valid-target')) return;
+      event.preventDefault();
+      tryPlaySelected(Number(lane.dataset.lane));
+    });
+  });
   $$('[data-attack-lane]').forEach((button) => button.addEventListener('click', () => playerAttack(Number(button.dataset.attackLane))));
 }
 
@@ -226,7 +319,7 @@ function renderHand() {
         sound('tap');
         return;
       }
-      selectedHandIndex = index;
+      selectedHandIndex = selectedHandIndex === index ? null : index;
       sound('tap');
       render();
     };
@@ -251,7 +344,8 @@ function renderHand() {
       renderHand();
       return;
     }
-    els.selectionHint.textContent = `${card.name} selected — Stage ${card.stage} costs ${card.stage} Focus before family discounts. Choose a glowing lane.`;
+    const cost = focusCostForHand(card);
+    els.selectionHint.textContent = `${card.name} selected — Stage ${card.stage} costs ${cost} Focus. Choose a glowing lane.`;
     els.cancelSelection.hidden = false;
   }
 }
@@ -259,6 +353,12 @@ function renderHand() {
 function renderHud() {
   const playerPassive = FAMILY_PASSIVES[state.player.family];
   const cpuPassive = FAMILY_PASSIVES[state.cpu.family];
+  els.playerSummary.dataset.family = state.player.family;
+  els.cpuSummary.dataset.family = state.cpu.family;
+  els.playerPassiveBox.dataset.family = state.player.family;
+  els.cpuPassiveBox.dataset.family = state.cpu.family;
+  els.playerCrest.src = familyCrest(state.player.family);
+  els.cpuCrest.src = familyCrest(state.cpu.family);
   els.playerFamilyName.textContent = familyName(state.player.family);
   els.cpuFamilyName.textContent = familyName(state.cpu.family);
   els.playerGarden.textContent = state.player.garden;
@@ -387,6 +487,8 @@ function showResult() {
   else if (draw) record.draws += 1;
   else record.losses += 1;
   writeRecord(record);
+  els.resultOverlay.dataset.outcome = win ? 'win' : draw ? 'draw' : 'loss';
+  els.resultCrest.src = familyCrest(win ? state.player.family : draw ? state.player.family : state.cpu.family);
   els.resultTitle.textContent = win ? 'SHOWDOWN WON' : draw ? 'DEAD EVEN' : 'RIVAL TAKES IT';
   els.resultText.textContent = `${state.reason}. ${familyName(state.player.family)} finished with ${state.player.garden} Garden; ${familyName(state.cpu.family)} finished with ${state.cpu.garden}.`;
   els.resultStats.innerHTML = `<div><b>${state.round}</b><span>Rounds</span></div><div><b>${state.player.stats.evolutions}</b><span>Evolutions</span></div><div><b>${state.player.stats.attacks}</b><span>Attacks</span></div><div><b>${state.player.stats.damage}</b><span>Damage</span></div><div><b>${state.player.stats.cardsLost}</b><span>Cards Lost</span></div><div><b>${record.wins}-${record.losses}</b><span>Record</span></div>`;
@@ -415,7 +517,7 @@ function resetToFamilyScreen() {
   els.familyScreen.hidden = false;
   delete document.body.dataset.battleTurn;
   renderRecord();
-  globalThis.scrollTo?.({ top: 0, behavior: 'smooth' });
+  scrollToTop();
 }
 
 function requestRestart() {
@@ -428,6 +530,7 @@ function requestRestart() {
   if (now > restartArmedUntil) {
     restartArmedUntil = now + 4000;
     els.restartButton.textContent = 'Confirm Restart';
+    els.restartButton.setAttribute('aria-pressed', 'true');
     showToast('Tap Confirm Restart within 4 seconds to abandon this battle.');
     clearTimeout(restartResetTimer);
     restartResetTimer = setTimeout(clearRestartArm, 4100);
