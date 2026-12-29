@@ -51,7 +51,7 @@ const expected = {
   '/learn/': ['expanded references', 'specialized subjects', 'choose how you want to learn', 'plant-health reasoning'],
   '/tools/': ['connected workflow', 'measure before guessing', 'diagnose with context', 'teaching healthy cultivation'],
   '/games/': ['quick play & puzzles', 'longer strategy', 'new releases', 'live rooms', 'release candidates'],
-  '/projects/': ['public game registry', 'multiplayer', 'development roadmap', 'supporting projects', 'release gate'],
+  '/projects/': ['registered browser games', 'registered multiplayer games', 'development candidates', 'supporting projects', 'release gate', 'public game registry', 'multiplayer', 'development roadmap'],
   '/community/': ['bring the record with you.'],
 };
 for (const [route, labels] of Object.entries(expected)) {
@@ -63,7 +63,7 @@ const sourceChecks = [
   ['Learn', learnSource, ['Expanded references', 'Specialized subjects', 'Choose how you want to learn', 'Plant-health reasoning']],
   ['Tools', tools, ['Connected workflow', 'Measure before guessing', 'Diagnose with context', 'Teaching Healthy Cultivation']],
   ['Games', games, ['Quick play & puzzles', 'Longer strategy', 'New releases', 'Live rooms', 'Release candidates']],
-  ['Projects', projects, ['Public game registry', 'Multiplayer', 'Development roadmap', 'Supporting projects', 'Release gate']],
+  ['Projects', projects, ['Registered browser games', 'Registered multiplayer games', 'Development candidates', 'Supporting projects', 'Release gate']],
   ['Community', community, ['Bring the record with you.']],
 ];
 for (const [name, source, labels] of sourceChecks) {
