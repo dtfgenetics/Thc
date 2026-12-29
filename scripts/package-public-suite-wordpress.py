@@ -241,6 +241,7 @@ allowed = [
     "assets/thc-fertigation-audit-v1.mjs",
     "assets/thc-history-core-v1.mjs",
     "assets/thc-light-lab-math-v1.mjs",
+    "assets/thc-light-lab-device-policy-v1.mjs",
     "assets/thc-light-lab-browser-calibration-v1.mjs",
     "assets/thc-light-lab-calibration-session-v1.mjs",
     "assets/thc-light-lab-calibration-ui-v1.mjs",
@@ -253,7 +254,6 @@ allowed = [
     "assets/thc-light-lab-guided-map-ui-v1.mjs",
     "assets/thc-light-lab-history-db-v1.mjs",
     "assets/thc-light-lab-reading-v1.mjs",
-    "assets/thc-light-lab-device-policy-v1.mjs",
     "assets/thc-native-light-import-v1.mjs",
     "assets/thc-light-lab-native-ambient-v1.js",
     "assets/thc-live-data-core-v1.mjs",
@@ -425,6 +425,13 @@ required = [
     "atlas/atlas-3d-bootstrap.js",
     "atlas/atlas-performance-governor.js",
     "atlas/atlas-3d-v4.js",
+    "atlas/atlas-specimen-context-v1.mjs",
+    "atlas/atlas-learning-panel-v1.mjs",
+    "atlas/atlas-specimen-generator-v1.mjs",
+    "atlas/atlas-standard-features-v1.mjs",
+    "atlas/atlas-visual-assets-v1.mjs",
+    "atlas/atlas-pbr-textures-v1.mjs",
+    "atlas/assets/atlas-visual-manifest-v1.json",
     "atlas/module.js",
     "atlas/data/systems.json",
     "atlas/data/hotspots-v4.json",
@@ -459,6 +466,7 @@ required = [
     "assets/thc-fertigation-solver-v1.mjs",
     "assets/thc-history-core-v1.mjs",
     "assets/thc-light-lab-math-v1.mjs",
+    "assets/thc-light-lab-device-policy-v1.mjs",
     "assets/thc-light-lab-browser-calibration-v1.mjs",
     "assets/thc-light-lab-calibration-session-v1.mjs",
     "assets/thc-light-lab-calibration-ui-v1.mjs",
@@ -471,7 +479,6 @@ required = [
     "assets/thc-light-lab-guided-map-ui-v1.mjs",
     "assets/thc-light-lab-history-db-v1.mjs",
     "assets/thc-light-lab-reading-v1.mjs",
-    "assets/thc-light-lab-device-policy-v1.mjs",
     "assets/thc-native-light-import-v1.mjs",
     "assets/thc-light-lab-native-ambient-v1.js",
     "assets/thc-live-data-core-v1.mjs",
@@ -564,6 +571,10 @@ for item in allowed:
             if path.is_dir():
                 continue
             rel = path.relative_to(root).as_posix()
+            # Atlas plate .b64 payloads ship via the atlasRuntime patch lane
+            # (package-atlas-runtime-patch.py), not the 64MiB public suite.
+            if rel.startswith("atlas/assets/") and rel.endswith(".b64"):
+                continue
             add_file(path, rel)
     else:
         raise SystemExit(f"unsupported allowlisted release path: {item}")

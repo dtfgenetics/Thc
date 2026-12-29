@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(root, 'games/shared-platform/src');
 const publicDir = path.join(root, 'site/public-route-patch/games/shared-platform');
-const files = ['index.mjs', 'settings.mjs', 'storage.mjs', 'save.mjs', 'replay.mjs', 'telemetry.mjs', 'input.mjs', 'gamepad.mjs', 'audio.mjs', 'random.mjs', 'experience.mjs', 'state-machine.mjs', 'lifecycle.mjs', 'multiplayer.mjs', 'liveops.mjs', 'observability.mjs', 'loading.mjs', 'validation.mjs', 'mission.mjs'];
+const files = ['index.mjs', 'settings.mjs', 'storage.mjs', 'save.mjs', 'replay.mjs', 'telemetry.mjs', 'input.mjs', 'gamepad.mjs', 'audio.mjs', 'random.mjs', 'experience.mjs', 'state-machine.mjs', 'lifecycle.mjs', 'multiplayer.mjs', 'liveops.mjs', 'observability.mjs', 'online-liveops.mjs', 'loading.mjs', 'validation.mjs', 'mission.mjs'];
 const check = process.argv.includes('--check');
 
 function normalize(text) {

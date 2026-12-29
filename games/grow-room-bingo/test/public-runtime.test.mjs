@@ -15,8 +15,11 @@ assert.deepEqual(canonical.modes.map((mode) => mode.id), ['grow-room', 'bongwate
 assert.match(html, /id="board"/);
 assert.match(html, /id="code"/);
 assert.match(html, /id="copy"/);
+assert.match(html, /rel="icon"[^>]*href="\.\/favicon\.svg"/, 'Bingo must supply its own tab icon');
 assert.match(html, /id="progress-label"/);
 assert.match(html, /role="progressbar"/);
+assert.match(html, /id="progress-title">Card progress<\/span>/, 'progress bar must have a descriptive label');
+assert.match(html, /role="progressbar"[^>]*aria-labelledby="progress-title"/, 'progress bar must reference the descriptive label, not its numeric value');
 assert.match(html, /keyboard-nav\.js/);
 assert.match(html, /Your marks save on this device/);
 

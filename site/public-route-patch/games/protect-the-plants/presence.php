@@ -25,6 +25,41 @@ function presence_now_ms(): int
     return (int) round(microtime(true) * 1000);
 }
 
+function presence_liveops_state(): array
+{
+    $enabledRaw = getenv('DTF_BURN_BUDS_ENABLED');
+    $enabled = $enabledRaw === false || $enabledRaw === '' || $enabledRaw !== 'false';
+    $maintenance = getenv('DTF_BURN_BUDS_MAINTENANCE_MODE') === 'true';
+    $mpEnabledRaw = getenv('DTF_BURN_BUDS_MULTIPLAYER_ENABLED');
+    $multiplayerEnabled = $mpEnabledRaw === false || $mpEnabledRaw === '' || $mpEnabledRaw !== 'false';
+    $messageRaw = getenv('DTF_BURN_BUDS_LIVEOPS_MESSAGE');
+    $message = is_string($messageRaw) ? (function_exists('mb_substr') ? mb_substr(trim($messageRaw), 0, 240) : substr(trim($messageRaw), 0, 240)) : '';
+    $retryRaw = getenv('DTF_BURN_BUDS_RETRY_AFTER_SECONDS');
+    $retryAfterSeconds = ($retryRaw !== false && $retryRaw !== '' && is_numeric($retryRaw) && intval($retryRaw) >= 0) ? intval($retryRaw) : null;
+    $mode = !$enabled ? 'disabled' : ($maintenance ? 'maintenance' : (!$multiplayerEnabled ? 'multiplayer-disabled' : 'normal'));
+    return [
+        'enabled' => $enabled,
+        'maintenance' => $maintenance,
+        'multiplayerEnabled' => $multiplayerEnabled,
+        'mode' => $mode,
+        'available' => $mode === 'normal',
+        'message' => $message,
+        'retryAfterSeconds' => $retryAfterSeconds,
+    ];
+}
+
+function presence_fail_liveops(array $liveops, string $defaultMessage): void
+{
+    if ($liveops['retryAfterSeconds'] !== null) {
+        header('Retry-After: ' . strval($liveops['retryAfterSeconds']));
+    }
+    presence_out([
+        'error' => $liveops['message'] !== '' ? $liveops['message'] : $defaultMessage,
+        'mode' => $liveops['mode'],
+        'retryAfterSeconds' => $liveops['retryAfterSeconds'],
+    ], 503);
+}
+
 $root = dirname(__DIR__, 2) . '/wp-load.php';
 $useWp = is_file($root);
 if ($useWp) {
@@ -63,6 +98,17 @@ function presence_store_set(string $key, array $value, int $ttl): void
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     presence_fail('Unsupported request.', 405);
+}
+
+$liveops = presence_liveops_state();
+if (!$liveops['enabled']) {
+    presence_fail_liveops($liveops, 'Burn Buds is temporarily disabled.');
+}
+if ($liveops['maintenance']) {
+    presence_fail_liveops($liveops, 'Burn Buds is temporarily under maintenance.');
+}
+if (!$liveops['multiplayerEnabled']) {
+    presence_fail_liveops($liveops, 'Burn Buds multiplayer is temporarily disabled.');
 }
 
 $code = strtoupper(trim($_GET['code'] ?? ''));

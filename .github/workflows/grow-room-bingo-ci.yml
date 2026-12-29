@@ -1,9 +1,9 @@
 name: Grow Room Bingo CI
 on:
   push:
-    paths: ['games/grow-room-bingo/**','site/public-route-patch/games/grow-room-bingo/**','.github/workflows/grow-room-bingo-ci.yml']
+    paths: ['games/grow-room-bingo/**','site/public-route-patch/games/grow-room-bingo/**','site/public-route-patch/games/dtf-route.css','.github/workflows/grow-room-bingo-ci.yml']
   pull_request:
-    paths: ['games/grow-room-bingo/**','site/public-route-patch/games/grow-room-bingo/**','.github/workflows/grow-room-bingo-ci.yml']
+    paths: ['games/grow-room-bingo/**','site/public-route-patch/games/grow-room-bingo/**','site/public-route-patch/games/dtf-route.css','.github/workflows/grow-room-bingo-ci.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +21,12 @@ jobs:
         run: node games/grow-room-bingo/test/card-code.test.mjs
       - name: Test self-contained public runtime contract
         run: node games/grow-room-bingo/test/public-runtime.test.mjs
+      - name: Test rendered shell contrast in all modes
+        run: node games/grow-room-bingo/test/shell-contrast.test.mjs
+      - name: Test mobile prompt layout in all modes
+        run: node games/grow-room-bingo/test/mobile-layout.test.mjs
+      - name: Test live release checker with matching, stale, and missing assets
+        run: node games/grow-room-bingo/test/live-release.test.mjs
       - name: Test autonomous playtest bridge
         run: node games/grow-room-bingo/test/agent-bridge.test.mjs
       - name: Validate browser JavaScript syntax
