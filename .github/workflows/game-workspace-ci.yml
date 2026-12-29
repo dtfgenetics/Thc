@@ -18,6 +18,8 @@ on:
       - 'scripts/test-game-scaffold.mjs'
       - 'scripts/game-status.mjs'
       - 'scripts/test-game-status.mjs'
+      - 'scripts/test-chess-checkers.mjs'
+      - 'scripts/test-chess-checkers-ui.mjs'
       - 'scripts/setup-ai-tools.mjs'
       - 'scripts/setup-ai-tools.sh'
       - 'scripts/setup-ai-tools.ps1'
@@ -45,6 +47,8 @@ on:
       - 'scripts/test-game-scaffold.mjs'
       - 'scripts/game-status.mjs'
       - 'scripts/test-game-status.mjs'
+      - 'scripts/test-chess-checkers.mjs'
+      - 'scripts/test-chess-checkers-ui.mjs'
       - 'scripts/setup-ai-tools.mjs'
       - 'scripts/setup-ai-tools.sh'
       - 'scripts/setup-ai-tools.ps1'
@@ -102,3 +106,16 @@ jobs:
       - run: node scripts/build-arcade.mjs --check
       - run: node games/test/arcade.test.mjs
       - run: node games/test/arcade-browser.mjs
+
+  board-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify board-game rules and session recovery
+        run: node scripts/test-chess-checkers.mjs
