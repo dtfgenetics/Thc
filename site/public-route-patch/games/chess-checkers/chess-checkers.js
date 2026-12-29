@@ -73,10 +73,15 @@
     b[m.tr][m.tc] = m.promo ? { t: m.promo, s: p.s } : p; b[m.fr][m.fc] = null;
     if (m.castle === 'K') { b[m.tr][5] = b[m.tr][7]; b[m.tr][7] = null; }
     if (m.castle === 'Q') { b[m.tr][3] = b[m.tr][0]; b[m.tr][0] = null; }
-    if (p.t === 'k') { n.castle[p.s + 'K'] = 0; n.castle[p.s + 'Q'] = 0; }
-    const rookHome = { '7,0': 'wQ', '7,7': 'wK', '0,0': 'bQ', '0,7': 'bK' };
-    if (rookHome[m.fr + ',' + m.fc]) n.castle[rookHome[m.fr + ',' + m.fc]] = 0;
-    if (rookHome[m.tr + ',' + m.tc]) n.castle[rookHome[m.tr + ',' + m.tc]] = 0;
+    if (p.t === 'k' && p.s === 'w') { n.castle.wK = 0; n.castle.wQ = 0; }
+    if (p.t === 'k' && p.s === 'b') { n.castle.bK = 0; n.castle.bQ = 0; }
+    const revokeRook = (r,c) => {
+      if (r === 7 && c === 0) n.castle.wQ = 0;
+      if (r === 7 && c === 7) n.castle.wK = 0;
+      if (r === 0 && c === 0) n.castle.bQ = 0;
+      if (r === 0 && c === 7) n.castle.bK = 0;
+    };
+    revokeRook(m.fr,m.fc); revokeRook(m.tr,m.tc);
     n.ep = m.dbl ? [(m.fr + m.tr) / 2, m.fc] : null;
     if (n.turn === 'b') n.full++;
     n.turn = opp(n.turn);
@@ -187,10 +192,9 @@
     return { game: n, mustContinue: null, crowned };
   }
   function checkersStatus(g) {
-    const counts = { w: 0, b: 0 };
-    for (const row of g.board) for (const p of row) if (p) counts[p.s]++;
-    if (!counts.w) return { over: true, result: 'b', reason: 'all pieces captured' };
-    if (!counts.b) return { over: true, result: 'w', reason: 'all pieces captured' };
+    const pieces = g.board.flat().filter(Boolean);
+    if (!pieces.some(p => p.s === 'w')) return { over: true, result: 'b', reason: 'all pieces captured' };
+    if (!pieces.some(p => p.s === 'b')) return { over: true, result: 'w', reason: 'all pieces captured' };
     if (!legalCheckerMoves(g).length) return { over: true, result: opp(g.turn), reason: 'no legal moves' };
     if (g.half >= 80) return { over: true, result: 'draw', reason: '40 king-only moves each' };
     return { over: false };
@@ -203,8 +207,8 @@
     return s;
   }
   /* Full-turn moves for search: expand multi-jumps into complete sequences. */
-  function checkerTurns(g) {
-    const first = legalCheckerMoves(g), out = [];
+  function checkerTurns(g, onlyFrom = null) {
+    const first = legalCheckerMoves(g, g.turn, onlyFrom), out = [];
     const expand = (game, seq, from) => {
       const steps = from ? legalCheckerMoves(game, game.turn, from) : first;
       for (const m of steps) { const r = applyCheckerStep(game, m);
@@ -222,16 +226,93 @@
     if (g.turn === 'w') { let best = -Infinity; for (const t of turns) { best = Math.max(best, searchCheckers(t.game, depth - 1, alpha, beta)); alpha = Math.max(alpha, best); if (beta <= alpha) break; } return best; }
     let best = Infinity; for (const t of turns) { best = Math.min(best, searchCheckers(t.game, depth - 1, alpha, beta)); beta = Math.min(beta, best); if (beta <= alpha) break; } return best;
   }
-  function checkersAI(g, depth, rand) {
-    const turns = checkerTurns(g); if (!turns.length) return null;
+  function checkersAI(g, depth, rand, onlyFrom = null) {
+    const turns = checkerTurns(g, onlyFrom); if (!turns.length) return null;
     let best = g.turn === 'w' ? -Infinity : Infinity, pool = [];
     for (const t of turns) { const v = searchCheckers(t.game, depth - 1, -Infinity, Infinity) + (rand ? rand() * (depth <= 2 ? 30 : 4) : 0);
       if (g.turn === 'w' ? v > best + 0.01 : v < best - 0.01) { best = v; pool = [t]; } else if (Math.abs(v - best) <= 0.01) pool.push(t); }
     return pool[Math.floor((rand ? rand() : Math.random()) * pool.length)];
   }
 
+  const validSide = value => value === 'w' || value === 'b';
+  const validCoord = value => Array.isArray(value) && value.length === 2 &&
+    value.every(n => Number.isInteger(n) && n >= 0 && n < 8);
+  const boundedInt = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
+  const validMode = value => value === 'ai-w' || value === 'ai-b' || value === '2p';
+  const validGame = value => value === 'chess' || value === 'checkers';
+  function restoreBoard(board, isChess) {
+    if (!Array.isArray(board) || board.length !== 8 || board.some(row => !Array.isArray(row) || row.length !== 8)) throw new Error('invalid board');
+    const restored = board.map((row,r) => row.map((piece,c) => {
+      if (piece === null) return null;
+      if (!piece || !validSide(piece.s)) throw new Error('invalid piece side');
+      if (isChess) {
+        if (typeof piece.t !== 'string' || !['p','n','b','r','q','k'].includes(piece.t)) throw new Error('invalid chess piece');
+        return { t: piece.t, s: piece.s };
+      }
+      if ((r+c)%2 !== 1 || typeof piece.king !== 'boolean') throw new Error('invalid checker');
+      return { s: piece.s, king: piece.king };
+    }));
+    if (isChess && ['w','b'].some(side => restored.flat().filter(p => p?.s === side && p.t === 'k').length !== 1)) throw new Error('invalid kings');
+    return restored;
+  }
+  function restoreHistory(history, isChess) {
+    const syntax = isChess ? /^[a-hKQRBN0-9O=x+#-]{1,24}$/ : /^[a-h][1-8][x-][a-h][1-8]$/;
+    if (!Array.isArray(history) || history.length > 4096 || history.some(m => typeof m !== 'string' || !syntax.test(m))) throw new Error('invalid history');
+    return history.slice();
+  }
+  function restoreChess(value) {
+    if (!value || !validSide(value.turn) || !boundedInt(value.half,0,4096) || !boundedInt(value.full,1,4097) ||
+        !value.castle || ![value.castle.wK,value.castle.wQ,value.castle.bK,value.castle.bQ].every(n=>n===0||n===1) ||
+        !(value.ep===null||(validCoord(value.ep)&&[2,5].includes(value.ep[0]))) ||
+        !value.reps || typeof value.reps !== 'object' || Array.isArray(value.reps)) throw new Error('invalid chess state');
+    const entries = Object.entries(value.reps);
+    const positionSyntax = /^[wb]\{"wK":[01],"wQ":[01],"bK":[01],"bQ":[01]\}(?:null|\[[25],[0-7]\])[PNBRQKpnbrqk.]{64}$/;
+    if (entries.length > 4096 || entries.some(([k,n]) => !positionSyntax.test(k)||!boundedInt(n,1,4096))) throw new Error('invalid repetition state');
+    return { board:restoreBoard(value.board,true),turn:value.turn,castle:{wK:value.castle.wK,wQ:value.castle.wQ,bK:value.castle.bK,bQ:value.castle.bQ},
+      ep:value.ep===null?null:value.ep.slice(),half:value.half,full:value.full,history:restoreHistory(value.history,true),reps:Object.fromEntries(entries) };
+  }
+  function restoreCheckers(value) {
+    if (!value || !validSide(value.turn) || !boundedInt(value.half,0,4096)) throw new Error('invalid checkers state');
+    return {board:restoreBoard(value.board,false),turn:value.turn,half:value.half,history:restoreHistory(value.history,false)};
+  }
+  function restoreResult(value,game) {
+    if (value == null) return null;
+    const names=game==='chess'?['White','Black']:['Red','Black'];
+    const reasons=game==='chess'?['checkmate']:['all pieces captured','no legal moves'];
+    const draws=game==='chess'?['stalemate','50-move rule','insufficient material','threefold repetition']:['40 king-only moves each'];
+    const allowed=['Draw agreed.','Draw agreed with the computer.',...draws.map(reason=>'Draw — '+reason+'.')];
+    for(const side of names){
+      allowed.push(side+' resigns. '+names.find(name=>name!==side)+' wins!');
+      for(const reason of reasons)allowed.push(side+' wins by '+reason+'!');
+    }
+    if (!allowed.includes(value)) throw new Error('invalid result');
+    return value;
+  }
+  function parseBoardSave(raw) {
+    if (typeof raw!=='string'||raw.length>1024*1024) throw new Error('invalid save size');
+    const value=JSON.parse(raw);
+    if (!value||!validGame(value.game)||!validMode(value.mode)||!boundedInt(value.level,1,3)||
+        (value.version!==undefined&&value.version!==2)) throw new Error('invalid save version');
+    const chess=restoreChess(value.chess),checkers=restoreCheckers(value.checkers);
+    const chessOver=restoreResult(value.version===2?value.chessOver:(value.game==='chess'?value.over:null),'chess');
+    const checkersOver=restoreResult(value.version===2?value.checkersOver:(value.game==='checkers'?value.over:null),'checkers');
+    let checkersChain=null;
+    const last=checkers.history.at(-1);
+    if (last?.includes('x')) {
+      const from=[8-Number(last.at(-1)),'abcdefgh'.indexOf(last.at(-2))];
+      if (legalCheckerMoves(checkers,checkers.turn,from).length) checkersChain=from;
+    }
+    if (value.version===2) {
+      const chain=value.checkersChain;
+      if ((chain!==null&&!validCoord(chain)) ||
+          (chain===null)!==(checkersChain===null) ||
+          (chain!==null&&(chain[0]!==checkersChain[0]||chain[1]!==checkersChain[1]))) throw new Error('invalid jump continuation');
+    }
+    return {game:value.game,mode:value.mode,level:value.level,chess,checkers,chessOver,checkersOver,checkersChain};
+  }
+
   const api = { chessStart, legalChessMoves, applyChess, chessSAN, chessStatus, chessAI, evalChess, inCheck, posKey,
-    checkersStart, legalCheckerMoves, applyCheckerStep, checkersStatus, checkersAI, checkerTurns, evalCheckers };
+    checkersStart, legalCheckerMoves, applyCheckerStep, checkersStatus, checkersAI, checkerTurns, evalCheckers, parseBoardSave };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DTFBoardGames = api;
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => initUI(api));
@@ -243,35 +324,45 @@ function initUI(E) {
   const GLYPH = { wk: '♔', wq: '♕', wr: '♖', wb: '♗', wn: '♘', wp: '♙', bk: '♚', bq: '♛', br: '♜', bb: '♝', bn: '♞', bp: '♟' };
   const NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
   const state = { game: 'chess', mode: 'ai-w', level: 2, flip: false,
-    chess: null, checkers: null, sel: null, legal: [], chain: null, over: null, busy: false, lastMove: null };
+    chess: null, checkers: null, sel: null, legal: [], checkersChain: null, chessOver: null, checkersOver: null, over: null, busy: false, lastMove: null, pendingPromotion: false };
   const aiSide = () => state.mode === 'ai-w' ? 'b' : state.mode === 'ai-b' ? 'w' : null;
   const cur = () => state.game === 'chess' ? state.chess : state.checkers;
   const sideName = (s) => state.game === 'chess' ? (s === 'w' ? 'White' : 'Black') : (s === 'w' ? 'Red' : 'Black');
 
+  const activeChain = () => state.game === 'checkers' ? state.checkersChain : null;
+  const undoStack = { chess: [], checkers: [] };
+  let timer = null, epoch = 0;
+  function invalidatePending() {
+    epoch++;
+    if (timer !== null) clearTimeout(timer);
+    timer = null; state.busy = false; state.pendingPromotion = false;
+    $('promo').hidden = true;
+  }
   function newGame() {
+    invalidatePending();
+    undoStack.chess.length = 0; undoStack.checkers.length = 0;
     state.chess = E.chessStart(); state.chess.reps[E.posKey(state.chess)] = 1;
     state.checkers = E.checkersStart();
-    state.sel = null; state.chain = null; state.over = null; state.lastMove = null; state.busy = false;
+    state.sel = null; state.checkersChain = null; state.over = null; state.chessOver = null; state.checkersOver = null; state.lastMove = null;
     state.flip = state.mode === 'ai-b';
-    render(); maybeAI();
+    refreshLegal(); render(); maybeAI();
   }
   function statusText() {
     if (state.over) return state.over;
     const g = cur();
     let s = sideName(g.turn) + ' to move';
     if (state.game === 'chess' && E.inCheck(g, g.turn)) s += ' — check!';
-    if (state.chain) s += ' — jump again!';
+    if (activeChain()) s += ' — jump again!';
     if (aiSide() === g.turn) s = 'Computer is thinking…';
     return s;
   }
   function capturedText() {
     if (state.game !== 'chess') {
-      const c = { w: 0, b: 0 }; for (const row of state.checkers.board) for (const p of row) if (p) c[p.s]++;
-      return 'Red pieces: ' + c.w + ' · Black pieces: ' + c.b;
+      const pieces = state.checkers.board.flat().filter(Boolean);
+      return 'Red pieces: ' + pieces.filter(p=>p.s==='w').length + ' · Black pieces: ' + pieces.filter(p=>p.s==='b').length;
     }
-    const start = { p: 8, n: 2, b: 2, r: 2, q: 1 }, now = { w: {}, b: {} };
-    for (const row of state.chess.board) for (const p of row) if (p && p.t !== 'k') now[p.s][p.t] = (now[p.s][p.t] || 0) + 1;
-    const lost = (s) => Object.keys(start).flatMap((t) => Array(Math.max(0, start[t] - (now[s][t] || 0))).fill(GLYPH[s + t])).join(' ');
+    const start = [['p',8],['n',2],['b',2],['r',2],['q',1]], pieces = state.chess.board.flat().filter(Boolean);
+    const lost = side => start.flatMap(([type,count])=>Array(Math.max(0,count-pieces.filter(p=>p.s===side&&p.t===type).length)).fill(GLYPH[side+type])).join(' ');
     const diff = Math.round(E.evalChess(state.chess) / 100 * 10) / 10;
     return 'Captured by White: ' + (lost('b') || '—') + ' · by Black: ' + (lost('w') || '—') + (diff ? ' · ' + (diff > 0 ? 'White +' + diff : 'Black +' + (-diff)) : '');
   }
@@ -312,11 +403,14 @@ function initUI(E) {
     for (let i = 0; i < hist.length; i += 2) { const li = document.createElement('li'); li.textContent = hist[i] + (hist[i + 1] ? ' ' + hist[i + 1] : ''); movesEl.appendChild(li); }
     $('moves').scrollTop = $('moves').scrollHeight;
     document.querySelectorAll('[data-game]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === state.game)));
-    try { localStorage.setItem('dtf-chess-checkers', JSON.stringify({ game: state.game, mode: state.mode, level: state.level, chess: state.chess, checkers: state.checkers, over: state.over })); } catch (e) { /* private mode */ }
+    if (state.game === 'chess') state.chessOver = state.over; else state.checkersOver = state.over;
+    const save = { version:2, game:state.game, mode:state.mode, level:state.level, chess:state.chess, checkers:state.checkers,
+      chessOver:state.chessOver, checkersOver:state.checkersOver, checkersChain:state.checkersChain };
+    try { localStorage.setItem('dtf-chess-checkers', JSON.stringify(save)); } catch (e) { /* private mode */ }
   }
   function refreshLegal() {
     const g = cur();
-    state.legal = state.game === 'chess' ? E.legalChessMoves(g) : E.legalCheckerMoves(g, g.turn, state.chain);
+    state.legal = state.game === 'chess' ? E.legalChessMoves(g) : E.legalCheckerMoves(g, g.turn, activeChain());
   }
   function finishIfOver() {
     const st = state.game === 'chess' ? E.chessStatus(state.chess) : E.checkersStatus(state.checkers);
@@ -327,20 +421,21 @@ function initUI(E) {
     const san = E.chessSAN(state.chess, m);
     state.chess = E.applyChess(state.chess, m);
     state.chess.history = (state.chess.history || []).concat(san);
-    const k = E.posKey(state.chess); state.chess.reps[k] = (state.chess.reps[k] || 0) + 1;
+    const k = E.posKey(state.chess);
+    state.chess.reps = Object.fromEntries([...Object.entries(state.chess.reps).filter(([key])=>key!==k),[k,(state.chess.reps[k]||0)+1]]);
     state.lastMove = m; state.sel = null; finishIfOver(); render(); maybeAI();
   }
   function doCheckerStep(m) {
     const before = state.checkers;
     const r = E.applyCheckerStep(before, m);
     r.game.history = (before.history || []).concat('abcdefgh'[m.fc] + (8 - m.fr) + (m.cap ? 'x' : '-') + 'abcdefgh'[m.tc] + (8 - m.tr));
-    state.checkers = r.game; state.chain = r.mustContinue; state.lastMove = m;
+    state.checkers = r.game; state.checkersChain = r.mustContinue; state.lastMove = m;
     state.sel = r.mustContinue;
     if (!r.mustContinue) finishIfOver();
     refreshLegal(); render(); maybeAI();
   }
   function onSquare(r, c) {
-    if (state.busy || state.over) return;
+    if (state.busy || state.over || state.pendingPromotion) return;
     const g = cur();
     if (aiSide() === g.turn) return;
     refreshLegal();
@@ -351,72 +446,96 @@ function initUI(E) {
         return state.game === 'chess' ? doChess(cand[0]) : doCheckerStep(cand[0]);
       }
     }
-    if (state.chain) return; // must continue the jump with the same piece
+    if (activeChain()) return; // must continue the jump with the same piece
     const p = g.board[r][c];
     state.sel = (p && p.s === g.turn && state.legal.some((m) => m.fr === r && m.fc === c)) ? [r, c] : null;
     render();
   }
   function askPromotion(cand) {
-    const dlg = $('promo'); dlg.hidden = false;
-    dlg.querySelectorAll('button').forEach((b) => { b.textContent = GLYPH[cur().turn + b.dataset.promo];
-      b.onclick = () => { dlg.hidden = true; doChess(cand.find((m) => m.promo === b.dataset.promo)); }; });
+    const dlg = $('promo'), board = state.chess, generation = epoch;
+    state.pendingPromotion = true; dlg.hidden = false;
+    dlg.querySelectorAll('button').forEach(b => { b.textContent = GLYPH[cur().turn + b.dataset.promo];
+      b.onclick = () => {
+        if (!state.pendingPromotion || generation !== epoch || state.game !== 'chess' || state.chess !== board || state.over) return;
+        const move = cand.find(m=>m.promo===b.dataset.promo);
+        if (!move) return;
+        dlg.hidden = true; state.pendingPromotion = false; doChess(move);
+      };
+    });
     dlg.querySelector('button').focus();
   }
   function maybeAI() {
-    const g = cur();
-    if (state.over || state.chain || aiSide() !== g.turn) return;
+    const g = cur(), side = aiSide(), active = state.game, generation = epoch;
+    if (state.over || state.busy || side !== g.turn) return;
     state.busy = true; render();
-    setTimeout(() => {
-      state.busy = false;
-      if (state.game === 'chess') { const m = E.chessAI(state.chess, state.level); if (m) doChess(m); }
-      else { const t = E.checkersAI(state.checkers, state.level === 1 ? 2 : state.level === 2 ? 5 : 7);
-        if (t) { let i = 0; const step = () => { if (i < t.steps.length) { doCheckerStep(t.steps[i++]); if (i < t.steps.length) setTimeout(step, 350); } }; step(); } }
+    const scheduled = setTimeout(() => {
+      if (epoch !== generation || timer !== scheduled || state.game !== active || state.over || cur() !== g || aiSide() !== side || g.turn !== side) return;
+      timer = null; state.busy = false;
+      if (active === 'chess') {
+        const m = E.chessAI(g,state.level);
+        if (m) return doChess(m);
+      } else {
+        const t = E.checkersAI(g,state.level===1?2:state.level===2?5:7,undefined,activeChain());
+        if (t?.steps.length) return doCheckerStep(t.steps[0]);
+      }
       render();
-    }, 60);
+    },activeChain()?350:60);
+    timer=scheduled;
   }
   function undo() {
     if (state.busy) return;
     // Rebuild from history is complex; keep snapshots instead.
     const stack = state.game === 'chess' ? undoStack.chess : undoStack.checkers;
-    const steps = aiSide() ? 2 : 1;
+    const steps = aiSide() && !activeChain() ? 2 : 1;
+    if (stack.length < steps) return;
+    invalidatePending();
     let snap = null;
     for (let i = 0; i < steps && stack.length; i++) snap = stack.pop();
     if (!snap) return;
     if (state.game === 'chess') state.chess = snap; else state.checkers = snap;
-    state.over = null; state.sel = null; state.chain = null; state.lastMove = null;
-    refreshLegal(); render();
+    state.over = null; state.sel = null; if (state.game === 'checkers') state.checkersChain = null; state.lastMove = null;
+    refreshLegal(); render(); maybeAI();
   }
-  const undoStack = { chess: [], checkers: [] };
   // Snapshot before each move for undo:
   const _doChess = doChess, _doChecker = doCheckerStep;
   doChess = function (m) { undoStack.chess.push(JSON.parse(JSON.stringify(state.chess))); _doChess(m); };
-  doCheckerStep = function (m) { if (!state.chain) undoStack.checkers.push(JSON.parse(JSON.stringify(state.checkers))); _doChecker(m); };
+  doCheckerStep = function (m) { if (!activeChain()) undoStack.checkers.push(JSON.parse(JSON.stringify(state.checkers))); _doChecker(m); };
 
-  document.querySelectorAll('[data-game]').forEach((b) => b.addEventListener('click', () => { state.game = b.dataset.game; state.sel = null; state.chain = null; state.over = null; state.lastMove = null; finishIfOver(); refreshLegal(); render(); maybeAI(); }));
-  $('mode').addEventListener('change', (e) => { state.mode = e.target.value; newGame(); });
-  $('level').addEventListener('change', (e) => { state.level = Number(e.target.value); });
+  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.game === state.game || !['chess','checkers'].includes(b.dataset.game)) return;
+    invalidatePending(); state.game = b.dataset.game;
+    state.sel = activeChain(); state.over = state.game === 'chess' ? state.chessOver : state.checkersOver; state.lastMove = null;
+    if (!state.over && !activeChain()) finishIfOver();
+    refreshLegal(); render(); maybeAI();
+  }));
+  $('mode').addEventListener('change', (e) => { if (['ai-w','ai-b','2p'].includes(e.target.value)) { state.mode=e.target.value; newGame(); } });
+  $('level').addEventListener('change', (e) => { const level=Number(e.target.value); if ([1,2,3].includes(level)) {state.level=level; render();} });
   $('new').addEventListener('click', newGame);
   $('undo').addEventListener('click', undo);
   $('flip').addEventListener('click', () => { state.flip = !state.flip; render(); });
-  $('resign').addEventListener('click', () => { if (!state.over) { state.over = sideName(cur().turn) + ' resigns. ' + sideName(cur().turn === 'w' ? 'b' : 'w') + ' wins!'; render(); } });
+  $('resign').addEventListener('click', () => { if (!state.over) { invalidatePending(); state.over = sideName(cur().turn) + ' resigns. ' + sideName(cur().turn === 'w' ? 'b' : 'w') + ' wins!'; render(); } });
   $('draw').addEventListener('click', () => {
     if (state.over) return;
-    if (!aiSide()) { state.over = 'Draw agreed.'; return render(); }
+    if (!aiSide()) { invalidatePending(); state.over = 'Draw agreed.'; return render(); }
     const ev = state.game === 'chess' ? E.evalChess(state.chess) : E.evalCheckers(state.checkers);
     const aiWinning = aiSide() === 'w' ? ev > 150 : ev < -150;
     state.over = aiWinning ? null : 'Draw agreed with the computer.';
     if (!state.over) $('status').textContent = 'The computer declines the draw — it likes its position.';
-    else render();
+    else { invalidatePending(); render(); }
   });
 
   // Restore saved game if present.
   try {
-    const saved = JSON.parse(localStorage.getItem('dtf-chess-checkers') || 'null');
-    if (saved && saved.chess && saved.checkers) {
+    const raw = localStorage.getItem('dtf-chess-checkers');
+    if (raw) {
+      const saved = E.parseBoardSave(raw);
       state.game = saved.game; state.mode = saved.mode; state.level = saved.level;
-      state.chess = saved.chess; state.checkers = saved.checkers; state.over = saved.over;
+      state.chess = saved.chess; state.checkers = saved.checkers;
+      state.chessOver = saved.chessOver; state.checkersOver = saved.checkersOver; state.checkersChain = saved.checkersChain;
+      state.over=state.game==='chess'?state.chessOver:state.checkersOver; state.sel=activeChain();
       $('mode').value = state.mode; $('level').value = String(state.level);
       state.flip = state.mode === 'ai-b';
+      if (!state.over&&!activeChain()) finishIfOver();
       refreshLegal(); render(); maybeAI();
     } else newGame();
   } catch (e) { newGame(); }

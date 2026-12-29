@@ -1,3 +1,4 @@
+import "./test-chess-checkers-ui.mjs";
 import assert from 'node:assert';
 import { createRequire } from 'node:module';
 const E = createRequire(import.meta.url)('../site/public-route-patch/games/chess-checkers/chess-checkers.js');
@@ -61,8 +62,10 @@ c = E.checkersStart(); c.board = Array.from({ length: 8 }, () => Array(8).fill(n
 c.board[5][0] = { s: 'w', king: false }; c.board[4][1] = { s: 'b', king: false }; c.board[2][3] = { s: 'b', king: false };
 assert.equal(E.checkersAI(c, 4, () => 0).steps.length, 2);
 // Full AI-vs-AI games terminate legally
+let seed=0x2d4f12;
+const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
 g = E.chessStart(); g.reps[E.posKey(g)] = 1;
-for (let i = 0; i < 300 && !E.chessStatus(g).over; i++) { const m = E.chessAI(g, 2, Math.random); assert.ok(m); g = playChess(g, ['abcdefgh'[m.fc] + (8 - m.fr) + 'abcdefgh'[m.tc] + (8 - m.tr) + (m.promo || '')]); }
+for (let i = 0; i < 300 && !E.chessStatus(g).over; i++) { const m = E.chessAI(g, 2, random); assert.ok(m); g = playChess(g, ['abcdefgh'[m.fc] + (8 - m.fr) + 'abcdefgh'[m.tc] + (8 - m.tr) + (m.promo || '')]); }
 c = E.checkersStart();
-for (let i = 0; i < 300 && !E.checkersStatus(c).over; i++) { const t = E.checkersAI(c, 4, Math.random); assert.ok(t); c = t.game; }
+for (let i = 0; i < 300 && !E.checkersStatus(c).over; i++) { const t = E.checkersAI(c, 4, random); assert.ok(t); c = t.game; }
 console.log('chess-checkers: ALL PASS');
