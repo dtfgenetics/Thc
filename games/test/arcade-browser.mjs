@@ -36,13 +36,48 @@ async function exercise(games) {
         if(game && game!=='seed-man-platformer') check(get('.arcade-mission'),'Missing mission');
         check(doc.documentElement.scrollWidth<=width+1,'Overflow '+doc.documentElement.scrollWidth);
         switch(game) {
-          case '':
-            check(doc.querySelectorAll('.pin-game').length===24,'Missing guides');
-            if (get('.pin-game').getAttribute('aria-pressed') === 'false') click('.pin-game');
-            click('#gameFilters button:nth-child(2)');
-            check(doc.querySelectorAll('article:not([hidden]) .pin-game').length===1,'Saved filter');
-            click('#gameFinderClear');
+          case '': {
+            // Hub guide inventory is separate from the canonical release navigation.
+            // Require each established guide, not merely an aggregate button count.
+            const expected = ['high-iq','high-land','seed-man-platformer','crossword','who-took-it',
+              'grower-conversations','terpocalypse','high-life','chess-checkers','weedopolis',
+              'strain-showdown','phenoquest','strain-match','grow-room-bingo','lost-in-the-terps',
+              'mystery-strain','spin-the-strain','grow-room-defense','harvest-hustle','trichome-trials',
+              'pheno-hunter','pheno-draft','high-lines','bud-or-bluff','protect-the-plants'];
+            const guideRoutes = Array.from(doc.querySelectorAll('.pin-game'), button =>
+              button.closest('article')?.querySelector('a[href^="/games/"]')?.pathname.split('/')[2]);
+            check(new Set(guideRoutes).size===guideRoutes.length,'Duplicate game guides');
+            check(expected.every(id=>guideRoutes.includes(id)), 'Missing guides: '+expected.filter(id=>!guideRoutes.includes(id)).join(', '));
+            const chessCard = page => page.querySelector('a[href="/games/chess-checkers/"]')?.closest('article');
+            const filterButton = (page,label) => Array.from(page.querySelectorAll('#gameFilters button')).find(button=>button.textContent===label);
+            const chess = chessCard(doc);
+            check(chess?.querySelector('.guide')?.textContent.includes('Win a game of chess or checkers'), 'Missing chess guide');
+            check(chess.dataset.kind==='Strategy','Chess guide category');
+            filterButton(doc,'Strategy').click();
+            const pin = chess.querySelector('.pin-game');
+            check(!chess.hidden && pin.getClientRects().length,'Chess missing from Strategy');
+            check(pin.getAttribute('aria-pressed')==='false','Chess unexpectedly saved before test');
+            pin.click();
+            check(pin.getAttribute('aria-pressed')==='true','Chess Save did not update');
+            filterButton(doc,'Saved').click();
+            check(!chess.hidden && doc.querySelectorAll('article:not([hidden]) .pin-game').length===1,'Saved filter did not isolate chess');
+            check(JSON.stringify(JSON.parse(frame.contentWindow.localStorage.getItem('dtf-game-favorites-v1')))==='["chess-checkers"]','Saved chess route mismatch');
+            const reloaded = new Promise(resolve=>frame.onload=resolve);
+            frame.contentWindow.location.reload();
+            await reloaded;
+            const restoredDoc=frame.contentDocument;
+            const restored=chessCard(restoredDoc);
+            const restoredPin=restored?.querySelector('.pin-game');
+            check(restoredPin?.getAttribute('aria-pressed')==='true','Chess Save lost after reload');
+            filterButton(restoredDoc,'Saved').click();
+            check(!restored.hidden && restoredPin.getClientRects().length,'Saved chess missing after reload');
+            restoredPin.click();
+            check(restored.hidden && restoredPin.getAttribute('aria-pressed')==='false','Removing chess Save failed');
+            check(JSON.stringify(JSON.parse(frame.contentWindow.localStorage.getItem('dtf-game-favorites-v1')))==='[]','Save cleanup failed');
+            restoredDoc.querySelector('#gameFinderClear').click();
+            check(!restored.hidden && filterButton(restoredDoc,'All').getAttribute('aria-pressed')==='true','Clear did not reset filters');
             break;
+          }
           case 'grow-room-defense':
             click('[data-tool]'); click('button[data-instance]');
             check(number('#round-stat')===2,'Deploy did not advance the round'); break;
