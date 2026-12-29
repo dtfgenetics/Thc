@@ -38,3 +38,6 @@ jobs:
 
       - name: Verify education navigation regression contract
         run: node scripts/test-education-navigation-regression.mjs
+
+      - name: Verify Contact page direct destinations and optional guidance
+        run: node scripts/test-contact-page-usability.mjs

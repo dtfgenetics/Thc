@@ -6,76 +6,80 @@ html{overscroll-behavior-y:none}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 
 button,.hub-link,.family-choice{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.ghost-button,.icon-button,.primary-button,.feed-head button,.dialog-close,.result-actions button{min-height:44px}
-.hub-link{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .2rem}
+.ghost-button,.icon-button,.primary-button,.feed-head button,.dialog-close,.result-actions button,#restartButton{min-height:44px}
+.hub-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
 .dialog-close{width:44px;height:44px}
-.feed-head button{padding:.55rem .5rem;border-radius:.65rem}
+.feed-head button{padding:0 16px;border-radius:999px}
 
 :where(button,a,[tabindex]):focus-visible{outline:3px solid var(--showdown-focus);outline-offset:3px}
-.family-choice:focus-visible{border-color:var(--showdown-focus);box-shadow:0 0 0 3px rgba(242,216,125,.18),0 18px 44px rgba(0,0,0,.24)}
+.family-choice:focus-visible{border-color:var(--showdown-focus);box-shadow:0 0 0 3px rgba(242,216,125,.22),0 18px 44px rgba(0,0,0,.3)}
 .hand .card:focus-visible{outline:3px solid var(--showdown-focus);outline-offset:3px}
 .lane.valid-target:focus-visible{outline:3px solid #bdf58f;outline-offset:3px}
 
 /* Make selection state legible without relying on color alone. */
-.lane.valid-target::after{content:"SELECT";position:absolute;right:8px;top:7px;padding:.2rem .35rem;border-radius:.35rem;background:#173d27;color:#dfffc7;font-size:.52rem;font-weight:950;letter-spacing:.08em;pointer-events:none}
-.card.selected::after{content:"SELECTED";position:absolute;left:9px;bottom:8px;z-index:4;padding:.22rem .38rem;border-radius:.35rem;background:#173d27;color:#dfffc7;font-size:.54rem;font-weight:950;letter-spacing:.07em;pointer-events:none}
+.lane.valid-target::after{content:"SELECT";position:absolute;right:7px;top:6px;padding:2px 6px;border-radius:999px;background:#174229;border:1px solid rgba(155,245,171,.5);color:#e4ffd0;font-size:.52rem;font-weight:950;letter-spacing:.08em;pointer-events:none}
+.card.selected::after{content:"SELECTED";position:absolute;left:8px;bottom:6px;z-index:4;padding:2px 7px;border-radius:999px;background:#174229;border:1px solid rgba(155,245,171,.5);color:#e4ffd0;font-size:.52rem;font-weight:950;letter-spacing:.07em;pointer-events:none}
 
-@media(max-width:720px){
+/* Card ability text block */
+.ability-text{display:grid;gap:.16rem;margin-top:auto;padding:.46rem .58rem;border-top:1px solid rgba(255,255,255,.08);background:rgba(4,12,9,.6)}
+.ability-text strong{color:#f4d77c;font-size:.66rem;letter-spacing:.05em;text-transform:uppercase}
+.ability-text span{color:#bccbc2;font-size:.66rem;line-height:1.32}
+.hand .card.selected .ability-text{padding-bottom:26px}
+
+@media(max-width:700px){
   .showdown-shell{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-  .game-header{grid-template-columns:1fr auto;gap:10px;padding-bottom:14px}
+  .game-header{grid-template-columns:auto 1fr;gap:10px;padding:8px 0 14px}
   .brand-lockup{grid-column:1/-1;grid-row:1;text-align:left}
-  .brand-lockup p{margin-top:.35rem}
-  .hub-link{grid-column:1;grid-row:2}
-  .header-actions{grid-column:2;grid-row:2;gap:6px}
-  .header-actions .ghost-button,.header-actions .icon-button{padding:.62rem .75rem}
-  .family-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .family-choice{min-height:176px;padding:14px;border-radius:18px}
-  .family-choice .family-name{font-size:1.25rem}
-  .family-choice p{min-height:0;font-size:.84rem}
-  .scoreboard{gap:7px}
-  .fighter-summary,.round-core{padding:10px;border-radius:16px}
-  .round-core{min-width:112px}
-  .passive-ribbon{gap:7px}
-  .passive-ribbon>div{padding:8px 9px}
-  .hand-panel,.battle-feed{padding:10px;border-radius:16px}
-  .hand-head{align-items:flex-start}
-  .turn-actions{flex-wrap:wrap;justify-content:flex-end}
-  .turn-actions button{min-height:48px}
-  .battle-feed ol{max-height:132px}
+  .brand-lockup h1{font-size:2rem}
+  .brand-lockup p{margin-top:.28rem;font-size:.84rem}
+  .hub-link{grid-column:1;grid-row:2;padding:0 12px;font-size:.82rem}
+  .header-actions{grid-column:2;grid-row:2;justify-self:end;gap:6px}
+  .header-actions .ghost-button,.header-actions .icon-button{padding:0 12px;font-size:.8rem}
+  /* Fix cramped mobile gardens: stack Round core on top, Rival + Your cards stacked cleanly below */
+  .scoreboard{grid-template-columns:1fr;gap:8px}
+  .round-core{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 13px}
+  .round-core b{font-size:1.05rem}
+  .round-core small{font-size:.74rem}
+  .cpu-summary{grid-column:1;grid-row:2}
+  .player-summary{grid-column:1;grid-row:3;text-align:left}
+  .player-summary .fighter-head{flex-direction:row-reverse;justify-content:flex-end}
+  .player-summary .mini-stats{justify-content:flex-start}
+  .fighter-summary{padding:11px 13px;border-radius:16px}
+  .fighter-head{margin-bottom:7px;gap:10px}
+  .fighter-crest{width:40px;height:40px}
+  .fighter-title strong{font-size:1.08rem}
+  .meter-row{grid-template-columns:auto 1fr auto;gap:8px;font-size:.76rem}
+  .meter-row>span{display:inline}
+  .mini-stats{gap:6px;margin-top:7px;font-size:.72rem;flex-wrap:wrap}
+  .passive-ribbon{grid-template-columns:1fr;gap:6px}
+  .passive-ribbon>div{padding:8px 11px}
+  .passive-ribbon>div:last-child{text-align:left}
+  .passive-ribbon small{display:block}
+  .hand-panel,.battle-feed{padding:11px;border-radius:16px}
+  .turn-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .turn-actions button{min-height:46px}
+  .battle-feed ol{max-height:146px}
   .rules-dialog{padding:22px 16px calc(20px + env(safe-area-inset-bottom))}
 }
 
-@media(max-width:430px){
-  .showdown-shell{padding-inline:8px}
-  .eyebrow{font-size:.66rem}
-  .brand-lockup h1{font-size:2.25rem}
-  .header-actions .ghost-button,.header-actions .icon-button{font-size:.76rem}
-  .intro-panel p{font-size:.9rem;line-height:1.5}
-  .family-meta-row{gap:6px}
-  .record-strip,.runtime-strip{width:100%;max-width:100%;font-size:.72rem}
-  .family-choice{min-height:156px;padding:12px}
-  .family-choice p{font-size:.78rem;line-height:1.35}
-  .scoreboard{grid-template-columns:1fr 92px 1fr}
-  .fighter-summary>strong{font-size:.96rem}
-  .meter-row{gap:5px;font-size:.65rem}
-  .mini-stats{gap:5px;font-size:.62rem;flex-wrap:wrap}
-  .round-core b{font-size:1rem}
-  .round-core small{font-size:.58rem}
-  .passive-ribbon small{display:none}
-  .hand .card{min-width:164px}
-  .feed-head{align-items:center}
-  .feed-head button{font-size:.74rem}
+@media(max-width:420px){
+  .showdown-shell{padding-inline:10px}
+  .eyebrow{font-size:.64rem;letter-spacing:.12em}
+  .brand-lockup h1{font-size:1.82rem}
+  .hub-link{padding:0 11px;font-size:.78rem}
+  .header-actions .ghost-button,.header-actions .icon-button{padding:0 10px;font-size:.76rem}
+  .intro-panel p{font-size:.88rem;line-height:1.48}
+  .record-strip,.runtime-strip{width:100%;justify-content:center;text-align:center;font-size:.74rem}
+  .hand .card{flex:0 0 176px;min-width:176px;min-height:220px}
+  .feed-head{align-items:center;gap:8px}
+  .feed-head button{padding:0 12px;font-size:.76rem}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .family-choice,.card,.garden-meter i,.lane,.ghost-button,.icon-button,.primary-button{transition:none!important;animation:none!important}
+  .family-choice,.family-crest,.card,.garden-meter i,.lane,.ghost-button,.icon-button,.primary-button,#restartButton,.toast{transition:none!important;animation:none!important}
 }
 
 @media(forced-colors:active){
   .lane.valid-target,.card.selected,.family-choice:focus-visible{outline:3px solid Highlight}
   .lane.valid-target::after,.card.selected::after{border:1px solid ButtonText}
 }
-
-.ability-text{display:grid;gap:.18rem;padding:.48rem .55rem;border-top:1px solid rgba(255,255,255,.08);background:rgba(4,18,20,.42)}
-.ability-text strong{color:#f4d77c;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
-.ability-text span{color:var(--muted,#b9c9c3);font-size:.68rem;line-height:1.35}

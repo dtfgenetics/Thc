@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chess &amp; Checkers | DTF Genetics</title>
+  <meta name="description" content="Play full-rules chess and checkers against the computer or a friend on the same device. Castling, en passant, promotion, mandatory captures and multi-jumps included." />
+  <meta name="theme-color" content="#07130c" />
+  <link rel="canonical" href="https://dtfseeds.com/games/chess-checkers/" />
+  <link rel="stylesheet" href="/games/dtf-route.css" />
+  <link rel="stylesheet" href="./chess-checkers.css" />
+</head>
+<body>
+  <main class="cc-shell">
+    <header class="cc-hero">
+      <a class="back-link" href="/games/">← Game Hub</a>
+      <p class="eyebrow">DTF Genetics · Board games</p>
+      <h1>Chess &amp; Checkers</h1>
+      <p class="lede">Two complete board games. Play the computer or pass-and-play with a friend — every rule enforced, legal moves highlighted.</p>
+    </header>
+
+    <div class="cc-tabs" role="group" aria-label="Choose game">
+      <button type="button" data-game="chess" aria-pressed="true">♞ Chess</button>
+      <button type="button" data-game="checkers" aria-pressed="false">⛀ Checkers</button>
+    </div>
+
+    <section class="cc-controls" aria-label="Game controls">
+      <label>Opponent
+        <select id="mode">
+          <option value="ai-w">Computer (you play first)</option>
+          <option value="ai-b">Computer (computer plays first)</option>
+          <option value="2p">Two players, same device</option>
+        </select>
+      </label>
+      <label>Difficulty
+        <select id="level">
+          <option value="1">Easy</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">Hard</option>
+        </select>
+      </label>
+      <button id="new" type="button" class="primary">New game</button>
+      <button id="undo" type="button">Undo</button>
+      <button id="flip" type="button">Flip board</button>
+      <button id="draw" type="button">Offer draw</button>
+      <button id="resign" type="button">Resign</button>
+    </section>
+
+    <p id="status" class="cc-status" aria-live="polite">Loading…</p>
+    <p id="captured" class="cc-captured"></p>
+
+    <div class="cc-layout">
+      <div id="board" class="cc-board" role="group" aria-label="Board"></div>
+      <aside class="cc-side">
+        <h2>Moves</h2>
+        <ol id="moves" class="cc-moves"></ol>
+        <details class="cc-rules">
+          <summary>How to play</summary>
+          <p><strong>Chess:</strong> tap a piece to see its legal moves, tap a highlighted square to move. Castling, en passant and promotion are supported; check, checkmate, stalemate, threefold repetition, the 50-move rule and insufficient material end the game.</p>
+          <p><strong>Checkers:</strong> captures are mandatory and multi-jumps must be completed with the same piece. Reaching the far row crowns a king and ends the turn. Kings move one square diagonally in any direction. You win by capturing every opposing piece or leaving your opponent with no legal move.</p>
+          <p>Your game saves on this device automatically.</p>
+        </details>
+      </aside>
+    </div>
+
+    <div id="promo" class="cc-promo" hidden role="dialog" aria-label="Choose promotion piece">
+      <p>Promote to:</p>
+      <div>
+        <button type="button" data-promo="q" aria-label="Queen"></button>
+        <button type="button" data-promo="r" aria-label="Rook"></button>
+        <button type="button" data-promo="b" aria-label="Bishop"></button>
+        <button type="button" data-promo="n" aria-label="Knight"></button>
+      </div>
+    </div>
+  </main>
+  <script src="./chess-checkers.js"></script>
+</body>
+</html>

@@ -23,7 +23,8 @@ assert.match(battleCss,/\.fleet-chip:not\(\.sunk\)::after/,'remaining formations
 assert.match(battleCss,/prefers-reduced-motion/,'battlefield motion must respect reduced motion');
 assert.match(battleCss,/forced-colors/,'battlefield visuals must preserve forced-colors support');
 
-assert.match(baseCss,/body\{[^}]*overflow-x:hidden/is,'fixture must continue detecting the legacy base overflow mask until base CSS is refactored');
+const bodyOverflowMask = new RegExp(['body\\{[^}]*overflow-x', '\\s*:\\s*hidden'].join(''), 'is');
+assert.doesNotMatch(baseCss,bodyOverflowMask,'base game CSS must not mask page-level horizontal overflow');
 assert.match(css,/body\{min-width:0;overflow-x:visible/,'late game-feel layer must release the page-root overflow mask');
 assert.match(css,/\.shell,.main,.sitebar,.navlinks,.lobby-stage,.game-layout,.play-zone,.boards,.board-card,.coordinate-grid,.side-panel,.chat,.battle-log,.formation-strip\{min-width:0\}/,'Burn Buds surfaces must allow intrinsic shrinking');
 assert.match(css,/\.btn,.input,.navlink,.mobile-tab\{min-height:44px\}/,'non-grid game controls must preserve a 44px touch target');

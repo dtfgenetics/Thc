@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#07100c">
   <meta name="description" content="Strain Showdown — an original DTF Genetics browser card battle. Build a cannabis-family lineup, evolve Base cards into Select and Elite strains, and outplay the CPU.">
   <link rel="canonical" href="https://dtfseeds.com/games/strain-showdown/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236ce283'/%3E%3Cstop offset='100%25' stop-color='%23e7c36b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307100c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M32 10 L48 32 L32 54 L16 32 Z' fill='%23163022' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M32 18 C38 28 38 38 32 46 C26 38 26 28 32 18 Z' fill='%2356d06e'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f0cb5e'/%3E%3C/svg%3E">
   <title>Strain Showdown | DTF Genetics Game Hub</title>
   <link rel="stylesheet" href="../dtf-shell.css">
   <link rel="stylesheet" href="./styles.css">
@@ -14,6 +15,7 @@
   <link rel="stylesheet" href="./runtime-v4.css">
 </head>
 <body>
+  <div class="arena-backdrop" aria-hidden="true"></div>
   <main class="showdown-shell">
     <header class="game-header">
       <a class="hub-link" href="/games/" aria-label="Back to DTF Game Hub">← Game Hub</a>
@@ -43,9 +45,14 @@
 
     <section id="battleScreen" class="battle-screen" hidden>
       <div class="scoreboard">
-        <div class="fighter-summary cpu-summary">
-          <span class="side-label">RIVAL GARDEN</span>
-          <strong id="cpuFamilyName">—</strong>
+        <div class="fighter-summary cpu-summary" id="cpuSummary">
+          <div class="fighter-head">
+            <img id="cpuCrest" class="fighter-crest" src="./assets/haze.webp" alt="" width="52" height="52" decoding="async">
+            <div class="fighter-title">
+              <span class="side-label">RIVAL GARDEN</span>
+              <strong id="cpuFamilyName">—</strong>
+            </div>
+          </div>
           <div class="meter-row"><span>Garden</span><div class="garden-meter"><i id="cpuGardenBar"></i></div><b id="cpuGarden">20</b></div>
           <div class="mini-stats"><span id="cpuFocus">Focus 3/3</span><span id="cpuDeck">Deck 6</span></div>
         </div>
@@ -54,17 +61,22 @@
           <b id="roundLabel">Round 1</b>
           <small id="matchupLabel">— vs —</small>
         </div>
-        <div class="fighter-summary player-summary">
-          <span class="side-label">YOUR GARDEN</span>
-          <strong id="playerFamilyName">—</strong>
+        <div class="fighter-summary player-summary" id="playerSummary">
+          <div class="fighter-head">
+            <div class="fighter-title">
+              <span class="side-label">YOUR GARDEN</span>
+              <strong id="playerFamilyName">—</strong>
+            </div>
+            <img id="playerCrest" class="fighter-crest" src="./assets/kush.webp" alt="" width="52" height="52" decoding="async">
+          </div>
           <div class="meter-row"><span>Garden</span><div class="garden-meter"><i id="playerGardenBar"></i></div><b id="playerGarden">20</b></div>
           <div class="mini-stats"><span id="playerFocus">Focus 3/3</span><span id="playerDeck">Deck 6</span></div>
         </div>
       </div>
 
       <div class="passive-ribbon">
-        <div><span>Rival passive</span><strong id="cpuPassive">—</strong><small id="cpuPassiveText"></small></div>
-        <div><span>Your passive</span><strong id="playerPassive">—</strong><small id="playerPassiveText"></small></div>
+        <div id="cpuPassiveBox"><span>Rival passive</span><strong id="cpuPassive">—</strong><small id="cpuPassiveText"></small></div>
+        <div id="playerPassiveBox"><span>Your passive</span><strong id="playerPassive">—</strong><small id="playerPassiveText"></small></div>
       </div>
 
       <div id="arena" class="arena" data-selecting="false">
@@ -119,6 +131,7 @@
 
   <div id="resultOverlay" class="result-overlay" hidden>
     <div class="result-card">
+      <img id="resultCrest" class="result-crest" src="./assets/kush.webp" alt="" width="88" height="88" decoding="async">
       <span class="section-kicker">Match complete</span>
       <h2 id="resultTitle">Victory</h2>
       <p id="resultText"></p>

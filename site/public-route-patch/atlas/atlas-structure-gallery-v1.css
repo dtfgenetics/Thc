@@ -1,0 +1,54 @@
+/* Per-structure close-up gallery inside the learning panels. */
+.atlas-gallery{margin:.5rem 0}
+.atlas-gallery-heading{margin:1rem 0 .3rem}
+.atlas-gallery-stage img{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:auto;margin-inline:auto;border-radius:8px}
+.atlas-gallery-nav{display:flex;align-items:center;gap:.5rem;margin:.5rem 0}
+.atlas-gallery-btn{min-height:44px;padding:.55rem .9rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.atlas-gallery-btn:disabled{opacity:.45;cursor:default}
+.atlas-gallery-counter{flex:1;text-align:center;font-size:.92rem}
+.atlas-gallery-thumbs{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem 0 .5rem;scrollbar-width:thin}
+.atlas-gallery-thumb{flex:0 0 auto;width:88px;min-height:44px;padding:.3rem;border:2px solid transparent;border-radius:10px;background:rgba(127,127,127,.14);color:inherit;font:inherit;cursor:pointer;text-align:center}
+.atlas-gallery-thumb img{display:block;width:100%;height:56px;aspect-ratio:88/56;object-fit:cover;border-radius:6px}
+.atlas-gallery-thumb-label{display:block;font-size:.72rem;line-height:1.25;margin-top:.3rem}
+.atlas-gallery-thumb.is-on{border-color:#f2c14e}
+.atlas-gallery-thumb--missing img{display:none}
+.atlas-gallery-btn:focus-visible,.atlas-gallery-thumb:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.atlas-gallery-thumbs{scroll-behavior:auto}}
+/* Thumbnail pop-up dialog with topic click-through chips. */
+.atlas-gallery-dialog{border:0;border-radius:14px;padding:1rem;width:min(560px,94vw);max-height:88vh;overflow:auto;background:#10241a;color:#f6f7ed}
+.atlas-gallery-dialog::backdrop{background:rgba(4,18,12,.72)}
+.atlas-gallery-dialog img{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:auto;margin-inline:auto;border-radius:10px}
+.atlas-gallery-dialog-close{min-height:44px;padding:.5rem .9rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;float:right}
+.atlas-gallery-topics{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0}
+.atlas-gallery-topics-label{font-weight:600}
+.atlas-gallery-topic{min-height:44px;padding:.55rem .9rem;border-radius:999px;border:1px solid #8ee08a;background:rgba(46,125,50,.35);color:inherit;font:inherit;cursor:pointer}
+.atlas-gallery-topic:focus-visible,.atlas-gallery-dialog-close:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+/* Explore further: concept chips, topic views, zoom/pan, filter. */
+.atlas-gallery-concepts{margin:.25rem 0 .5rem}
+.atlas-gallery-explore{border-top:1px solid rgba(255,255,255,.18);padding-top:.6rem}
+.atlas-gallery-lesson{text-decoration:none;display:inline-flex;align-items:center}
+.atlas-gallery-topic-title{margin:.2rem 0 .4rem}
+.atlas-gallery-topic-copy{line-height:1.55}
+.atlas-gallery-topic-pics{display:flex;flex-wrap:wrap;gap:.5rem}
+.atlas-gallery-topic-pic{width:104px}
+.atlas-gallery-dialog .atlas-visual-slot{overflow:hidden;border-radius:10px}
+.atlas-gallery-dialog .atlas-visual-slot.is-zoomed img{transform:scale(2);cursor:grab;touch-action:none}
+.atlas-gallery-dialog .atlas-visual-slot img{transition:transform .18s ease}
+.atlas-gallery-zoom,.atlas-gallery-back{margin:.4rem .4rem .4rem 0}
+.atlas-gallery-filter{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.4rem 0}
+.atlas-gallery-search{min-height:44px;flex:1 1 160px;padding:.5rem .8rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}
+.atlas-gallery-mainonly[aria-pressed="true"]{background:#2c5a34;color:#fff}
+.atlas-gallery-thumb[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.atlas-gallery-dialog .atlas-visual-slot img{transition:none}}
+@media (max-width:640px){.atlas-gallery-dialog{width:96vw;max-height:92dvh}}
+/* Systems / orphan / comparison / disorder / maturity topics. */
+.atlas-gallery-systems,.atlas-gallery-more-topics{margin:.25rem 0 .5rem}
+.atlas-topic-list{margin:.3rem 0 .6rem;padding-left:1.2rem;line-height:1.55}
+.atlas-topic-list li{margin:.25rem 0;overflow-wrap:anywhere}
+.atlas-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.4rem 0 1rem}
+.atlas-compare-cell{min-width:0}
+.atlas-compare-cell img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px}
+.atlas-compare-label{font-weight:700;margin:.2rem 0 .4rem}
+.atlas-compare-cell .atlas-visual-slot{margin:0}
+.atlas-compare-cell .atlas-gallery-topic{margin-top:.4rem}
+@media (max-width:640px){.atlas-compare-grid{grid-template-columns:1fr}}

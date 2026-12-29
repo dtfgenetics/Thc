@@ -94,6 +94,11 @@ export {
 } from './observability.mjs';
 
 export {
+  extractLiveOpsStateFromPayload,
+  createOnlineLiveOpsAdapter,
+} from './online-liveops.mjs';
+
+export {
   LoadingTaskError,
   runLoadTasks,
   loadingResultsToObject,

@@ -136,10 +136,27 @@ if(canonicalRootArg){
     const ownedRoots=[...(manifest.canonicalToolSlugs||[]),'assets'];
 
     const deployableMirrorFile=rel=>!/(^|\/)README\.md$/i.test(rel);
+    // Superseded disabled alternate plate payloads are not mirrored (Donald
+    // option 2, 2026-12-26): enabled manifest payloads keep full parity;
+    // other .b64 payloads under atlas/assets are excluded from parity.
+    const atlasManifestPath=path.join(canonicalPatch,'atlas','assets','atlas-visual-manifest-v1.json');
+    const enabledPayloads=new Set();
+    if(fs.existsSync(atlasManifestPath)){
+      const atlasManifest=JSON.parse(fs.readFileSync(atlasManifestPath,'utf8'));
+      for(const slot of atlasManifest.slots||[]){
+        if(slot.enabled===true&&slot.payloadFile) enabledPayloads.add(`atlas/assets/${slot.payloadFile}`);
+      }
+    }
+    const supersededAlternate=rel=>rel.startsWith('atlas/assets/')&&/\.b64$/i.test(rel)&&!enabledPayloads.has(rel);
+    // Journey close-up WebPs are binary; snapshot pushes are UTF-8 only, so
+    // they are copied by the sync-canonical-tools workflow, not this PR.
+    const journeyBinary=rel=>/^atlas\/assets\/atlas-closeups\/[^/]+\.webp$/i.test(rel);
+    // Specimen binaries (PNG/GLB/MP4) are copied by sync-canonical-tools; snapshot pushes are UTF-8 only.
+    const specimenBinary=rel=>/^atlas\/specimen\/[^/]+\.(png|glb|mp4)$/i.test(rel);
 
     for(const ownedRoot of ownedRoots){
-      const canonicalFiles=walk(canonicalPatch,ownedRoot).filter(deployableMirrorFile);
-      const mirrorFiles=walk(mirrorPatch,ownedRoot).filter(deployableMirrorFile);
+      const canonicalFiles=walk(canonicalPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel)&&!journeyBinary(rel)&&!specimenBinary(rel));
+      const mirrorFiles=walk(mirrorPatch,ownedRoot).filter(deployableMirrorFile).filter(rel=>!supersededAlternate(rel)&&!journeyBinary(rel)&&!specimenBinary(rel));
       const canonicalSet=new Set(canonicalFiles);
       const mirrorSet=new Set(mirrorFiles);
 

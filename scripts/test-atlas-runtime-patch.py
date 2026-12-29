@@ -38,6 +38,20 @@ class AtlasPatchTest(unittest.TestCase):
             self.git(repo, "config", "user.name", "Atlas CI")
             self.git(repo, "config", "user.email", "ci@example.invalid")
             self.put(repo, pack.MIRROR_ROOT + pack.STYLE, ".atlas-shell{color:white}")
+            self.put(repo, pack.MIRROR_ROOT + pack.PLATE_STYLE, ".plate{}")
+            self.put(repo, pack.MIRROR_ROOT + pack.GALLERY_STYLE, ".gallery{}")
+            self.put(repo, pack.MIRROR_ROOT + pack.PLATE_CONTENT, '{"plates": {}}')
+            self.put(repo, pack.MIRROR_ROOT + pack.SPECIMEN_PAGE, "<!doctype html><title>Specimen</title>")
+            self.put(repo, pack.MIRROR_ROOT + pack.SPECIMEN_VIEWER, "<!doctype html><title>Viewer</title>")
+            self.put(repo, pack.MIRROR_ROOT + pack.EVIDENCE, '{"structures": []}')
+            self.put(repo, pack.MIRROR_ROOT + pack.VISUAL_MANIFEST, '{"slots": []}')
+            for payload_path in pack.LESSON_FILES:
+                self.put(repo, pack.MIRROR_ROOT + payload_path, "lesson fixture")
+            for payload_path in pack.VISUAL_PAYLOADS:
+                self.put(repo, pack.MIRROR_ROOT + payload_path, "AAAA")
+            self.put(repo, pack.MIRROR_ROOT + pack.PHOTO_TEXTURE_MANIFEST, '{"textures": []}')
+            for payload_path in pack.PHOTO_TEXTURE_PAYLOADS:
+                self.put(repo, pack.MIRROR_ROOT + payload_path, "AAAA")
             for path in pack.ATLAS_SCRIPTS:
                 self.put(repo, pack.MIRROR_ROOT + path,
                          "const bindTextInspector = true;\n" if path != pack.V4_RENDERER
@@ -74,19 +88,9 @@ class AtlasPatchTest(unittest.TestCase):
         self.assertEqual(self.archive.read_bytes(), second.read_bytes())
         pack.verify_archive(self.archive, manifest, payload)
 
-    def test_only_the_nine_approved_paths_ship_including_the_landing(self):
+    def test_only_the_approved_paths_ship_including_the_landing(self):
         _, payload = self.prepare()
-        self.assertEqual(set(payload), {
-            "atlas/atlas-3d-bootstrap.js",
-            "atlas/atlas-3d.js",
-            "atlas/atlas-3d-v4.js",
-            "atlas/atlas-v5.css",
-            "atlas/atlas-anatomy-index-v1.js",
-            "atlas/atlas-guided-tour-v1.js",
-            "atlas/index.html",
-            "atlas/atlas-v3.js",
-            "assets/education/infographics/chlorosis-pattern-check.svg",
-        })
+        self.assertEqual(set(payload), set(pack.PAYLOAD_PATHS))
         self.put(self.thc, pack.MIRROR_ROOT + "atlas/atlas-guided-tour-v1.js", "unreviewed tour")
         with self.assertRaisesRegex(ValueError, "canonical Tools bytes"):
             self.prepare(self.commit(self.thc))

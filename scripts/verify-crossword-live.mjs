@@ -84,9 +84,15 @@ const js=bundles.map(x=>x.text).join('\n');
 const css=styles.map(x=>x.text).join('\n');
 const compactCss=css.replace(/\s+/g,'');
 
+function hasPuzzleRoute(bundle,file){
+  if(bundle.includes(`/puzzles/${file}`)) return true;
+  const rootFn=bundle.match(/function\s+([A-Za-z0-9_$]+)\(\)\{return\s*[`'"]\/puzzles[`'"]\}/)?.[1];
+  return Boolean(rootFn && bundle.includes(`\${${rootFn}()}/${file}`));
+}
+for(const file of ['current.json','index.json']){
+  if(!hasPuzzleRoute(js,file)) throw new Error(`Crossword production JS missing marker: /puzzles/${file}`);
+}
 for(const marker of [
-  '/puzzles/current.json',
-  '/puzzles/index.json',
   'Crossword letter input',
   'Progress:',
   'Solved. Nice work.',

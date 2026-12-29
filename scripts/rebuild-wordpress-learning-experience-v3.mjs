@@ -1,9 +1,19 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import crypto from 'node:crypto';
 import process from 'node:process';
 
-const siteUrl = (process.env.WP_SITE_URL || 'https://dtfseeds.com').replace(/\/$/, '');
+// Pin the WordPress origin: credentials below must only ever be sent to
+// the canonical site, never to an env-supplied lookalike (SSRF guard).
+const siteUrl = (() => {
+  const parsed = new URL(process.env.WP_SITE_URL || 'https://dtfseeds.com');
+  if (parsed.protocol !== 'https:' || !['dtfseeds.com','www.dtfseeds.com'].includes(parsed.hostname) ||
+      parsed.username || parsed.password || parsed.search || parsed.hash ||
+      !['','/'].includes(parsed.pathname)) {
+    throw new Error('WP_SITE_URL must be the canonical https://dtfseeds.com origin');
+  }
+  return parsed.origin;
+})();
 const username = process.env.WP_API_USERNAME || '';
 const password = process.env.WP_API_PASSWORD || '';
 const apply = String(process.env.APPLY_LEARNING_V3 || '').toLowerCase() === 'true';
@@ -20,33 +30,54 @@ await mkdir(backupDir, { recursive: true });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const esc = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
 const rendered = value => typeof value === 'string' ? value : (value?.rendered || value?.raw || '');
-const plain = (value = '') => String(value).replace(/<[^>]+>/g, ' ').replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
+// Tag removal by index scanning, not regex (js/bad-tag-filter).
+const plain = (value = '') => {
+  const text = String(value);
+  let out = '', cursor = 0;
+  for (;;) {
+    const open = text.indexOf('<', cursor);
+    if (open === -1) { out += text.slice(cursor); break; }
+    out += text.slice(cursor, open) + ' ';
+    const close = text.indexOf('>', open);
+    if (close === -1) break;
+    cursor = close + 1;
+  }
+  return out.replace(/&[^;]+;/g, ' ').replace(/\s+/g, ' ').trim();
+};
 
 async function request(path, options = {}) {
-  let lastError;
-  for (let attempt = 1; attempt <= 5; attempt += 1) {
+  if (typeof path !== 'string' || !path.startsWith('/wp-json/')) {
+    throw new Error('Learning V3 requests are restricted to relative /wp-json/ paths');
+  }
+  const target = new URL(path, siteUrl);
+  if (target.origin !== new URL(siteUrl).origin) throw new Error('Learning V3 request escaped the pinned site origin');
+  const method = options.method || 'GET';
+  const attempts = method === 'GET' ? 3 : 1;
+  const transient = new Set([408,425,429,502,503,504]);
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    let response, text;
     try {
-      const response = await fetch(`${siteUrl}${path}`, {
+      response = await fetch(target, {
         ...options,
         headers: { ...headers, ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(60_000)
+        redirect: 'error',
+        signal: AbortSignal.timeout(30_000)
       });
-      const text = await response.text();
-      let body = text;
-      try { body = text ? JSON.parse(text) : null; } catch {}
-      if ((response.status >= 500 || response.status === 429) && attempt < 5) {
-        await sleep(1400 * attempt);
-        continue;
-      }
-      if (!response.ok) throw new Error(`${options.method || 'GET'} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0, 600) : JSON.stringify(body).slice(0, 600)}`);
-      return { body, response };
+      text = await response.text();
     } catch (error) {
-      lastError = error;
-      if (attempt < 5) await sleep(1400 * attempt);
+      if (attempt === attempts) throw error;
+      await sleep(900 * attempt);
+      continue;
     }
+    let body = text;
+    try { body = text ? JSON.parse(text) : null; } catch {}
+    if (response.ok) return { body, response };
+    if (!transient.has(response.status) || attempt === attempts) {
+      throw new Error(`${method} ${path} failed (${response.status}): ${typeof body === 'string' ? body.slice(0,600) : JSON.stringify(body).slice(0,600)}`);
+    }
+    await sleep(900 * attempt);
   }
-  throw lastError;
+  throw new Error('Learning V3 request exhausted its attempt budget.');
 }
 
 async function fetchAllMedia() {
@@ -83,26 +114,34 @@ async function ensurePage(slug, title, parent = 0) {
 }
 
 async function updatePage(page, content, title) {
-  if (!page?.id) return;
-  await writeFile(join(backupDir, `page-${page.id}-${page.slug}-before.json`), `${JSON.stringify(page, null, 2)}\n`);
-  if (!apply) return;
-
-  const storedContent = typeof page?.content === 'string'
-    ? page.content
-    : (page?.content?.raw || page?.content?.rendered || '');
-  const storedTitle = plain(typeof page?.title === 'string'
-    ? page.title
-    : (page?.title?.raw || page?.title?.rendered || ''));
-
-  if (storedContent === content && storedTitle === plain(title) && page.status === 'publish') {
+  if (!page?.id || !apply) return;
+  if (typeof page?.content?.raw !== 'string' || typeof page?.title?.raw !== 'string') {
+    throw new Error(`Learning V3 page ${page.id} lacks authoritative edit-context content/title; refusing to mutate.`);
+  }
+  if (page.content.raw === content && page.title.raw === title && page.status === 'publish') {
     console.log(`Learning V3 page ${page.id} (${page.slug}) already matches desired stored state; skipping redundant WordPress mutation.`);
     return;
   }
-
-  await request(`/wp-json/wp/v2/pages/${page.id}`, {
+  // The snapshot filename is built from API-returned id/slug; validate
+  // both so a malformed slug can never traverse out of backupDir.
+  const pageId = page.id;
+  const pageSlug = page.slug;
+  if (!Number.isSafeInteger(pageId) || pageId <= 0 || typeof pageSlug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pageSlug)) {
+    throw new Error(`Learning V3 page identity is not filename-safe (id=${pageId}, slug=${pageSlug}); refusing to snapshot or mutate.`);
+  }
+  const snapshot = {id:pageId,slug:pageSlug,parent:page.parent,status:page.status,title:{raw:page.title.raw},content:{raw:page.content.raw}};
+  const snapshotPath = resolve(backupDir, `page-${pageId}-${encodeURIComponent(pageSlug)}-before.json`);
+  if (!snapshotPath.startsWith(resolve(backupDir) + sep)) throw new Error('Learning V3 snapshot path escaped the backup directory; refusing to snapshot or mutate.');
+  await writeFile(snapshotPath, `${JSON.stringify(snapshot, null, 2)}\n`, {flag:'wx',flush:true});
+  await request(`/wp-json/wp/v2/pages/${pageId}`, {
     method: 'POST',
     body: JSON.stringify({ content, title, status: 'publish' })
   });
+  const {body:stored} = await request(`/wp-json/wp/v2/pages/${pageId}?context=edit`);
+  if (Number(stored?.id) !== pageId || stored?.status !== 'publish' ||
+      stored?.content?.raw !== content || stored?.title?.raw !== title) {
+    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification; stop publication and retain recovery snapshot.`);
+  }
 }
 
 function mediaText(item) {
@@ -496,7 +535,6 @@ if (!homeMarkup.includes('Seed sales temporarily on hold')) {
   throw new Error('Seed-sales hold: refusing to republish a homepage without the visible hold notice');
 }
 await updatePage(home, homeMarkup, 'DTF Genetics | Dream the Future');
-await updatePage(learn, buildLearn(), 'Teaching Healthy Cultivation');
 
 const topicResults = [];
 for (const topic of topics) {
@@ -506,6 +544,9 @@ for (const topic of topics) {
   await updatePage(page, buildTopic(topic), topic.title);
   topicResults.push({ id: topic.id, slug, pageId: page.id || null, route: topic.route });
 }
+
+// Do not replace the Learn root if any prerequisite subject write failed.
+await updatePage(learn, buildLearn(), 'Teaching Healthy Cultivation');
 
 const cacheFlushed = apply ? await flushCacheBestEffort() : false;
 const checks = [];
