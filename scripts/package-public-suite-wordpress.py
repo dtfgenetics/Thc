@@ -340,6 +340,7 @@ required = [
     "games/assets/high-land-board-hub-720.webp",
     "games/dtf-shell.css",
     "games/high-land/index.html",
+    "games/high-land/play/index.html",
     "games/high-iq/index.html",
     "games/high-iq/app.js",
     "games/high-iq/app-v3.js",
