@@ -9,6 +9,8 @@ on:
       - scripts/audit-sitewide-visual-integrity.mjs
       - scripts/audit-sitewide-link-integrity.mjs
       - scripts/lib/html-audit-markup.mjs
+      - scripts/lib/wordpress-shared-shell-reconcile.mjs
+      - scripts/test-wordpress-shared-shell-reconcile.mjs
       - scripts/test-html-audit-markup.mjs
       - scripts/test-html-audit-comment-regression.mjs
       - scripts/test-sitewide-attribute-reader.mjs
@@ -28,7 +30,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: dtfseeds-sitewide-visual-integrity
+  # PR validation cannot cancel or be cancelled by a production audit.
+  group: ${{ github.event_name == 'pull_request' && format('dtfseeds-sitewide-visual-integrity-pr-{0}', github.event.pull_request.number) || 'dtfseeds-sitewide-visual-integrity' }}
   cancel-in-progress: true
 
 jobs:

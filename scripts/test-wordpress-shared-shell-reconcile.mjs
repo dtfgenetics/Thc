@@ -72,7 +72,13 @@ assert.deepEqual(assertPublicHeaderNavigation(generatedHeader),PUBLIC_HEADER_NAV
 assertCanonicalHeaderAssets(generatedHeader);
 assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('</nav>','<a href="/shop/">Shop</a></nav>')),/Unexpected canonical primary navigation/);
 assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('</header>','<a href="/?add-to-cart=123">Buy</a></header>')),/Sales-hold header/);
-assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('>Courses</a>','>Learn</a>')),/Unexpected canonical primary navigation/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('>Courses</a>','>Learn</a>')),/Invalid dropdown parent|Unexpected canonical primary navigation/);
 assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('aria-label="Search DTF Genetics"','aria-label="Cart"')),/Cart utility/);
 assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('</header>','<a href="/my-account/">Account</a></header>')),/Sales-hold header/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('href="/tools/#measure"','href="/tools/#wrong"')),/Unexpected canonical dropdown navigation/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('href="/tools/#measure" data-dtf-nav-secondary="true"','href="/tools/#measure"')),/Unmarked dropdown destination/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('More Learn destinations','More Courses destinations')),/Invalid dropdown parent/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('</nav>','<a href="/shop/" data-dtf-nav-secondary="true">Shop</a></nav>')),/Unexpected canonical primary navigation/);
+assert.throws(()=>assertPublicHeaderNavigation(generatedHeader.replace('/tools/#measure','/shop/')),/Unexpected canonical dropdown navigation|Sales-hold header/);
+assert.deepEqual(assertPublicHeaderNavigation(generatedHeader.replaceAll('href="/','href="https://dtfseeds.com/'),{siteUrl:'https://dtfseeds.com'}),PUBLIC_HEADER_NAV);
 console.log('Actual generated WordPress header and suspended-commerce navigation regression checks passed.');

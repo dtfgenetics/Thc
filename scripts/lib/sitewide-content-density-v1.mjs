@@ -21,7 +21,7 @@ export const SITEWIDE_CONTENT_DENSITY_STYLE_TAG = String.raw`<style id="dtf-cont
 </style>`;
 
 const SITEWIDE_CONTENT_DENSITY_SCRIPT=String.raw`(function(){
-var CONFIG={"/":["teaching healthy cultivation","use the knowledge","community & play"],"/learn/":["expanded references","specialized subjects","choose how you want to learn","plant-health reasoning"],"/tools/":["connected workflow","measure before guessing","diagnose with context","teaching healthy cultivation"],"/games/":["quick play & puzzles","longer strategy","new releases","live rooms","release candidates"],"/projects/":["public game registry","multiplayer","development roadmap","supporting projects","release gate"],"/community/":["bring the record with you."]};
+var CONFIG={"/":["teaching healthy cultivation","use the knowledge","community & play"],"/learn/":["expanded references","specialized subjects","choose how you want to learn","plant-health reasoning"],"/tools/":["connected workflow","measure before guessing","diagnose with context","teaching healthy cultivation"],"/games/":["quick play & puzzles","longer strategy","new releases","live rooms","release candidates"],"/projects/":["registered browser games","registered multiplayer games","development candidates","supporting projects","release gate","public game registry","multiplayer","development roadmap"],"/community/":["bring the record with you."]};
 var SECTION_SELECTOR='.dtf-page .dtf-section,.v3 .section,section.section,section.content,[data-dtf-collapse="true"]';
 var HEADING_SELECTOR='.dtf-heading,.heading,.section-heading';
 var PROTECTED_SELECTOR='form,input,select,textarea,button,details,[contenteditable],[role="tablist"],[role="dialog"],[role="alert"],[role="status"],[aria-live],[data-dtf-keep-open]';

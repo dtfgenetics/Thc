@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { assertPublicHeaderNavigation, PUBLIC_HEADER_NAV } from './lib/wordpress-shared-shell-reconcile.mjs';
+import { getWordPressSitewideHeaderBlock } from './lib/sitewide-header-template-v6.mjs';
 
 const root = process.cwd();
 const nav = JSON.parse(fs.readFileSync(path.join(root, 'data/public-navigation.json'), 'utf8'));
@@ -33,25 +35,30 @@ function primaryNavMarkup(html) {
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
 
-// Release scripts must enforce the same sales-hold header as the deployable V6 template.
-for (const [name, source] of [['V6 live verifier', liveV6Verifier], ['sitewide live auditor', liveSitewideAuditor]]) {
-  assert(!source.includes("['/shop/','Shop']") && !source.includes("['/shop/', 'Shop']"), `${name} must not require Shop in primary navigation during seed sales hold`);
-  assert(source.includes('sales-hold header') && source.includes('Cart'), `${name} must reject stale commerce navigation`);
+// All release paths use a single executable contract: seven direct public
+// links, exact nested dropdowns, search, and the existing suspended-commerce hold.
+for (const [name, source] of [
+  ['V6 live verifier', liveV6Verifier], ['sitewide live auditor', liveSitewideAuditor],
+  ['WordPress production publisher', wordpressHeaderPublisher],
+  ['Public Suite normalizer', suiteHubNormalizer], ['Public Suite package gate', suiteResourcePackager],
+]) {
+  assert(source.includes('assertPublicHeaderNavigation('), name+' must invoke the canonical navigation and sales-hold contract');
 }
-assert(!liveV6Verifier.includes("['Search DTF Genetics','Account','Cart']"), 'V6 verification must not require Cart during the sales hold');
-assert(liveV6Verifier.includes("['Search DTF Genetics','Account']"), 'V6 verification must still require Search and Account utility controls');
-const sevenLinkSalesHoldNav = "['Home','Seeds','Learn','Courses','Tools','Games','Community']";
-assert(wordpressHeaderPublisher.includes('const expected=' + sevenLinkSalesHoldNav), 'WordPress production publisher must accept seven-link sales-hold V6 header');
-assert(suiteHubNormalizer.includes("const expected = ['Home', 'Seeds', 'Learn', 'Courses', 'Tools', 'Games', 'Community'];"), 'suite hub normalizer must require sales-hold navigation');
-assert(suiteResourcePackager.includes("expected_labels = ['Home', 'Seeds', 'Learn', 'Courses', 'Tools', 'Games', 'Community']"), 'public suite packager must require sales-hold navigation');
+try {
+  const generated=getWordPressSitewideHeaderBlock();
+  assert(JSON.stringify(assertPublicHeaderNavigation(generated))===JSON.stringify(PUBLIC_HEADER_NAV), 'Generated header must satisfy canonical public navigation');
+  for (const bad of [
+    generated.replace('</header>','<a href="/shop/">Shop</a></header>'),
+    generated.replace('</header>','<a href="/my-account/">Account</a></header>'),
+    generated.replace('</header>','<button aria-label="Cart">Cart</button></header>'),
+    generated.replace('aria-label="Search DTF Genetics"','aria-label="Missing search"'),
+  ]) {
+    let rejected=false;
+    try{assertPublicHeaderNavigation(bad);}catch{rejected=true;}
+    assert(rejected,'Header contract must reject commerce controls and missing Search');
+  }
+} catch(error) { errors.push('Canonical header execution failed: '+error.message); }
 assert(!wordpressNavigationRepair.includes("['Shop', '/shop/']"), 'WordPress presentation repair must not reinsert Shop in primary nav');
-assert(wordpressHeaderPublisher.includes('Commerce navigation in V6 header') && wordpressHeaderPublisher.includes('Cart utility in V6 header'), 'WordPress production publisher must reject Shop/Cart in deployed headers');
-for (const [name, source] of [['Public Suite normalizer', suiteHubNormalizer], ['Public Suite package gate', suiteResourcePackager]]) {
-  assert(source.includes('sales-hold') && source.includes('Cart'), `${name} must reject Shop/Cart in deployed headers`);
-}
-
-
-
 const canonicalPrimary = [
   { id: 'home', label: 'Home', route: '/' },
   { id: 'seeds', label: 'Seeds', route: '/seeds/' },

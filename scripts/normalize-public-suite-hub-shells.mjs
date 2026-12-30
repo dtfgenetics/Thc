@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
+import { assertPublicHeaderNavigation } from './lib/wordpress-shared-shell-reconcile.mjs';
 import {
   SITEWIDE_HEADER_HTML,
   SITEWIDE_HEADER_SCRIPT_TAG,
@@ -72,12 +73,8 @@ function normalize(source, rel) {
     const count = html.split(marker).length - 1;
     if (count !== 1) throw new Error(`${rel}: expected one ${marker} after normalization, found ${count}`);
   }
-  const nav = header.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1] || '';
-  const labels = [...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
-  const expected = ['Home', 'Seeds', 'Learn', 'Courses', 'Tools', 'Games', 'Community'];
-  if (JSON.stringify(labels) !== JSON.stringify(expected)) throw new Error(`${rel}: unexpected canonical navigation ${JSON.stringify(labels)}`);
-  if (/<a\b[^>]*href\s*=\s*["']\/(?:shop|cart)\/["']/i.test(header)) throw new Error(rel + ': forbidden sales-hold Shop/Cart header link');
-  if (/aria-label\s*=\s*["']Cart["']/i.test(header)) throw new Error(rel + ': forbidden Cart utility during sales hold');
+  try { assertPublicHeaderNavigation(header); }
+  catch (error) { throw new Error(rel + ': ' + error.message); }
   return html;
 }
 

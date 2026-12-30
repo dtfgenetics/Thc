@@ -56,17 +56,60 @@ export const PUBLIC_HEADER_NAV = Object.freeze([
   ['/tools/','Tools'], ['/games/','Games'], ['/community/','Community'],
 ].map(Object.freeze));
 
-export function assertPublicHeaderNavigation(content){
+export const PUBLIC_HEADER_DROPDOWNS = Object.freeze([
+  ['Learn', [['/learn/start-here/','Start here'],['/learn/encyclopedia/','Encyclopedia'],['/learn/infographics/','Visual library'],['/learn/search/','Search learning resources']]],
+  ['Courses', [['/learn/learning-hub/cultivation-technician-i/','Cultivation Technician I'],['/learn/learning-hub/cultivation-technician-ii/','Cultivation Technician II'],['/courses/#credentials','Credentials']]],
+  ['Tools', [['/tools/#choose-tool','Find a tool'],['/tools/#measure','Measurement tools'],['/tools/#diagnose','Diagnostic tools'],['/tools/#learn','Learning tools']]],
+  ['Community', [['/gallery/','Photo gallery'],['/games/','Games'],['/contact/','Contact us']]],
+].map(([label,links])=>Object.freeze([label,Object.freeze(links.map(Object.freeze))])));
+
+export function assertPublicHeaderNavigation(content,{siteUrl}={}){
   const header=String(content).match(/<header\b[^>]*data-dtf-shell=["']header-v6["'][^>]*>[\s\S]*?<\/header>/i)?.[0];
   if(!header) throw new Error('Canonical header-v6 is missing');
   const nav=header.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1]||'';
-  const anchors=[...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(m=>[
-    m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1]||'',
-    m[2].replace(/<[^>]+>/g,'').trim()
-  ]);
-  if(JSON.stringify(anchors)!==JSON.stringify(PUBLIC_HEADER_NAV)) throw new Error('Unexpected canonical primary navigation: '+JSON.stringify(anchors));
+  const normalizeHref=href=>{
+    if(!siteUrl||!href)return href;
+    const url=new URL(href,siteUrl);
+    if(url.origin!==new URL(siteUrl).origin)return href;
+    const path=url.pathname.endsWith('/')?url.pathname:url.pathname+'/';
+    return path+url.search+url.hash;
+  };
+  // Label text via index scanning, not regex tag stripping (the
+  // incomplete-sanitization pattern CodeQL flags as js/bad-tag-filter).
+  const labelText=markup=>{
+    let out='',cursor=0;
+    for(;;){
+      const open=markup.indexOf('<',cursor);
+      if(open===-1){out+=markup.slice(cursor);break;}
+      out+=markup.slice(cursor,open);
+      const close=markup.indexOf('>',open);
+      if(close===-1) break;
+      cursor=close+1;
+    }
+    return out.trim();
+  };
+  const readAnchors=markup=>[...markup.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(m=>({
+    href:normalizeHref(m[1].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1]||''),
+    label:labelText(m[2]),
+    secondary:/\bdata-dtf-nav-secondary\s*=\s*["']true["']/i.test(m[1]),
+  }));
+  // Validate actual nested groups rather than ignoring any link bearing a secondary marker.
+  const groups=[...nav.matchAll(/<div class=["']dtf-global-nav-group["']>\s*(<a\b[^>]*>[\s\S]*?<\/a>)\s*<details class=["']dtf-global-nav-disclosure["']>\s*<summary aria-label=["']More ([^"']+) destinations["']>[\s\S]*?<\/summary>\s*<div class=["']dtf-global-nav-panel["']>([\s\S]*?)<\/div>\s*<\/details>\s*<\/div>/gi)];
+  const actualGroups=groups.map(([,parent,label,panel])=>{
+    const root=readAnchors(parent);
+    if(root.length!==1||root[0].label!==label||root[0].secondary)throw new Error('Invalid dropdown parent: '+label);
+    const children=readAnchors(panel);
+    if(children.some(link=>!link.secondary))throw new Error('Unmarked dropdown destination: '+label);
+    return [label,children.map(link=>[link.href,link.label])];
+  });
+  let primaryMarkup=nav;
+  for(const [group,parent] of groups)primaryMarkup=primaryMarkup.replace(group,parent);
+  const primary=readAnchors(primaryMarkup);
+  const anchors=primary.map(link=>[link.href,link.label]);
+  if(primary.some(link=>link.secondary)||JSON.stringify(anchors)!==JSON.stringify(PUBLIC_HEADER_NAV)) throw new Error('Unexpected canonical primary navigation: '+JSON.stringify(anchors));
+  if(JSON.stringify(actualGroups)!==JSON.stringify(PUBLIC_HEADER_DROPDOWNS))throw new Error('Unexpected canonical dropdown navigation: '+JSON.stringify(actualGroups));
   for(const match of header.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["']/gi)){
-    const url=new URL(match[1],'https://dtfseeds.com');
+    const url=new URL(match[1],siteUrl||'https://dtfseeds.com');
     if(/^\/(?:shop|cart|checkout|my-account|product)(?:\/|$)/i.test(url.pathname)||url.searchParams.has('add-to-cart')) throw new Error('Sales-hold header contains commerce navigation');
   }
   if(/aria-label\s*=\s*["']Cart["']/i.test(header)) throw new Error('Sales-hold header contains Cart utility');
