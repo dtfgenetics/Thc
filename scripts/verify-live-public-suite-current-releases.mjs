@@ -14,7 +14,12 @@ const routes = [
   },
   {
     path: '/games/high-land/',
-    markers: ['High Land: The Sweet Escape'],
+    markers: ['High Land: The Sweet Escape', 'href="/games/high-land/play/"', 'id="root"', 'type="module"'],
+    cssMarkers: ['--hl-lime', '#c8ff62']
+  },
+  {
+    path: '/games/high-land/play/',
+    markers: ['High Land: The Sweet Escape', 'id="root"', 'type="module"'],
     cssMarkers: ['--hl-lime', '#c8ff62']
   },
   {
