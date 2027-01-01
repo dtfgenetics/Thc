@@ -33,6 +33,8 @@ assert.ok(verifyHomeSalesHold(canonical).ok);
 for (const bad of [
   canonical.replace('data-dtf-home-design="thc-lab-v1"','data-dtf-home-design="old"'),
   canonical.replace('Seed sales temporarily on hold','Seed sales available'),
+  canonical.replace('action="/learn/search/"','action="/"'),
+  canonical.replace('name="q"','name="s"'),
   canonical.replace('href="/atlas/"','href="/product/example/"'),
   canonical.replace('<p class="sales-hold-notice"', '<div class="release-grid">old listing</div><p class="sales-hold-notice"'),
   '<!--'+canonical.replace(/<!--[\s\S]*?-->/g,'')+'-->',

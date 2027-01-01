@@ -33,7 +33,10 @@ export function verifyHomeSalesHold(html, attempt = 1) {
   const noPurchases = !links.some(href => /^(?:https?:\/\/[^/]+)?\/(?:shop|product|cart|checkout)(?:\/|\?|$)|[?&]add-to-cart=/i.test(href));
   const noListings = !/(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(section);
   const lab = /class=["']lab-group["']/.test(section) && /THC Lab/.test(section);
-  return {attempt, bytes:html.length, sectionBytes:section.length, routesOk, hold, noPurchases, noListings, lab, ok:Boolean(section)&&routesOk&&hold&&noPurchases&&noListings&&lab};
+  const searchForm = [...section.matchAll(/<form\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0], 'action') === '/learn/search/' && getHtmlAttribute(m[0], 'method') === 'get');
+  const searchQuery = [...section.matchAll(/<input\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0],'name')==='q' && getHtmlAttribute(m[0],'type')==='search');
+  const search = searchForm && searchQuery;
+  return {attempt, bytes:html.length, sectionBytes:section.length, routesOk, hold, noPurchases, noListings, lab, search, ok:Boolean(section)&&routesOk&&hold&&noPurchases&&noListings&&lab&&search};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

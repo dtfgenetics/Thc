@@ -96,7 +96,13 @@ function render(){
   reset.hidden=!q&&activeType==='all';
   more.hidden=rows.length>=count;
   more.textContent=`Show more resources (${Math.max(0,count-rows.length)} remaining)`;
-  results.innerHTML=rows.length?rows.map(item=>{const match=q?explainSearchMatch(item,q):null;return `
+  // Surface relevant tools before the ranked results without removing or capping
+  // any encyclopedia matches; the Tool category still filters the full result set.
+  const matchingTools=q&&activeType==='all'
+    ? matches.filter(item=>normalize(item.type)==='tool').slice(0,3)
+    : [];
+  const toolPanel=matchingTools.length?'<section class="search-recommendations" aria-label="Matching tools"><h2>Matching tools</h2><ul>'+matchingTools.map(item=>`<li><a href="${esc(item.route)}">${esc(item.title)}</a></li>`).join('')+'</ul></section>':'';
+  results.innerHTML=toolPanel+(rows.length?rows.map(item=>{const match=q?explainSearchMatch(item,q):null;return `
     <article class="search-card">
       <div class="search-meta"><span>${esc(item.type)}</span></div>
       <h2><a href="${esc(item.route)}">${esc(item.title)}</a></h2>
@@ -106,7 +112,7 @@ function render(){
         <div class="search-keywords">${(item.keywords||[]).slice(0,6).map(k=>`<span>${esc(k)}</span>`).join('')}</div>
       </details>
     </article>`}).join('')
-    : '<div class="empty"><strong>No matching resource found.</strong><span>Try a shorter term, choose All, or reset your search.</span></div>';
+    : '<div class="empty"><strong>No matching resource found.</strong><span>Try a shorter term, choose All, or reset your search.</span></div>');
 }
 
 function selectType(type){

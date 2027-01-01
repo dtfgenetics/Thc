@@ -15,8 +15,8 @@ const registry = JSON.parse(readFileSync(resolve('data/public-navigation.json'),
 const nav = html.match(/<nav class="home-destinations" aria-label="Explore DTF Genetics">([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(nav, 'Homepage must contain a visible navigation landmark near its heading');
 assert.ok(html.indexOf('class="home-search"') < html.indexOf('class="home-destinations"'), 'Search must precede discovery links');
-assert.match(html, /<form class="home-search" role="search" method="get" action="\/"[^>]*>/, 'Homepage search must use the shared native WordPress query contract');
-assert.match(html, /<input id="dtf-home-search-query" name="s" type="search"[^>]*required maxlength="120">/);
+assert.match(html, /<form class="home-search" role="search" method="get" action="\/learn\/search\/"[^>]*>/, 'Homepage search must use the existing education search route');
+assert.match(html, /<input id="dtf-home-search-query" name="q" type="search"[^>]*required maxlength="120">/);
 assert.match(html, /<label for="dtf-home-search-query">/);
 const lab = nav.match(/<section class="lab-group"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 assert.ok(lab, 'THC Lab must group the learning, academy, tools, and atlas links');
