@@ -852,5 +852,417 @@
       "url": "https://discord.gg/xJbUeHFPMt",
       "newTab": true
     }
-  ]
+  ],
+  "directoryPresentation": {
+    "schemaVersion": 1,
+    "artworkStatus": "pending-binary-integration",
+    "header": {
+      "searchPosition": "left",
+      "searchRoute": "/learn/search/",
+      "menuPosition": "right"
+    },
+    "home": [
+      {
+        "id": "thc-lab",
+        "label": "THC Lab",
+        "route": "/learn/",
+        "artwork": "thc-lab"
+      },
+      {
+        "id": "game-hub",
+        "label": "Game Hub",
+        "route": "/games/",
+        "artwork": "game-hub"
+      },
+      {
+        "id": "genetics",
+        "label": "Genetics",
+        "route": "/seeds/",
+        "artwork": "genetics"
+      },
+      {
+        "id": "community",
+        "label": "Community",
+        "route": "/community/",
+        "artwork": "community"
+      },
+      {
+        "id": "media",
+        "label": "Media",
+        "route": "/gallery/",
+        "artwork": "media"
+      },
+      {
+        "id": "about-dtf",
+        "label": "About DTF",
+        "route": "/about/",
+        "artwork": "about-dtf"
+      }
+    ],
+    "thcLab": {
+      "route": "/learn/",
+      "groups": [
+        {
+          "label": "Education",
+          "tiles": [
+            {
+              "id": "encyclopedia",
+              "label": "Encyclopedia",
+              "route": "/learn/encyclopedia/",
+              "artwork": "encyclopedia"
+            },
+            {
+              "id": "academy",
+              "label": "Academy",
+              "route": "/courses/",
+              "artwork": "academy"
+            },
+            {
+              "id": "grow-guides",
+              "label": "Grow Guides",
+              "route": "/learn/beginner-guides/",
+              "artwork": "grow-guides"
+            },
+            {
+              "id": "learn-section-0",
+              "label": "Atlas Learning Library",
+              "route": "/learn/atlas/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-1",
+              "label": "Start Here",
+              "route": "/learn/start-here/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-2",
+              "label": "Plant Health & IPM",
+              "route": "/learn/plant-health/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-3",
+              "label": "Cultivation Science",
+              "route": "/learn/cultivation-science/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-4",
+              "label": "Symptom Differentials",
+              "route": "/learn/symptoms/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-5",
+              "label": "Infographics",
+              "route": "/learn/infographics/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-6",
+              "label": "SOPs & Measurement",
+              "route": "/learn/sops/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-7",
+              "label": "Glossary",
+              "route": "/learn/glossary/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-8",
+              "label": "Printables & Records",
+              "route": "/learn/records/",
+              "artwork": null
+            },
+            {
+              "id": "learn-section-9",
+              "label": "Evidence & Sources",
+              "route": "/learn/sources/",
+              "artwork": null
+            },
+            {
+              "id": "course-section-0",
+              "label": "Learning Hub",
+              "route": "/learn/learning-hub/",
+              "artwork": null
+            },
+            {
+              "id": "course-section-1",
+              "label": "Course 1 — Safety, Responsible Practice & Cultivation Workflows",
+              "route": "/learn/learning-hub/cultivation-technician-i/safety-responsible-practice-cultivation-workflows/",
+              "artwork": null
+            }
+          ]
+        },
+        {
+          "label": "Interactive atlases",
+          "tiles": [
+            {
+              "id": "atlas",
+              "label": "Plant Atlas",
+              "route": "/atlas/",
+              "artwork": "plant-atlas"
+            },
+            {
+              "id": "terpene-atlas",
+              "label": "Terpene Atlas",
+              "route": "/terpene-atlas/",
+              "artwork": "terpene-atlas"
+            },
+            {
+              "id": "applied-learning",
+              "label": "Applied Learning",
+              "route": "/applied-learning/",
+              "artwork": "applied-learning"
+            }
+          ]
+        },
+        {
+          "label": "Tools and diagnostics",
+          "tiles": [
+            {
+              "id": "tools",
+              "label": "All tools",
+              "route": "/tools/",
+              "artwork": null
+            },
+            {
+              "id": "growlens",
+              "label": "GrowLens",
+              "route": "/growlens/",
+              "artwork": "growlens"
+            },
+            {
+              "id": "grow-doc",
+              "label": "Grow Doc",
+              "route": "/thc-grow-doc/",
+              "artwork": "grow-doc"
+            },
+            {
+              "id": "ph-meter",
+              "label": "pH",
+              "route": "/ph-meter/",
+              "artwork": "ph"
+            },
+            {
+              "id": "tds-meter",
+              "label": "EC / TDS",
+              "route": "/tds-meter/",
+              "artwork": "ec-tds"
+            },
+            {
+              "id": "vpd-chart",
+              "label": "VPD",
+              "route": "/vpd-chart/",
+              "artwork": "vpd"
+            },
+            {
+              "id": "ppfd-chart",
+              "label": "Light Lab / PPFD / DLI",
+              "route": "/ppfd-chart/",
+              "artwork": "light-lab"
+            }
+          ]
+        }
+      ]
+    },
+    "gameHub": {
+      "route": "/games/",
+      "tiles": [
+        {
+          "id": "high-iq",
+          "label": "High IQ — Test Higher Cognition",
+          "route": "/games/high-iq/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "high-life",
+          "label": "High Life: From Bagseed to Legacy",
+          "route": "/games/high-life/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "seed-man-platformer",
+          "label": "Seed Man: Grow. Fight. Restore.",
+          "route": "/games/seed-man-platformer/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "grower-conversations",
+          "label": "Grow Room Confessions",
+          "route": "/games/grower-conversations/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "high-land",
+          "label": "High Land: The Sweet Escape",
+          "route": "/games/high-land/",
+          "artwork": "high-land",
+          "status": "play-now"
+        },
+        {
+          "id": "weedopolis",
+          "label": "Weedopolis: Strain City Edition",
+          "route": "/games/weedopolis/",
+          "artwork": "weedopolis",
+          "status": "candidate"
+        },
+        {
+          "id": "strain-showdown",
+          "label": "Strain Showdown",
+          "route": "/games/strain-showdown/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "crossword",
+          "label": "THC Daily Crossword",
+          "route": "/games/crossword/",
+          "artwork": null,
+          "status": "candidate"
+        },
+        {
+          "id": "who-took-it",
+          "label": "Who Took It?",
+          "route": "/games/who-took-it/",
+          "artwork": null,
+          "status": "candidate"
+        },
+        {
+          "id": "protect-the-plants",
+          "label": "Burn Buds",
+          "route": "/games/protect-the-plants/",
+          "artwork": null,
+          "status": "multiplayer"
+        },
+        {
+          "id": "bud-or-bluff",
+          "label": "Bud or Bluff",
+          "route": "/games/bud-or-bluff/",
+          "artwork": null,
+          "status": "multiplayer"
+        },
+        {
+          "id": "terpocalypse",
+          "label": "Terpocalypse: Grow Room From Hell",
+          "route": "/games/terpocalypse/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "phenoquest",
+          "label": "PhenoQuest: The Living Seed Vault",
+          "route": "/games/phenoquest/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "strain-match",
+          "label": "Strain Match",
+          "route": "/games/strain-match/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "grow-room-bingo",
+          "label": "Grow Room Bingo / Bongwater Bingo",
+          "route": "/games/grow-room-bingo/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "lost-in-the-terps",
+          "label": "Lost in the Terps",
+          "route": "/games/lost-in-the-terps/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "mystery-strain",
+          "label": "Mystery Strain",
+          "route": "/games/mystery-strain/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "spin-the-strain",
+          "label": "Spin the Strain",
+          "route": "/games/spin-the-strain/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "grow-room-defense",
+          "label": "Grow Room Defense",
+          "route": "/games/grow-room-defense/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "harvest-hustle",
+          "label": "Harvest Hustle",
+          "route": "/games/harvest-hustle/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "trichome-trials",
+          "label": "Trichome Trials",
+          "route": "/games/trichome-trials/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "pheno-draft",
+          "label": "Pheno Draft",
+          "route": "/games/pheno-draft/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "high-lines",
+          "label": "High Lines",
+          "route": "/games/high-lines/",
+          "artwork": null,
+          "status": "play-now"
+        },
+        {
+          "id": "pheno-hunter",
+          "label": "Pheno Hunter",
+          "route": "/games/pheno-hunter/",
+          "artwork": null,
+          "status": "play-now"
+        }
+      ]
+    },
+    "genetics": {
+      "route": "/seeds/",
+      "tiles": [],
+      "note": "Subdirectory routes require verification; no commerce tiles."
+    },
+    "community": {
+      "route": "/community/",
+      "tiles": [
+        {
+          "id": "grow-gallery",
+          "label": "Grow Gallery",
+          "route": "/gallery/",
+          "artwork": "grow-gallery"
+        },
+        {
+          "id": "discord",
+          "label": "Discord",
+          "route": "https://discord.gg/xJbUeHFPMt",
+          "artwork": "discord"
+        }
+      ]
+    }
+  }
 }
