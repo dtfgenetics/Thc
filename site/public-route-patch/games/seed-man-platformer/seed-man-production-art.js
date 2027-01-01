@@ -27,6 +27,7 @@ let approvedSeedManImage=null;
 let approvedSeedManReady=false;
 let approvedSeedManFailed=false;
 let approvedCoreLoading=false;
+let approvedImageLoading=false;
 let previousGrounded=null;
 let landingStartedAt=-Infinity;
 
@@ -47,12 +48,14 @@ function loadApprovedCore(){
 }
 
 function ensureApprovedSeedManImage(){
-  if(approvedSeedManReady||approvedSeedManFailed) return;
+  if(approvedSeedManReady||approvedSeedManFailed||approvedImageLoading) return;
   const src=approvedSource();
   if(!src){loadApprovedCore();return;}
+  approvedImageLoading=true;
   const image=new Image();
   image.decoding='async';
   image.onload=()=>{
+    approvedImageLoading=false;
     approvedSeedManImage=image;
     approvedSeedManReady=true;
     document.documentElement.dataset.seedManRendererOwner=SPROUT_ART_VERSION;
@@ -60,6 +63,7 @@ function ensureApprovedSeedManImage(){
     document.documentElement.dataset.seedManApprovedArt='ready';
   };
   image.onerror=()=>{
+    approvedImageLoading=false;
     approvedSeedManFailed=true;
     document.documentElement.dataset.seedManApprovedArt='failed';
     console.error('[Seed Man] approved character atlas failed to decode. Character fallback is disabled.');
@@ -248,7 +252,7 @@ window.__SEED_MAN_PRODUCTION_ART__=Object.freeze({
   frameGrid:Object.freeze({cols:FRAME_COLS,rows:FRAME_ROWS}),
   cells:APPROVED_CELLS,
   motionSample:(pose,state={},now=0,landingAgeMs=Infinity)=>motionTransform(pose,state,now,landingAgeMs),
-  snapshot:()=>({ready:approvedSeedManReady,failed:approvedSeedManFailed,coreLoading:approvedCoreLoading,rendererOwner:document.documentElement.dataset.seedManRendererOwner||'',actionFeedbackVersion:SPROUT_ACTION_FEEDBACK,motionRigVersion:SPROUT_MOTION_RIG,pose:resolveApprovedPose(),phenotype:activeApprovedPhenotype()})
+  snapshot:()=>({ready:approvedSeedManReady,failed:approvedSeedManFailed,coreLoading:approvedCoreLoading,imageLoading:approvedImageLoading,rendererOwner:document.documentElement.dataset.seedManRendererOwner||'',actionFeedbackVersion:SPROUT_ACTION_FEEDBACK,motionRigVersion:SPROUT_MOTION_RIG,pose:resolveApprovedPose(),phenotype:activeApprovedPhenotype()})
 });
 
 document.documentElement.dataset.seedManRendererOwner=SPROUT_ART_VERSION;
