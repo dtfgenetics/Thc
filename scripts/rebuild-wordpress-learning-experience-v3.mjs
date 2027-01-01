@@ -351,7 +351,13 @@ async function buildHome() {
 async function buildLearn() {
   const registry = JSON.parse(await readFile(join(process.cwd(), 'data/public-navigation.json'), 'utf8'));
   const directory = registry.directoryPresentation.thcLab;
-  const groups = directory.groups.map(group => '<section><h2>'+esc(group.label)+'</h2>'+renderDirectoryGrid(group.tiles)+'</section>').join('');
+  let artwork = {};
+  try {
+    artwork = JSON.parse(await readFile(join(process.cwd(), 'data/directory-artwork.json'), 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  const groups = directory.groups.map(group => '<section><h2>'+esc(group.label)+'</h2>'+renderDirectoryGrid(group.tiles, artwork)+'</section>').join('');
   return '<style>'+directoryCSS+directoryHeaderCSS+'.dtf-learn-directory{background:#061008;color:#f4f8f4;padding:20px}.dtf-learn-directory section{margin:24px auto;max-width:1200px}</style><div class="dtf-learn-directory" data-dtf-layout="learn-v3">'+renderDirectoryHeader('THC Lab',registry.directoryPresentation.header.searchRoute)+groups+'</div>';
 }
 
