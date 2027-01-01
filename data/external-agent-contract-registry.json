@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-10-01",
+  "updated": "2027-01-01",
   "controlRepository": "dtfgenetics/Thc",
   "contractPath": "dtf-agent-contract.json",
   "repositories": [
@@ -91,6 +91,11 @@
     },
     {
       "repo": "dtfgenetics/thc-discord-bot-for-music-",
+      "mode": "external-executor",
+      "remoteAudit": "public"
+    },
+    {
+      "repo": "dtfgenetics/Thc-tcg",
       "mode": "external-executor",
       "remoteAudit": "public"
     }
