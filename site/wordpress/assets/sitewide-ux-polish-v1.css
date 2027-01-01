@@ -518,3 +518,28 @@ body:has(.dc6) .dc6-surface{
   .lhv3 .lhv3-nextprev{grid-template-columns:1fr!important}
   .lhv3 .lhv3-nextprev a:last-child{text-align:left!important}
 }
+
+/* Approved botanical design tokens — opt-in surfaces only. */
+:root{
+  --dtf-brand-bg:#080d09;
+  --dtf-brand-panel:#122419;
+  --dtf-brand-elevated:#1d3023;
+  --dtf-brand-text:#e9ece7;
+  --dtf-brand-muted:#b8c7bc;
+  --dtf-brand-accent:#8dda36;
+  --dtf-brand-gold:#c9ab65;
+  --dtf-brand-border:#40563b;
+  --dtf-brand-radius:12px;
+  --dtf-brand-gutter:clamp(14px,3vw,40px);
+  --dtf-brand-max:1440px;
+}
+/* Do not recolor legacy scientific engines or article templates implicitly. */
+[data-dtf-home-design="thc-lab-v1"],[data-dtf-theme="botanical"]{
+  color-scheme:dark;
+  background:var(--dtf-brand-bg);
+  color:var(--dtf-brand-text);
+}
+[data-dtf-theme="botanical"] :where(a,button,input,select,summary):focus-visible{
+  outline:3px solid var(--dtf-brand-accent);
+  outline-offset:3px;
+}
