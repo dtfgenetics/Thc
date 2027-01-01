@@ -56,8 +56,8 @@ jobs:
           ! grep -Fq 'wordpress-canonical-production.yml --join-only' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'wordpress-harvest-outdoor-v6-production.yml' .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'Recheck automatic release freshness before visitor verification' .github/workflows/dtfseeds-production-gateway.yml
-          grep -Fq "check '/' 'Genetics first. Learn the plant behind the pack.'" .github/workflows/dtfseeds-production-gateway.yml
-          grep -Fq "check '/learn/' 'Learn in a sequence that makes the plant easier to understand.'" .github/workflows/dtfseeds-production-gateway.yml
+          grep -Fq "check '/' 'Explore DTF Genetics'" .github/workflows/dtfseeds-production-gateway.yml
+          grep -Fq "check '/learn/' 'THC Lab'" .github/workflows/dtfseeds-production-gateway.yml
           ! grep -Fq "check '/' 'data-dtf-layout=\"home-v3\"'" .github/workflows/dtfseeds-production-gateway.yml
           ! grep -Fq "check '/learn/' 'data-dtf-layout=\"learn-v3\"'" .github/workflows/dtfseeds-production-gateway.yml
           grep -Fq 'Trust education child workflow verification' .github/workflows/dtfseeds-production-gateway.yml
