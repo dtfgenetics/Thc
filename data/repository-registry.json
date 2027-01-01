@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-01",
+  "updated": "2027-01-01",
   "authority": "dtfgenetics/Thc",
   "statuses": {
     "canonical": "Authoritative source for its declared product domain.",
@@ -243,6 +243,22 @@
       "domain": "empty repository",
       "canonical_for": [],
       "notes": "Repository is empty (size 0) and has no branches/content. No product ownership is assigned. Safe to archive rather than delete."
+    },
+    {
+      "repo": "dtfgenetics/Thc-tcg",
+      "status": "standalone_canonical",
+      "domain": "Genetic Wars trading card game",
+      "canonical_for": [
+        "Genetic Wars TCG"
+      ],
+      "notes": "Independent canonical destination for future Genetic Wars development (repository README and AGENTS.md). The older Thc/games/genetic-wars tree is recovery/provenance material pending reconciliation; no production route is authorized by this ownership entry."
+    },
+    {
+      "repo": "dtfgenetics/GeoMeshy",
+      "status": "legacy_review",
+      "domain": "procedural 3D modeling upstream fork",
+      "canonical_for": [],
+      "notes": "GitHub reports a fork of LucasLuchetta/GeoMeshy. Inspect upstream license, local divergence, and actual consumer integrations before assigning DTF canonical ownership. Do not archive, delete, or assume production authority."
     }
   ],
   "retirement_controls": {

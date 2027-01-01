@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 const registry = JSON.parse(fs.readFileSync(new URL("../data/tool-execution-registry.json", import.meta.url), "utf8"));
 const repoRegistry = JSON.parse(fs.readFileSync(new URL("../data/repository-registry.json", import.meta.url), "utf8"));
+const publicApps = JSON.parse(fs.readFileSync(new URL("../site/deployment/public-apps.json", import.meta.url), "utf8"));
 
 const errors = [];
 const tools = Array.isArray(registry.tools) ? registry.tools : [];
@@ -68,6 +69,20 @@ for (const tool of tools.filter((entry) => entry.category === "focused-tool" || 
 for (const forbidden of ["dtfgenetics/Dtf420", "dtfgenetics/dtf-thc-hub"]) {
   for (const tool of tools.filter((entry) => entry.canonical.repo === forbidden)) {
     errors.push(`migration repository cannot own canonical tool: ${forbidden} -> ${tool.id}`);
+  }
+}
+
+// Cross-check independently maintained deployment entries by route, not ID (some IDs differ).
+// The Tools hub is registry-owned but not separately listed in public-apps.json.
+const byRoute = new Map(tools.map((tool) => [tool.route, tool]));
+for (const app of (publicApps.apps ?? []).filter((entry) => entry.repository === "dtfgenetics/Tools" && entry.route)) {
+  const tool = byRoute.get(app.route);
+  if (!tool) {
+    errors.push(`missing tool execution entry for deployed Tools route: ${app.route}`);
+    continue;
+  }
+  if (tool.canonical?.repo !== app.repository || tool.canonical?.path !== app.sourcePath) {
+    errors.push(`tool execution/deployment ownership mismatch for ${app.route}`);
   }
 }
 
