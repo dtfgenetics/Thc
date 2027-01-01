@@ -2,7 +2,7 @@
 
 > GENERATED FROM data/game-registry-v2.json. Do not manually edit this file; run `npm run games:registry:docs`.
 
-Updated: 2026-10-09
+Updated: 2027-01-01
 
 Tracked games: **31**  
 Concept bank: **18**
@@ -18,7 +18,7 @@ Concept bank: **18**
 | Grow Room Confessions | `grower-conversations` | dtfgenetics/Thc | /games/grower-conversations/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Grow Room Defense | `grow-room-defense` | dtfgenetics/Thc | /games/grow-room-defense/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Harvest Hustle | `harvest-hustle` | dtfgenetics/Thc | /games/harvest-hustle/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
-| High IQ — Test Higher Cognition | `high-iq` | dtfgenetics/Thc | /games/high-iq/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
+| High IQ — Test Higher Cognition | `high-iq` | dtfgenetics/Thc | /games/high-iq/ | `public-verified` | dtfgenetics/Thc | Continue source-backed question review and verify each future release against the live route. |
 | High Land: The Sweet Escape | `high-land` | dtfgenetics/Thc | /games/high-land/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | High Life: From Bagseed to Legacy | `high-life` | dtfgenetics/Thc | /games/high-life/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | High Lines | `high-lines` | dtfgenetics/Thc | /games/high-lines/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |

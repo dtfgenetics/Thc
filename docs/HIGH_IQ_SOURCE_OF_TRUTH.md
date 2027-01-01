@@ -26,7 +26,7 @@ The approved v2.2 Drive production package remains registered in `games/high-iq/
 
 The v2.2 workbook is provenance, not the current browser question-count ceiling. GitHub-owned source-backed expansions preserve their own record versions instead of rewriting the historical workbook record.
 
-## Current browser release candidate
+## Current browser production release
 
 - Dataset version: **v2.4**.
 - Approved/PASS questions: **200**.
@@ -41,6 +41,9 @@ The v2.2 workbook is provenance, not the current browser question-count ceiling.
 - Canonical machine-readable question/source chunks: `games/high-iq/data/`.
 - Deployable browser runtime: `site/public-route-patch/games/high-iq/`.
 - Canonical URL: `https://dtfseeds.com/games/high-iq/`.
+- Production route verified on 2027-01-01 against source revision `a6bec923ed6923f3f1c8674ec5cab1f3f23dcebe`.
+- The protected DTFSeeds Resource Production Gateway and dedicated High IQ publisher completed successfully (gateway run [53195964750](https://github.com/dtfgenetics/Thc/actions/runs/53195964750), publisher run [53196108381](https://github.com/dtfgenetics/Thc/actions/runs/53196108381)).
+- The live route passed cache-busted HTTP and release-marker checks. A browser gameplay playtest is not recorded by these deployment checks.
 
 The browser runtime reads the manifest-declared chunk lists rather than assuming a fixed question count, so future reviewed expansions can be added without rewriting gameplay code.
 

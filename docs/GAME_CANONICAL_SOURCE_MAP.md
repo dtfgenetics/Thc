@@ -2,7 +2,7 @@
 
 > GENERATED FROM data/game-registry-v2.json. Compatibility view only; the JSON registry is authoritative.
 
-Updated: 2026-10-09
+Updated: 2027-01-01
 
 | Game | Public route | Canonical repository | Canonical source | Integration / packaged owner | Release state |
 | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Updated: 2026-10-09
 | Grow Room Confessions | /games/grower-conversations/ | dtfgenetics/Thc | games/grower-conversations | dtfgenetics/Thc · site/public-route-patch/games/grower-conversations · local-static | `public-unverified` |
 | Grow Room Defense | /games/grow-room-defense/ | dtfgenetics/Thc | games/grow-room-defense | dtfgenetics/Thc · site/public-route-patch/games/grow-room-defense · local-static | `public-unverified` |
 | Harvest Hustle | /games/harvest-hustle/ | dtfgenetics/Thc | games/harvest-hustle | dtfgenetics/Thc · site/public-route-patch/games/harvest-hustle · local-static | `public-unverified` |
-| High IQ — Test Higher Cognition | /games/high-iq/ | dtfgenetics/Thc | games/high-iq, site/public-route-patch/games/high-iq | dtfgenetics/Thc · site/public-route-patch/games/high-iq · local-static | `public-unverified` |
+| High IQ — Test Higher Cognition | /games/high-iq/ | dtfgenetics/Thc | games/high-iq, site/public-route-patch/games/high-iq | dtfgenetics/Thc · site/public-route-patch/games/high-iq · local-static | `public-verified` |
 | High Land: The Sweet Escape | /games/high-land/ | dtfgenetics/Thc | apps/high-land-web | dtfgenetics/Thc · apps/high-land-web · local-build | `public-unverified` |
 | High Life: From Bagseed to Legacy | /games/high-life/ | dtfgenetics/Thc | games/high-life | dtfgenetics/Thc · site/public-route-patch/games/high-life · local-static | `public-unverified` |
 | High Lines | /games/high-lines/ | dtfgenetics/Thc | games/high-lines | dtfgenetics/Thc · site/public-route-patch/games/high-lines · local-static | `public-unverified` |
