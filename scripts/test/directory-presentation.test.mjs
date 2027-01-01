@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {renderDirectoryGrid} from '../lib/directory-presentation.mjs';
+import {renderDirectoryGrid,renderDirectoryHeader} from '../lib/directory-presentation.mjs';
 const registry=JSON.parse(await readFile(new URL('../../data/public-navigation.json',import.meta.url),'utf8'));
 test('home has six distinct public destinations and no commerce',()=>{
  const tiles=registry.directoryPresentation.home;
@@ -19,4 +19,21 @@ test('renderer escapes text and separates decorative image from label',()=>{
  assert.ok(html.includes('alt=""'));
  assert.ok(html.includes('href="/learn/"'));
  assert.throws(()=>renderDirectoryGrid([{label:'Bad',route:'javascript:alert(1)'}]));
+});
+
+test('all directory headers use canonical search and accessible navigation',()=>{
+ for(const title of ['DTF Seeds','THC Lab','Game Hub','Genetics','Community']){
+  const html=renderDirectoryHeader(title,registry.directoryPresentation.header.searchRoute);
+  assert.match(html, /href="\/learn\/search\/" aria-label="Search directory"/);
+  assert.ok(html.indexOf('Search directory')<html.indexOf('<h1>'));
+  assert.ok(html.includes('<h1>'+title+'</h1>'));
+  assert.match(html,/href="\/" aria-label="Home"/);
+ }
+ assert.throws(()=>renderDirectoryHeader('Invalid','https://example.com'));
+});
+test('artwork paths reject external and non-WebP sources',()=>{
+ const tiles=[{label:'Lab',route:'/learn/',artwork:'lab'}];
+ for(const path of ['https://example.com/lab.webp','/assets/lab.png','/assets/../lab.webp']){
+  assert.throws(()=>renderDirectoryGrid(tiles,{lab:path}));
+ }
 });
