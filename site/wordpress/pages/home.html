@@ -1,26 +1,26 @@
 <!-- production-reconcile: 2026-10-06 -->
 <!-- Canonical homepage: THC Lab discovery; stable public route ownership. -->
 <style id="dtf-home-v2-css">
-.dtf-home-v2{--bg:#07170f;--panel:#102d1d;--text:#f7f4ea;--muted:#b8c7bc;--gold2:#f0d887;--line:rgba(255,255,255,.15);--line-gold:rgba(213,177,90,.36);--max:1180px;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.dtf-home-v2{--bg:#080d09;--panel:#122419;--text:#e9ece7;--muted:#b8c7bc;--gold2:#f0d887;--accent:#8dda36;--line:rgba(255,255,255,.15);--line-gold:rgba(213,177,90,.36);--max:1440px;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .dtf-home-v2 *{box-sizing:border-box;min-width:0}
 body:has(.dtf-home-v2) :where(.wp-block-post-title,.entry-title,.page-title){display:none!important}
 :where(.entry-content,.wp-block-post-content).is-layout-constrained>.dtf-home-v2{width:100%!important;max-width:none!important;margin-inline:0!important}
 .dtf-home-v2 .wrap{width:min(var(--max),calc(100% - 2 * var(--dtf-layout-gutter,clamp(14px,3vw,40px))));margin-inline:auto}
 .dtf-home-v2 .hero{padding:clamp(28px,5vw,64px) 0;background:radial-gradient(ellipse at 84% 0%,#173b25 0%,transparent 45%),var(--bg)}
 .dtf-home-v2 h1,.dtf-home-v2 h2{font-family:inherit;margin:0;text-wrap:balance}
-.dtf-home-v2 h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;letter-spacing:-.035em;max-width:24ch}
+.dtf-home-v2 h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;letter-spacing:-.035em;max-width:24ch;margin-inline:auto;text-align:center}
 .dtf-home-v2 .kicker{margin:0 0 10px;color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.dtf-home-v2 .lede{margin:12px 0 0;max-width:62ch;color:var(--muted);font-size:1.05rem;line-height:1.6}
-.dtf-home-v2 .home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:680px;margin-top:24px}
+.dtf-home-v2 .lede{margin:12px 0 0;max-width:62ch;color:var(--muted);font-size:1.05rem;line-height:1.6;margin-inline:auto;text-align:center}
+.dtf-home-v2 .home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:820px;margin:24px auto 0}
 .dtf-home-v2 .home-search label{grid-column:1/-1;font-size:.9rem;font-weight:700;color:var(--text)}
-.dtf-home-v2 .home-search input{width:100%;min-height:50px;border:1px solid #a0b6a5;border-radius:10px;padding:10px 14px;background:#fff;color:#102b1a;font:inherit;font-size:16px}
-.dtf-home-v2 .home-search button{min-height:50px;padding:0 18px;border:1px solid #d6eabc;border-radius:10px;background:#d6eabc;color:#102b1a;font:inherit;font-weight:800;cursor:pointer}
+.dtf-home-v2 .home-search input{width:100%;min-height:50px;border:1px solid #a0b6a5;border-radius:10px;padding:10px 14px;background:#101b13;color:var(--text);font:inherit;font-size:16px}
+.dtf-home-v2 .home-search button{min-height:50px;padding:0 18px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#080d09;font:inherit;font-weight:800;cursor:pointer}
 .dtf-home-v2 .home-destinations{margin-top:clamp(24px,4vw,42px)}
 .dtf-home-v2 .home-destinations h2{font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:-.015em;margin-bottom:12px}
 .dtf-home-v2 .lab-group{border:1px solid var(--line-gold);border-radius:18px;background:rgba(16,45,29,.65);padding:clamp(14px,2.5vw,26px)}
 .dtf-home-v2 .destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .dtf-home-v2 .destination-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 14px 12px;display:flex;flex-direction:column}
-.dtf-home-v2 .destination-primary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;color:var(--gold2);font-size:1.05rem;font-weight:800;line-height:1.35;text-decoration:none}
+.dtf-home-v2 .destination-primary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;color:var(--accent);font-size:1.05rem;font-weight:800;line-height:1.35;text-decoration:none}
 .dtf-home-v2 .destination-primary span{font-size:1.1rem;flex-shrink:0}
 .dtf-home-v2 .destination-links{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--line);padding-top:4px;margin-top:auto}
 .dtf-home-v2 .destination-links a,.dtf-home-v2 .home-shortcuts a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.9rem;line-height:1.35;color:var(--text);text-decoration:underline;text-underline-offset:3px}
@@ -37,13 +37,17 @@ body:has(.dtf-home-v2) :where(.wp-block-post-title,.entry-title,.page-title){dis
 .dtf-home-v2 .legal{padding:18px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.6}
 @media(max-width:760px){.dtf-home-v2 .destination-grid{grid-template-columns:1fr}.dtf-home-v2 .destination-card{padding:6px 12px 8px}.dtf-home-v2 .home-shortcuts strong{flex-basis:100%;padding-top:8px}}
 @media(max-width:340px){.dtf-home-v2 .home-search{grid-template-columns:1fr}}
+.dtf-home-v2 .kicker{text-align:center}
+.dtf-home-v2 .destination-card{border-color:rgba(141,218,54,.32)}
+.dtf-home-v2 .home-search input::placeholder{color:var(--muted)}
+@media(min-width:480px) and (max-width:760px){.dtf-home-v2 .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <main class="dtf-home-v2" data-dtf-layout="home-v3" data-dtf-home-design="thc-lab-v1">
   <section class="hero" aria-labelledby="dtf-home-title">
     <div class="wrap">
       <p class="kicker">DTF Genetics · Teaching Healthy Cultivation</p>
-      <h1 id="dtf-home-title">Genetics first. Learn the plant behind the pack.</h1>
+      <h1 id="dtf-home-title">Learn · Grow · Breed · Explore</h1>
       <p class="lede">Learn, explore interactive atlases, and find tools in one place.</p>
       <form class="home-search" role="search" method="get" action="/learn/search/" aria-label="Search THC Lab from the homepage">
         <label for="dtf-home-search-query">Search the encyclopedia and tools</label>
