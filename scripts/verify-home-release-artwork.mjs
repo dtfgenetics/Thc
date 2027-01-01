@@ -28,14 +28,15 @@ export function verifyHomeSalesHold(html, attempt = 1) {
   const end = root ? rendered.indexOf('</main>', root.index) : -1;
   const section = end >= 0 ? rendered.slice(root.index, end) : '';
   const links = [...section.matchAll(/<a\b[^>]*>/gi)].map(m => getHtmlAttribute(m[0], 'href')).filter(Boolean);
-  const routesOk = ['/learn/', '/courses/', '/tools/', '/atlas/', '/terpene-atlas/', '/seeds/', '/games/', '/community/'].every(route => links.includes(route));
+  const directory = [...section.matchAll(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi)].filter(m => getHtmlAttribute(m[0].match(/^<nav\b[^>]*>/i)[0], 'aria-label') === 'Explore DTF Genetics');
+  const destinations = directory.length === 1 ? [...directory[0][0].matchAll(/<a\b[^>]*>/gi)].map(m => getHtmlAttribute(m[0], 'href')) : [];
+  const expected = ['/learn/', '/games/', '/seeds/', '/community/', '/gallery/', '/about/'];
+  const routesOk = destinations.length === expected.length && new Set(destinations).size === expected.length && expected.every(route => destinations.includes(route));
   const hold = /Seed sales temporarily on hold/i.test(section);
   const noPurchases = !links.some(href => /^(?:https?:\/\/[^/]+)?\/(?:shop|product|cart|checkout)(?:\/|\?|$)|[?&]add-to-cart=/i.test(href));
   const noListings = !/(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(section);
-  const lab = /class=["']lab-group["']/.test(section) && /THC Lab/.test(section);
-  const searchForm = [...section.matchAll(/<form\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0], 'action') === '/learn/search/' && getHtmlAttribute(m[0], 'method') === 'get');
-  const searchQuery = [...section.matchAll(/<input\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0],'name')==='q' && getHtmlAttribute(m[0],'type')==='search');
-  const search = searchForm && searchQuery;
+  const lab = directory.length === 1 && /THC Lab/.test(directory[0][0]);
+  const search = [...section.matchAll(/<a\b[^>]*>/gi)].some(m => getHtmlAttribute(m[0], 'href') === '/learn/search/' && getHtmlAttribute(m[0], 'aria-label') === 'Search directory');
   return {attempt, bytes:html.length, sectionBytes:section.length, routesOk, hold, noPurchases, noListings, lab, search, ok:Boolean(section)&&routesOk&&hold&&noPurchases&&noListings&&lab&&search};
 }
 
