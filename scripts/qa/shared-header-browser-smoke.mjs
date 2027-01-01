@@ -8,7 +8,24 @@ import { getWordPressSitewideHeaderBlock } from '../lib/sitewide-header-template
 const extraStyles = ['responsive-layout-v1', 'sitewide-ux-polish-v1']
   .map(id=>`<style id="dtf-${id}">${readFileSync(new URL('../../site/wordpress/assets/'+id+'.css', import.meta.url), 'utf8')}</style>`).join('');
 const fixture = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared header test</title></head><body>${getWordPressSitewideHeaderBlock(extraStyles)}<main id="main"><h1>Local navigation fixture</h1><button id="outside">Outside navigation</button></main></body></html>`;
-const server = http.createServer((_req,res)=>{res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fixture);});
+const readProject = path => readFileSync(new URL('../../'+path, import.meta.url), 'utf8');
+const homeFixture = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THC Lab homepage fixture</title><style>body{margin:0}</style></head><body>${getWordPressSitewideHeaderBlock(extraStyles)}${readProject('site/wordpress/pages/home.html')}</body></html>`;
+const searchRoot='site/public-route-patch';
+const routes = new Map([
+  ['/qa-home/', ['text/html',homeFixture]],
+  ['/learn/search/', ['text/html',readProject(searchRoot+'/learn/search/index.html')]],
+  ['/learn/search/search-v1.mjs', ['text/javascript',readProject(searchRoot+'/learn/search/search-v1.mjs')]],
+  ['/learn/search/thc-search-explain-v1.mjs', ['text/javascript',readProject(searchRoot+'/learn/search/thc-search-explain-v1.mjs')]],
+  ['/assets/vendor/fuse-7.1.0.min.mjs', ['text/javascript',readProject(searchRoot+'/assets/vendor/fuse-7.1.0.min.mjs')]],
+  ['/learn/search/search-index.json', ['application/json',readProject(searchRoot+'/learn/search/search-index.json')]],
+  ['/learn/encyclopedia/encyclopedia-index.json', ['application/json',readProject(searchRoot+'/learn/encyclopedia/encyclopedia-index.json')]],
+]);
+const server = http.createServer((req,res)=>{
+  const pathname=new URL(req.url,'http://localhost').pathname;
+  const [type,body]=routes.get(pathname)||['text/html',fixture];
+  res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});
+  res.end(body);
+});
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
 const origin = `http://127.0.0.1:${server.address().port}`;
 let browser;
@@ -88,6 +105,41 @@ try {
     await checkOverflow(page,width);
     assert.deepEqual(errors,[],`Browser errors at ${width}px`);
     console.log(JSON.stringify({width,primaryLinks:7,dropdowns:4,keyboard:true,overflow:false}));
+    await page.close();
+  }
+  // Exercise the actual canonical Home and the same search runtime/index shipped
+  // by the repository, at multiple phone and desktop widths. No live writes.
+  for(const width of [320,390,768,1280]){
+    const page=await browser.newPage({viewport:{width,height:844}});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+    await page.goto(origin+'/qa-home/',{waitUntil:'load'});
+    const lab=page.getByRole('heading',{name:'THC Lab',exact:true});
+    assert.ok(await lab.isVisible(),'THC Lab must be visible on Home');
+    const links=page.locator('.home-destinations a');
+    assert.equal(await links.count(),18);
+    for(const link of await links.all()){
+      const box=await bounds(link,width,'Home discovery link');
+      assert.ok(box.height>=43.5,'Home discovery link must have a 44px target');
+    }
+    await checkOverflow(page,width);
+    assert.equal(await page.locator('.release-grid,.release-card').count(),0);
+    const input=page.locator('#dtf-home-search-query');
+    await bounds(input,width,'Home search');
+    await input.fill('VPD');
+    await Promise.all([page.waitForURL(url=>url.pathname==='/learn/search/'&&url.searchParams.get('q')==='VPD'),page.locator('.home-search button').click()]);
+    const panel=page.locator('.search-recommendations');
+    await panel.waitFor({state:'visible'});
+    await bounds(panel,width,'Matching tools');
+    assert.ok(await panel.locator('a[href="/vpd-chart/"]').count(),'VPD query must recommend the existing VPD tool');
+    assert.ok(await page.locator('.search-card').count()>0,'Education search returns ranked resources');
+    await page.locator('button[data-search-filter="Encyclopedia"]').click();
+    assert.equal(await panel.count(),0,'Tool recommendations must not clutter the Encyclopedia-only view');
+    assert.ok(await page.locator('.search-card').count()>0,'VPD must find encyclopedia entries');
+    await checkOverflow(page,width);
+    assert.deepEqual(errors,[],`Homepage/search browser errors at ${width}px`);
+    console.log(JSON.stringify({width,homeLinks:18,query:'VPD',matchedTool:true,encyclopedia:true,overflow:false}));
     await page.close();
   }
   // Native disclosure and GET search are usable if the runtime never boots.
