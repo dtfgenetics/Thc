@@ -15,6 +15,8 @@ on:
       - scripts/reconcile-wordpress-learning-v3-ownership.mjs
       - scripts/wordpress-ipv4-fetch-bootstrap.mjs
       - scripts/fix-wordpress-home-release-visuals.mjs
+      - site/wordpress/pages/home.html
+      - scripts/verify-home-release-artwork.mjs
       - scripts/wordpress-transient-fetch-bootstrap.mjs
       - scripts/flush-hostinger-litespeed-mcp.mjs
       - site/wordpress/education/topic-literature.json
@@ -96,9 +98,9 @@ jobs:
           grep -Fq '[wordpress-ipv4]' scripts/wordpress-ipv4-fetch-bootstrap.mjs
           grep -Fq 'exactly one published WordPress owner' scripts/reconcile-wordpress-learning-v3-ownership.mjs
           grep -Fq 'data-dtf-topic=' scripts/reconcile-wordpress-learning-v3-ownership.mjs
-          grep -Fq 'dtf-strain-card-blue-mango-f2-regular' scripts/run-learning-v3-production.mjs
-          grep -Fq 'dtf-strain-card-blue-mango-f2-feminized' scripts/run-learning-v3-production.mjs
-          grep -Fq 'dtf-strain-card-blue-bubblegum-f1-regular' scripts/run-learning-v3-production.mjs
+          grep -Fq 'Learning V3 canonical THC Lab homepage source contract drifted' scripts/run-learning-v3-production.mjs
+          node scripts/test-home-sales-hold.mjs
+          node scripts/test-home-owner-usability.mjs
           grep -Fq 'data-dtf-learning-map="v4"' scripts/improve-wordpress-learning-v4.mjs
           grep -Fq 'Start with the question you are trying to answer.' scripts/improve-wordpress-learning-v4.mjs
           grep -Fq 'data-dtf-layout="learn-v3"' scripts/improve-wordpress-learning-v4.mjs
@@ -196,11 +198,11 @@ jobs:
           grep -Fq 'overflow-x:auto' scripts/rebuild-wordpress-shared-shell-v3.mjs
           grep -Fq 'water-root-zone' scripts/run-learning-v3-production.mjs
           grep -Fq 'plant-health-ipm' scripts/run-learning-v3-production.mjs
-          grep -Fq '/seeds/' scripts/rebuild-wordpress-learning-experience-v3.mjs
+          grep -Fq '/seeds/' site/wordpress/pages/home.html
           grep -Fq '/learn/start-here/' scripts/rebuild-wordpress-learning-experience-v3.mjs
-          grep -Fq '/growlens/' scripts/rebuild-wordpress-learning-experience-v3.mjs
+          grep -Fq '/growlens/' site/wordpress/pages/home.html
           grep -Fq '/thc-grow-doc/' scripts/rebuild-wordpress-learning-experience-v3.mjs
-          grep -Fq '/gallery/' scripts/rebuild-wordpress-learning-experience-v3.mjs
+          grep -Fq '/gallery/' site/wordpress/pages/home.html
           for route in / /learn/ /shop/; do
             body="$RUNNER_TEMP/shell-$(echo "$route" | tr '/' '_' | tr -cd '[:alnum:]_').html"
             ok=0
@@ -256,25 +258,14 @@ jobs:
               --header 'Cache-Control: no-cache, no-store, max-age=0' \
               --header 'Pragma: no-cache' \
               "https://dtfseeds.com/?dtf_v3_genetics=${GITHUB_RUN_ID}-${attempt}" --output "$home_body"
-            if \
-              grep -Fq 'data-dtf-layout="home-v3"' "$home_body" && \
-              grep -Fq 'Blue Mango F2 Regular DTF Genetics strain card' "$home_body" && \
-              grep -Fq 'Blue Mango F2 Feminized DTF Genetics strain card' "$home_body" && \
-              grep -Fq 'Blue Bubblegum F1 Regular DTF Genetics strain card' "$home_body" && \
-              grep -Fq 'Seed sales are temporarily on hold.' "$home_body" && \
-              grep -Fq 'purchasing is unavailable.' "$home_body" && \
-              grep -Fq 'href="/seeds/blue-mango/"' "$home_body" && \
-              grep -Fq 'href="/seeds/blue-bubblegum/"' "$home_body" && \
-              ! grep -Fq 'href="/product/10-regular-f2-blue-mango-seeds/"' "$home_body" && \
-              ! grep -Fq 'href="/product/10-feminized-f2-blue-mango-x/"' "$home_body" && \
-              ! grep -Fq 'href="/product/10-reg-f1-blueberry-bubblegum/"' "$home_body"; then
+            if node scripts/verify-home-release-artwork.mjs "$home_body" "$attempt"; then
               ok=1
               break
             fi
             sleep 6
           done
           [[ "$ok" -eq 1 ]] || {
-            echo 'Learning V3 Home did not publish the reviewed genetics hero/current-release artwork.' >&2
+            echo 'Learning V3 Home did not publish the canonical THC Lab sales-hold design.' >&2
             grep -oiE 'Blue Mango[^<]{0,120}|Blue Bubblegum[^<]{0,120}' "$home_body" | head -50 >&2 || true
             exit 1
           }
@@ -339,7 +330,7 @@ jobs:
               'Older visual-polish compatibility workflows no longer own or rewrite Learn.',
               'Before publication, every Learning subject slug must have a single published WordPress owner under the canonical Learn page and the exact /learn/<subject>/ permalink. Duplicate published owners fail closed instead of being guessed.',
               'Shared-shell, ownership, and Learning hierarchy WordPress REST calls are forced over IPv4 on GitHub runners to avoid the recurring Hostinger IPv6-unreachable/IPv4 timeout aggregate failure.',
-              'After Learning verifies, the final Home release-card reconciler is invoked as a reusable workflow so the production chain does not exceed GitHub workflow_run depth limits.'
+              'After Learning verifies, the read-only final Home sales-hold guard is invoked as a reusable workflow so the production chain does not exceed GitHub workflow_run depth limits.'
             ].join('\n');
             try {
               await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: 220, body });

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { verifyHomeReleaseArtwork } from './verify-home-release-artwork.mjs';
+import { verifyHomeReleaseArtwork, verifyHomeSalesHold } from './verify-home-release-artwork.mjs';
 
 const {cards} = JSON.parse(readFileSync('site/wordpress/products/strain-card-images.json','utf8'));
 const article = card => `<article class="release"><img class="dtf-img dtf-release-card-image" src="https://example.com/card.jpg" alt="${card.altText}" style="aspect-ratio:2/3;object-fit:contain"><a href="${card.canonicalName === 'Blue Bubblegum' ? '/seeds/blue-bubblegum/' : '/seeds/blue-mango/'}">Explore genetics</a></article>`;
@@ -27,3 +27,15 @@ const workflow = readFileSync('.github/workflows/wordpress-home-release-visuals.
 assert.ok(workflow.includes('node scripts/verify-home-release-artwork.mjs "$body" "$attempt"'));
 assert.ok(!workflow.includes("html.indexOf('Current releases')"));
 console.log('Home release artwork: rendered section survives CSS decoys; missing, wrong and ambiguous artwork fails closed.');
+
+const canonical = readFileSync('site/wordpress/pages/home.html','utf8');
+assert.ok(verifyHomeSalesHold(canonical).ok);
+for (const bad of [
+  canonical.replace('data-dtf-home-design="thc-lab-v1"','data-dtf-home-design="old"'),
+  canonical.replace('Seed sales temporarily on hold','Seed sales available'),
+  canonical.replace('href="/atlas/"','href="/product/example/"'),
+  canonical.replace('<p class="sales-hold-notice"', '<div class="release-grid">old listing</div><p class="sales-hold-notice"'),
+  '<!--'+canonical.replace(/<!--[\s\S]*?-->/g,'')+'-->',
+  section
+]) assert.equal(verifyHomeSalesHold(bad).ok,false);
+console.log('Active final verification rejects stale release cards and requires the canonical THC Lab sales-hold layout.');

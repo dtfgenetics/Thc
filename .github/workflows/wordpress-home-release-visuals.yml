@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Validate release visual inputs
+      - name: Validate canonical homepage sales-hold inputs
         shell: bash
         run: |
           set -euo pipefail
@@ -41,22 +41,10 @@ jobs:
           node --check scripts/fix-wordpress-home-release-visuals.mjs
           node --check scripts/flush-hostinger-litespeed-mcp.mjs
           node --check scripts/wordpress-transient-fetch-bootstrap.mjs
-          node - <<'NODE'
-          const fs = require('node:fs');
-          const data = JSON.parse(fs.readFileSync('site/wordpress/products/strain-card-images.json', 'utf8'));
-          if (!Array.isArray(data.cards) || data.cards.length !== 3) throw new Error('Expected exactly three current release-card records');
-          for (const card of data.cards) {
-            for (const key of ['productSlug','wordpressSlug','sourceUrl','altText','expectedWidth','expectedHeight']) {
-              if (!card[key]) throw new Error(`Missing ${key} for ${card.registryId || 'unknown card'}`);
-            }
-            if (Number(card.expectedWidth) !== 1024 || Number(card.expectedHeight) !== 1536) {
-              throw new Error(`Unexpected reviewed strain-card dimensions for ${card.registryId}`);
-            }
-          }
-          console.log('Release-card registry validated.');
-          NODE
+          node scripts/test-home-sales-hold.mjs
+          node scripts/test-home-release-artwork.mjs
 
-      - name: Apply exact strain cards to homepage current releases
+      - name: Verify stored homepage sales hold without mutation
         shell: bash
         run: |
           set -euo pipefail
@@ -69,7 +57,7 @@ jobs:
           set -euo pipefail
           node scripts/flush-hostinger-litespeed-mcp.mjs
 
-      - name: Verify visitor-facing homepage release artwork
+      - name: Verify visitor-facing homepage release artwork and sales hold
         shell: bash
         run: |
           set -euo pipefail
@@ -99,7 +87,7 @@ jobs:
           done
 
           [[ "$ok" -eq 1 ]] || {
-            echo 'Homepage release artwork did not converge after cache purge using the IPv4 visitor path.' >&2
+            echo 'Homepage THC Lab sales-hold layout did not converge after cache purge using the IPv4 visitor path.' >&2
             cat "$result" >&2 || true
             grep -oiE 'Current releases[^<]{0,180}|Blue Mango[^<]{0,180}|Blue Bubblegum[^<]{0,180}|dtf-release-card-image' "$body" | head -80 >&2 || true
             exit 1
@@ -117,13 +105,13 @@ jobs:
               ? 'Learning Experience V3 reusable-workflow handoff'
               : 'manual dispatch';
             const body = [
-              '## Homepage release-card visual reconciliation',
+              '## Homepage THC Lab sales-hold verification',
               '',
               `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               `Result: **${process.env.STATUS}**`,
               `Source: ${source}`,
               '',
-              'This final-owner guard is called directly from Learning Experience V3, maps the three current homepage release cards to the exact reviewed WordPress strain-card media from strain-card-images.json, preserves the 2:3 portrait artwork without cropping, purges Hostinger/LiteSpeed, and verifies the cache-busted public homepage over IPv4 until the final artwork and release heading are visible or the strict verification window expires.'
+              'This final-owner guard verifies the stored THC Lab homepage without mutating it, purges Hostinger/LiteSpeed, and confirms the current no-listing homepage from anonymous cache-busted IPv4 requests.',
             ].join('\n');
             try {
               await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: 220, body });

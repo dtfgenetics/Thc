@@ -1,7 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
-import { reviewedGeneticsMedia } from './lib/reviewed-genetics-media.mjs';
 
 // Canonical owner-chain trigger: V3 base owners -> V4 guided learning -> subject V6 finalizers.
 const sourcePath = process.env.CANONICAL_TOPIC_LITERATURE_PATH || 'site/wordpress/education/topic-literature.json';
@@ -165,50 +164,12 @@ if (!publisher.includes(originalPlaceholderCss) && !publisher.includes(brandedPl
 }
 publisher = publisher.replace(originalPlaceholderCss, brandedPlaceholderCss);
 
-// Home is genetics-first. Reviewed release slots and the main hero must never use generic cultivation art.
-const originalReleaseImages = `const releaseImages = {
-  mangoRegular: chooseMedia(media, [['flower', 'anatomy'], ['trichome']], used) || fallbackHero,
-  mangoFem: chooseMedia(media, [['trichome'], ['flower']], used) || fallbackHero,
-  bubblegum: chooseMedia(media, [['sex', 'expression'], ['genetics']], used) || fallbackHero
-};`;
-const strainCardRegistry = JSON.parse(await readFile('site/wordpress/products/strain-card-images.json', 'utf8'));
-if (!Array.isArray(strainCardRegistry.cards) || strainCardRegistry.cards.length !== 3) {
-  throw new Error('Expected the three reviewed homepage release cards');
+// Never reconstruct a competing homepage from media records during the sales hold.
+// The owner publishes the canonical editorial HTML and validates its design before writing.
+if (!publisher.includes("return readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');") ||
+    !publisher.includes('refusing to publish stale homepage seed listings')) {
+  throw new Error('Learning V3 canonical THC Lab homepage source contract drifted');
 }
-const reviewedReleaseImages = `const reviewedStrainCards = ${JSON.stringify(strainCardRegistry.cards)};
-${reviewedGeneticsMedia.toString()}
-const releaseImages = {
-  mangoRegular: reviewedGeneticsMedia(reviewedStrainCards, media, 'dtf-strain-card-blue-mango-f2-regular'),
-  mangoFem: reviewedGeneticsMedia(reviewedStrainCards, media, 'dtf-strain-card-blue-mango-f2-feminized'),
-  bubblegum: reviewedGeneticsMedia(reviewedStrainCards, media, 'dtf-strain-card-blue-bubblegum-f1-regular')
-};
-const reviewedGeneticsHero = releaseImages.mangoRegular;`;
-if (!publisher.includes(originalReleaseImages) && !publisher.includes(reviewedReleaseImages)) {
-  throw new Error('Could not locate the Learning V3 Home release-image selector; refusing to publish education art into genetics positions.');
-}
-publisher = publisher.replace(originalReleaseImages, reviewedReleaseImages);
-
-// The final Home owner verifies this copy after restoring the three real cards.
-// Its retired premium-art predecessor must not be required to set the heading.
-const releaseHeading = 'Current releases, shown with the real strain cards.';
-if (!publisher.includes('Current genetics stay simple and direct.') && !publisher.includes(releaseHeading)) {
-  throw new Error('Could not locate the Home release heading required by the final visual owner.');
-}
-publisher = publisher.replace('Current genetics stay simple and direct.', releaseHeading);
-
-const originalReleaseCss = `.v3 .release img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}`;
-const reviewedReleaseCss = `.v3 .release img{display:block;width:100%;aspect-ratio:2/3;object-fit:contain;background:#fff;padding:10px}.v3 .hero-media img{object-fit:contain!important;background:#fff!important;padding:10px}`;
-if (!publisher.includes(originalReleaseCss) && !publisher.includes(reviewedReleaseCss)) {
-  throw new Error('Could not locate the Learning V3 Home release image CSS.');
-}
-publisher = publisher.replace(originalReleaseCss, reviewedReleaseCss);
-
-const originalHomeHero = "<div class=\"hero-media\">${img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div>";
-const reviewedHomeHero = "<div class=\"hero-media\">${img(reviewedGeneticsHero, 'Blue Mango F2 Regular DTF Genetics strain card', { ratio: '2/3', eager: true, sizes: '(max-width: 980px) calc(100vw - 48px), 540px' })}</div>";
-if (!publisher.includes(originalHomeHero) && !publisher.includes(reviewedHomeHero)) {
-  throw new Error('Could not locate the Learning V3 Home hero image slot.');
-}
-publisher = publisher.replace(originalHomeHero, reviewedHomeHero);
 
 // WordPress/LiteSpeed can briefly serve the pre-write topic page after the REST update. Keep the
 // visitor-facing requirement strict, but poll cache-busted public HTML before treating propagation

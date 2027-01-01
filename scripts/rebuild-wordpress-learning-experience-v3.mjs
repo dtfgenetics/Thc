@@ -334,39 +334,17 @@ function topicImage(topic, reserve = true) {
 
 const topicImages = Object.fromEntries(topics.map(topic => [topic.id, topicImage(topic)]));
 const fallbackHero = chooseMedia(media, [['plant', 'anatomy'], ['whole', 'plant'], ['flower', 'anatomy']], used) || Object.values(topicImages).find(Boolean) || null;
-const releaseImages = {
-  mangoRegular: chooseMedia(media, [['flower', 'anatomy'], ['trichome']], used) || fallbackHero,
-  mangoFem: chooseMedia(media, [['trichome'], ['flower']], used) || fallbackHero,
-  bubblegum: chooseMedia(media, [['sex', 'expression'], ['genetics']], used) || fallbackHero
-};
-
 const route = id => topicById[id]?.route || '/learn/';
 const title = id => topicById[id]?.title || id;
 const summary = id => topicById[id]?.summary || '';
-
-function releaseCard({ tag, name, lineage, href, image }) {
-  return `<article class="release">${img(image, `${name} genetics reference`, { ratio: '16/10', sizes: '(max-width: 620px) calc(100vw - 48px), (max-width: 980px) 45vw, 370px' })}<div class="release-copy"><span class="pill">${esc(tag)}</span><h3>${esc(name)}</h3><p><strong>${esc(lineage)}</strong></p>${textLink(href, 'Open release')}</div></article>`;
-}
 
 function subjectMini(topic) {
   return `<article class="subject-mini"><span class="pill">THC subject</span><h3>${esc(topic.title)}</h3><p>${esc(topic.summary)}</p>${textLink(topic.route, 'Open subject')}</article>`;
 }
 
-function buildHome() {
-  const biology = topicById['plant-biology'];
-  const environment = topicById['environment-vpd'];
-  const nutrition = topicById['nutrition-media'];
-  return `${css}<div class="v3" data-dtf-layout="home-v3">
-  <section class="hero"><div class="wrap hero-grid"><div><p class="kicker">DTF Genetics · Dream the Future</p><h1>Genetics first. Learn the plant behind the pack.</h1><p class="lede">Explore our genetics library, education, tools, games and community.</p><nav class="home-task-nav" aria-label="Explore DTF Genetics"><h2>What would you like to do?</h2><div class="home-task-grid">${btn('/learn/', 'Learn', true)}${btn('/courses/', 'Take a course', false)}${btn('/tools/', 'Find a tool', false)}${btn('/seeds/', 'Genetics library', false)}${btn('/games/', 'Play games', false)}${btn('/community/', 'Community', false)}</div></nav></div><div class="hero-media">${img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div></div></section>
-
-  <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Current releases</p><h2>Current genetics stay simple and direct.</h2></div><p>Seed sales are temporarily on hold. These genetics profiles provide lineage and breeding context; purchasing is unavailable.</p></div><div class="release-grid">${releaseCard({ tag: 'F2 · Regular', name: 'Blue Mango', lineage: 'Somango XXL × Blueberry Butcher', href: '/seeds/blue-mango/', image: releaseImages.mangoRegular })}${releaseCard({ tag: 'F2 · Feminized', name: 'Blue Mango', lineage: 'Somango XXL × Blueberry Butcher', href: '/seeds/blue-mango/', image: releaseImages.mangoFem })}${releaseCard({ tag: 'F1 · Regular', name: 'Blue Bubblegum', lineage: 'Bubblegum Kush × Blueberry Butcher', href: '/seeds/blue-bubblegum/', image: releaseImages.bubblegum })}</div><div class="actions light-actions">${btn('/seeds/', 'Read genetics context', true)}<span class="v3-sales-hold" role="status">Seed sales temporarily on hold</span></div></div></section>
-
-  <section class="section dark"><div class="wrap"><div class="heading"><div><p class="eyebrow">Teaching Healthy Cultivation</p><h2>Understand the systems that control the plant.</h2></div><p>Browse featured plant-science topics or open the learning library.</p></div><details class="home-disclosure"><summary>Explore featured learning topics</summary><div class="primary-grid"><article class="feature">${img(topicImages[biology.id] || fallbackHero, biology.title, { ratio: '16/10' })}<div class="feature-copy"><span class="pill">Foundation 01</span><h3>${esc(biology.title)}</h3><p>${esc(biology.summary)}</p>${textLink(biology.route, 'Open plant biology')}</div></article><div class="stack"><article class="compact"><span class="pill">Foundation 02</span><h3>${esc(environment.title)}</h3><p>${esc(environment.summary)}</p>${textLink(environment.route, 'Open environment')}</article><article class="compact"><span class="pill">Foundation 03</span><h3>${esc(nutrition.title)}</h3><p>${esc(nutrition.summary)}</p>${textLink(nutrition.route, 'Open nutrition & media')}</article></div></div></details><div class="actions">${btn('/learn/', 'Open the learning system', true)}${btn('/courses/', 'View courses', false)}</div></div></section>
-
-  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Use the knowledge</p><h2>Observe → measure → compare → track.</h2></div><p>Open the tools directory or go directly to a research tool.</p></div><details class="home-disclosure"><summary>How observations and records are organized</summary><div class="path-grid"><article class="path"><h3>Observe</h3><p>Record symptom location, pattern, plant stage, recent changes, and progression.</p></article><article class="path"><h3>Measure</h3><p>Add environment, irrigation, root-zone conditions, pH/EC where relevant, and pest evidence.</p></article><article class="path"><h3>Compare</h3><p>Use Grow Doc and subject literature to compare plausible causes before acting.</p></article><article class="path"><h3>Track</h3><p>Document the correction and watch new growth so the interpretation can be tested.</p></article></div></details><div class="actions light-actions">${btn('/thc-grow-doc/', 'Open Grow Doc', true)}${btn('/growlens/', 'Open GrowLens', false)}${btn('/tools/', 'View all tools', false)}</div></div></section>
-
-  <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Community & play</p><h2>Community and gallery</h2></div></div><div class="all-subjects"><article class="subject-mini"><h3>DTF Community</h3><p>Grow discussion, education, grow-offs, project feedback, testing, and creative participation.</p>${textLink('/community/', 'Open community')}</article><article class="subject-mini"><h3>Visual Gallery</h3><p>Browse approved plant science, genetics, tools, game development, and community visual work.</p>${textLink('/gallery/', 'Open gallery')}</article></div></div></section>
-  </div>`;
+async function buildHome() {
+  // Single canonical homepage source for both editorial and Learning owner lanes.
+  return readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');
 }
 
 function buildLearn() {
@@ -527,12 +505,17 @@ async function publicCheck(path, marker) {
 
 const home = await ensurePage('home', 'DTF Genetics | Dream the Future');
 const learn = await ensurePage('learn', 'Teaching Healthy Cultivation');
-const homeMarkup = buildHome();
+const homeMarkup = await buildHome();
 if (/href\s*=\s*["']\/(?:shop|product|cart|checkout)(?:\/|\?|["'])/i.test(homeMarkup)) {
   throw new Error('Seed-sales hold: refusing to republish purchasing links in the WordPress homepage');
 }
 if (!homeMarkup.includes('Seed sales temporarily on hold')) {
   throw new Error('Seed-sales hold: refusing to republish a homepage without the visible hold notice');
+}
+if (!homeMarkup.includes('data-dtf-home-design="thc-lab-v1"') ||
+    !homeMarkup.includes('class="lab-group"') ||
+    /(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(homeMarkup)) {
+  throw new Error('Seed-sales hold: refusing to publish stale homepage seed listings or an unrecognized THC Lab design');
 }
 await updatePage(home, homeMarkup, 'DTF Genetics | Dream the Future');
 

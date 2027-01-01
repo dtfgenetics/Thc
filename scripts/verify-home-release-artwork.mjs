@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { stripNonRenderedMarkup } from './lib/html-audit-markup.mjs';
+import { stripNonRenderedMarkup, getHtmlAttribute } from './lib/html-audit-markup.mjs';
 export const HOME_RELEASE_HEADING = 'Current releases, shown with the real strain cards.';
 
 export function verifyHomeReleaseArtwork(html, cards, attempt = 1) {
@@ -20,10 +20,25 @@ export function verifyHomeReleaseArtwork(html, cards, attempt = 1) {
   return {attempt, bytes:html.length, sectionBytes:section.length, classCount, routesOk, altOk, portraitOk, headingOk, ok};
 }
 
+/** Current public Home contract: no product listings, preserve navigation. */
+export function verifyHomeSalesHold(html, attempt = 1) {
+  const rendered = stripNonRenderedMarkup(html);
+  const roots = [...rendered.matchAll(/<main\b[^>]*>/gi)].filter(m => getHtmlAttribute(m[0], 'data-dtf-home-design') === 'thc-lab-v1');
+  const root = roots.length === 1 ? roots[0] : null;
+  const end = root ? rendered.indexOf('</main>', root.index) : -1;
+  const section = end >= 0 ? rendered.slice(root.index, end) : '';
+  const links = [...section.matchAll(/<a\b[^>]*>/gi)].map(m => getHtmlAttribute(m[0], 'href')).filter(Boolean);
+  const routesOk = ['/learn/', '/courses/', '/tools/', '/atlas/', '/terpene-atlas/', '/seeds/', '/games/', '/community/'].every(route => links.includes(route));
+  const hold = /Seed sales temporarily on hold/i.test(section);
+  const noPurchases = !links.some(href => /^(?:https?:\/\/[^/]+)?\/(?:shop|product|cart|checkout)(?:\/|\?|$)|[?&]add-to-cart=/i.test(href));
+  const noListings = !/(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(section);
+  const lab = /class=["']lab-group["']/.test(section) && /THC Lab/.test(section);
+  return {attempt, bytes:html.length, sectionBytes:section.length, routesOk, hold, noPurchases, noListings, lab, ok:Boolean(section)&&routesOk&&hold&&noPurchases&&noListings&&lab};
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = readFileSync(process.argv[2], 'utf8');
-  const {cards} = JSON.parse(readFileSync('site/wordpress/products/strain-card-images.json', 'utf8'));
-  const result = verifyHomeReleaseArtwork(html, cards, Number(process.argv[3] || 1));
+  const result = verifyHomeSalesHold(html, Number(process.argv[3] || 1));
   console.log(JSON.stringify(result));
   if (!result.ok) process.exitCode = 1;
 }

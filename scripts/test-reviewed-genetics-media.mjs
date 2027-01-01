@@ -51,7 +51,7 @@ try {
   assert.match(responsive, /sizes="370px"/);
   assert.match(render(null,'Missing image'), /role="img" aria-label="Missing image"/);
 } finally { rmSync(temp,{recursive:true,force:true}); }
-assert.match(wrapper, /mangoRegular: reviewedGeneticsMedia\(reviewedStrainCards, media,/);
+assert.match(wrapper, /Learning V3 canonical THC Lab homepage source contract drifted/);
 assert.doesNotMatch(wrapper, /mangoRegular: chooseMedia\(media, \[\['dtf-strain-card-/);
 const finalOwner = readFileSync('.github/workflows/wordpress-home-release-visuals.yml','utf8');
 const learningOwner = readFileSync('.github/workflows/wordpress-learning-experience-v3-production.yml','utf8');
@@ -62,5 +62,5 @@ assert.match(shellPublisher, /from '\.\/lib\/sitewide-header-template-v6\.mjs'/)
 assert.match(finalOwner, /node scripts\/verify-home-release-artwork\.mjs/);
 const finalVerifier = readFileSync('scripts/verify-home-release-artwork.mjs','utf8');
 assert.match(finalVerifier, /Current releases, shown with the real strain cards\./);
-assert.match(wrapper, /publisher = publisher\.replace\('Current genetics stay simple and direct\.', releaseHeading\)/);
+assert.match(finalVerifier, /verifyHomeSalesHold\(html,/);
 console.log('Reviewed genetics media: all cards survive education filtering; exact identities and education exclusion preserved.');
