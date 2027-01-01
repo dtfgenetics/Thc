@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-10-01",
+  "updated": "2026-12-15",
   "authority": "dtfgenetics/Thc",
   "branchPolicy": {
     "preferredPattern": "work/<project-id>/<task>/<session-id>",
@@ -252,6 +252,25 @@
         "mode": "migration-only-no-canonical-cutover"
       },
       "notes": "Migration/cutover workspace only. Do not create new canonical Tools, education, certification, diagnostics or game implementations here."
+    },
+    {
+      "id": "community-deals",
+      "aliases": [
+        "thc-community-deals",
+        "community-discounts"
+      ],
+      "canonicalRepo": "dtfgenetics/Thc",
+      "laneId": "community-deals",
+      "sourcePaths": [
+        "apps/community-deals/"
+      ],
+      "validationCommand": "npm --workspace @thc/community-deals test",
+      "focusedValidationCommand": "node apps/community-deals/scripts/check-workspace.mjs",
+      "integration": {
+        "repo": "dtfgenetics/Thc",
+        "mode": "canonical-owner"
+      },
+      "notes": "Preproduction only. Proposed /deals/ route is not registered for deployment; use existing protected static suite gateway after qualification. Never commit private databases or partner records."
     }
   ]
 }

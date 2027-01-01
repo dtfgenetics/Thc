@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {browseOffers} from '../src/public/deals.mjs';
+const now='2026-12-15T12:00:00.000Z';
+const base={id:'a',merchantId:'example',title:'Fictional tool',terms:'Fixture only',kind:'exclusive',code:'DEMO',destination:'https://example.org/',evidenceUrl:'https://example.org/terms',verifiedAt:'2026-12-15T10:00:00.000Z',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null,validUntil:'2026-12-16T10:00:00.000Z',affiliate:false};
+const offers=[base,{...base,id:'b',title:'Fictional gloves',kind:'public',code:null,endsAt:'2026-12-19T00:00:00.000Z'},{...base,id:'c',title:'Fictional hose',kind:'public',code:'TEST',endsAt:'2026-12-25T00:00:00.000Z'}];
+const snapshot={schemaVersion:1,generatedAt:now,offers};
+test('separate exclusive and public groups, count current offers',()=>{const r=browseOffers(snapshot,now);assert.equal(r.total,3);assert.equal(r.exclusive.length,1);assert.equal(r.publicOffers.length,2);});
+test('search applies to both sections',()=>{const r=browseOffers(snapshot,now,'DEMO');assert.equal(r.shown,1);assert.equal(r.exclusive[0].id,'a');assert.equal(r.publicOffers.length,0);});
+test('code filter excludes offers without a code',()=>assert.equal(browseOffers(snapshot,now,'','codes').shown,2));
+test('ending filter uses actual merchant expiration not verification deadline',()=>{const r=browseOffers(snapshot,now,'','ending');assert.equal(r.shown,1);assert.equal(r.publicOffers[0].id,'b');});
+test('expired listings excluded even when filter matches',()=>assert.equal(browseOffers(snapshot,'2026-12-16T10:00:00.000Z','','codes').total,0));
+test('empty or unknown filter fails closed',()=>{assert.equal(browseOffers(null,now).shown,0);assert.equal(browseOffers(snapshot,now,'','invalid').shown,0);});

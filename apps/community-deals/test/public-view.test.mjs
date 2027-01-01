@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {visibleOffers} from '../src/public/deals.mjs';
+const now='2026-12-15T12:00:00.000Z';
+const offer={id:'demo',merchantId:'example',title:'Fictional garden tool',terms:'Test only',kind:'exclusive',code:'DEMO',destination:'https://example.org/',evidenceUrl:'https://example.org/terms',verifiedAt:'2026-12-15T10:00:00.000Z',startsAt:'2026-12-15T00:00:00.000Z',endsAt:null,validUntil:'2026-12-16T10:00:00.000Z',affiliate:false};
+const snapshot=(offers=[offer])=>({schemaVersion:1,generatedAt:now,offers});
+test('valid offer appears',()=>assert.equal(visibleOffers(snapshot(),now).length,1));
+test('expired offer hidden at boundary',()=>assert.equal(visibleOffers(snapshot(),offer.validUntil).length,0));
+test('missing exclusive code rejected',()=>assert.equal(visibleOffers(snapshot([{...offer,code:null}]),now).length,0));
+test('unsafe destination rejected',()=>assert.equal(visibleOffers(snapshot([{...offer,destination:'javascript:alert(1)'}]),now).length,0));
+test('duplicate IDs hidden',()=>assert.equal(visibleOffers(snapshot([offer,offer]),now).length,0));
+test('keyword search',()=>{assert.equal(visibleOffers(snapshot(),now,'GARDEN').length,1);assert.equal(visibleOffers(snapshot(),now,'missing').length,0);});
+test('malformed snapshot fails closed',()=>assert.deepEqual(visibleOffers(null,now),[]));
+test('merchant end date caps validity',()=>assert.equal(visibleOffers(snapshot([{...offer,endsAt:'2026-12-15T13:00:00.000Z'}]),now).length,0));
+test('future or fabricated freshness rejected',()=>assert.equal(visibleOffers(snapshot([{...offer,validUntil:'2026-12-20T10:00:00.000Z'}]),now).length,0));

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Community Deals | Private administration</title>
+<link rel="stylesheet" href="admin.css"><script type="module" src="admin.mjs"></script>
+</head>
+<body>
+<header><h1>Community Deals administration</h1><p>Private operator workspace. Candidate records are not published offers.</p></header>
+<main>
+<section aria-labelledby="session-heading"><h2 id="session-heading">Operator session</h2>
+<form id="session-form"><label for="token">Provisioned session token</label><input id="token" type="password" autocomplete="off" required maxlength="128" spellcheck="false"><button>Connect</button></form>
+<button id="disconnect" type="button" disabled>Disconnect and clear private data</button><p id="status" role="status" aria-live="polite">Disconnected.</p></section>
+<div id="workspace" hidden>
+<section aria-labelledby="queue-heading"><h2 id="queue-heading">Offer review queue</h2><button id="refresh" type="button">Refresh queue</button><label for="search">Filter candidates</label><input id="search" type="search" placeholder="Title, merchant or ID"><p id="count" role="status"></p><div id="queue"></div></section>
+<section aria-labelledby="command-heading"><h2 id="command-heading">Registry and review operations</h2>
+<p>Only use independently verified information for evidence and decisions. Every operation is checked by the server.</p>
+<form id="command-form"><label for="command">Operation</label><select id="command">
+<option value="merchant">Register merchant</option><option value="source">Register authorized source</option><option value="ingest">Import candidate</option><option value="feed">Import normalized feed</option><option value="evidence">Record evidence</option><option value="review">Review candidate</option><option value="authorize">Record or revoke exclusive authorization</option><option value="partner">Register or update prospect</option><option value="partner-event">Record partner communication</option><option value="partner-import-preview">Preview reviewed partner import</option><option value="partner-import-commit">Commit reviewed partner import</option><option value="email-intake-preview">Preview reviewed email</option><option value="email-intake-commit">Commit reviewed email</option><option value="email-candidate">Import unapproved email promotion</option><option value="partners">View partner history and follow-ups</option><option value="revalidation">View offer revalidation queue</option><option value="audit">View audit trail</option></select>
+<label for="payload">Operation data (JSON)</label><textarea id="payload" rows="12" spellcheck="false" autocomplete="off"></textarea>
+<button id="submit-command">Execute operation</button></form>
+<p id="result-status" role="status"></p><pre id="result" tabindex="0"></pre></section>
+</div>
+</main><footer>Publication is handled separately by the protected release pipeline. No production publish control is available here.</footer>
+</body></html>
