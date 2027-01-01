@@ -1,3 +1,4 @@
+import {renderDirectoryGrid,directoryCSS} from './lib/directory-presentation.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
@@ -355,7 +356,13 @@ const currentProjectsHtml = currentProjects.map((entry) => catalogCardHtml(entry
 const libraryProjectsHtml = libraryProjects.map((entry) => catalogCardHtml(entry)).join('');
 const blueMango = prepared.find(({ line }) => line.id === 'blue-mango');
 
+const directoryRegistry = JSON.parse(await readFile('data/public-navigation.json','utf8'));
+let directoryArtwork = {};
+try { directoryArtwork = JSON.parse(await readFile('data/directory-artwork.json','utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const geneticsDirectory = renderDirectoryGrid(directoryRegistry.directoryPresentation.genetics.tiles,directoryArtwork);
 const seedsHtml = `<div data-dtf-genetics-library="2026" data-dtf-genetics-structure="release-first-v2" style="background:#f4f8f4;color:#173522">
+<style>${directoryCSS}</style><section aria-label="Genetics directory" style="max-width:1200px;margin:auto;padding:20px;background:#061008;color:#f4f8f4"><h2>Genetics directory</h2>${geneticsDirectory}</section>
 <section style="max-width:1240px;margin:auto;padding:58px 22px 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:38px;align-items:center">
   <div><p style="color:#2d7d48;font-weight:900;text-transform:uppercase">DTF Genetics · documented breeding library</p><h2 style="font-size:clamp(2.6rem,6vw,5rem);margin:0 0 20px">Explore our documented breeding projects.</h2><p style="font-size:1.13rem;line-height:1.8;color:#46604e">Explore the documented genetics profiles, including projects previously listed in our store, without purchasing or checkout links. Every profile preserves reviewed strain-card art, generation context, documented lineage where available, and clearly labeled unknowns.</p><p>${button('#current-genetics', 'Featured breeding projects')}${button('#genetics-library', 'Full breeding library', false)}</p></div>
   <div>${image(blueMango?.mediaList?.[0], blueMango?.line?.releaseCards?.[0]?.altText || 'Blue Mango strain card', true)}</div>
