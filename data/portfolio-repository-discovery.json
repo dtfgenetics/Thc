@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "observed": "2026-10-26",
-  "source": "authenticated GitHub repository listing; README for named roles",
+  "observed": "2027-01-01",
+  "source": "authenticated GitHub repository listing (24 returned); repository README/agent instructions and canonical repository registry",
   "notes": "Unclassified is not permission to archive, delete, or merge. Active only means GitHub archived=false.",
   "repositories": [
     {
@@ -12,57 +12,57 @@
     },
     {
       "full_name": "dtfgenetics/thc-u-know-card-game-",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: THC U Know game"
     },
     {
       "full_name": "dtfgenetics/Weedopolis-strain-Edition",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Weedopolis game"
     },
     {
       "full_name": "dtfgenetics/Thc-crossword-",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Cannabis Crossword game"
     },
     {
       "full_name": "dtfgenetics/GANJUMANJI-The-Lost-Grower-s-Temple",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Ganjumanji game"
     },
     {
       "full_name": "dtfgenetics/Thc-chess-git",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: THC chess game"
     },
     {
       "full_name": "dtfgenetics/Terpocalapse",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Terpocalapse game"
     },
     {
       "full_name": "dtfgenetics/Thc-guess-who",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: THC Guess Who game"
     },
     {
       "full_name": "dtfgenetics/Thc-rpg",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: THC RPG game"
     },
     {
       "full_name": "dtfgenetics/Catching-phenos",
-      "role": "requires-ownership-review",
+      "role": "standalone-game-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Catching Phenos game"
     },
     {
       "full_name": "dtfgenetics/Video-photo-editing-and-communications-posting-",
@@ -72,15 +72,15 @@
     },
     {
       "full_name": "dtfgenetics/Happy-seed-story-s-",
-      "role": "requires-ownership-review",
+      "role": "standalone-project-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: Happy Seed Stories publishing project"
     },
     {
       "full_name": "dtfgenetics/all-in-one-thc-grow-",
-      "role": "requires-ownership-review",
+      "role": "archive-ready-unarchived",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: archive_ready; GitHub still archived=false; no archival performed"
     },
     {
       "full_name": "dtfgenetics/thc-grow-hub",
@@ -96,15 +96,15 @@
     },
     {
       "full_name": "dtfgenetics/thc-discord-bot-for-music-",
-      "role": "requires-ownership-review",
+      "role": "standalone-project-canonical",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: DTF/THC Discord music bot"
     },
     {
       "full_name": "dtfgenetics/thc-music-bot-for-discod",
-      "role": "requires-ownership-review",
+      "role": "archive-ready-unarchived",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: archive_ready; GitHub still archived=false; no archival performed"
     },
     {
       "full_name": "dtfgenetics/Dtf420",
@@ -126,15 +126,27 @@
     },
     {
       "full_name": "dtfgenetics/code",
-      "role": "requires-ownership-review",
+      "role": "archive-ready-unarchived",
       "archive_status": "active",
-      "evidence": "repository listing"
+      "evidence": "data/repository-registry.json: archive_ready; GitHub still archived=false; no archival performed"
     },
     {
       "full_name": "dtfgenetics/Tools",
       "role": "cultivation-tools-canonical",
       "archive_status": "active",
       "evidence": "existing DTF ownership documentation"
+    },
+    {
+      "full_name": "dtfgenetics/Thc-tcg",
+      "role": "standalone-genetic-wars-canonical",
+      "archive_status": "active",
+      "evidence": "repository README and AGENTS.md: independent destination, no public release authority"
+    },
+    {
+      "full_name": "dtfgenetics/GeoMeshy",
+      "role": "requires-ownership-review",
+      "archive_status": "active",
+      "evidence": "GitHub repository metadata identifies upstream fork LucasLuchetta/GeoMeshy; local divergence not yet inspected"
     }
   ]
 }

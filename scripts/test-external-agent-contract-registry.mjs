@@ -14,5 +14,7 @@ assert.equal(byRepo.get('dtfgenetics/thc-grow-hub')?.remoteAudit, 'controller-on
 assert.equal(byRepo.get('dtfgenetics/dtf-thc-hub')?.remoteAudit, 'controller-only');
 assert.equal(byRepo.get('dtfgenetics/Tools')?.remoteAudit, 'public');
 assert.equal(byRepo.get('dtfgenetics/Thc-guess-who')?.mode, 'external-executor');
+assert.equal(byRepo.get('dtfgenetics/Thc-tcg')?.mode, 'external-executor');
+assert.equal(byRepo.get('dtfgenetics/Thc-tcg')?.remoteAudit, 'public');
 
 console.log('External agent contract registry regression tests passed.');
