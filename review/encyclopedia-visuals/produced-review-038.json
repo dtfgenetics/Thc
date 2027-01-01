@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-038",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-089",
+      "visualTaskId": "THC-ENC-089:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Canopy Microclimates and Dead Zones",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Canopy Microclimates and Dead Zones. Objective: Map spatial and temporal differences in temperature, humidity, leaf temperature, airflow, and CO2 within a crop canopy. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-089_09_misconception-correction.png",
+      "candidateSha256": "051a7e2db47d9c3dd3684c701bf72c4d7581b2dfe514060be1a4860b093d7151",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-089_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Canopy Microclimates and Dead Zones: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Canopy Microclimates and Dead Zones — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Microclimate",
+        "Dead zone",
+        "Stratification",
+        "Environmental map"
+      ],
+      "accuracyRequirements": [
+        "Leaves release water vapor, absorb radiation, block air streams, and consume CO2 in light. Dense canopies can therefore develop warmer, cooler, wetter, drier, or CO2-depleted pockets even when the room average appears stable. Night transitions can reverse gradients as lights switch off and surfaces cool.",
+        "Dead zones arise from facility geometry and changing crop structure: corners, walls, underside layers, tightly packed plants, dense flowers, blocked returns, short-circuiting supply air, failed fans, and loaded filters. A single control sensor may keep the HVAC system stable while the biological canopy experiences a wider distribution.",
+        "Mapping must include operating states. Lights-on peak load, irrigation and evapotranspiration peak, lights-off transition, dehumidification cycles, door openings, and outdoor weather may produce different problem zones. A one-time empty-room test does not qualify a full canopy."
+      ],
+      "misconceptionGuards": [
+        "The controller reading is the canopy climate: It describes the sensor location and response, not the full distribution.",
+        "An empty-room map is permanent: Plants fundamentally change heat, moisture, and airflow."
+      ],
+      "sourceAnchors": [
+        "Kittas C. et al. (2010). Canopy Microclimate Gradients in a Greenhouse. Biosystems Engineering 106:58-66.",
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "University of Massachusetts Extension. Reducing Humidity in the Greenhouse.",
+        "Shamshiri R.R. et al. (2018). Review of Optimum Temperature, Humidity and Vapour Pressure Deficit for Greenhouse Microclimate Evaluation and Control. International Agrophysics 32:287-302."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0408"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-089",
+      "visualTaskId": "THC-ENC-089:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Canopy Microclimates and Dead Zones",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Canopy Microclimates and Dead Zones. Objective: Map spatial and temporal differences in temperature, humidity, leaf temperature, airflow, and CO2 within a crop canopy. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-089_10_summary-reference-graphic.png",
+      "candidateSha256": "d653642cfc224668f24694fb9141e18658f87c159250a578041c3ccb21986656",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-089_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Canopy Microclimates and Dead Zones: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Canopy Microclimates and Dead Zones — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Microclimate",
+        "Dead zone",
+        "Stratification",
+        "Environmental map"
+      ],
+      "accuracyRequirements": [
+        "Leaves release water vapor, absorb radiation, block air streams, and consume CO2 in light. Dense canopies can therefore develop warmer, cooler, wetter, drier, or CO2-depleted pockets even when the room average appears stable. Night transitions can reverse gradients as lights switch off and surfaces cool.",
+        "Dead zones arise from facility geometry and changing crop structure: corners, walls, underside layers, tightly packed plants, dense flowers, blocked returns, short-circuiting supply air, failed fans, and loaded filters. A single control sensor may keep the HVAC system stable while the biological canopy experiences a wider distribution.",
+        "Mapping must include operating states. Lights-on peak load, irrigation and evapotranspiration peak, lights-off transition, dehumidification cycles, door openings, and outdoor weather may produce different problem zones. A one-time empty-room test does not qualify a full canopy."
+      ],
+      "misconceptionGuards": [
+        "The controller reading is the canopy climate: It describes the sensor location and response, not the full distribution.",
+        "An empty-room map is permanent: Plants fundamentally change heat, moisture, and airflow."
+      ],
+      "sourceAnchors": [
+        "Kittas C. et al. (2010). Canopy Microclimate Gradients in a Greenhouse. Biosystems Engineering 106:58-66.",
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "University of Massachusetts Extension. Reducing Humidity in the Greenhouse.",
+        "Shamshiri R.R. et al. (2018). Review of Optimum Temperature, Humidity and Vapour Pressure Deficit for Greenhouse Microclimate Evaluation and Control. International Agrophysics 32:287-302."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0408"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_01_core-concept-overview.png",
+      "candidateSha256": "a4c760ca13cfad779c8a7b21a2ed6af89f4295ed15b3e4c6679dbca276f4f83a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "9ff6e80adaefa7ba4c4673d8ed909cd522f339ff5e4f7c9cc75ce1970f586364",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "c0872de559c9f81b2bd333a0701f8ee4dedbd912d81d66c02280da991af68251",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_04_measurement-or-data-reference.png",
+      "candidateSha256": "53369d6f99d00ec6f654aaa07b962e431c6487d0ebcd5b05cc766735491d2e41",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_05_comparison-or-contrast.png",
+      "candidateSha256": "6725f6b33c1f317c270acd36a5a3a458fa6d3b699633220fe29dae8f9bb24df1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "d4d32649b81b4b49803c151874aed2fd4ed3cf599a72618ce91ae26cf20ba7a3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_07_environment-or-cultivation-context.png",
+      "candidateSha256": "37476f3c54a0c70de20b08c46b2a9d365313c5851707c9637da899a9dbf4357c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_08_microscopy-or-detail-view.png",
+      "candidateSha256": "4b5b2eee86764375549e37e754cf88a5c1c34c25b9aca14f0b535c6b4d96d529",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_09_misconception-correction.png",
+      "candidateSha256": "68da4ea81b060cf2722e4cb5b864117241579774effd4205004e72e509fd8402",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-090",
+      "visualTaskId": "THC-ENC-090:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Root-Zone Moisture and Plant Water Status",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Root-Zone Moisture and Plant Water Status. Objective: Relate substrate water content, matric potential, salinity, root oxygen, and plant demand without treating one moisture reading as a complete diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-090_10_summary-reference-graphic.png",
+      "candidateSha256": "71fca1a5f7504a737c77febe01856e5d5c824ffa03d7eb75ea2cb58d08c35b76",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-090_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Root-Zone Moisture and Plant Water Status: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Root-Zone Moisture and Plant Water Status — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Volumetric water content",
+        "Matric potential",
+        "Container capacity",
+        "Plant-available water"
+      ],
+      "accuracyRequirements": [
+        "Substrate water status can be described by amount, energy, or mass. Volumetric water content estimates how much water is present; matric potential estimates how tightly it is held; pot mass tracks total water change when plant and container mass are accounted for. These methods answer related but different questions.",
+        "The same water content does not mean the same availability in peat, coco, mineral soil, compost mixes, or rockwool. Bulk density, porosity, particle size, shrinkage, root occupancy, salinity, temperature, and sensor contact change the reading and plant response. Electromagnetic sensors require substrate-specific calibration for defensible absolute values.",
+        "Plant water status integrates root-zone supply with demand. A wet reading can coexist with wilting when roots are hypoxic, diseased, cold, saline, recently transplanted, or physically disconnected from the measured zone. A dry reading at one probe can coexist with adequate water elsewhere when irrigation distribution or root placement is uneven."
+      ],
+      "misconceptionGuards": [
+        "A moisture percentage is universal: The number depends on substrate, calibration, placement, temperature, and salinity.",
+        "Wet roots cannot wilt: Hypoxia, disease, salinity, cold, or hydraulic damage can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "Nobel P.S. (2009). Physicochemical and Environmental Plant Physiology, 4th ed. Academic Press."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0409"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_01_core-concept-overview.png",
+      "candidateSha256": "dd624e4a105e374d649c7148ef185f18dbbb2173238cfb37a9fa77c5106cd747",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "4a89fd82d76ae14aa04d20c321df4dbba70d6bd0aeb142713f277b188b6df952",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "95bd8f837c37b761cf3a818c0d35d9137a4e9327a67eacdd399545a679fb0358",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_04_measurement-or-data-reference.png",
+      "candidateSha256": "5e82280e03bb4dce4123cd7bce6f01bd691282249d683c9ad985018dcce26a81",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_05_comparison-or-contrast.png",
+      "candidateSha256": "772528b4030e66d1d6da681a52fafcc739b301ff58ec4ef3d08186c32166c3b4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "1bb213953ad536a977ab0b4b99026912ec825fd131412498f4d4aae0bf1238cb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_07_environment-or-cultivation-context.png",
+      "candidateSha256": "330bd131ce598006f8368dd1e0e37b47d2926d898c93203b6ce03655b8178514",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_08_microscopy-or-detail-view.png",
+      "candidateSha256": "6101ff82579f7f7741bcd8fd1f70048274d9d68a8a4cd0c98f168b9e154bea35",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_09_misconception-correction.png",
+      "candidateSha256": "a053e2c4a314691fb997f3c4f10f7dccaeb355e6e0b6825b4b1562ced9d06c0b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-091",
+      "visualTaskId": "THC-ENC-091:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Irrigation Volume, Frequency, and Distribution Uniformity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Irrigation Volume, Frequency, and Distribution Uniformity. Objective: Design and verify irrigation events by separating dose, timing, root-zone storage, drainage, and delivery uniformity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-091_10_summary-reference-graphic.png",
+      "candidateSha256": "07e4a9fc1d1c409be8433bdd411355f6ab120b20f4f5018fb0efb27cf1c10348",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-091_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Irrigation Volume, Frequency, and Distribution Uniformity: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Irrigation Volume, Frequency, and Distribution Uniformity — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Irrigation volume",
+        "Irrigation frequency",
+        "Distribution uniformity",
+        "Low-quarter distribution uniformity"
+      ],
+      "accuracyRequirements": [
+        "Volume and frequency are independent controls. The same daily total can be delivered as one large event or many small events, producing different water-content curves, oxygen conditions, solute movement, drainage, and root exposure. The useful choice depends on substrate storage, container geometry, root density, emitter rate, plant demand, and the purpose of the event.",
+        "An irrigation schedule is only as good as the delivery system. Pressure differences, pump cycling, clogged emitters, line length, elevation, worn components, unequal stakes, channeling, and hand-watering technique create plant-to-plant variation. Average output can appear correct while the lowest-delivery plants repeatedly dry down.",
+        "Distribution uniformity should be calculated from a representative catch test. Low-quarter DU is commonly calculated as the mean of the lowest quarter divided by the overall mean. The sample design, event duration, operating pressure, and calculation rule must be retained; a percentage without those details is not auditable."
+      ],
+      "misconceptionGuards": [
+        "Equal run time means equal volume: Flow varies with pressure, emitter condition, plumbing, and elevation.",
+        "Daily total defines irrigation quality: Event size and timing change storage, oxygen, and solute movement."
+      ],
+      "sourceAnchors": [
+        "University of California Agriculture and Natural Resources. Surface Drip Tubing Distribution Uniformity Measures.",
+        "University of Florida IFAS Extension. Field Evaluation of Container Nursery Irrigation Systems: Measuring Uniformity of Water Application of Sprinkler Systems.",
+        "Oregon State University Extension (2024). Optimum Irrigation for CBD-Type Hemp Plants in the Field. EM 9571.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0410"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-092",
+      "visualTaskId": "THC-ENC-092:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Dryback: Measurement, Interpretation, and Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Dryback: Measurement, Interpretation, and Limits. Objective: Define dryback with explicit units and reference points, then interpret the change without turning an industry shorthand into a universal plant target. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-092_01_core-concept-overview.png",
+      "candidateSha256": "9c8a7529bfda89a92d6b60ad5175e5bc6851200b2d3a6bd4ed348000eae4cab8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-092_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Dryback: Measurement, Interpretation, and Limits: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Dryback: Measurement, Interpretation, and Limits — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Dryback",
+        "Absolute VWC change",
+        "Relative change",
+        "Overnight dryback"
+      ],
+      "accuracyRequirements": [
+        "Dryback is not one standardized number. It may mean loss of container mass, decline in VWC percentage points, relative decline from post-irrigation peak, or movement in matric potential. A report of '20% dryback' is uninterpretable unless the numerator, denominator, units, sensor, start time, and end time are stated.",
+        "The water-content curve reflects plant uptake, surface evaporation, drainage, redistribution, substrate shrinkage, sensor location, and temperature or EC effects on the probe. Early post-irrigation decline may include free drainage, while later decline may more closely reflect crop water use. Treating both segments as one physiological response can mislead.",
+        "Larger drybacks may increase air exposure in some substrates but can also increase osmotic concentration, reduce hydraulic conductivity, and produce stress. Very small drybacks can reflect frequent irrigation, low demand, oversized containers, poor drainage, or sensor placement. Neither direction is inherently generative or reproductive."
+      ],
+      "misconceptionGuards": [
+        "Dryback is always a percentage: It may be mass, VWC percentage points, relative VWC, or matric potential.",
+        "A larger dryback automatically improves quality: Stress effects are intensity-, duration-, stage-, and genotype-dependent."
+      ],
+      "sourceAnchors": [
+        "Caplan D., Dixon M., and Zheng Y. (2019). Increasing Inflorescence Dry Weight and Cannabinoid Content in Medical Cannabis Using Controlled Drought Stress. HortScience 54:964-969.",
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0411"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-092",
+      "visualTaskId": "THC-ENC-092:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Dryback: Measurement, Interpretation, and Limits",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Dryback: Measurement, Interpretation, and Limits. Objective: Define dryback with explicit units and reference points, then interpret the change without turning an industry shorthand into a universal plant target. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-092_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "a23201c39ff1bdac11b37d8b818745d595c56f324b908590974d611b0edf1625",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-092_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Dryback: Measurement, Interpretation, and Limits: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Dryback: Measurement, Interpretation, and Limits — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Dryback",
+        "Absolute VWC change",
+        "Relative change",
+        "Overnight dryback"
+      ],
+      "accuracyRequirements": [
+        "Dryback is not one standardized number. It may mean loss of container mass, decline in VWC percentage points, relative decline from post-irrigation peak, or movement in matric potential. A report of '20% dryback' is uninterpretable unless the numerator, denominator, units, sensor, start time, and end time are stated.",
+        "The water-content curve reflects plant uptake, surface evaporation, drainage, redistribution, substrate shrinkage, sensor location, and temperature or EC effects on the probe. Early post-irrigation decline may include free drainage, while later decline may more closely reflect crop water use. Treating both segments as one physiological response can mislead.",
+        "Larger drybacks may increase air exposure in some substrates but can also increase osmotic concentration, reduce hydraulic conductivity, and produce stress. Very small drybacks can reflect frequent irrigation, low demand, oversized containers, poor drainage, or sensor placement. Neither direction is inherently generative or reproductive."
+      ],
+      "misconceptionGuards": [
+        "Dryback is always a percentage: It may be mass, VWC percentage points, relative VWC, or matric potential.",
+        "A larger dryback automatically improves quality: Stress effects are intensity-, duration-, stage-, and genotype-dependent."
+      ],
+      "sourceAnchors": [
+        "Caplan D., Dixon M., and Zheng Y. (2019). Increasing Inflorescence Dry Weight and Cannabinoid Content in Medical Cannabis Using Controlled Drought Stress. HortScience 54:964-969.",
+        "Nemali K.S. et al. (2007). Calibration and Performance of Moisture Sensors in Soilless Substrates: ECH2O and Theta Probes. Scientia Horticulturae 112:227-234.",
+        "Kang S., van Iersel M.W., and Kim J. (2019). Plant Root Growth Affects FDR Soil Moisture Sensor Calibration. Scientia Horticulturae 252:208-211.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0411"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

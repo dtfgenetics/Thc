@@ -1,0 +1,1979 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-164",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7bf9d39a90319457dc2ef24b19f44a23c36ec7dc09ef67de229c840a9c2c93e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Selection Intensity and Genetic Gain — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_04_measurement-or-data-reference.png",
+      "candidateSha256": "8d9926ae2cc457f761ff099c51df64f4bb74dfa78c82f5eb3d8f770c0ab126f2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Selection Intensity and Genetic Gain — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_05_comparison-or-contrast.png",
+      "candidateSha256": "f753b9f7318f5d48d216ef347a30cc5e79629467daf23dc663f4458aa4930379",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Selection Intensity and Genetic Gain — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "73cba0a841890228576348cd7afd3267cf9ae108a9e8ffbbb041b51a701758e6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Selection Intensity and Genetic Gain — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_07_environment-or-cultivation-context.png",
+      "candidateSha256": "969295acebe4872da8852241e23bd3265ba383722641e0d4e9e8f70ebeacd74e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Selection Intensity and Genetic Gain — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_08_microscopy-or-detail-view.png",
+      "candidateSha256": "d18aeade08f9a7065c08306fc000bf41b205cb8442448c033dc0395a3892ed5e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Selection Intensity and Genetic Gain — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_09_misconception-correction.png",
+      "candidateSha256": "70461613ef1dfaa08f19cd3cfe4458c8170ce5c2d33a83d97b42b55dc73ac318",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Selection Intensity and Genetic Gain — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "visualTaskId": "THC-ENC-392:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Selection Intensity and Genetic Gain",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Selection Intensity and Genetic Gain. Objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-392_10_summary-reference-graphic.png",
+      "candidateSha256": "a69d7d677246668bf365f10f1031c113f65df93207ead463bdb475a200f3f0c1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-392_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Selection Intensity and Genetic Gain: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Selection Intensity and Genetic Gain — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "selection intensity",
+        "selection differential",
+        "response to selection",
+        "heritability",
+        "accuracy",
+        "genetic variance",
+        "generation interval",
+        "correlated response"
+      ],
+      "accuracyRequirements": [
+        "Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+        "The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+        "Selection on one trait can change others because of genetic correlations and physiological tradeoffs. Selecting only concentration may reduce yield, uniformity, fertility, or disease resistance. Index selection combines weighted traits, while independent culling requires minimum standards for each trait. Realized gain must be measured by comparing descendants with a valid base population or check across environments. Selecting the best-looking survivors without recording mortality overestimates progress."
+      ],
+      "misconceptionGuards": [
+        "Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+        "High heritability means the environment does not matter: Heritability is population- and environment-specific and can be high even when environmental effects are substantial."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0252"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_01_core-concept-overview.png",
+      "candidateSha256": "2ca37fda6eb31069fb0e4ad493b0d83ed8da237fb7454c9fba5e081bc87e4a7d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Replicated Trials and Environmental Noise — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "3cb4e33178020fcf7907f366a75193a9bb109812305a64d5de4cbca57f12791e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Replicated Trials and Environmental Noise — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "970a819029e2d27804d1e907ed7571f544cc9f82723014be26d8163123363f79",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Replicated Trials and Environmental Noise — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_04_measurement-or-data-reference.png",
+      "candidateSha256": "b1f8d3fa26997d4b50c674a13c47385677121ceda5422e2e3fc1d6d25cbffea4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Replicated Trials and Environmental Noise — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_05_comparison-or-contrast.png",
+      "candidateSha256": "5ba8960d8c2f5eec9005089a9be3cefaf7eabcd3f5c88e6370a68b7da306e22d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Replicated Trials and Environmental Noise — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "6431eb46f4fb34d7ddd7478868983a17a9346c524ef8b3b2fced5103310a9250",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Replicated Trials and Environmental Noise — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_07_environment-or-cultivation-context.png",
+      "candidateSha256": "22fa2dca9b2a630135703797da8dfef96450c6ac51c0e861df8cfe23464a04e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Replicated Trials and Environmental Noise — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_08_microscopy-or-detail-view.png",
+      "candidateSha256": "013267be05f7dbfe444f1032bd0aedca67bb900be812413f955d2bfe1666134d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Replicated Trials and Environmental Noise — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_09_misconception-correction.png",
+      "candidateSha256": "1020fe1239870ee465d27f89fdba9e8794071023c2915c8ffd68ad34f42420f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Replicated Trials and Environmental Noise — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "visualTaskId": "THC-ENC-393:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Replicated Trials and Environmental Noise",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Replicated Trials and Environmental Noise. Objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-393_10_summary-reference-graphic.png",
+      "candidateSha256": "e25b8c5ada299ac4aff8c0b014883537de31d204b827683e40135d9e8acbc356",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-393_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Replicated Trials and Environmental Noise: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Replicated Trials and Environmental Noise — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "replication",
+        "randomization",
+        "block",
+        "check cultivar",
+        "experimental unit",
+        "genotype-by-environment interaction",
+        "spatial trend",
+        "pseudoreplication"
+      ],
+      "accuracyRequirements": [
+        "A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+        "Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+        "Genotype-by-environment interaction occurs when relative performance changes across environments. A line can be broadly adapted, specifically adapted, or unstable. Multi-environment trials should represent target production systems, not merely the easiest rooms. Management deviations, missing plants, pest events, instrument failures, and selective harvests belong in the dataset. Statistical significance does not replace effect size, uncertainty, biological relevance, or repeatability."
+      ],
+      "misconceptionGuards": [
+        "Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+        "Clones eliminate environmental variation: Clones reduce genetic variation among replicates; they do not remove position, microclimate, handling, pathogen, or measurement differences."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-006",
+          "V20-SRC-007",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0253"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_01_core-concept-overview.png",
+      "candidateSha256": "90c41f3cf2462efd59c9dca7cc9a43aaf69e4fe68612bbb2be7e2eb4fe360780",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "e7c3b5148a6c8bea70069e1e8895360af87890bac011307f1b297610e07798ca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "4ae6083d608c777dc9be0ec81906bda8af516dee6380eb6c58635a052ba1889c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_04_measurement-or-data-reference.png",
+      "candidateSha256": "e79921696ff81997421bd1817e3d4da3735b9609369b183f616eaec3c84131c7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_05_comparison-or-contrast.png",
+      "candidateSha256": "caec226890f6f0d43700fc0fd7373abddaf46397242f1db3485d58761274a377",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "f074ceb7f36d77fe98124361509e81669f25a9f630375b40b6e0c144af2741bd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

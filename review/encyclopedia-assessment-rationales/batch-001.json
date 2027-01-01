@@ -1,0 +1,1979 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-001",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-001",
+      "title": "How to Read Cannabis Plant Science Critically",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-001.json",
+      "prompts": [
+        "For \"How to Read Cannabis Plant Science Critically\", explain the mechanism behind this objective: Distinguish observation, mechanism, controlled evidence, practical guidance, and legal requirements before accepting a cultivation claim. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Published means proven\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Before changing a crop, write the hypothesis in plain language: what is wrong, what evidence supports that diagnosis, what single change is proposed, and what measurement will show whether it worked. This converts reaction into controlled learning. Build a verification plan using the lesson's record set (Claim and decision question, Source and evidence class, Tested biological context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-001-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish observation, mechanism, controlled evidence, practical guidance, and legal requirements before accepting a cultivation claim.",
+            "Use the lesson mechanism or workflow: Cannabis information is unusually vulnerable to overstatement. Decades of legal restriction limited formal crop research while an experienced but largely informal grower culture developed its own vocabulary, target ranges, and cause-and-effect explanations. Both sources can contain useful observations. Neither should be accepted without asking what was measured, how it was measured, what plants were tested, and what alternative explanation could fit the result.",
+            "Select a discriminating observation or measurement: Claim and decision question: Write the exact claim in testable language, the crop decision it would change, and whether it is being treated as established evidence, a practical starting range, a manufacturer instruction, a regulatory requirement, or a hypothesis that still needs testing.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-001-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Published means proven: Publication quality varies, and one study rarely establishes a universal cultivation rule.",
+            "Correct it using controlled lesson science: A strong claim identifies the genetic material, developmental stage, root-zone system, environmental conditions, treatment, sample size, measurement method, and uncertainty. A weak claim uses a cultivar name as if it were a verified genetic identity, changes several inputs at once, reports only the best plant, or treats a visual impression as proof of a biochemical change. Yield, cannabinoid concentration, terpene composition, disease response, and morphology are all affected by genotype and environment; a result from one crop cannot automatically become a rule for all cannabis.",
+            "Apply the stated transfer limit: Evidence hierarchies help organize questions but do not remove the need to inspect methods. A peer-reviewed paper can still have weak controls or narrow applicability, while a repeated grower observation can be valuable for hypothesis generation without proving mechanism. Cannabis-specific evidence remains uneven across genetics, environments, production systems, and postharvest practices; general horticulture can explain mechanisms but should be labeled when cannabis was not studied. Numerical targets should therefore carry their source, context, measurement method, and uncertainty rather than being presented as universal optima.",
+            "Name a measurement that could distinguish the explanations: Source and evidence class: Record citation, source type, publication date, whether the work directly studied cannabis/hemp or another crop, peer-review or regulatory status, and any obvious conflict-of-interest or vendor context. Preserve the original wording of important limitations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-001-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Before changing a crop, write the hypothesis in plain language: what is wrong, what evidence supports that diagnosis, what single change is proposed, and what measurement will show whether it worked. This converts reaction into controlled learning.",
+            "Record a baseline and the intervention with the same method: Claim and decision question: Write the exact claim in testable language, the crop decision it would change, and whether it is being treated as established evidence, a practical starting range, a manufacturer instruction, a regulatory requirement, or a hypothesis that still needs testing. | Source and evidence class: Record citation, source type, publication date, whether the work directly studied cannabis/hemp or another crop, peer-review or regulatory status, and any obvious conflict-of-interest or vendor context. Preserve the original wording of important limitations. | Tested biological context: Record genotype or accession, propagation type, developmental stage, plant age, root-zone system, environment, treatment duration, sample size, control group, and which plant tissue or response variable was evaluated. Mark any context that does not match the crop you are managing.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Evidence hierarchies help organize questions but do not remove the need to inspect methods. A peer-reviewed paper can still have weak controls or narrow applicability, while a repeated grower observation can be valuable for hypothesis generation without proving mechanism. Cannabis-specific evidence remains uneven across genetics, environments, production systems, and postharvest practices; general horticulture can explain mechanisms but should be labeled when cannabis was not studied. Numerical targets should therefore carry their source, context, measurement method, and uncertainty rather than being presented as universal optima."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "National Institutes of Health. Enhancing Reproducibility through Rigor and Transparency. Scientific-rigor and transparent-reporting guidance; reviewed July 30, 2026.",
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; evidence hierarchy, source-aware drafting, measurable-data, and uncertainty-control framework.",
+        "Lazic, S. E. (2010). The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? BMC Neuroscience, 11, Article 5. DOI: 10.1186/1471-2202-11-5. General experimental-design methodology; not cannabis-specific."
+      ],
+      "evidenceLimits": [
+        "Evidence hierarchies help organize questions but do not remove the need to inspect methods. A peer-reviewed paper can still have weak controls or narrow applicability, while a repeated grower observation can be valuable for hypothesis generation without proving mechanism. Cannabis-specific evidence remains uneven across genetics, environments, production systems, and postharvest practices; general horticulture can explain mechanisms but should be labeled when cannabis was not studied. Numerical targets should therefore carry their source, context, measurement method, and uncertainty rather than being presented as universal optima.",
+        "The hypothetical chamber and nutrition examples are teaching scenarios, not experimental cannabis findings. Experimental design principles derive from general scientific methodology; they do not supply cultivar-specific optimum settings."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-001-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-001-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-001-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-002",
+      "title": "Accepted Botanical Identity and Nomenclature",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-002.json",
+      "prompts": [
+        "For \"Accepted Botanical Identity and Nomenclature\", explain the mechanism behind this objective: Use a stable botanical baseline while recognizing that commercial and legal names answer different questions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Indica and sativa are precise effects categories\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Accurate naming prevents records from mixing unlike plants. It is essential when comparing morphology, disease response, flowering time, chemistry, and postharvest behavior. Build a verification plan using the lesson's record set (Botanical baseline, Supplied commercial or breeder name, Material identity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-002-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use a stable botanical baseline while recognizing that commercial and legal names answer different questions.",
+            "Use the lesson mechanism or workflow: The controlled botanical baseline for this encyclopedia is Cannabis sativa L. The abbreviation “L.” credits Carl Linnaeus, who published the name in 1753. Plants of the World Online currently accepts Cannabis sativa as the single accepted species in the genus Cannabis. The genus belongs to the family Cannabaceae in the order Rosales. NCBI assigns Cannabis sativa Taxonomy ID 3483.",
+            "Select a discriminating observation or measurement: Botanical baseline: Record the scientific name and the taxonomic authority being followed, including the date reviewed. Separate the accepted species name from disputed historical or infraspecific labels so later taxonomic revisions can be tracked without changing the material ID.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-002-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Indica and sativa are precise effects categories: Those labels do not reliably predict a consumer effect or verify genetic identity.",
+            "Correct it using controlled lesson science: This baseline does not erase scientific debate below the species level. Cannabis is highly variable because of geography, domestication, breeding, introgression, and repeated selection for fiber, seed, flowering time, architecture, and chemical profile. Authors have used C. indica and C. ruderalis as species, subspecies, varieties, informal groups, or historical labels. The safest practice is to name the authority being followed and avoid presenting a disputed rank as settled fact.",
+            "Apply the stated transfer limit: Taxonomic authorities can revise accepted names and ranks as new evidence is evaluated, while commercial naming systems often have no central registration or identity-control standard. The one-species baseline used here follows the cited taxonomic authorities and should not be interpreted as proof that every commercial line is genetically uniform or that disputed infraspecific categories are biologically meaningless. Legal definitions are separate from botanical identity and must be checked against the current jurisdiction at release time.",
+            "Name a measurement that could distinguish the explanations: Supplied commercial or breeder name: Record the exact spelling received, breeder or source, acquisition date, seed pack or clone label, and any claimed lineage. Preserve the claim as supplied; do not silently convert a marketing name into verified botanical or genetic identity."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-002-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Accurate naming prevents records from mixing unlike plants. It is essential when comparing morphology, disease response, flowering time, chemistry, and postharvest behavior.",
+            "Record a baseline and the intervention with the same method: Botanical baseline: Record the scientific name and the taxonomic authority being followed, including the date reviewed. Separate the accepted species name from disputed historical or infraspecific labels so later taxonomic revisions can be tracked without changing the material ID. | Supplied commercial or breeder name: Record the exact spelling received, breeder or source, acquisition date, seed pack or clone label, and any claimed lineage. Preserve the claim as supplied; do not silently convert a marketing name into verified botanical or genetic identity. | Material identity: Assign a durable internal seed-lot, accession, plant, clone, mother, or breeding-generation identifier. Record filial generation, parent IDs, propagation date, and every relabeling or transfer so chain of identity remains auditable.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Taxonomic authorities can revise accepted names and ranks as new evidence is evaluated, while commercial naming systems often have no central registration or identity-control standard. The one-species baseline used here follows the cited taxonomic authorities and should not be interpreted as proof that every commercial line is genetically uniform or that disputed infraspecific categories are biologically meaningless. Legal definitions are separate from botanical identity and must be checked against the current jurisdiction at release time."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Royal Botanic Gardens, Kew. Cannabis sativa L. Plants of the World Online. Accepted name, classification, distribution, and general information.",
+        "NCBI Taxonomy Browser. Cannabis sativa, Taxonomy ID 3483.",
+        "van Bakel H. et al. (2011). The draft genome and transcriptome of Cannabis sativa. Genome Biology 12:R102.",
+        "United States Code, 7 U.S.C. § 1639o. Federal statutory definition of hemp; U.S.-specific and reviewed July 30, 2026."
+      ],
+      "evidenceLimits": [
+        "Taxonomic authorities can revise accepted names and ranks as new evidence is evaluated, while commercial naming systems often have no central registration or identity-control standard. The one-species baseline used here follows the cited taxonomic authorities and should not be interpreted as proof that every commercial line is genetically uniform or that disputed infraspecific categories are biologically meaningless. Legal definitions are separate from botanical identity and must be checked against the current jurisdiction at release time.",
+        "A taxonomic authority's accepted name is a classification position; it does not settle every disputed historical rank or guarantee uniformity among accessions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-002-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-002-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-002-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-003",
+      "title": "Taxonomic Debate: One Species, Multiple Lineages",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-003.json",
+      "prompts": [
+        "For \"Taxonomic Debate: One Species, Multiple Lineages\", explain the mechanism behind this objective: Explain why a one-species reference system can coexist with meaningful genetic and morphological diversity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One species means no meaningful diversity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Layered identity improves comparisons. Two plants sold under the same broad category can require different flowering schedules, show different disease pressure, or produce different chemistry. Build a verification plan using the lesson's record set (Species and authority, Population or ancestry evidence, Phenology). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-003-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why a one-species reference system can coexist with meaningful genetic and morphological diversity.",
+            "Use the lesson mechanism or workflow: Taxonomy groups organisms; it does not guarantee that every member of a species looks or behaves alike. Cannabis has been moved and selected by people for thousands of years. Fiber types, seed types, geographically adapted populations, drug-type lineages, and modern hybrids can differ markedly in stature, branching, flowering time, leaflet form, sex system, and chemotype. This encyclopedia follows the current one-species treatment; breeding compatibility and historical crossing support gene flow among many lineages but are not, by themselves, a complete species test.",
+            "Select a discriminating observation or measurement: Species and authority: Record Cannabis sativa L. as the working species baseline together with the authority and review date used by the project. Keep historical species or subspecies labels in a separate notes field when they are relevant to a cited source.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-003-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One species means no meaningful diversity: A species can contain extensive genetic and phenotypic variation.",
+            "Correct it using controlled lesson science: The one-species treatment used by Kew is a practical and defensible baseline. Historical multi-species treatments attempted to organize recurring forms using names such as sativa, indica, and ruderalis. Modern genomic work shows real population structure and domestication history, but commercial breeding and extensive crossing have blurred many simple category boundaries. A genetic cluster is not automatically a botanical species, and a marketing category is not automatically a genetic cluster.",
+            "Apply the stated transfer limit: Species concepts and infraspecific ranks are scientific interpretations that can differ among authorities and datasets. Genomic clustering depends on which accessions were sampled, marker density, analytical method, domestication history, introgression, and modern hybridization. A cluster or recurring morphology can document population structure without automatically proving a separate species, while broad interbreeding does not by itself settle every species concept. The encyclopedia therefore states its authority and preserves ancestry evidence separately.",
+            "Name a measurement that could distinguish the explanations: Population or ancestry evidence: Record pedigree, accession history, geographic provenance, population sample size, genomic cluster or marker evidence, and the method used to infer ancestry. Distinguish documented ancestry from a commercial category or visual guess."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-003-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Layered identity improves comparisons. Two plants sold under the same broad category can require different flowering schedules, show different disease pressure, or produce different chemistry.",
+            "Record a baseline and the intervention with the same method: Species and authority: Record Cannabis sativa L. as the working species baseline together with the authority and review date used by the project. Keep historical species or subspecies labels in a separate notes field when they are relevant to a cited source. | Population or ancestry evidence: Record pedigree, accession history, geographic provenance, population sample size, genomic cluster or marker evidence, and the method used to infer ancestry. Distinguish documented ancestry from a commercial category or visual guess. | Phenology: Record photoperiod response, day-neutral/autoflowering behavior, days to visible floral transition under stated conditions, and any segregation within the population. Do not use one plant to characterize an untested seed population.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Species concepts and infraspecific ranks are scientific interpretations that can differ among authorities and datasets. Genomic clustering depends on which accessions were sampled, marker density, analytical method, domestication history, introgression, and modern hybridization. A cluster or recurring morphology can document population structure without automatically proving a separate species, while broad interbreeding does not by itself settle every species concept. The encyclopedia therefore states its authority and preserves ancestry evidence separately."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Royal Botanic Gardens, Kew. Cannabis sativa L. Plants of the World Online. Accepted name, classification, distribution, and general information.",
+        "Ren G. et al. (2021). Large-scale whole-genome resequencing unravels the domestication history of Cannabis sativa. Science Advances 7:eabg2286.",
+        "van Bakel H. et al. (2011). The draft genome and transcriptome of Cannabis sativa. Genome Biology 12:R102.",
+        "Ingvardsen C.R. and Brinch-Pedersen H. (2023). Challenges and potentials of new breeding techniques in Cannabis sativa. Frontiers in Plant Science 14:1154332."
+      ],
+      "evidenceLimits": [
+        "Species concepts and infraspecific ranks are scientific interpretations that can differ among authorities and datasets. Genomic clustering depends on which accessions were sampled, marker density, analytical method, domestication history, introgression, and modern hybridization. A cluster or recurring morphology can document population structure without automatically proving a separate species, while broad interbreeding does not by itself settle every species concept. The encyclopedia therefore states its authority and preserves ancestry evidence separately.",
+        "Genomic clustering depends on marker panels, samples and methods. Do not infer formal taxonomic rank solely from a clustering or principal-component graphic."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-003-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-003-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-003-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-004",
+      "title": "Domestication, Dispersal, and Human Selection",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-004.json",
+      "prompts": [
+        "For \"Domestication, Dispersal, and Human Selection\", explain the mechanism behind this objective: Separate evidence about domestication history from the present native-range record and modern commercial origin stories. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Ancient means genetically unchanged\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Domestication explains why there is no single natural growth form or universal production target. Different selection histories influence flowering, architecture, fiber allocation, seed traits, and secondary chemistry. Build a verification plan using the lesson's record set (Provenance, Pedigree and generation, Population representation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-004-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate evidence about domestication history from the present native-range record and modern commercial origin stories.",
+            "Use the lesson mechanism or workflow: Cannabis has been used for fiber, food, oil-rich achenes, ritual or intoxicating preparations, and medicine. Those uses created different selection pressures. Tall, less-branched plants can be useful for stem fiber; synchronized maturity and seed production matter in grain crops; flowering architecture and glandular trichomes became important in cannabinoid-rich crops.",
+            "Select a discriminating observation or measurement: Provenance: Record country or region claimed, the immediate breeder or institution, accession or seed-lot identifier, acquisition date, and the evidence supporting older geographic claims. Separate documented collection history from later commercial storytelling.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-004-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Ancient means genetically unchanged: Cultivated populations evolve through selection, drift, crossing, and replacement.",
+            "Correct it using controlled lesson science: Genomic studies have proposed an early domestication history in East Asia and divergence among ancestral, hemp, and drug-type groups. Kew’s present taxonomic distribution record lists a native range from Central Asia to Xinjiang and Pakistan. These statements answer different questions and should not be collapsed into a single simplistic “origin.” Human dispersal and selection were major contributors to present diversity, alongside natural population history, introgression, drift, feralization, incomplete sampling, and later breeding.",
+            "Apply the stated transfer limit: Domestication and dispersal reconstructions depend on archaeological interpretation, present-day and historical sampling, demographic models, genomic reference quality, and assumptions about migration and introgression. Current taxonomic distribution, a genomic domestication hypothesis, a cultural history, and the provenance of a modern commercial line are different questions. No single paper or modern regional label should be treated as a complete account of cannabis origin or as proof that present material is an unchanged ancient population.",
+            "Name a measurement that could distinguish the explanations: Pedigree and generation: Record documented parents, filial or backcross generation, open-pollinated versus controlled mating, clone ancestry, and which pedigree links are verified versus reported. Preserve unknowns instead of filling gaps from reputation or phenotype."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-004-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Domestication explains why there is no single natural growth form or universal production target. Different selection histories influence flowering, architecture, fiber allocation, seed traits, and secondary chemistry.",
+            "Record a baseline and the intervention with the same method: Provenance: Record country or region claimed, the immediate breeder or institution, accession or seed-lot identifier, acquisition date, and the evidence supporting older geographic claims. Separate documented collection history from later commercial storytelling. | Pedigree and generation: Record documented parents, filial or backcross generation, open-pollinated versus controlled mating, clone ancestry, and which pedigree links are verified versus reported. Preserve unknowns instead of filling gaps from reputation or phenotype. | Population representation: Record number of seeds started, number of plants evaluated, number of males and females or mating parents retained, number contributing to the next generation, and any losses. These counts are needed to interpret bottleneck and drift risk.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Domestication and dispersal reconstructions depend on archaeological interpretation, present-day and historical sampling, demographic models, genomic reference quality, and assumptions about migration and introgression. Current taxonomic distribution, a genomic domestication hypothesis, a cultural history, and the provenance of a modern commercial line are different questions. No single paper or modern regional label should be treated as a complete account of cannabis origin or as proof that present material is an unchanged ancient population."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ren G. et al. (2021). Large-scale whole-genome resequencing unravels the domestication history of Cannabis sativa. Science Advances 7:eabg2286.",
+        "Royal Botanic Gardens, Kew. Cannabis sativa L. Plants of the World Online. Accepted name, classification, distribution, and general information.",
+        "van Bakel H. et al. (2011). The draft genome and transcriptome of Cannabis sativa. Genome Biology 12:R102."
+      ],
+      "evidenceLimits": [
+        "Domestication and dispersal reconstructions depend on archaeological interpretation, present-day and historical sampling, demographic models, genomic reference quality, and assumptions about migration and introgression. Current taxonomic distribution, a genomic domestication hypothesis, a cultural history, and the provenance of a modern commercial line are different questions. No single paper or modern regional label should be treated as a complete account of cannabis origin or as proof that present material is an unchanged ancient population."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-004-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-004-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-004-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-005",
+      "title": "Hemp, Drug-Type Cannabis, and Botanical Versus Legal Categories",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-005.json",
+      "prompts": [
+        "For \"Hemp, Drug-Type Cannabis, and Botanical Versus Legal Categories\", explain the mechanism behind this objective: Keep biological descriptors, production classes, chemotypes, and statutory definitions separate. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Hemp is male cannabis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Production advice must match the crop class. Results from grain or fiber cultivars may not transfer directly to dense indoor flower production, and vice versa. Build a verification plan using the lesson's record set (Production class and purpose, Material identity, Chemotype evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-005-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Keep biological descriptors, production classes, chemotypes, and statutory definitions separate.",
+            "Use the lesson mechanism or workflow: Hemp and drug-type cannabis belong to Cannabis sativa L. Their separation can reflect intended use, breeding history, architecture, photoperiod response, and cannabinoid profile, but no single visual trait reliably determines legal status. Fiber hemp, grain hemp, cannabinoid hemp, and drug-type flower are production categories with different target traits.",
+            "Select a discriminating observation or measurement: Production class and purpose: Record whether the crop is being managed for fiber, grain, dual purpose, cannabinoid hemp, drug-type flower, breeding, research, or another lawful purpose, and state the actual production objective. Do not infer purpose from plant height or a commercial name.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-005-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Hemp is male cannabis: Hemp crops can be male, female, or monoecious depending on cultivar and purpose.",
+            "Correct it using controlled lesson science: In the United States, federal hemp status is defined by law using delta-9 tetrahydrocannabinol concentration on a dry-weight basis and specified sampling and testing rules. Legal definitions can change and can differ from state rules. A botanical text should therefore not hard-code a current legal threshold as if it were a permanent plant-science boundary.",
+            "Apply the stated transfer limit: This lesson is plant-science education rather than legal advice. Statutory definitions, sampling rules, analytical requirements, uncertainty handling, crop-disposition rules, and agency guidance can change and can differ across jurisdictions. Botanical identity and chemotype do not independently establish legal status. Any operational compliance statement must therefore be tied to the current controlling authority, jurisdiction, date, sampling context, and official determination rather than copied from a generic threshold.",
+            "Name a measurement that could distinguish the explanations: Material identity: Record cultivar or line name, breeder/source, seed lot or clone ID, generation, propagation date, and any available chemotype or pedigree information. Keep identity records independent from the legal classification assigned to a harvest or sample."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-005-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Production advice must match the crop class. Results from grain or fiber cultivars may not transfer directly to dense indoor flower production, and vice versa.",
+            "Record a baseline and the intervention with the same method: Production class and purpose: Record whether the crop is being managed for fiber, grain, dual purpose, cannabinoid hemp, drug-type flower, breeding, research, or another lawful purpose, and state the actual production objective. Do not infer purpose from plant height or a commercial name. | Material identity: Record cultivar or line name, breeder/source, seed lot or clone ID, generation, propagation date, and any available chemotype or pedigree information. Keep identity records independent from the legal classification assigned to a harvest or sample. | Chemotype evidence: Record laboratory, test method, sample identifier, sampled plant part, developmental or harvest stage, collection date, reported cannabinoids and units, and measurement uncertainty when supplied. A chemistry result describes the tested sample, not every future plant from the same name.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: This lesson is plant-science education rather than legal advice. Statutory definitions, sampling rules, analytical requirements, uncertainty handling, crop-disposition rules, and agency guidance can change and can differ across jurisdictions. Botanical identity and chemotype do not independently establish legal status. Any operational compliance statement must therefore be tied to the current controlling authority, jurisdiction, date, sampling context, and official determination rather than copied from a generic threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Royal Botanic Gardens, Kew. Cannabis sativa L. Plants of the World Online. Accepted name, classification, distribution, and general information.",
+        "United States Code, 7 U.S.C. § 1639o. Federal statutory definition of hemp; U.S.-specific and reviewed July 30, 2026.",
+        "USDA Agricultural Marketing Service. Hemp laboratory testing guidelines; U.S.-specific regulatory guidance reviewed July 30, 2026."
+      ],
+      "evidenceLimits": [
+        "This lesson is plant-science education rather than legal advice. Statutory definitions, sampling rules, analytical requirements, uncertainty handling, crop-disposition rules, and agency guidance can change and can differ across jurisdictions. Botanical identity and chemotype do not independently establish legal status. Any operational compliance statement must therefore be tied to the current controlling authority, jurisdiction, date, sampling context, and official determination rather than copied from a generic threshold."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-005-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-005-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-005-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-006",
+      "title": "Annual Growth Habit and the Whole-Plant Life Cycle",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-006.json",
+      "prompts": [
+        "For \"Annual Growth Habit and the Whole-Plant Life Cycle\", explain the mechanism behind this objective: Describe the biological stages of an annual cannabis plant without turning calendar averages into universal deadlines. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every plant follows the same week-by-week chart\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Stage-based management is more reliable than copying a calendar. Light, irrigation, nutrition, humidity risk, training tolerance, scouting emphasis, and sampling all change with development. Build a verification plan using the lesson's record set (Biological start point, Establishment milestones, Vegetative development). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-006-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe the biological stages of an annual cannabis plant without turning calendar averages into universal deadlines.",
+            "Use the lesson mechanism or workflow: Cannabis sativa is an herbaceous annual. A seed-derived plant passes through imbibition and germination, seedling establishment, vegetative growth, reproductive transition, flowering, and senescence. If pollination occurs, fertilization and achene development are added to the reproductive sequence. Clones enter the sequence differently because they are already-developed shoot tissues rather than embryos.",
+            "Select a discriminating observation or measurement: Biological start point: Record imbibition, radicle emergence, cutting date, rooted-cutting date, or transplant date explicitly. Do not mix these start points when calculating plant age or comparing lots.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-006-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every plant follows the same week-by-week chart: Calendars organize work but do not replace stage observations.",
+            "Correct it using controlled lesson science: Developmental stage is not the same as time since planting. Temperature, light, root-zone conditions, plant health, container restriction, photoperiod, day-neutral genetics, and stress can speed, delay, or distort visible development. A “week number” is a schedule label; morphology and physiology determine the actual stage.",
+            "Apply the stated transfer limit: Life-cycle stages are broadly transferable, but their timing and visible expression depend on genotype, propagation method, photoperiod sensitivity, temperature, light, root-zone conditions, plant health, and management. Published timelines often describe a particular cultivar or experiment rather than a universal cannabis schedule. Developmental stage should therefore be assigned from defined observations, with calendar age retained as supporting context rather than treated as proof of physiological state.",
+            "Name a measurement that could distinguish the explanations: Establishment milestones: Record cotyledon opening, first true leaves, root emergence for cuttings, transplant date, and any abnormal delay. Include temperature, moisture, oxygen or media conditions when establishment differs from the expected crop baseline."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-006-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Stage-based management is more reliable than copying a calendar. Light, irrigation, nutrition, humidity risk, training tolerance, scouting emphasis, and sampling all change with development.",
+            "Record a baseline and the intervention with the same method: Biological start point: Record imbibition, radicle emergence, cutting date, rooted-cutting date, or transplant date explicitly. Do not mix these start points when calculating plant age or comparing lots. | Establishment milestones: Record cotyledon opening, first true leaves, root emergence for cuttings, transplant date, and any abnormal delay. Include temperature, moisture, oxygen or media conditions when establishment differs from the expected crop baseline. | Vegetative development: At defined intervals record node count, plant height, branch count, canopy dimensions, stem diameter where useful, pruning or training events, and visible vigor. Note whether measurements are chronological-age or stage aligned.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Life-cycle stages are broadly transferable, but their timing and visible expression depend on genotype, propagation method, photoperiod sensitivity, temperature, light, root-zone conditions, plant health, and management. Published timelines often describe a particular cultivar or experiment rather than a universal cannabis schedule. Developmental stage should therefore be assigned from defined observations, with calendar age retained as supporting context rather than treated as proof of physiological state."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Royal Botanic Gardens, Kew. Cannabis sativa L. Plants of the World Online. Accepted name, classification, distribution, and general information.",
+        "Caplan D., Stemeroff J., Dixon M., and Zheng Y. (2018). Vegetative propagation of cannabis by stem cuttings: effects of leaf number, cutting position, rooting hormone, and leaf tip removal. Canadian Journal of Plant Science 98:1126–1132.",
+        "Hesami M. et al. (2023). Effect of explant source on phenotypic changes of in vitro grown cannabis plantlets over multiple subcultures. Biology 12:443.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646."
+      ],
+      "evidenceLimits": [
+        "Life-cycle stages are broadly transferable, but their timing and visible expression depend on genotype, propagation method, photoperiod sensitivity, temperature, light, root-zone conditions, plant health, and management. Published timelines often describe a particular cultivar or experiment rather than a universal cannabis schedule. Developmental stage should therefore be assigned from defined observations, with calendar age retained as supporting context rather than treated as proof of physiological state."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-006-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-006-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-006-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-007",
+      "title": "The Cannabis Achene: What Growers Call a Seed",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-007.json",
+      "prompts": [
+        "For \"The Cannabis Achene: What Growers Call a Seed\", explain why the pericarp (fruit wall) and true seed coat are distinct tissues, then name an observation or test that would distinguish external damage from embryo viability.",
+        "A learner claims, \"Dark striped seeds are always viable.\" Use the achene lesson's evidence limits to explain why this is unreliable, and identify which germination records could test the claim.",
+        "Applied case — Two representative cannabis achene lots produce 18 normal seedlings of 20 tested and 90 of 100 tested. Calculate the observed normal-seedling percentages, distinguish this outcome from radicle emergence, and propose a retest plan that records sample size, temperature, scoring criteria, and uncertainty before making a lot-quality decision."
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-007-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify the commercial cannabis “seed” as a dry, one-seeded fruit and explain why the distinction matters.",
+            "Use the lesson mechanism or workflow: The object sold and planted as a cannabis seed is botanically an achene: a small, dry, indehiscent fruit containing one true seed. Its visible mottled outer surface is associated with the fruit and protective outer tissues, not a complete map of the embryo. Using “seed” in ordinary cultivation language is practical; using “achene” in anatomy lessons prevents outer fruit structures from being mislabeled.",
+            "Select a discriminating observation or measurement: Lot identity: Record breeder or source, cross or cultivar, generation, harvest year if known, acquisition date, quantity, package or accession ID, and any parent or batch identifiers. Keep test results linked to this lot rather than only to the commercial name.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-007-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dark striped seeds are always viable: Color and mottling vary and do not replace testing.",
+            "Correct it using controlled lesson science: Inside are the seed coat, a limited peripheral endosperm, and the embryo. The embryo contains two cotyledons, an embryonic root or radicle, a hypocotyl region, and a shoot apex or plumule region. Cannabis therefore lacks the large persistent cereal-like endosperm familiar from many grain diagrams; it does not lack endosperm entirely. Stored reserves support early development until expanding tissues become photosynthetically productive.",
+            "Apply the stated transfer limit: Achene anatomy is well supported, but the predictive value of external color, mottling, size, or firmness for cannabis viability is limited and lot-dependent. Germination percentage also depends on the testing method, temperature, moisture, dormancy state, seed age, and scoring criteria. Everyday use of the word 'seed' is acceptable; the term 'achene' is needed when the fruit wall and true seed structures must be distinguished scientifically.",
+            "Name a measurement that could distinguish the explanations: Physical inspection: Using a representative sample, record cracked, crushed, malformed, incompletely filled, discolored, mold-damaged, insect-damaged, or apparently intact units. If size or mass is measured, record the method and do not use appearance as a substitute for viability."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-007-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Accurate diagrams should label the fruit wall, seed coat, cotyledons, radicle, hypocotyl, and shoot region separately. The radicle is embryonic tissue and should not be illustrated as a green root before emergence.",
+            "Record a baseline and the intervention with the same method: Lot identity: Record breeder or source, cross or cultivar, generation, harvest year if known, acquisition date, quantity, package or accession ID, and any parent or batch identifiers. Keep test results linked to this lot rather than only to the commercial name. | Physical inspection: Using a representative sample, record cracked, crushed, malformed, incompletely filled, discolored, mold-damaged, insect-damaged, or apparently intact units. If size or mass is measured, record the method and do not use appearance as a substitute for viability. | Storage history: Record container type, estimated moisture-control method, temperature, light exposure, duration, freeze-thaw or moisture-cycling events, and any known interruption in controlled storage. Unknown conditions should be recorded as unknown rather than assumed.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Achene anatomy is well supported, but the predictive value of external color, mottling, size, or firmness for cannabis viability is limited and lot-dependent. Germination percentage also depends on the testing method, temperature, moisture, dormancy state, seed age, and scoring criteria. Everyday use of the word 'seed' is acceptable; the term 'achene' is needed when the fruit wall and true seed structures must be distinguished scientifically."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Mangeot-Peter L. et al. (2023). Development and anatomy of hemp achenes. AoB PLANTS 15(6):plad082.",
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2(4):415–427.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed/achene anatomy, lot traceability, viability, storage, and germination-record framework.",
+        "Geneve, R. L., Janes, E. W., Kester, S. T., Hildebrand, D. F., & Davis, D. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2(4), 415–427. DOI: 10.3390/crops2040029; study of Georgina and Victoria, with constant-temperature germination experiments."
+      ],
+      "evidenceLimits": [
+        "Achene anatomy is well supported, but the predictive value of external color, mottling, size, or firmness for cannabis viability is limited and lot-dependent. Germination percentage also depends on the testing method, temperature, moisture, dormancy state, seed age, and scoring criteria. Everyday use of the word 'seed' is acceptable; the term 'achene' is needed when the fruit wall and true seed structures must be distinguished scientifically."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-007-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-007-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-007-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-008",
+      "title": "Embryo, Cotyledons, Radicle, Hypocotyl, and Plumule",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-008.json",
+      "prompts": [
+        "For \"Embryo, Cotyledons, Radicle, Hypocotyl, and Plumule\", explain the mechanism behind this objective: Trace the embryo structures that become the early root and shoot system. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The first two round leaves are true leaves\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Perfect manual orientation is less important than avoiding radicle injury. Roots generally reorient through gravitropism, but handling method, developmental stage, and physical obstruction affect the outcome; long exposed radicles are especially easy to damage. Build a verification plan using the lesson's record set (Germination start, Radicle emergence, Hypocotyl and emergence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-008-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace the embryo structures that become the early root and shoot system.",
+            "Use the lesson mechanism or workflow: The cannabis embryo is a compact plant body prepared to resume growth when water, temperature, oxygen, and viability permit. The radicle is the first obvious organ to extend. Its emergence marks germination in many seed-testing definitions. The radicle anchors the seedling and develops into the initial root axis, from which lateral roots and absorbing surfaces expand.",
+            "Select a discriminating observation or measurement: Germination start: Record lot ID, number started, method, medium, moisture method, temperature, start date/time, and the criterion used to define germination. This establishes the denominator for later normal-seedling and abnormal-seedling rates.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-008-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The first two round leaves are true leaves: Cotyledons are embryonic seed leaves, whereas true foliage leaves develop subsequently from the shoot apex.",
+            "Correct it using controlled lesson science: The hypocotyl elongates and helps lift the cotyledons during emergence. The two cotyledons open above the medium, become green, and contribute photosynthesis while the first true leaves expand. Cotyledons are not the first true leaves: they are embryo structures with a simpler shape and a different developmental origin.",
+            "Apply the stated transfer limit: The structural sequence from embryo activation through radicle emergence, hypocotyl extension, cotyledon expansion, and true-leaf development is transferable, but exact timing varies with seed lot, temperature, water availability, oxygen, salinity, microbial pressure, and handling. Abnormal morphology is descriptive evidence, not a unique diagnosis; several stresses can produce similar seedling outcomes and require environmental or laboratory confirmation.",
+            "Name a measurement that could distinguish the explanations: Radicle emergence: Record time to first radicle emergence and, for representative samples, approximate length or developmental class. Note discoloration, tip injury, abnormal direction only when physically constrained, or arrested extension."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-008-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Perfect manual orientation is less important than avoiding radicle injury. Roots generally reorient through gravitropism, but handling method, developmental stage, and physical obstruction affect the outcome; long exposed radicles are especially easy to damage.",
+            "Record a baseline and the intervention with the same method: Germination start: Record lot ID, number started, method, medium, moisture method, temperature, start date/time, and the criterion used to define germination. This establishes the denominator for later normal-seedling and abnormal-seedling rates. | Radicle emergence: Record time to first radicle emergence and, for representative samples, approximate length or developmental class. Note discoloration, tip injury, abnormal direction only when physically constrained, or arrested extension. | Hypocotyl and emergence: Record emergence date, hypocotyl orientation, excessive elongation, constriction, collapse, lesions, or mechanical damage. Pair abnormalities with media depth, moisture, temperature, light-on-emergence, and handling records.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The structural sequence from embryo activation through radicle emergence, hypocotyl extension, cotyledon expansion, and true-leaf development is transferable, but exact timing varies with seed lot, temperature, water availability, oxygen, salinity, microbial pressure, and handling. Abnormal morphology is descriptive evidence, not a unique diagnosis; several stresses can produce similar seedling outcomes and require environmental or laboratory confirmation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Mangeot-Peter L. et al. (2023). Development and anatomy of hemp achenes. AoB PLANTS 15(6):plad082.",
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2(4):415–427.",
+        "Muthert L.W.F., Izzo L.G., van Zanten M., and Aronne G. (2020). Root Tropisms: Investigations on Earth and in Space to Unravel Plant Growth Direction. Frontiers in Plant Science 10:1807.",
+        "Pan J., Sharif R., Xu X., and Chen X. (2021). Mechanisms of Waterlogging Tolerance in Plants: Research Progress and Prospects. Frontiers in Plant Science 11:627331."
+      ],
+      "evidenceLimits": [
+        "The structural sequence from embryo activation through radicle emergence, hypocotyl extension, cotyledon expansion, and true-leaf development is transferable, but exact timing varies with seed lot, temperature, water availability, oxygen, salinity, microbial pressure, and handling. Abnormal morphology is descriptive evidence, not a unique diagnosis; several stresses can produce similar seedling outcomes and require environmental or laboratory confirmation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-008-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-008-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-008-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-009",
+      "title": "Root System Architecture",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-009.json",
+      "prompts": [
+        "For \"Root System Architecture\", explain the mechanism behind this objective: Describe how the initial root axis, lateral roots, fine roots, and root hairs create a changing absorption system. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More water always means more uptake\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Irrigation should wet the intended root zone without maintaining prolonged oxygen deprivation. Repeatedly wetting only a small pocket can limit root exploration; keeping the entire container saturated can also limit function. Build a verification plan using the lesson's record set (Root-zone system, Water and air environment, Root distribution). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-009-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe how the initial root axis, lateral roots, fine roots, and root hairs create a changing absorption system.",
+            "Use the lesson mechanism or workflow: A seed-derived cannabis plant begins with a primary root derived from the radicle. Lateral roots expand from that axis and produce finer absorbing roots. In containers, transplanting, pruning, oxygen distribution, water placement, and physical barriers can change the final architecture, so a mature cultivated root system may not resemble a simple textbook taproot.",
+            "Select a discriminating observation or measurement: Root-zone system: Record container or bed dimensions, substrate or soil type, hydroponic configuration, transplant history, and any root-pruning or air-pruning features. System geometry constrains how root architecture can develop.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-009-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More water always means more uptake: Uptake requires living roots, oxygen, favorable water potential, and functional transport.",
+            "Correct it using controlled lesson science: The growing root tip contains a root cap and apical meristem followed by zones of cell division, elongation, and differentiation. Root hairs form behind the tip and greatly increase contact with the surrounding solution and particles. Older thick roots provide transport and structure but are not the only active absorption sites.",
+            "Apply the stated transfer limit: Direct cannabis root-architecture research is less extensive than research on shoots, flowers, and chemistry, so many mechanism statements rely on general plant root physiology. Root appearance also changes with substrate staining, age, oxygen regime, microbial communities, cultivar, and production system. Measurements and comparisons within the same system are therefore more reliable than applying a universal color, root-length, or moisture target across all cannabis crops.",
+            "Name a measurement that could distinguish the explanations: Water and air environment: Record irrigation volume and frequency, moisture or water-content trend, drainage behavior, compaction, visible saturation zones, and air-space information where measured. Include root-zone temperature because oxygen demand and root metabolism vary with temperature."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-009-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Irrigation should wet the intended root zone without maintaining prolonged oxygen deprivation. Repeatedly wetting only a small pocket can limit root exploration; keeping the entire container saturated can also limit function.",
+            "Record a baseline and the intervention with the same method: Root-zone system: Record container or bed dimensions, substrate or soil type, hydroponic configuration, transplant history, and any root-pruning or air-pruning features. System geometry constrains how root architecture can develop. | Water and air environment: Record irrigation volume and frequency, moisture or water-content trend, drainage behavior, compaction, visible saturation zones, and air-space information where measured. Include root-zone temperature because oxygen demand and root metabolism vary with temperature. | Root distribution: At transplant or sampling, score or photograph root occupancy at top, center, sidewall, and bottom; note circling, matting, localized proliferation, sparse zones, or roots concentrated along preferential water pathways. Use the same sampling method for comparisons.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct cannabis root-architecture research is less extensive than research on shoots, flowers, and chemistry, so many mechanism statements rely on general plant root physiology. Root appearance also changes with substrate staining, age, oxygen regime, microbial communities, cultivar, and production system. Measurements and comparisons within the same system are therefore more reliable than applying a universal color, root-length, or moisture target across all cannabis crops."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "Pan J., Sharif R., Xu X., and Chen X. (2021). Mechanisms of Waterlogging Tolerance in Plants: Research Progress and Prospects. Frontiers in Plant Science 11:627331.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; root-system, water, nutrient, diagnostic, and measurement-record framework."
+      ],
+      "evidenceLimits": [
+        "Direct cannabis root-architecture research is less extensive than research on shoots, flowers, and chemistry, so many mechanism statements rely on general plant root physiology. Root appearance also changes with substrate staining, age, oxygen regime, microbial communities, cultivar, and production system. Measurements and comparisons within the same system are therefore more reliable than applying a universal color, root-length, or moisture target across all cannabis crops."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-009-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-009-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-009-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-010",
+      "title": "Stem Anatomy and Vascular Transport",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-010.json",
+      "prompts": [
+        "For \"Stem Anatomy and Vascular Transport\", explain the mechanism behind this objective: Identify the stem tissues that support the canopy and transport water, minerals, sugars, and signals. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Xylem pumps water\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Support decisions should account for increasing flower mass and lever forces. Stem diameter alone does not guarantee resistance to splitting at branch junctions. Build a verification plan using the lesson's record set (Stem position and diameter, Branch architecture, Injury description). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-010-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify the stem tissues that support the canopy and transport water, minerals, sugars, and signals.",
+            "Use the lesson mechanism or workflow: The cannabis stem is both a support column and a transport network. Epidermal and cortical tissues form the outer region of young stems. Vascular bundles contain xylem toward the interior and phloem toward the exterior, with cambial activity contributing to thickening as stems mature. The central region contains pith.",
+            "Select a discriminating observation or measurement: Stem position and diameter: Measure diameter at a defined node, internode, or height using a consistent instrument and time point. Record whether the stem is primary, lateral, young, or lignified so growth and treatment comparisons use equivalent tissue.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-010-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Xylem pumps water: Water movement depends largely on physical gradients and transpiration, supported by living root processes.",
+            "Correct it using controlled lesson science: Xylem transport is driven largely by the water-potential gradient created as water evaporates from leaves. A continuous water column, root supply, and intact conducting tissue are required. Phloem moves photosynthates and other compounds from source tissues, often mature leaves, toward growing shoots, roots, flowers, and other sinks.",
+            "Apply the stated transfer limit: Stem anatomy and secondary growth vary with developmental stage, internode position, cultivar, mechanical loading, and selection history, including differences between fiber-oriented and flower-oriented material. General vascular-plant mechanisms describe xylem and phloem function well, but the amount of transport loss caused by a particular cannabis bend, split, tie, or wound cannot be inferred from appearance alone. Functional recovery should be judged from repeated plant response and symptom localization.",
+            "Name a measurement that could distinguish the explanations: Branch architecture: Record branch angle, junction shape, branch length or load, visible included bark or crease, trellis/support contact, and whether the branch is under bending or torsional stress. Photographs from the same orientation improve follow-up."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-010-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Support decisions should account for increasing flower mass and lever forces. Stem diameter alone does not guarantee resistance to splitting at branch junctions.",
+            "Record a baseline and the intervention with the same method: Stem position and diameter: Measure diameter at a defined node, internode, or height using a consistent instrument and time point. Record whether the stem is primary, lateral, young, or lignified so growth and treatment comparisons use equivalent tissue. | Branch architecture: Record branch angle, junction shape, branch length or load, visible included bark or crease, trellis/support contact, and whether the branch is under bending or torsional stress. Photographs from the same orientation improve follow-up. | Injury description: Record exact location, date, length, approximate depth, crushing, splitting, girdling, discoloration, sap exudation, exposed tissue, contamination risk, and any immediate support or sanitation action. Do not classify a superficial scar and a vascularly disruptive injury as equivalent.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Stem anatomy and secondary growth vary with developmental stage, internode position, cultivar, mechanical loading, and selection history, including differences between fiber-oriented and flower-oriented material. General vascular-plant mechanisms describe xylem and phloem function well, but the amount of transport loss caused by a particular cannabis bend, split, tie, or wound cannot be inferred from appearance alone. Functional recovery should be judged from repeated plant response and symptom localization."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "Savatin D.V., Gramegna G., Modesti V., and Cervone F. (2014). Wounding in the plant tissue: the defense of a dangerous passage. Frontiers in Plant Science 5:470.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; cannabis anatomy, stem/branch observation, data-capture, and troubleshooting framework."
+      ],
+      "evidenceLimits": [
+        "Stem anatomy and secondary growth vary with developmental stage, internode position, cultivar, mechanical loading, and selection history, including differences between fiber-oriented and flower-oriented material. General vascular-plant mechanisms describe xylem and phloem function well, but the amount of transport loss caused by a particular cannabis bend, split, tie, or wound cannot be inferred from appearance alone. Functional recovery should be judged from repeated plant response and symptom localization."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-010-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-010-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-010-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-011",
+      "title": "Nodes, Internodes, and Branch Attachment",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-011.json",
+      "prompts": [
+        "For \"Nodes, Internodes, and Branch Attachment\", explain the mechanism behind this objective: Use nodes and internodes as reproducible developmental and architectural measurements. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Long internodes always mean low light\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Count nodes using a written rule, such as fully visible nodes on the main stem, and state whether cotyledon or incomplete nodes are excluded. Build a verification plan using the lesson's record set (Node-count rule, Main-stem node count, Internode sample). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-011-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use nodes and internodes as reproducible developmental and architectural measurements.",
+            "Use the lesson mechanism or workflow: Nodes are repeated developmental units. Each node can bear leaves and an axillary meristem capable of forming a branch or reproductive structure. Internodes separate those units and determine much of the plant’s height and openness. Node number and internode length answer different questions: a tall plant may have many nodes, long internodes, or both.",
+            "Select a discriminating observation or measurement: Node-count rule: Define whether cotyledonary nodes, incomplete nodes, damaged nodes, and reproductive nodes are counted. Use the same rule across plants and dates so node number can be compared without changing the denominator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-011-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Long internodes always mean low light: Light is one cause among several.",
+            "Correct it using controlled lesson science: Internode length reflects genetics, developmental stage, light environment, spectrum, temperature relationships, competition, hormones, root conditions, and stress. One measurement therefore cannot establish one cause. A useful record samples defined positions and compares the same positions through time or among plants grown under matched conditions.",
+            "Apply the stated transfer limit: Architecture measurements become useful only when node definitions, stem positions, units, developmental stage, and environmental context are consistent. Internode length is a multicausal phenotype and cannot uniquely diagnose light intensity, spectrum, nutrition, or stress. Cannabis-specific branch-failure thresholds are not established well enough to justify a universal safe angle, load, or support rule; use measured architecture and observed failure history instead.",
+            "Name a measurement that could distinguish the explanations: Main-stem node count: Record date, plant ID, developmental stage, current fully visible node count, and any removed or obscured nodes. If topping occurred, preserve the original node position and identify the new dominant shoots separately."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-011-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Count nodes using a written rule, such as fully visible nodes on the main stem, and state whether cotyledon or incomplete nodes are excluded.",
+            "Record a baseline and the intervention with the same method: Node-count rule: Define whether cotyledonary nodes, incomplete nodes, damaged nodes, and reproductive nodes are counted. Use the same rule across plants and dates so node number can be compared without changing the denominator. | Main-stem node count: Record date, plant ID, developmental stage, current fully visible node count, and any removed or obscured nodes. If topping occurred, preserve the original node position and identify the new dominant shoots separately. | Internode sample: Record the exact node-to-node positions, length, units, whether the segment is fully elongated, and measurement date. Compare equivalent positions or a defined moving window such as the most recent three fully elongated internodes.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Architecture measurements become useful only when node definitions, stem positions, units, developmental stage, and environmental context are consistent. Internode length is a multicausal phenotype and cannot uniquely diagnose light intensity, spectrum, nutrition, or stress. Cannabis-specific branch-failure thresholds are not established well enough to justify a universal safe angle, load, or support rule; use measured architecture and observed failure history instead."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "Onoda Y. and Anten N.P.R. (2011). Challenges to understand plant responses to wind. Plant Signaling & Behavior 6(7):1057–1059.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; architecture measurement, node mapping, branch observation, and evidence-context framework."
+      ],
+      "evidenceLimits": [
+        "Architecture measurements become useful only when node definitions, stem positions, units, developmental stage, and environmental context are consistent. Internode length is a multicausal phenotype and cannot uniquely diagnose light intensity, spectrum, nutrition, or stress. Cannabis-specific branch-failure thresholds are not established well enough to justify a universal safe angle, load, or support rule; use measured architecture and observed failure history instead."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-011-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-011-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-011-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-012",
+      "title": "Leaf Morphology, Leaflets, and Phyllotaxy",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-012.json",
+      "prompts": [
+        "For \"Leaf Morphology, Leaflets, and Phyllotaxy\", explain the mechanism behind this objective: Describe cannabis leaves accurately and use changes in leaf form as observations rather than instant diagnoses. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Leaflet width proves indica or sativa identity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Do not diagnose from color alone. Record whether symptoms begin on old, middle, or new leaves; whether they are interveinal, marginal, spotted, distorted, or uniform; and whether they face a light, fan, spray, or wet surface. Build a verification plan using the lesson's record set (Leaf identity, Morphology, Symptom pattern). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-012-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe cannabis leaves accurately and use changes in leaf form as observations rather than instant diagnoses.",
+            "Use the lesson mechanism or workflow: Cannabis leaves are commonly palmately compound with serrated leaflets. Leaflet number, width, length, serration, petiole length, pigment, and surface traits vary with genetics, developmental stage, shoot position, nutrition, environment, and stress. Juvenile and reproductive shoots can produce simpler leaves than vigorous mature vegetative shoots.",
+            "Select a discriminating observation or measurement: Leaf identity: Record plant ID, node, branch, canopy layer, developmental stage, and whether the leaf is young expanding, recently mature, fully mature, or senescing. Position and age must be comparable across repeated observations.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-012-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Leaflet width proves indica or sativa identity: Leaf form cannot verify ancestry or predict effect.",
+            "Correct it using controlled lesson science: Young cannabis commonly shows opposite leaf pairs at early nodes. Later growth often shifts toward alternate leaf arrangement, especially with maturity and reproductive development. This transition is useful as a developmental observation but is not a perfect clock.",
+            "Apply the stated transfer limit: Leaf morphology and color are descriptive evidence rather than unique diagnoses. Genetics, developmental stage, canopy position, environment, and stress all influence leaflet number, dimensions, phyllotaxy, pigment, and angle. Image processing and lighting can further alter apparent color. Diagnostic conclusions therefore require distribution, history, environmental/root-zone measurements, and confirmatory inspection rather than one photograph or one morphology label.",
+            "Name a measurement that could distinguish the explanations: Morphology: Record leaflet number, central leaflet length and width, petiole length, leaf angle, serration or margin abnormalities, symmetry, and any transition from opposite to alternate phyllotaxy. Use consistent units and reference points."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-012-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Do not diagnose from color alone. Record whether symptoms begin on old, middle, or new leaves; whether they are interveinal, marginal, spotted, distorted, or uniform; and whether they face a light, fan, spray, or wet surface.",
+            "Record a baseline and the intervention with the same method: Leaf identity: Record plant ID, node, branch, canopy layer, developmental stage, and whether the leaf is young expanding, recently mature, fully mature, or senescing. Position and age must be comparable across repeated observations. | Morphology: Record leaflet number, central leaflet length and width, petiole length, leaf angle, serration or margin abnormalities, symmetry, and any transition from opposite to alternate phyllotaxy. Use consistent units and reference points. | Symptom pattern: Describe chlorosis, necrosis, mottling, spotting, distortion, edema, pigmentation, marginal injury, or interveinal pattern; state which tissues and leaf ages are affected and whether symptoms are progressing.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaf morphology and color are descriptive evidence rather than unique diagnoses. Genetics, developmental stage, canopy position, environment, and stress all influence leaflet number, dimensions, phyllotaxy, pigment, and angle. Image processing and lighting can further alter apparent color. Diagnostic conclusions therefore require distribution, history, environmental/root-zone measurements, and confirmatory inspection rather than one photograph or one morphology label."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; leaf morphology, diagnostic observation, photography, and evidence-control framework.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646. https://doi.org/10.3390/plants12203646 — genotype-specific developmental leaf and phyllotaxy observations; CC BY 4.0."
+      ],
+      "evidenceLimits": [
+        "Leaf morphology and color are descriptive evidence rather than unique diagnoses. Genetics, developmental stage, canopy position, environment, and stress all influence leaflet number, dimensions, phyllotaxy, pigment, and angle. Image processing and lighting can further alter apparent color. Diagnostic conclusions therefore require distribution, history, environmental/root-zone measurements, and confirmatory inspection rather than one photograph or one morphology label."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-012-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-012-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-012-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-013",
+      "title": "Meristems, Buds, and Apical Dominance",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-013.json",
+      "prompts": [
+        "For \"Meristems, Buds, and Apical Dominance\", explain the mechanism behind this objective: Explain how shoot meristems produce new organs and why removing or bending an apex changes branching. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Topping changes genetics\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Project procedure THC-GROW-110 requires assessing plant vigor, water status, bud viability, target node, and support before training. This is a risk-control procedure, not a universal biological law. Record the exact node and technique so recovery can be compared. Build a verification plan using the lesson's record set (Pre-action architecture, Training action, Remaining growth points). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-013-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how shoot meristems produce new organs and why removing or bending an apex changes branching.",
+            "Use the lesson mechanism or workflow: The shoot apical meristem generates new stem and leaf primordia. Axillary meristems are positioned at nodes and can remain small, grow into branches, or transition toward reproductive development. Plant architecture emerges from which meristems grow, how fast they grow, and how long their internodes become.",
+            "Select a discriminating observation or measurement: Pre-action architecture: Record plant stage, node count, active main and axillary meristems, branch order, canopy dimensions, stem flexibility, water status, and any existing wound or stress. Photograph the target region before treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-013-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Topping changes genetics: It changes architecture and resource distribution, not the inherited sequence.",
+            "Correct it using controlled lesson science: Apical dominance is often summarized as “auxin from the top suppresses lower branches,” but the real system involves auxin transport, cytokinins, strigolactones, sugar availability, light, vascular connections, and sink competition. Removing the main apex changes those relationships and commonly releases one or more axillary buds. Bending can reduce the apex’s positional dominance and improve light exposure without removing tissue.",
+            "Apply the stated transfer limit: Apical-dominance mechanisms are well supported in plant science, but the magnitude and production consequence of a particular cannabis training method depend on genotype, developmental stage, root and water status, light distribution, recovery time, wound severity, and crop density. A response in branch number does not by itself prove a yield or potency benefit. Controlled comparisons are needed before transferring a training result beyond the tested system.",
+            "Name a measurement that could distinguish the explanations: Training action: Record topping, pruning, bending, low-stress tie, trellis repositioning, or control; exact node/branch location; tissue removed; direction and degree of bend when relevant; tool/sanitation method; and date/time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-013-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Project procedure THC-GROW-110 requires assessing plant vigor, water status, bud viability, target node, and support before training. This is a risk-control procedure, not a universal biological law. Record the exact node and technique so recovery can be compared.",
+            "Record a baseline and the intervention with the same method: Pre-action architecture: Record plant stage, node count, active main and axillary meristems, branch order, canopy dimensions, stem flexibility, water status, and any existing wound or stress. Photograph the target region before treatment. | Training action: Record topping, pruning, bending, low-stress tie, trellis repositioning, or control; exact node/branch location; tissue removed; direction and degree of bend when relevant; tool/sanitation method; and date/time. | Remaining growth points: Identify which axillary buds and apices remain after treatment. This makes later shoot counts interpretable and distinguishes newly activated buds from pre-existing branches.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Apical-dominance mechanisms are well supported in plant science, but the magnitude and production consequence of a particular cannabis training method depend on genotype, developmental stage, root and water status, light distribution, recovery time, wound severity, and crop density. A response in branch number does not by itself prove a yield or potency benefit. Controlled comparisons are needed before transferring a training result beyond the tested system."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Beveridge C.A., Rameau C., and Wijerathna-Yapa A. (2023). Lessons from a century of apical dominance research. Journal of Experimental Botany 74(14):3903–3922.",
+        "Savatin D.V., Gramegna G., Modesti V., and Cervone F. (2014). Wounding in the plant tissue: the defense of a dangerous passage. Frontiers in Plant Science 5:470.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; training, plant-status assessment, architecture records, and response-validation framework.",
+        "Beveridge C.A., Rameau C., and Wijerathna-Yapa A. (2023). Lessons from a century of apical dominance research. Journal of Experimental Botany 74(14):3903–3922. https://doi.org/10.1093/jxb/erad137. Review of multispecies apical-dominance mechanisms; not a cannabis-specific intervention trial."
+      ],
+      "evidenceLimits": [
+        "Apical-dominance mechanisms are well supported in plant science, but the magnitude and production consequence of a particular cannabis training method depend on genotype, developmental stage, root and water status, light distribution, recovery time, wound severity, and crop density. A response in branch number does not by itself prove a yield or potency benefit. Controlled comparisons are needed before transferring a training result beyond the tested system."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-013-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-013-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-013-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-014",
+      "title": "Primary Growth, Secondary Thickening, and Structural Support",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-014.json",
+      "prompts": [
+        "For \"Primary Growth, Secondary Thickening, and Structural Support\", explain the mechanism behind this objective: Distinguish length growth from stem thickening and connect both to plant loading and support. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A stronger fan always creates stronger stems\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Install support before heavy loading makes placement destructive. Check ties regularly and allow for diameter expansion. Build a verification plan using the lesson's record set (Primary growth, Secondary thickening, Support system). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-014-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish length growth from stem thickening and connect both to plant loading and support.",
+            "Use the lesson mechanism or workflow: Primary growth extends shoots and roots and adds new nodes, leaves, and branches. Secondary growth increases the diameter and transport capacity of established axes. Cannabis is herbaceous, but older stems can develop substantial secondary vascular tissue and strengthening as the plant becomes larger.",
+            "Select a discriminating observation or measurement: Primary growth: Measure height or branch extension between defined reference points over a known interval. Record developmental stage and recent training so elongation rate can be compared across equivalent periods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-014-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A stronger fan always creates stronger stems: Excess air speed can cause injury, water stress, and distorted growth.",
+            "Correct it using controlled lesson science: Mechanical loading can alter plant growth and structural allocation through thigmomorphogenesis, but wind also changes leaf microclimate, boundary layers, transpiration, and water stress. Results from touch, brushing, or another species cannot be converted into a universal cannabis fan setting. Violent airflow, repeated abrasion, constricting ties, and excessive training injury are damage risks rather than proven beneficial stress.",
+            "Apply the stated transfer limit: Cannabis-specific biomechanics and thigmomorphogenesis research remain limited relative to general plant studies, and effects measured in other species or with brushing/touch treatments cannot be translated directly into universal fan settings. Stem diameter is also an incomplete proxy for strength because tissue quality, lignification, junction geometry, load, previous wounds, and water status matter. Support practices should therefore be treated as measured risk management rather than guaranteed yield-enhancement treatments.",
+            "Name a measurement that could distinguish the explanations: Secondary thickening: Measure stem diameter at a marked height or internode using the same instrument and orientation. Record date, tissue position, and whether a wound, tie, or branch junction affects the measurement."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-014-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Install support before heavy loading makes placement destructive. Check ties regularly and allow for diameter expansion.",
+            "Record a baseline and the intervention with the same method: Primary growth: Measure height or branch extension between defined reference points over a known interval. Record developmental stage and recent training so elongation rate can be compared across equivalent periods. | Secondary thickening: Measure stem diameter at a marked height or internode using the same instrument and orientation. Record date, tissue position, and whether a wound, tie, or branch junction affects the measurement. | Support system: Record stakes, trellis layers, clips, ties, attachment points, installation date, material, and whether each contact allows continued diameter expansion. Inspect for abrasion and girdling throughout the crop.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific biomechanics and thigmomorphogenesis research remain limited relative to general plant studies, and effects measured in other species or with brushing/touch treatments cannot be translated directly into universal fan settings. Stem diameter is also an incomplete proxy for strength because tissue quality, lignification, junction geometry, load, previous wounds, and water status matter. Support practices should therefore be treated as measured risk management rather than guaranteed yield-enhancement treatments."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "Onoda Y. and Anten N.P.R. (2011). Challenges to understand plant responses to wind. Plant Signaling & Behavior 6(7):1057–1059.",
+        "Savatin D.V., Gramegna G., Modesti V., and Cervone F. (2014). Wounding in the plant tissue: the defense of a dangerous passage. Frontiers in Plant Science 5:470.",
+        "Ghosh R et al. Scientific Reports (2016). https://doi.org/10.1038/srep33370"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific biomechanics and thigmomorphogenesis research remain limited relative to general plant studies, and effects measured in other species or with brushing/touch treatments cannot be translated directly into universal fan settings. Stem diameter is also an incomplete proxy for strength because tissue quality, lignification, junction geometry, load, previous wounds, and water status matter. Support practices should therefore be treated as measured risk management rather than guaranteed yield-enhancement treatments.",
+        "Mechanical response studies do not establish that airborne birdsong produces the same tissue deformation or defense responses as contact-transmitted insect vibrations. Increased stem length is not equivalent to stronger stems or greater harvested yield."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-014-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-014-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-014-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-015",
+      "title": "Dioecy, Monoecy, and Sexual Plasticity",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-015.json",
+      "prompts": [
+        "For \"Dioecy, Monoecy, and Sexual Plasticity\", explain the mechanism behind this objective: Use correct terms for plant sex systems and distinguish stable monoecy from intersex expression. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All cannabis is strictly male or female\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Early identification matters when pollen exclusion or controlled breeding is the goal. Inspection must continue because sex expression can appear at different times and positions. Build a verification plan using the lesson's record set (Predominant phenotype, Observation site, Floral structure). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-015-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use correct terms for plant sex systems and distinguish stable monoecy from intersex expression.",
+            "Use the lesson mechanism or workflow: Cannabis is commonly dioecious: individual plants predominantly produce staminate or pistillate flowers. Many dioecious populations use an XY chromosome system in which females are typically XX and males XY. Monoecious cultivars also exist, particularly in some hemp breeding systems, and bear both flower types on one plant.",
+            "Select a discriminating observation or measurement: Predominant phenotype: Record staminate, pistillate, monoecious, mixed/intersex, or unresolved based on repeated floral observations. Do not assign a permanent category from a preflower that was not verified as development continued.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-015-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All cannabis is strictly male or female: Monoecious systems and variable expression exist.",
+            "Correct it using controlled lesson science: Monoecy is not the same as an unexpected staminate flower on a predominantly female plant. Intersex expression can involve genetic predisposition, developmental and hormonal state, environment, physical injury, chemical treatment, or interactions among them. No single stressor should be assigned as the universal cause. Observing a flower establishes phenotype at that site and time; it does not by itself explain the mechanism.",
+            "Apply the stated transfer limit: Cannabis sex expression is influenced by genetics, developmental state, hormone signaling, and environment, but the relative contribution of each factor differs among genotypes and experiments. An isolated intersex flower does not establish a universal stress mechanism, while a feminized seed does not guarantee zero probability of unexpected staminate expression. Causal claims should rely on controlled treatment or repeated lineage evidence rather than retrospective association with one environmental event.",
+            "Name a measurement that could distinguish the explanations: Observation site: Record node, branch, inflorescence, canopy layer, and whether the structure is isolated or repeated. Photograph with scale and enough surrounding tissue to show anatomical context."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-015-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Early identification matters when pollen exclusion or controlled breeding is the goal. Inspection must continue because sex expression can appear at different times and positions.",
+            "Record a baseline and the intervention with the same method: Predominant phenotype: Record staminate, pistillate, monoecious, mixed/intersex, or unresolved based on repeated floral observations. Do not assign a permanent category from a preflower that was not verified as development continued. | Observation site: Record node, branch, inflorescence, canopy layer, and whether the structure is isolated or repeated. Photograph with scale and enough surrounding tissue to show anatomical context. | Floral structure: Describe visible anthers/stamens, stigmas/pistillate structures, mixed organs, unopened floral tissue, or uncertain anatomy. Where pollen risk matters, record dehiscence and visible pollen release separately.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis sex expression is influenced by genetics, developmental state, hormone signaling, and environment, but the relative contribution of each factor differs among genotypes and experiments. An isolated intersex flower does not establish a universal stress mechanism, while a feminized seed does not guarantee zero probability of unexpected staminate expression. Causal claims should rely on controlled treatment or repeated lineage evidence rather than retrospective association with one environmental event."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Divashuk M.G. et al. (2014). Molecular cytogenetic characterization of dioecious Cannabis sativa with an XY chromosome system. PLoS ONE.",
+        "Liao X. et al. (2025). Characterization and transcriptomic analysis provide novel insights into sexual differentiation of dioecious Cannabis sativa. BMC Plant Biology 25:1108.",
+        "Punja Z.K. and Holmes J.E. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718.",
+        "Divashuk M.G. et al. (2014). Molecular Cytogenetic Characterization of the Dioecious Cannabis sativa with an XY Chromosome Sex Determination System. PLOS ONE 9(1):e85118. https://doi.org/10.1371/journal.pone.0085118. XY cytogenetic evidence in sampled dioecious hemp."
+      ],
+      "evidenceLimits": [
+        "Cannabis sex expression is influenced by genetics, developmental state, hormone signaling, and environment, but the relative contribution of each factor differs among genotypes and experiments. An isolated intersex flower does not establish a universal stress mechanism, while a feminized seed does not guarantee zero probability of unexpected staminate expression. Causal claims should rely on controlled treatment or repeated lineage evidence rather than retrospective association with one environmental event."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-015-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-015-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-015-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-016",
+      "title": "Male Flower and Inflorescence Anatomy",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-016.json",
+      "prompts": [
+        "For \"Male Flower and Inflorescence Anatomy\", explain the mechanism behind this objective: Identify the principal structures of staminate flowers and explain their role in pollen production and release. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Male identity can be proven by height\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — For pollen-exclusion production, inspect nodes and developing inflorescences before anthesis and document removal or isolation decisions. Build a verification plan using the lesson's record set (Parent identity, Floral development, Pollen release). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-016-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify the principal structures of staminate flowers and explain their role in pollen production and release.",
+            "Use the lesson mechanism or workflow: Male cannabis plants usually form branched inflorescences bearing many small staminate flowers. In the examined botanical descriptions, a typical flower has a five-part greenish perianth surrounding five stamens. These counts describe the common form, not an invariant rule; observed variants should be recorded rather than forced into the diagram. At anthesis, the segments open, filaments extend, and anthers release pollen.",
+            "Select a discriminating observation or measurement: Parent identity: Record unique plant, genetic, line, and generation IDs; source; branch or inflorescence sampled; and any selection notes. Parent identity must remain traceable after pollen is collected and stored.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-016-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Male identity can be proven by height: Only reproductive structures confirm sex expression.",
+            "Correct it using controlled lesson science: Pollen development begins before visible release. A closed flower cluster can therefore represent a future contamination risk even if no airborne pollen is observed. Timing varies among genotypes and with environment. Male plants can also differ in branching, floral density, release duration, and pollen viability.",
+            "Apply the stated transfer limit: Male floral anatomy is well described, but pollen viability, release duration, and storage performance vary with genotype, maturity, humidity, temperature, collection method, and assay. A closed inflorescence indicates future risk but does not quantify how much viable pollen will ultimately be released. Botanical terminology can also differ among sources, so diagrams and flower-part counts should cite the convention used rather than implying every publication labels the perianth identically.",
+            "Name a measurement that could distinguish the explanations: Floral development: Record first visible staminate structures, bud expansion, first anthesis, peak anthesis, and final observed release using dated observations. Photograph representative flowers with scale when anatomy is being documented."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-016-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: For pollen-exclusion production, inspect nodes and developing inflorescences before anthesis and document removal or isolation decisions.",
+            "Record a baseline and the intervention with the same method: Parent identity: Record unique plant, genetic, line, and generation IDs; source; branch or inflorescence sampled; and any selection notes. Parent identity must remain traceable after pollen is collected and stored. | Floral development: Record first visible staminate structures, bud expansion, first anthesis, peak anthesis, and final observed release using dated observations. Photograph representative flowers with scale when anatomy is being documented. | Pollen release: Record whether anthers are closed, dehiscing, actively releasing, or spent; environmental conditions at collection; and whether visible pollen contamination occurred outside the intended collection area.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Male floral anatomy is well described, but pollen viability, release duration, and storage performance vary with genotype, maturity, humidity, temperature, collection method, and assay. A closed inflorescence indicates future risk but does not quantify how much viable pollen will ultimately be released. Botanical terminology can also differ among sources, so diagrams and flower-part counts should cite the convention used rather than implying every publication labels the perianth identically."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Lavie O. et al. (2026). Transcriptomic insights into unisexual flower development in Cannabis sativa. BMC Plant Biology.",
+        "Liao X. et al. (2025). Characterization and transcriptomic analysis provide novel insights into sexual differentiation of dioecious Cannabis sativa. BMC Plant Biology 25:1108.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; reproductive anatomy, pollen handling, parent traceability, containment, and measurement framework.",
+        "Punja Z.K. and Holmes J.E. (2020). Hermaphroditism in Marijuana Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. https://doi.org/10.3389/fpls.2020.00718. Figures document five tepals and five stamens in examined flowers."
+      ],
+      "evidenceLimits": [
+        "Male floral anatomy is well described, but pollen viability, release duration, and storage performance vary with genotype, maturity, humidity, temperature, collection method, and assay. A closed inflorescence indicates future risk but does not quantify how much viable pollen will ultimately be released. Botanical terminology can also differ among sources, so diagrams and flower-part counts should cite the convention used rather than implying every publication labels the perianth identically."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-016-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-016-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-016-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-017",
+      "title": "Female Flower, Bract, Stigma, and Inflorescence Anatomy",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-017.json",
+      "prompts": [
+        "For \"Female Flower, Bract, Stigma, and Inflorescence Anatomy\", explain the mechanism behind this objective: Identify female reproductive structures without using the colloquial word “calyx” for every surrounding tissue. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A bud is one flower\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Sample maturity from defined bract locations rather than whichever visible leaf has the most dramatic trichome color. Sugar-leaf glands and bract glands can mature differently. Build a verification plan using the lesson's record set (Inflorescence identity, Flower and bract stage, Trichome sample). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-017-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify female reproductive structures without using the colloquial word “calyx” for every surrounding tissue.",
+            "Use the lesson mechanism or workflow: Female cannabis inflorescences are made of many small pistillate flowers associated with bracts and small leaves. Each pistillate flower contains a one-ovule ovary and two elongated stigmatic branches that extend outward. The surrounding bract becomes a prominent resin-bearing tissue and is one of the densest sites of capitate-stalked glandular trichomes.",
+            "Select a discriminating observation or measurement: Inflorescence identity: Record plant ID, branch, canopy level, main or lateral position, and developmental stage. Use the same positional rule across repeated sampling so maturation differences are not created by changing the sample site.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-017-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A bud is one flower: It is a compound inflorescence containing many small flowers and bracts.",
+            "Correct it using controlled lesson science: Cannabis literature and grower language use “bract” and “calyx” inconsistently. This encyclopedia adopts the following controlled convention: calyx means the collective sepal whorl, while the prominent resin-bearing leaf-like structure surrounding the pistillate flower is labeled the bract. That is a declared terminology choice tied to the cited anatomical sources, not a claim that every publication uses the terms identically.",
+            "Apply the stated transfer limit: Cannabis floral terminology is inconsistent across botanical and cultivation literature, particularly around 'bract' and 'calyx,' so this encyclopedia uses an explicit declared convention. Visible stigma color, trichome appearance, or bract swelling are descriptive maturity indicators rather than validated standalone assays for cannabinoid concentration, terpene profile, disease absence, or optimal harvest date. Sampling position, genotype, pollination status, and environment can all alter the observed pattern.",
+            "Name a measurement that could distinguish the explanations: Flower and bract stage: Record emerging stigmas, active flowering, stigma senescence, bract expansion, pollination evidence, seed development, or tissue senescence. Keep stigma color separate from other maturity observations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-017-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Sample maturity from defined bract locations rather than whichever visible leaf has the most dramatic trichome color. Sugar-leaf glands and bract glands can mature differently.",
+            "Record a baseline and the intervention with the same method: Inflorescence identity: Record plant ID, branch, canopy level, main or lateral position, and developmental stage. Use the same positional rule across repeated sampling so maturation differences are not created by changing the sample site. | Flower and bract stage: Record emerging stigmas, active flowering, stigma senescence, bract expansion, pollination evidence, seed development, or tissue senescence. Keep stigma color separate from other maturity observations. | Trichome sample: Record exact tissue type, bract or leaf, surface orientation, magnification, image scale, lighting, and representative sample count. Compare like tissue with like tissue across dates.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis floral terminology is inconsistent across botanical and cultivation literature, particularly around 'bract' and 'calyx,' so this encyclopedia uses an explicit declared convention. Visible stigma color, trichome appearance, or bract swelling are descriptive maturity indicators rather than validated standalone assays for cannabinoid concentration, terpene profile, disease absence, or optimal harvest date. Sampling position, genotype, pollination status, and environment can all alter the observed pattern."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Lavie O. et al. (2026). Transcriptomic insights into unisexual flower development in Cannabis sativa. BMC Plant Biology.",
+        "Punja Z.K. et al. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646."
+      ],
+      "evidenceLimits": [
+        "Cannabis floral terminology is inconsistent across botanical and cultivation literature, particularly around 'bract' and 'calyx,' so this encyclopedia uses an explicit declared convention. Visible stigma color, trichome appearance, or bract swelling are descriptive maturity indicators rather than validated standalone assays for cannabinoid concentration, terpene profile, disease absence, or optimal harvest date. Sampling position, genotype, pollination status, and environment can all alter the observed pattern."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-017-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-017-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-017-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-018",
+      "title": "Wind Pollination, Fertilization, and Seed Set",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-018.json",
+      "prompts": [
+        "For \"Wind Pollination, Fertilization, and Seed Set\", explain the mechanism behind this objective: Trace pollen from release through stigma contact, fertilization, embryo development, and mature achene formation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any pollen contact guarantees seed\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Pollen control includes space, timing, airflow, surfaces, clothing, tools, plant movement, and records. Removing a male after visible release does not remove pollen already distributed. Build a verification plan using the lesson's record set (Pollen parent, Recipient, Pollination event). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-018-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace pollen from release through stigma contact, fertilization, embryo development, and mature achene formation.",
+            "Use the lesson mechanism or workflow: Cannabis is primarily wind-pollinated. Staminate flowers release numerous small pollen grains that can move through air and settle on receptive stigmas. Dispersal is not the same as successful fertilization: pollen must be viable, reach a receptive stigma, hydrate, germinate, and grow a pollen tube to the ovule.",
+            "Select a discriminating observation or measurement: Pollen parent: Record plant and genetic IDs, lineage/generation, collection branch, collection date, pollen developmental stage, drying/storage method, and viability result if measured. Preserve each pollen batch as a separate lot.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-018-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any pollen contact guarantees seed: Viability, stigma receptivity, environment, and fertilization success all matter.",
+            "Correct it using controlled lesson science: After fertilization, the embryo and seed tissues develop while the ovary matures into the one-seeded fruit unit commonly called a seed. Seed maturation takes time; a darkening exterior alone does not prove complete embryo maturity or high vigor. Parent health, timing, environment, and seed position can influence development and harvest uniformity.",
+            "Apply the stated transfer limit: Pollen dispersal and longevity are strongly affected by humidity, temperature, airflow, collection method, storage, and facility or field geometry, so universal distance or survival-time claims are unreliable. Pollination also does not guarantee fertilization or mature seed, and exterior achene color does not directly measure embryo maturity or vigor. Report parent identity, timing, containment, maternal conditions, and test method when comparing seed-set outcomes.",
+            "Name a measurement that could distinguish the explanations: Recipient: Record plant, branch, flower position, developmental stage, stigma condition, and any prior pollen exposure risk. Use durable labels that remain attached through seed harvest."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-018-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Pollen control includes space, timing, airflow, surfaces, clothing, tools, plant movement, and records. Removing a male after visible release does not remove pollen already distributed.",
+            "Record a baseline and the intervention with the same method: Pollen parent: Record plant and genetic IDs, lineage/generation, collection branch, collection date, pollen developmental stage, drying/storage method, and viability result if measured. Preserve each pollen batch as a separate lot. | Recipient: Record plant, branch, flower position, developmental stage, stigma condition, and any prior pollen exposure risk. Use durable labels that remain attached through seed harvest. | Pollination event: Record date/time, operator, pollen batch, application method, enclosure or bagging method, environmental conditions, and which flowers or branch region were treated.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Pollen dispersal and longevity are strongly affected by humidity, temperature, airflow, collection method, storage, and facility or field geometry, so universal distance or survival-time claims are unreliable. Pollination also does not guarantee fertilization or mature seed, and exterior achene color does not directly measure embryo maturity or vigor. Report parent identity, timing, containment, maternal conditions, and test method when comparing seed-set outcomes."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C. et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoid Accumulation and Alters Terpenoid Accumulation in Cannabis Inflorescences. Frontiers in Plant Science 12:753847.",
+        "Punja Z.K. and Holmes J.E. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718.",
+        "Lavie O. et al. (2026). Transcriptomic insights into unisexual flower development in Cannabis sativa. BMC Plant Biology.",
+        "Veits M et al. Flowers respond to pollinator sound within minutes by increasing nectar sugar concentration. Ecology Letters (2019). https://doi.org/10.1111/ele.13331"
+      ],
+      "evidenceLimits": [
+        "Pollen dispersal and longevity are strongly affected by humidity, temperature, airflow, collection method, storage, and facility or field geometry, so universal distance or survival-time claims are unreliable. Pollination also does not guarantee fertilization or mature seed, and exterior achene color does not directly measure embryo maturity or vigor. Report parent identity, timing, containment, maternal conditions, and test method when comparing seed-set outcomes.",
+        "Pollinator sound, floral resonance and pollen transfer are separate mechanisms. The evening primrose study measured nectar response, not cannabis fertilization or harvest yield."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-018-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-018-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-018-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-019",
+      "title": "Glandular and Nonglandular Trichome Classes",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-019.json",
+      "prompts": [
+        "For \"Glandular and Nonglandular Trichome Classes\", explain the mechanism behind this objective: Differentiate the major trichome classes and connect structure, location, development, and sampling. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every plant hair produces cannabinoids\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — For observation, define tissue type, flower position, side of the plant, magnification, illumination, and image method. Compare bract with bract, not bract with sugar leaf. Build a verification plan using the lesson's record set (Tissue class, Canopy and flower position, Trichome class). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-019-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Differentiate the major trichome classes and connect structure, location, development, and sampling.",
+            "Use the lesson mechanism or workflow: Cannabis bears glandular and nonglandular trichomes. Glandular categories commonly include bulbous, capitate-sessile, and capitate-stalked forms. Their abundance and proportions change with organ, developmental stage, and genotype. Capitate-stalked trichomes become especially prominent on female floral bracts and nearby small leaves.",
+            "Select a discriminating observation or measurement: Tissue class: Record bract, sugar leaf, fan leaf, stem, or other organ and whether the surface is adaxial/abaxial or otherwise position-defined. Do not combine unlike tissues in one maturity percentage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-019-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every plant hair produces cannabinoids: Nonglandular trichomes lack the characteristic secretory head.",
+            "Correct it using controlled lesson science: The glandular head contains secretory disk cells beneath a storage cavity where cannabinoid-rich resin and volatile compounds accumulate. The stalk elevates the head above the epidermis. These structures are fragile: abrasion, compression, excessive handling, heat, oxidation, and time can change appearance or material recovery.",
+            "Apply the stated transfer limit: Field microscopy is useful for morphology and repeated sampling but cannot replace validated cannabinoid or volatile analysis. Apparent trichome size, class, and color depend on tissue, genotype, age, orientation, illumination, magnification, focus, and sample handling, and transitional morphologies can blur category boundaries. Claims that a particular amber percentage directly predicts THC concentration, degradation, or subjective effect exceed what a visual count alone can establish.",
+            "Name a measurement that could distinguish the explanations: Canopy and flower position: Record plant ID, branch, top/middle/lower canopy, distance from apex or another repeatable landmark, and developmental stage. Sampling location must remain comparable across dates."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-019-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: For observation, define tissue type, flower position, side of the plant, magnification, illumination, and image method. Compare bract with bract, not bract with sugar leaf.",
+            "Record a baseline and the intervention with the same method: Tissue class: Record bract, sugar leaf, fan leaf, stem, or other organ and whether the surface is adaxial/abaxial or otherwise position-defined. Do not combine unlike tissues in one maturity percentage. | Canopy and flower position: Record plant ID, branch, top/middle/lower canopy, distance from apex or another repeatable landmark, and developmental stage. Sampling location must remain comparable across dates. | Trichome class: Record bulbous, capitate-sessile, capitate-stalked, nonglandular, transitional/unresolved, and whether classification is based on morphology visible at the chosen magnification.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Field microscopy is useful for morphology and repeated sampling but cannot replace validated cannabinoid or volatile analysis. Apparent trichome size, class, and color depend on tissue, genotype, age, orientation, illumination, magnification, focus, and sample handling, and transitional morphologies can blur category boundaries. Claims that a particular amber percentage directly predicts THC concentration, degradation, or subjective effect exceed what a visual count alone can establish."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja Z.K. et al. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis.",
+        "Livingston S.J. et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal.",
+        "Andre C.M., Hausman J.-F., Guerriero G. (2016). Cannabis sativa: The Plant of the Thousand and One Molecules. Frontiers in Plant Science."
+      ],
+      "evidenceLimits": [
+        "Field microscopy is useful for morphology and repeated sampling but cannot replace validated cannabinoid or volatile analysis. Apparent trichome size, class, and color depend on tissue, genotype, age, orientation, illumination, magnification, focus, and sample handling, and transitional morphologies can blur category boundaries. Claims that a particular amber percentage directly predicts THC concentration, degradation, or subjective effect exceed what a visual count alone can establish."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-019-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-019-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-019-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-020",
+      "title": "Morphological Measurement and Botanical Recordkeeping",
+      "canonicalFile": "content/encyclopedia/volume-01/lessons/thc-enc-020.json",
+      "prompts": [
+        "For \"Morphological Measurement and Botanical Recordkeeping\", explain the mechanism behind this objective: Turn plant appearance into consistent, comparable, and searchable data. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More data always means better science\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use stable plant, batch, genetic, room, and sample identifiers. For quantitative comparison, a photograph should record the identifier, date, view or orientation, scale, sample position, and controlled imaging conditions. A qualitative image without all of these fields can still document an event, but it is weaker quantitative evidence. Build a verification plan using the lesson's record set (Identity and provenance, Developmental stage, Operational definition). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-020-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Turn plant appearance into consistent, comparable, and searchable data.",
+            "Use the lesson mechanism or workflow: Morphology becomes useful data only when another person can repeat the measurement. “Tall,” “bushy,” “stacked,” and “frosty” may be useful notes, but they are not sufficient measurements. A controlled record defines reference points, organ position, units, instrument, stage, and timing.",
+            "Select a discriminating observation or measurement: Identity and provenance: Use stable plant, genetic, batch, room/location, and sample IDs; record source, generation/clone, acquisition or propagation date, and parent IDs where relevant. Never use a display name as the only join key.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-020-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More data always means better science: Data without definitions, consistency, or a decision purpose can create noise.",
+            "Correct it using controlled lesson science: Plant height can be measured from the substrate line to the highest natural point without stretching the plant. Canopy width needs defined axes. Node count needs an inclusion rule. Internode length needs specified node positions. Stem diameter needs a set height and tool. Leaf traits need a defined leaf age and node. Inflorescence and trichome observations need defined sample sites.",
+            "Apply the stated transfer limit: The appropriate phenotyping protocol depends on the decision, expected effect size, available instruments, sampling unit, and biological variation. A home or production record can be scientifically useful without research-grade equipment when definitions and methods are consistent, but it should not claim precision beyond the instrument or sampling design. Photographs, correlations, and single-plant measurements are descriptive evidence unless replication and controls support broader causal conclusions.",
+            "Name a measurement that could distinguish the explanations: Developmental stage: Record a defined stage plus chronological age and milestone dates. State the criteria used for stage assignment so measurements from different plants can be aligned biologically rather than only by calendar."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-020-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use stable plant, batch, genetic, room, and sample identifiers. For quantitative comparison, a photograph should record the identifier, date, view or orientation, scale, sample position, and controlled imaging conditions. A qualitative image without all of these fields can still document an event, but it is weaker quantitative evidence.",
+            "Record a baseline and the intervention with the same method: Identity and provenance: Use stable plant, genetic, batch, room/location, and sample IDs; record source, generation/clone, acquisition or propagation date, and parent IDs where relevant. Never use a display name as the only join key. | Developmental stage: Record a defined stage plus chronological age and milestone dates. State the criteria used for stage assignment so measurements from different plants can be aligned biologically rather than only by calendar. | Operational definition: For every quantitative variable define reference points, organ position, units, instrument, observer method, time of day or sampling window when relevant, and whether the measurement is destructive or repeatable.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The appropriate phenotyping protocol depends on the decision, expected effect size, available instruments, sampling unit, and biological variation. A home or production record can be scientifically useful without research-grade equipment when definitions and methods are consistent, but it should not claim precision beyond the instrument or sampling design. Photographs, correlations, and single-plant measurements are descriptive evidence unless replication and controls support broader causal conclusions."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Papoutsoglou E.A. et al. (2020). Enabling reusability of plant phenomic datasets with MIAPPE 1.1. New Phytologist 227(1):260–273.",
+        "Hesami M., Pepe M., and Jones A.M.P. (2023). Morphological Characterization of Cannabis sativa L. Throughout Its Complete Life Cycle. Plants 12(20):3646.",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; phenotyping, data provenance, measurement context, uncertainty, and recordkeeping framework."
+      ],
+      "evidenceLimits": [
+        "The appropriate phenotyping protocol depends on the decision, expected effect size, available instruments, sampling unit, and biological variation. A home or production record can be scientifically useful without research-grade equipment when definitions and methods are consistent, but it should not claim precision beyond the instrument or sampling design. Photographs, correlations, and single-plant measurements are descriptive evidence unless replication and controls support broader causal conclusions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-020-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-020-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-020-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

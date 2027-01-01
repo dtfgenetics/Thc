@@ -1,0 +1,2000 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-020",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-381",
+      "title": "Breeding Goals and Target Product Profiles",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-381.json",
+      "prompts": [
+        "For \"Breeding Goals and Target Product Profiles\", explain the mechanism behind this objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The best-looking plant is automatically the best breeding parent.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create the target product profile before making crosses. Use it to choose parents, population sizes, trial environments, laboratory panels, rejection rules, and release evidence. Build a verification plan using the lesson's record set (Program ID and version; intended lawful use; target environments; trait definitions and units; minimum/optimum/maximum values; trait weights; unacceptable traits; testing methods; sample numbers; release and stop criteria; approver and revision history.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-381-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria.",
+            "Use the lesson mechanism or workflow: A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+            "Select a discriminating observation or measurement: Record the program ID and version, intended lawful product use, target environments, trait definitions, units, measurement methods, trait weights, minimum acceptable values, preferred ranges, and explicit disqualifying traits before selection begins.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-381-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+            "Correct it using controlled lesson science: Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+            "Apply the stated transfer limit: Trait priorities, legal thresholds, market needs, and environmental risks are program-specific and can change over time. A target product profile is a controlled decision document, not evidence that the desired combination is genetically achievable.",
+            "Name a measurement that could distinguish the explanations: For each evaluated population, preserve population and generation IDs, parentage, sample size, environment, developmental stage, raw trait measurements, missing or rejected observations, and the selection decision. Do not retain only the winning plants; the discarded distribution is needed to estimate response and tradeoffs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-381-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create the target product profile before making crosses. Use it to choose parents, population sizes, trial environments, laboratory panels, rejection rules, and release evidence.",
+            "Record a baseline and the intervention with the same method: Record the program ID and version, intended lawful product use, target environments, trait definitions, units, measurement methods, trait weights, minimum acceptable values, preferred ranges, and explicit disqualifying traits before selection begins. | For each evaluated population, preserve population and generation IDs, parentage, sample size, environment, developmental stage, raw trait measurements, missing or rejected observations, and the selection decision. Do not retain only the winning plants; the discarded distribution is needed to estimate response and tradeoffs. | At each advancement or release decision, document the evidence used, uncertainty, correlated tradeoffs, number of candidates tested, release and stop criteria, approver, date, and any revision to the target product profile. Version changes should explain why the target changed rather than silently rewriting the original objective.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Trait priorities, legal thresholds, market needs, and environmental risks are program-specific and can change over time. A target product profile is a controlled decision document, not evidence that the desired combination is genetically achievable."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011"
+      ],
+      "evidenceLimits": [
+        "Trait priorities, legal thresholds, market needs, and environmental risks are program-specific and can change over time. A target product profile is a controlled decision document, not evidence that the desired combination is genetically achievable.",
+        "Estimated breeding values, genetic correlations, response to selection, and expected gain depend on the sampled population, trait definitions, measurement quality, environment, and model assumptions. Results should not be generalized to untested populations or environments without supporting data."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-381-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-381-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-381-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "title": "Parent Selection and Complementary Traits",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-382.json",
+      "prompts": [
+        "For \"Parent Selection and Complementary Traits\", explain the mechanism behind this objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Crossing two elite plants guarantees elite offspring.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a parent dossier and a trait-complementarity matrix before flowering. Retain backup clones or verified seed, and document why each parent was chosen and what risk it introduces. Build a verification plan using the lesson's record set (Parent ID and source; sex genotype and expression; pedigree and genotyping; health and pathogen status; replicated trait means and variation; chemotype and volatile data; fertility and pollen/seed quality; relationship estimate; strengths, weaknesses, risks, and backup location.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-382-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone.",
+            "Use the lesson mechanism or workflow: A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+            "Select a discriminating observation or measurement: For every candidate parent, record permanent plant and source IDs, pedigree, verified sex expression, genotype or fingerprint data when available, quarantine and pathogen status, fertility, backup location, and the exact traits the parent is intended to contribute.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-382-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+            "Correct it using controlled lesson science: Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+            "Apply the stated transfer limit: Breeding value and combining ability are estimates defined for specific traits, populations, mates, environments, and measurement systems. Performance with one mate or in one environment does not establish universal parental value.",
+            "Name a measurement that could distinguish the explanations: Compare parents using replicated measurements where possible: trait means and variation, chemistry, flowering behavior, architecture, yield components, fertility, and health. Record the environment, sample position, developmental stage, laboratory method, and relationship estimate so apparent complementarity is not confused with measurement or environmental differences."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-382-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a parent dossier and a trait-complementarity matrix before flowering. Retain backup clones or verified seed, and document why each parent was chosen and what risk it introduces.",
+            "Record a baseline and the intervention with the same method: For every candidate parent, record permanent plant and source IDs, pedigree, verified sex expression, genotype or fingerprint data when available, quarantine and pathogen status, fertility, backup location, and the exact traits the parent is intended to contribute. | Compare parents using replicated measurements where possible: trait means and variation, chemistry, flowering behavior, architecture, yield components, fertility, and health. Record the environment, sample position, developmental stage, laboratory method, and relationship estimate so apparent complementarity is not confused with measurement or environmental differences. | Before making the cross, document the strengths, liabilities, evidence quality, expected complementary contribution, unacceptable risks, and the decision rule for advancing or replacing each parent. Retain the rejected-parent rationale so later progeny performance can be traced back to the original selection assumptions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Breeding value and combining ability are estimates defined for specific traits, populations, mates, environments, and measurement systems. Performance with one mate or in one environment does not establish universal parental value."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013"
+      ],
+      "evidenceLimits": [
+        "Breeding value and combining ability are estimates defined for specific traits, populations, mates, environments, and measurement systems. Performance with one mate or in one environment does not establish universal parental value.",
+        "Marker data can support identity, relatedness, sex genotype, or known loci, but it cannot substitute for phenotype when the trait is polygenic, environmentally responsive, poorly tagged, or not captured by the marker panel."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-382-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-382-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-382-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-383",
+      "title": "Controlled Crosses and Parent Verification",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-383.json",
+      "prompts": [
+        "For \"Controlled Crosses and Parent Verification\", put the decision in operational order: what must be verified before action, what evidence must be recorded during the work, and what condition would require a hold or escalation?",
+        "A learner claims, \"Seed collected from a labeled female automatically has the intended father.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use one permanent cross ID from parent qualification through seed inventory and progeny trial. Separate breeding seed from production seed and preserve exceptions and uncertainty. Build a verification plan using the lesson's record set (Cross ID; verified maternal and pollen parent IDs; genotype/identity method; flowering and isolation map; pollen lot, viability and collection date; pollination date/site; exclusion method; control plants; unexpected seed set; seed harvest lot; deviations and disposition.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-383-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Preserve parent identity and prevent unintended pollen, sample, label, and generation errors during controlled crossing.",
+            "Use the lesson mechanism or workflow: A controlled cross is a documented transfer of pollen from a verified pollen parent to a verified seed parent while excluding unintended pollen. In Cannabis, wind-dispersed pollen, delayed pollen release, mixed tools, mislabeled clones, and overlooked male or intersexual flowers can compromise a cross. A physical bag or separate room is not sufficient unless airflow, timing, seals, handling, and later seed recovery are controlled.",
+            "Select a discriminating observation or measurement: Assign a permanent cross ID before pollen collection and record verified seed-parent and pollen-parent IDs, identity method, flowering location, isolation method, and the map of all nearby flowering plants that could contribute unintended pollen.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-383-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Seed collected from a labeled female automatically has the intended father: Maternal identity does not establish pollen identity; stray pollen, mixed pollen lots, labeling errors, or unnoticed male and intersexual flowers can create unintended parentage.",
+            "Correct it using controlled lesson science: Verification begins before flowering. Confirm parent IDs from permanent records and, when appropriate, genotype markers or fingerprints. Map every flowering plant, inspect for unexpected sex expression, and define pollen collection, storage, viability, and disposal methods. Pollinated branches or plants require durable cross labels tied to a cross record. Open-pollinated seed from a mixed room must not be represented as a known biparental cross.",
+            "Apply the stated transfer limit: Parentage confidence depends on the isolation design, candidate-parent set, pollen handling, label integrity, sample quality, and informativeness of any marker panel. No record or assay can retrospectively remove uncertainty that was never controlled or documented.",
+            "Name a measurement that could distinguish the explanations: For each pollination event, record pollen lot, collection date, storage condition, viability check if used, pollination date and site, exclusion method, personnel, tools, and any deviation such as damaged bags, airflow changes, unexpected male or intersexual flowers, or mixed handling."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-383-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use one permanent cross ID from parent qualification through seed inventory and progeny trial. Separate breeding seed from production seed and preserve exceptions and uncertainty.",
+            "Record a baseline and the intervention with the same method: Assign a permanent cross ID before pollen collection and record verified seed-parent and pollen-parent IDs, identity method, flowering location, isolation method, and the map of all nearby flowering plants that could contribute unintended pollen. | For each pollination event, record pollen lot, collection date, storage condition, viability check if used, pollination date and site, exclusion method, personnel, tools, and any deviation such as damaged bags, airflow changes, unexpected male or intersexual flowers, or mixed handling. | At seed harvest, link the seed lot back to the exact cross ID, maternal plant and pollinated site. Record control-plant seed set, unexpected seed set, contamination concerns, seed-lot disposition, and any parentage test performed; downgrade uncertain lots instead of converting uncertainty into a confident pedigree.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Parentage confidence depends on the isolation design, candidate-parent set, pollen handling, label integrity, sample quality, and informativeness of any marker panel. No record or assay can retrospectively remove uncertainty that was never controlled or documented."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-014",
+        "V20-SRC-015",
+        "V20-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Parentage confidence depends on the isolation design, candidate-parent set, pollen handling, label integrity, sample quality, and informativeness of any marker panel. No record or assay can retrospectively remove uncertainty that was never controlled or documented.",
+        "A progeny or marker check can detect some crossing errors but does not prove perfect pollen exclusion. Release claims should distinguish documented parentage, supported parentage, and unresolved contamination risk."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-383-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-383-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-383-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-384",
+      "title": "F1 Populations and Heterozygosity",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-384.json",
+      "prompts": [
+        "For \"F1 Populations and Heterozygosity\", explain the mechanism behind this objective: Interpret F1 uniformity, heterozygosity, dominance, maternal effects, and hybrid performance without assuming every F1 is identical or superior. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All F1 seed from two parents is genetically identical.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Do not market a variable F1 family as uniform without data. Measure within-family variance and preserve individual IDs for selected F1 plants. Build a verification plan using the lesson's record set (Cross and reciprocal direction; parent heterozygosity and relatedness; F1 population size; germination and vigor; trait mean and within-family variance; parental and check performance; heterosis calculation and reference; fertility, sex and off-types.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-384-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret F1 uniformity, heterozygosity, dominance, maternal effects, and hybrid performance without assuming every F1 is identical or superior.",
+            "Use the lesson mechanism or workflow: The F1 generation is the first filial generation from two parents. At a locus where the parents are fixed for different alleles, every true F1 is heterozygous. Cannabis parents, however, are often highly heterozygous rather than fully inbred. Their F1 offspring can therefore segregate at many loci and may vary substantially even though they share the same two named parents.",
+            "Select a discriminating observation or measurement: Record both parent IDs, reciprocal direction, parent heterozygosity or inbreeding information when known, F1 seed-lot identity, planned and emerged population size, and any marker data used to confirm that the family is the intended cross.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-384-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All F1 seed from two parents is genetically identical: That is only approached when parental genotypes are sufficiently fixed and predictable; heterozygous Cannabis parents can produce substantial segregation within the F1 family.",
+            "Correct it using controlled lesson science: Uniform F1 hybrids usually require stable, sufficiently homozygous or otherwise predictable parental lines. Heterosis is performance above a defined parental reference, not simply vigor in a healthy seedling. It can arise from dominance, overdominance, epistasis, masking of deleterious alleles, and population divergence. Hybrid vigor in one environment or trait does not prove superior quality, stability, fertility, or transmission.",
+            "Apply the stated transfer limit: F1 variation depends on parental heterozygosity, allele phase, relatedness, cytoplasmic effects, seed environment, trait architecture, and measurement conditions. Generation labels alone do not establish genetic uniformity.",
+            "Name a measurement that could distinguish the explanations: Measure within-family distributions rather than only the best individual. Record germination, vigor, flowering, architecture, chemistry or other target traits, parental and check performance, environment, sample size, and variance so apparent F1 uniformity or heterosis is tied to a defined reference."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-384-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Do not market a variable F1 family as uniform without data. Measure within-family variance and preserve individual IDs for selected F1 plants.",
+            "Record a baseline and the intervention with the same method: Record both parent IDs, reciprocal direction, parent heterozygosity or inbreeding information when known, F1 seed-lot identity, planned and emerged population size, and any marker data used to confirm that the family is the intended cross. | Measure within-family distributions rather than only the best individual. Record germination, vigor, flowering, architecture, chemistry or other target traits, parental and check performance, environment, sample size, and variance so apparent F1 uniformity or heterosis is tied to a defined reference. | If heterosis is claimed, state the calculation and reference explicitly, such as mid-parent or better-parent performance, and retain the underlying values. Record fertility, sex expression, off-types, reciprocal differences, and whether a selected F1 clone is being described separately from the seed family.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: F1 variation depends on parental heterozygosity, allele phase, relatedness, cytoplasmic effects, seed environment, trait architecture, and measurement conditions. Generation labels alone do not establish genetic uniformity."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-006",
+        "V20-SRC-008",
+        "V20-SRC-010"
+      ],
+      "evidenceLimits": [
+        "F1 variation depends on parental heterozygosity, allele phase, relatedness, cytoplasmic effects, seed environment, trait architecture, and measurement conditions. Generation labels alone do not establish genetic uniformity.",
+        "Heterosis estimates depend on the reference population, trait, environment, sample size, and error structure. Superior performance in one trait or environment does not demonstrate general superiority, stability, or heritable transmission."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-384-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-384-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-384-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-385",
+      "title": "F2 Segregation and Population Size",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-385.json",
+      "prompts": [
+        "For \"F2 Segregation and Population Size\", explain the mechanism behind this objective: Design F2 populations around trait architecture, recombination, linkage, rare-combination probability, and selection capacity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A small F2 shows every possible phenotype.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Calculate a minimum population from trait probabilities, then increase it for mortality, sex ratio, testing losses, recombination uncertainty, and the need for multiple selected families. Build a verification plan using the lesson's record set (F1 source and mating; F2 seed lot; planned and emerged population; trait model and expected frequency; sex and survival; phenotype distributions; genotypes/markers; family preservation; selected count and intensity; reasons for discard.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-385-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design F2 populations around trait architecture, recombination, linkage, rare-combination probability, and selection capacity.",
+            "Use the lesson mechanism or workflow: An F2 population is commonly produced by selfing or intercrossing F1 individuals. It exposes new homozygous and recombinant combinations, making it valuable for mapping and selection. Simple 1:2:1 or 3:1 expectations apply only under defined single-locus assumptions with clear phenotypes, adequate sample size, no distortion, and reliable classification. Most horticultural traits involve multiple loci, dominance, epistasis, linkage, genotype-by-environment interaction, and measurement error.",
+            "Select a discriminating observation or measurement: Record the exact F1 source and mating, F2 seed-lot identity, planned population, emerged and surviving population, sex distribution where relevant, and the genetic model used to estimate the frequency of the target phenotype or genotype.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-385-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A small F2 shows every possible phenotype: Rare recombinant or multilocus combinations may be absent simply because the sample is too small, even when the underlying alleles are present in the population.",
+            "Correct it using controlled lesson science: Population size should be based on the probability of the desired combination and the number of individuals that can be measured accurately. Recovering several independent favorable alleles in one individual can require far more plants than intuition suggests. Linkage can make combinations harder or easier to recover depending on allele phase and recombination distance. Selecting too few plants creates a genetic bottleneck and can fix hidden defects.",
+            "Apply the stated transfer limit: Expected segregation and recovery probabilities are only as good as the genetic model, linkage assumptions, penetrance, viability, classification accuracy, and sampling plan. A poor model can make a perfectly valid population look abnormal.",
+            "Name a measurement that could distinguish the explanations: Measure the full F2 distribution for the selected traits and keep individual IDs tied to phenotype, genotype or marker data, environment, developmental stage, and family-preservation method. Record missing, dead, culled, and unscorable plants so the observed ratios are not biased by hidden attrition."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-385-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Calculate a minimum population from trait probabilities, then increase it for mortality, sex ratio, testing losses, recombination uncertainty, and the need for multiple selected families.",
+            "Record a baseline and the intervention with the same method: Record the exact F1 source and mating, F2 seed-lot identity, planned population, emerged and surviving population, sex distribution where relevant, and the genetic model used to estimate the frequency of the target phenotype or genotype. | Measure the full F2 distribution for the selected traits and keep individual IDs tied to phenotype, genotype or marker data, environment, developmental stage, and family-preservation method. Record missing, dead, culled, and unscorable plants so the observed ratios are not biased by hidden attrition. | At selection, document the number retained, selection intensity, reasons for discard, whether selections were preserved as clones or families, and which traits require F3 or later confirmation. Compare observed frequencies with the stated model, but treat deviations as a prompt to test assumptions rather than force the data into an expected ratio.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Expected segregation and recovery probabilities are only as good as the genetic model, linkage assumptions, penetrance, viability, classification accuracy, and sampling plan. A poor model can make a perfectly valid population look abnormal."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-020"
+      ],
+      "evidenceLimits": [
+        "Expected segregation and recovery probabilities are only as good as the genetic model, linkage assumptions, penetrance, viability, classification accuracy, and sampling plan. A poor model can make a perfectly valid population look abnormal.",
+        "Observed F2 frequencies estimate one finite sample from one cross and environment. They should not be generalized to other parental combinations or used to claim fixation until later-generation or progeny evidence supports the inference."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-385-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-385-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-385-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-386",
+      "title": "F3 and Later-Generation Family Selection",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-386.json",
+      "prompts": [
+        "For \"F3 and Later-Generation Family Selection\", explain the mechanism behind this objective: Use family means, within-family variation, replication, and advancing-generation records to increase fixation without losing useful diversity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"F3 automatically means stable.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Evaluate several plants per family and several families per cross. Use consistent family IDs, keep selection notes, and confirm important traits with replicated trials and laboratory data. Build a verification plan using the lesson's record set (Family and pedigree ID; generation and mating method; plants per family; environments/replicates; family mean and variance; selected individuals; residual segregation; seed quantity and backup; reasons for advancement; stability across generations.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-386-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use family means, within-family variation, replication, and advancing-generation records to increase fixation without losing useful diversity.",
+            "Use the lesson mechanism or workflow: F3 and later generations allow breeders to compare descendants of individual F2 selections. Selfing increases homozygosity on average, but each family fixes different segments and retains different residual heterozygosity. A family that looks uniform for one visible trait may still segregate for chemistry, disease response, flowering, or hidden deleterious alleles.",
+            "Select a discriminating observation or measurement: Record family and pedigree ID, generation, mating method, plants per family, environments, replicates, and the exact trait definitions used before selection. Keep family identities stable so changes in mean performance and residual segregation can be followed across generations.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-386-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: F3 automatically means stable: Selfing increases homozygosity on average, but different loci fix at different rates and an F3 family can still segregate strongly for morphology, chemistry, fertility, disease response, or sex expression.",
+            "Correct it using controlled lesson science: Family selection separates two questions: which families have useful average performance, and which individuals within those families deserve advancement? For quantitative traits, replicated family means can be more reliable than one F2 plant. Within-family selection is useful when meaningful variation remains. Pedigree selection preserves ancestry and selection decisions; bulk and single-seed-descent methods preserve different amounts of selection and diversity. The method should match labor, traits, generation time, and the target product profile.",
+            "Apply the stated transfer limit: Expected fixation depends on starting heterozygosity, mating design, linkage, selection, viability, and population size. A generation number alone cannot establish uniformity or genetic stability.",
+            "Name a measurement that could distinguish the explanations: Compare both between-family and within-family variation. Preserve raw measurements, family means, within-family variance, selected and rejected individuals, missing plants, and the environment and stage at which each trait was scored."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-386-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Evaluate several plants per family and several families per cross. Use consistent family IDs, keep selection notes, and confirm important traits with replicated trials and laboratory data.",
+            "Record a baseline and the intervention with the same method: Record family and pedigree ID, generation, mating method, plants per family, environments, replicates, and the exact trait definitions used before selection. Keep family identities stable so changes in mean performance and residual segregation can be followed across generations. | Compare both between-family and within-family variation. Preserve raw measurements, family means, within-family variance, selected and rejected individuals, missing plants, and the environment and stage at which each trait was scored. | At advancement, record which families and individuals were retained, seed or clone backups, evidence for stability, and the reason each line was advanced, held, or discarded. Generation labels should never substitute for measured stability.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Expected fixation depends on starting heterozygosity, mating design, linkage, selection, viability, and population size. A generation number alone cannot establish uniformity or genetic stability."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007"
+      ],
+      "evidenceLimits": [
+        "Expected fixation depends on starting heterozygosity, mating design, linkage, selection, viability, and population size. A generation number alone cannot establish uniformity or genetic stability.",
+        "Family means become more informative when enough plants and environments are sampled. Small or heavily selected families can exaggerate apparent stability and should be interpreted cautiously."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-386-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-386-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-386-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-387",
+      "title": "Backcrossing and Recurrent-Parent Recovery",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-387.json",
+      "prompts": [
+        "For \"Backcrossing and Recurrent-Parent Recovery\", explain the mechanism behind this objective: Introgress a defined donor trait while measuring recurrent-parent recovery, linkage drag, trait expression, and background performance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Each backcross offspring has exactly the expected genome percentage.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use backcrossing for a defined introgression goal, not as a generic path to “make it like the parent.” Preserve donor, recurrent parent, intermediates, and flanking-marker data. Build a verification plan using the lesson's record set (Donor/recurrent IDs; target trait and causal/linked evidence; backcross generation; markers and recombination; recurrent genome estimate; phenotype and penetrance; donor segment size; fertility; off-target traits; selected and rejected progeny.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-387-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Introgress a defined donor trait while measuring recurrent-parent recovery, linkage drag, trait expression, and background performance.",
+            "Use the lesson mechanism or workflow: Backcrossing repeatedly mates selected progeny to a recurrent parent to introduce a donor trait while recovering the recurrent background. Under an idealized model with unlinked neutral loci and no selection, expected recurrent-parent genome proportion rises from about one-half in the F1 to three-quarters in BC1, seven-eighths in BC2, and so forth. Individual progeny vary around those expectations, and regions linked to the donor allele can remain large.",
+            "Select a discriminating observation or measurement: Record donor and recurrent-parent IDs, target trait, evidence that the trait is causal or linked to the tracked marker, backcross generation, population size, and the marker or phenotype criteria used for foreground selection.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-387-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Each backcross offspring has exactly the expected genome percentage: The familiar fractions are population expectations under simplifying assumptions; individual progeny vary because recombination is random.",
+            "Correct it using controlled lesson science: The donor trait must be verified in every generation. Foreground selection tracks the target allele or phenotype; background selection estimates recovery elsewhere in the genome. Recombinants near the target can reduce linkage drag. A marker associated in one population may fail in another if it is not causal or tightly linked, so validation is essential.",
+            "Apply the stated transfer limit: Genome-recovery expectations assume simplified inheritance and do not predict the exact recurrent-parent proportion or donor-segment size in an individual plant.",
+            "Name a measurement that could distinguish the explanations: For each generation, track target-trait expression, recurrent-parent genome estimate when measured, donor-segment size, recombination near the target, fertility, off-target traits, and the number of progeny screened and rejected."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-387-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use backcrossing for a defined introgression goal, not as a generic path to “make it like the parent.” Preserve donor, recurrent parent, intermediates, and flanking-marker data.",
+            "Record a baseline and the intervention with the same method: Record donor and recurrent-parent IDs, target trait, evidence that the trait is causal or linked to the tracked marker, backcross generation, population size, and the marker or phenotype criteria used for foreground selection. | For each generation, track target-trait expression, recurrent-parent genome estimate when measured, donor-segment size, recombination near the target, fertility, off-target traits, and the number of progeny screened and rejected. | At advancement, document which recombinants were retained, what evidence supports reduced linkage drag, and whether final performance was confirmed phenotypically after the desired introgression. Preserve donor, recurrent parent, and intermediate generations as references where practical.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Genome-recovery expectations assume simplified inheritance and do not predict the exact recurrent-parent proportion or donor-segment size in an individual plant."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-007",
+        "V20-SRC-026",
+        "V20-SRC-027"
+      ],
+      "evidenceLimits": [
+        "Genome-recovery expectations assume simplified inheritance and do not predict the exact recurrent-parent proportion or donor-segment size in an individual plant.",
+        "Marker-assisted backcrossing is only as reliable as marker validation, map position, population size, and phenotype confirmation. Strong introgression claims require both identity evidence and target-trait performance."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-387-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-387-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-387-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-388",
+      "title": "Selfing, Inbreeding, and Inbreeding Depression",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-388.json",
+      "prompts": [
+        "For \"Selfing, Inbreeding, and Inbreeding Depression\", explain the mechanism behind this objective: Explain how selfing changes genotype frequencies, exposes recessive alleles, increases line uniformity, and can reduce vigor or fertility. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"S1 seed is genetically identical to the mother.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Track selfing generation separately from filial generation, compare each selfed family with the parent and outcrossed checks, and record losses rather than discarding them from the analysis. Build a verification plan using the lesson's record set (Parent ID and heterozygosity; selfing method; S generation; seed set and germination; family size; vigor, fertility, sex and abnormality rates; trait variance; molecular homozygosity; selected families and preserved backups.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-388-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how selfing changes genotype frequencies, exposes recessive alleles, increases line uniformity, and can reduce vigor or fertility.",
+            "Use the lesson mechanism or workflow: Selfing mates a plant with genetically female pollen derived from itself or otherwise allows self-fertilization. Under an ideal diploid single-locus model, heterozygosity is expected to halve with each selfed generation. The genome does not become instantly homozygous, and different regions fix at different times because of recombination, selection, viability, and structural variation.",
+            "Select a discriminating observation or measurement: Record parent identity, starting heterozygosity information when available, selfing method, S generation, seed set, germination, family size, and all losses before phenotype scoring.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-388-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: S1 seed is genetically identical to the mother: Selfing reshuffles the mother's alleles and can expose recessive variation, so S1 offspring can differ markedly from one another and from the parent.",
+            "Correct it using controlled lesson science: Inbreeding exposes recessive alleles and can reveal hidden defects in vigor, fertility, development, disease response, sex expression, and seed quality. Inbreeding depression is the decline in performance caused by increased homozygosity for deleterious alleles and loss of favorable heterozygous combinations. Its magnitude differs among populations and traits. Selection can remove some severe defects, but “purging” is not guaranteed and may narrow diversity.",
+            "Apply the stated transfer limit: Theoretical heterozygosity decline is an expectation, not a measurement of realized fixation in a particular line. Selection, viability, linkage, and structural variation can change the observed pattern.",
+            "Name a measurement that could distinguish the explanations: Track vigor, fertility, abnormality rate, sex expression, trait variance, and molecular homozygosity if measured. Compare selfed families with the parent and, where useful, an outcrossed or noninbred reference under the same environment."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-388-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Track selfing generation separately from filial generation, compare each selfed family with the parent and outcrossed checks, and record losses rather than discarding them from the analysis.",
+            "Record a baseline and the intervention with the same method: Record parent identity, starting heterozygosity information when available, selfing method, S generation, seed set, germination, family size, and all losses before phenotype scoring. | Track vigor, fertility, abnormality rate, sex expression, trait variance, and molecular homozygosity if measured. Compare selfed families with the parent and, where useful, an outcrossed or noninbred reference under the same environment. | At each generation, record selected families, discarded families, the reasons for removal, retained diversity, and backup seed or clones. Treat mortality and weak plants as data rather than silently excluding them from conclusions about inbreeding.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Theoretical heterozygosity decline is an expectation, not a measurement of realized fixation in a particular line. Selection, viability, linkage, and structural variation can change the observed pattern."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-006",
+        "V20-SRC-016",
+        "V20-SRC-018"
+      ],
+      "evidenceLimits": [
+        "Theoretical heterozygosity decline is an expectation, not a measurement of realized fixation in a particular line. Selection, viability, linkage, and structural variation can change the observed pattern.",
+        "Apparent recovery from inbreeding depression can reflect selection or environmental differences and should not be described as genetic purging without appropriate generational evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-388-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-388-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-388-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-389",
+      "title": "Feminized Seed Production Biology",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-389.json",
+      "prompts": [
+        "For \"Feminized Seed Production Biology\", explain the mechanism behind this objective: Explain the genetic and hormonal basis of producing pollen on genetically female plants while separating biology from operational chemical procedures. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Feminized seed is genetically identical to the female parent.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate sex-reversal research plants from consumable or production material. Treat feminization as a breeding tool with progeny testing, not a guarantee printed on a label. Build a verification plan using the lesson's record set (Donor/recipient IDs; genetic-sex method; relatedness and mating design; treatment authorization and segregation; flower and pollen response; viability; pollination and seed set; germination; progeny sex/genotype/expression; intersexuality test environments; disposition.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-389-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain the genetic and hormonal basis of producing pollen on genetically female plants while separating biology from operational chemical procedures.",
+            "Use the lesson mechanism or workflow: Dioecious Cannabis commonly has XX females and XY males. Feminized seed production uses pollen from a genetically female plant that has been induced to form functional male flowers. Because the pollen donor lacks a Y chromosome, the intended progeny are genetically female under the XX/XY model. This does not mean every progeny plant will show identical morphology, chemistry, fertility, or environmental sex expression.",
+            "Select a discriminating observation or measurement: Record pollen-donor and seed-parent IDs, verified genetic sex when tested, relationship between parents, mating design, segregation of treated research material from production material, and the authorization and safety controls governing the treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-389-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Feminized seed is genetically identical to the female parent: An outcrossed feminized family combines two XX parents, while a selfed family still segregates wherever the pollen donor is heterozygous.",
+            "Correct it using controlled lesson science: Ethylene signaling strongly influences sex expression. Silver-based ethylene inhibitors, especially silver thiosulfate in research, can induce male flowers on female plants. Response depends on genotype, developmental stage, application method, concentration, plant condition, and environment. Treated plants and materials require chemical-safety, waste, legal, and product-separation controls; this plant-science volume does not provide an application recipe or authorize product use.",
+            "Apply the stated transfer limit: The XX/XY model explains the intended sex-chromosome outcome, but observed sex expression can also be influenced by genotype, developmental state, and environment.",
+            "Name a measurement that could distinguish the explanations: Track induced flower development, pollen production, pollen viability, pollination success, seed set, germination, progeny sex genotype or phenotype, and the environments used to evaluate sex expression and intersexuality."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-389-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate sex-reversal research plants from consumable or production material. Treat feminization as a breeding tool with progeny testing, not a guarantee printed on a label.",
+            "Record a baseline and the intervention with the same method: Record pollen-donor and seed-parent IDs, verified genetic sex when tested, relationship between parents, mating design, segregation of treated research material from production material, and the authorization and safety controls governing the treatment. | Track induced flower development, pollen production, pollen viability, pollination success, seed set, germination, progeny sex genotype or phenotype, and the environments used to evaluate sex expression and intersexuality. | At progeny evaluation, distinguish self-feminized families from outcrossed feminized families, record off-types and fertility, and document what material was retained, rejected, or disposed of. Do not infer family stability from successful pollen induction alone.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The XX/XY model explains the intended sex-chromosome outcome, but observed sex expression can also be influenced by genotype, developmental state, and environment."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-014",
+        "V20-SRC-015",
+        "V20-SRC-017",
+        "V20-SRC-018"
+      ],
+      "evidenceLimits": [
+        "The XX/XY model explains the intended sex-chromosome outcome, but observed sex expression can also be influenced by genotype, developmental state, and environment.",
+        "Evidence that a plant produced induced pollen does not establish progeny uniformity, stability, fertility, or commercial suitability. Those claims require separate progeny testing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-389-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-389-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-389-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-390",
+      "title": "Regular, Feminized, and Autoflower Breeding Contexts",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-390.json",
+      "prompts": [
+        "In \"Regular, Feminized, and Autoflower Breeding Contexts\", what measurements and records would you use to compare the alternatives fairly, and which outcome would count as meaningful rather than merely different?",
+        "A learner claims, \"Autoflowering progeny are unaffected by light schedule.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record genetic sex, observed sex expression, mating design, and flowering response separately. Test under controlled and target-field photoperiods. Build a verification plan using the lesson's record set (Seed system and cross type; parent sex genotype/expression; flowering allele or marker if validated; photoperiod history; days/nodes to flower; sex ratio; off-types; selfed versus outcrossed design; diversity and family structure.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-390-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Compare mating control, sex segregation, generation design, flowering biology, diversity, and testing needs across regular, feminized, and autoflower breeding.",
+            "Use the lesson mechanism or workflow: Regular dioecious crosses commonly combine an XX seed parent and XY pollen parent, producing both genetic sexes. They preserve Y-linked variation and support male-parent evaluation but require early sex management and careful pollen control. Feminized crosses use genetically female pollen and are designed to produce XX progeny; they can be selfed or outcrossed and therefore differ greatly in diversity and inbreeding.",
+            "Select a discriminating observation or measurement: Record seed system, cross type, parent sex genotype and observed expression, whether the mating is selfed or outcrossed, flowering-response markers if validated, and the parental flowering phenotype under known photoperiods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-390-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Autoflowering progeny are unaffected by light schedule: Daylength-insensitive flowering reduces photoperiod dependence, but development and flowering time can still respond to age, temperature, light quantity, root environment, and other stresses.",
+            "Correct it using controlled lesson science: Autoflowering describes reduced dependence on daylength for flowering. It is not a separate universal breeding system and can be incorporated into regular or feminized material. Recent genetics work links daylength-insensitive flowering to specific genomic changes, but flowering time remains influenced by genotype, age, temperature, light, nutrition, root restriction, and stress. Crossing an autoflower parent with a photoperiod parent does not guarantee all F1 progeny will flower automatically; inheritance depends on the alleles and background.",
+            "Apply the stated transfer limit: Seed-system terms describe mating or flowering context and do not establish homozygosity, uniformity, chemotype, disease resistance, vigor, or legal status.",
+            "Name a measurement that could distinguish the explanations: Track photoperiod history, age or node count at flowering, days to reproductive transition, sex ratio, off-types, segregation for flowering behavior, and family structure across both controlled and target production environments."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-390-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record genetic sex, observed sex expression, mating design, and flowering response separately. Test under controlled and target-field photoperiods.",
+            "Record a baseline and the intervention with the same method: Record seed system, cross type, parent sex genotype and observed expression, whether the mating is selfed or outcrossed, flowering-response markers if validated, and the parental flowering phenotype under known photoperiods. | Track photoperiod history, age or node count at flowering, days to reproductive transition, sex ratio, off-types, segregation for flowering behavior, and family structure across both controlled and target production environments. | At advancement, document which claims apply to the specific family: regular, feminized, daylength-insensitive, photoperiod-responsive, selfed, or outcrossed. Keep these labels separate from claims about stability, diversity, potency, yield, or legal compliance.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Seed-system terms describe mating or flowering context and do not establish homozygosity, uniformity, chemotype, disease resistance, vigor, or legal status."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-014",
+        "V20-SRC-016",
+        "V20-SRC-017",
+        "V20-SRC-018"
+      ],
+      "evidenceLimits": [
+        "Seed-system terms describe mating or flowering context and do not establish homozygosity, uniformity, chemotype, disease resistance, vigor, or legal status.",
+        "Flowering behavior should be evaluated in the relevant genetic background and environments. Marker associations or one successful grow do not justify universal inheritance claims."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-390-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-390-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-390-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-391",
+      "title": "Qualitative Versus Quantitative Selection",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-391.json",
+      "prompts": [
+        "In \"Qualitative Versus Quantitative Selection\", what measurements and records would you use to compare the alternatives fairly, and which outcome would count as meaningful rather than merely different?",
+        "A learner claims, \"A trait with three visible classes must be controlled by one gene.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Write the biological model, measurement scale, unit, and decision rule for every selected trait. Preserve raw values even when a pass/fail decision is required. Build a verification plan using the lesson's record set (Trait definition and distribution; categorical classes or numeric unit; observer/instrument; repeatability; environment and stage; marker/phenotype relationship; threshold and rationale; missing and ambiguous cases.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-391-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Choose selection and validation methods based on whether variation is discrete, continuous, thresholded, or mixed.",
+            "Use the lesson mechanism or workflow: Qualitative traits form discrete classes under a sufficiently clear model, such as presence of a validated resistance allele or major chemotype category in a defined cross. Quantitative traits form continuous distributions because many genes, environment, development, and measurement contribute. Plant height, yield, flowering time, total cannabinoid concentration, volatile abundance, and disease severity are commonly quantitative even when breeders apply pass/fail thresholds.",
+            "Select a discriminating observation or measurement: Define the trait before selection: state whether it is categorical, ordinal, continuous, or thresholded; record the unit or class definition, observer or instrument, developmental stage, and the population in which the trait is being evaluated.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-391-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A trait with three visible classes must be controlled by one gene: Discrete-looking classes can arise from thresholds, epistasis, multiple loci, environment, or scoring conventions.",
+            "Correct it using controlled lesson science: A trait can have both major-gene and quantitative components. Cannabinoid ratio can show Mendelian-like classes while absolute concentration remains polygenic and environmentally sensitive. Powdery mildew response can involve major resistance or susceptibility loci plus smaller loci, pathogen isolate, leaf stage, and environment. A visual category may hide a continuous measurement.",
+            "Apply the stated transfer limit: Whether a trait behaves as qualitative or quantitative depends on genetic architecture, measurement resolution, population, environment, and the decision being made.",
+            "Name a measurement that could distinguish the explanations: Measure repeatability and ambiguity explicitly. Record repeated scores or measurements, environment, stage, marker relationship when used, missing cases, borderline classes, and the proportion of observations that cannot be assigned confidently."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-391-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Write the biological model, measurement scale, unit, and decision rule for every selected trait. Preserve raw values even when a pass/fail decision is required.",
+            "Record a baseline and the intervention with the same method: Define the trait before selection: state whether it is categorical, ordinal, continuous, or thresholded; record the unit or class definition, observer or instrument, developmental stage, and the population in which the trait is being evaluated. | Measure repeatability and ambiguity explicitly. Record repeated scores or measurements, environment, stage, marker relationship when used, missing cases, borderline classes, and the proportion of observations that cannot be assigned confidently. | At selection, document the threshold or ranking rule, why it was chosen, how much of the population was retained, and whether the decision depends on a qualitative major-effect trait, a quantitative distribution, or both.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Whether a trait behaves as qualitative or quantitative depends on genetic architecture, measurement resolution, population, environment, and the decision being made."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-020",
+        "V20-SRC-021"
+      ],
+      "evidenceLimits": [
+        "Whether a trait behaves as qualitative or quantitative depends on genetic architecture, measurement resolution, population, environment, and the decision being made.",
+        "Selection thresholds can create artificial classes in continuous variation. Claims about inheritance should be based on segregation or validated genetic evidence, not the appearance of categories alone."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-391-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-391-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-391-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-392",
+      "title": "Selection Intensity and Genetic Gain",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-392.json",
+      "prompts": [
+        "For \"Selection Intensity and Genetic Gain\", explain the mechanism behind this objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Selecting only the top plant creates the fastest long-term progress.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define how many individuals and families will be retained before evaluation. Monitor effective parent number and compare predicted gain with realized progeny performance. Build a verification plan using the lesson's record set (Base population; trait mean and variance; heritability/accuracy estimate; selected proportion; selection differential; family contributions; generation interval; predicted response; realized progeny response; correlated traits; inbreeding indicators.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-392-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Relate selection differential, accuracy, heritability, genetic variation, generation interval, and diversity retention to expected and realized gain.",
+            "Use the lesson mechanism or workflow: Selection intensity describes how strongly a breeder favors the upper or lower part of a measured population. Stronger selection can increase short-term gain when measurements are accurate and heritable variation exists, but it reduces the number of parents and can accelerate inbreeding, drift, and loss of rare favorable alleles.",
+            "Select a discriminating observation or measurement: Record the base population, generation, trait definition, population mean and variance, relationship structure when known, selected proportion, and the accuracy or heritability estimate used for predicting response.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-392-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Selecting only the top plant creates the fastest long-term progress: Extreme selection can increase short-term differential while sharply reducing effective population size and future response.",
+            "Correct it using controlled lesson science: The breeder’s equation is often summarized as response equals narrow-sense heritability multiplied by the selection differential. More complete forms include selection intensity, accuracy, additive genetic variation, and generation interval. These are expectations for a defined population and environment, not promises. Heritability is not a permanent property of a trait; it changes with population, environment, design, and measurement error.",
+            "Apply the stated transfer limit: Predicted response depends on valid variance components, relationships, trait definitions, selection intensity, and target environments. Estimates can change when any of those change.",
+            "Name a measurement that could distinguish the explanations: Calculate and retain the selection differential, family contributions, selected-parent values, generation interval, predicted response, and any correlated traits that could change as a consequence of selection."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-392-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define how many individuals and families will be retained before evaluation. Monitor effective parent number and compare predicted gain with realized progeny performance.",
+            "Record a baseline and the intervention with the same method: Record the base population, generation, trait definition, population mean and variance, relationship structure when known, selected proportion, and the accuracy or heritability estimate used for predicting response. | Calculate and retain the selection differential, family contributions, selected-parent values, generation interval, predicted response, and any correlated traits that could change as a consequence of selection. | After progeny evaluation, compare realized response with the prediction and record changes in diversity, inbreeding indicators, fertility, and family representation. Revise the selection strategy when short-term gain is being purchased with excessive loss of diversity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Predicted response depends on valid variance components, relationships, trait definitions, selection intensity, and target environments. Estimates can change when any of those change."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidenceLimits": [
+        "Predicted response depends on valid variance components, relationships, trait definitions, selection intensity, and target environments. Estimates can change when any of those change.",
+        "Realized gain should be measured against a comparable base or control population; environmental drift between generations can mimic genetic progress."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-392-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-392-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-392-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-393",
+      "title": "Replicated Trials and Environmental Noise",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-393.json",
+      "prompts": [
+        "For \"Replicated Trials and Environmental Noise\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"Ten measurements from one plant are ten replicates.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a written trial protocol and analysis plan before planting. Define the experimental unit, replication, blocks, randomization, checks, exclusions, and primary outcomes. Build a verification plan using the lesson's record set (Trial ID/version; genotypes/families; experimental units; randomization seed and map; blocks/checks; environments; management; measurements and timing; missing/dead units; deviations; statistical model; effect estimates and intervals.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-393-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate genetic signal from position, room, season, management, and measurement effects using replication, randomization, blocking, and checks.",
+            "Use the lesson mechanism or workflow: A single plant in a single location cannot separate genotype from environment. Replication means independent experimental units receiving the same genotype or family. Repeated measurements on one plant improve temporal detail but are not biological replicates. Clones can provide genetically matched units, while seed families provide a distribution that must be modeled correctly.",
+            "Select a discriminating observation or measurement: Record trial ID and version, genotype or family IDs, true experimental units, number of replicates, blocking factors, randomization procedure, check entries, and the environment or room map before the trial begins.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-393-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Ten measurements from one plant are ten replicates: Repeated measurements improve precision on that plant but do not create ten independent experimental units.",
+            "Correct it using controlled lesson science: Randomization reduces systematic bias, and blocking groups units that share a known gradient such as bench, room zone, field strip, irrigation line, harvest date, or drying rack. Check cultivars connect trials across time and location. Border plants and guard rows can reduce edge effects. Trial maps must be preserved so spatial trends can be inspected rather than averaged away.",
+            "Apply the stated transfer limit: Valid inference depends on the experimental unit, randomization, replication, missing-data mechanism, model assumptions, and the environments actually sampled.",
+            "Name a measurement that could distinguish the explanations: During the trial, preserve management records, environmental measurements, observation timing, missing or dead units, protocol deviations, and repeated observations while keeping repeated measurements distinct from independent replication."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-393-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a written trial protocol and analysis plan before planting. Define the experimental unit, replication, blocks, randomization, checks, exclusions, and primary outcomes.",
+            "Record a baseline and the intervention with the same method: Record trial ID and version, genotype or family IDs, true experimental units, number of replicates, blocking factors, randomization procedure, check entries, and the environment or room map before the trial begins. | During the trial, preserve management records, environmental measurements, observation timing, missing or dead units, protocol deviations, and repeated observations while keeping repeated measurements distinct from independent replication. | At analysis, document the statistical model, fixed and random effects, contrasts or comparisons planned in advance, effect estimates, uncertainty intervals, and the population of environments to which conclusions are intended to apply.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Valid inference depends on the experimental unit, randomization, replication, missing-data mechanism, model assumptions, and the environments actually sampled."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidenceLimits": [
+        "Valid inference depends on the experimental unit, randomization, replication, missing-data mechanism, model assumptions, and the environments actually sampled.",
+        "Statistical significance does not measure practical importance or broad adaptation. Effect size, uncertainty, and genotype-by-environment behavior are required for those claims."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-393-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-393-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-393-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-394.json",
+      "prompts": [
+        "For \"Phenotyping Morphology, Flowering, and Yield\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"Dry flower weight and harvest yield are interchangeable.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a phenotype dictionary shared across breeding, cultivation, laboratory, and postharvest teams. Pilot it before the main population. Build a verification plan using the lesson's record set (Trait name and definition; unit; instrument/observer; stage/date/time; plant and position; height/width/nodes/branches; flowering milestones; fresh/dry fractions; marketable and rejected yield; moisture basis; images; repeatability and missingness.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-394-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling.",
+            "Use the lesson mechanism or workflow: Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+            "Select a discriminating observation or measurement: Define every phenotype operationally before scoring: trait name, unit, instrument or observer, plant position, developmental stage, date and time, and any image or reference standard used for training scorers.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-394-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+            "Correct it using controlled lesson science: Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+            "Apply the stated transfer limit: Morphology and yield are strongly affected by density, training, environment, developmental timing, water status, harvest definition, and measurement method.",
+            "Name a measurement that could distinguish the explanations: Record plant height, width, node and branch metrics, flowering milestones, fresh and dry fractions, moisture basis, harvest components, rejected material, and management factors such as density or training that can alter morphology and yield."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-394-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a phenotype dictionary shared across breeding, cultivation, laboratory, and postharvest teams. Pilot it before the main population.",
+            "Record a baseline and the intervention with the same method: Define every phenotype operationally before scoring: trait name, unit, instrument or observer, plant position, developmental stage, date and time, and any image or reference standard used for training scorers. | Record plant height, width, node and branch metrics, flowering milestones, fresh and dry fractions, moisture basis, harvest components, rejected material, and management factors such as density or training that can alter morphology and yield. | Estimate measurement repeatability for high-priority traits and retain images, missing values, outlier notes, and calibration records. Report yield with its exact basis—per plant, area, time, fresh mass, dry mass, or marketable fraction.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Morphology and yield are strongly affected by density, training, environment, developmental timing, water status, harvest definition, and measurement method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Morphology and yield are strongly affected by density, training, environment, developmental timing, water status, harvest definition, and measurement method.",
+        "Phenotypes measured under one production system should not be treated as intrinsic cultivar constants without multi-environment or standardized confirmation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-394-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-394-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-394-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-395.json",
+      "prompts": [
+        "For \"Chemotype and Terpene Selection With Laboratory Data\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A high percentage means the plant produced the most cannabinoid.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Predefine the chemical target and sample plan. Use checks, retained samples, and repeat tests before advancing or naming a line. Build a verification plan using the lesson's record set (Plant/family/batch; tissue and position; stage; fresh/dry mass and moisture; laboratory/method; cannabinoid acids and neutrals; ratio, concentration and total yield; volatile identities and basis; replicates; uncertainty; environment and storage.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-395-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability.",
+            "Use the lesson mechanism or workflow: Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+            "Select a discriminating observation or measurement: Record plant, family, batch, tissue type, sampling position, developmental stage, sample mass, fresh or dry basis, moisture method, collection time, storage condition, and chain of custody for every chemistry sample.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-395-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+            "Correct it using controlled lesson science: Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+            "Apply the stated transfer limit: Chemical phenotype is specific to genotype, tissue, developmental stage, environment, sampling, storage, laboratory method, and reporting basis.",
+            "Name a measurement that could distinguish the explanations: Record laboratory, analytical method, calibration or quality-control information when available, cannabinoid acids and neutrals separately, relevant ratios, volatile identities, reporting units, replicate results, and analytical uncertainty."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-395-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Predefine the chemical target and sample plan. Use checks, retained samples, and repeat tests before advancing or naming a line.",
+            "Record a baseline and the intervention with the same method: Record plant, family, batch, tissue type, sampling position, developmental stage, sample mass, fresh or dry basis, moisture method, collection time, storage condition, and chain of custody for every chemistry sample. | Record laboratory, analytical method, calibration or quality-control information when available, cannabinoid acids and neutrals separately, relevant ratios, volatile identities, reporting units, replicate results, and analytical uncertainty. | Compare concentration with total analyte production where the breeding objective requires it. Preserve biomass or yield data so a high percentage is not confused with high total production per plant or area.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Chemical phenotype is specific to genotype, tissue, developmental stage, environment, sampling, storage, laboratory method, and reporting basis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023"
+      ],
+      "evidenceLimits": [
+        "Chemical phenotype is specific to genotype, tissue, developmental stage, environment, sampling, storage, laboratory method, and reporting basis.",
+        "Laboratory results should be interpreted with analytical uncertainty and sample representativeness; a precise number from an unrepresentative sample is not a precise description of the whole plant or cultivar."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-395-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-395-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-395-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "title": "Disease and Pest Resistance Screening",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-396.json",
+      "prompts": [
+        "For \"Disease and Pest Resistance Screening\", explain the mechanism behind this objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"No visible disease proves resistance.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat promising resistance as a hypothesis until repeated with verified challenge and progeny. Preserve isolates, check reactions, images, raw scores, and marker data. Build a verification plan using the lesson's record set (Host IDs and stage; pathogen/pest species and isolate; inoculum or infestation method/dose; checks; environment; randomization/replication; incidence, severity and reproduction over time; yield/tolerance; markers; escapes; repeat environments.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-396-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence.",
+            "Use the lesson mechanism or workflow: Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+            "Select a discriminating observation or measurement: Record host genotype and stage, pest or pathogen identity to the most reliable taxonomic or isolate level available, challenge method, inoculum or infestation intensity, susceptible and resistant checks, and environmental conditions that influence disease or pest development.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-396-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+            "Correct it using controlled lesson science: A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+            "Apply the stated transfer limit: Resistance is specific to the host genotype, pest or pathogen population, isolate, developmental stage, environment, scoring method, and challenge intensity.",
+            "Name a measurement that could distinguish the explanations: Measure incidence, severity, reproduction or population growth, symptom development over time, host damage, and yield or fitness effects. Record escapes, failed inoculations, missing plants, and any treatment or environmental deviation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-396-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat promising resistance as a hypothesis until repeated with verified challenge and progeny. Preserve isolates, check reactions, images, raw scores, and marker data.",
+            "Record a baseline and the intervention with the same method: Record host genotype and stage, pest or pathogen identity to the most reliable taxonomic or isolate level available, challenge method, inoculum or infestation intensity, susceptible and resistant checks, and environmental conditions that influence disease or pest development. | Measure incidence, severity, reproduction or population growth, symptom development over time, host damage, and yield or fitness effects. Record escapes, failed inoculations, missing plants, and any treatment or environmental deviation. | Repeat promising resistance in additional experiments, isolates, life stages, or environments appropriate to the target risk. Preserve samples or diagnostic evidence when possible so resistance is not inferred from an unverified challenge.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Resistance is specific to the host genotype, pest or pathogen population, isolate, developmental stage, environment, scoring method, and challenge intensity."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidenceLimits": [
+        "Resistance is specific to the host genotype, pest or pathogen population, isolate, developmental stage, environment, scoring method, and challenge intensity.",
+        "Absence of symptoms is only interpretable when exposure was confirmed and susceptible checks demonstrate that the challenge could produce disease or damage."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-396-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-396-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-396-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-397",
+      "title": "Progeny Testing and Combining Ability",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-397.json",
+      "prompts": [
+        "For \"Progeny Testing and Combining Ability\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"The best parent phenotype always gives the best progeny.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Decide whether the program wants elite individual clones, predictable seed families, or parental lines. Design progeny tests to match that objective. Build a verification plan using the lesson's record set (Parent/tester/cross IDs; mating design; family size and balance; environments; trait definitions; family means and variances; parental and check values; GCA/SCA model and uncertainty; selected progeny; fertility and off-types.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-397-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Estimate parental breeding value from offspring performance across mates, families, environments, and target traits.",
+            "Use the lesson mechanism or workflow: A progeny test evaluates a parent by measuring its descendants. This is essential when the parent’s own phenotype is misleading, when traits are expressed only in one sex or late stage, or when selection aims at transmission rather than clone performance. Families can be half-sibs, full-sibs, selfs, testcrosses, or structured diallel and factorial sets.",
+            "Select a discriminating observation or measurement: Record parent, tester, and cross IDs, mating design, family size, balance among crosses, environments, trait definitions, and checks. Keep the tester set explicit because combining ability is defined relative to that mating population.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-397-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The best parent phenotype always gives the best progeny: Individual phenotype and breeding value are related imperfectly, especially for low-heritability or strongly environment-dependent traits.",
+            "Correct it using controlled lesson science: General combining ability describes average performance across several mates and is often associated with additive effects. Specific combining ability describes an unusually favorable or unfavorable combination relative to parental averages and can include dominance and epistasis. Estimates depend on the mating design, tester choice, environments, family size, and statistical model. A parent tested with one mate does not have a reliable general combining-ability estimate.",
+            "Apply the stated transfer limit: General and specific combining-ability estimates are conditional on the tested parent and tester population and should not be treated as universal properties.",
+            "Name a measurement that could distinguish the explanations: Measure family means, within-family variance, parental performance, fertility, off-types, and trait covariance across environments. Retain the raw progeny distribution rather than only top-family summaries."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-397-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Decide whether the program wants elite individual clones, predictable seed families, or parental lines. Design progeny tests to match that objective.",
+            "Record a baseline and the intervention with the same method: Record parent, tester, and cross IDs, mating design, family size, balance among crosses, environments, trait definitions, and checks. Keep the tester set explicit because combining ability is defined relative to that mating population. | Measure family means, within-family variance, parental performance, fertility, off-types, and trait covariance across environments. Retain the raw progeny distribution rather than only top-family summaries. | Document the statistical model used for general and specific combining ability, uncertainty of estimates, tester representation, selected crosses, and whether conclusions were confirmed in an independent generation or environment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: General and specific combining-ability estimates are conditional on the tested parent and tester population and should not be treated as universal properties."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-006",
+        "V20-SRC-007",
+        "V20-SRC-025"
+      ],
+      "evidenceLimits": [
+        "General and specific combining-ability estimates are conditional on the tested parent and tester population and should not be treated as universal properties.",
+        "Unbalanced family sizes, selective missingness, and weak environmental replication can bias combining-ability estimates and inflate confidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-397-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-397-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-397-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-398",
+      "title": "Population Maintenance and Avoiding Genetic Bottlenecks",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-398.json",
+      "prompts": [
+        "For \"Population Maintenance and Avoiding Genetic Bottlenecks\", explain the mechanism behind this objective: Maintain useful allelic diversity by controlling parent number, sex ratio, family contribution, drift, selection, and contamination. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A field with hundreds of plants cannot have a bottleneck.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Calculate and monitor parent and family contributions every cycle. Preserve an unselected base sample and document all bottlenecks. Build a verification plan using the lesson's record set (Population and cycle ID; census size; breeding parents; sex ratio; relationships; pollen and seed contribution by family; mortality and fertility; selection proportion; effective-size estimate; allele/marker diversity; contamination checks; backups.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-398-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Maintain useful allelic diversity by controlling parent number, sex ratio, family contribution, drift, selection, and contamination.",
+            "Use the lesson mechanism or workflow: The number of plants in a population is not the same as its effective population size. Unequal sex ratios, few successful pollen parents, unequal seed contribution, related matings, reproductive failure, and strong selection can make a large grow genetically equivalent to a much smaller breeding population. Small effective size increases drift, inbreeding, and loss of rare alleles.",
+            "Select a discriminating observation or measurement: Record population and cycle ID, census size, number and identity of breeding parents, sex ratio, known relationships, mating design, and planned contribution per family before reproduction.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-398-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A field with hundreds of plants cannot have a bottleneck: Effective population size can be much smaller than census size when only a few parents contribute offspring.",
+            "Correct it using controlled lesson science: Population maintenance requires a defined objective. A conservation population aims to retain diversity and representative allele frequencies; a breeding population deliberately changes them. To conserve, use many unrelated parents, balanced male and female or family contributions, controlled sampling, and sufficient seed from each family. Avoid allowing the earliest, tallest, or most pollen-productive plants to dominate unintentionally.",
+            "Apply the stated transfer limit: Effective population size depends on mating system, sex ratio, variance in family contribution, overlap among generations, selection, and pedigree structure; simple census counts can be misleading.",
+            "Name a measurement that could distinguish the explanations: Track actual pollen and seed contribution by family when possible, mortality, fertility, selection proportion, unequal parental success, contamination events, and the number of descendants carried into the next cycle."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-398-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Calculate and monitor parent and family contributions every cycle. Preserve an unselected base sample and document all bottlenecks.",
+            "Record a baseline and the intervention with the same method: Record population and cycle ID, census size, number and identity of breeding parents, sex ratio, known relationships, mating design, and planned contribution per family before reproduction. | Track actual pollen and seed contribution by family when possible, mortality, fertility, selection proportion, unequal parental success, contamination events, and the number of descendants carried into the next cycle. | Estimate effective population size or a practical proxy, monitor pedigree or marker diversity over time, and document backups. When one parent contributes disproportionately, record the expected bottleneck and corrective plan.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Effective population size depends on mating system, sex ratio, variance in family contribution, overlap among generations, selection, and pedigree structure; simple census counts can be misleading."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-006",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-011"
+      ],
+      "evidenceLimits": [
+        "Effective population size depends on mating system, sex ratio, variance in family contribution, overlap among generations, selection, and pedigree structure; simple census counts can be misleading.",
+        "Marker diversity describes the loci and samples measured and may not fully represent functional diversity, rare alleles, or adaptive variation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-398-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-398-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-398-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-399",
+      "title": "Seed Storage, Germplasm Backup, and Regeneration",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-399.json",
+      "prompts": [
+        "For \"Seed Storage, Germplasm Backup, and Regeneration\", put the decision in operational order: what must be verified before action, what evidence must be recorded during the work, and what condition would require a hold or escalation?",
+        "A learner claims, \"A freezer automatically preserves seed indefinitely.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create an accession-level conservation plan with active material, long-term base storage, and geographically separate safety duplication. Build a verification plan using the lesson's record set (Accession and origin; legal/ownership records; parentage/population sample; harvest and cleaning; seed count and mass; moisture method; initial germination/vigor; package and storage conditions; monitoring dates/results; regeneration population and isolation; family contribution; backup location.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-399-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Preserve seed and living genetic resources through identity control, drying, storage, viability monitoring, safety duplication, and genetically responsible regeneration.",
+            "Use the lesson mechanism or workflow: Germplasm conservation protects future breeding options. Seed lots need accession identity, parentage or collection origin, harvest and processing records, initial quality, and legal status. Cannabis seed is generally managed as an orthodox seed under dry, cold genebank practices, but each lot’s moisture response, viability, vigor, and storage behavior should be verified rather than assumed.",
+            "Select a discriminating observation or measurement: Record accession ID, origin, legal or ownership documentation, parentage or population sampling design, harvest date, cleaning method, seed count or mass, and initial seed health and viability.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-399-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A freezer automatically preserves seed indefinitely: Longevity depends on initial seed quality, moisture, packaging, temperature stability, species or genotype, and storage duration.",
+            "Correct it using controlled lesson science: Long-term storage requires controlled drying, moisture-proof packaging, stable low temperature, monitoring, and backup at a separate secure location. Germination percentage alone can hide declining vigor or abnormal seedlings. Establish retest intervals and thresholds based on initial viability, storage conditions, seed quantity, value, and expected longevity. Preserve enough seed that monitoring does not consume the accession.",
+            "Apply the stated transfer limit: Seed longevity varies with seed condition, genotype, moisture, temperature, packaging, and test method; monitoring data are more reliable than a universal storage-life assumption.",
+            "Name a measurement that could distinguish the explanations: Record seed moisture method, package type, storage temperature and humidity where relevant, backup location, germination or vigor test method, test date, sample size, and result at each monitoring interval."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-399-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create an accession-level conservation plan with active material, long-term base storage, and geographically separate safety duplication.",
+            "Record a baseline and the intervention with the same method: Record accession ID, origin, legal or ownership documentation, parentage or population sampling design, harvest date, cleaning method, seed count or mass, and initial seed health and viability. | Record seed moisture method, package type, storage temperature and humidity where relevant, backup location, germination or vigor test method, test date, sample size, and result at each monitoring interval. | Before regeneration, define the minimum population, isolation method, mating design, and family-contribution plan needed to limit drift. After regeneration, record parent contribution, selection or mortality, new seed-lot identity, and evidence that identity and diversity were preserved.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Seed longevity varies with seed condition, genotype, moisture, temperature, packaging, and test method; monitoring data are more reliable than a universal storage-life assumption."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-030",
+        "V20-SRC-031",
+        "V20-SRC-032",
+        "V20-SRC-011"
+      ],
+      "evidenceLimits": [
+        "Seed longevity varies with seed condition, genotype, moisture, temperature, packaging, and test method; monitoring data are more reliable than a universal storage-life assumption.",
+        "Regeneration can alter the accession even when labels are correct. Population size, mating, isolation, and contribution balance determine how faithfully diversity is retained."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-399-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-399-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-399-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-400",
+      "title": "Pedigrees, Generations, Naming, and Release Claims",
+      "canonicalFile": "content/encyclopedia/volume-20/lessons/thc-enc-400.json",
+      "prompts": [
+        "For \"Pedigrees, Generations, Naming, and Release Claims\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A name proves a cultivar is genetically distinct.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Assign permanent IDs before names. Link every public description to a versioned release record and retained reference material. Build a verification plan using the lesson's record set (Permanent line/cross/clone/lot IDs; parent IDs and roles; every mating and generation; population and selected counts; seed and clone sources; identity tests; trial and laboratory evidence; name/version; claim wording and scope; corrections, approver and release date.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-400-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use unambiguous pedigree and generation records while preventing names and marketing claims from exceeding the evidence.",
+            "Use the lesson mechanism or workflow: A pedigree records biological ancestry and mating events. A product name is not a pedigree. Generation labels must state the mating that created them: F1 and F2 describe filial generations from a defined cross; S1 describes selfed offspring from one parent; BC1 describes the first backcross to a named recurrent parent. Industry usage is inconsistent, so every project should publish its controlled definitions and never infer stability from the label alone.",
+            "Select a discriminating observation or measurement: Assign permanent IDs to lines, crosses, clones, plants, and seed lots. Record each parent and role, every mating event, generation transition, population size, selected count, seed or clone source, and any identity test used.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-400-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A name proves a cultivar is genetically distinct: Names are administrative or commercial identifiers unless supported by genetic, pedigree, or phenotypic evidence.",
+            "Correct it using controlled lesson science: Individual, family, line, clone, accession, cultivar, and seed lot are different entities. A selected F2 individual can be preserved as a clone while its F3 seed family segregates. Two seed lots with the same cross can differ because of parents, pollen contamination, harvest, storage, and sampling. Reusing a name for changed parents or unverified generations destroys traceability.",
+            "Apply the stated transfer limit: Pedigrees document declared ancestry and mating history; they do not by themselves prove genetic identity, ownership, trait transmission, uniformity, stability, or legal status.",
+            "Name a measurement that could distinguish the explanations: Link every public or internal name to the underlying permanent ID and version. Preserve trial, laboratory, pedigree, phenotype, and release evidence separately from marketing names so renaming cannot rewrite ancestry."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-400-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Assign permanent IDs before names. Link every public description to a versioned release record and retained reference material.",
+            "Record a baseline and the intervention with the same method: Assign permanent IDs to lines, crosses, clones, plants, and seed lots. Record each parent and role, every mating event, generation transition, population size, selected count, seed or clone source, and any identity test used. | Link every public or internal name to the underlying permanent ID and version. Preserve trial, laboratory, pedigree, phenotype, and release evidence separately from marketing names so renaming cannot rewrite ancestry. | At release, document the exact claim wording, its evidence scope, generation and mating history, environments tested, known limitations, approver, date, and correction history. Update claims when evidence changes without altering the original pedigree record.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Pedigrees document declared ancestry and mating history; they do not by themselves prove genetic identity, ownership, trait transmission, uniformity, stability, or legal status."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-030"
+      ],
+      "evidenceLimits": [
+        "Pedigrees document declared ancestry and mating history; they do not by themselves prove genetic identity, ownership, trait transmission, uniformity, stability, or legal status.",
+        "Release claims should be limited to the populations, environments, methods, and evidence actually evaluated. Marketing language should never silently exceed the controlled evidence record."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-400-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-400-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-400-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

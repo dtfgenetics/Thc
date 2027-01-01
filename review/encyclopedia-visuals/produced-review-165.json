@@ -1,0 +1,2021 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-165",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0aac1f9296f3eb43d2d25bf5582c4ac5fa65d70be67b0da2b2ff5e8bd3344ce3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_08_microscopy-or-detail-view.png",
+      "candidateSha256": "35c7a3bfcd86bd253c4a69862c446439b1135281cc43418f64c7ec9d8412055c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_09_misconception-correction.png",
+      "candidateSha256": "5f30cf9191af7f325c6845eee8f2d2e807012a596db7e5796a926bfe42f265aa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-394",
+      "visualTaskId": "THC-ENC-394:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Phenotyping Morphology, Flowering, and Yield",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Phenotyping Morphology, Flowering, and Yield. Objective: Measure plant architecture, development, flowering, biomass, and product yield with controlled definitions and repeatable sampling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-394_10_summary-reference-graphic.png",
+      "candidateSha256": "c0d530552c751fe779781a5e50c50d4d9b061ea37f878639ad552cd0b6deaba1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-394_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Phenotyping Morphology, Flowering, and Yield: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Phenotyping Morphology, Flowering, and Yield — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "phenotype",
+        "ontology",
+        "developmental stage",
+        "architecture",
+        "harvest index",
+        "fresh mass",
+        "dry mass",
+        "marketable yield"
+      ],
+      "accuracyRequirements": [
+        "Phenotyping converts plant observations into data. Terms such as “stretch,” “dense,” “fast,” “branchy,” or “heavy” are not comparable until the measurement, reference point, stage, and unit are defined. Height may be measured from media surface to apex; canopy width may require two perpendicular axes; flowering onset may mean first preflower, first pistillate inflorescence, or a defined proportion of flowering nodes.",
+        "Yield must identify the product and basis. Whole-plant fresh mass, trimmed wet flower, dry inflorescence, marketable flower, seed, fiber, and total analyte yield answer different questions. Moisture correction, stem and leaf fractions, rejected material, sampling, and postharvest losses affect comparisons. Concentration multiplied by representative dry mass can estimate total analyte yield, but both components carry uncertainty.",
+        "Use stage-specific protocols, training images, calibrated instruments, and repeatability checks. Record plant positions and destructive-sampling history. Automated images, lidar, and computer vision can increase throughput but require ground truth and can inherit bias from lighting, occlusion, segmentation, and training data. Preserve raw images and metadata rather than only final scores."
+      ],
+      "misconceptionGuards": [
+        "Dry flower weight and harvest yield are interchangeable: Yield depends on the defined harvest fraction, drying basis, rejected material, and denominator used.",
+        "A photograph is an objective phenotype by itself: Images require scale, view, lighting, developmental stage, and a defined scoring or measurement method to become reproducible data."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-005",
+        "V20-SRC-012",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-005",
+          "V20-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0254"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_01_core-concept-overview.png",
+      "candidateSha256": "853c127c719d6953c59da7d9b6457262046ee55b43b205877fe0d54bd6975281",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "049d70f969b2ca5078ea07cfe0dc607647bda7c14eb36dce8f38e5cb8c570cba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "18d1ae9090b24e715e132c80b776a50c80e6423175ddcd276fdcc9c11e53a06e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_04_measurement-or-data-reference.png",
+      "candidateSha256": "e323de3c0f48b5ab1c0030772e6269c0383db00d21408051e65825e5d1a83df4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_05_comparison-or-contrast.png",
+      "candidateSha256": "5871c651acd4d616f4ca0b0244554440820a0d6397e8dee5bf2c069909b957be",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "545cae0a7085eb8700a573aab7c4be7ff808f590d60781ec6c0123beb6a5c6d8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0a27f2d6c12ef978a9189a102b56fc54fa56a03b812268e7face8d67bda51e6f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_08_microscopy-or-detail-view.png",
+      "candidateSha256": "3f84a93bfb4afaf1e3c41251bc548065352929784cb39fac21efa4fc21ef61d5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_09_misconception-correction.png",
+      "candidateSha256": "81d84150604ece7aaa1c01d55032ff99dbc636c69eae78f55d7021de37b3b53a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-395",
+      "visualTaskId": "THC-ENC-395:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Chemotype and Terpene Selection With Laboratory Data",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Chemotype and Terpene Selection With Laboratory Data. Objective: Use representative, method-controlled chemical data while separating major chemotype, concentration, total yield, volatile profile, and stability. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-395_10_summary-reference-graphic.png",
+      "candidateSha256": "395f8e3d4b6d40cc5fe7ed31b8cf9203d26efde75f2eb9998f70d180ba79c639",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-395_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Chemotype and Terpene Selection With Laboratory Data: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Chemotype and Terpene Selection With Laboratory Data — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chemotype",
+        "cannabinoid ratio",
+        "concentration",
+        "dry basis",
+        "total analyte yield",
+        "volatile profile",
+        "sample position",
+        "analytical uncertainty"
+      ],
+      "accuracyRequirements": [
+        "Chemotype can refer to major cannabinoid ratio classes, while concentration describes the amount measured in a sample. The classic THC/CBD ratio can show Mendelian-like inheritance in defined crosses, but absolute cannabinoid concentrations are more complex and can involve multiple loci, copy-number and structural variation, gene expression, maternal effects, development, and environment.",
+        "Laboratory selection begins with sampling. Cannabinoids and volatiles vary among flowers, positions, developmental stages, handling methods, drying conditions, and laboratories. One visually resinous flower is not a representative plant sample. Report wet or dry basis, moisture method, sample mass, tissue and position, harvest stage, preparation, analytical method, calibration, uncertainty, and the laboratory’s decision rules.",
+        "Terpene and broader volatile profiles are highly dimensional. Relative percentages can change because other compounds are lost; absolute amounts and total dry mass provide different information. Aroma names are not chemical phenotypes, and measured chemicals do not prove sensory effect or human outcome. Confirm selected profiles across clones, seed families, environments, harvests, and storage. Legal cannabinoid compliance requires current rules and representative sampling."
+      ],
+      "misconceptionGuards": [
+        "A high percentage means the plant produced the most cannabinoid: Concentration and total analyte yield are different quantities and can rank plants differently.",
+        "One COA defines the genetic chemotype permanently: Chemistry varies with tissue, stage, environment, handling, and analytical method, so repeated standardized samples are needed for stable claims."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-020",
+        "V20-SRC-021",
+        "V20-SRC-022",
+        "V20-SRC-023",
+        "V20-SRC-024"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-020",
+          "V20-SRC-021",
+          "V20-SRC-022",
+          "V20-SRC-023",
+          "V20-SRC-024",
+          "V20-SRC-025"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0255"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_01_core-concept-overview.png",
+      "candidateSha256": "ffdb619f9da00f601976792579d7ed21c6181fa9af04eff37424999d94a1e82b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Disease and Pest Resistance Screening — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "beb220c3b4950cd4f1683af821546eba1bf30a3e8ce3dee126f623b968ed0f40",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Disease and Pest Resistance Screening — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "5ab9f0ec76cbadd07ad55d02946473b42eb425dae32aa1909d5f640a515c741c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Disease and Pest Resistance Screening — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_04_measurement-or-data-reference.png",
+      "candidateSha256": "d9d8b930facaa8e5b08eec14bbafb8c7278d01b14f774e5744fa0e483096c628",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Disease and Pest Resistance Screening — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_05_comparison-or-contrast.png",
+      "candidateSha256": "9c8b4bfa37b29665b9789f7fc94d2bf6b9eb242f0cc46be2b48237c1cbf9b7e3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Disease and Pest Resistance Screening — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0841d076d3ee482d0289959518a80e4299783215727ea664de23b59de0e36847",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Disease and Pest Resistance Screening — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f5c729f537b55ce56be68c009da61e9fc558eac4012d51e153e18a32013637bc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Disease and Pest Resistance Screening — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_08_microscopy-or-detail-view.png",
+      "candidateSha256": "054ae1972cf984128684fad2bb17d96a508607d231784e7c9adaa16c001cdc7a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Disease and Pest Resistance Screening — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_09_misconception-correction.png",
+      "candidateSha256": "78ed2bee1079b0cc8052e810bfaa9038527abb05ef74b8d4a287cb03525ca9aa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Disease and Pest Resistance Screening — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-396",
+      "visualTaskId": "THC-ENC-396:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Disease and Pest Resistance Screening",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Disease and Pest Resistance Screening. Objective: Distinguish genetic resistance, tolerance, susceptibility, and disease escape through controlled challenge, replication, pathogen identity, and multi-stage evidence. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-396_10_summary-reference-graphic.png",
+      "candidateSha256": "24ba3d998dcd5f23e82a9e80841083be08f86187a13f77662b3307aed8dfcff6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-396_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Disease and Pest Resistance Screening: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Disease and Pest Resistance Screening — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "resistance",
+        "susceptibility",
+        "tolerance",
+        "disease escape",
+        "inoculum",
+        "isolate",
+        "disease severity",
+        "area under disease progress curve"
+      ],
+      "accuracyRequirements": [
+        "Resistance reduces infection, colonization, reproduction, or damage by a defined organism under defined conditions. Tolerance allows acceptable performance despite infection or injury. Escape occurs when a plant avoids exposure or favorable conditions. A plant with no visible disease in one room may be resistant, unexposed, younger, spatially protected, or incorrectly scored.",
+        "A resistance screen requires verified pest or pathogen identity, a reproducible challenge, susceptible and resistant checks, adequate inoculum or infestation, randomization, replication, and environmental control. Rate incidence, severity, pathogen reproduction, plant growth, and time. Different isolates can overcome different resistance genes, and development stage can change response. Greenhouse screens and field trials answer complementary questions.",
+        "Cannabis powdery mildew research illustrates multiple architectures: a disrupted susceptibility gene near CsMLO1, a dominant PM2 locus on chromosome 9, additional smaller QTL, and diverse germplasm with low disease across years. A marker is useful only after validation in the breeding population and with the relevant pathogen. Strong single-gene resistance can be introgressed, but durability may require combining mechanisms and monitoring pathogen change."
+      ],
+      "misconceptionGuards": [
+        "No visible disease proves resistance: A plant can escape exposure, receive insufficient inoculum, or encounter an environment unfavorable to disease development.",
+        "A resistance marker works in every genetic background: Marker-trait associations can break because of recombination, allele differences, or background interactions."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-026",
+        "V20-SRC-027",
+        "V20-SRC-028",
+        "V20-SRC-029"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-026",
+          "V20-SRC-027",
+          "V20-SRC-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0256"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

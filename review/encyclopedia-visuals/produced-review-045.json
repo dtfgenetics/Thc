@@ -1,0 +1,1793 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-045",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_07_environment-or-cultivation-context.png",
+      "candidateSha256": "2c2518daa83e88b4b2b897de653acf483b7962113cd462e0a77b428ad5c82eaf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Light Maps and Uniformity Metrics — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_08_microscopy-or-detail-view.png",
+      "candidateSha256": "79ad66513c33448cc149f13806594d83dc15516a03c5d86f3082d6e4a740d44c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Light Maps and Uniformity Metrics — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_09_misconception-correction.png",
+      "candidateSha256": "8155414a3a780568cb8a76e1b0a5a9493bcec24d80c628048839641f6e8566b9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Light Maps and Uniformity Metrics — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_10_summary-reference-graphic.png",
+      "candidateSha256": "d960b4fc5850dede9c77f28070a7cbe1e32d01bb8469d533ccf9fd0d98e20f00",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Light Maps and Uniformity Metrics — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_01_core-concept-overview.png",
+      "candidateSha256": "4f836867d713d7b7065fe31f374be1dc55508d88f9fdd85ad80258ede27efa50",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "5015c4fb059a1b4099104c79d84d56ebc8fc64fd7232dfe4a1843c8a99f15f58",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "dec48e9d317304a3daa15ab86c67715507b4c009636e906563aa162b71386832",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_04_measurement-or-data-reference.png",
+      "candidateSha256": "b8e5c11c06abc7942e47067e41afbdd7120058d0799fec72ab8e874cc5823aec",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_05_comparison-or-contrast.png",
+      "candidateSha256": "6c780cbdec3908b3cae4d7377fdc0f39ee58355a207a22363956d225c125a8a7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "035db43816e7dd37ee12f04e675ba03b626684c130c76650f55e0d0c6b8fa24c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_07_environment-or-cultivation-context.png",
+      "candidateSha256": "2ee971e4fb7d3c39e038ddaa50f5d92a7155202b111e0f488aab4f0ed4cddd8c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_08_microscopy-or-detail-view.png",
+      "candidateSha256": "3c79c89ca366ff78331e37e9b304a545a9f2a6829c00c21108674e9f5d87536b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_09_misconception-correction.png",
+      "candidateSha256": "01c152fb69e27753a1e5d78f92b1127c7aaa04d00980b8c10f4ce6ceda77ffb0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "visualTaskId": "THC-ENC-107:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Inverse Square Effects and Fixture Geometry. Objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-107_10_summary-reference-graphic.png",
+      "candidateSha256": "b505580f31a750d7622c8de3f4db9b6be88e965f8c31ff29bd6395aad9f9f34c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-107_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Inverse Square Effects and Fixture Geometry: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Inverse Square Effects and Fixture Geometry — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Inverse-square law",
+        "Point source",
+        "Beam distribution",
+        "Near field"
+      ],
+      "accuracyRequirements": [
+        "The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+        "Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+        "Geometry should be solved with photometric or ray-tracing information when available and verified by a measured grid. The inverse-square relationship is useful for direction and hazard awareness, but a ratio calculation is not a substitute for an installed map."
+      ],
+      "misconceptionGuards": [
+        "Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+        "Lower is always more efficient: Lowering can create unusable hotspots, poor overlap, access problems, and stress."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0420"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_01_core-concept-overview.png",
+      "candidateSha256": "f51be7b31f281117792a3bc17c4fe4276837b5b198d059729a60a16a026b9db8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "0807e66b3269a0f00ba649ab4560a395203324a008247f2eb4a6eca8d54d0c67",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7ca74e25979ca2251640308905c7f942534266adfc16b1a4bb7479fa51338f3b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_04_measurement-or-data-reference.png",
+      "candidateSha256": "ab85cdf0f56e84433cde7c1328e207118a9970f1c97e3fb71d76ba5d253a1ccf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_05_comparison-or-contrast.png",
+      "candidateSha256": "a8819fa2d025cf229ac1c268513c48e8ff6db8b8e77197f5bd832510d252703b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0f20c9be10825f2c7da86f88da297993ab2f620f674b90b3dba57556b13f3297",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_07_environment-or-cultivation-context.png",
+      "candidateSha256": "12def78a611ea5504bc657361a1bdcc51858391c07dd40c28805fcd998ac64fe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_08_microscopy-or-detail-view.png",
+      "candidateSha256": "7e4f43ebb094c89ba68a81bf33289a832fe92f42322f3d3abf5e31367d2db4a5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_09_misconception-correction.png",
+      "candidateSha256": "39e15d1391a0c862f6df5ffa6db65649a132d404b427d2d6a44c8e73d57884e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "visualTaskId": "THC-ENC-108:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: LED, HID, Fluorescent, and Sunlight Comparisons. Objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-108_10_summary-reference-graphic.png",
+      "candidateSha256": "272692987aa699c148a8efbc813a4dc4fc0e20135c0f25a8549d346f2cac8dc7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-108_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "LED, HID, Fluorescent, and Sunlight Comparisons: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "LED, HID, Fluorescent, and Sunlight Comparisons — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "LED",
+        "HID",
+        "Fluorescent",
+        "Solar radiation"
+      ],
+      "accuracyRequirements": [
+        "Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+        "All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+        "Sunlight is broad, dynamic, and free at the point of capture but not controllable. Glazing, structure, curtains, condensation, season, latitude, and cloud cover alter delivery. Supplemental fixtures should be controlled from measured solar contribution and crop DLI rather than a fixed assumption."
+      ],
+      "misconceptionGuards": [
+        "LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+        "HPS always yields more or less: Outcomes depend on photon delivery, spectrum, canopy, environment, cultivar, and study design."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms).",
+        "ANSI/ASABE S642 (2018). Recommended Methods for Measurement and Testing of LED Products for Plant Growth and Development."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0421"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

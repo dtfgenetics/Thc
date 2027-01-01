@@ -1,0 +1,2091 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-159",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "895fc5ee28d9b82b8b0b9221cd553c87013a00267ebb54e4ec52a4489e61a73d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_04_measurement-or-data-reference.png",
+      "candidateSha256": "b6884cbb71cbcd81cce9a3a15be2f31092ef7d79376f4ddde2d01ff921b9558e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_05_comparison-or-contrast.png",
+      "candidateSha256": "5fbbed01af8964ec801f5e609e6833f40c5130e3389581cda5fffd0329832111",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8bbc3233e60c24ff2e656bba52232e6cc88630192e63541ba774e244ceb5618b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_07_environment-or-cultivation-context.png",
+      "candidateSha256": "8983ba98f6b22bd4e028bb6ad01ed7d4d10381af01600ab0267f8275d0e1054a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_08_microscopy-or-detail-view.png",
+      "candidateSha256": "e746625a39992b804c27a713fb06bb55794c12d43d5a02925631c97e56d21f2f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_09_misconception-correction.png",
+      "candidateSha256": "79c0b86026d869c4b72ae0675a09ca0199d660ba5913b0aee25c860da2e28422",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "visualTaskId": "THC-ENC-380:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Weather Response Plans and Outdoor Crop Records. Objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-380_10_summary-reference-graphic.png",
+      "candidateSha256": "2499784a854a57b908007903b96aa1922ec1865597ec7078f0bf3cd902a3ca14",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-380_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Weather Response Plans and Outdoor Crop Records: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Weather Response Plans and Outdoor Crop Records — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trigger",
+        "warning level",
+        "action level",
+        "emergency response",
+        "hold",
+        "deviation",
+        "recovery",
+        "change control"
+      ],
+      "accuracyRequirements": [
+        "Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+        "Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+        "Records must preserve the timeline. Capture forecast, actual conditions, sensor status, worker restrictions, actions, deviations, photographs, samples, crop response, repairs, and release decisions. A controller returning to normal does not prove that roots, flowers, structures, water, and product are acceptable."
+      ],
+      "misconceptionGuards": [
+        "A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+        "If plants look normal after a storm, no record is needed: Visible appearance may not reveal every consequence of an event. Records preserve the evidence needed to evaluate potential impacts."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-018",
+          "V19-SRC-027",
+          "V19-SRC-033",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0240"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_01_core-concept-overview.png",
+      "candidateSha256": "0e520d818889b124a0ca581aa2b1d9bd5f59ae329219b1f65e55fe0497759723",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "81d3e5b81b6f0ea5b259e71db3996b5f819f3bf050f9e756f0522890c3c8b1eb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "1a22c46e78a0b6b53d22170953e4f95887041905e73b292fb04a603ce0457305",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_04_measurement-or-data-reference.png",
+      "candidateSha256": "57c8d1810bebb2d5c6b7b6728dab16274647462d507fac92edcda81e954ddff5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_05_comparison-or-contrast.png",
+      "candidateSha256": "af46dadaeae7e28cae9eb135ada0e048d87159a10b9a0bc7649f75b787512c2c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "04857bade2c1d65fc670dbd7e7c399d633744ce2f139074c890e5f3b6f5273e7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_07_environment-or-cultivation-context.png",
+      "candidateSha256": "b5b41c2c1b06e4effa76815ab1279d0d3d2b7108a2620084f88d1fcee6c54713",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_08_microscopy-or-detail-view.png",
+      "candidateSha256": "6ba87bbf3f89953c37387aeba0ac77d6e4545b72fd1b9ddeec5b891aa34299e0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_09_misconception-correction.png",
+      "candidateSha256": "f5fcf8155c165b7849d079af562ed5dac4922c730501cfa10ecc7bb4bc76ca3b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-381",
+      "visualTaskId": "THC-ENC-381:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Breeding Goals and Target Product Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Breeding Goals and Target Product Profiles. Objective: Convert a broad breeding idea into measurable, prioritized traits, testing environments, product uses, and release criteria. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-381_10_summary-reference-graphic.png",
+      "candidateSha256": "03e69da13b01adc61054cbd5093fc4c34cb4ddae1b5fdbaaa744cd52481c65bc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-381_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Breeding Goals and Target Product Profiles: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Breeding Goals and Target Product Profiles — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "breeding objective",
+        "target product profile",
+        "trait definition",
+        "selection criterion",
+        "constraint",
+        "ideotype",
+        "market class",
+        "release standard"
+      ],
+      "accuracyRequirements": [
+        "A breeding program begins with a decision about what population should become better, for whom, and under which environments. “Higher quality,” “better yield,” or “strong genetics” are not testable objectives. A target product profile translates intended lawful use into measurable traits such as flowering response, maturity window, biomass or inflorescence yield, cannabinoid ratio, volatile profile, seed or fiber properties, architecture, disease response, environmental adaptation, uniformity, and postharvest performance.",
+        "Traits can conflict. Later maturity may raise yield in one environment but increase frost or disease exposure. Dense flowers may improve visual yield while increasing drying and microbial risk. High concentration in a small sample may not maximize total analyte yield per plant or per area. A useful profile therefore ranks must-have traits, desired traits, unacceptable traits, and tradeoffs. It also names the testing methods, units, sample positions, environments, and minimum evidence required.",
+        "The objective controls population design. A rare single-gene trait may require marker-assisted introgression and backcrossing; a highly quantitative trait may require large populations, replicated trials, family selection, and genomic prediction. The target must remain version-controlled because regulations, product standards, climates, and customer needs change. Changing the objective after observing the results creates biased selection and makes progress difficult to audit."
+      ],
+      "misconceptionGuards": [
+        "The best-looking plant is automatically the best breeding parent: A strong phenotype in one plant can reflect environment, crop position, disease escape, or nonheritable effects; breeding value is better judged with family, progeny, replicated phenotype, or validated marker evidence appropriate to the trait.",
+        "Every desired trait can be maximized at the same time: Traits can be genetically or physiologically correlated, and improving one target can reduce another, so a breeding objective needs priorities, constraints, and explicit tradeoff rules."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-005",
+        "V20-SRC-007",
+        "V20-SRC-011",
+        "V20-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 3,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-044",
+          "ENC-AUTH-155",
+          "V20-SRC-004",
+          "V20-SRC-005",
+          "V20-SRC-007",
+          "V20-SRC-011"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0054",
+          "ENC-EVID-0241",
+          "ENC-EVID-0309"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_01_core-concept-overview.png",
+      "candidateSha256": "37c98ffa3664bf00d7a835499eb8d2b97a7565f2b885d20e03bcf9a2cdcef437",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Parent Selection and Complementary Traits — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2ff10840094f7f72805f1d73ecb510f60993d07fb95387b2aa9251ca3a5884ce",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Parent Selection and Complementary Traits — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "75b1a0e2b71355b259b1bec5527441a9c5f4f1329360bb66d4d1936a68e49e0b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Parent Selection and Complementary Traits — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_04_measurement-or-data-reference.png",
+      "candidateSha256": "8da3d006112f5cfe8918f74f2a2b9c92910c74d421b6a71f7089ba873e03737b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Parent Selection and Complementary Traits — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_05_comparison-or-contrast.png",
+      "candidateSha256": "014c4b1076ce506a9b61a6097c729905474d4781938ed1311e228060deaf39d5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Parent Selection and Complementary Traits — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-382",
+      "visualTaskId": "THC-ENC-382:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Parent Selection and Complementary Traits",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Parent Selection and Complementary Traits. Objective: Select parents from verified identity, heritable performance, complementary strengths, diversity, fertility, and evidence quality rather than reputation alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-382_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "90f7f1f6edb438a86873c0f35bd85747b6e833e9a83faa24ca4c08f172985c26",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-382_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Parent Selection and Complementary Traits: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Parent Selection and Complementary Traits — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "parental value",
+        "complementarity",
+        "breeding value",
+        "genetic diversity",
+        "phenotype",
+        "genotype",
+        "combining ability",
+        "donor parent"
+      ],
+      "accuracyRequirements": [
+        "A parent contributes alleles, cytoplasm when used as the seed parent, and a sampling of its family history. The strongest individual phenotype is not always the best parent. Performance can reflect environment, position, crop load, disease escape, or measurement error, and a visually impressive clone may transmit little of the feature that made it desirable.",
+        "Parent selection should combine identity, pedigree, replicated phenotype, laboratory data, fertility, sex stability, disease status, and genetic relationship. Complementarity means that one parent supplies strengths missing from the other while neither introduces unacceptable liabilities. Two parents with the same weakness rarely solve it simply because their names or aromas differ. Conversely, extreme genetic distance can create useful variation but also disrupt favorable allele combinations and increase segregation.",
+        "Use family and progeny information when possible. A parent that repeatedly produces acceptable offspring across mates may have high general combining ability. A parent that performs unusually well with one specific mate may show specific combining ability. Molecular markers can confirm identity, sex genotype, major loci, and relationship, but they do not replace phenotype for traits not fully explained by those markers. Quarantine and pathogen testing are part of parent qualification because disease can be transmitted with living material and can distort trait evaluation."
+      ],
+      "misconceptionGuards": [
+        "Crossing two elite plants guarantees elite offspring: Each parent transmits a segregating sample of alleles, so progeny can recombine strengths and weaknesses in many ways; elite phenotype alone does not guarantee favorable combining ability.",
+        "Unrelated parents are always superior to related parents: Greater genetic distance can increase variation, but it can also break favorable allele combinations or introduce new liabilities; relatedness should be considered alongside the breeding objective, diversity needs, and observed progeny performance."
+      ],
+      "sourceAnchors": [
+        "V20-SRC-004",
+        "V20-SRC-008",
+        "V20-SRC-010",
+        "V20-SRC-013",
+        "V20-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V20-SRC-004",
+          "V20-SRC-008",
+          "V20-SRC-010",
+          "V20-SRC-013",
+          "V20-SRC-033"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0242"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

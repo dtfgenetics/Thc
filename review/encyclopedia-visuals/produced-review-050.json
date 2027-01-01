@@ -1,0 +1,1803 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-050",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-118",
+      "visualTaskId": "THC-ENC-118:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Night Interruption and Light-Leak Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Night Interruption and Light-Leak Risk. Objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-118_07_environment-or-cultivation-context.png",
+      "candidateSha256": "018dff77c7fcbe53589084a239eec46d0e8ea865eb25915fec452ced88a0cc43",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-118_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Night Interruption and Light-Leak Risk: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Night Interruption and Light-Leak Risk — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Night interruption",
+        "Light leak",
+        "Dark audit",
+        "Reversion"
+      ],
+      "accuracyRequirements": [
+        "Night interruption is a dose-and-timing problem, not a binary property of whether a person can see light. Biological effect depends on photon flux, wavelength, duration, position within the night, recurrence, cultivar sensitivity, canopy location, and prior induction.",
+        "Sources include door gaps, adjacent rooms, status LEDs, controller screens, dehumidifiers, cameras, emergency lighting, greenhouse twilight, work lights, timer overlap, and stuck spectral channels. Reflections can distribute a small source beyond the obvious line of sight.",
+        "Audit with an instrument suitable for very low light and the relevant spectrum; a standard high-range quantum sensor may lack the needed sensitivity. Inspect from crop positions after eyes adapt, test all equipment states, and record duration. Correct the source and verify the repair rather than relying on tape or assumptions."
+      ],
+      "misconceptionGuards": [
+        "If I cannot see it, plants cannot: Human dark vision and plant photoreceptor sensitivity are different and spectrum-dependent.",
+        "Any single flash ruins the crop: Response depends on dose, timing, recurrence, genotype, and stage; investigate rather than assert."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0428"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-118",
+      "visualTaskId": "THC-ENC-118:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Night Interruption and Light-Leak Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Night Interruption and Light-Leak Risk. Objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-118_08_microscopy-or-detail-view.png",
+      "candidateSha256": "8b6f9ce229526e724e5bb875d3684411e025b18c93b52e9191ccc58a3335f565",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-118_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Night Interruption and Light-Leak Risk: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Night Interruption and Light-Leak Risk — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Night interruption",
+        "Light leak",
+        "Dark audit",
+        "Reversion"
+      ],
+      "accuracyRequirements": [
+        "Night interruption is a dose-and-timing problem, not a binary property of whether a person can see light. Biological effect depends on photon flux, wavelength, duration, position within the night, recurrence, cultivar sensitivity, canopy location, and prior induction.",
+        "Sources include door gaps, adjacent rooms, status LEDs, controller screens, dehumidifiers, cameras, emergency lighting, greenhouse twilight, work lights, timer overlap, and stuck spectral channels. Reflections can distribute a small source beyond the obvious line of sight.",
+        "Audit with an instrument suitable for very low light and the relevant spectrum; a standard high-range quantum sensor may lack the needed sensitivity. Inspect from crop positions after eyes adapt, test all equipment states, and record duration. Correct the source and verify the repair rather than relying on tape or assumptions."
+      ],
+      "misconceptionGuards": [
+        "If I cannot see it, plants cannot: Human dark vision and plant photoreceptor sensitivity are different and spectrum-dependent.",
+        "Any single flash ruins the crop: Response depends on dose, timing, recurrence, genotype, and stage; investigate rather than assert."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0428"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-118",
+      "visualTaskId": "THC-ENC-118:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Night Interruption and Light-Leak Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Night Interruption and Light-Leak Risk. Objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-118_09_misconception-correction.png",
+      "candidateSha256": "9ae71f179abef2b8f75f4f07a48eaf0c7d7cd8ffa7c63fde0dfa1e853fe57fb6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-118_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Night Interruption and Light-Leak Risk: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Night Interruption and Light-Leak Risk — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Night interruption",
+        "Light leak",
+        "Dark audit",
+        "Reversion"
+      ],
+      "accuracyRequirements": [
+        "Night interruption is a dose-and-timing problem, not a binary property of whether a person can see light. Biological effect depends on photon flux, wavelength, duration, position within the night, recurrence, cultivar sensitivity, canopy location, and prior induction.",
+        "Sources include door gaps, adjacent rooms, status LEDs, controller screens, dehumidifiers, cameras, emergency lighting, greenhouse twilight, work lights, timer overlap, and stuck spectral channels. Reflections can distribute a small source beyond the obvious line of sight.",
+        "Audit with an instrument suitable for very low light and the relevant spectrum; a standard high-range quantum sensor may lack the needed sensitivity. Inspect from crop positions after eyes adapt, test all equipment states, and record duration. Correct the source and verify the repair rather than relying on tape or assumptions."
+      ],
+      "misconceptionGuards": [
+        "If I cannot see it, plants cannot: Human dark vision and plant photoreceptor sensitivity are different and spectrum-dependent.",
+        "Any single flash ruins the crop: Response depends on dose, timing, recurrence, genotype, and stage; investigate rather than assert."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0428"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-118",
+      "visualTaskId": "THC-ENC-118:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Night Interruption and Light-Leak Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Night Interruption and Light-Leak Risk. Objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-118_10_summary-reference-graphic.png",
+      "candidateSha256": "81bc3f12a103e73ff8a0e145c3c3a85cecf28f103c9f782bd17a3af6d8b7c956",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-118_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Night Interruption and Light-Leak Risk: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Night Interruption and Light-Leak Risk — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Night interruption",
+        "Light leak",
+        "Dark audit",
+        "Reversion"
+      ],
+      "accuracyRequirements": [
+        "Night interruption is a dose-and-timing problem, not a binary property of whether a person can see light. Biological effect depends on photon flux, wavelength, duration, position within the night, recurrence, cultivar sensitivity, canopy location, and prior induction.",
+        "Sources include door gaps, adjacent rooms, status LEDs, controller screens, dehumidifiers, cameras, emergency lighting, greenhouse twilight, work lights, timer overlap, and stuck spectral channels. Reflections can distribute a small source beyond the obvious line of sight.",
+        "Audit with an instrument suitable for very low light and the relevant spectrum; a standard high-range quantum sensor may lack the needed sensitivity. Inspect from crop positions after eyes adapt, test all equipment states, and record duration. Correct the source and verify the repair rather than relying on tape or assumptions."
+      ],
+      "misconceptionGuards": [
+        "If I cannot see it, plants cannot: Human dark vision and plant photoreceptor sensitivity are different and spectrum-dependent.",
+        "Any single flash ruins the crop: Response depends on dose, timing, recurrence, genotype, and stage; investigate rather than assert."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0428"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_01_core-concept-overview.png",
+      "candidateSha256": "ae3c4096980ac4f1b5b132871529fc5f6d996371a64af01a4232fc51ed7aee7d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "3aec0751c491c2c62a1c75e91fdcfbf48e7a4354c435f334d91afd538f761cc8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "da23757a987954c01a4fa5a65c3dfd1e5d18cb7c408bec17c5fabe2f995cc8e8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_04_measurement-or-data-reference.png",
+      "candidateSha256": "7b700c9f000e84941c00bd92c8e29938711fe6feb5d86f0f86e1894928a73ee7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_05_comparison-or-contrast.png",
+      "candidateSha256": "f4a28451617a02b187799463d2fa49f5757dc525907d24b3a37ded79c62c0bc0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "7900512d0d558e41dbf1c664d512508845bc9f1b34e2e6dbd82e34aead232676",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_07_environment-or-cultivation-context.png",
+      "candidateSha256": "74634c26cdc26657b828efaae1d50dcbc04cfa949ac3950af0b20f8d51c879c2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_08_microscopy-or-detail-view.png",
+      "candidateSha256": "bb1c8996207bfd4a2e9874da98ebfa62cc89aa93d884a3db7dc62489b36952e6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_09_misconception-correction.png",
+      "candidateSha256": "945c87181ad464cae950bfa04baa74a7e85741e581c9fbc55af17f37ee084708",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "visualTaskId": "THC-ENC-119:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Intercanopy and Intracanopy Lighting",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Intercanopy and Intracanopy Lighting. Objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-119_10_summary-reference-graphic.png",
+      "candidateSha256": "61f09a025337249f743c1da162450ae6d506ae5c6b035af0c4d279ad2d7f6b36",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-119_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Intercanopy and Intracanopy Lighting: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Intercanopy and Intracanopy Lighting — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Intercanopy lighting",
+        "Intracanopy lighting",
+        "Subcanopy lighting",
+        "Vertical light profile"
+      ],
+      "accuracyRequirements": [
+        "Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+        "A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+        "Fixtures inside the crop introduce electrical equipment near irrigation, workers, leaves, sprays, and debris. They can obstruct scouting, pruning, movement, sanitation, airflow, and emergency access. Surface temperature, listing, ingress protection, cable routing, cleanability, chemical compatibility, and de-energized service procedures are core design criteria."
+      ],
+      "misconceptionGuards": [
+        "Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+        "Lower leaves use any added light efficiently: Age, health, acclimation, orientation, source direction, and sink demand affect response."
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0429"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_01_core-concept-overview.png",
+      "candidateSha256": "efaa3ba7f45d81720d337818799464c7c4078d350f2f4770dbe684f073dec393",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "0b99488b9efe3ecdf81906d300ae32f68eb3cb6a8da6962876f139dccb4a563e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "a8d7cbce94cca8425c9e0608c48588dd2d96f1af3923d8ae7a95f8b78a48c366",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_04_measurement-or-data-reference.png",
+      "candidateSha256": "e27a31f43275bf3ba8ddfae0b92359c5d7e46a8d8c1efc48ff6ca0af675a6518",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_05_comparison-or-contrast.png",
+      "candidateSha256": "86deb837fbf712ab8d28b267073c6e1a2fd6dc3ee919072c283f17b452f46bcc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "32d8c8e32847b1ad7e4674b8e8a15f0236c97663345f1bb33a38744850c097ba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_07_environment-or-cultivation-context.png",
+      "candidateSha256": "3d69095ae602e5ebe5ccd8c42eb4b73b19ceb66b744f494694cacb06b780b473",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_08_microscopy-or-detail-view.png",
+      "candidateSha256": "7248ca847b1aa01202a20a9b6b74c5fc471016f74239d3732ac9a1fed2172ce8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_09_misconception-correction.png",
+      "candidateSha256": "909ddb1b9eecb7620c1b4bbd919853026a9fa35489e7a495d243f0d32b90b37d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "visualTaskId": "THC-ENC-120:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Lighting Energy, Heat, Efficacy, and Crop Response. Objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-120_10_summary-reference-graphic.png",
+      "candidateSha256": "7679c65cf3a38cdc34f93a588eb0834593fd5027f2f85fd091ac19c62d708839",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-120_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Lighting Energy, Heat, Efficacy, and Crop Response: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Lighting Energy, Heat, Efficacy, and Crop Response — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon efficacy",
+        "Light-use efficiency",
+        "Lighting power density",
+        "HVAC interaction"
+      ],
+      "accuracyRequirements": [
+        "Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+        "Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+        "Useful denominators include kWh per crop cycle, mol photons delivered per square metre, kWh per gram of saleable dry output, or photons per unit biomass. None is sufficient alone. Quality, uniformity, crop duration, water, labor, capital, rejected product, and safety must accompany efficiency claims."
+      ],
+      "misconceptionGuards": [
+        "Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+        "More light is profitable until plants burn: Marginal yield and quality gains can fall below marginal energy, HVAC, labor, and risk costs earlier."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0430"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

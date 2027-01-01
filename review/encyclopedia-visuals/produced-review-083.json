@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-083",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_09_misconception-correction.png",
+      "candidateSha256": "c1d516c81d3a64ace0cf622aa8239c01495c4ac3a3f662aca9257015c52d1c86",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Airflow Through Dense Canopies: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Airflow Through Dense Canopies — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_10_summary-reference-graphic.png",
+      "candidateSha256": "946fffa0c746957600427f4201331e879fb6054da3032e6a0e842fd130750a17",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Airflow Through Dense Canopies: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Airflow Through Dense Canopies — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_01_core-concept-overview.png",
+      "candidateSha256": "d5c2bb36a9d929003025ef4bf3fe18ee3d1221d9630e9c4b1fc9a79bf82433ee",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "ca44fd406d6a34f5839b1f0180d2ad1ef24088549cc9440910734c08b679340c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "77acfbf8e43043bbcae8df22e786a39f241d0219b6a911335ed2f90910eceb0b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_04_measurement-or-data-reference.png",
+      "candidateSha256": "4a5ffb175cf8cbfd38542b93c9733f8f52a1d5ae2dca7994868ff5493a6ad3d2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_05_comparison-or-contrast.png",
+      "candidateSha256": "5233998d5db43a866d4c6bddfe87f0df8bc82ecd568d18061de65a9c93021603",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "89cc137d26dbe1174e080d9a0947438224ec2cc0a61d5004408689dff75ba713",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_07_environment-or-cultivation-context.png",
+      "candidateSha256": "c13894c568624c44ce0ef5edfc74eda3adf3baf63225f0c151f0b6b03177d186",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_08_microscopy-or-detail-view.png",
+      "candidateSha256": "bc7566b846a064876e0696d6de888b9f5ed9a00c3340b4da9914aea35b4084d3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_09_misconception-correction.png",
+      "candidateSha256": "360acfeba6044e2bef4138aa50db23fb7a7f5cbc5164ca6dd3ae3b23294efdc2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-198",
+      "visualTaskId": "THC-ENC-198:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Training Autos Versus Photoperiod Plants",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Training Autos Versus Photoperiod Plants. Objective: Compare canopy-training decisions in autoflowering and photoperiod-sensitive cannabis by developmental timing, recovery opportunity, genotype, and measurable plant response rather than fixed calendar rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-198_10_summary-reference-graphic.png",
+      "candidateSha256": "3941adc9204296207e1455cc659b4c9e0f3a0bf8b59c8efe2274db12b14e7c90",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-198_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Training Autos Versus Photoperiod Plants: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Training Autos Versus Photoperiod Plants — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "autoflowering",
+        "photoperiod-sensitive",
+        "recovery window",
+        "developmental clock",
+        "training intensity"
+      ],
+      "accuracyRequirements": [
+        "Photoperiod-sensitive plants can often be maintained in vegetative conditions by controlling daylength, allowing the grower to extend vegetative development before inducing flowering. This can provide more scheduling flexibility for recovery from structural training.",
+        "Autoflowering or day-neutral plants transition toward reproduction with less dependence on a short-day cue. Because the grower has less ability to postpone reproductive development through photoperiod alone, time lost to severe stress can consume a larger fraction of the available vegetative growth period.",
+        "Autoflowering is not a guarantee of a fixed flowering day. Genetic background, environment, plant vigor, container/root-zone conditions, and stress can shift visible developmental timing."
+      ],
+      "misconceptionGuards": [
+        "Autoflowering plants cannot be trained at all: Day neutrality describes flowering regulation rather than an inability to respond to mechanical stimuli; responses vary with genotype and developmental stage.",
+        "Autoflowering plants should always receive the same high-stress training schedule as photoperiod plants: Flowering regulation and developmental timing differ between genotypes, so evidence from one growth habit does not establish an equivalent response in another."
+      ],
+      "sourceAnchors": [
+        "Leckie KM et al. (2024). Loss of daylength sensitivity by splice site mutation in Cannabis pseudo-response regulator. The Plant Journal 118(6):2020–2036. doi:10.1111/tpj.16726. Cannabis-specific evidence that photoperiod insensitivity/autoflowering has a genetic basis; it does not imply identical timing or training tolerance across autoflower genotypes.",
+        "Massuela DC, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis pruning results are cultivar-, treatment-, and harvest-context specific and are not a universal prescription.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Supports genotype- and architecture-dependent canopy responses; the practical recovery-window concept remains a decision framework rather than a fixed number of days."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-028"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0041"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_01_core-concept-overview.png",
+      "candidateSha256": "67661f72974555c461b5f89e99ec5b8135116dbe85198e5d1b463c1f3a7a7258",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "89b4aabb1c9c6801cdf263f08a56ec858a37c7a2f03ae68fb957dcb1cf06bfd6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "2b7282210353690862fbdf2a485f08b835f35db36bad918eb869aeb0f673abbe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_04_measurement-or-data-reference.png",
+      "candidateSha256": "5b459eceffb2d3f27c4213f937761ca9ab1481643722b28439621f629e3ca44d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_05_comparison-or-contrast.png",
+      "candidateSha256": "f8909d4d466073ce1272e4fb014f09458da32255b9c948f815ded0e80bf9704b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "b4ae96ae65e0651390f8d3e44c10df862d1f35064ff6cd9d96b30d99ad58a925",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_07_environment-or-cultivation-context.png",
+      "candidateSha256": "167604555341d96333d456406903b97f164cb76bd7daf9cef4682aae4bb1143e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_08_microscopy-or-detail-view.png",
+      "candidateSha256": "20132d22ee017e5e9a195a74c53c4cc0462a3569257505e33b97c0dd215f870b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_09_misconception-correction.png",
+      "candidateSha256": "613db1970724b2d7402456b077b4f10642fcf819d2e444b65554ede6963a88e9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-199",
+      "visualTaskId": "THC-ENC-199:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Recovery Assessment and Stop Criteria",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Recovery Assessment and Stop Criteria. Objective: Evaluate plant recovery after canopy training with repeatable observations and define stop criteria that prevent repeated stress from being mistaken for productive training. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-199_10_summary-reference-graphic.png",
+      "candidateSha256": "b12a9bac364455a07dcd787ab923249040d225293e35e074a4f4f94b7a10aa3c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-199_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Recovery Assessment and Stop Criteria: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Recovery Assessment and Stop Criteria — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "recovery",
+        "stop criterion",
+        "turgor",
+        "necrosis",
+        "growth resumption"
+      ],
+      "accuracyRequirements": [
+        "Recovery is multidimensional. A plant can regain leaf turgor quickly while stem wounds, vascular disruption, or growth suppression continue for longer, so one visual sign should not define complete recovery.",
+        "Training creates a cost that varies with tissue removed or damaged, plant water status, developmental stage, environment, root function, and genotype. Repeating an intervention before measurable recovery can compound that cost.",
+        "Useful recovery indicators include restored leaf posture, resumed shoot expansion, stable water uptake, wound closure without expanding necrosis, and recovery of stem support. None of these alone proves that final yield or quality is unaffected."
+      ],
+      "misconceptionGuards": [
+        "If leaves stand back up, the plant is fully recovered: Leaf posture can reflect restored turgor while tissue injury, carbon balance and growth remain impaired; it is not a complete recovery measure.",
+        "Visible stress proves a training treatment is working: Visible stress indicates a response to disturbance, not evidence that the response is beneficial or that a desired outcome occurred."
+      ],
+      "sourceAnchors": [
+        "Ikeuchi M, Rymen B, Sugimoto K. (2020). How do plants transduce wound signals to induce tissue repair and organ regeneration? Current Opinion in Plant Biology 57:72–77. doi:10.1016/j.pbi.2020.06.007. General plant wound-response and regeneration review used for the distinction between injury signaling, repair, and renewed growth; it is not Cannabis-specific.",
+        "Massuela DC et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. doi:10.3390/plants11010140. Cannabis-specific pruning evidence shows management responses depend on treatment and crop context rather than one universal recovery schedule.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis architecture evidence supports measuring plant response after intervention; no source is used to define a universal stop threshold or recovery duration."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-030"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0042"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-200",
+      "visualTaskId": "THC-ENC-200:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Canopy Measurements, Maps, and Yield Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Canopy Measurements, Maps, and Yield Interpretation. Objective: Build repeatable canopy maps and connect geometry, light, interventions, and harvest measurements without confusing correlation, yield per plant, and yield per area. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-200_01_core-concept-overview.png",
+      "candidateSha256": "11365b3c8ed8d66f98f0d78c2e1f13189759222ad59cc6173f70e036e76cc136",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-200_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Canopy Measurements, Maps, and Yield Interpretation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Canopy Measurements, Maps, and Yield Interpretation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy map",
+        "sampling grid",
+        "normalization",
+        "correlation",
+        "replication"
+      ],
+      "accuracyRequirements": [
+        "Canopy management changes a three-dimensional structure. Measurements of height, width, depth, occupancy, shoot distribution, and light are therefore more informative when tied to repeatable coordinates rather than collected from whichever location looks representative.",
+        "A PPFD map describes the photon field at the time and geometry measured. It does not automatically predict yield because leaves differ in orientation, acclimation, duration of exposure, temperature, water status, and developmental role.",
+        "Yield per plant and yield per unit area answer different questions. Higher individual-plant yield can coexist with lower area productivity when plant density differs, and the reverse can also occur."
+      ],
+      "misconceptionGuards": [
+        "One center-canopy PPFD reading represents the entire crop: Photon flux density varies spatially with source geometry and shading; a single reading cannot describe a heterogeneous field.",
+        "The plant with the highest yield always belongs to the most productive spacing system: Individual yield and yield per unit area are different quantities, so comparisons require a consistent denominator and observation period."
+      ],
+      "sourceAnchors": [
+        "Cannabis architecture and lighting research supports spatial measurement of canopy position, photon environment, and crop outcomes rather than reliance on single-point observations.",
+        "NIST experimental-design and measurement principles support the distinctions among repeatability, replication, controls, calibration, uncertainty, and causal interpretation used in this lesson.",
+        "Area-normalized and plant-normalized yield are treated as separate metrics because they answer different production questions."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "ENC-AUTH-018",
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0079"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-200",
+      "visualTaskId": "THC-ENC-200:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Canopy Measurements, Maps, and Yield Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Canopy Measurements, Maps, and Yield Interpretation. Objective: Build repeatable canopy maps and connect geometry, light, interventions, and harvest measurements without confusing correlation, yield per plant, and yield per area. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-200_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "f09464ec8743665a1b04e32cdf692400e50f7a3b292bd3c2fe97545128161f57",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-200_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Canopy Measurements, Maps, and Yield Interpretation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Canopy Measurements, Maps, and Yield Interpretation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy map",
+        "sampling grid",
+        "normalization",
+        "correlation",
+        "replication"
+      ],
+      "accuracyRequirements": [
+        "Canopy management changes a three-dimensional structure. Measurements of height, width, depth, occupancy, shoot distribution, and light are therefore more informative when tied to repeatable coordinates rather than collected from whichever location looks representative.",
+        "A PPFD map describes the photon field at the time and geometry measured. It does not automatically predict yield because leaves differ in orientation, acclimation, duration of exposure, temperature, water status, and developmental role.",
+        "Yield per plant and yield per unit area answer different questions. Higher individual-plant yield can coexist with lower area productivity when plant density differs, and the reverse can also occur."
+      ],
+      "misconceptionGuards": [
+        "One center-canopy PPFD reading represents the entire crop: Photon flux density varies spatially with source geometry and shading; a single reading cannot describe a heterogeneous field.",
+        "The plant with the highest yield always belongs to the most productive spacing system: Individual yield and yield per unit area are different quantities, so comparisons require a consistent denominator and observation period."
+      ],
+      "sourceAnchors": [
+        "Cannabis architecture and lighting research supports spatial measurement of canopy position, photon environment, and crop outcomes rather than reliance on single-point observations.",
+        "NIST experimental-design and measurement principles support the distinctions among repeatability, replication, controls, calibration, uncertainty, and causal interpretation used in this lesson.",
+        "Area-normalized and plant-normalized yield are treated as separate metrics because they answer different production questions."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "ENC-AUTH-018",
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0079"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

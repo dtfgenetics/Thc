@@ -1,0 +1,1891 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-099",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "e10e538f2283cb1ee9451a3935c9bc39ae7c35db9d7f4cf3881eef56df5bccb0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_04_measurement-or-data-reference.png",
+      "candidateSha256": "c52c47d14cfb36b7d0ce149c295e9d320c1d27999c405601e053db1c2365ee68",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_05_comparison-or-contrast.png",
+      "candidateSha256": "a7b1a4454e7d4293d41ca3478a47eaf47c02e8bef9c70a0c5621f14955a6baf1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "b39272e1e177528e2e7d1d2c12bd972f79ab45299736f233586df414c8714564",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_07_environment-or-cultivation-context.png",
+      "candidateSha256": "862c40f64b645e9c3c2c5a16966b4b7511c8a462f98f73ad0e86c163da3252fe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_08_microscopy-or-detail-view.png",
+      "candidateSha256": "10d95e474684a7f4d98999f4a7c1a9849ad9e6087b3f5816e289663f6775ddba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_09_misconception-correction.png",
+      "candidateSha256": "0cde54e5e2e94cd301495839b45020bffef1a7882f5ca4b79228d1a514ee6c14",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "visualTaskId": "THC-ENC-236:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Oxidation and Cannabinoid Degradation",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Oxidation and Cannabinoid Degradation. Objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-236_10_summary-reference-graphic.png",
+      "candidateSha256": "c7d68a5092ca0bec4781368366c72c190cd56e7c5a5a7c050dc2a6ecc1cea097",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-236_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Oxidation and Cannabinoid Degradation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Oxidation and Cannabinoid Degradation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "oxidation",
+        "degradation",
+        "photochemistry",
+        "isomerization",
+        "CBN",
+        "stability study"
+      ],
+      "accuracyRequirements": [
+        "After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+        "THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+        "A one-year controlled cannabis storage study found substantial condition-dependent changes in phytocannabinoid profiles and showed that whole versus ground inflorescences can behave differently. Grinding changes surface area and exposure, so sample form is part of the stability condition rather than a trivial preparation detail."
+      ],
+      "misconceptionGuards": [
+        "All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+        "CBN percentage is a universal clock for cannabis age: A single degradation product cannot establish elapsed time independently of initial composition and sample history."
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-080"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0111"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_01_core-concept-overview.png",
+      "candidateSha256": "fba3737c028e773507b3f9fc0560f8e970c175656af5abfd0b60c7c3cc114e5e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "7a8e8d35ed9034b46a79f4260f5e56c397810647a7c31d40a8343ffdd6c1bf3c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "700c2d1001139544b597729d46ca9fae1a51a07966d5e8df7ed85e989487d352",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_04_measurement-or-data-reference.png",
+      "candidateSha256": "f2b26b06deb2d1f76890660ffe55e38e6b476c7168967d4934f3af3ff0bbb903",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_05_comparison-or-contrast.png",
+      "candidateSha256": "4cc31a2c4addc59ecdbe47c28951ff58b06f1c30e6542dffeb3bd52bf26e1513",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "98f76d8edbafc3af5e700e874b7d12ccae33f6905b903e8ca2c74d3c1f23cbbe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_07_environment-or-cultivation-context.png",
+      "candidateSha256": "c0b72c45ab36b0559a487981c8147305fed81b23b0ab9e815f9e28a6ecd70e15",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_08_microscopy-or-detail-view.png",
+      "candidateSha256": "d466117b44fd48b626bfaa14865f9ccb5f789a16ad7d0f81ab107dabe453bf54",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_09_misconception-correction.png",
+      "candidateSha256": "7229580dfa00c4792e1b6b95650d73df0c46fb5e3c1edf42e680c59be941654b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "visualTaskId": "THC-ENC-237:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Genetics Versus Environment in Cannabinoid Profiles. Objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-237_10_summary-reference-graphic.png",
+      "candidateSha256": "1c39c61bd05f8531c28f6aaf7a090bfc9b4112ecf9097b12faad519a2e545d3b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-237_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Genetics Versus Environment in Cannabinoid Profiles: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Genetics Versus Environment in Cannabinoid Profiles — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "genotype",
+        "environment",
+        "genotype-by-environment interaction",
+        "chemotype",
+        "concentration",
+        "total yield"
+      ],
+      "accuracyRequirements": [
+        "Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+        "Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+        "Environmental or management treatments can change biomass and concentration in different directions. A higher cannabinoid percentage does not necessarily mean a plant produced a greater total mass of cannabinoid if flower biomass fell, and a lower percentage does not necessarily mean total production fell if biomass increased sufficiently."
+      ],
+      "misconceptionGuards": [
+        "Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+        "Environment can convert any genotype into any chemotype: Environmental influences operate within biological constraints and do not establish arbitrary changes in genetic identity."
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-076",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0112"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_01_core-concept-overview.png",
+      "candidateSha256": "03193ad1d0d914e60117803e0bc007c0577e07a424f6a49ef76340970a258d31",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "473a4def42c47d7bde5dc54bba3775a758cb96c0f0293d5b3c0e56d53950cc57",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "e462ad06bb269e57dc5925833b2f49ff511dfd3e2b505d831fdf9f2a2af3e949",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_04_measurement-or-data-reference.png",
+      "candidateSha256": "11db5e06f9ac0b7079cae705cccdfbfd3ba189d28c9884d2abfaace325bb0607",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_05_comparison-or-contrast.png",
+      "candidateSha256": "08eb0af7b3f823a07aea059e730b5b947d86dc7818c73f535bef41be6c9db5c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "visualTaskId": "THC-ENC-238:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Developmental Stage and Cannabinoid Accumulation. Objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-238_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "23f2e6ef731828dfbcfb5af9d06e67bf9ad615298172558f54ca6dd73a8e26c7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-238_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Developmental Stage and Cannabinoid Accumulation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Developmental Stage and Cannabinoid Accumulation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "developmental trajectory",
+        "accumulation",
+        "concentration",
+        "total content",
+        "senescence",
+        "spatial gradient"
+      ],
+      "accuracyRequirements": [
+        "Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+        "Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+        "Cannabis inflorescences develop asynchronously. Microscopy has demonstrated young, mature, and senescing trichomes on the same bract, while chemical studies show positional variation among inflorescences. A changing sample location across weeks can therefore create a false developmental trend."
+      ],
+      "misconceptionGuards": [
+        "Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+        "The week with the highest cannabinoid percentage always gives the highest total cannabinoid yield: A mass fraction alone does not establish the total mass of a compound in the sampled material."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-081"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0113"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

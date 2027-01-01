@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-006",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-101",
+      "title": "Light as Photons: PAR and ePAR",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-101.json",
+      "prompts": [
+        "For \"Light as Photons: PAR and ePAR\", explain the mechanism behind this objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"PAR is light plants use equally\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Fixture comparisons fail when one map uses 400-700 nm and another uses 400-750 nm. Labeling the band prevents an apparent intensity gain from being mistaken for a real change in conventional PPFD. Build a verification plan using the lesson's record set (Measurement band, Instrument, Light source). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-101-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value.",
+            "Use the lesson mechanism or workflow: Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+            "Select a discriminating observation or measurement: Measurement band: 400-700 nm PAR, 400-750 nm ePAR, or another explicitly defined range.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-101-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+            "Correct it using controlled lesson science: PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+            "Apply the stated transfer limit: The 400-750 nm ePAR proposal is supported by plant research but conventional 400-700 nm PPFD remains deeply embedded in instruments, standards, research, and crop records. Cannabis-specific ePAR response data are still limited.",
+            "Name a measurement that could distinguish the explanations: Instrument: Manufacturer, model, serial number, sensor type, cosine response, calibration date, and correction factor if used."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-101-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Fixture comparisons fail when one map uses 400-700 nm and another uses 400-750 nm. Labeling the band prevents an apparent intensity gain from being mistaken for a real change in conventional PPFD.",
+            "Record a baseline and the intervention with the same method: Measurement band: 400-700 nm PAR, 400-750 nm ePAR, or another explicitly defined range. | Instrument: Manufacturer, model, serial number, sensor type, cosine response, calibration date, and correction factor if used. | Light source: Fixture or sunlight condition, dimming level, spectrum channel settings, warm-up time, and operating voltage.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The 400-750 nm ePAR proposal is supported by plant research but conventional 400-700 nm PPFD remains deeply embedded in instruments, standards, research, and crop records. Cannabis-specific ePAR response data are still limited."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "The 400-750 nm ePAR proposal is supported by plant research but conventional 400-700 nm PPFD remains deeply embedded in instruments, standards, research, and crop records. Cannabis-specific ePAR response data are still limited.",
+        "A band-integrated count is not a universal photosynthetic efficiency or crop-yield prediction. Spectrum, plant acclimation and environment affect outcomes."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-101-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-101-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-101-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "title": "PPF, PPFD, and Fixture Output",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-102.json",
+      "prompts": [
+        "For \"PPF, PPFD, and Fixture Output\", explain the mechanism behind this objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More PPF guarantees more crop light\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — PPF and efficacy help screen equipment, whereas PPFD maps and DLI verify crop exposure. Keeping these roles separate prevents purchasing metrics from becoming unsupported crop targets. Build a verification plan using the lesson's record set (Fixture identity, Output basis, Installed geometry). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-102-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports.",
+            "Use the lesson mechanism or workflow: PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+            "Select a discriminating observation or measurement: Fixture identity: Model, spectrum, rated and measured power, input voltage, age, cleaning state, and dimming setting.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-102-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+            "Correct it using controlled lesson science: Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+            "Apply the stated transfer limit: Fixture test reports may use different laboratories, bands, tolerances, and thermal conditions. Independent installed measurements are required before comparing crop delivery or energy performance.",
+            "Name a measurement that could distinguish the explanations: Output basis: PPF or ePPF band, laboratory method, test temperature, uncertainty, and date."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-102-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: PPF and efficacy help screen equipment, whereas PPFD maps and DLI verify crop exposure. Keeping these roles separate prevents purchasing metrics from becoming unsupported crop targets.",
+            "Record a baseline and the intervention with the same method: Fixture identity: Model, spectrum, rated and measured power, input voltage, age, cleaning state, and dimming setting. | Output basis: PPF or ePPF band, laboratory method, test temperature, uncertainty, and date. | Installed geometry: Fixture count, spacing, height, tilt, overlap, reflective boundaries, and obstructions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Fixture test reports may use different laboratories, bands, tolerances, and thermal conditions. Independent installed measurements are required before comparing crop delivery or energy performance."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Fixture test reports may use different laboratories, bands, tolerances, and thermal conditions. Independent installed measurements are required before comparing crop delivery or energy performance.",
+        "The illustrative equation assumes uniform delivery and excludes intercepted losses; it is not a fixture performance prediction."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-102-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-102-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-102-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "title": "Daily Light Integral Calculation",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-103.json",
+      "prompts": [
+        "For \"Daily Light Integral Calculation\", explain the mechanism behind this objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"DLI is PPFD with a new label\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — DLI is useful for comparing delivered photon dose across days and for coordinating greenhouse supplemental lighting with sunlight. Build a verification plan using the lesson's record set (Band and metric, Time series, Geometry). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-103-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch.",
+            "Use the lesson mechanism or workflow: For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+            "Select a discriminating observation or measurement: Band and metric: PAR-DLI or ePAR-DLI, instrument model, and calibration status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-103-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+            "Correct it using controlled lesson science: When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+            "Apply the stated transfer limit: Published DLI responses depend on genotype, stage, environment, canopy, and measurement band. A DLI value alone cannot establish a universal cannabis optimum or safety limit.",
+            "Name a measurement that could distinguish the explanations: Time series: Logging interval, complete timestamps, missing data, daylight-saving handling, and control events."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-103-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: DLI is useful for comparing delivered photon dose across days and for coordinating greenhouse supplemental lighting with sunlight.",
+            "Record a baseline and the intervention with the same method: Band and metric: PAR-DLI or ePAR-DLI, instrument model, and calibration status. | Time series: Logging interval, complete timestamps, missing data, daylight-saving handling, and control events. | Geometry: Sensor position, canopy height, representative area, shading, and whether the sensor moved.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published DLI responses depend on genotype, stage, environment, canopy, and measurement band. A DLI value alone cannot establish a universal cannabis optimum or safety limit."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Published DLI responses depend on genotype, stage, environment, canopy, and measurement band. A DLI value alone cannot establish a universal cannabis optimum or safety limit.",
+        "The illustrative constant-light calculation is arithmetic, not a recommended target for cannabis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-103-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-103-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-103-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "title": "Photoperiod and Total Daily Photons",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-104.json",
+      "prompts": [
+        "For \"Photoperiod and Total Daily Photons\", explain the mechanism behind this objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"DLI replaces photoperiod\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Vegetative duration, transition timing, plant size, and crop scheduling depend on both photon supply and developmental signaling. Build a verification plan using the lesson's record set (Schedule, Measured light, Genotype). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-104-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation.",
+            "Use the lesson mechanism or workflow: Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+            "Select a discriminating observation or measurement: Schedule: Clock-on, clock-off, ramps, spectral-channel timing, time zone, and timer/controller source.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-104-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+            "Correct it using controlled lesson science: Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+            "Apply the stated transfer limit: Critical photoperiod and night-interruption sensitivity are genotype- and condition-specific. Published hemp responses should not be assigned automatically to untested drug-type or day-neutral cultivars.",
+            "Name a measurement that could distinguish the explanations: Measured light: Logged photon flux at canopy during transitions and dark checks, including sensor threshold."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-104-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Vegetative duration, transition timing, plant size, and crop scheduling depend on both photon supply and developmental signaling.",
+            "Record a baseline and the intervention with the same method: Schedule: Clock-on, clock-off, ramps, spectral-channel timing, time zone, and timer/controller source. | Measured light: Logged photon flux at canopy during transitions and dark checks, including sensor threshold. | Genotype: Cultivar, source, propagation type, photoperiod classification, and prior response.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Critical photoperiod and night-interruption sensitivity are genotype- and condition-specific. Published hemp responses should not be assigned automatically to untested drug-type or day-neutral cultivars."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Critical photoperiod and night-interruption sensitivity are genotype- and condition-specific. Published hemp responses should not be assigned automatically to untested drug-type or day-neutral cultivars.",
+        "Illustrated constant PPFD values are synthetic calculation examples, not measured cultivar responses."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-104-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-104-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-104-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "title": "Measuring Canopy Light Correctly",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-105.json",
+      "prompts": [
+        "For \"Measuring Canopy Light Correctly\", explain the mechanism behind this objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Hold the meter anywhere near the tops\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Correct measurement reveals hotspots, weak edges, drift, dirty optics, failed channels, height changes, and gaps between design intent and actual plant exposure. Build a verification plan using the lesson's record set (Protocol, Instrument control, Operating state). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-105-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition.",
+            "Use the lesson mechanism or workflow: A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+            "Select a discriminating observation or measurement: Protocol: Purpose, band, grid, plane, sensor orientation, warm-up, room boundary, and acceptance rule.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-105-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+            "Correct it using controlled lesson science: Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+            "Apply the stated transfer limit: No map captures every leaf angle or instantaneous sun condition. Measurement density and timing must match the decision and known spatial-temporal variability.",
+            "Name a measurement that could distinguish the explanations: Instrument control: Model, serial number, calibration date, spectral correction, level check, and cleanliness."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-105-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Correct measurement reveals hotspots, weak edges, drift, dirty optics, failed channels, height changes, and gaps between design intent and actual plant exposure.",
+            "Record a baseline and the intervention with the same method: Protocol: Purpose, band, grid, plane, sensor orientation, warm-up, room boundary, and acceptance rule. | Instrument control: Model, serial number, calibration date, spectral correction, level check, and cleanliness. | Operating state: Fixture IDs, dimming, channels, voltage, curtains, reflective surfaces, and ambient sunlight.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: No map captures every leaf angle or instantaneous sun condition. Measurement density and timing must match the decision and known spatial-temporal variability."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "No map captures every leaf angle or instantaneous sun condition. Measurement density and timing must match the decision and known spatial-temporal variability.",
+        "The example grid diagram contains no invented PPFD values; the point locations illustrate sampling, not a measured distribution."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-105-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-105-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-105-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "title": "Light Maps and Uniformity Metrics",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-106.json",
+      "prompts": [
+        "For \"Light Maps and Uniformity Metrics\", explain the mechanism behind this objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Average PPFD proves uniformity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Distribution often controls consistency more than the headline average. It affects morphology, transpiration, maturation, quality grading, irrigation demand, and risk of localized high-light stress. Build a verification plan using the lesson's record set (Map identity, Grid geometry, Conditions). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-106-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots.",
+            "Use the lesson mechanism or workflow: A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+            "Select a discriminating observation or measurement: Map identity: Room, bench, date, crop stage, fixture layout revision, and operator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-106-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Average PPFD proves uniformity: Different distributions can have the same mean.",
+            "Correct it using controlled lesson science: Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+            "Apply the stated transfer limit: Uniformity acceptance criteria depend on crop architecture, economics, fixture system, measurement density, and the consequence of local extremes. No single threshold is universal.",
+            "Name a measurement that could distinguish the explanations: Grid geometry: Origin, spacing, dimensions, measurement plane, coordinate labels, and excluded areas."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-106-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Distribution often controls consistency more than the headline average. It affects morphology, transpiration, maturation, quality grading, irrigation demand, and risk of localized high-light stress.",
+            "Record a baseline and the intervention with the same method: Map identity: Room, bench, date, crop stage, fixture layout revision, and operator. | Grid geometry: Origin, spacing, dimensions, measurement plane, coordinate labels, and excluded areas. | Conditions: Dimming, channels, warm-up, curtains, wall reflectance condition, and sunlight status.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Uniformity acceptance criteria depend on crop architecture, economics, fixture system, measurement density, and the consequence of local extremes. No single threshold is universal."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Uniformity acceptance criteria depend on crop architecture, economics, fixture system, measurement density, and the consequence of local extremes. No single threshold is universal.",
+        "The illustrative numbers in the accompanying diagram are invented arithmetic examples, not field measurements or crop targets."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-106-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-106-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-106-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-107",
+      "title": "Inverse Square Effects and Fixture Geometry",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-107.json",
+      "prompts": [
+        "For \"Inverse Square Effects and Fixture Geometry\", explain the mechanism behind this objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Double distance always quarters PPFD\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Fixture height decisions affect intensity, uniformity, access, headroom, heat distribution, worker exposure, and the rate at which a growing canopy approaches the source. Build a verification plan using the lesson's record set (Geometry, Boundaries, Operating state). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-107-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use inverse-square reasoning only where its assumptions apply and explain how extended fixtures, overlap, reflectance, and canopy geometry alter distance effects.",
+            "Use the lesson mechanism or workflow: The inverse-square law is exact for an ideal point source radiating into open space. Horticultural bars, panels, reflectors, lenses, multiple fixtures, walls, and nearby canopies violate that simplified geometry. At distances comparable with fixture dimensions, different parts of an extended source are at different distances and angles from the sensor.",
+            "Select a discriminating observation or measurement: Geometry: Fixture dimensions, count, coordinates, height above measurement plane, tilt, and beam optics.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-107-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Double distance always quarters PPFD: That rule assumes a point source in open space and usually fails for close extended arrays and overlapping fixtures.",
+            "Correct it using controlled lesson science: Lowering a fixture generally increases local intensity and reduces the footprint, often worsening hotspots unless overlap and dimming are adjusted. Raising it can improve overlap but increases spill and interception by non-crop surfaces. Reflective boundaries return some photons, while dust, ageing, and dark surfaces change the result.",
+            "Apply the stated transfer limit: Exact prediction requires the fixture distribution, room optical properties, and crop geometry. Installed maps remain the acceptance surface.",
+            "Name a measurement that could distinguish the explanations: Boundaries: Wall, curtain, floor, bench, and canopy reflectance condition plus obstructions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-107-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Fixture height decisions affect intensity, uniformity, access, headroom, heat distribution, worker exposure, and the rate at which a growing canopy approaches the source.",
+            "Record a baseline and the intervention with the same method: Geometry: Fixture dimensions, count, coordinates, height above measurement plane, tilt, and beam optics. | Boundaries: Wall, curtain, floor, bench, and canopy reflectance condition plus obstructions. | Operating state: Dimming, spectral channels, power, temperature, and stabilization time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Exact prediction requires the fixture distribution, room optical properties, and crop geometry. Installed maps remain the acceptance surface."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Exact prediction requires the fixture distribution, room optical properties, and crop geometry. Installed maps remain the acceptance surface.",
+        "The point-source quarter-intensity example assumes identical source output, unobstructed geometry, constant incidence angle and far-field conditions; it is not a prediction for a real LED array."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-107-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-107-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-107-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-108",
+      "title": "LED, HID, Fluorescent, and Sunlight Comparisons",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-108.json",
+      "prompts": [
+        "For \"LED, HID, Fluorescent, and Sunlight Comparisons\", explain the mechanism behind this objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"LEDs produce no heat\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A source comparison is a system decision involving crop area, power capacity, HVAC, ceiling height, controls, worker access, local climate, and production goals. Build a verification plan using the lesson's record set (Source configuration, Photon performance, Energy and heat). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-108-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Compare light-source systems across spectrum, controllability, distribution, heat pathways, maintenance, safety, and crop delivery rather than by technology label.",
+            "Use the lesson mechanism or workflow: Technology names do not specify crop performance. Compare measured photon output and distribution, spectral photon distribution, electrical draw, controllability, depreciation, reliability, serviceability, capital cost, and actual crop response. Product quality varies within every technology family.",
+            "Select a discriminating observation or measurement: Source configuration: Technology, model, lamp or diode age, spectrum, optics, ballast or driver, and controls.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-108-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: LEDs produce no heat: Nearly all electrical input becomes heat somewhere in the facility.",
+            "Correct it using controlled lesson science: All input electrical energy eventually becomes heat within or outside the controlled space. LEDs usually transfer more heat through fixture surfaces and drivers and less as direct infrared toward the canopy than many HID systems, but the facility still must reject nearly all electrical input. Location of drivers and exhaust paths changes HVAC load distribution.",
+            "Apply the stated transfer limit: Technology develops quickly and product specifications change. Use current independent data and installed measurements rather than broad claims about an entire source family.",
+            "Name a measurement that could distinguish the explanations: Photon performance: Band, PPF, efficacy, installed PPFD map, DLI, depreciation, and cleaning history. Record sensor model, measurement height and grid spacing. Compare minimum and mean PPFD on the same grid. For sunlight, use a time series to integrate daily photon dose."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-108-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A source comparison is a system decision involving crop area, power capacity, HVAC, ceiling height, controls, worker access, local climate, and production goals.",
+            "Record a baseline and the intervention with the same method: Source configuration: Technology, model, lamp or diode age, spectrum, optics, ballast or driver, and controls. | Photon performance: Band, PPF, efficacy, installed PPFD map, DLI, depreciation, and cleaning history. Record sensor model, measurement height and grid spacing. Compare minimum and mean PPFD on the same grid. For sunlight, use a time series to integrate daily photon dose. | Energy and heat: Measured kW, operating hours, driver location, radiant characteristics, HVAC response, and peak load.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Technology develops quickly and product specifications change. Use current independent data and installed measurements rather than broad claims about an entire source family."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "ANSI/ASABE S640 (2017, reaffirmed 2022). Quantities and Units of Electromagnetic Radiation for Plants (Photosynthetic Organisms)."
+      ],
+      "evidenceLimits": [
+        "Technology develops quickly and product specifications change. Use current independent data and installed measurements rather than broad claims about an entire source family.",
+        "Published performance depends on fixture model, age, dimming, thermal conditions, spectrum and test protocol; technology-wide rankings are not universal."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-108-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-108-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-108-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-109",
+      "title": "Photosynthetic Response Curves",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-109.json",
+      "prompts": [
+        "For \"Photosynthetic Response Curves\", explain the mechanism behind this objective: Interpret leaf light-response curves without treating a short-term single-leaf measurement as a whole-crop yield curve. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The curve gives the room's best PPFD\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Curves help diagnose acclimation, compare leaves or treatments, and define physiological response under controlled conditions. Build a verification plan using the lesson's record set (Plant and leaf, Cuvette conditions, Protocol). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-109-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret leaf light-response curves without treating a short-term single-leaf measurement as a whole-crop yield curve.",
+            "Use the lesson mechanism or workflow: A light-response curve measures net leaf gas exchange across a sequence of photon flux levels while other cuvette conditions are controlled. The low-light slope estimates apparent quantum yield; the intercept and curve shape support estimates of dark respiration, compensation, and asymptotic capacity.",
+            "Select a discriminating observation or measurement: Plant and leaf: Cultivar, plant ID, stage, leaf rank, age, orientation, health, and prior light exposure.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-109-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The curve gives the room's best PPFD: It describes a measured leaf under specified short-term conditions.",
+            "Correct it using controlled lesson science: Results depend on leaf age, position, acclimation light, cultivar, carbon dioxide, temperature, humidity, nutrition, water status, measurement spectrum, step duration, and model. A leaf may change during the curve, so order, stabilization criteria, leakage checks, and instrument matching matter.",
+            "Apply the stated transfer limit: Cannabis gas-exchange studies include few genotypes and measurement systems. Model parameters should not be transferred as universal production thresholds.",
+            "Name a measurement that could distinguish the explanations: Cuvette conditions: CO2, leaf temperature, humidity or VPD, flow, fan, spectrum, and chamber area."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-109-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Curves help diagnose acclimation, compare leaves or treatments, and define physiological response under controlled conditions.",
+            "Record a baseline and the intervention with the same method: Plant and leaf: Cultivar, plant ID, stage, leaf rank, age, orientation, health, and prior light exposure. | Cuvette conditions: CO2, leaf temperature, humidity or VPD, flow, fan, spectrum, and chamber area. | Protocol: Photon sequence, duration, stabilization rule, repetitions, dark adaptation, and time of day.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis gas-exchange studies include few genotypes and measurement systems. Model parameters should not be transferred as universal production thresholds."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Chandra S. et al. (2008). Photosynthetic Response of Cannabis sativa L. to Variations in Photosynthetic Photon Flux Densities, Temperature and CO2 Conditions. Physiology and Molecular Biology of Plants 14:299-306.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis gas-exchange studies include few genotypes and measurement systems. Model parameters should not be transferred as universal production thresholds."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-109-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-109-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-109-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-110",
+      "title": "Light Compensation and Saturation Points",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-110.json",
+      "prompts": [
+        "For \"Light Compensation and Saturation Points\", explain the mechanism behind this objective: Define compensation and saturation operationally and explain why both depend on method, tissue, acclimation, and environment. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Above saturation all light is wasted\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — The concepts explain why very low lower-canopy light contributes little net carbon and why redistributing photons may improve whole-canopy use. Build a verification plan using the lesson's record set (Definition, Leaf context, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-110-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Define compensation and saturation operationally and explain why both depend on method, tissue, acclimation, and environment.",
+            "Use the lesson mechanism or workflow: At the compensation point, photosynthetic carbon gain balances respiratory loss for the measured tissue and interval. Below it, net exchange is negative. This does not mean a whole plant dies immediately; stored carbon, other illuminated tissues, duration, and night respiration influence the balance.",
+            "Select a discriminating observation or measurement: Definition: How compensation and saturation were calculated, model, and criterion.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-110-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Above saturation all light is wasted: Other leaves, organs, and times can still intercept and use added photons.",
+            "Correct it using controlled lesson science: Saturation is not a universal hard ceiling. Different models and criteria identify different points on a curved response. Leaf assimilation may approach an asymptote while a canopy continues to benefit from added photons distributed to shaded layers.",
+            "Apply the stated transfer limit: Reported points are method-dependent and should be presented with the fitted curve and conditions. Sparse cannabis data do not justify one crop-wide value.",
+            "Name a measurement that could distinguish the explanations: Leaf context: Plant ID, cultivar, stage, leaf age and position, acclimation, and health."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-110-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: The concepts explain why very low lower-canopy light contributes little net carbon and why redistributing photons may improve whole-canopy use.",
+            "Record a baseline and the intervention with the same method: Definition: How compensation and saturation were calculated, model, and criterion. | Leaf context: Plant ID, cultivar, stage, leaf age and position, acclimation, and health. | Environment: CO2, temperature, VPD, spectrum, water and nutrient status, and time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Reported points are method-dependent and should be presented with the fitted curve and conditions. Sparse cannabis data do not justify one crop-wide value."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Chandra S. et al. (2008). Photosynthetic Response of Cannabis sativa L. to Variations in Photosynthetic Photon Flux Densities, Temperature and CO2 Conditions. Physiology and Molecular Biology of Plants 14:299-306.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803."
+      ],
+      "evidenceLimits": [
+        "Reported points are method-dependent and should be presented with the fitted curve and conditions. Sparse cannabis data do not justify one crop-wide value."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-110-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-110-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-110-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-111",
+      "title": "Photoinhibition and High-Light Stress",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-111.json",
+      "prompts": [
+        "For \"Photoinhibition and High-Light Stress\", explain the mechanism behind this objective: Distinguish regulated photoprotection from sustained photoinhibition and diagnose high-light injury using plant, environmental, and spatial evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Taco leaves prove too much light\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — High-light risk is managed by acclimating changes, correcting spatial hotspots, maintaining root and atmospheric support, and tracking response rather than by applying one universal ceiling. Build a verification plan using the lesson's record set (Exposure, Plant response, Support conditions). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-111-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish regulated photoprotection from sustained photoinhibition and diagnose high-light injury using plant, environmental, and spatial evidence.",
+            "Use the lesson mechanism or workflow: Plants routinely protect photosystems by changing leaf angle, closing stomata, dissipating excitation energy, moving chloroplasts, producing protective pigments, and repairing photosystem components. Short-term downregulation is not automatically permanent damage. Sustained excess excitation, especially with heat, drought, nutrient imbalance, cold, root dysfunction, or abrupt acclimation, can overwhelm protection.",
+            "Select a discriminating observation or measurement: Exposure: Mapped PPFD/ePPFD, DLI, spectrum, photoperiod, fixture distance, and duration at each sample.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-111-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Taco leaves prove too much light: Leaf posture is nonspecific and can reflect heat, water status, VPD, roots, or genotype.",
+            "Correct it using controlled lesson science: Symptoms may include upward leaf posture, edge curl, reduced expansion, chlorosis, localized bleaching, necrosis, stalled assimilation, abnormal leaf temperature, or damage concentrated at fixture hotspots. These signs are not specific. Root-zone stress, pathogens, spray injury, nutrient disorders, and heat can create similar patterns.",
+            "Apply the stated transfer limit: Visual thresholds and fluorescence baselines are cultivar- and protocol-dependent. Cannabis studies reporting high-light responses do not establish a universal no-injury limit.",
+            "Name a measurement that could distinguish the explanations: Plant response: Leaf and inflorescence location, photographs, leaf angle, temperature, chlorophyll, fluorescence protocol, and severity."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-111-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: High-light risk is managed by acclimating changes, correcting spatial hotspots, maintaining root and atmospheric support, and tracking response rather than by applying one universal ceiling.",
+            "Record a baseline and the intervention with the same method: Exposure: Mapped PPFD/ePPFD, DLI, spectrum, photoperiod, fixture distance, and duration at each sample. | Plant response: Leaf and inflorescence location, photographs, leaf angle, temperature, chlorophyll, fluorescence protocol, and severity. | Support conditions: CO2, air temperature, VPD, irrigation, substrate water and EC, root oxygen or health, and nutrition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Visual thresholds and fluorescence baselines are cultivar- and protocol-dependent. Cannabis studies reporting high-light responses do not establish a universal no-injury limit."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Visual thresholds and fluorescence baselines are cultivar- and protocol-dependent. Cannabis studies reporting high-light responses do not establish a universal no-injury limit."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-111-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-111-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-111-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-112",
+      "title": "Phytochrome and Red/Far-Red Signaling",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-112.json",
+      "prompts": [
+        "For \"Phytochrome and Red/Far-Red Signaling\", explain the mechanism behind this objective: Explain red/far-red sensing as a reversible signaling system that regulates morphology and flowering without treating wavelength ratios as standalone crop recipes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Far-red is only wasted heat\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Red/far-red management may change internode length, leaf display, canopy openness, shade response, and reproductive timing, affecting spacing and training decisions. Build a verification plan using the lesson's record set (Spectrum, Timing, Crop). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-112-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain red/far-red sensing as a reversible signaling system that regulates morphology and flowering without treating wavelength ratios as standalone crop recipes.",
+            "Use the lesson mechanism or workflow: Leaves absorb red light strongly and transmit or reflect a larger fraction of far-red, so vegetation can lower the red-to-far-red environment perceived by neighboring and lower tissues. Phytochromes translate this spectral information into gene regulation affecting elongation, leaf expansion, branching, circadian timing, and flowering.",
+            "Select a discriminating observation or measurement: Spectrum: Spectral photon distribution, red and far-red band definitions, R:FR method, and ePPFD.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-112-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Far-red is only wasted heat: Far-red photons can contribute to photosynthesis in combination with shorter wavelengths and influence phytochrome signaling.",
+            "Correct it using controlled lesson science: Far-red photons can contribute to photosynthesis when combined with 400-700 nm photons, but photosynthetic contribution and phytochrome signaling are different mechanisms. The same far-red treatment can alter both carbon gain and architecture; separating them requires spectral, photon-dose, timing, and morphological measurements.",
+            "Apply the stated transfer limit: Cannabis-specific controlled far-red studies remain limited, and responses from other short-day crops are mechanistic context rather than direct production targets.",
+            "Name a measurement that could distinguish the explanations: Timing: Channel on/off times, duration, relation to main photoperiod, ramps, and dark interval."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-112-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Red/far-red management may change internode length, leaf display, canopy openness, shade response, and reproductive timing, affecting spacing and training decisions.",
+            "Record a baseline and the intervention with the same method: Spectrum: Spectral photon distribution, red and far-red band definitions, R:FR method, and ePPFD. | Timing: Channel on/off times, duration, relation to main photoperiod, ramps, and dark interval. | Crop: Cultivar, stage, density, canopy depth, prior spectrum, and acclimation period.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific controlled far-red studies remain limited, and responses from other short-day crops are mechanistic context rather than direct production targets."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific controlled far-red studies remain limited, and responses from other short-day crops are mechanistic context rather than direct production targets.",
+        "Photoreceptor state inferred from a spectrum depends on model assumptions. Results from one species or experimental system do not establish an equivalent response in another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-112-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-112-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-112-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-113",
+      "title": "Cryptochromes, Phototropins, and Blue Light",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-113.json",
+      "prompts": [
+        "For \"Cryptochromes, Phototropins, and Blue Light\", explain the mechanism behind this objective: Differentiate major blue-light receptor functions and evaluate blue-light treatments through dose, fraction, background spectrum, and crop response. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Blue light is only for vegetative growth\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Blue-light decisions influence architecture, scouting visibility, human visual comfort, photon efficacy, and possibly transpiration and acclimation. Build a verification plan using the lesson's record set (Blue treatment, Background, Plant context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-113-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Differentiate major blue-light receptor functions and evaluate blue-light treatments through dose, fraction, background spectrum, and crop response.",
+            "Use the lesson mechanism or workflow: Blue light participates in photosynthesis and also activates multiple receptors. Cryptochrome signaling commonly affects de-etiolation, elongation, circadian regulation, and pigment pathways. Phototropins mediate directional growth, chloroplast movement, leaf positioning, and components of stomatal opening. These networks interact with phytochrome, hormones, temperature, carbon dioxide, and water status.",
+            "Select a discriminating observation or measurement: Blue treatment: Band definition, peak wavelength, absolute blue PFD, blue fraction, total PPFD/ePPFD, and DLI.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-113-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Blue light is only for vegetative growth: Blue receptors and photosynthesis function throughout development.",
+            "Correct it using controlled lesson science: A blue percentage is incomplete unless the wavelength band, absolute blue photon flux, total PPFD or ePPFD, background spectrum, photoperiod, and measurement method are stated. Ten percent blue at 1,000 PPFD provides twice the blue photon flux of ten percent at 500 PPFD.",
+            "Apply the stated transfer limit: Many receptor mechanisms are established across model and horticultural plants, but cannabis production responses are not yet sufficient for one optimal blue fraction.",
+            "Name a measurement that could distinguish the explanations: Background: Full spectral photon distribution, red/far-red context, photoperiod, and channel timing."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-113-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Blue-light decisions influence architecture, scouting visibility, human visual comfort, photon efficacy, and possibly transpiration and acclimation.",
+            "Record a baseline and the intervention with the same method: Blue treatment: Band definition, peak wavelength, absolute blue PFD, blue fraction, total PPFD/ePPFD, and DLI. | Background: Full spectral photon distribution, red/far-red context, photoperiod, and channel timing. | Plant context: Cultivar, stage, density, prior spectrum, canopy position, and acclimation.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Many receptor mechanisms are established across model and horticultural plants, but cannabis production responses are not yet sufficient for one optimal blue fraction."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Many receptor mechanisms are established across model and horticultural plants, but cannabis production responses are not yet sufficient for one optimal blue fraction."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-113-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-113-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-113-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-114",
+      "title": "Green Light and Canopy Penetration",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-114.json",
+      "prompts": [
+        "For \"Green Light and Canopy Penetration\", explain the mechanism behind this objective: Explain why green photons can support photosynthesis and penetrate leaves and canopies differently without assuming that penetration guarantees superior crop efficiency. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Plants do not use green light\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Broad white spectra can improve human inspection and may redistribute photons within dense canopies, while narrow spectra can offer different fixture efficacy and control. Build a verification plan using the lesson's record set (Spectrum, Canopy, Vertical profile). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-114-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why green photons can support photosynthesis and penetrate leaves and canopies differently without assuming that penetration guarantees superior crop efficiency.",
+            "Use the lesson mechanism or workflow: Leaves look green because some green radiation is reflected and transmitted, not because green photons are biologically useless. Chlorophyll and accessory pigments absorb part of the green band, and green photons can drive photosynthesis. Their lower absorption near the top of a leaf can allow energy to reach deeper tissue than strongly absorbed wavelengths.",
+            "Select a discriminating observation or measurement: Spectrum: Full spectral photon distribution, green band definition, absolute green PFD, fractions, and total band.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-114-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Plants do not use green light: Green photons are absorbed and can drive photosynthesis.",
+            "Correct it using controlled lesson science: Within a canopy, photon fate depends on leaf angle, area, pigment, thickness, clumping, spacing, spectrum, and solar or fixture direction. Green photons may penetrate deeper on average, but the amount reaching productive lower tissues and their photosynthetic state determine the benefit.",
+            "Apply the stated transfer limit: Penetration mechanisms are well supported in plant science, but cannabis responses depend on architecture, spectrum, intensity, and genotype; broad claims require controlled whole-crop evidence.",
+            "Name a measurement that could distinguish the explanations: Canopy: Leaf area, density, height, architecture, training, stage, and cultivar."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-114-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Broad white spectra can improve human inspection and may redistribute photons within dense canopies, while narrow spectra can offer different fixture efficacy and control.",
+            "Record a baseline and the intervention with the same method: Spectrum: Full spectral photon distribution, green band definition, absolute green PFD, fractions, and total band. | Canopy: Leaf area, density, height, architecture, training, stage, and cultivar. | Vertical profile: Top, middle, and lower photon flux by band or with stated sensor response and geometry.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Penetration mechanisms are well supported in plant science, but cannabis responses depend on architecture, spectrum, intensity, and genotype; broad claims require controlled whole-crop evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Penetration mechanisms are well supported in plant science, but cannabis responses depend on architecture, spectrum, intensity, and genotype; broad claims require controlled whole-crop evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-114-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-114-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-114-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-115",
+      "title": "Ultraviolet Radiation: Evidence and Safety",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-115.json",
+      "prompts": [
+        "For \"Ultraviolet Radiation: Evidence and Safety\", explain the mechanism behind this objective: Separate UV-A, UV-B, and UV-C exposure, evaluate cannabis claims against dose-defined evidence, and prioritize worker controls. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"UV always boosts potency\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A UV trial requires an approved safety review, exposure measurement with a suitable instrument, a no-exposure work procedure, and a defined scientific hypothesis. Build a verification plan using the lesson's record set (Source, Exposure, Safety). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-115-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate UV-A, UV-B, and UV-C exposure, evaluate cannabis claims against dose-defined evidence, and prioritize worker controls.",
+            "Use the lesson mechanism or workflow: Ultraviolet bands differ in photon energy, plant response, material effects, and human hazard. A statement that a crop received 'UV' is scientifically inadequate without wavelength distribution, irradiance or photon flux, duration, distance, orientation, timing, and cumulative dose.",
+            "Select a discriminating observation or measurement: Source: Lamp model, spectral emission, band, peak wavelength, ageing, warm-up, distance, orientation, and shielding.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-115-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: UV always boosts potency: Controlled cannabis evidence is mixed and treatment-specific; universal claims are unsupported.",
+            "Correct it using controlled lesson science: Cannabis claims that UV reliably increases cannabinoids are not supported as a universal rule. In a controlled study of one high-THC cultivar, the evaluated UV-A and UV-A plus UV-B treatments did not increase yield or cannabinoid content. A result from one cultivar and dose does not prove that all UV treatments are ineffective, but it directly rejects certainty.",
+            "Apply the stated transfer limit: UV studies use different spectra, radiometric units, doses, cultivars, stages, and background light. Results cannot be generalized without matching those conditions and independently validating safety.",
+            "Name a measurement that could distinguish the explanations: Exposure: Irradiance or photon flux by band, dose, duration, schedule, measurement instrument, and uncertainty."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-115-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A UV trial requires an approved safety review, exposure measurement with a suitable instrument, a no-exposure work procedure, and a defined scientific hypothesis.",
+            "Record a baseline and the intervention with the same method: Source: Lamp model, spectral emission, band, peak wavelength, ageing, warm-up, distance, orientation, and shielding. | Exposure: Irradiance or photon flux by band, dose, duration, schedule, measurement instrument, and uncertainty. | Safety: Risk assessment, interlocks, access state, signage, training, PPE basis, exposure survey, and incident log.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: UV studies use different spectra, radiometric units, doses, cultivars, stages, and background light. Results cannot be generalized without matching those conditions and independently validating safety."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Busch Isaksen T.M. et al. (2023). Ultraviolet Radiation Exposure in Cannabis Growing Facilities. Journal of Occupational and Environmental Hygiene 20.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "UV studies use different spectra, radiometric units, doses, cultivars, stages, and background light. Results cannot be generalized without matching those conditions and independently validating safety."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-115-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-115-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-115-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-116",
+      "title": "Spectrum Effects on Morphology",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-116.json",
+      "prompts": [
+        "For \"Spectrum Effects on Morphology\", explain the mechanism behind this objective: Analyze spectrum-induced morphology as an interaction among absolute photon dose, spectral fractions, photoreceptors, genotype, stage, and environment. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Red grows biomass and blue controls stretch\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Architecture affects trellis fill, airflow, light interception, labor, height limits, and yield distribution; spectrum is one adjustable influence among training, density, temperature, nutrition, and genetics. Build a verification plan using the lesson's record set (Light treatment, Crop context, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-116-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Analyze spectrum-induced morphology as an interaction among absolute photon dose, spectral fractions, photoreceptors, genotype, stage, and environment.",
+            "Use the lesson mechanism or workflow: Spectrum can alter height, internode length, branching, leaf expansion, thickness, angle, pigmentation, stomatal behavior, and biomass allocation. These responses emerge from interacting phytochrome, cryptochrome, phototropin, UV-receptor, hormonal, carbon, and temperature pathways.",
+            "Select a discriminating observation or measurement: Light treatment: Full SPD, band definitions, absolute PFD by band, PPFD/ePPFD, DLI, timing, and energy.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-116-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Red grows biomass and blue controls stretch: Real responses are interactive and depend on absolute dose, other wavelengths, genotype, stage, and environment.",
+            "Correct it using controlled lesson science: Spectral fractions are compositional: increasing one fraction decreases another unless total photon flux also changes. Absolute photons matter as well. A valid trial states full spectral photon distribution, band definitions, PPFD/ePPFD, DLI, photoperiod, fixture geometry, and energy basis.",
+            "Apply the stated transfer limit: Cannabis spectrum research covers limited cultivars and fixtures, often with confounded spectral and intensity effects. Production claims require replicated local validation.",
+            "Name a measurement that could distinguish the explanations: Crop context: Cultivar, stage, density, training, container, prior light, and acclimation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-116-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Architecture affects trellis fill, airflow, light interception, labor, height limits, and yield distribution; spectrum is one adjustable influence among training, density, temperature, nutrition, and genetics.",
+            "Record a baseline and the intervention with the same method: Light treatment: Full SPD, band definitions, absolute PFD by band, PPFD/ePPFD, DLI, timing, and energy. | Crop context: Cultivar, stage, density, training, container, prior light, and acclimation. | Environment: Day/night temperature, VPD, CO2, irrigation, media, EC, and nutrition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis spectrum research covers limited cultivars and fixtures, often with confounded spectral and intensity effects. Production claims require replicated local validation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis spectrum research covers limited cultivars and fixtures, often with confounded spectral and intensity effects. Production claims require replicated local validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-116-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-116-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-116-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-117",
+      "title": "Photoperiodic Flower Induction",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-117.json",
+      "prompts": [
+        "For \"Photoperiodic Flower Induction\", explain the mechanism behind this objective: Describe flower induction as genotype-specific perception of recurring light-dark cycles and separate induction, visible flowering, and later development. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The flip instantly creates flowers\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Accurate induction records support crop scheduling, stretch management, space planning, sex-expression scouting, and comparison of cultivars. Build a verification plan using the lesson's record set (Genotype, Light cycle, Milestones). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-117-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe flower induction as genotype-specific perception of recurring light-dark cycles and separate induction, visible flowering, and later development.",
+            "Use the lesson mechanism or workflow: Photoperiod cannabis generally initiates reproductive development after repeated inductive cycles with sufficiently long nights. Leaves perceive light and transmit flowering signals to meristems. Visible pistillate structures occur after upstream signaling, so the timer switch date is not the same as the date of induction or the date of visible flower.",
+            "Select a discriminating observation or measurement: Genotype: Cultivar, source lot, clone or seed, photoperiod classification, and prior observed response.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-117-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The flip instantly creates flowers: Induction and meristem transition precede visible flower development.",
+            "Correct it using controlled lesson science: The threshold is not universally 12 hours. Controlled research across essential-oil, grain, and fiber hemp found cultivar-dependent critical responses and showed that small day-length changes could delay flowering in some genotypes. Seed lots sharing a name may also differ genetically.",
+            "Apply the stated transfer limit: Published critical photoperiods are specific to tested germplasm and endpoints. They cannot authenticate a cultivar name or predict every indoor drug-type response.",
+            "Name a measurement that could distinguish the explanations: Light cycle: Measured day length, night length, transitions, spectrum, twilight or leaks, and DLI."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-117-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Accurate induction records support crop scheduling, stretch management, space planning, sex-expression scouting, and comparison of cultivars.",
+            "Record a baseline and the intervention with the same method: Genotype: Cultivar, source lot, clone or seed, photoperiod classification, and prior observed response. | Light cycle: Measured day length, night length, transitions, spectrum, twilight or leaks, and DLI. | Milestones: Switch date, first preflower, first defined floral initiation sign, stretch interval, and full-flower criterion.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published critical photoperiods are specific to tested germplasm and endpoints. They cannot authenticate a cultivar name or predict every indoor drug-type response."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Published critical photoperiods are specific to tested germplasm and endpoints. They cannot authenticate a cultivar name or predict every indoor drug-type response."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-117-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-117-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-117-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-118",
+      "title": "Night Interruption and Light-Leak Risk",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-118.json",
+      "prompts": [
+        "For \"Night Interruption and Light-Leak Risk\", explain the mechanism behind this objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If I cannot see it, plants cannot\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Repeated interruption can delay induction, create nonuniform transition, promote reversion-like growth, or confound sex-expression diagnosis in sensitive photoperiod genotypes. Build a verification plan using the lesson's record set (Audit protocol, Source, Crop response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-118-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Audit the true dark environment and manage night interruption according to intensity, spectrum, duration, timing, recurrence, and genotype.",
+            "Use the lesson mechanism or workflow: Night interruption is a dose-and-timing problem, not a binary property of whether a person can see light. Biological effect depends on photon flux, wavelength, duration, position within the night, recurrence, cultivar sensitivity, canopy location, and prior induction.",
+            "Select a discriminating observation or measurement: Audit protocol: Date, dark-cycle time, instrument, detection capability, grid, equipment states, and operator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-118-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If I cannot see it, plants cannot: Human dark vision and plant photoreceptor sensitivity are different and spectrum-dependent.",
+            "Correct it using controlled lesson science: Sources include door gaps, adjacent rooms, status LEDs, controller screens, dehumidifiers, cameras, emergency lighting, greenhouse twilight, work lights, timer overlap, and stuck spectral channels. Reflections can distribute a small source beyond the obvious line of sight.",
+            "Apply the stated transfer limit: Cannabis-specific dose-response thresholds for night interruption are poorly defined across genotypes. Use conservative dark control and site verification without inventing a universal allowable lux or PPFD.",
+            "Name a measurement that could distinguish the explanations: Source: Location, type, spectrum or color, direct/reflected path, measured intensity, duration, and recurrence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-118-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Repeated interruption can delay induction, create nonuniform transition, promote reversion-like growth, or confound sex-expression diagnosis in sensitive photoperiod genotypes.",
+            "Record a baseline and the intervention with the same method: Audit protocol: Date, dark-cycle time, instrument, detection capability, grid, equipment states, and operator. | Source: Location, type, spectrum or color, direct/reflected path, measured intensity, duration, and recurrence. | Crop response: Cultivar, stage, affected location, flowering timing, morphology, sex-expression observations, and photographs.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific dose-response thresholds for night interruption are poorly defined across genotypes. Use conservative dark control and site verification without inventing a universal allowable lux or PPFD."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific dose-response thresholds for night interruption are poorly defined across genotypes. Use conservative dark control and site verification without inventing a universal allowable lux or PPFD."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-118-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-118-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-118-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-119",
+      "title": "Intercanopy and Intracanopy Lighting",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-119.json",
+      "prompts": [
+        "For \"Intercanopy and Intracanopy Lighting\", explain the mechanism behind this objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Under-canopy light always adds a fixed yield percentage\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — The strongest use case is a vertically nonuniform canopy where lower productive tissues remain photon-limited and top intensity cannot rise safely or efficiently. Build a verification plan using the lesson's record set (Layout, Photon accounting, Crop architecture). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-119-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate supplemental lighting within or below the canopy by photon redistribution, crop architecture, safety, sanitation, energy, and replicated crop outcomes.",
+            "Use the lesson mechanism or workflow: Secondary lighting can redistribute photons toward shaded leaves and inflorescences. Its value depends on whether it replaces top light at equal total photons or simply adds photons. Trials must distinguish redistribution from increased total photon dose and must measure the vertical and directional profile.",
+            "Select a discriminating observation or measurement: Layout: Fixture type, position, direction, height, spacing, spectrum, dimming, cable and irrigation relationship.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-119-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Under-canopy light always adds a fixed yield percentage: Response depends on added photons, architecture, genotype, environment, and baseline distribution.",
+            "Correct it using controlled lesson science: A 2025 medicinal-cannabis study reported increased and more uniform yield under tested subcanopy and inter-canopy systems, but the result belongs to its cultivars, architecture, spectra, dose, layout, and economics. It supports the concept; it does not guarantee the same percentage gain in another room.",
+            "Apply the stated transfer limit: Cannabis evidence is emerging and includes limited facilities and genotypes. Replicated local trials with equal-photon and energy accounting are needed before broad adoption.",
+            "Name a measurement that could distinguish the explanations: Photon accounting: Top, middle, and lower maps; band; direction; total DLI; replacement versus addition; and control treatment."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-119-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: The strongest use case is a vertically nonuniform canopy where lower productive tissues remain photon-limited and top intensity cannot rise safely or efficiently.",
+            "Record a baseline and the intervention with the same method: Layout: Fixture type, position, direction, height, spacing, spectrum, dimming, cable and irrigation relationship. | Photon accounting: Top, middle, and lower maps; band; direction; total DLI; replacement versus addition; and control treatment. | Crop architecture: Cultivar, density, height, leaf area, training, pruning, and productive-zone definition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis evidence is emerging and includes limited facilities and genotypes. Replicated local trials with equal-photon and energy accounting are needed before broad adoption."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Garrido J. et al. (2025). Subcanopy and Inter-Canopy Supplemental Light Enhances and Standardizes Yields in Medicinal Cannabis. Plants 14:1532.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis evidence is emerging and includes limited facilities and genotypes. Replicated local trials with equal-photon and energy accounting are needed before broad adoption."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-119-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-119-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-119-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-120",
+      "title": "Lighting Energy, Heat, Efficacy, and Crop Response",
+      "canonicalFile": "content/encyclopedia/volume-06/lessons/thc-enc-120.json",
+      "prompts": [
+        "For \"Lighting Energy, Heat, Efficacy, and Crop Response\", explain the mechanism behind this objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Highest fixture efficacy is automatically best\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A stage-aware lighting plan should use measured maps, DLI, plant response, room capacity, and marginal output—not the fixture's maximum setting—as the control basis. Build a verification plan using the lesson's record set (Electrical, Photon, Thermal). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-120-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Connect electrical input, photon delivery, thermal load, canopy interception, biological conversion, and saleable output in one auditable lighting-performance chain.",
+            "Use the lesson mechanism or workflow: Lighting performance is a chain: electrical energy enters fixtures; some becomes photons; photons are distributed through the room; a fraction reaches and is intercepted by the canopy; absorbed photons support photochemistry and signaling; the crop allocates carbon to tissues; harvest, trimming, quality standards, and losses determine saleable output. Optimizing one link does not guarantee system optimization.",
+            "Select a discriminating observation or measurement: Electrical: Fixture and room kW, voltage, power factor where relevant, operating hours, dimming profile, and measured kWh.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-120-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Highest fixture efficacy is automatically best: Distribution, spectrum, reliability, controls, crop response, and total system energy also matter.",
+            "Correct it using controlled lesson science: Nearly all electrical lighting input ultimately becomes heat in the facility or its exhaust path. Fixture efficacy reduces electrical input for a photon target, but driver location, radiant transfer, airflow, dehumidification, and operating schedule determine HVAC consequences. Lighting changes also alter transpiration and latent load.",
+            "Apply the stated transfer limit: Economic optima change with genotype, market, facility, climate, utility rates, capital, labor, quality standards, and risk. Published biological responses cannot determine a universal commercial setpoint.",
+            "Name a measurement that could distinguish the explanations: Photon: PPF/ePPF basis, installed PPFD/ePPFD maps, DLI, uniformity, canopy interception proxy, and depreciation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-120-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A stage-aware lighting plan should use measured maps, DLI, plant response, room capacity, and marginal output—not the fixture's maximum setting—as the control basis.",
+            "Record a baseline and the intervention with the same method: Electrical: Fixture and room kW, voltage, power factor where relevant, operating hours, dimming profile, and measured kWh. | Photon: PPF/ePPF basis, installed PPFD/ePPFD maps, DLI, uniformity, canopy interception proxy, and depreciation. | Thermal: Fixture and driver location, sensible load, leaf temperature, HVAC and dehumidification response, and peak conditions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Economic optima change with genotype, market, facility, climate, utility rates, capital, labor, quality standards, and risk. Published biological responses cannot determine a universal commercial setpoint."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "Llewellyn D. et al. (2022). Indoor Grown Cannabis Yield Increased Proportionally With Light Intensity, but Ultraviolet Radiation Did Not Affect Yield or Cannabinoid Content. Frontiers in Plant Science 13:974018.",
+        "Holweg M.M.S.F. et al. (2024). The Role of Red and White Light in Optimizing Growth and Accumulation of Plant Specialized Metabolites at Two Light Intensities in Medical Cannabis. Frontiers in Plant Science 15:1393803."
+      ],
+      "evidenceLimits": [
+        "Economic optima change with genotype, market, facility, climate, utility rates, capital, labor, quality standards, and risk. Published biological responses cannot determine a universal commercial setpoint."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-120-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-120-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-120-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

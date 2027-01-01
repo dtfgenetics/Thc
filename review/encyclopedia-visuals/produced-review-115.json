@@ -1,0 +1,1903 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-115",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_07_environment-or-cultivation-context.png",
+      "candidateSha256": "6f7ea6855dc9db282f659808be42bfe48294fa6dd08b5390c0500fbbaf25a88a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Salinity and Osmotic Stress: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Salinity and Osmotic Stress — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_08_microscopy-or-detail-view.png",
+      "candidateSha256": "4c43a655e3892a4be698753efa257a2d494919f6d1a9132873ab56a8dbca18ed",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Salinity and Osmotic Stress: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Salinity and Osmotic Stress — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_09_misconception-correction.png",
+      "candidateSha256": "1ad38155733ea77e7fdb62017e6202923a547465e1720240443dc1677b512f51",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Salinity and Osmotic Stress: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Salinity and Osmotic Stress — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-274",
+      "visualTaskId": "THC-ENC-274:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Salinity and Osmotic Stress",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Salinity and Osmotic Stress. Objective: Separate total soluble-salt effects, osmotic stress, ion-specific toxicity, alkalinity, and nutrient imbalance using measured EC, ion composition, water status, root condition, and genotype/stage context. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-274_10_summary-reference-graphic.png",
+      "candidateSha256": "554298df85b93bbf1f3300da6f527aabc1eb0d4fc1f332a28db68006f286122d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-274_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Salinity and Osmotic Stress: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Salinity and Osmotic Stress — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "salinity",
+        "electrical conductivity",
+        "osmotic potential",
+        "ion toxicity",
+        "salt accumulation"
+      ],
+      "accuracyRequirements": [
+        "Salinity can reduce water uptake even when media are wet because dissolved salts lower the water potential of the root-zone solution. Roots must maintain a favorable water-potential gradient to acquire water, so osmotic stress can produce wilt, slowed growth, and reduced water use without physical drought.",
+        "Salinity is not one mechanism. Sodium and chloride can become specifically toxic or alter nutrient balance, while carbonate and bicarbonate salts can combine osmotic and ion stress with pH and alkalinity effects. Electrical conductivity reports bulk ionic concentration but does not identify which ions created it.",
+        "Cannabis and hemp responses are strongly treatment- and genotype-dependent. Drug-type cannabis exposed to NaCl in controlled hydroponic work showed growth and physiological stress responses, while broader hemp studies show cultivar differences in germination, seedling performance, osmotic-stress tolerance, and transpiration efficiency."
+      ],
+      "misconceptionGuards": [
+        "High EC always means too much fertilizer: Electrical conductivity reflects combined ionic conductance and cannot identify the source or composition of dissolved ions independently.",
+        "One runoff EC value describes the entire root zone: A single drainage sample cannot establish spatial variation throughout a heterogeneous substrate."
+      ],
+      "sourceAnchors": [
+        "Aquaponic and Hydroponic Solutions Modulate NaCl-Induced Stress in Drug-Type Cannabis sativa L. (Frontiers in Plant Science, 2020). Direct drug-type cannabis evidence for NaCl stress under controlled hydroponic conditions.",
+        "Hu H et al. (2018, 2019). Hemp germination and seedling responses to salt type and concentration, Industrial Crops and Products. Demonstrated cultivar-, stage-, salt-type-, concentration-, and alkaline-salt-dependent responses.",
+        "Blandinières H et al. (2021). Ranking 26 European hemp cultivars for osmotic stress tolerance and transpiration efficiency. Industrial Crops and Products 170:113774. Demonstrated substantial genetic variation in osmotic-stress response.",
+        "Effect of saline irrigation and plant-based biostimulant application on fiber hemp growth and phytocannabinoid composition (Frontiers in Plant Science, 2024). Demonstrated salinity-level-dependent biomass, mineral, and phytocannabinoid responses in the studied hemp system.",
+        "Controlled Volume 14 manuscript v1.0 requires salinity, osmotic stress, ion-specific toxicity, alkalinity, EC method, water content, roots, genotype, and developmental stage to remain separate evidence fields."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-100"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0142"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_01_core-concept-overview.png",
+      "candidateSha256": "955843c27ee552c948d4736ea68a8da412180115cdb33dbbe8f3448d451ae3ac",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "b8d23b3a2ab8fdef5dead4cc6338987db8822d25c07350caa7ade869769a444e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "1d338db5b019ab4923e03d6dfe66d948bcbc91d3e173f8d7e396811c40dfe7ec",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_04_measurement-or-data-reference.png",
+      "candidateSha256": "356b4ae082ac98e5e4debe7d9482d1a793f8b46c858c8558617b331356667a0c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_05_comparison-or-contrast.png",
+      "candidateSha256": "ea2fcde9da21119cac3778d019a2f05c5cd7556d578b123c738d06c802811a42",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "16866fae6a273880dff7f862666909ab6d293dead4c0e55fa8be51087fcdc74c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_07_environment-or-cultivation-context.png",
+      "candidateSha256": "73777a60e2223fd73dfb2f5ce3ac239235b085e77313117e52dc05c9232e7a58",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_08_microscopy-or-detail-view.png",
+      "candidateSha256": "de9a59fca338f0863e34008e3a0f724d78b4bb99fd3b2d8039623962edfe6fae",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_09_misconception-correction.png",
+      "candidateSha256": "80aa6bf4b9df6bac3f86c4ec8b3eee20cac34b06d0f3001b5e2accec484d8887",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-275",
+      "visualTaskId": "THC-ENC-275:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "pH-Driven Nutrient Unavailability",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: pH-Driven Nutrient Unavailability. Objective: Explain how root-zone pH can alter nutrient chemical form, solubility, exchange, microbial processes, and uptake while avoiding universal availability charts or visual deficiency diagnosis. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-275_10_summary-reference-graphic.png",
+      "candidateSha256": "c2db8326c27ebe6b2d6d59d4a104048bd65045ec123ebea7d2bfa7cfa894162e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-275_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "pH-Driven Nutrient Unavailability: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "pH-Driven Nutrient Unavailability — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pH",
+        "rhizosphere",
+        "nutrient availability",
+        "precipitation",
+        "chelation"
+      ],
+      "accuracyRequirements": [
+        "Root-zone pH changes nutrient chemistry by altering ionic forms, solubility, mineral precipitation, surface charge, exchange reactions, microbial transformations, and membrane transport. The practical consequence depends on the growing system, water chemistry, fertilizer form, media buffering, roots, temperature, and time.",
+        "A single 'nutrient availability by pH' chart is therefore a teaching simplification, not a diagnostic instrument. Soil, peat, coco, rockwool, recirculating solution, and drain-to-waste systems can behave differently at the same measured pH because buffering, ion composition, oxygen, and extraction methods differ.",
+        "Roots can actively change their local chemical environment. Uptake of different nitrogen forms, root exudation, fertilizer reactions, microbial activity, and source-water alkalinity can shift rhizosphere pH even when the incoming solution was initially adjusted correctly."
+      ],
+      "misconceptionGuards": [
+        "pH measures how much acid is stored in water: pH describes hydrogen ion activity rather than the total amount of acid a solution can neutralize.",
+        "One universal nutrient-availability chart predicts every cannabis root zone: Generalized availability diagrams are conceptual models and do not capture all chemical and biological interactions."
+      ],
+      "sourceAnchors": [
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morpho-Physiology. Frontiers in Plant Science 12:657323. Direct medical-cannabis evidence linking phosphorus supply with leachate pH, physiology, and multi-element interactions.",
+        "Foliar Symptomology, Nutrient Content, Yield, and Secondary Metabolite Variability of Cannabis Grown Hydroponically with Different Single-Element Nutrient Deficiencies (Plants, 2023). Demonstrates system- and element-specific symptomology rather than a universal photo diagnosis.",
+        "Effect of augmented nutrient composition and fertigation system on biomass yield and cannabinoid content of medicinal cannabis cultivation (Frontiers in Plant Science, 2024). Reinforces root-zone pH as one component of nutrient availability whose consequences depend on fertigation system and nutrient composition.",
+        "Elevated root-zone P and nutrient concentration do not increase yield or cannabinoids in medical cannabis (Frontiers in Plant Science, 2025). Supports separating root-zone nutrient concentration from assumptions that more nutrient input necessarily improves crop performance.",
+        "Controlled Volume 14 manuscript v1.0 requires pH method, media/system, alkalinity, EC, fertilizer form, roots, delivery, tissue analysis, and competing causes to remain explicit."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-097",
+          "ENC-AUTH-101",
+          "ENC-AUTH-142"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0143"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_01_core-concept-overview.png",
+      "candidateSha256": "7b341975ae7f29675f99a6f79056749d27c34b08d6c9e78cb20382693130e33c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "3e243c3d4cbf509fb3db276d50ff8dcb9143d44f77cbba260900fa1f522151bf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "322eb27e6b5be391bd3e5ce9ec9c1c6dab78af149d3fb86fb00abdacde8c806b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_04_measurement-or-data-reference.png",
+      "candidateSha256": "328aa90adb21ec943efd51a0161fb545bbe25d65b3680a620a3e2cf89cd39d87",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_05_comparison-or-contrast.png",
+      "candidateSha256": "2871169753f30a639d9d0237c13888df9c2686e960455c8ce7b4bbdeed2a7a30",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "95459e9abc64ba9268218e932c4fcb4fe738f013906c5cc096fab7470a12bf92",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_07_environment-or-cultivation-context.png",
+      "candidateSha256": "b80013a4bb8a6b4035fcdcb869bdabf864b5550aa27c4916c85143bf35f10605",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9541476df2563800bc83c934c2f68431c30da5f1cb6f4fefb5308ff97d04bdd2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_09_misconception-correction.png",
+      "candidateSha256": "3d8a1f80710e813e8676f803e62cf968b74cedbbef2d20f5928d878147ee05d5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-276",
+      "visualTaskId": "THC-ENC-276:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Water Alkalinity and Sodium Problems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Water Alkalinity and Sodium Problems. Objective: Distinguish irrigation-water pH, alkalinity, hardness, salinity, sodium, chloride, and bicarbonate so long-term root-zone chemistry is diagnosed from a complete water analysis rather than one meter reading. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-276_10_summary-reference-graphic.png",
+      "candidateSha256": "b33591d5fb4cb9b53c5cf13d1d7dc3470337fa89dd76ee49753ff681d1b62aba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-276_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Water Alkalinity and Sodium Problems: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Water Alkalinity and Sodium Problems — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "alkalinity",
+        "hardness",
+        "bicarbonate",
+        "sodium adsorption ratio",
+        "source water"
+      ],
+      "accuracyRequirements": [
+        "Water pH and alkalinity answer different questions. pH describes the current acid-base state measured under a defined method; alkalinity describes how strongly the water can neutralize added acid and resist pH change. A water source can therefore have an apparently acceptable pH yet enough bicarbonate/carbonate alkalinity to drive root-zone pH upward over repeated irrigation.",
+        "Hardness is also distinct from alkalinity. Hardness commonly reflects calcium and magnesium. Hard water and high-alkalinity water often occur together because of geology, but neither measurement can be substituted for the other.",
+        "Sodium and chloride require ion-specific interpretation. Sodium contributes to salinity and can compete with other cations; in mineral soils, high sodium relative to calcium and magnesium can also damage aggregate structure and permeability. Chloride can accumulate to toxic concentrations in sensitive crops or recirculating systems. These effects depend on crop, substrate, leaching, reuse, concentration, and exposure duration."
+      ],
+      "misconceptionGuards": [
+        "Water pH and alkalinity are the same measurement: Alkalinity describes acid-neutralizing capacity, whereas pH describes hydrogen ion activity.",
+        "Hard water is always harmful to plants: Hardness reflects dissolved multivalent ions and does not independently establish biological harm."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension (2025), A Water Quality Toolkit for Greenhouse and Nursery Production. Distinguishes pH, alkalinity, hardness, and EC and recommends regular water analysis and record keeping.",
+        "Penn State Extension, Interpreting Irrigation Water Tests (updated 2022 with 2007–2025 testing context). Recommends evaluating pH, alkalinity, conductivity, hardness, chloride, and sodium together and explains sodium problems associated with sodium-based softening and mineral-soil structure.",
+        "Controlled Volume 14 manuscript v1.0 requires pH, alkalinity, hardness, salinity, sodium, chloride, bicarbonate, fertilizer, media buffering, leaching, recirculation, crop uptake, and time to remain separate diagnostic variables."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-101"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0144"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

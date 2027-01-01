@@ -1,0 +1,1968 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-002",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-021",
+      "title": "Seed Development and Maturation on the Mother Plant",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-021.json",
+      "prompts": [
+        "For \"Seed Development and Maturation on the Mother Plant\", explain the mechanism behind this objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Dark color guarantees maturity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat seed production as a controlled crop with separate parent, pollination, maturation, harvest, and lot records. Harvesting mixed maturity classes into one unlabeled container hides the source of later germination problems. Build a verification plan using the lesson's record set (Parent identities, Pollination event, Maturation context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-021-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace the development of a fertilized ovule into a mature cannabis dispersal unit and identify the maternal conditions that can affect seed quality.",
+            "Use the lesson mechanism or workflow: After successful pollination and fertilization, the ovule develops into the true seed while the ovary wall contributes to the surrounding fruit coat. In cannabis, the harvested unit is commonly called a seed but is botanically an achene-like one-seeded fruit. Inside it, the embryo differentiates into cotyledons, radicle, hypocotyl, and shoot-apex tissues while reserves accumulate for germination and early seedling growth.",
+            "Select a discriminating observation or measurement: Parent identities: Record maternal and pollen parent IDs, source, generation, clone/seed-lot identifiers, and verification status. Link every harvested seed lot to both parents and preserve unknown or unverified pedigree elements explicitly.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-021-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dark color guarantees maturity: Coat appearance is supportive evidence, not a direct test of embryo condition.",
+            "Correct it using controlled lesson science: Maturation is a sequence, not a color change. Developing units gain dry matter, acquire desiccation tolerance, reduce metabolic activity, and approach a quiescent dry state. Units on different branches or positions may not mature at exactly the same time. Exterior appearance may help sort a defined lot, but it is not itself a viability or vigor result; those endpoints require a stated test method.",
+            "Apply the stated transfer limit: Cannabis-specific seed maturation timelines vary with genotype, pollination timing, maternal environment, branch/flower position, and production conditions. Exterior coat color, firmness, or days-after-pollination can support harvest decisions but do not directly establish embryo maturity, viability, or vigor. Maternal stress records are explanatory context rather than proof of causation unless matched comparisons or experiments isolate the factor.",
+            "Name a measurement that could distinguish the explanations: Pollination event: Record date/time, branch or plant, flower stage, pollen batch, method, operator, containment, and whether a negative-control branch or plant was maintained. This anchors subsequent development to a known reproductive event."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-021-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat seed production as a controlled crop with separate parent, pollination, maturation, harvest, and lot records. Harvesting mixed maturity classes into one unlabeled container hides the source of later germination problems.",
+            "Record a baseline and the intervention with the same method: Parent identities: Record maternal and pollen parent IDs, source, generation, clone/seed-lot identifiers, and verification status. Link every harvested seed lot to both parents and preserve unknown or unverified pedigree elements explicitly. | Pollination event: Record date/time, branch or plant, flower stage, pollen batch, method, operator, containment, and whether a negative-control branch or plant was maintained. This anchors subsequent development to a known reproductive event. | Maturation context: Record major temperature/light events, irrigation or nutrition deviations, disease or pest pressure, physical injury, and maternal plant health with dates relative to pollination. Avoid retrospective causal claims when timing is unknown.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific seed maturation timelines vary with genotype, pollination timing, maternal environment, branch/flower position, and production conditions. Exterior coat color, firmness, or days-after-pollination can support harvest decisions but do not directly establish embryo maturity, viability, or vigor. Maternal stress records are explanatory context rather than proof of causation unless matched comparisons or experiments isolate the factor."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific seed maturation timelines vary with genotype, pollination timing, maternal environment, branch/flower position, and production conditions. Exterior coat color, firmness, or days-after-pollination can support harvest decisions but do not directly establish embryo maturity, viability, or vigor. Maternal stress records are explanatory context rather than proof of causation unless matched comparisons or experiments isolate the factor."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-021-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-021-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-021-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-022",
+      "title": "Seed Lot Identity, Provenance, and Chain of Custody",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-022.json",
+      "prompts": [
+        "For \"Seed Lot Identity, Provenance, and Chain of Custody\", explain the mechanism behind this objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The package name is enough\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Traceability protects breeding conclusions, crop comparisons, and inventory decisions. Without it, a high germination result or desirable phenotype cannot be reliably connected to its source. Build a verification plan using the lesson's record set (Lot identity, Receipt and intake, Container and aliquot history). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-022-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a traceable seed-lot record that separates supplied names from verified genetic and performance evidence.",
+            "Use the lesson mechanism or workflow: A cultivar or strain name is not a complete identity. A controlled seed record combines the supplied name with source, breeder or institution, parentage claim, generation, production date if known, receipt date, quantity, package identifiers, and an internally assigned lot ID. Genetic or chemical verification, when available, is stored as evidence rather than substituted for the original supplied information.",
+            "Select a discriminating observation or measurement: Lot identity: Assign a unique immutable lot ID and record supplied name, breeder/source, generation, parentage claim, production/harvest date when known, acquisition date, and whether each identity field is verified, supplied, or unknown.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-022-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The package name is enough: Names can be reused, misspelled, or applied to different material.",
+            "Correct it using controlled lesson science: Chain of custody matters because lots are opened, sampled, divided, transferred, tested, planted, returned, or discarded. Each event can introduce labeling error, moisture exposure, contamination, or selection bias. A child container must retain the parent lot ID and receive its own unique container or aliquot ID.",
+            "Apply the stated transfer limit: Chain of custody can document who handled a lot, how it was subdivided, and which tests belong to which material, but it cannot independently prove that a supplier's pedigree, cultivar name, or genetic identity claim is correct. Sampling can also bias a child aliquot if units are selected by size, color, or position. Identity confidence therefore depends on provenance plus independent genetic, phenotypic, or analytical evidence where available.",
+            "Name a measurement that could distinguish the explanations: Receipt and intake: Record received quantity, package/seal condition, receiver, date/time, photographs when useful, label transcription, discrepancies, and the first controlled storage location. Preserve the original package identifier even after repacking."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-022-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Traceability protects breeding conclusions, crop comparisons, and inventory decisions. Without it, a high germination result or desirable phenotype cannot be reliably connected to its source.",
+            "Record a baseline and the intervention with the same method: Lot identity: Assign a unique immutable lot ID and record supplied name, breeder/source, generation, parentage claim, production/harvest date when known, acquisition date, and whether each identity field is verified, supplied, or unknown. | Receipt and intake: Record received quantity, package/seal condition, receiver, date/time, photographs when useful, label transcription, discrepancies, and the first controlled storage location. Preserve the original package identifier even after repacking. | Container and aliquot history: Every child container receives its own ID linked to the parent lot. Record quantity transferred, date, operator, storage location, seal status, environmental exposure, and whether the aliquot was selected randomly or by a visible trait.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Chain of custody can document who handled a lot, how it was subdivided, and which tests belong to which material, but it cannot independently prove that a supplier's pedigree, cultivar name, or genetic identity claim is correct. Sampling can also bias a child aliquot if units are selected by size, color, or position. Identity confidence therefore depends on provenance plus independent genetic, phenotypic, or analytical evidence where available."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Food and Agriculture Organization of the United Nations (2014). Genebank Standards for Plant Genetic Resources for Food and Agriculture. https://www.fao.org/4/i3704e/i3704e.pdf",
+        "International Seed Testing Association. International Rules for Seed Testing 2026, Chapter 2: Sampling. Seed-lot sampling and reporting framework. https://www.seedtest.org/en/publications/international-rules-seed-testing.html",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seed-lot identity, parent-child sample linkage, provenance, and record-control framework.",
+        "FAO Commission on Genetic Resources for Food and Agriculture. Practical guide for the application of the Genebank Standards for Plant Genetic Resources for Food and Agriculture. 2022. Seed accession, documentation and identity best practices; not cannabis-specific law."
+      ],
+      "evidenceLimits": [
+        "Chain of custody can document who handled a lot, how it was subdivided, and which tests belong to which material, but it cannot independently prove that a supplier's pedigree, cultivar name, or genetic identity claim is correct. Sampling can also bias a child aliquot if units are selected by size, color, or position. Identity confidence therefore depends on provenance plus independent genetic, phenotypic, or analytical evidence where available."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-022-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-022-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-022-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-023",
+      "title": "Seed Viability Versus Seed Vigor",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-023.json",
+      "prompts": [
+        "For \"Seed Viability Versus Seed Vigor\", explain the mechanism behind this objective: Distinguish the capacity to produce a normal seedling from the speed, uniformity, and resilience with which a lot establishes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Viable means vigorous\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use final germination to estimate usable quantity and time-based metrics to plan planting windows and evaluate uniformity. A weak lot may require a different population plan even when some seeds remain viable. Build a verification plan using the lesson's record set (Test design, Time-series counts, Final categories). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-023-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish the capacity to produce a normal seedling from the speed, uniformity, and resilience with which a lot establishes.",
+            "Use the lesson mechanism or workflow: Viability and vigor answer different questions. A lot can reach a high final germination percentage yet germinate slowly or unevenly. It may therefore be viable under a favorable test while establishing poorly under a cooler, wetter, saltier, deeper, or otherwise stressful production environment.",
+            "Select a discriminating observation or measurement: Test design: Record lot and aliquot ID, sample size, replicate structure, randomization, substrate or medium, temperature, moisture method, light conditions after emergence, start date/time, and the exact endpoint used for germination and normal-seedling scoring.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-023-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Viable means vigorous: A seed can germinate but do so slowly, weakly, or abnormally.",
+            "Correct it using controlled lesson science: Vigor is expressed through multiple traits: time to germination, spread of germination times, emergence strength, seedling integrity, and performance under defined stress. Informal physical traits such as size, coat color, hardness, or float behavior are not interchangeable with a validated vigor test; a trait may correlate within a defined lot but is not a universal stand-alone assay. Cannabis research has shown that priming may increase germination speed without necessarily increasing final germination in already viable lots.",
+            "Apply the stated transfer limit: Viability and vigor are protocol-dependent measurements. Germination percentage changes with temperature, moisture, oxygen, duration, scoring definition, and seed lot, while vigor tests intentionally add different stress or timing criteria. Results from industrial hemp or genebank procedures can guide method design but should not be presented as universal performance thresholds for every cannabis genotype or production system.",
+            "Name a measurement that could distinguish the explanations: Time-series counts: At fixed observation intervals record newly germinated units and cumulative counts using the same criterion. Preserve raw event times when possible so median/mean germination time, spread, and synchrony can be calculated later."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-023-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use final germination to estimate usable quantity and time-based metrics to plan planting windows and evaluate uniformity. A weak lot may require a different population plan even when some seeds remain viable.",
+            "Record a baseline and the intervention with the same method: Test design: Record lot and aliquot ID, sample size, replicate structure, randomization, substrate or medium, temperature, moisture method, light conditions after emergence, start date/time, and the exact endpoint used for germination and normal-seedling scoring. | Time-series counts: At fixed observation intervals record newly germinated units and cumulative counts using the same criterion. Preserve raw event times when possible so median/mean germination time, spread, and synchrony can be calculated later. | Final categories: Record normal seedlings, abnormal seedlings, ungerminated units, dead/decayed units, hard or intact ungerminated units, mold-contaminated units, and unresolved units separately rather than combining every non-normal outcome.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Viability and vigor are protocol-dependent measurements. Germination percentage changes with temperature, moisture, oxygen, duration, scoring definition, and seed lot, while vigor tests intentionally add different stress or timing criteria. Results from industrial hemp or genebank procedures can guide method design but should not be presented as universal performance thresholds for every cannabis genotype or production system."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Tan J.W. et al. (2022). Seed Priming and Pericarp Removal Improve Germination in Low-Germinating Seed Lots of Industrial Hemp. Crops 2:407-414.  https://doi.org/10.3390/crops2040028",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidenceLimits": [
+        "Viability and vigor are protocol-dependent measurements. Germination percentage changes with temperature, moisture, oxygen, duration, scoring definition, and seed lot, while vigor tests intentionally add different stress or timing criteria. Results from industrial hemp or genebank procedures can guide method design but should not be presented as universal performance thresholds for every cannabis genotype or production system."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-023-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-023-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-023-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-024",
+      "title": "Seed Moisture, Temperature, Oxygen, and Storage Life",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-024.json",
+      "prompts": [
+        "For \"Seed Moisture, Temperature, Oxygen, and Storage Life\", explain the mechanism behind this objective: Explain how storage environment and packaging interact with initial seed quality to influence deterioration. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cold alone preserves seed\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate working stock from long-term reserve stock so routine access does not repeatedly expose the entire lot. Allow a sealed cold container to approach room temperature before opening when condensation risk exists. Build a verification plan using the lesson's record set (Initial lot condition, Packaging, Storage environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-024-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how storage environment and packaging interact with initial seed quality to influence deterioration.",
+            "Use the lesson mechanism or workflow: Dry hemp seed has shown moisture- and temperature-dependent storage behavior consistent with orthodox seed management in tested lots. Lower seed moisture and cooler, stable storage preserved germination and vigor better in the available hemp experiments, but lifetime prediction remains lot- and condition-specific. Initial maturity, genetic background, damage, contamination, and pre-storage handling can still change the result.",
+            "Select a discriminating observation or measurement: Initial lot condition: Record lot ID, harvest/receipt date, maturity/handling notes, visible defects, baseline germination and vigor when available, and the conditioning/drying method used before long-term packaging.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-024-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cold alone preserves seed: Moisture condition and packaging remain critical.",
+            "Correct it using controlled lesson science: Seed moisture follows the surrounding humidity unless packaging effectively limits exchange. A refrigerator does not automatically provide dry storage; an unsealed container can experience moisture cycling and condensation. A sealed container protects only the condition placed inside it, so seed should enter storage at an appropriate, stable moisture condition rather than being sealed while damp.",
+            "Apply the stated transfer limit: General orthodox-seed storage principles strongly support reducing seed moisture and temperature within appropriate limits, but exact cannabis lot longevity depends on initial maturity, genotype, damage, contamination, conditioning, packaging, and the full storage history. Refrigerator or freezer temperature alone cannot define shelf life, and published hemp studies should not be converted into a guaranteed expiration date for all cannabis seed.",
+            "Name a measurement that could distinguish the explanations: Packaging: Record container material, seal type, fill date, aliquot size, desiccant or humidity indicator if used, number of prior openings, and whether the package is intended as working stock or reserve stock."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-024-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate working stock from long-term reserve stock so routine access does not repeatedly expose the entire lot. Allow a sealed cold container to approach room temperature before opening when condensation risk exists.",
+            "Record a baseline and the intervention with the same method: Initial lot condition: Record lot ID, harvest/receipt date, maturity/handling notes, visible defects, baseline germination and vigor when available, and the conditioning/drying method used before long-term packaging. | Packaging: Record container material, seal type, fill date, aliquot size, desiccant or humidity indicator if used, number of prior openings, and whether the package is intended as working stock or reserve stock. | Storage environment: Record location, set temperature, measured temperature history where available, humidity information outside the package, alarms, defrost cycles, transport periods, and excursions. 'Refrigerated' alone is not enough context.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: General orthodox-seed storage principles strongly support reducing seed moisture and temperature within appropriate limits, but exact cannabis lot longevity depends on initial maturity, genotype, damage, contamination, conditioning, packaging, and the full storage history. Refrigerator or freezer temperature alone cannot define shelf life, and published hemp studies should not be converted into a guaranteed expiration date for all cannabis seed."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Solberg S.O. et al. (2020). Long-Term Storage and Longevity of Orthodox Seeds: A Systematic Review. Frontiers in Plant Science 11:1007.  https://doi.org/10.3389/fpls.2020.01007",
+        "Hay F.R. et al. (2022). Seed Moisture Isotherms, Sorption Models, and Longevity. Frontiers in Plant Science 13:891913.  https://doi.org/10.3389/fpls.2022.891913",
+        "Cockson P. et al. (2025). Impact of seed moisture and temperature on hemp seed germination. Agrosystems, Geosciences & Environment 8:e70129. https://doi.org/10.1002/agg2.70129"
+      ],
+      "evidenceLimits": [
+        "General orthodox-seed storage principles strongly support reducing seed moisture and temperature within appropriate limits, but exact cannabis lot longevity depends on initial maturity, genotype, damage, contamination, conditioning, packaging, and the full storage history. Refrigerator or freezer temperature alone cannot define shelf life, and published hemp studies should not be converted into a guaranteed expiration date for all cannabis seed."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-024-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-024-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-024-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-025",
+      "title": "Dormancy and Why Cannabis Seed Responses Vary",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-025.json",
+      "prompts": [
+        "For \"Dormancy and Why Cannabis Seed Responses Vary\", explain the mechanism behind this objective: Distinguish dormancy from quiescence, nonviability, physical restriction, and poor test conditions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every hard seed is dormant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When a lot underperforms, first verify identity, temperature, moisture, oxygen, test duration, and scoring. Then compare an untreated control with any justified diagnostic treatment on a separate sample. Build a verification plan using the lesson's record set (Baseline control, Viability evidence, Suspected limitation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-025-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish dormancy from quiescence, nonviability, physical restriction, and poor test conditions.",
+            "Use the lesson mechanism or workflow: Failure to germinate is not automatically dormancy. The unit may be dead, immature, infected, mechanically damaged, exposed to unsuitable temperature or water status, deprived of oxygen, or scored too early. Dormancy is a specific physiological state in a viable seed and requires evidence that suitable conditions were provided.",
+            "Select a discriminating observation or measurement: Baseline control: Record lot/aliquot ID, unbiased sample size, medium, temperature, moisture method, oxygen/aeration conditions, start date, observation schedule, endpoint definition, and final normal/abnormal/ungerminated categories.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-025-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every hard seed is dormant: Hardness by touch does not establish viability or a physiological state.",
+            "Correct it using controlled lesson science: Cannabis lots vary. Maternal environment, maturation, drying, storage age, genotype, fruit-coat properties, and testing method can all change response. Research on low-germinating industrial hemp lots found that priming and pericarp removal altered germination performance, supporting the possibility that coat-related restriction and physiological state can contribute in some lots. That result does not justify routinely cutting or removing coats from production seed.",
+            "Apply the stated transfer limit: Cannabis-specific dormancy classification remains less developed than in many model and crop species. Non-germination can result from nonviability, immature development, unsuitable temperature or water status, oxygen limitation, infection, physical damage, coat/pericarp effects, or physiological dormancy. A treatment response is useful evidence but may act through multiple mechanisms, so causal labels require controlled comparisons and should remain lot-specific unless replicated more broadly.",
+            "Name a measurement that could distinguish the explanations: Viability evidence: Before diagnosing dormancy, record prior germination history, physical damage, maturity/storage history, and any independent viability test. A dead or severely deteriorated seed cannot be classified as dormant from non-germination alone."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-025-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When a lot underperforms, first verify identity, temperature, moisture, oxygen, test duration, and scoring. Then compare an untreated control with any justified diagnostic treatment on a separate sample.",
+            "Record a baseline and the intervention with the same method: Baseline control: Record lot/aliquot ID, unbiased sample size, medium, temperature, moisture method, oxygen/aeration conditions, start date, observation schedule, endpoint definition, and final normal/abnormal/ungerminated categories. | Viability evidence: Before diagnosing dormancy, record prior germination history, physical damage, maturity/storage history, and any independent viability test. A dead or severely deteriorated seed cannot be classified as dormant from non-germination alone. | Suspected limitation: State the evidence for inadequate environment, coat/pericarp restriction, physiological dormancy, immaturity, infection, or unresolved cause. Include what observation would weaken each hypothesis.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific dormancy classification remains less developed than in many model and crop species. Non-germination can result from nonviability, immature development, unsuitable temperature or water status, oxygen limitation, infection, physical damage, coat/pericarp effects, or physiological dormancy. A treatment response is useful evidence but may act through multiple mechanisms, so causal labels require controlled comparisons and should remain lot-specific unless replicated more broadly."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Tan J.W. et al. (2022). Seed Priming and Pericarp Removal Improve Germination in Low-Germinating Seed Lots of Industrial Hemp. Crops 2:407-414.  https://doi.org/10.3390/crops2040028",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific dormancy classification remains less developed than in many model and crop species. Non-germination can result from nonviability, immature development, unsuitable temperature or water status, oxygen limitation, infection, physical damage, coat/pericarp effects, or physiological dormancy. A treatment response is useful evidence but may act through multiple mechanisms, so causal labels require controlled comparisons and should remain lot-specific unless replicated more broadly."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-025-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-025-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-025-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-026",
+      "title": "Imbibition: The First Phase of Germination",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-026.json",
+      "prompts": [
+        "For \"Imbibition: The First Phase of Germination\", explain the mechanism behind this objective: Describe water uptake by a dry seed and the difference between hydration, metabolic restart, and completed germination. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Swelling proves the embryo is alive\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Judge the germination environment by water availability and aeration, not by whether a paper towel, plug, or direct-sow method is fashionable. Multiple methods can work when they provide the same biological requirements. Build a verification plan using the lesson's record set (Method and medium, Water condition, Temperature and aeration context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-026-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe water uptake by a dry seed and the difference between hydration, metabolic restart, and completed germination.",
+            "Use the lesson mechanism or workflow: Imbibition begins when a dry seed contacts available water. Hydrophilic components in the fruit coat, seed coat, embryo, and reserves draw in water. The initial phase is largely physical and can occur in living or dead tissue, so swelling alone does not prove viability.",
+            "Select a discriminating observation or measurement: Method and medium: Record lot/aliquot ID, germination medium or substrate, container, cover or enclosure, seed placement/depth, replicate structure, and whether the material was preconditioned before sowing.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-026-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Swelling proves the embryo is alive: Dead tissues can absorb water.",
+            "Correct it using controlled lesson science: As hydration progresses, membranes reorganize, stored molecular machinery becomes active, mitochondria resume effective respiration, and repair processes address damage accumulated during drying and storage. In a typical triphasic pattern, rapid initial water uptake is followed by a plateau while metabolism restarts; renewed uptake accompanies embryo expansion and radicle protrusion.",
+            "Apply the stated transfer limit: The triphasic water-uptake model is a general seed-physiology framework; the exact timing and shape of water uptake in cannabis depend on lot, maturity, storage history, temperature, fruit/seed-coat properties, and method. Swelling demonstrates hydration but not viability, while visible leakage or odor is nonspecific. Routine production rarely measures seed water content directly, so interpretation should stay tied to standardized environmental conditions and later radicle/seedling outcomes.",
+            "Name a measurement that could distinguish the explanations: Water condition: Record water source, initial wetting volume or standardized substrate condition, drainage, rewetting amount/time, visible standing water, and any drying episode. Keep the method consistent across replicates."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-026-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Judge the germination environment by water availability and aeration, not by whether a paper towel, plug, or direct-sow method is fashionable. Multiple methods can work when they provide the same biological requirements.",
+            "Record a baseline and the intervention with the same method: Method and medium: Record lot/aliquot ID, germination medium or substrate, container, cover or enclosure, seed placement/depth, replicate structure, and whether the material was preconditioned before sowing. | Water condition: Record water source, initial wetting volume or standardized substrate condition, drainage, rewetting amount/time, visible standing water, and any drying episode. Keep the method consistent across replicates. | Temperature and aeration context: Measure temperature at seed level and record enclosure, compaction, saturation, or other conditions that could reduce oxygen exchange. Room thermostat values should not substitute for seed-zone measurements.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The triphasic water-uptake model is a general seed-physiology framework; the exact timing and shape of water uptake in cannabis depend on lot, maturity, storage history, temperature, fruit/seed-coat properties, and method. Swelling demonstrates hydration but not viability, while visible leakage or odor is nonspecific. Routine production rarely measures seed water content directly, so interpretation should stay tied to standardized environmental conditions and later radicle/seedling outcomes."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Rajjou L. et al. (2012). Seed Germination and Vigor. Annual Review of Plant Biology 63:507-533. https://doi.org/10.1146/annurev-arplant-042811-105550",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; germination environment, moisture/aeration records, and outcome-linked measurement framework.",
+        "Bewley JD. Seed Germination and Dormancy. The Plant Cell. 1997;9(7):1055–1066. DOI: 10.1105/tpc.9.7.1055. General seed-imbibition review, not a cannabis-specific moisture threshold."
+      ],
+      "evidenceLimits": [
+        "The triphasic water-uptake model is a general seed-physiology framework; the exact timing and shape of water uptake in cannabis depend on lot, maturity, storage history, temperature, fruit/seed-coat properties, and method. Swelling demonstrates hydration but not viability, while visible leakage or odor is nonspecific. Routine production rarely measures seed water content directly, so interpretation should stay tied to standardized environmental conditions and later radicle/seedling outcomes."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-026-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-026-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-026-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-027",
+      "title": "Enzyme Activation and Reserve Mobilization",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-027.json",
+      "prompts": [
+        "For \"Enzyme Activation and Reserve Mobilization\", explain the mechanism behind this objective: Explain how a germinating cannabis embryo restarts metabolism and converts stored reserves into usable energy and building materials. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Fertilizer powers germination\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A viable seed normally carries reserves for the earliest germination stages; external fertilizer does not replace reserve mobilization. Cannabis salinity responses are treatment-dependent, and a sodium-chloride study is not a universal fertilizer-rate study. Replace the undefined instruction 'heavy feeding' with a controlled comparison: record solution composition, pH, and EC, and compare early growth with an untreated or lower-salinity condition. Build a verification plan using the lesson's record set (Lot and storage history, Germination environment, Developmental timing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-027-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how a germinating cannabis embryo restarts metabolism and converts stored reserves into usable energy and building materials.",
+            "Use the lesson mechanism or workflow: The dry embryo contains stored molecules, organelles, messenger RNAs, enzymes, and protective systems prepared during maturation. Hydration does not simply 'wake up one enzyme.' It permits coordinated repair, translation, respiration, and synthesis across many cells and tissues.",
+            "Select a discriminating observation or measurement: Lot and storage history: Record lot ID, harvest/receipt age, baseline germination, known storage temperature/moisture history, and any prior deterioration or rescue treatment. Reserve-mobilization interpretations depend on starting seed quality.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-027-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Fertilizer powers germination: Early germination is powered primarily by stored reserves and respiration.",
+            "Correct it using controlled lesson science: Measured hemp seed lots contain substantial oil reserves, although composition varies among genotypes. Their early reserve use is therefore described with the general oilseed model: stored lipids are mobilized through beta-oxidation and related carbon-conversion pathways, while proteins and carbohydrates also contribute. The pathway is conserved plant physiology, not direct proof that every step has been quantified in cannabis seedlings. Cotyledons later become photosynthetically active after emergence.",
+            "Apply the stated transfer limit: Core reserve-mobilization pathways are well established in general oilseed and seed physiology, but quantitative pathway activity has not been mapped for every cannabis genotype or germination condition. Hemp seed composition also varies among genotypes. Changes in germination speed after priming or nutrient exposure do not identify which metabolic step changed unless the mechanism is measured directly, so production interpretation should remain outcome-based.",
+            "Name a measurement that could distinguish the explanations: Germination environment: Record temperature, moisture method, aeration/oxygen-risk conditions, medium, light exposure after emergence, and contamination. These factors can alter respiration and growth independently of reserve quantity."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-027-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A viable seed normally carries reserves for the earliest germination stages; external fertilizer does not replace reserve mobilization. Cannabis salinity responses are treatment-dependent, and a sodium-chloride study is not a universal fertilizer-rate study. Replace the undefined instruction 'heavy feeding' with a controlled comparison: record solution composition, pH, and EC, and compare early growth with an untreated or lower-salinity condition.",
+            "Record a baseline and the intervention with the same method: Lot and storage history: Record lot ID, harvest/receipt age, baseline germination, known storage temperature/moisture history, and any prior deterioration or rescue treatment. Reserve-mobilization interpretations depend on starting seed quality. | Germination environment: Record temperature, moisture method, aeration/oxygen-risk conditions, medium, light exposure after emergence, and contamination. These factors can alter respiration and growth independently of reserve quantity. | Developmental timing: Record radicle protrusion, hypocotyl emergence, cotyledon opening/greening, first true leaves, and time to each stage. This shows where the transition from stored-reserve dependence to active photosynthesis may be delayed.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Core reserve-mobilization pathways are well established in general oilseed and seed physiology, but quantitative pathway activity has not been mapped for every cannabis genotype or germination condition. Hemp seed composition also varies among genotypes. Changes in germination speed after priming or nutrient exposure do not identify which metabolic step changed unless the mechanism is measured directly, so production interpretation should remain outcome-based."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tan J.W. et al. (2022). Seed Priming and Pericarp Removal Improve Germination in Low-Germinating Seed Lots of Industrial Hemp. Crops 2:407-414.  https://doi.org/10.3390/crops2040028",
+        "Galasso I. et al. (2016). Variability in Seed Traits in a Collection of Cannabis sativa L. Genotypes. Frontiers in Plant Science 7:688. https://doi.org/10.3389/fpls.2016.00688"
+      ],
+      "evidenceLimits": [
+        "Core reserve-mobilization pathways are well established in general oilseed and seed physiology, but quantitative pathway activity has not been mapped for every cannabis genotype or germination condition. Hemp seed composition also varies among genotypes. Changes in germination speed after priming or nutrient exposure do not identify which metabolic step changed unless the mechanism is measured directly, so production interpretation should remain outcome-based."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-027-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-027-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-027-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-028",
+      "title": "Temperature Effects on Germination Rate",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-028.json",
+      "prompts": [
+        "For \"Temperature Effects on Germination Rate\", explain the mechanism behind this objective: Interpret temperature as a rate-limiting and stress factor without converting one experiment into a universal optimum. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One exact temperature is universally optimal\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Measure where the seed is located and compare replicate samples under controlled temperatures when evaluating a lot. Faster is not automatically better if the warmer condition increases abnormal seedlings or disease. Build a verification plan using the lesson's record set (Sensor and placement, Temperature series, Test context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-028-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret temperature as a rate-limiting and stress factor without converting one experiment into a universal optimum.",
+            "Use the lesson mechanism or workflow: Temperature changes membrane behavior, enzyme activity, respiration, pathogen growth, water uptake, and embryo expansion. Within a suitable range, warmer conditions generally accelerate germination until an optimum is reached. Beyond it, rate and final success can decline because of thermal inhibition or injury.",
+            "Select a discriminating observation or measurement: Sensor and placement: Record sensor model, verification/calibration date, exact location relative to the seed or medium, enclosure, heat-mat position, and whether the reading represents air, surface, or root-zone/seed-zone temperature.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-028-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One exact temperature is universally optimal: Optima depend on genotype, endpoint, and test conditions.",
+            "Correct it using controlled lesson science: A controlled study of two industrial hemp oilseed cultivars tested constant temperatures from 3 to 42 degrees C. High percentage and rate occurred between 19 and 30 degrees C in that experiment, and modeled cardinal values were cultivar- and method-specific. These results provide a defensible research anchor, not a permanent target for every drug-type or hemp genotype.",
+            "Apply the stated transfer limit: The commonly cited 19–30 °C high-performance range comes from two industrial-hemp oilseed cultivars under controlled constant-temperature conditions. Cardinal temperatures depend on genotype, seed lot, endpoint, moisture method, and model, while production systems often fluctuate diurnally and spatially. Report the study range as evidence for those tested materials rather than as a universal cannabis germination optimum.",
+            "Name a measurement that could distinguish the explanations: Temperature series: Record observation interval plus minimum, maximum, mean, and major excursions. When possible preserve the raw time series so fluctuating conditions are not reduced to one average."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-028-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Measure where the seed is located and compare replicate samples under controlled temperatures when evaluating a lot. Faster is not automatically better if the warmer condition increases abnormal seedlings or disease.",
+            "Record a baseline and the intervention with the same method: Sensor and placement: Record sensor model, verification/calibration date, exact location relative to the seed or medium, enclosure, heat-mat position, and whether the reading represents air, surface, or root-zone/seed-zone temperature. | Temperature series: Record observation interval plus minimum, maximum, mean, and major excursions. When possible preserve the raw time series so fluctuating conditions are not reduced to one average. | Test context: Record cultivar/lot, sample size, replicates, substrate or medium, moisture method, light after emergence, enclosure, and test duration. Temperature comparisons require the other major variables to remain comparable.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The commonly cited 19–30 °C high-performance range comes from two industrial-hemp oilseed cultivars under controlled constant-temperature conditions. Cardinal temperatures depend on genotype, seed lot, endpoint, moisture method, and model, while production systems often fluctuate diurnally and spatially. Report the study range as evidence for those tested materials rather than as a universal cannabis germination optimum."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; sensor placement, environmental context, and study-versus-target interpretation framework."
+      ],
+      "evidenceLimits": [
+        "The commonly cited 19–30 °C high-performance range comes from two industrial-hemp oilseed cultivars under controlled constant-temperature conditions. Cardinal temperatures depend on genotype, seed lot, endpoint, moisture method, and model, while production systems often fluctuate diurnally and spatially. Report the study range as evidence for those tested materials rather than as a universal cannabis germination optimum."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-028-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-028-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-028-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-029",
+      "title": "Moisture Without Oxygen Deprivation",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-029.json",
+      "prompts": [
+        "For \"Moisture Without Oxygen Deprivation\", explain the mechanism behind this objective: Manage water availability and pore-space aeration as simultaneous requirements during germination. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Wet means hydrated correctly\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Precondition germination media uniformly, avoid crushing plugs or compacting fine substrate, and provide drainage. In enclosed methods, allow gas exchange while controlling excessive evaporation. Build a verification plan using the lesson's record set (Media preparation, Container and drainage, Water events). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-029-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Manage water availability and pore-space aeration as simultaneous requirements during germination.",
+            "Use the lesson mechanism or workflow: Germination requires water and oxygen. Water supports hydration and biochemical reactions; oxygen supports aerobic respiration as metabolic demand increases. A saturated paper, plug, or substrate can contain abundant water but insufficient gas exchange, especially when warm, compacted, deep, or sealed.",
+            "Select a discriminating observation or measurement: Media preparation: Record substrate/material, batch, particle condition, initial dry or premoistened state, wetting volume, mixing method, fill mass or compaction method, and whether all cells/containers were prepared identically.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-029-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Wet means hydrated correctly: Saturation can deprive the seed and root of oxygen.",
+            "Correct it using controlled lesson science: The correct condition is moist and aerated, not alternately flooded and dry. Substrate texture, compression, container depth, drainage path, water volume, temperature, and seed placement all influence the balance. Visible surface dryness does not necessarily describe moisture at seed depth.",
+            "Apply the stated transfer limit: Routine production rarely measures oxygen concentration or diffusion directly, so oxygen limitation is often inferred from physical conditions plus plant response. Exact hypoxia thresholds vary with temperature, developmental stage, medium, microbial activity, and measurement method. Wetness also increases disease risk without proving a pathogen is responsible. Use media physical properties, drainage, moisture history, temperature, and diagnostic evidence together rather than diagnosing from a saturated surface alone.",
+            "Name a measurement that could distinguish the explanations: Container and drainage: Record cell/pot dimensions, drainage openings, tray/saucer configuration, cover or dome, depth, and any standing-water pathway. Container geometry affects the air-water profile."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-029-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Precondition germination media uniformly, avoid crushing plugs or compacting fine substrate, and provide drainage. In enclosed methods, allow gas exchange while controlling excessive evaporation.",
+            "Record a baseline and the intervention with the same method: Media preparation: Record substrate/material, batch, particle condition, initial dry or premoistened state, wetting volume, mixing method, fill mass or compaction method, and whether all cells/containers were prepared identically. | Container and drainage: Record cell/pot dimensions, drainage openings, tray/saucer configuration, cover or dome, depth, and any standing-water pathway. Container geometry affects the air-water profile. | Water events: Record irrigation volume, method, time, runoff/drainage observation, standing water, rewetting interval, and whether different positions in the tray receive equal water.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Routine production rarely measures oxygen concentration or diffusion directly, so oxygen limitation is often inferred from physical conditions plus plant response. Exact hypoxia thresholds vary with temperature, developmental stage, medium, microbial activity, and measurement method. Wetness also increases disease risk without proving a pathogen is responsible. Use media physical properties, drainage, moisture history, temperature, and diagnostic evidence together rather than diagnosing from a saturated surface alone."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Ocamb C.M. (rev. 2026). Hemp (Cannabis sativa) - Damping-off. Pacific Northwest Plant Disease Management Handbook.  https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "Rolletschek H. et al. (2025). Advances in seed hypoxia research. Plant Physiology 197:kiae556. https://doi.org/10.1093/plphys/kiae556"
+      ],
+      "evidenceLimits": [
+        "Routine production rarely measures oxygen concentration or diffusion directly, so oxygen limitation is often inferred from physical conditions plus plant response. Exact hypoxia thresholds vary with temperature, developmental stage, medium, microbial activity, and measurement method. Wetness also increases disease risk without proving a pathogen is responsible. Use media physical properties, drainage, moisture history, temperature, and diagnostic evidence together rather than diagnosing from a saturated surface alone."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-029-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-029-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-029-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "title": "Radicle Emergence and Germination Scoring",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-030.json",
+      "prompts": [
+        "For \"Radicle Emergence and Germination Scoring\", explain the mechanism behind this objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A visible radicle means the plant is established\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate three acceptance gates: germinated, emerged, and established as a normal seedling. This reveals whether failure occurs before radicle protrusion, during mechanical emergence, or after exposure to the seedling environment. Build a verification plan using the lesson's record set (Scoring criterion, Observation series, Non-germinated categories). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-030-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment.",
+            "Use the lesson mechanism or workflow: In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+            "Select a discriminating observation or measurement: Scoring criterion: Write the exact radicle-protrusion threshold, whether length is required, observation interval, final observation time, handling method, and rules for ambiguous or partially emerged units before the test begins.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-030-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+            "Correct it using controlled lesson science: The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+            "Apply the stated transfer limit: Radicle protrusion is a useful physiological endpoint, but certification and laboratory standards can use different normal-seedling criteria, test duration, substrate, and counting schedules. Time-to-event metrics are also sensitive to observation interval and censoring. The encyclopedia protocol is intended for controlled educational/production comparisons and should not be represented as an accredited seed-certification method.",
+            "Name a measurement that could distinguish the explanations: Observation series: For each replicate record date/time, newly germinated count, cumulative count, and any unit removed or transferred. Preserve raw event times so timing metrics can be recalculated."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-030-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate three acceptance gates: germinated, emerged, and established as a normal seedling. This reveals whether failure occurs before radicle protrusion, during mechanical emergence, or after exposure to the seedling environment.",
+            "Record a baseline and the intervention with the same method: Scoring criterion: Write the exact radicle-protrusion threshold, whether length is required, observation interval, final observation time, handling method, and rules for ambiguous or partially emerged units before the test begins. | Observation series: For each replicate record date/time, newly germinated count, cumulative count, and any unit removed or transferred. Preserve raw event times so timing metrics can be recalculated. | Non-germinated categories: At final count separate intact/firm, soft/decayed, moldy, mechanically damaged, empty/unfilled, and unresolved units when distinguishable. Do not combine all into one generic failure category.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Radicle protrusion is a useful physiological endpoint, but certification and laboratory standards can use different normal-seedling criteria, test duration, substrate, and counting schedules. Time-to-event metrics are also sensitive to observation interval and censoring. The encyclopedia protocol is intended for controlled educational/production comparisons and should not be represented as an accredited seed-certification method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidenceLimits": [
+        "Radicle protrusion is a useful physiological endpoint, but certification and laboratory standards can use different normal-seedling criteria, test duration, substrate, and counting schedules. Time-to-event metrics are also sensitive to observation interval and censoring. The encyclopedia protocol is intended for controlled educational/production comparisons and should not be represented as an accredited seed-certification method."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-030-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-030-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-030-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-031.json",
+      "prompts": [
+        "For \"Root Hairs and Early Nutrient Acquisition\", explain the mechanism behind this objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Root hairs are tiny lateral roots\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Provide a continuous but aerated moisture pathway around the young root. Avoid repeatedly pulling seedlings from media to inspect them; use sacrificial samples or transparent observation systems when root development must be documented. Build a verification plan using the lesson's record set (Root observation, Root-zone physical condition, Root-zone chemistry). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-031-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding.",
+            "Use the lesson mechanism or workflow: The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+            "Select a discriminating observation or measurement: Root observation: Record plant and sample ID, developmental stage, primary-root length, lateral-root development, visible root hairs where the method permits, root-tip condition, color, lesions, and image scale. Use sacrificial samples when inspection would damage production plants.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-031-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+            "Correct it using controlled lesson science: Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+            "Apply the stated transfer limit: Root hairs and ion-uptake mechanisms are well established in general plant physiology, but cannabis-specific quantitative values for root-hair density, lifespan, ion flux, or ideal early-seedling nutrient concentration are limited and highly system-dependent. Opaque media also make direct root-hair observation difficult. Use consistent root-zone measurements and plant response rather than treating white roots, visible hairs, or applied EC as a direct measure of nutrient uptake.",
+            "Name a measurement that could distinguish the explanations: Root-zone physical condition: Record medium or substrate, container dimensions, moisture status or sensor value, drainage behavior, compaction, temperature, and any prolonged saturation or dry exposure."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-031-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Provide a continuous but aerated moisture pathway around the young root. Avoid repeatedly pulling seedlings from media to inspect them; use sacrificial samples or transparent observation systems when root development must be documented.",
+            "Record a baseline and the intervention with the same method: Root observation: Record plant and sample ID, developmental stage, primary-root length, lateral-root development, visible root hairs where the method permits, root-tip condition, color, lesions, and image scale. Use sacrificial samples when inspection would damage production plants. | Root-zone physical condition: Record medium or substrate, container dimensions, moisture status or sensor value, drainage behavior, compaction, temperature, and any prolonged saturation or dry exposure. | Root-zone chemistry: Record irrigation/source-water pH and EC plus root-zone or drainage pH/EC when the method is appropriate. Document instrument, calibration/verification, units, sampling location, and timing.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Root hairs and ion-uptake mechanisms are well established in general plant physiology, but cannabis-specific quantitative values for root-hair density, lifespan, ion flux, or ideal early-seedling nutrient concentration are limited and highly system-dependent. Opaque media also make direct root-hair observation difficult. Use consistent root-zone measurements and plant response rather than treating white roots, visible hairs, or applied EC as a direct measure of nutrient uptake."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidenceLimits": [
+        "Root hairs and ion-uptake mechanisms are well established in general plant physiology, but cannabis-specific quantitative values for root-hair density, lifespan, ion flux, or ideal early-seedling nutrient concentration are limited and highly system-dependent. Opaque media also make direct root-hair observation difficult. Use consistent root-zone measurements and plant response rather than treating white roots, visible hairs, or applied EC as a direct measure of nutrient uptake."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-031-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-031-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-031-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-032",
+      "title": "Hypocotyl Elongation and Seed-Coat Shedding",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-032.json",
+      "prompts": [
+        "For \"Hypocotyl Elongation and Seed-Coat Shedding\", explain the mechanism behind this objective: Describe emergence mechanics and diagnose common coat-retention and elongation problems without unnecessary handling. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every retained coat must be pulled off\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Observe before intervening. If cotyledons are still expanding and tissue is not constricted, gentle hydration and time may be safer than pulling. Forced removal can tear cotyledons or the shoot apex. Build a verification plan using the lesson's record set (Placement, Emergence sequence, Hypocotyl morphology). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-032-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe emergence mechanics and diagnose common coat-retention and elongation problems without unnecessary handling.",
+            "Use the lesson mechanism or workflow: After radicle establishment, hypocotyl cells elongate and lift the cotyledons. In an epigeal emergence pattern, the hypocotyl often curves as it moves through or out of the medium, reducing direct injury to the shoot apex. Light and mechanical release then support straightening and cotyledon expansion.",
+            "Select a discriminating observation or measurement: Placement: Record lot/plant ID, sowing depth, seed orientation if intentionally controlled, substrate texture, packing method, surface crust or mulch, and moisture condition at planting.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-032-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every retained coat must be pulled off: Premature handling can cause more damage than the coat.",
+            "Correct it using controlled lesson science: A retained fruit or seed covering is an observation, not a diagnosis. Record planting depth, moisture history, emergence time, and visible damage, but do not assign a cause from appearance alone; the current evidence does not support a universal causal list for cannabis. Manual removal creates a mechanical-injury risk, so any intervention should be cautious, documented, and compared with non-intervention when practical.",
+            "Apply the stated transfer limit: Cannabis-specific controlled evidence for seed-coat/pericarp-retention interventions is limited. Retained coverings can resolve spontaneously or coexist with mechanical obstruction, uneven moisture, weak seedlings, or other factors. Likewise, excessive hypocotyl elongation is influenced by light quantity/spectrum, temperature, density, developmental timing, and genotype. Avoid fixed-hour removal rules or a single stretch diagnosis; use tissue condition, environmental measurements, and subsequent growth.",
+            "Name a measurement that could distinguish the explanations: Emergence sequence: Record radicle event when known, first surface emergence, hypocotyl-hook appearance, straightening, cotyledon release, and cotyledon opening with timestamps or observation intervals."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-032-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Observe before intervening. If cotyledons are still expanding and tissue is not constricted, gentle hydration and time may be safer than pulling. Forced removal can tear cotyledons or the shoot apex.",
+            "Record a baseline and the intervention with the same method: Placement: Record lot/plant ID, sowing depth, seed orientation if intentionally controlled, substrate texture, packing method, surface crust or mulch, and moisture condition at planting. | Emergence sequence: Record radicle event when known, first surface emergence, hypocotyl-hook appearance, straightening, cotyledon release, and cotyledon opening with timestamps or observation intervals. | Hypocotyl morphology: Measure hypocotyl length from a defined reference, approximate diameter when useful, curvature, color, lodging, lesions, and mechanical damage. Compare at the same developmental point.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific controlled evidence for seed-coat/pericarp-retention interventions is limited. Retained coverings can resolve spontaneously or coexist with mechanical obstruction, uneven moisture, weak seedlings, or other factors. Likewise, excessive hypocotyl elongation is influenced by light quantity/spectrum, temperature, density, developmental timing, and genotype. Avoid fixed-hour removal rules or a single stretch diagnosis; use tissue condition, environmental measurements, and subsequent growth."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific controlled evidence for seed-coat/pericarp-retention interventions is limited. Retained coverings can resolve spontaneously or coexist with mechanical obstruction, uneven moisture, weak seedlings, or other factors. Likewise, excessive hypocotyl elongation is influenced by light quantity/spectrum, temperature, density, developmental timing, and genotype. Avoid fixed-hour removal rules or a single stretch diagnosis; use tissue condition, environmental measurements, and subsequent growth."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-032-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-032-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-032-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-033",
+      "title": "Cotyledon Function and the First True Leaves",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-033.json",
+      "prompts": [
+        "For \"Cotyledon Function and the First True Leaves\", explain the mechanism behind this objective: Identify the transition from reserve-supported growth to expanding photosynthetic and root uptake capacity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cotyledons are the first true leaves\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Delay major stress and unnecessary transplant handling until the seedling is photosynthetically active and producing healthy new growth. A green cotyledon pair does not prove a functional root system. Build a verification plan using the lesson's record set (Cotyledon development, True-leaf development, Shoot apex). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-033-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify the transition from reserve-supported growth to expanding photosynthetic and root uptake capacity.",
+            "Use the lesson mechanism or workflow: Cannabis is a dicot. Its two cotyledons are formed in the embryo, contain stored resources, and expand after emergence. Once exposed to light they can photosynthesize, supporting the seedling while the root system and first true leaves develop.",
+            "Select a discriminating observation or measurement: Cotyledon development: Record opening date, symmetry, color, lesions, abrasion, retained-covering damage, necrosis, and senescence date using the same descriptive scale across seedlings.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-033-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cotyledons are the first true leaves: They are embryonic seed leaves with a different developmental origin.",
+            "Correct it using controlled lesson science: The first true leaves arise from the shoot apex between the cotyledons. Early leaf form is simpler than the mature palmately compound pattern; later leaves typically develop more leaflets as the plant and meristem mature. Leaflet number alone should not be used as a rigid age clock.",
+            "Apply the stated transfer limit: The sequence of cotyledon expansion, true-leaf development, and increasing photosynthetic independence is broadly applicable, but timing and morphology vary with seed lot, genotype, light, temperature, root-zone conditions, and stress. Cotyledon yellowing, spotting, or early loss is nonspecific and should not be assigned to a nutrient deficiency or seed-quality problem without supporting measurements and progression data.",
+            "Name a measurement that could distinguish the explanations: True-leaf development: Record first appearance, expansion milestones, leaf form, color pattern, distortion, and node production. Do not use leaflet count alone as an exact-age marker."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-033-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Delay major stress and unnecessary transplant handling until the seedling is photosynthetically active and producing healthy new growth. A green cotyledon pair does not prove a functional root system.",
+            "Record a baseline and the intervention with the same method: Cotyledon development: Record opening date, symmetry, color, lesions, abrasion, retained-covering damage, necrosis, and senescence date using the same descriptive scale across seedlings. | True-leaf development: Record first appearance, expansion milestones, leaf form, color pattern, distortion, and node production. Do not use leaflet count alone as an exact-age marker. | Shoot apex: Record intact/active, damaged, missing, stalled, distorted, or producing multiple shoots. Photograph apex abnormalities at consistent magnification where practical.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The sequence of cotyledon expansion, true-leaf development, and increasing photosynthetic independence is broadly applicable, but timing and morphology vary with seed lot, genotype, light, temperature, root-zone conditions, and stress. Cotyledon yellowing, spotting, or early loss is nonspecific and should not be assigned to a nutrient deficiency or seed-quality problem without supporting measurements and progression data."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework."
+      ],
+      "evidenceLimits": [
+        "The sequence of cotyledon expansion, true-leaf development, and increasing photosynthetic independence is broadly applicable, but timing and morphology vary with seed lot, genotype, light, temperature, root-zone conditions, and stress. Cotyledon yellowing, spotting, or early loss is nonspecific and should not be assigned to a nutrient deficiency or seed-quality problem without supporting measurements and progression data."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-033-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-033-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-033-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-034",
+      "title": "Seedling Light Acclimation",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-034.json",
+      "prompts": [
+        "For \"Seedling Light Acclimation\", explain the mechanism behind this objective: Increase light exposure based on measured dose and plant response while preventing stretch and abrupt high-light injury. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Seedlings need darkness after emergence\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Begin with uniform, moderate exposure and change one variable at a time. Increase intensity, duration, or outdoor exposure in steps while maintaining water and temperature control. Build a verification plan using the lesson's record set (Light map, Photoperiod and dose, Dose change). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-034-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Increase light exposure based on measured dose and plant response while preventing stretch and abrupt high-light injury.",
+            "Use the lesson mechanism or workflow: Light is both energy and information. After emergence, adequate light limits excessive hypocotyl elongation and supports cotyledon and true-leaf photosynthesis. The relevant exposure depends on PPFD, photoperiod, spectrum, distance, uniformity, leaf temperature, carbon dioxide, water status, and prior acclimation.",
+            "Select a discriminating observation or measurement: Light map: Record calibrated/verified meter, grid positions, PPFD readings, fixture model/setting, height, optics, date, and seedling canopy height. Report minimum, maximum, mean, and uniformity where useful.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-034-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Seedlings need darkness after emergence: Established emerged tissue needs light for normal development.",
+            "Correct it using controlled lesson science: Low-light-acclimated plants can experience photoinhibition when exposure suddenly exceeds their acclimated capacity; this mechanism is established in plant research but has not been reduced to a universal cannabis-seedling threshold. Increase exposure in measured steps while tracking leaf temperature, water status, and response. The rate of acclimation depends on prior light, spectrum, duration, genotype, and environment.",
+            "Apply the stated transfer limit: Cannabis-specific quantitative seedling light-response and acclimation curves remain limited compared with mature-crop lighting research, so flowering-stage PPFD or DLI targets should not be copied onto newly emerged seedlings. Photoinhibition and elongation responses depend on prior acclimation, spectrum, temperature, water status, genotype, CO2, and duration. Use measured dose plus repeated plant response rather than a universal fixture percentage or one PPFD target.",
+            "Name a measurement that could distinguish the explanations: Photoperiod and dose: Record lights-on/off schedule and calculate or retain DLI from measured PPFD when the exposure is stable enough for that calculation. Note outdoor/cloud variability where relevant."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-034-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Begin with uniform, moderate exposure and change one variable at a time. Increase intensity, duration, or outdoor exposure in steps while maintaining water and temperature control.",
+            "Record a baseline and the intervention with the same method: Light map: Record calibrated/verified meter, grid positions, PPFD readings, fixture model/setting, height, optics, date, and seedling canopy height. Report minimum, maximum, mean, and uniformity where useful. | Photoperiod and dose: Record lights-on/off schedule and calculate or retain DLI from measured PPFD when the exposure is stable enough for that calculation. Note outdoor/cloud variability where relevant. | Dose change: Record previous versus new PPFD/photoperiod, date/time, reason, acclimation step size, and expected observation window. Change one major light variable at a time when evaluating response.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific quantitative seedling light-response and acclimation curves remain limited compared with mature-crop lighting research, so flowering-stage PPFD or DLI targets should not be copied onto newly emerged seedlings. Photoinhibition and elongation responses depend on prior acclimation, spectrum, temperature, water status, genotype, CO2, and duration. Use measured dose plus repeated plant response rather than a universal fixture percentage or one PPFD target."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Tian Y. et al. (2017). Effects of periodic photoinhibitory light exposure on physiology and productivity of Arabidopsis plants grown under low light. Journal of Experimental Botany 68:4249-4262. https://doi.org/10.1093/jxb/erx213",
+        "Zhang Y. et al. (2024). Strategies for adaptation to high light in plants. Plant Communications 5:100857. https://pmc.ncbi.nlm.nih.gov/articles/PMC11399379/",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework.",
+        "Demmig-Adams B, Adams WW III. Photoprotection and Other Responses of Plants to High Light Stress. Annual Review of Plant Physiology and Plant Molecular Biology. 1992;43:599–626. DOI: 10.1146/annurev.pp.43.060192.003123. General photoprotection; not a cannabis seedling PPFD prescription."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific quantitative seedling light-response and acclimation curves remain limited compared with mature-crop lighting research, so flowering-stage PPFD or DLI targets should not be copied onto newly emerged seedlings. Photoinhibition and elongation responses depend on prior acclimation, spectrum, temperature, water status, genotype, CO2, and duration. Use measured dose plus repeated plant response rather than a universal fixture percentage or one PPFD target."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-034-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-034-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-034-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-035",
+      "title": "Seedling Watering and Root-Zone Oxygen",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-035.json",
+      "prompts": [
+        "For \"Seedling Watering and Root-Zone Oxygen\", explain the mechanism behind this objective: Match irrigation volume and distribution to a small root system while preserving drainage and air-filled pore space. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Seedlings need water every day\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use measured volumes and document where water is applied. As roots expand, deliberately widen the wetted zone and revise frequency instead of scaling by guesswork. Build a verification plan using the lesson's record set (Container and medium, Irrigation event, Moisture/dryback trend). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-035-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Match irrigation volume and distribution to a small root system while preserving drainage and air-filled pore space.",
+            "Use the lesson mechanism or workflow: A seedling's water use and the wetted volume are system-specific. In propagation substrates, water-air balance changes with substrate properties, packing, container height, irrigation method, and root occupancy. Whole-container and stem-focused applications can therefore create different wetting patterns; neither is universally correct. Measure application volume and moisture distribution in the actual container rather than copying an adult schedule.",
+            "Select a discriminating observation or measurement: Container and medium: Record dimensions, substrate/media batch, packing or fill condition, initial wetting, plug/interface condition, drainage design, and plant age/root occupancy class.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-035-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Seedlings need water every day: Frequency must follow root-zone water use and media properties.",
+            "Correct it using controlled lesson science: Watering decisions depend on media pore structure, container height, plant size, evaporation, transpiration, temperature, airflow, and drainage. Container mass, sensor readings, or a standardized touch-and-appearance method are more reliable than a calendar. The same surface appearance can conceal a wet lower zone or a dry plug center.",
+            "Apply the stated transfer limit: There is no defensible universal seedling irrigation volume or interval because water use depends on container geometry, media physical properties, packing, root occupancy, plant size, temperature, humidity, airflow, light, and irrigation method. Container mass and sensors also require method consistency and interpretation. Root-zone hypoxia cannot be confirmed from droop or wet appearance alone, and wet conditions can coexist with disease or salinity stress.",
+            "Name a measurement that could distinguish the explanations: Irrigation event: Record date/time, applied volume, method and location, solution temperature, pH/EC when nutrients are present, operator, and whether the application targets a small zone or the whole container."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-035-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use measured volumes and document where water is applied. As roots expand, deliberately widen the wetted zone and revise frequency instead of scaling by guesswork.",
+            "Record a baseline and the intervention with the same method: Container and medium: Record dimensions, substrate/media batch, packing or fill condition, initial wetting, plug/interface condition, drainage design, and plant age/root occupancy class. | Irrigation event: Record date/time, applied volume, method and location, solution temperature, pH/EC when nutrients are present, operator, and whether the application targets a small zone or the whole container. | Moisture/dryback trend: Use representative container mass, validated sensor values, or a defined visual/tactile score before and after watering. Record method, location, and timing consistently.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: There is no defensible universal seedling irrigation volume or interval because water use depends on container geometry, media physical properties, packing, root occupancy, plant size, temperature, humidity, airflow, light, and irrigation method. Container mass and sensors also require method consistency and interpretation. Root-zone hypoxia cannot be confirmed from droop or wet appearance alone, and wet conditions can coexist with disease or salinity stress."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ocamb C.M. (rev. 2026). Hemp (Cannabis sativa) - Damping-off. Pacific Northwest Plant Disease Management Handbook.  https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "Yafuso E.J. et al. (2019). Water and Air Relations in Propagation Substrates. HortScience 54:2024-2030. https://doi.org/10.21273/HORTSCI14145-19",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework."
+      ],
+      "evidenceLimits": [
+        "There is no defensible universal seedling irrigation volume or interval because water use depends on container geometry, media physical properties, packing, root occupancy, plant size, temperature, humidity, airflow, light, and irrigation method. Container mass and sensors also require method consistency and interpretation. Root-zone hypoxia cannot be confirmed from droop or wet appearance alone, and wet conditions can coexist with disease or salinity stress."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-035-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-035-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-035-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-036",
+      "title": "Seedling Nutrition and Salinity Sensitivity",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-036.json",
+      "prompts": [
+        "For \"Seedling Nutrition and Salinity Sensitivity\", explain the mechanism behind this objective: Support early growth without allowing concentrated soluble salts or pH error to damage a small root system. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Low EC always means deficiency\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Know the media's initial charge and water chemistry. Begin conservatively, measure with a calibrated meter, and increase nutrition only when roots, true leaves, and growth trend support the change. Build a verification plan using the lesson's record set (Input water and fertilizer, Meter quality, Media context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-036-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Support early growth without allowing concentrated soluble salts or pH error to damage a small root system.",
+            "Use the lesson mechanism or workflow: The germinating embryo and cotyledons supply early reserves, while roots progressively take over mineral acquisition. Seedling media may contain a starter nutrient charge, be nearly inert, or receive nutrient solution from the beginning. Management must match the actual system rather than a fixed calendar.",
+            "Select a discriminating observation or measurement: Input water and fertilizer: Record water source, alkalinity/bicarbonate where known, fertilizer product and batch, stock concentration, mixing order, application rate, final pH, EC, units, and solution temperature.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-036-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Low EC always means deficiency: A small seedling may be adequately supplied by reserves and media charge.",
+            "Correct it using controlled lesson science: High soluble-salt concentration lowers solution water potential and can constrain water uptake. In one industrial-hemp study, NaCl concentration and temperature altered root, stem, and total seedling length; the design did not establish a universal nutrient-solution EC threshold. Delayed emergence, short or browned roots, stalled growth, leaf injury, or collapse remain non-specific observations and require direct measurements and controls.",
+            "Apply the stated transfer limit: No universal cannabis seedling EC, nutrient concentration, or feeding schedule is established across media, cultivars, water chemistries, and measurement methods. EC measures combined ionic conductivity rather than nutrient composition, and extraction methods can yield different values from the same root zone. Salinity, pH error, root hypoxia, pathogens, temperature stress, and specific nutrient disorders can overlap visually, so concentration changes require measured context and follow-up rather than symptom matching.",
+            "Name a measurement that could distinguish the explanations: Meter quality: Record pH/EC meter model, calibration or verification solution/date, temperature compensation behavior, and any unit conversion. A misplaced decimal or ppm conversion can create a major seedling error."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-036-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Know the media's initial charge and water chemistry. Begin conservatively, measure with a calibrated meter, and increase nutrition only when roots, true leaves, and growth trend support the change.",
+            "Record a baseline and the intervention with the same method: Input water and fertilizer: Record water source, alkalinity/bicarbonate where known, fertilizer product and batch, stock concentration, mixing order, application rate, final pH, EC, units, and solution temperature. | Meter quality: Record pH/EC meter model, calibration or verification solution/date, temperature compensation behavior, and any unit conversion. A misplaced decimal or ppm conversion can create a major seedling error. | Media context: Record substrate/media type and batch, initial nutrient charge, amendments, container volume, irrigation method, and the extraction/root-zone test method used.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: No universal cannabis seedling EC, nutrient concentration, or feeding schedule is established across media, cultivars, water chemistries, and measurement methods. EC measures combined ionic conductivity rather than nutrient composition, and extraction methods can yield different values from the same root zone. Salinity, pH error, root hypoxia, pathogens, temperature stress, and specific nutrient disorders can overlap visually, so concentration changes require measured context and follow-up rather than symptom matching."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Varga I. et al. (2022). Germination of Industrial Hemp (Cannabis sativa L.) at Different Levels of Sodium Chloride and Temperatures. Agriculturae Conspectus Scientificus 87:11-15. https://acs.agr.hr/articles/1114_Germination_of_Industrial_Hemp_%28Cannabis_sativa_L_%29_at_Different_Level_of_Sodium_Chloride_and_Temperatures_en.pdf",
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427. https://doi.org/10.3390/crops2040029",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling establishment, transplant, nutrition, measurement, and diagnostic framework.",
+        "Munns R, Tester M. Mechanisms of Salinity Tolerance. Annual Review of Plant Biology. 2008;59:651–681. DOI: 10.1146/annurev.arplant.59.032607.092911. General plant osmotic and ionic stress; cannot establish cannabis seedling feed-EC targets."
+      ],
+      "evidenceLimits": [
+        "No universal cannabis seedling EC, nutrient concentration, or feeding schedule is established across media, cultivars, water chemistries, and measurement methods. EC measures combined ionic conductivity rather than nutrient composition, and extraction methods can yield different values from the same root zone. Salinity, pH error, root hypoxia, pathogens, temperature stress, and specific nutrient disorders can overlap visually, so concentration changes require measured context and follow-up rather than symptom matching."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-036-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-036-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-036-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-037",
+      "title": "Damping-Off Biology and Prevention",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-037.json",
+      "prompts": [
+        "For \"Damping-Off Biology and Prevention\", explain the mechanism behind this objective: Recognize pre- and post-emergence damping-off risk and build prevention around sanitation, drainage, environment, and early removal. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Damping-off is always one fungus\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Quarantine affected trays, stop shared drainage or splash pathways, remove diseased units without contacting healthy seedlings, and clean hands, tools, benches, and containers according to the sanitation plan. Build a verification plan using the lesson's record set (Incidence map, Symptom anatomy, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-037-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize pre- and post-emergence damping-off risk and build prevention around sanitation, drainage, environment, and early removal.",
+            "Use the lesson mechanism or workflow: Damping-off is a syndrome, not one organism. Cannabis and general seedling literature identify Pythium or related oomycetes, Fusarium species, Rhizoctonia solani, and other organisms as potential causes. Pre-emergence disease appears as seed decay or missing seedlings. Post-emergence disease can produce water-soaked or constricted stem tissue, root discoloration, wilting, lodging, and collapse.",
+            "Select a discriminating observation or measurement: Incidence map: Record affected and total seedlings by tray, lot, cell/position, bench, date, and developmental stage. Recount at defined intervals so spread rate and clustering can be evaluated.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-037-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Damping-off is always one fungus: Multiple fungi and oomycetes can cause the syndrome.",
+            "Correct it using controlled lesson science: Young seedlings are vulnerable because tissues are tender and reserves are limited. Wet, poorly drained, compacted, contaminated, or slow-growing conditions can favor disease. Temperature effects depend on the pathogen and host; 'cold and wet' is a common risk pattern but not a complete rule for every organism.",
+            "Apply the stated transfer limit: Damping-off is a syndrome caused by multiple fungi and oomycetes, and visual collapse or stem constriction rarely establishes the causal organism to species. Environmental conditions influence host susceptibility and pathogen activity differently by organism. Laboratory detection also requires representative sampling and interpretation. Any pesticide, disinfectant, biological, or other regulated product must be legal for the crop, site, and jurisdiction and used according to the current label; this lesson does not prescribe a pesticide.",
+            "Name a measurement that could distinguish the explanations: Symptom anatomy: Record pre-emergence loss, hypocotyl constriction, water-soaked tissue, root discoloration, lesions, collapse, decay, odor, and photographs with scale. Distinguish root, crown, and stem locations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-037-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Quarantine affected trays, stop shared drainage or splash pathways, remove diseased units without contacting healthy seedlings, and clean hands, tools, benches, and containers according to the sanitation plan.",
+            "Record a baseline and the intervention with the same method: Incidence map: Record affected and total seedlings by tray, lot, cell/position, bench, date, and developmental stage. Recount at defined intervals so spread rate and clustering can be evaluated. | Symptom anatomy: Record pre-emergence loss, hypocotyl constriction, water-soaked tissue, root discoloration, lesions, collapse, decay, odor, and photographs with scale. Distinguish root, crown, and stem locations. | Environment: Record media moisture/dryback, drainage/standing water, substrate batch/packing, temperature, humidity, airflow, light, irrigation method, and root-zone salinity/pH history where relevant.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Damping-off is a syndrome caused by multiple fungi and oomycetes, and visual collapse or stem constriction rarely establishes the causal organism to species. Environmental conditions influence host susceptibility and pathogen activity differently by organism. Laboratory detection also requires representative sampling and interpretation. Any pesticide, disinfectant, biological, or other regulated product must be legal for the crop, site, and jurisdiction and used according to the current label; this lesson does not prescribe a pesticide."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ocamb C.M. (rev. 2026). Hemp (Cannabis sativa) - Damping-off. Pacific Northwest Plant Disease Management Handbook.  https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "University of Minnesota Extension. How to Prevent Seedling Damping Off. General horticultural disease guidance.  https://extension.umn.edu/solve-problem/how-prevent-seedling-damping",
+        "Punja Z.K. (2021). Emerging Diseases of Cannabis sativa and Sustainable Management. Pest Management Science 77:3857-3870.  https://doi.org/10.1002/ps.6307"
+      ],
+      "evidenceLimits": [
+        "Damping-off is a syndrome caused by multiple fungi and oomycetes, and visual collapse or stem constriction rarely establishes the causal organism to species. Environmental conditions influence host susceptibility and pathogen activity differently by organism. Laboratory detection also requires representative sampling and interpretation. Any pesticide, disinfectant, biological, or other regulated product must be legal for the crop, site, and jurisdiction and used according to the current label; this lesson does not prescribe a pesticide."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-037-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-037-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-037-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-038",
+      "title": "Normal, Weak, and Abnormal Seedling Evaluation",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-038.json",
+      "prompts": [
+        "For \"Normal, Weak, and Abnormal Seedling Evaluation\", explain the mechanism behind this objective: Classify early outcomes using essential structures, development, and trend rather than appearance alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any unusual seedling is genetic\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Set acceptance rules before the test and apply them consistently. If weak seedlings are retained for valuable genetics, isolate and label them so rescue outcomes do not distort lot-quality statistics. Build a verification plan using the lesson's record set (Classification rule, Structural assessment, Development timing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-038-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Classify early outcomes using essential structures, development, and trend rather than appearance alone.",
+            "Use the lesson mechanism or workflow: Evaluation should examine the whole seedling: primary and lateral root development, hypocotyl integrity, cotyledons, shoot apex, first true leaves, symmetry, color, lesions, and continued growth. Under a declared internal triage rule, isolated cotyledon damage may be monitored while loss of the shoot apex or progressive root decay triggers a higher-risk classification. This is an operational disposition rule, not a universal prognosis.",
+            "Select a discriminating observation or measurement: Classification rule: Define normal, delayed/weak, abnormal, diseased/suspect, dead, and unresolved categories before scoring, including which missing or damaged structures trigger each internal disposition.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-038-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any unusual seedling is genetic: Environment and handling commonly cause abnormal appearance.",
+            "Correct it using controlled lesson science: Weak is not the same as abnormal. A late but structurally complete seedling may recover under good conditions, while a fast seedling with a severe root or apex defect may not. Classification should include trend over a defined observation period rather than one photograph.",
+            "Apply the stated transfer limit: Accredited seed-testing organizations can define normal and abnormal seedlings with crop- and method-specific detail beyond this internal educational framework. Early morphology is also affected by environment, mechanical injury, pathogens, seed maturity, and genotype; a single abnormal seedling does not establish heritability. Operational triage rules should therefore be stated explicitly, applied consistently, and kept separate from causal or breeding conclusions.",
+            "Name a measurement that could distinguish the explanations: Structural assessment: Record primary/lateral roots, root tips, hypocotyl integrity, cotyledons, shoot apex, first true leaves, symmetry, lesions, decay, and photographs with scale."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-038-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Set acceptance rules before the test and apply them consistently. If weak seedlings are retained for valuable genetics, isolate and label them so rescue outcomes do not distort lot-quality statistics.",
+            "Record a baseline and the intervention with the same method: Classification rule: Define normal, delayed/weak, abnormal, diseased/suspect, dead, and unresolved categories before scoring, including which missing or damaged structures trigger each internal disposition. | Structural assessment: Record primary/lateral roots, root tips, hypocotyl integrity, cotyledons, shoot apex, first true leaves, symmetry, lesions, decay, and photographs with scale. | Development timing: Record germination, emergence, first evaluation, repeat evaluation, first true leaves, and resolution dates so delay can be distinguished from arrested development.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Accredited seed-testing organizations can define normal and abnormal seedlings with crop- and method-specific detail beyond this internal educational framework. Early morphology is also affected by environment, mechanical injury, pathogens, seed maturity, and genotype; a single abnormal seedling does not establish heritability. Operational triage rules should therefore be stated explicitly, applied consistently, and kept separate from causal or breeding conclusions."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Rao N.K. et al. (2006). Manual of Seed Handling in Genebanks. Bioversity International. https://openknowledge.fao.org/server/api/core/bitstreams/4b836b56-8189-49a0-a15b-e48e300b5956/content"
+      ],
+      "evidenceLimits": [
+        "Accredited seed-testing organizations can define normal and abnormal seedlings with crop- and method-specific detail beyond this internal educational framework. Early morphology is also affected by environment, mechanical injury, pathogens, seed maturity, and genotype; a single abnormal seedling does not establish heritability. Operational triage rules should therefore be stated explicitly, applied consistently, and kept separate from causal or breeding conclusions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-038-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-038-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-038-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-039",
+      "title": "Transplant Readiness and Hardening-Off",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-039.json",
+      "prompts": [
+        "For \"Transplant Readiness and Hardening-Off\", explain the mechanism behind this objective: Decide when a seedling can move systems and acclimate it to changed light, wind, temperature, humidity, and root-zone conditions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A fixed number of days determines readiness\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Prepare and verify the destination before removing seedlings from trays. Match media moisture on both sides of the interface, preserve labels, and record the new container or bed position. Build a verification plan using the lesson's record set (Readiness assessment, Destination, Acclimation schedule). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-039-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Decide when a seedling can move systems and acclimate it to changed light, wind, temperature, humidity, and root-zone conditions.",
+            "Use the lesson mechanism or workflow: Readiness is not an exact plant age. A transplantable seedling has active new growth, an intact apex, a root system that holds or occupies the propagation unit without being severely bound, manageable water demand, and no unresolved disease or pest issue. The receiving environment must also be prepared.",
+            "Select a discriminating observation or measurement: Readiness assessment: Record active true-leaf growth, apex condition, root occupancy, root-ball/plug integrity, root color/lesions, water status, pest/disease inspection, and whether the plant can be removed without major root loss.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-039-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A fixed number of days determines readiness: Development and root occupation vary with genotype and environment.",
+            "Correct it using controlled lesson science: Transplant changes multiple variables at once: container volume, media chemistry, moisture distribution, root-zone oxygen, light, temperature, humidity, airflow, and sometimes outdoor ultraviolet and wind. Hardening-off reduces the size of that step by gradually increasing exposure while monitoring water balance and injury.",
+            "Apply the stated transfer limit: Hardening responses vary with prior growth environment, genotype, seedling size, root development, receiving system, season, and weather. General horticultural schedules are starting frameworks rather than cannabis-specific universal durations. Transplant shock is also not one mechanism: root injury, hydraulic mismatch, high light, wind, temperature, salinity, and disease can produce overlapping symptoms, so acclimation and recovery should be documented with environmental and root-zone context.",
+            "Name a measurement that could distinguish the explanations: Destination: Record container/bed ID, media/soil batch or condition, prewet status, temperature, pH/EC where relevant, spacing, support, light exposure, wind/airflow, and irrigation availability."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-039-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Prepare and verify the destination before removing seedlings from trays. Match media moisture on both sides of the interface, preserve labels, and record the new container or bed position.",
+            "Record a baseline and the intervention with the same method: Readiness assessment: Record active true-leaf growth, apex condition, root occupancy, root-ball/plug integrity, root color/lesions, water status, pest/disease inspection, and whether the plant can be removed without major root loss. | Destination: Record container/bed ID, media/soil batch or condition, prewet status, temperature, pH/EC where relevant, spacing, support, light exposure, wind/airflow, and irrigation availability. | Acclimation schedule: Record each exposure date, duration, PPFD/DLI or outdoor light class where measured, temperature range, humidity/VPD where used, wind exposure, irrigation, and visible response.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Hardening responses vary with prior growth environment, genotype, seedling size, root development, receiving system, season, and weather. General horticultural schedules are starting frameworks rather than cannabis-specific universal durations. Transplant shock is also not one mechanism: root injury, hydraulic mismatch, high light, wind, temperature, salinity, and disease can produce overlapping symptoms, so acclimation and recovery should be documented with environmental and root-zone context."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Illinois Extension. Starting a Garden: Hardening Off Indoor Seedlings. General horticultural transplant guidance.  https://extension.illinois.edu/blogs/good-growing/2020-04-06-starting-garden-hardening-indoor-seedlings",
+        "Langenfeld N.J. and Bugbee B. (2022). Germination and seedling establishment for hydroponics: The benefit of slant boards. PLOS ONE 17:e0275710. https://doi.org/10.1371/journal.pone.0275710",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling establishment, transplant, nutrition, measurement, and diagnostic framework."
+      ],
+      "evidenceLimits": [
+        "Hardening responses vary with prior growth environment, genotype, seedling size, root development, receiving system, season, and weather. General horticultural schedules are starting frameworks rather than cannabis-specific universal durations. Transplant shock is also not one mechanism: root injury, hydraulic mismatch, high light, wind, temperature, salinity, and disease can produce overlapping symptoms, so acclimation and recovery should be documented with environmental and root-zone context."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-039-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-039-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-039-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-040",
+      "title": "Germination Testing, Metrics, and Failure Analysis",
+      "canonicalFile": "content/encyclopedia/volume-02/lessons/thc-enc-040.json",
+      "prompts": [
+        "For \"Germination Testing, Metrics, and Failure Analysis\", explain the mechanism behind this objective: Design a repeatable germination test, calculate decision-useful metrics, and locate failure within the seed-to-seedling sequence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Final percentage is the whole test\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Include a known-performing reference lot when comparing a new method, and change one major factor at a time. Without a control, a method improvement can be confused with a better seed sample. Build a verification plan using the lesson's record set (Question and design, Environment and method, Raw event data). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-040-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design a repeatable germination test, calculate decision-useful metrics, and locate failure within the seed-to-seedling sequence.",
+            "Use the lesson mechanism or workflow: A useful test begins with an unbiased sample from one traceable lot. It defines sample size, replicate structure, substrate, water preparation, temperature, light after emergence, scoring endpoint, observation times, final count, and abnormal-seedling rules. Conditions must be recorded, not described only as 'standard.'",
+            "Select a discriminating observation or measurement: Question and design: Record the decision question, lot/aliquot, unbiased sample-selection method, sample size, replicate count, reference/control lot or treatment, protocol version, and predefined acceptance/disposition criteria.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-040-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Final percentage is the whole test: Speed, uniformity, normal development, and survival affect production value.",
+            "Correct it using controlled lesson science: Final germination percentage estimates how many units reached the endpoint. Time metrics describe speed and uniformity. Emergence percentage, normal-seedling percentage, and survival identify later losses. These measures should not be collapsed: a lot can germinate well but emerge poorly because of depth, crusting, transfer injury, disease, or seedling environment.",
+            "Apply the stated transfer limit: Confidence in germination and failure-rate estimates depends on unbiased sampling, sample size, replicate variation, observation frequency, endpoint definitions, and protocol consistency. A production test can guide internal decisions but does not replace an accredited seed test where certification, commerce, legal disputes, or regulated claims require one. Failure-stage mapping narrows where a process failed; it does not uniquely diagnose the biological cause without additional controlled measurements or pathogen/quality testing.",
+            "Name a measurement that could distinguish the explanations: Environment and method: Record substrate/medium, water preparation, temperature time series or range, aeration/enclosure, light after emergence, planting depth/transfer method, observation interval, final count time, and any deviation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-040-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Include a known-performing reference lot when comparing a new method, and change one major factor at a time. Without a control, a method improvement can be confused with a better seed sample.",
+            "Record a baseline and the intervention with the same method: Question and design: Record the decision question, lot/aliquot, unbiased sample-selection method, sample size, replicate count, reference/control lot or treatment, protocol version, and predefined acceptance/disposition criteria. | Environment and method: Record substrate/medium, water preparation, temperature time series or range, aeration/enclosure, light after emergence, planting depth/transfer method, observation interval, final count time, and any deviation. | Raw event data: By replicate, record newly germinated units at each observation, cumulative events, transfers, emergence, normal/abnormal seedlings, deaths, and missing/censored units. Preserve raw counts separately from calculated metrics.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Confidence in germination and failure-rate estimates depends on unbiased sampling, sample size, replicate variation, observation frequency, endpoint definitions, and protocol consistency. A production test can guide internal decisions but does not replace an accredited seed test where certification, commerce, legal disputes, or regulated claims require one. Failure-stage mapping narrows where a process failed; it does not uniquely diagnose the biological cause without additional controlled measurements or pathogen/quality testing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "Tan J.W. et al. (2022). Seed Priming and Pericarp Removal Improve Germination in Low-Germinating Seed Lots of Industrial Hemp. Crops 2:407-414.  https://doi.org/10.3390/crops2040028"
+      ],
+      "evidenceLimits": [
+        "Confidence in germination and failure-rate estimates depends on unbiased sampling, sample size, replicate variation, observation frequency, endpoint definitions, and protocol consistency. A production test can guide internal decisions but does not replace an accredited seed test where certification, commerce, legal disputes, or regulated claims require one. Failure-stage mapping narrows where a process failed; it does not uniquely diagnose the biological cause without additional controlled measurements or pathogen/quality testing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-040-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-040-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-040-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

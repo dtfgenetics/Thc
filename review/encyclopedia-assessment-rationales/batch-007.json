@@ -1,0 +1,2002 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-007",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-121",
+      "title": "Essential Elements and the Criteria for Essentiality",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-121.json",
+      "prompts": [
+        "For \"Essential Elements and the Criteria for Essentiality\", explain the mechanism behind this objective: Classify plant-essential elements by source and quantity while distinguishing essentiality from usefulness, abundance, and fertilizer marketing. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Micronutrients barely matter\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A complete fertility program accounts for every essential mineral element while avoiding unnecessary additions of elements already supplied by water, media, compost, fertilizer carriers, or stock solutions. Build a verification plan using the lesson's record set (Element inventory, Background supply, Crop context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-121-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Classify plant-essential elements by source and quantity while distinguishing essentiality from usefulness, abundance, and fertilizer marketing.",
+            "Use the lesson mechanism or workflow: Plant essentiality is a biological claim, not a statement about whether an element appears in a fertilizer bottle. The classic criteria require that the plant cannot complete normal growth and reproduction without the element, that the function is specific rather than fully replaceable, and that the element acts directly in plant structure or metabolism. Carbon, hydrogen, and oxygen are acquired mainly from carbon dioxide and water; the remaining mineral elements are acquired chiefly as ions through roots.",
+            "Select a discriminating observation or measurement: Element inventory: Element, chemical source, guaranteed analysis, actual elemental units, lot, and supplier documentation.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-121-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Micronutrients barely matter: Quantity is small, but their enzyme, electron-transfer, reproductive, and structural functions are essential.",
+            "Correct it using controlled lesson science: Current general plant-nutrition teaching recognizes seventeen broadly essential elements: C, H, O, N, P, K, Ca, Mg, S, Fe, Mn, Zn, Cu, B, Mo, Cl, and Ni. Some references count additional elements for particular taxa or functions. Cobalt, sodium, silicon, and selenium may be beneficial or conditionally required in specific biological systems, but they should not be promoted as universally essential to cannabis without direct evidence.",
+            "Apply the stated transfer limit: Essentiality is well established across higher plants, but beneficial-element responses and quantitative requirements remain species-, genotype-, stage-, and system-specific. Cannabis-specific requirement data are incomplete beyond several major nutrients.",
+            "Name a measurement that could distinguish the explanations: Background supply: Water, substrate, amendment, compost, inoculant, and previous-crop contributions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-121-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A complete fertility program accounts for every essential mineral element while avoiding unnecessary additions of elements already supplied by water, media, compost, fertilizer carriers, or stock solutions.",
+            "Record a baseline and the intervention with the same method: Element inventory: Element, chemical source, guaranteed analysis, actual elemental units, lot, and supplier documentation. | Background supply: Water, substrate, amendment, compost, inoculant, and previous-crop contributions. | Crop context: Genotype, stage, biomass rate, root-zone system, irrigation strategy, and environmental demand.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Essentiality is well established across higher plants, but beneficial-element responses and quantitative requirements remain species-, genotype-, stage-, and system-specific. Cannabis-specific requirement data are incomplete beyond several major nutrients."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "Liu G. et al. Nickel Nutrition in Plants. University of Florida IFAS Extension.",
+        "Wee B. et al. (2025). Same, yet different: towards understanding nutrient use in hemp- and drug-type Cannabis sativa. Journal of Experimental Botany 76(1):94-108.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Essentiality is well established across higher plants, but beneficial-element responses and quantitative requirements remain species-, genotype-, stage-, and system-specific. Cannabis-specific requirement data are incomplete beyond several major nutrients.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of essential mineral nutrition, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-121-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-121-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-121-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-122",
+      "title": "Nitrogen Forms, Uptake, and Metabolism",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-122.json",
+      "prompts": [
+        "For \"Nitrogen Forms, Uptake, and Metabolism\", explain the mechanism behind this objective: Trace nitrate and ammonium from solution through uptake and assimilation while controlling total nitrogen, form, pH effect, and crop response separately. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Nitrogen is just leaf greenness\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Nitrogen changes can alter growth rate, leaf color, canopy density, water demand, maturation, nutrient balance, and product chemistry. These outcomes should be measured rather than inferred from greenness alone. Build a verification plan using the lesson's record set (Nitrogen input, Delivery, Root zone). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-122-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace nitrate and ammonium from solution through uptake and assimilation while controlling total nitrogen, form, pH effect, and crop response separately.",
+            "Use the lesson mechanism or workflow: Nitrogen is incorporated into amino acids, proteins, nucleic acids, chlorophyll-associated machinery, cofactors, and many metabolites. Roots absorb mainly nitrate and ammonium, although supply form and microbial transformations differ among soil, organic media, and recirculating systems. Nitrate reduction consumes energy; ammonium enters assimilation closer to the reduced state but can disturb charge balance, carbon supply, rhizosphere pH, and metabolism when excessive.",
+            "Select a discriminating observation or measurement: Nitrogen input: Total mg/L or mass per crop, nitrate-N, ammonium-N, urea or organic N, and calculation basis.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-122-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Nitrogen is just leaf greenness: Nitrogen participates broadly in metabolism, while greenness can also be altered by Mg, Fe, roots, light, and water.",
+            "Correct it using controlled lesson science: Uptake of nitrate commonly raises rhizosphere pH relative to ammonium-dominant uptake, while ammonium nutrition commonly acidifies it. This directional rule is useful, but the observed pH trajectory also depends on alkalinity, fertilizer counter-ions, nitrification, substrate buffering, root activity, irrigation fraction, and water source. Total N and NH4:NO3 proportion must be reported independently.",
+            "Apply the stated transfer limit: Cannabis N-response studies remain limited in genotype and production system. Solution concentration does not equal uptake, and short vegetative findings should not be transferred directly to flowering or field soil.",
+            "Name a measurement that could distinguish the explanations: Delivery: Solution pH/EC, volume, frequency, leaching fraction, recirculation, and source-water N."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-122-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Nitrogen changes can alter growth rate, leaf color, canopy density, water demand, maturation, nutrient balance, and product chemistry. These outcomes should be measured rather than inferred from greenness alone.",
+            "Record a baseline and the intervention with the same method: Nitrogen input: Total mg/L or mass per crop, nitrate-N, ammonium-N, urea or organic N, and calculation basis. | Delivery: Solution pH/EC, volume, frequency, leaching fraction, recirculation, and source-water N. | Root zone: pH trend, EC method, temperature, oxygen context, moisture, roots, and microbial conversion assumptions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis N-response studies remain limited in genotype and production system. Solution concentration does not equal uptake, and short vegetative findings should not be transferred directly to flowering or field soil."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Saloner A. and Bernstein N. (2020). Response of Medical Cannabis (Cannabis sativa L.) to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293.",
+        "Saloner A. and Bernstein N. (2022). High NH4/NO3 Ratio Reduces Cannabinoids, Terpenoids, and Yield in Medical Cannabis. Frontiers in Plant Science 13:830224.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "Wee B. et al. (2025). Same, yet different: towards understanding nutrient use in hemp- and drug-type Cannabis sativa. Journal of Experimental Botany 76(1):94-108."
+      ],
+      "evidenceLimits": [
+        "Cannabis N-response studies remain limited in genotype and production system. Solution concentration does not equal uptake, and short vegetative findings should not be transferred directly to flowering or field soil.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of nitrogen form, uptake, assimilation, and nitrogen balance, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-122-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-122-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-122-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-123",
+      "title": "Phosphorus Function and Overapplication Risk",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-123.json",
+      "prompts": [
+        "For \"Phosphorus Function and Overapplication Risk\", explain the mechanism behind this objective: Explain phosphorus in energy transfer, nucleic acids, and membranes while separating correction of deficiency from unsupported bloom-booster escalation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Flowering plants always need a high-P booster\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Before increasing P, verify the actual elemental P calculation, water and substrate contribution, pH, stock compatibility, tissue status, and whether the crop response is P-specific. Build a verification plan using the lesson's record set (P basis, Availability context, Compatibility). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-123-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain phosphorus in energy transfer, nucleic acids, and membranes while separating correction of deficiency from unsupported bloom-booster escalation.",
+            "Use the lesson mechanism or workflow: Phosphorus is part of ATP and related energy-transfer molecules, nucleic acids, phospholipid membranes, phosphorylated intermediates, and regulatory reactions. It is essential for meristem activity, roots, reproduction, and metabolism, but this broad importance does not mean that reproductive crops require continuously increasing P concentrations.",
+            "Select a discriminating observation or measurement: P basis: Elemental P versus P2O5 label units, conversion method, source salt, lot, and final mg/L.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-123-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Flowering plants always need a high-P booster: Reproduction requires P, but adequate supply is different from excess and must be established by response.",
+            "Correct it using controlled lesson science: Phosphate availability depends on pH, mineral surfaces, calcium, iron, aluminum, microbial activity, substrate chemistry, and concentration. In concentrated stock solutions, calcium-phosphate precipitation can remove both elements from availability. In field soils, P can be strongly retained; in low-buffer soilless systems, dissolved supply behaves differently.",
+            "Apply the stated transfer limit: Cannabis P trials differ in cultivar, stage, substrate, background nutrition, and endpoint. Their treatment concentrations are evidence from those systems, not a universal recipe.",
+            "Name a measurement that could distinguish the explanations: Availability context: Solution and root-zone pH, substrate type, calcium, iron, alkalinity, and organic-matter context."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-123-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Before increasing P, verify the actual elemental P calculation, water and substrate contribution, pH, stock compatibility, tissue status, and whether the crop response is P-specific.",
+            "Record a baseline and the intervention with the same method: P basis: Elemental P versus P2O5 label units, conversion method, source salt, lot, and final mg/L. | Availability context: Solution and root-zone pH, substrate type, calcium, iron, alkalinity, and organic-matter context. | Compatibility: Stock concentration, A/B separation, water temperature, order, visible precipitate, and filter condition.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis P trials differ in cultivar, stage, substrate, background nutrition, and endpoint. Their treatment concentrations are evidence from those systems, not a universal recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Shiponi S. and Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis: Effects on Cannabinoids, the Ionome, and Morphophysiology. Frontiers in Plant Science 12:657323.",
+        "Hershkowitz J.A. et al. (2025). Elevated root-zone P and nutrient concentration do not improve yield or quality of Cannabis sativa L. Frontiers in Plant Science 16:1433985.",
+        "Bevan L., Jones M., and Zheng Y. (2021). Optimisation of nitrogen, phosphorus, and potassium for soilless production of Cannabis sativa in the flowering stage using response surface analysis. Frontiers in Plant Science 12:764103.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis P trials differ in cultivar, stage, substrate, background nutrition, and endpoint. Their treatment concentrations are evidence from those systems, not a universal recipe.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of phosphorus chemistry, uptake, and oversupply, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-123-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-123-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-123-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-124",
+      "title": "Potassium and Osmotic Regulation",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-124.json",
+      "prompts": [
+        "For \"Potassium and Osmotic Regulation\", explain the mechanism behind this objective: Connect potassium to osmotic adjustment, stomata, enzyme activation, and charge balance without treating high K as a universal flower-quality lever. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Potassium directly makes flowers dense\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Marginal chlorosis or necrosis on older leaves can be consistent with K deficiency, but high EC, root injury, drought, or salt accumulation can create similar patterns. Build a verification plan using the lesson's record set (K input, Cation context, Water relations). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-124-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Connect potassium to osmotic adjustment, stomata, enzyme activation, and charge balance without treating high K as a universal flower-quality lever.",
+            "Use the lesson mechanism or workflow: Potassium is not incorporated into a stable structural molecule in the way N enters protein or Mg enters chlorophyll. Instead, K remains largely ionic and supports osmotic adjustment, electrical neutrality, stomatal movement, enzyme activation, phloem transport, and water relations. Its mobility helps plants redistribute K among tissues when supply changes.",
+            "Select a discriminating observation or measurement: K input: Elemental K versus K2O, chemical source, mg/L, total mass, irrigation volume, and stage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-124-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Potassium directly makes flowers dense: K supports plant functions; density and yield emerge from genotype and the whole production system.",
+            "Correct it using controlled lesson science: K availability depends on the complete cation environment. In soil, exchange sites and mineral release matter; in coco and other media, exchange behavior and initial buffering matter; in solution culture, concentration and replenishment are more direct. Excessive K can suppress Mg or Ca acquisition in some contexts, but a ratio alone cannot diagnose the mechanism.",
+            "Apply the stated transfer limit: Published cannabis K studies cover few genotypes and systems. Tissue sufficiency ranges and stage-specific dose-response relationships are not yet universal.",
+            "Name a measurement that could distinguish the explanations: Cation context: Ca, Mg, Na, NH4, substrate exchange behavior, water hardness, and total EC."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-124-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Marginal chlorosis or necrosis on older leaves can be consistent with K deficiency, but high EC, root injury, drought, or salt accumulation can create similar patterns.",
+            "Record a baseline and the intervention with the same method: K input: Elemental K versus K2O, chemical source, mg/L, total mass, irrigation volume, and stage. | Cation context: Ca, Mg, Na, NH4, substrate exchange behavior, water hardness, and total EC. | Water relations: Substrate moisture, dryback, leaf temperature, stomatal or gas-exchange proxy, wilting, and recovery.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published cannabis K studies cover few genotypes and systems. Tissue sufficiency ranges and stage-specific dose-response relationships are not yet universal."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Saloner A., Sacks M.M., and Bernstein N. (2019). Response of Medical Cannabis Genotypes to Potassium Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369.",
+        "Bevan L., Jones M., and Zheng Y. (2021). Optimisation of nitrogen, phosphorus, and potassium for soilless production of Cannabis sativa in the flowering stage using response surface analysis. Frontiers in Plant Science 12:764103.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops."
+      ],
+      "evidenceLimits": [
+        "Published cannabis K studies cover few genotypes and systems. Tissue sufficiency ranges and stage-specific dose-response relationships are not yet universal.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of potassium supply, osmotic regulation, and ion balance, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-124-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-124-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-124-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-125",
+      "title": "Calcium Transport and Growing-Tissue Disorders",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-125.json",
+      "prompts": [
+        "For \"Calcium Transport and Growing-Tissue Disorders\", explain the mechanism behind this objective: Explain why calcium disorders often reflect transport and root-zone conditions rather than simple absence from the fertilizer formula. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Calcium deficiency means the feed lacks calcium\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — The first response to suspected Ca disorder is a transport audit: roots, moisture, EC, leaf temperature, humidity, airflow, irrigation uniformity, source water, and cation balance. Build a verification plan using the lesson's record set (Calcium supply, Transport environment, Root status). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-125-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why calcium disorders often reflect transport and root-zone conditions rather than simple absence from the fertilizer formula.",
+            "Use the lesson mechanism or workflow: Calcium contributes to cell walls, membrane stability, cell adhesion, signaling, and enzyme regulation. Much shoot Ca arrives through the xylem with the transpiration stream and becomes relatively immobile after deposition. Rapidly growing tissues can therefore experience local Ca shortage even when the nutrient solution contains Ca.",
+            "Select a discriminating observation or measurement: Calcium supply: Water Ca, fertilizer source, elemental mg/L, counter-ion, stock compatibility, and total EC.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-125-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Calcium deficiency means the feed lacks calcium: Supply can be adequate while transport to rapidly growing tissue is restricted.",
+            "Correct it using controlled lesson science: Transport is shaped by root health, solution Ca activity, salinity, water potential, transpiration distribution, humidity, airflow, leaf area, and competition from other cations. High total Ca on a water report does not guarantee delivery to a particular meristem, and foliar residue does not prove effective internal correction.",
+            "Apply the stated transfer limit: Cannabis-specific Ca transport thresholds and validated foliar-correction protocols are limited. General plant physiology supports the mechanism, but local symptoms require differential diagnosis.",
+            "Name a measurement that could distinguish the explanations: Transport environment: Root-zone moisture and temperature, VPD, airflow, leaf temperature, irrigation timing, and stress events."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-125-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: The first response to suspected Ca disorder is a transport audit: roots, moisture, EC, leaf temperature, humidity, airflow, irrigation uniformity, source water, and cation balance.",
+            "Record a baseline and the intervention with the same method: Calcium supply: Water Ca, fertilizer source, elemental mg/L, counter-ion, stock compatibility, and total EC. | Transport environment: Root-zone moisture and temperature, VPD, airflow, leaf temperature, irrigation timing, and stress events. | Root status: Color, branching, odor, lesions, oxygen context, container saturation, and pathogen evidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific Ca transport thresholds and validated foliar-correction protocols are limited. General plant physiology supports the mechanism, but local symptoms require differential diagnosis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific Ca transport thresholds and validated foliar-correction protocols are limited. General plant physiology supports the mechanism, but local symptoms require differential diagnosis.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of calcium supply, transport, and young-tissue development, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-125-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-125-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-125-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-126",
+      "title": "Magnesium, Chlorophyll, and Enzyme Function",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-126.json",
+      "prompts": [
+        "For \"Magnesium, Chlorophyll, and Enzyme Function\", explain the mechanism behind this objective: Relate magnesium to chlorophyll and metabolism while diagnosing older-leaf interveinal chlorosis through measured system context. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every interveinal yellow leaf needs Cal-Mag\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Older-leaf interveinal chlorosis should trigger a combined review of Mg input, K/Ca/NH4 load, pH, EC, roots, light exposure, tissue age, and disease or pest patterns. Build a verification plan using the lesson's record set (Mg supply, Competing context, Symptom pattern). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-126-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Relate magnesium to chlorophyll and metabolism while diagnosing older-leaf interveinal chlorosis through measured system context.",
+            "Use the lesson mechanism or workflow: Magnesium is the central atom in chlorophyll and also supports ribosome structure, phosphate transfer, ATP-associated reactions, enzyme activation, and carbon metabolism. Because Mg is phloem-mobile relative to Ca, deficiency commonly becomes visible first on older leaves as interveinal chlorosis, but symptom geometry and timing vary.",
+            "Select a discriminating observation or measurement: Mg supply: Source water, fertilizer, amendment, foliar source, elemental mg/L, and total mass.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-126-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every interveinal yellow leaf needs Cal-Mag: Fe, Mn, roots, pH, salinity, disease, light, and natural senescence can overlap.",
+            "Correct it using controlled lesson science: Mg supply cannot be interpreted alone. High K, Ca, NH4, salinity, root impairment, and unfavorable pH can alter acquisition. Water hardness or dolomitic amendments may already contribute substantial Mg. Conversely, a product sold as a calcium-magnesium supplement may change N, EC, or other ions depending on its formulation.",
+            "Apply the stated transfer limit: Cannabis Mg evidence is emerging and stage-specific. Visual diagnosis remains nonspecific, and tissue interpretation depends on organ, age, sampling protocol, and laboratory method.",
+            "Name a measurement that could distinguish the explanations: Competing context: K, Ca, NH4, Na, EC, pH, substrate exchange, and irrigation history."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-126-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Older-leaf interveinal chlorosis should trigger a combined review of Mg input, K/Ca/NH4 load, pH, EC, roots, light exposure, tissue age, and disease or pest patterns.",
+            "Record a baseline and the intervention with the same method: Mg supply: Source water, fertilizer, amendment, foliar source, elemental mg/L, and total mass. | Competing context: K, Ca, NH4, Na, EC, pH, substrate exchange, and irrigation history. | Symptom pattern: Leaf age, interveinal versus uniform chlorosis, canopy location, light exposure, and progression.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis Mg evidence is emerging and stage-specific. Visual diagnosis remains nonspecific, and tissue interpretation depends on organ, age, sampling protocol, and laboratory method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Morad D. and Bernstein N. (2023). Response of Medical Cannabis to Magnesium Supply at the Vegetative Growth Phase. Plants 12:2676.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis Mg evidence is emerging and stage-specific. Visual diagnosis remains nonspecific, and tissue interpretation depends on organ, age, sampling protocol, and laboratory method.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of magnesium supply, chlorophyll context, and cation balance, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-126-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-126-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-126-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-127",
+      "title": "Sulfur and Sulfur-Containing Metabolism",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-127.json",
+      "prompts": [
+        "For \"Sulfur and Sulfur-Containing Metabolism\", explain the mechanism behind this objective: Trace sulfate uptake into sulfur amino acids and cofactors while separating sulfur nutrition from aroma claims and acidification effects. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Sulfur, sulfate, and sulfide are the same input\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A sulfur audit translates every product into elemental S and sulfate-S, then includes water, gypsum, magnesium sulfate, potassium sulfate, ammonium sulfate, and organic-mineralization sources. Build a verification plan using the lesson's record set (Sulfur source, Background, Root-zone chemistry). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-127-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace sulfate uptake into sulfur amino acids and cofactors while separating sulfur nutrition from aroma claims and acidification effects.",
+            "Use the lesson mechanism or workflow: Sulfur enters plants mainly as sulfate and is reduced before incorporation into cysteine, methionine, proteins, glutathione, iron-sulfur proteins, vitamins, cofactors, and defense metabolism. Sulfur demand is smaller than N demand but still macronutrient-scale. It is not interchangeable with elemental sulfur, sulfide, sulfate fertilizer, or sulfuric-acid equivalents.",
+            "Select a discriminating observation or measurement: Sulfur source: Chemical form, elemental S basis, counter-ion, solubility, lot, and application route.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-127-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Sulfur, sulfate, and sulfide are the same input: They have different oxidation states, solubility, safety, and biological behavior.",
+            "Correct it using controlled lesson science: Sulfate sources also supply accompanying cations such as Mg, K, or ammonium. Elemental sulfur in soil acidifies only after microbial oxidation and behaves very differently from a soluble sulfate salt. Acid used for water treatment changes alkalinity and can contribute an anion, but dosing must be calculated from water chemistry and handled under a separate safety procedure.",
+            "Apply the stated transfer limit: Cannabis-specific sulfur dose-response and quality research is sparse. General plant mechanisms are strong, but numerical recommendations require system-specific analysis.",
+            "Name a measurement that could distinguish the explanations: Background: Water sulfate, substrate or soil test, gypsum, compost, amendments, and acid-treatment contribution."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-127-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A sulfur audit translates every product into elemental S and sulfate-S, then includes water, gypsum, magnesium sulfate, potassium sulfate, ammonium sulfate, and organic-mineralization sources.",
+            "Record a baseline and the intervention with the same method: Sulfur source: Chemical form, elemental S basis, counter-ion, solubility, lot, and application route. | Background: Water sulfate, substrate or soil test, gypsum, compost, amendments, and acid-treatment contribution. | Root-zone chemistry: pH, EC, alkalinity, oxidation context for elemental S, moisture, and temperature.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific sulfur dose-response and quality research is sparse. General plant mechanisms are strong, but numerical recommendations require system-specific analysis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "Wee B. et al. (2025). Same, yet different: towards understanding nutrient use in hemp- and drug-type Cannabis sativa. Journal of Experimental Botany 76(1):94-108.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific sulfur dose-response and quality research is sparse. General plant mechanisms are strong, but numerical recommendations require system-specific analysis.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of sulfur supply, sulfur metabolism, and sulfate context, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-127-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-127-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-127-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-128",
+      "title": "Iron Availability and Chlorosis",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-128.json",
+      "prompts": [
+        "For \"Iron Availability and Chlorosis\", explain the mechanism behind this objective: Explain iron in electron transfer and chlorophyll formation while diagnosing young-leaf chlorosis through pH, redox, chelation, roots, and tissue evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Iron is part of chlorophyll\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Repeated Fe chlorosis often indicates persistent root-zone chemistry or irrigation-water problems. Continually adding Fe without correcting the cause can raise cost and metal accumulation. Build a verification plan using the lesson's record set (Iron input, Chemistry, Roots). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-128-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain iron in electron transfer and chlorophyll formation while diagnosing young-leaf chlorosis through pH, redox, chelation, roots, and tissue evidence.",
+            "Use the lesson mechanism or workflow: Iron supports electron-transfer chains in photosynthesis and respiration, heme and iron-sulfur proteins, redox enzymes, and chlorophyll formation even though Fe is not part of the chlorophyll molecule. Its low phloem mobility makes new leaves common symptom sites when root acquisition or delivery is restricted.",
+            "Select a discriminating observation or measurement: Iron input: Source, chelate or salt, Fe percentage, elemental mg/L, stock tank, age, storage, and light exposure.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-128-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Iron is part of chlorophyll: Iron is required for chlorophyll formation and photosynthetic machinery but is not the central chlorophyll atom.",
+            "Correct it using controlled lesson science: Fe can be abundant yet unavailable. Solubility generally decreases as pH rises in aerated conditions, and bicarbonate, root damage, poor aeration, cold roots, excessive wetness, competing metals, and chelate stability can change response. Different Fe chelates have different pH stability and photochemical behavior; a generic chelated label is incomplete.",
+            "Apply the stated transfer limit: Cannabis-specific Fe sufficiency ranges and chelate comparisons are limited. General horticultural mechanisms guide diagnosis, but numerical thresholds require validated sampling and laboratory interpretation.",
+            "Name a measurement that could distinguish the explanations: Chemistry: Input and root-zone pH, alkalinity, bicarbonate, EC, dissolved oxygen context, and substrate."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-128-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Repeated Fe chlorosis often indicates persistent root-zone chemistry or irrigation-water problems. Continually adding Fe without correcting the cause can raise cost and metal accumulation.",
+            "Record a baseline and the intervention with the same method: Iron input: Source, chelate or salt, Fe percentage, elemental mg/L, stock tank, age, storage, and light exposure. | Chemistry: Input and root-zone pH, alkalinity, bicarbonate, EC, dissolved oxygen context, and substrate. | Roots: Moisture, temperature, oxygen, color, lesions, vigor, and irrigation uniformity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific Fe sufficiency ranges and chelate comparisons are limited. General horticultural mechanisms guide diagnosis, but numerical thresholds require validated sampling and laboratory interpretation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific Fe sufficiency ranges and chelate comparisons are limited. General horticultural mechanisms guide diagnosis, but numerical thresholds require validated sampling and laboratory interpretation.",
+        "Nutrient-response evidence is conditional on genotype, developmental stage, root-zone system, water chemistry, analytical method, and the concentrations of other ions. Visual symptoms and one tissue or solution result are not unique proof of iron availability, chelation, pH, and young-leaf chlorosis, and response ranges from another system should not be transferred without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-128-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-128-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-128-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-129",
+      "title": "Manganese, Zinc, Copper, and Molybdenum",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-129.json",
+      "prompts": [
+        "For \"Manganese, Zinc, Copper, and Molybdenum\", explain the mechanism behind this objective: Differentiate four essential micronutrients by function, uptake chemistry, symptom logic, and toxicity risk without diagnosing from color alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A micro blend is too weak to cause toxicity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Micronutrient corrections should usually be made from a complete water, solution, substrate, and tissue review rather than by independently adding several metals. Build a verification plan using the lesson's record set (Elemental dose, Delivery verification, Background). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-129-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Differentiate four essential micronutrients by function, uptake chemistry, symptom logic, and toxicity risk without diagnosing from color alone.",
+            "Use the lesson mechanism or workflow: Mn, Zn, Cu, and Mo are essential at low concentrations and can be toxic when oversupplied. Mn participates in the oxygen-evolving complex and redox enzymes. Zn stabilizes proteins and supports enzymes and growth regulation. Cu functions in plastocyanin and redox enzymes. Mo is required for nitrate reduction and other molybdoenzymes.",
+            "Select a discriminating observation or measurement: Elemental dose: Mn, Zn, Cu, and Mo separately in actual elemental units, source compounds, chelates, and dilution.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-129-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A micro blend is too weak to cause toxicity: Micronutrients are biologically active at low concentration and mixing errors can multiply dose.",
+            "Correct it using controlled lesson science: Availability is highly chemistry-dependent. Mn, Zn, and Cu often become less soluble as pH rises, while Mo commonly becomes more available as pH rises. Organic matter, chelates, redox status, phosphorus, metal competition, and source-water contamination can shift effective supply. Broad pH charts simplify these interacting processes and should not substitute for analysis.",
+            "Apply the stated transfer limit: Cannabis-specific deficiency, toxicity, and tissue standards for these elements are not broadly validated. General plant signs support hypotheses, not standalone diagnoses.",
+            "Name a measurement that could distinguish the explanations: Delivery verification: Stock homogeneity, injector ratio, output sample, pH, EC, and laboratory analysis where needed."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-129-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Micronutrient corrections should usually be made from a complete water, solution, substrate, and tissue review rather than by independently adding several metals.",
+            "Record a baseline and the intervention with the same method: Elemental dose: Mn, Zn, Cu, and Mo separately in actual elemental units, source compounds, chelates, and dilution. | Delivery verification: Stock homogeneity, injector ratio, output sample, pH, EC, and laboratory analysis where needed. | Background: Water, substrate, compost, amendments, foliar products, pesticides, and equipment contact sources.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific deficiency, toxicity, and tissue standards for these elements are not broadly validated. General plant signs support hypotheses, not standalone diagnoses."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "Wee B. et al. (2025). Same, yet different: towards understanding nutrient use in hemp- and drug-type Cannabis sativa. Journal of Experimental Botany 76(1):94-108.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific deficiency, toxicity, and tissue standards for these elements are not broadly validated. General plant signs support hypotheses, not standalone diagnoses.",
+        "Values for manganese, zinc, copper, and molybdenum supply are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-129-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-129-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-129-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-130",
+      "title": "Boron, Chloride, and Nickel",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-130.json",
+      "prompts": [
+        "For \"Boron, Chloride, and Nickel\", explain the mechanism behind this objective: Explain the essential trace functions and narrow management margins of boron, chloride, and nickel while accounting for water and fertilizer background. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Chloride is only harmful salt\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Water analysis is central for B and Cl because background supply can meet demand or become the dominant excess source. Product labels and acid or salt choices can add hidden loads. Build a verification plan using the lesson's record set (Water background, Product inputs, Root zone). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-130-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain the essential trace functions and narrow management margins of boron, chloride, and nickel while accounting for water and fertilizer background.",
+            "Use the lesson mechanism or workflow: Boron contributes to cell-wall cross-linking, meristem integrity, membrane function, transport, and reproduction. It is often poorly remobilized, so rapidly growing tissues can show injury first. The margin between deficiency and toxicity can be narrow, and boron from source water or amendments can be consequential.",
+            "Select a discriminating observation or measurement: Water background: B, Cl, Ni where relevant, Na, EC, alkalinity, seasonal source, and laboratory method.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-130-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Chloride is only harmful salt: It is essential at low supply but can contribute to salinity and toxicity when excessive.",
+            "Correct it using controlled lesson science: Chloride is essential in small amounts and participates in osmotic control, charge balance, stomatal function, and photosynthesis. It is also common in water, potassium chloride, calcium chloride, cleaning residues, and salinity. Essentiality does not mean that chloride accumulation is harmless.",
+            "Apply the stated transfer limit: Cannabis-specific B, Cl, and Ni requirement and toxicity ranges are poorly resolved. Source-water and tissue interpretation should use qualified laboratories and method-specific references.",
+            "Name a measurement that could distinguish the explanations: Product inputs: Elemental B, chloride contribution, Ni or trace contaminants, batch, and total application."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-130-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Water analysis is central for B and Cl because background supply can meet demand or become the dominant excess source. Product labels and acid or salt choices can add hidden loads.",
+            "Record a baseline and the intervention with the same method: Water background: B, Cl, Ni where relevant, Na, EC, alkalinity, seasonal source, and laboratory method. | Product inputs: Elemental B, chloride contribution, Ni or trace contaminants, batch, and total application. | Root zone: pH, EC, leaching, recirculation, substrate buffering, and accumulation trend.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific B, Cl, and Ni requirement and toxicity ranges are poorly resolved. Source-water and tissue interpretation should use qualified laboratories and method-specific references."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Liu G. et al. Nickel Nutrition in Plants. University of Florida IFAS Extension.",
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific B, Cl, and Ni requirement and toxicity ranges are poorly resolved. Source-water and tissue interpretation should use qualified laboratories and method-specific references.",
+        "Values for boron, chloride, nickel, and trace-element balance are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-130-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-130-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-130-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-131",
+      "title": "Nutrient Mobility and Symptom Location",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-131.json",
+      "prompts": [
+        "For \"Nutrient Mobility and Symptom Location\", explain the mechanism behind this objective: Use tissue age and symptom distribution as diagnostic evidence while separating phloem mobility, xylem delivery, and root-zone mobility. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Old leaves mean one specific deficiency\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Symptom location narrows a hypothesis list but does not confirm an element. The next steps are root-zone pH/EC, water and feed review, root inspection, environment, pests, and standardized sampling. Build a verification plan using the lesson's record set (Timeline, Tissue map, Population map). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-131-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use tissue age and symptom distribution as diagnostic evidence while separating phloem mobility, xylem delivery, and root-zone mobility.",
+            "Use the lesson mechanism or workflow: Nutrient mobility is not one property. An ion may move readily in solution or soil yet be poorly redistributed in the plant. Xylem transport follows water flow, while phloem redistribution depends on loading, transport chemistry, tissue source-sink relationships, and element biology.",
+            "Select a discriminating observation or measurement: Timeline: First observation, progression rate, stage, recent irrigation, environment, spray, transplant, and feed changes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-131-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Old leaves mean one specific deficiency: Several mobile nutrients, senescence, shade, roots, and stress can affect older tissue.",
+            "Correct it using controlled lesson science: Deficiencies of relatively mobile N, P, K, and Mg commonly appear first in older tissues because the plant reallocates them. Deficiencies of poorly remobilized Ca, B, and often Fe commonly appear in young tissues. S, Mn, Zn, Cu, Mo, and Cl have context-dependent or intermediate behavior. These categories guide observation; they are not immutable symptom rules.",
+            "Apply the stated transfer limit: Mobility classifications are generalizations across plant species. Cannabis symptom expression varies with genotype, stage, environment, severity, and combined stress.",
+            "Name a measurement that could distinguish the explanations: Tissue map: Node and leaf number, age class, upper/lower canopy, vein/margin/interveinal pattern, and photographs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-131-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Symptom location narrows a hypothesis list but does not confirm an element. The next steps are root-zone pH/EC, water and feed review, root inspection, environment, pests, and standardized sampling.",
+            "Record a baseline and the intervention with the same method: Timeline: First observation, progression rate, stage, recent irrigation, environment, spray, transplant, and feed changes. | Tissue map: Node and leaf number, age class, upper/lower canopy, vein/margin/interveinal pattern, and photographs. | Population map: Plants affected, cultivar, zone, emitter, bench, room, edge pattern, and control plants.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Mobility classifications are generalizations across plant species. Cannabis symptom expression varies with genotype, stage, environment, severity, and combined stress."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Jones C. and Jacobsen J. Plant Nutrition and Soil Fertility. Montana State University Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Mobility classifications are generalizations across plant species. Cannabis symptom expression varies with genotype, stage, environment, severity, and combined stress.",
+        "Symptoms are not uniquely diagnostic, and classifications of elemental mobility depend on the biological system and transport pathway being described."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-131-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-131-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-131-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-132",
+      "title": "Solution pH and Root-Zone pH",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-132.json",
+      "prompts": [
+        "For \"Solution pH and Root-Zone pH\", explain the mechanism behind this objective: Measure and interpret solution and root-zone pH as distinct, logarithmic indicators tied to a defined sampling method and pH trajectory. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"pH 6 is the same in every system\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — The best pH target is a controlled operating range validated for the substrate, fertilizer, water, cultivar, and sampling method, not a single universal cannabis decimal. Build a verification plan using the lesson's record set (Meter control, Sample identity, Method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-132-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Measure and interpret solution and root-zone pH as distinct, logarithmic indicators tied to a defined sampling method and pH trajectory.",
+            "Use the lesson mechanism or workflow: pH affects nutrient speciation, solubility, microbial processes, root-surface chemistry, and transport, but a pH number without method and context is incomplete. Final solution pH can drift after mixing as temperature, gas exchange, reactions, biological activity, or precipitation proceed.",
+            "Select a discriminating observation or measurement: Meter control: Manufacturer/model, probe condition, calibration buffers, date, temperature, slope or pass check, and operator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-132-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: pH 6 is the same in every system: Availability, buffering, method, substrate, water, and fertilizer chemistry change interpretation.",
+            "Correct it using controlled lesson science: Input pH and root-zone pH are not interchangeable. Root uptake of nitrate and ammonium, alkalinity, irrigation fraction, substrate buffering, decomposition, nitrification, lime, root activity, and accumulated salts create a root-zone trajectory. A perfectly adjusted reservoir can still coexist with an out-of-range root zone.",
+            "Apply the stated transfer limit: Published pH ranges are method- and crop-system-specific. Cannabis-specific response curves across media, genotypes, and stages remain incomplete.",
+            "Name a measurement that could distinguish the explanations: Sample identity: Input, stock, reservoir, emitter, pore water, runoff, pour-through, slurry, or lab extract."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-132-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: The best pH target is a controlled operating range validated for the substrate, fertilizer, water, cultivar, and sampling method, not a single universal cannabis decimal.",
+            "Record a baseline and the intervention with the same method: Meter control: Manufacturer/model, probe condition, calibration buffers, date, temperature, slope or pass check, and operator. | Sample identity: Input, stock, reservoir, emitter, pore water, runoff, pour-through, slurry, or lab extract. | Method: Water ratio, equilibration time, irrigation timing, collection volume, temperature, and contamination controls.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published pH ranges are method- and crop-system-specific. Cannabis-specific response curves across media, genotypes, and stages remain incomplete."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "University of California Nursery and Floriculture Alliance (2024). pH Management in Liquid Feed for Nursery and Greenhouse Production.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Published pH ranges are method- and crop-system-specific. Cannabis-specific response curves across media, genotypes, and stages remain incomplete.",
+        "Values for root-zone and solution pH are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-132-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-132-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-132-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-133",
+      "title": "Alkalinity, Hardness, and Acid Requirement",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-133.json",
+      "prompts": [
+        "For \"Alkalinity, Hardness, and Acid Requirement\", explain the mechanism behind this objective: Separate alkalinity from pH and hardness, then calculate water-treatment need from laboratory chemistry under a controlled safety procedure. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"High pH means high alkalinity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Persistent upward media-pH drift can result from alkalinity even when every irrigation is adjusted to a familiar input pH. Treating only the displayed pH misses the continuing neutralizing load. Build a verification plan using the lesson's record set (Water report, Calculation, Equipment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-133-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate alkalinity from pH and hardness, then calculate water-treatment need from laboratory chemistry under a controlled safety procedure.",
+            "Use the lesson mechanism or workflow: pH describes current hydrogen-ion activity; alkalinity describes resistance to acidification. Water can have a similar pH but very different alkalinity and therefore produce very different substrate-pH drift. Hardness describes mainly Ca and Mg and is not a synonym for alkalinity, even though both may be reported as CaCO3 equivalents.",
+            "Select a discriminating observation or measurement: Water report: Alkalinity, bicarbonate/carbonate, pH, hardness, Ca, Mg, Na, Cl, sulfate, EC, and sampling date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-133-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: High pH means high alkalinity: The variables are related but distinct; alkalinity requires laboratory or titration measurement.",
+            "Correct it using controlled lesson science: A useful conversion is milliequivalents per litre = mg/L alkalinity as CaCO3 divided by 50. Acid requirement then depends on water volume, desired residual alkalinity, acid identity, concentration, purity, density, and neutralizing equivalents. A generic millilitres-per-gallon recommendation is unsafe and chemically unreliable.",
+            "Apply the stated transfer limit: Water chemistry changes seasonally and by source. Acid selection and system design require qualified, site-specific safety and engineering review; this lesson does not provide a handling recipe.",
+            "Name a measurement that could distinguish the explanations: Calculation: Source units, target residual alkalinity, flow or batch volume, acid product, equivalents, density, and independent check."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-133-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Persistent upward media-pH drift can result from alkalinity even when every irrigation is adjusted to a familiar input pH. Treating only the displayed pH misses the continuing neutralizing load.",
+            "Record a baseline and the intervention with the same method: Water report: Alkalinity, bicarbonate/carbonate, pH, hardness, Ca, Mg, Na, Cl, sulfate, EC, and sampling date. | Calculation: Source units, target residual alkalinity, flow or batch volume, acid product, equivalents, density, and independent check. | Equipment: Injector or batch tank, materials compatibility, backflow prevention, calibration, interlock, and maintenance.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Water chemistry changes seasonally and by source. Acid selection and system design require qualified, site-specific safety and engineering review; this lesson does not provide a handling recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "University of California Nursery and Floriculture Alliance (2024). pH Management in Liquid Feed for Nursery and Greenhouse Production.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Water chemistry changes seasonally and by source. Acid selection and system design require qualified, site-specific safety and engineering review; this lesson does not provide a handling recipe.",
+        "Values for alkalinity, bicarbonate, hardness, and acid demand are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-133-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-133-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-133-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-134",
+      "title": "Electrical Conductivity and Salinity",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-134.json",
+      "prompts": [
+        "For \"Electrical Conductivity and Salinity\", explain the mechanism behind this objective: Use EC as a temperature- and method-defined indicator of total ionic conductivity while separating it from specific nutrient concentration and crop diagnosis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"EC tells me how much fertilizer is present\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — EC is best used for formulation verification, spatial uniformity, root-zone trend detection, and deviation response. It is not a substitute for ion analysis or plant evidence. Build a verification plan using the lesson's record set (Instrument, Sample method, Results). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-134-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use EC as a temperature- and method-defined indicator of total ionic conductivity while separating it from specific nutrient concentration and crop diagnosis.",
+            "Use the lesson mechanism or workflow: EC responds to the concentration, charge, mobility, and temperature behavior of dissolved ions. It is fast and operationally useful, but it does not identify which ions are present. Two solutions can share the same EC while containing different amounts of N, K, Ca, Na, Cl, or bicarbonate.",
+            "Select a discriminating observation or measurement: Instrument: Model, cell constant, calibration standard, reference temperature, date, probe condition, and operator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-134-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: EC tells me how much fertilizer is present: It indicates total ionic conductivity, not fertilizer identity or individual nutrient concentration.",
+            "Correct it using controlled lesson science: Root-zone EC reflects fertilizer, source-water salts, substrate release, evaporation, plant uptake, irrigation distribution, sampling method, and dilution. High EC can reduce water uptake before visible burn appears. Low EC can indicate low fertilizer, high leaching, dilution, uptake, or a method difference. Interpretation therefore requires a baseline and a mass-balance context.",
+            "Apply the stated transfer limit: Crop response to EC depends on ion composition, root-zone water content, genotype, stage, climate, and sampling method. Universal cannabis EC targets are not scientifically justified.",
+            "Name a measurement that could distinguish the explanations: Sample method: Location, timing, collection or extraction method, volume, temperature, and irrigation context."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-134-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: EC is best used for formulation verification, spatial uniformity, root-zone trend detection, and deviation response. It is not a substitute for ion analysis or plant evidence.",
+            "Record a baseline and the intervention with the same method: Instrument: Model, cell constant, calibration standard, reference temperature, date, probe condition, and operator. | Sample method: Location, timing, collection or extraction method, volume, temperature, and irrigation context. | Results: EC in mS/cm or dS/m, pH, water temperature, replicate values, and control range.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Crop response to EC depends on ion composition, root-zone water content, genotype, stage, climate, and sampling method. Universal cannabis EC targets are not scientifically justified."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Crop response to EC depends on ion composition, root-zone water content, genotype, stage, climate, and sampling method. Universal cannabis EC targets are not scientifically justified.",
+        "Values for electrical conductivity and salinity are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-134-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-134-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-134-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-135.json",
+      "prompts": [
+        "For \"PPM Scales and Why EC Is More Transferable\", explain the mechanism behind this objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One ppm is one universal unit on every meter\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Many apparent feed-chart disagreements are unit disagreements. Converting every target into elemental concentration and EC prevents 500/700-scale errors and oxide-versus-element errors. Build a verification plan using the lesson's record set (Displayed unit, Conversion basis, Defined substance). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-135-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units.",
+            "Use the lesson mechanism or workflow: The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+            "Select a discriminating observation or measurement: Displayed unit: EC, microS/cm, mS/cm, dS/m, TDS, ppm, mg/L, mmol/L, or mass per volume.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-135-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+            "Correct it using controlled lesson science: At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+            "Apply the stated transfer limit: EC remains composition-dependent and cannot identify ions. For regulatory, research, or formulation decisions, use defined analytes and validated laboratory or gravimetric methods rather than a generic meter conversion.",
+            "Name a measurement that could distinguish the explanations: Conversion basis: 500, 640, 700, meter-specific factor, gravimetric TDS, or no conversion."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-135-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Many apparent feed-chart disagreements are unit disagreements. Converting every target into elemental concentration and EC prevents 500/700-scale errors and oxide-versus-element errors.",
+            "Record a baseline and the intervention with the same method: Displayed unit: EC, microS/cm, mS/cm, dS/m, TDS, ppm, mg/L, mmol/L, or mass per volume. | Conversion basis: 500, 640, 700, meter-specific factor, gravimetric TDS, or no conversion. | Defined substance: Elemental N/P/K/Ca/Mg or total dissolved solids; never record ppm without the subject.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: EC remains composition-dependent and cannot identify ions. For regulatory, research, or formulation decisions, use defined analytes and validated laboratory or gravimetric methods rather than a generic meter conversion."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "EC remains composition-dependent and cannot identify ions. For regulatory, research, or formulation decisions, use defined analytes and validated laboratory or gravimetric methods rather than a generic meter conversion.",
+        "Values for EC-derived ppm/TDS and concentration reporting are method- and context-dependent. Different extraction ratios, meters, conversion factors, or sampling locations can produce legitimately different numbers. A measured value does not by itself identify which nutrient is limiting or toxic, and universal thresholds should not be inferred without system-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-135-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-135-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-135-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-136.json",
+      "prompts": [
+        "For \"Nutrient Antagonism, Synergy, and Ratio Myths\", explain the mechanism behind this objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"There is one perfect Ca:Mg ratio\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When a tissue value falls after another nutrient increases, examine dilution by growth, analytical variability, root-zone change, and absolute supply before declaring antagonism. Build a verification plan using the lesson's record set (Absolute supply, Chemical context, Plant context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-136-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio.",
+            "Use the lesson mechanism or workflow: Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+            "Select a discriminating observation or measurement: Absolute supply: Each elemental concentration, water contribution, substrate pool, irrigation volume, and total mass.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-136-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+            "Correct it using controlled lesson science: A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+            "Apply the stated transfer limit: Interaction strength varies with species, genotype, substrate, ion activity, stage, and environment. Many cannabis ratio claims remain anecdotal and lack controlled dose-response evidence.",
+            "Name a measurement that could distinguish the explanations: Chemical context: pH, EC, alkalinity, ionic forms, chelates, precipitation, and exchange capacity."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-136-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When a tissue value falls after another nutrient increases, examine dilution by growth, analytical variability, root-zone change, and absolute supply before declaring antagonism.",
+            "Record a baseline and the intervention with the same method: Absolute supply: Each elemental concentration, water contribution, substrate pool, irrigation volume, and total mass. | Chemical context: pH, EC, alkalinity, ionic forms, chelates, precipitation, and exchange capacity. | Plant context: Genotype, stage, growth rate, roots, moisture, transpiration, and tissue sampling method.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Interaction strength varies with species, genotype, substrate, ion activity, stage, and environment. Many cannabis ratio claims remain anecdotal and lack controlled dose-response evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Interaction strength varies with species, genotype, substrate, ion activity, stage, and environment. Many cannabis ratio claims remain anecdotal and lack controlled dose-response evidence.",
+        "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-136-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-136-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-136-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-137.json",
+      "prompts": [
+        "For \"Fertigation Mixing Order and Precipitation Risk\", explain the mechanism behind this objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If each product dissolves alone, they can share a concentrate\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Precipitation silently changes the delivered formula, clogs emitters, distorts EC, damages injectors, and creates nonuniform deficiency even when the recipe calculation was correct. Build a verification plan using the lesson's record set (Water prerequisite, Product identity, Stock preparation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-137-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards.",
+            "Use the lesson mechanism or workflow: Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+            "Select a discriminating observation or measurement: Water prerequisite: Temperature, pH, alkalinity, hardness, Ca/Mg, sulfate, bicarbonate, EC, and filtration.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-137-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+            "Correct it using controlled lesson science: Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+            "Apply the stated transfer limit: This lesson defines controls, not a universal chemical recipe. Site procedures must follow product labels, SDSs, equipment manuals, qualified water analysis, and applicable worker-safety requirements.",
+            "Name a measurement that could distinguish the explanations: Product identity: Exact product, lot, analysis, solubility, compatibility chart, SDS, and expiry or storage state."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-137-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Precipitation silently changes the delivered formula, clogs emitters, distorts EC, damages injectors, and creates nonuniform deficiency even when the recipe calculation was correct.",
+            "Record a baseline and the intervention with the same method: Water prerequisite: Temperature, pH, alkalinity, hardness, Ca/Mg, sulfate, bicarbonate, EC, and filtration. | Product identity: Exact product, lot, analysis, solubility, compatibility chart, SDS, and expiry or storage state. | Stock preparation: Tank, water volume, product mass, sequence, mixing time, final volume, temperature, and operator.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: This lesson defines controls, not a universal chemical recipe. Site procedures must follow product labels, SDSs, equipment manuals, qualified water analysis, and applicable worker-safety requirements."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "This lesson defines controls, not a universal chemical recipe. Site procedures must follow product labels, SDSs, equipment manuals, qualified water analysis, and applicable worker-safety requirements.",
+        "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-137-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-137-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-137-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-138.json",
+      "prompts": [
+        "For \"Runoff, Pour-Through, Slurry, and Tissue Testing\", explain the mechanism behind this objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Runoff is a direct root-zone biopsy\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Choose one routine root-zone method appropriate to the substrate and container, train operators, and build method-specific control limits from healthy crops. Build a verification plan using the lesson's record set (Sampling plan, Root-zone method, Tissue method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-138-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods.",
+            "Use the lesson mechanism or workflow: Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+            "Select a discriminating observation or measurement: Sampling plan: Population, randomization, cultivar, stage, container, root zone, tissue organ, and replicate count.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-138-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+            "Correct it using controlled lesson science: Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+            "Apply the stated transfer limit: Validated cannabis tissue sufficiency ranges are limited and laboratory methods vary. Internal healthy-crop baselines and consistent procedures are often more defensible than generic charts.",
+            "Name a measurement that could distinguish the explanations: Root-zone method: Pre-irrigation, wait time, collection volume, dilution ratio, water quality, temperature, and extraction time."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-138-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Choose one routine root-zone method appropriate to the substrate and container, train operators, and build method-specific control limits from healthy crops.",
+            "Record a baseline and the intervention with the same method: Sampling plan: Population, randomization, cultivar, stage, container, root zone, tissue organ, and replicate count. | Root-zone method: Pre-irrigation, wait time, collection volume, dilution ratio, water quality, temperature, and extraction time. | Tissue method: Node or organ, age, number of plants, washing, handling, laboratory, digestion, and reporting units.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Validated cannabis tissue sufficiency ranges are limited and laboratory methods vary. Internal healthy-crop baselines and consistent procedures are often more defensible than generic charts."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidenceLimits": [
+        "Validated cannabis tissue sufficiency ranges are limited and laboratory methods vary. Internal healthy-crop baselines and consistent procedures are often more defensible than generic charts.",
+        "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-138-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-138-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-138-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-139.json",
+      "prompts": [
+        "For \"Deficiency, Toxicity, and Root-Cause Diagnosis\", explain the mechanism behind this objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A symptom chart gives a diagnosis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — The word lockout is not a sufficient diagnosis. Naming the mechanism determines whether the response is to change pH, remove excess salt, repair irrigation, improve roots, alter one ion, or do nothing. Build a verification plan using the lesson's record set (Case definition, System verification, Root/environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-139-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes.",
+            "Use the lesson mechanism or workflow: A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+            "Select a discriminating observation or measurement: Case definition: Plant IDs, cultivar, stage, onset, symptom pattern, severity scale, photographs, and affected percentage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-139-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+            "Correct it using controlled lesson science: Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+            "Apply the stated transfer limit: Visual and tissue responses vary with genotype, stage, severity, sampling, and combined stress. Laboratory results improve evidence but do not replace interpretation of the living system.",
+            "Name a measurement that could distinguish the explanations: System verification: Meter calibration, recipe calculation, stock and emitter pH/EC, injector, irrigation uniformity, and recent changes."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-139-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: The word lockout is not a sufficient diagnosis. Naming the mechanism determines whether the response is to change pH, remove excess salt, repair irrigation, improve roots, alter one ion, or do nothing.",
+            "Record a baseline and the intervention with the same method: Case definition: Plant IDs, cultivar, stage, onset, symptom pattern, severity scale, photographs, and affected percentage. | System verification: Meter calibration, recipe calculation, stock and emitter pH/EC, injector, irrigation uniformity, and recent changes. | Root/environment: Moisture, temperature, oxygen context, root appearance, VPD, light, pests, pathogens, and sprays.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Visual and tissue responses vary with genotype, stage, severity, sampling, and combined stress. Laboratory results improve evidence but do not replace interpretation of the living system."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidenceLimits": [
+        "Visual and tissue responses vary with genotype, stage, severity, sampling, and combined stress. Laboratory results improve evidence but do not replace interpretation of the living system.",
+        "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-139-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-139-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-139-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-140",
+      "title": "Nutrient Records, Trend Review, and Corrective Action",
+      "canonicalFile": "content/encyclopedia/volume-07/lessons/thc-enc-140.json",
+      "prompts": [
+        "For \"Nutrient Records, Trend Review, and Corrective Action\", explain the mechanism behind this objective: Convert fertility measurements into a controlled decision system with traceable formulas, trend limits, deviations, corrective action, and effectiveness review. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More data automatically improves decisions\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Good records expose slow drift before a room-wide symptom develops and allow a grower to separate cultivar response from water, injector, irrigation, or formulation changes. Build a verification plan using the lesson's record set (Batch genealogy, Delivery, Root-zone trend). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-140-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Convert fertility measurements into a controlled decision system with traceable formulas, trend limits, deviations, corrective action, and effectiveness review.",
+            "Use the lesson mechanism or workflow: A nutrient log is valuable only when records share units, methods, timing, and identities. Each batch links water source, fertilizer lots, elemental calculation, stock preparation, injector setting, emitter verification, irrigation volume, root-zone sample, environment, cultivar, stage, and plant response.",
+            "Select a discriminating observation or measurement: Batch genealogy: Water source, product and lot, recipe version, elemental calculation, stock IDs, operator, date, and volume.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-140-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More data automatically improves decisions: Uncontrolled units, methods, timestamps, and sample identities create noise rather than evidence.",
+            "Correct it using controlled lesson science: Trend review is stronger than isolated readings. Use method-specific control bands developed from validated recipes and healthy crops. Review spatial patterns by zone and temporal patterns by stage, dryback, source-water season, stock age, and operator. A statistical alarm still requires biological and operational interpretation.",
+            "Apply the stated transfer limit: Internal control ranges require enough consistent healthy-crop data and should be revised when genetics, media, water, lighting, climate, or analytical methods change. Correlation in production records does not by itself prove causation.",
+            "Name a measurement that could distinguish the explanations: Delivery: Injector calibration, emitter pH/EC, flow, uniformity, irrigation volume, frequency, drain, and exceptions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-140-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Good records expose slow drift before a room-wide symptom develops and allow a grower to separate cultivar response from water, injector, irrigation, or formulation changes.",
+            "Record a baseline and the intervention with the same method: Batch genealogy: Water source, product and lot, recipe version, elemental calculation, stock IDs, operator, date, and volume. | Delivery: Injector calibration, emitter pH/EC, flow, uniformity, irrigation volume, frequency, drain, and exceptions. | Root-zone trend: Method, locations, pH, EC, moisture or weight, temperature, roots, and control-band comparison.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Internal control ranges require enough consistent healthy-crop data and should be revised when genetics, media, water, lighting, climate, or analytical methods change. Correlation in production records does not by itself prove causation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484."
+      ],
+      "evidenceLimits": [
+        "Internal control ranges require enough consistent healthy-crop data and should be revised when genetics, media, water, lighting, climate, or analytical methods change. Correlation in production records does not by itself prove causation.",
+        "A response after a correction does not prove that the original hypothesis was the only cause, especially when multiple variables changed together. Laboratory and root-zone tests have sampling uncertainty, and interactions observed in one substrate, genotype, or fertilizer system may not transfer directly to another."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-140-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-140-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-140-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

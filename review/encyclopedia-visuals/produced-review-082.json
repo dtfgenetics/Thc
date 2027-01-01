@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-082",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_05_comparison-or-contrast.png",
+      "candidateSha256": "d947dd59565155cbdd502645c2af1238bc1bfb7a23f7cdd9ea15ecd5a3a6ad34",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Canopy Depth and Light Attenuation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "72f0ea84b63d89542d91d589d82e5977cf9b557ea92ca2c31f9289e065f9fca2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Canopy Depth and Light Attenuation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_07_environment-or-cultivation-context.png",
+      "candidateSha256": "2cf408a15af2e88f2939eb7aaf151f6d404960d0e966c69257cc2278846c0434",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Canopy Depth and Light Attenuation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_08_microscopy-or-detail-view.png",
+      "candidateSha256": "14e42a6487b9922d1177bbc3ab4fbd7d5aeb3919d1e317f8a0ba9721ffe30a15",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Canopy Depth and Light Attenuation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_09_misconception-correction.png",
+      "candidateSha256": "f7842f692f46bd25e795dc5c9b24527d54c52d3ac859234b54710c900456297f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Canopy Depth and Light Attenuation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-195",
+      "visualTaskId": "THC-ENC-195:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Canopy Depth and Light Attenuation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Canopy Depth and Light Attenuation. Objective: Measure how light decreases through a cannabis canopy and use canopy depth, PPFD profiles, and tissue response to distinguish productive leaf area from deeply shaded growth. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-195_10_summary-reference-graphic.png",
+      "candidateSha256": "48696d8f41a429bd02685db7df795023cf12248bbce4c49cc2db9ab2cc533415",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-195_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Canopy Depth and Light Attenuation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Canopy Depth and Light Attenuation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "canopy depth",
+        "light attenuation",
+        "PPFD",
+        "extinction coefficient",
+        "sunfleck"
+      ],
+      "accuracyRequirements": [
+        "Light typically declines with depth because upper leaves intercept part of the incoming radiation before it can reach lower layers. The decline is not a simple fixed percentage per node or per centimeter.",
+        "Leaf angle, leaf-area density, branch arrangement, fixture geometry, side lighting, reflective surfaces, and plant movement all influence the light profile. Two canopies of equal height can therefore have very different internal photon distributions.",
+        "Canopy-light models often describe attenuation with exponential relationships related to cumulative leaf area. These models are useful concepts, but their coefficients must be measured or justified for the actual canopy rather than copied as universal cannabis values."
+      ],
+      "misconceptionGuards": [
+        "Cannabis light intensity drops by one fixed percentage at every node: Light attenuation depends on interception, scattering and leaf arrangement; no fixed per-node fraction follows from plant anatomy.",
+        "Canopy height alone determines light penetration: Leaf area, orientation and spatial distribution affect optical depth independently of canopy height."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports positional and architecture-related differences within large cannabis plants.",
+        "Peer-reviewed cannabis lighting studies support measuring photon environment and crop response across controlled conditions; their treatment-specific PPFD results are not converted here into a universal canopy-depth rule.",
+        "General canopy-radiation literature provides the conceptual basis for leaf-area-dependent attenuation and extinction coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0077"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_01_core-concept-overview.png",
+      "candidateSha256": "6565461c67192c1782ab12b17d6fee6f0256c140fc9c8ccaefc572f9ab2bee5b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "4d1ba5da07e32605431d94599327e9707b74ed008796ee02dac11a5bde355300",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "3ed7849e31b9ad99c613e08480ed15781246002f71574c909d4eb0d6f6c9c0a4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_04_measurement-or-data-reference.png",
+      "candidateSha256": "738f1c16c3ea714b74a25a42d2e2b4aff02818733c0d65d0fbd175e0b9265894",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_05_comparison-or-contrast.png",
+      "candidateSha256": "952e16bea3edc8fe1ba3d4df8c6bb05cc7da61411b67bdc443cf5470369c7e0c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "69a35967162d6bdac34fceb7c861f2c63f380b526ef91be2aa868e17161be020",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_07_environment-or-cultivation-context.png",
+      "candidateSha256": "1ddcac6079868456aa4dc295010af5730d1ad2b0adfc5930fa58174de082625f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_08_microscopy-or-detail-view.png",
+      "candidateSha256": "88b6d3736f279546de28a0b6c1679b5cc3ae6d48f3d8431c114d781c51f6cd60",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_09_misconception-correction.png",
+      "candidateSha256": "c9cf9f9da6c243f20535ab014c447f1501b3f69d654dbc8abe7d21abd1caeea7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-196",
+      "visualTaskId": "THC-ENC-196:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Horizontal Versus Vertical Canopies",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Horizontal Versus Vertical Canopies. Objective: Compare horizontal and vertically distributed canopy architectures by light interception, access, support, airflow, and measurement needs rather than assuming one geometry is universally superior. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-196_10_summary-reference-graphic.png",
+      "candidateSha256": "583d3d13b84942b30ba6c84dfd0ede0d0ca897cde5871627d90ff0c84db77d14",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-196_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Horizontal Versus Vertical Canopies: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Horizontal Versus Vertical Canopies — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "horizontal canopy",
+        "vertical canopy",
+        "lighting geometry",
+        "projected canopy area",
+        "surface-to-volume relationship"
+      ],
+      "accuracyRequirements": [
+        "Canopy geometry changes which leaves face the dominant light field. A shallow horizontal canopy can place many shoot tips at similar distance from overhead fixtures, while a vertical canopy requires lighting and measurement strategies that account for a larger height range or side-facing surfaces.",
+        "Uniform height does not guarantee uniform photon exposure. Fixture layout, overlap, leaf angle, branch density, wall reflections, edge effects, and plant-to-plant variation can still create substantial spatial differences.",
+        "Vertical distribution can increase usable plant surface in some layouts, but it can also create deeper shaded zones, more complex structural support, and harder-to-measure light fields if illumination is not matched to the geometry."
+      ],
+      "misconceptionGuards": [
+        "A flat canopy always receives perfectly uniform light: A flat surface can receive spatially variable irradiance because sources have different positions and angular distributions.",
+        "Vertical growing automatically creates more usable yield from the same lighting power: Geometry alone does not establish energy conversion efficiency or biological productivity; these require independent measurements."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports the importance of architecture and within-canopy position.",
+        "Cannabis lighting literature supports matching photon measurements to crop geometry; treatment-specific results are not generalized into a universal horizontal-versus-vertical recommendation.",
+        "General controlled-environment horticulture literature provides system-level context for surface orientation, lighting geometry, and area-normalized comparisons."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-056",
+          "ENC-AUTH-060"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0078"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_01_core-concept-overview.png",
+      "candidateSha256": "ab351f367385c48a25f4c174a6d0d6c3679017abe7931c865eab882323cabaa5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Airflow Through Dense Canopies: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Airflow Through Dense Canopies — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "be0e9508eb40c70937f18505647863365eb5f7ce297da3a617b1d0dedaf01cf8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Airflow Through Dense Canopies: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Airflow Through Dense Canopies — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7425a82f47915d83f589ef12b3cb97fdf0ece2ac3fc950ed368cf07cdc096507",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Airflow Through Dense Canopies: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Airflow Through Dense Canopies — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_04_measurement-or-data-reference.png",
+      "candidateSha256": "59d2a0c2e45396f055a5ae11f7d248b95ff796911a1e5accf2dcc045286d1fdc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Airflow Through Dense Canopies: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Airflow Through Dense Canopies — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_05_comparison-or-contrast.png",
+      "candidateSha256": "7f246904d62e98ab08e8664d8f4dfb6a5f3ef4c568fea60c6a777d18b200ccdf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Airflow Through Dense Canopies: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Airflow Through Dense Canopies — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "2a1dda071bc382581df4461ba13b393d0dde0f895e11ebd099ee9680a5e84e8c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Airflow Through Dense Canopies: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Airflow Through Dense Canopies — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_07_environment-or-cultivation-context.png",
+      "candidateSha256": "7b276520d8e5d4855cf133d95b4d2aab53373243059f01200937dc546d0e7720",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Airflow Through Dense Canopies: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Airflow Through Dense Canopies — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-197",
+      "visualTaskId": "THC-ENC-197:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Airflow Through Dense Canopies",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Airflow Through Dense Canopies. Objective: Explain how canopy density alters air movement, leaf boundary layers, humidity, and drying, then use mapped observations to identify stagnant zones without treating stronger fan speed as the universal solution. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-197_08_microscopy-or-detail-view.png",
+      "candidateSha256": "61d51a81df4585c42de193c07d76a4fdb48c6824181fc2635bad968ce8f4a661",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-197_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Airflow Through Dense Canopies: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Airflow Through Dense Canopies — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "boundary layer",
+        "air velocity",
+        "vapor-pressure gradient",
+        "leaf wetness duration",
+        "stagnant zone"
+      ],
+      "accuracyRequirements": [
+        "Leaves slow and redirect moving air. As canopy density increases, external air motion can be strongly attenuated inside foliage even when air movement feels substantial above the canopy.",
+        "Air motion reduces the thickness of leaf boundary layers, which can alter sensible heat transfer, carbon-dioxide exchange, and transpiration. The response is linked to leaf temperature, stomatal behavior, humidity, and water status rather than fan speed alone.",
+        "Dense or poorly mixed canopy zones can retain higher local humidity and remain wet longer after irrigation splash, condensation, or foliar moisture. Extended moisture persistence can increase disease risk when a susceptible host and pathogen are also present."
+      ],
+      "misconceptionGuards": [
+        "If leaves at the canopy top are moving, airflow is adequate everywhere: Visible motion at one location does not establish air velocity elsewhere because obstructions alter local flow.",
+        "More fan speed is always better: Increasing velocity changes mechanical loading and boundary-layer transport; biological responses are not necessarily monotonic."
+      ],
+      "sourceAnchors": [
+        "Buirs L, Lung S, Punja ZK. (2025). The epidemiology and management of Botrytis cinerea causing bud rot on greenhouse cultivated cannabis (Cannabis sativa L.). Canadian Journal of Plant Pathology 47(5):443–463. doi:10.1080/07060661.2025.2478250. Cannabis greenhouse evidence linking inflorescence microclimate and air circulation with bud-rot outcomes in the studied system; fan placement and response remain facility- and cultivar-specific.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. doi:10.3390/plants10091834. Cannabis-specific evidence that shoot architecture creates within-canopy microclimate and chemical gradients; it does not define a universal airflow velocity.",
+        "Boundary-layer, heat-transfer, and vapor-transport principles are applied as general plant physics; public guidance therefore requires mapped canopy measurements rather than a fixed fan-speed prescription."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-029"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0040"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}
