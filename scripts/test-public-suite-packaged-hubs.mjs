@@ -107,6 +107,11 @@ try {
   }
   fs.copyFileSync(path.join(root, 'scripts/wordpress_suite_registry_patch.py'), path.join(fixtureScripts, 'wordpress_suite_registry_patch.py'));
   fs.cpSync(path.join(root, 'site/deployment'), path.join(temporary, 'site/deployment'), { recursive: true });
+  // The assembler validates exact artwork bytes against its own repository root.
+  fs.copyFileSync(path.join(root, 'scripts/directory_artwork_scope.py'), path.join(fixtureScripts, 'directory_artwork_scope.py'));
+  fs.mkdirSync(path.join(temporary, 'data'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'data/directory-artwork.json'), path.join(temporary, 'data/directory-artwork.json'));
+  fs.cpSync(path.join(root, 'site/public-route-patch/directory-artwork'), path.join(temporary, 'site/public-route-patch/directory-artwork'), { recursive: true });
   const report = execFileSync(python, [path.join(fixtureScripts, 'assemble-wordpress-suite-v2.py'), output], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 60000 });
   assert.match(report, /base_sha256=ce032fd96fa576bd4f485f22eedf7209fa444bd784bcb6acea2af7216446a34b/);
   execFileSync(process.execPath, ['--check', output], { windowsHide: true, timeout: 60000 });
