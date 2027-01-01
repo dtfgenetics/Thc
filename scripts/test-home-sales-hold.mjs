@@ -8,14 +8,21 @@ assert.equal(purchaseLinks.length, 0, 'Homepage must not link directly to purcha
 assert.match(html, /Seed sales temporarily on hold/i, 'Homepage must explicitly communicate the sales hold');
 assert.match(html, /href="\/seeds\/"/, 'Genetics library must remain accessible');
 
-const geneticsLinks = [...html.matchAll(/<a class="text-link" href="\/seeds\/">Explore genetics/g)];
-assert.equal(geneticsLinks.length, 3, 'All three strain-card CTAs must lead to informational genetics');
-console.log('Homepage sales-hold contract passed: no purchasing CTAs, three genetics links, visible hold notice.');
+assert.doesNotMatch(html, /Current releases|Featured genetics|release-card|release-grid|release-meta/i, 'No seed listings or release cards may appear on the homepage during the sales hold');
+console.log('Homepage sales-hold contract passed: no purchasing CTAs or seed listings, visible hold notice.');
 
 const registry = JSON.parse(readFileSync(resolve('data/public-navigation.json'), 'utf8'));
 const nav = html.match(/<nav class="home-destinations" aria-label="Explore DTF Genetics">([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(nav, 'Homepage must contain a visible navigation landmark near its heading');
-assert.ok(html.indexOf('class="home-destinations"') < html.indexOf('aria-labelledby="dtf-releases-title"'), 'Navigation must precede featured genetics');
+assert.ok(html.indexOf('class="home-search"') < html.indexOf('class="home-destinations"'), 'Search must precede discovery links');
+assert.match(html, /<form class="home-search" role="search" method="get" action="\/"[^>]*>/, 'Homepage search must use the shared native WordPress query contract');
+assert.match(html, /<input id="dtf-home-search-query" name="s" type="search"[^>]*required maxlength="120">/);
+assert.match(html, /<label for="dtf-home-search-query">/);
+const lab = nav.match(/<section class="lab-group"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(lab, 'THC Lab must group the learning, academy, tools, and atlas links');
+for (const route of ['/learn/', '/courses/', '/tools/', '/atlas/', '/terpene-atlas/', '/applied-learning/']) {
+  assert.ok(lab.includes('href="' + route + '"'), 'THC Lab missing ' + route);
+}
 const routes = [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
 const primary = [...nav.matchAll(/<a class="destination-primary" href="([^"]+)"/g)].map(match => match[1]);
 const expectedPrimary = registry.primaryNavigation.filter(item => !['home', 'shop'].includes(item.id)).map(item => item.route);
