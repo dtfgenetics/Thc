@@ -513,7 +513,8 @@ if (!homeMarkup.includes('Seed sales temporarily on hold')) {
   throw new Error('Seed-sales hold: refusing to republish a homepage without the visible hold notice');
 }
 if (!homeMarkup.includes('data-dtf-home-design="thc-lab-v1"') ||
-    !homeMarkup.includes('class="lab-group"') ||
+    !homeMarkup.includes('class="dtf-directory-grid"') ||
+    !homeMarkup.includes('href="/learn/"') ||
     /(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(homeMarkup)) {
   throw new Error('Seed-sales hold: refusing to publish stale homepage seed listings or an unrecognized THC Lab design');
 }
