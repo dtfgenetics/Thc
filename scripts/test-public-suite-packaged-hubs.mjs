@@ -93,6 +93,7 @@ const hubArt = '/games/assets/high-land-board-hub-720.webp';
 const hubArtBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', hubArt.slice(1)));
 const atlasAsset = '/assets/education/infographics/chlorosis-pattern-check.svg';
 const atlasBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', atlasAsset.slice(1)));
+const directoryArtwork = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'data/directory-artwork.json'), 'utf8'))).map(entry => [entry, fs.readFileSync(path.join(root, 'site/public-route-patch', entry.slice(1)))]));
 let assembled, resourceAssembled, productionAssembled;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'dtf-hub-transaction-'));
 try {
@@ -159,6 +160,10 @@ ${anchor}`);
     console: { log: message => messages.push(String(message)), warn() {}, error() {} },
     fetch: async (url, settings) => {
       calls.push('fetch:' + new URL(url).pathname);
+      if (directoryArtwork.has(new URL(url).pathname)) {
+        assert.equal(settings.redirect, 'error');
+        return { status: 200, url, headers: { get: name => name === 'content-type' ? 'image/webp' : null }, body: [directoryArtwork.get(new URL(url).pathname)] };
+      }
       if (new URL(url).pathname === hubArt) {
         return { status: 200, url, headers: { get: () => 'image/webp' }, body: [hubArtBytes], ...hubArtResponse };
       }
