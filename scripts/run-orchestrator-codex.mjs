@@ -12,7 +12,7 @@ const MARKER = /<!-- worker-orchestrator:(\{.*?\}) -->/s
 export function parseOptions(argv) {
   const values = {}
   const flags = new Set(['execute', 'provision', 'help'])
-  const allowed = new Set([...flags, 'issue', 'repo', 'checkout', 'timeout-minutes', 'heartbeat-seconds', 'executor-id'])
+  const allowed = new Set([...flags, 'issue', 'repo', 'checkout', 'timeout-minutes', 'heartbeat-seconds', 'executor-id', 'provider', 'model'])
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith('--')) throw new Error(`Unexpected argument: ${argv[i]}`)
     const [key, ...parts] = argv[i].slice(2).split('=')
@@ -31,7 +31,12 @@ export function parseOptions(argv) {
   if (!Number.isFinite(heartbeatSeconds) || heartbeatSeconds < 5 || heartbeatSeconds > 300) throw new Error('--heartbeat-seconds must be between 5 and 300')
   if (values.execute && !values.checkout) throw new Error('--execute requires an explicitly isolated --checkout')
   if (values['executor-id'] && !/^[A-Za-z0-9_-]{1,100}$/.test(values['executor-id'])) throw new Error('--executor-id must use 1–100 letters, numbers, underscores or hyphens')
-  return { issue, repository, execute: Boolean(values.execute), provision: Boolean(values.provision), checkout: values.checkout ? path.resolve(values.checkout) : null, timeoutMinutes, heartbeatSeconds, executorId: values['executor-id'] || `codex-${randomUUID()}` }
+  const provider = values.provider || 'codex-cli'
+  const model = values.model || null
+  if (!['codex-cli', 'ollama'].includes(provider)) throw new Error('Unsupported provider')
+  if (provider === 'ollama' && !model) throw new Error('Ollama requires an explicit --model')
+  if (model && !/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(model)) throw new Error('Invalid model identifier')
+  return { provider, model, issue, repository, execute: Boolean(values.execute), provision: Boolean(values.provision), checkout: values.checkout ? path.resolve(values.checkout) : null, timeoutMinutes, heartbeatSeconds, executorId: values['executor-id'] || `codex-${randomUUID()}` }
 }
 
 export function repositoryFromRemote(remote) {
@@ -176,13 +181,20 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   validateCandidate(packet, job, options, { ...local, remoteHead, controlRoot, configuredMaxAttempts })
   const ttlMs = Date.parse(job.lease.expiresAt) - Date.now()
   if (options.heartbeatSeconds * 1_000 >= ttlMs / 2) throw new Error('Lease is too close to expiry for this heartbeat interval; reconcile first')
-  await checked('codex', ['login', 'status'])
+  const provider = options.provider || 'codex-cli'
+  if (!['codex-cli', 'ollama'].includes(provider)) throw new Error('Unsupported provider')
+  const modelArgs = options.model ? ['--model', options.model] : []
+  if (provider === 'ollama') {
+    if (!options.model || !/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/.test(options.model)) throw new Error('Ollama requires a valid explicit model')
+    await checked('ollama', ['show', options.model], { env: { ...env, OLLAMA_HOST: 'http://127.0.0.1:11434' } })
+  } else await checked('codex', ['login', 'status'])
+  const providerArgs = provider === 'ollama' ? ['--oss', '--local-provider', 'ollama', ...modelArgs] : modelArgs
   const gitPath = await git(['rev-parse', '--git-path', 'orchestrator-runs'])
   const evidenceDir = path.resolve(options.checkout, gitPath, options.executorId)
   fs.mkdirSync(evidenceDir, { recursive: true })
   write(path.join(evidenceDir, 'packet.json'), JSON.stringify(packet, null, 2))
   write(path.join(evidenceDir, 'prompt.md'), buildPrompt(packet, options))
-  const claimed = await protocol('claim', [`--executor-id=${options.executorId}`, '--provider=codex-cli'])
+  const claimed = await protocol('claim', [`--executor-id=${options.executorId}`, `--provider=${provider === 'ollama' ? 'codex-cli-ollama' : 'codex-cli'}`])
   // Claim re-reads the durable issue. Never execute an assignment inspected before
   // that read if its repository, branch, scope or verification has since changed.
   try { packet = validateClaim(packet, job, claimed, options) }
@@ -199,7 +211,7 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   const heartbeat = () => {
     if (heartbeatBusy || heartbeatFailure) return heartbeatPending
     heartbeatBusy = true
-    heartbeatPending = protocol('heartbeat', [...identity, '--progress=codex-executor-running']).catch(error => { heartbeatFailure = error; abort.abort() }).finally(() => { heartbeatBusy = false })
+    heartbeatPending = protocol('heartbeat', [...identity, `--progress=${provider}-executor-running`]).catch(error => { heartbeatFailure = error; abort.abort() }).finally(() => { heartbeatBusy = false })
     return heartbeatPending
   }
   await heartbeat()
@@ -208,8 +220,8 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   process.once('SIGINT', interrupted); process.once('SIGTERM', interrupted)
   try {
     if (heartbeatFailure) throw heartbeatFailure
-    childResult = await run('codex', ['exec', '--cd', options.checkout, '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '--json', '--output-last-message', path.join(evidenceDir, 'final.md'), '-'], {
-      cwd: options.checkout, env: standaloneWorkerEnvironment(process.env, packet.repository), input: buildPrompt(packet, options), signal: abort.signal,
+    childResult = await run('codex', ['exec', ...providerArgs, '--cd', options.checkout, '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '--json', '--output-last-message', path.join(evidenceDir, 'final.md'), '-'], {
+      cwd: options.checkout, env: { ...standaloneWorkerEnvironment(process.env, packet.repository), ...(provider === 'ollama' ? { OLLAMA_HOST: 'http://127.0.0.1:11434' } : {}) }, input: buildPrompt(packet, options), signal: abort.signal,
       stdoutPath: path.join(evidenceDir, 'events.jsonl'), stderrPath: path.join(evidenceDir, 'stderr.log'), timeoutMs: options.timeoutMinutes * 60_000,
     })
   } catch (error) { runFailure = error }
@@ -225,7 +237,7 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
   const identityChanged = finalBranch !== packet.branch.name || repositoryFromRemote(finalRemote) !== packet.repository.toLowerCase()
   const status = await git(['status', '--porcelain'])
   write(path.join(evidenceDir, 'candidate.patch'), await git(['diff', 'HEAD', '--binary']))
-  const report = { ...plan, packet, executorId: options.executorId, leaseId, finishedAt: now().toISOString(), head, status, evidenceDir, process: childResult || null, error: heartbeatFailure?.message || runFailure?.message || null, verified: false, prCreated: false }
+  const report = { ...plan, provider, model: options.model || null, packet, executorId: options.executorId, leaseId, finishedAt: now().toISOString(), head, status, evidenceDir, process: childResult || null, error: heartbeatFailure?.message || runFailure?.message || null, verified: false, prCreated: false }
   write(path.join(evidenceDir, 'result.json'), JSON.stringify(report, null, 2))
   if (heartbeatFailure) throw new Error(`Lease heartbeat failed; executor stopped and work preserved at ${evidenceDir}. Reconcile before resuming: ${heartbeatFailure.message}`)
   const failure = runFailure?.message || childResult?.stopReason || (identityChanged ? 'candidate-repository-or-branch-changed' : null) || (childResult?.code !== 0 ? `codex-exit-${childResult?.code}` : null)
@@ -240,7 +252,7 @@ export async function executeJob(options, { run = runCommand, controlRoot = root
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const options = parseOptions(process.argv.slice(2))
-    if (options.help) console.log('node scripts/run-orchestrator-codex.mjs --issue N [--repo owner/repo] [--execute --checkout /isolated/job/worktree] [--provision] [--timeout-minutes 45]')
+    if (options.help) console.log('node scripts/run-orchestrator-codex.mjs --issue N [--repo owner/repo] [--execute --checkout /isolated/job/worktree] [--provision] [--timeout-minutes 45] [--provider codex-cli|ollama] [--model MODEL]')
     else console.log(JSON.stringify(await executeJob(options), null, 2))
   } catch (error) { console.error(error.message); process.exitCode = 1 }
 }

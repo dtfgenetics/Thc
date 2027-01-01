@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createHash, randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
-import { executeJob, repositoryFromRemote, runCommand } from './run-orchestrator-codex.mjs'
+import { executeJob, repositoryFromRemote, runCommand, parseOptions } from './run-orchestrator-codex.mjs'
 import { selectDispatchClaims } from './orchestrator/dispatch-selection.mjs'
 import { assertSetupOnly, setupIssueDigest, setupAssignmentDigest, assertEmptySetupCheckout } from './orchestrator/setup-recovery.mjs'
 
@@ -16,7 +16,7 @@ const directoryIdentity = directory => process.platform === 'win32' ? path.resol
 
 export function parseCycleOptions(argv) {
   const values = {}, flags = new Set(['execute', 'resume', 'help'])
-  const names = new Set([...flags, 'issue', 'repo', 'work-root', 'timeout-minutes', 'setup-checkout'])
+  const names = new Set([...flags, 'issue', 'repo', 'work-root', 'timeout-minutes', 'setup-checkout', 'provider', 'model'])
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith('--')) throw new Error(`Unexpected argument: ${argv[i]}`)
     const [name, ...parts] = argv[i].slice(2).split('=')
@@ -30,7 +30,8 @@ export function parseCycleOptions(argv) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('--repo must be owner/name')
   if (!Number.isFinite(timeoutMinutes) || timeoutMinutes < 3 || timeoutMinutes > 180) throw new Error('--timeout-minutes must be between 3 and 180 so execution and publication both have a budget')
   if (values['setup-checkout'] && !values.resume) throw new Error('--setup-checkout requires explicit --resume and an inspected isolated checkout')
-  return { issue, repository, timeoutMinutes, execute: Boolean(values.execute), resume: Boolean(values.resume), setupCheckout: values['setup-checkout'] ? path.resolve(values['setup-checkout']) : null, workRoot: path.resolve(values['work-root'] || path.join(os.homedir(), '.codex', 'orchestrator-worktrees')) }
+  const { provider, model } = parseOptions([`--issue=${issue}`, ...(values.provider ? [`--provider=${values.provider}`] : []), ...(values.model ? [`--model=${values.model}`] : [])])
+  return { provider, model, issue, repository, timeoutMinutes, execute: Boolean(values.execute), resume: Boolean(values.resume), setupCheckout: values['setup-checkout'] ? path.resolve(values['setup-checkout']) : null, workRoot: path.resolve(values['work-root'] || path.join(os.homedir(), '.codex', 'orchestrator-worktrees')) }
 }
 
 function marker(body, expression) {
@@ -128,7 +129,13 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
   // Credentials and runner binaries must exist before a ready job acquires a lease.
   await checked('git', ['--version'])
   await checked('gh', ['auth', 'status'])
-  await checked('codex', ['login', 'status'])
+  const { provider, model } = parseOptions([`--issue=${options.issue}`, ...(options.provider ? [`--provider=${options.provider}`] : []), ...(options.model ? [`--model=${options.model}`] : [])])
+  if (inspection.disposition !== 'publish-existing') {
+    if (provider === 'ollama') {
+      await checked('codex', ['--version'])
+      await checked('ollama', ['show', model], { env: { ...env, OLLAMA_HOST: 'http://127.0.0.1:11434' } })
+    } else await checked('codex', ['login', 'status'])
+  }
   for (const repository of new Set([options.repository, assignment.repository])) {
     const permissions = await ghJson(['api', `repos/${repository}`, '--jq', '.permissions'])
     if (!permissions?.push) throw new Error(`Authenticated runner lacks write permission for ${repository}; no dispatch performed`)
@@ -218,7 +225,7 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
     const minutes = Math.floor(remainingMs() / 60_000) - reserve
     if (minutes < 1) throw new Error('Insufficient cycle budget to attach a worker; preserve the leased job for explicit --resume')
     onPhase('executor')
-    candidate = await execute({ issue: options.issue, repository: options.repository, checkout, execute: true, provision: false, timeoutMinutes: minutes, heartbeatSeconds: 60, executorId: `codex-${randomUUID()}` }, { controlRoot })
+    candidate = await execute({ provider, model, issue: options.issue, repository: options.repository, checkout, execute: true, provision: false, timeoutMinutes: minutes, heartbeatSeconds: 60, executorId: `codex-${randomUUID()}` }, { controlRoot })
   }
   const publicationBudget = remainingMs() / 60_000
   onPhase('publication')
@@ -229,7 +236,7 @@ export async function runCycle(options, { controlRoot = root, run = runCommand, 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const options = parseCycleOptions(process.argv.slice(2))
-    if (options.help) console.log('node scripts/run-orchestrator-cycle.mjs --issue N [--repo owner/repo] [--execute] [--resume] [--work-root /isolated/root] [--timeout-minutes 60]')
+    if (options.help) console.log('node scripts/run-orchestrator-cycle.mjs --issue N [--repo owner/repo] [--execute] [--resume] [--work-root /isolated/root] [--timeout-minutes 60] [--provider codex-cli|ollama] [--model MODEL]')
     else console.log(JSON.stringify(await runCycle(options), null, 2))
   } catch (error) { console.error(error.message); process.exitCode = 1 }
 }
