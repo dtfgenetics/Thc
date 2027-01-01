@@ -1586,8 +1586,34 @@
     },
     "genetics": {
       "route": "/seeds/",
-      "tiles": [],
-      "note": "Subdirectory routes require verification; no commerce tiles."
+      "tiles": [
+        {
+          "id": "breeding-education",
+          "label": "Genetics & Breeding Education",
+          "route": "/learn/genetics-breeding/",
+          "artwork": "breeding-programs",
+          "parent": "genetics",
+          "keywords": [
+            "genetics",
+            "breeding",
+            "education",
+            "inheritance"
+          ]
+        },
+        {
+          "id": "grow-records",
+          "label": "Grow Records",
+          "route": "/growlens/",
+          "artwork": null,
+          "parent": "genetics",
+          "keywords": [
+            "phenotype",
+            "observations",
+            "grow records"
+          ]
+        }
+      ],
+      "note": "Existing educational and observation destinations; dedicated genetics subdirectories remain unverified. No commerce tiles."
     },
     "community": {
       "route": "/community/",
