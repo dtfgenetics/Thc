@@ -121,6 +121,8 @@ await writeFile(join(backupDir, `learn-page-${page.id}-before.json`), `${JSON.st
 
 let content = raw(page.content);
 content = stripStyle(content, styleId);
+// Remove the entire owned disclosure, including expanded references nested inside it.
+content = content.replace(/<details class="dtf-learning-map-disclosure">[\s\S]*?<\/details>/g, '');
 content = stripMarked(content, startMarker, endMarker);
 
 const directoryLayout = content.includes('class="dtf-learn-directory"') && content.includes('data-dtf-layout="learn-v3"');
