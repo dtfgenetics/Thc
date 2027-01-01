@@ -1,111 +1,81 @@
 <!-- production-reconcile: 2026-10-06 -->
-<!-- DTFSeeds.com homepage visual reset: self-contained, mobile-first, no unapproved media dependencies. -->
+<!-- Canonical homepage: THC Lab discovery; stable public route ownership. -->
 <style id="dtf-home-v2-css">
-.dtf-home-v2{--bg:#07170f;--bg2:#0c2417;--panel:#102d1d;--panel2:#153824;--paper:#f5f1e6;--ink:#102b1a;--text:#f7f4ea;--muted:#b8c7bc;--muted-dark:#607065;--gold:#d5b15a;--gold2:#f0d887;--green:#6f9847;--line:rgba(255,255,255,.12);--line-gold:rgba(213,177,90,.34);--max:1240px;--shadow:0 24px 70px rgba(0,0,0,.24);margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+.dtf-home-v2{--bg:#07170f;--panel:#102d1d;--text:#f7f4ea;--muted:#b8c7bc;--gold2:#f0d887;--line:rgba(255,255,255,.15);--line-gold:rgba(213,177,90,.36);--max:1180px;margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .dtf-home-v2 *{box-sizing:border-box;min-width:0}
-.dtf-home-v2 a{color:inherit;text-underline-offset:3px}
-.dtf-home-v2 .wrap{width:min(var(--max),calc(100% - clamp(24px,5vw,64px)));margin-inline:auto}
-.dtf-home-v2 .hero{position:relative;padding:clamp(64px,9vw,124px) 0 clamp(58px,8vw,100px);background:radial-gradient(circle at 82% 10%,rgba(213,177,90,.20),transparent 28%),radial-gradient(circle at 8% 86%,rgba(111,152,71,.17),transparent 30%),linear-gradient(145deg,#04110a 0%,#081b11 52%,#10311f 100%)}
-.dtf-home-v2 .hero:after{content:"DTF";position:absolute;right:-.04em;bottom:-.18em;color:rgba(255,255,255,.028);font-weight:950;font-size:clamp(11rem,29vw,30rem);line-height:.8;letter-spacing:-.08em;pointer-events:none}
-.dtf-home-v2 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:clamp(34px,6vw,88px);align-items:end}
-.dtf-home-v2 .kicker,.dtf-home-v2 .section-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;color:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-.dtf-home-v2 .kicker:before,.dtf-home-v2 .section-kicker:before{content:"";width:28px;height:1px;background:var(--gold)}
-.dtf-home-v2 h1,.dtf-home-v2 h2,.dtf-home-v2 h3{margin:0;font-family:"Arial Narrow","Roboto Condensed",Inter,sans-serif;text-transform:uppercase;text-wrap:balance}
-.dtf-home-v2 h1{max-width:11ch;font-size:clamp(3.25rem,8vw,7.25rem);line-height:.88;letter-spacing:-.048em}
-.dtf-home-v2 h2{font-size:clamp(2.2rem,4.6vw,4.5rem);line-height:.95;letter-spacing:-.035em}
-.dtf-home-v2 h3{font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
-.dtf-home-v2 p{line-height:1.68}
-.dtf-home-v2 .lede{max-width:760px;margin:24px 0 0;color:#d3dfd6;font-size:clamp(1.02rem,1.35vw,1.18rem)}
-.dtf-home-v2 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.dtf-home-v2 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;border:1px solid var(--line-gold);border-radius:10px;text-decoration:none!important;text-transform:uppercase;font-size:.74rem;font-weight:900;letter-spacing:.065em;background:rgba(255,255,255,.035);transition:transform .18s ease,border-color .18s ease,background .18s ease}
-.dtf-home-v2 .btn:hover{transform:translateY(-2px);border-color:rgba(213,177,90,.7)}
-.dtf-home-v2 .btn.primary{background:linear-gradient(180deg,#dfc572,#b8953f);border-color:#e7cd7a;color:#07170f}
-.dtf-home-v2 .hero-panel{display:grid;gap:0;border:1px solid var(--line-gold);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:var(--shadow);overflow:hidden}
-.dtf-home-v2 .hero-stat{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
-.dtf-home-v2 .hero-stat:last-child{border-bottom:0}
-.dtf-home-v2 .hero-stat strong{color:var(--gold2);font-size:1.55rem;line-height:1}
-.dtf-home-v2 .hero-stat span{color:#c9d7ce;font-size:.9rem;line-height:1.45}
-.dtf-home-v2 .section{padding:clamp(56px,8vw,96px) 0;background:var(--bg)}
-.dtf-home-v2 .section.alt{background:#0a2015}
-.dtf-home-v2 .section.light{background:var(--paper);color:var(--ink)}
-.dtf-home-v2 .section-heading{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(22px,4vw,54px);align-items:end;margin-bottom:30px}
-.dtf-home-v2 .section-heading p{max-width:56ch;margin:0;color:var(--muted)}
-.dtf-home-v2 .light .section-heading p{color:var(--muted-dark)}
-.dtf-home-v2 .path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.dtf-home-v2 .path-card,.dtf-home-v2 .release-card,.dtf-home-v2 .tool-card{position:relative;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(18,50,31,.98),rgba(8,28,17,.98));padding:22px;overflow:hidden}
-.dtf-home-v2 .path-card:before{content:attr(data-number);display:block;margin-bottom:28px;color:var(--gold2);font:900 .72rem/1 Inter,sans-serif;letter-spacing:.12em}
-.dtf-home-v2 .path-card p,.dtf-home-v2 .release-card p,.dtf-home-v2 .tool-card p{margin:.7rem 0 0;color:var(--muted)}
-.dtf-home-v2 .text-link{display:inline-flex;min-height:44px;align-items:center;margin-top:16px;color:var(--gold2);font-weight:900;text-decoration:none;text-transform:uppercase;font-size:.72rem;letter-spacing:.055em}
-.dtf-home-v2 .release-grid{display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:16px}
-.dtf-home-v2 .release-card:first-child{background:radial-gradient(circle at 84% 10%,rgba(213,177,90,.12),transparent 26%),linear-gradient(145deg,#153824,#07170f)}
-.dtf-home-v2 .release-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-.dtf-home-v2 .chip{display:inline-flex;align-items:center;min-height:27px;padding:5px 9px;border:1px solid var(--line-gold);border-radius:999px;color:var(--gold2);font-size:.64rem;font-weight:900;letter-spacing:.075em;text-transform:uppercase}
-.dtf-home-v2 .release-card h3{font-size:clamp(1.55rem,2.4vw,2.3rem)}
-.dtf-home-v2 .lineage{color:#e1e8e2!important;font-weight:700}
-.dtf-home-v2 .learning-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
-.dtf-home-v2 .learning-copy{padding:clamp(26px,4vw,48px);border:1px solid #d9cc9f;border-radius:22px;background:#fffdf7}
-.dtf-home-v2 .learning-copy p{color:var(--muted-dark)}
-.dtf-home-v2 .learning-steps{display:grid;border:1px solid #d9cc9f;border-radius:22px;overflow:hidden;background:#fffaf0}
-.dtf-home-v2 .learning-step{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:22px;border-bottom:1px solid #ded3ad}
-.dtf-home-v2 .learning-step:last-child{border-bottom:0}
-.dtf-home-v2 .learning-step strong{color:#4f7138}
-.dtf-home-v2 .learning-step p{margin:.35rem 0 0;color:var(--muted-dark)}
-.dtf-home-v2 .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.dtf-home-v2 .tool-card{padding:28px}
-.dtf-home-v2 .tool-card h3{font-size:clamp(1.8rem,3vw,2.7rem)}
-.dtf-home-v2 .community-band{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:28px;align-items:end;padding:clamp(28px,5vw,52px);border:1px solid var(--line-gold);border-radius:24px;background:linear-gradient(90deg,rgba(213,177,90,.07),rgba(255,255,255,.02))}
-.dtf-home-v2 .community-band p{max-width:700px;margin:.8rem 0 0;color:var(--muted)}
-.dtf-home-v2 .legal{padding:24px 0 34px;border-top:1px solid var(--line);color:#8fa092;font-size:.78rem}
-@media(max-width:980px){.dtf-home-v2 .hero-grid,.dtf-home-v2 .section-heading,.dtf-home-v2 .learning-split,.dtf-home-v2 .community-band{grid-template-columns:1fr}.dtf-home-v2 .hero-panel{max-width:620px}.dtf-home-v2 .path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dtf-home-v2 .release-grid{grid-template-columns:1fr 1fr}.dtf-home-v2 .release-card:first-child{grid-column:1/-1}}
-@media(max-width:700px){.dtf-home-v2 .wrap{width:min(var(--max),calc(100% - 28px))}.dtf-home-v2 .hero{padding:54px 0 48px}.dtf-home-v2 h1{font-size:clamp(3rem,15vw,4.85rem)}.dtf-home-v2 .actions{display:grid;grid-template-columns:1fr}.dtf-home-v2 .btn{width:100%}.dtf-home-v2 .path-grid,.dtf-home-v2 .release-grid,.dtf-home-v2 .tool-grid{grid-template-columns:1fr}.dtf-home-v2 .release-card:first-child{grid-column:auto}.dtf-home-v2 .hero-stat,.dtf-home-v2 .learning-step{grid-template-columns:58px 1fr}.dtf-home-v2 .community-band .actions{margin-top:0}}
-@media(max-width:420px){.dtf-home-v2 .wrap{width:min(var(--max),calc(100% - 20px))}.dtf-home-v2 .path-card,.dtf-home-v2 .release-card,.dtf-home-v2 .tool-card{padding:18px}.dtf-home-v2 .hero-panel{border-radius:18px}}
-@media(prefers-reduced-motion:reduce){.dtf-home-v2 .btn{transition:none}}
-
-/* Home navigation is real, visible HTML: no JavaScript or disclosure required. */
-.dtf-home-v2 .hero{padding:clamp(24px,4vw,52px) 0 clamp(28px,4vw,52px)}
-.dtf-home-v2 .hero:after{display:none}
-.dtf-home-v2 .hero h1{max-width:25ch;font-size:clamp(1.9rem,4vw,3.6rem);line-height:1.04;letter-spacing:-.035em;text-transform:none}
-.dtf-home-v2 .hero .kicker{margin:0 0 10px;letter-spacing:.06em}
-.dtf-home-v2 .hero .lede{margin:10px 0 0;line-height:1.5}
-.dtf-home-v2 .home-destinations{margin-top:clamp(18px,3vw,30px)}
-.dtf-home-v2 .home-destinations h2{font-family:inherit;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.28;text-transform:none;letter-spacing:0;margin-bottom:12px}
-.dtf-home-v2 .destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.dtf-home-v2 .destination-card{border:1px solid var(--line-gold);border-radius:14px;background:var(--panel);padding:8px 14px 12px}
-.dtf-home-v2 .destination-primary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;color:var(--gold2);font-size:1.12rem;font-weight:850;text-decoration:none}
-.dtf-home-v2 .destination-primary span{font-size:1.1rem}
-.dtf-home-v2 .destination-links{display:flex;flex-wrap:wrap;gap:2px 12px;border-top:1px solid var(--line);padding-top:4px}
-.dtf-home-v2 .destination-links a,.dtf-home-v2 .home-shortcuts a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.9rem;line-height:1.3;color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.dtf-home-v2 .destination-note{font-size:.9rem;line-height:1.45;color:var(--muted);padding-block:10px}
-.dtf-home-v2 .home-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:14px;padding:4px 0;border-top:1px solid var(--line)}
+.dtf-home-v2 .wrap{width:min(var(--max),calc(100% - 2 * var(--dtf-layout-gutter,clamp(14px,3vw,40px))));margin-inline:auto}
+.dtf-home-v2 .hero{padding:clamp(28px,5vw,64px) 0;background:radial-gradient(ellipse at 84% 0%,#173b25 0%,transparent 45%),var(--bg)}
+.dtf-home-v2 h1,.dtf-home-v2 h2{font-family:inherit;margin:0;text-wrap:balance}
+.dtf-home-v2 h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;letter-spacing:-.035em;max-width:24ch}
+.dtf-home-v2 .kicker{margin:0 0 10px;color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.dtf-home-v2 .lede{margin:12px 0 0;max-width:62ch;color:var(--muted);font-size:1.05rem;line-height:1.6}
+.dtf-home-v2 .home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:680px;margin-top:24px}
+.dtf-home-v2 .home-search label{grid-column:1/-1;font-size:.9rem;font-weight:700;color:var(--text)}
+.dtf-home-v2 .home-search input{width:100%;min-height:50px;border:1px solid #a0b6a5;border-radius:10px;padding:10px 14px;background:#fff;color:#102b1a;font:inherit;font-size:16px}
+.dtf-home-v2 .home-search button{min-height:50px;padding:0 18px;border:1px solid #d6eabc;border-radius:10px;background:#d6eabc;color:#102b1a;font:inherit;font-weight:800;cursor:pointer}
+.dtf-home-v2 .home-destinations{margin-top:clamp(24px,4vw,42px)}
+.dtf-home-v2 .home-destinations h2{font-size:clamp(1.35rem,2.5vw,1.85rem);line-height:1.2;letter-spacing:-.015em;margin-bottom:12px}
+.dtf-home-v2 .lab-group{border:1px solid var(--line-gold);border-radius:18px;background:rgba(16,45,29,.65);padding:clamp(14px,2.5vw,26px)}
+.dtf-home-v2 .destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dtf-home-v2 .destination-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 14px 12px;display:flex;flex-direction:column}
+.dtf-home-v2 .destination-primary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;color:var(--gold2);font-size:1.05rem;font-weight:800;line-height:1.35;text-decoration:none}
+.dtf-home-v2 .destination-primary span{font-size:1.1rem;flex-shrink:0}
+.dtf-home-v2 .destination-links{display:flex;flex-wrap:wrap;gap:0 12px;border-top:1px solid var(--line);padding-top:4px;margin-top:auto}
+.dtf-home-v2 .destination-links a,.dtf-home-v2 .home-shortcuts a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.9rem;line-height:1.35;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.dtf-home-v2 .destination-note{font-size:.9rem;line-height:1.5;color:var(--muted);padding-block:10px}
+.dtf-home-v2 .home-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 .dtf-home-v2 .home-shortcuts strong{font-size:.85rem;color:var(--muted)}
 .dtf-home-v2 .home-shortcuts a{color:var(--gold2)}
 .dtf-home-v2 .home-destinations a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:4px}
+.dtf-home-v2 .home-search :is(input,button):focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 .dtf-home-v2 .home-destinations a:hover{text-decoration:underline}
-@media(max-width:700px){.dtf-home-v2 .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dtf-home-v2 .destination-card{padding:6px 10px 8px}.dtf-home-v2 .destination-primary{font-size:1rem}.dtf-home-v2 .home-shortcuts strong{flex-basis:100%;padding-top:10px}}
-@media(max-width:340px){.dtf-home-v2 .destination-grid{grid-template-columns:minmax(0,1fr)}}
+.dtf-home-v2 .more-group{margin-top:clamp(22px,4vw,36px)}
+.dtf-home-v2 .more-group .destination-card{background:transparent}
+.dtf-home-v2 .sales-hold-notice{display:block;margin:18px 0 0;font-size:.85rem;color:var(--muted);line-height:1.5}
+.dtf-home-v2 .legal{padding:18px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.6}
+@media(max-width:760px){.dtf-home-v2 .destination-grid{grid-template-columns:1fr}.dtf-home-v2 .destination-card{padding:6px 12px 8px}.dtf-home-v2 .home-shortcuts strong{flex-basis:100%;padding-top:8px}}
+@media(max-width:340px){.dtf-home-v2 .home-search{grid-template-columns:1fr}}
 </style>
 
 <main class="dtf-home-v2" data-dtf-layout="home-visual-v5">
   <section class="hero" aria-labelledby="dtf-home-title">
     <div class="wrap">
       <p class="kicker">DTF Genetics · Teaching Healthy Cultivation</p>
-      <h1 id="dtf-home-title">Genetics first. Learn the plant behind the pack.</h1>
-      <p class="lede">Explore our genetics library, plant-science education, tools, games and community.</p>
+      <h1 id="dtf-home-title">Explore the science behind the plant.</h1>
+      <p class="lede">Learn, explore interactive atlases, and find tools in one place.</p>
+      <form class="home-search" role="search" method="get" action="/" aria-label="Search from the homepage">
+        <label for="dtf-home-search-query">Search DTF Genetics</label>
+        <input id="dtf-home-search-query" name="s" type="search" placeholder="Search the site" required maxlength="120">
+        <button type="submit">Search</button>
+      </form>
       <nav class="home-destinations" aria-label="Explore DTF Genetics">
-        <h2>What would you like to do?</h2>
-        <div class="destination-grid">
+        <section class="lab-group" aria-labelledby="dtf-lab-title">
+          <h2 id="dtf-lab-title">THC Lab</h2>
+          <div class="destination-grid">
           <div class="destination-card">
-            <a class="destination-primary" href="/learn/">Learn <span aria-hidden="true">→</span></a>
+            <a class="destination-primary" href="/learn/">Encyclopedia &amp; learning <span aria-hidden="true">→</span></a>
             <div class="destination-links"><a href="/learn/start-here/">Start here</a><a href="/learn/encyclopedia/">Encyclopedia</a><a href="/learn/glossary/">Glossary</a></div>
           </div>
           <div class="destination-card">
-            <a class="destination-primary" href="/courses/">Take a course <span aria-hidden="true">→</span></a>
+            <a class="destination-primary" href="/courses/">Academy <span aria-hidden="true">→</span></a>
             <div class="destination-links"><a href="/learn/learning-hub/">Learning hub</a></div>
           </div>
           <div class="destination-card">
-            <a class="destination-primary" href="/tools/">Find a tool <span aria-hidden="true">→</span></a>
+            <a class="destination-primary" href="/tools/">Tools &amp; diagnostics <span aria-hidden="true">→</span></a>
             <div class="destination-links"><a href="/thc-grow-doc/">Grow Doc</a><a href="/growlens/">GrowLens</a><a href="/ppfd-chart/">Light Lab</a></div>
           </div>
+
+        </div>
+        <div class="home-shortcuts" aria-label="Interactive learning">
+          <strong>Explore in 3D and interactively</strong>
+          <a href="/atlas/">Plant Atlas</a>
+          <a href="/terpene-atlas/">Terpene Atlas</a>
+          <a href="/applied-learning/">Applied Learning Lab</a>
+        </div>
+        </section>
+        <section class="more-group" aria-labelledby="dtf-more-title">
+          <h2 id="dtf-more-title">Explore DTF Genetics</h2>
+          <div class="destination-grid">
           <div class="destination-card">
             <a class="destination-primary" href="/seeds/">Genetics library <span aria-hidden="true">→</span></a>
             <div class="destination-links"><span class="destination-note">Lineage and breeding records</span></div>
@@ -119,123 +89,11 @@
             <div class="destination-links"><a href="https://discord.gg/xJbUeHFPMt" target="_blank" rel="noopener noreferrer">Discord (opens new tab)</a></div>
           </div>
         </div>
-        <div class="home-shortcuts" aria-label="Interactive learning">
-          <strong>Explore in 3D and interactively</strong>
-          <a href="/atlas/">Plant Atlas</a>
-          <a href="/terpene-atlas/">Terpene Atlas</a>
-          <a href="/applied-learning/">Applied Learning Lab</a>
-        </div>
+        </section>
       </nav>
+      <p class="sales-hold-notice">Seed sales temporarily on hold.</p>
     </div>
   </section>
-
-  <section class="section alt" aria-labelledby="dtf-releases-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">Current releases</p>
-          <h2 id="dtf-releases-title">Featured genetics</h2>
-        </div>
-        <p>Seed sales are temporarily on hold. Genetics profiles remain available for lineage, generation, and breeding context.</p>
-      </div>
-      <div class="release-grid">
-        <article class="release-card">
-          <div class="release-meta"><span class="chip">F2</span><span class="chip">Regular</span></div>
-          <h3>Blue Mango</h3>
-          <p class="lineage">Somango XXL × Blueberry Butcher</p>
-          <p>Flagship DTF genetics with documented breeding direction around vigor, branching, resin, structure, and a blueberry-mango aromatic profile.</p>
-          <a class="text-link" href="/seeds/">Explore genetics →</a>
-        </article>
-        <article class="release-card">
-          <div class="release-meta"><span class="chip">F2</span><span class="chip">Feminized</span></div>
-          <h3>Blue Mango</h3>
-          <p class="lineage">Somango XXL × Blueberry Butcher</p>
-          <a class="text-link" href="/seeds/">Explore genetics →</a>
-        </article>
-        <article class="release-card">
-          <div class="release-meta"><span class="chip">F1</span><span class="chip">Regular</span></div>
-          <h3>Blue Bubblegum</h3>
-          <p class="lineage">Bubblegum Kush × Blueberry Butcher</p>
-          <a class="text-link" href="/seeds/">Explore genetics →</a>
-        </article>
-      </div>
-      <div class="actions">
-        <span class="sales-hold-notice" role="status">Seed sales temporarily on hold</span>
-        <a class="btn" href="/seeds/">Browse full genetics library</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section light" aria-labelledby="dtf-learn-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker" style="color:#4f7138">Teaching Healthy Cultivation</p>
-          <h2 id="dtf-learn-title">Explore the learning library</h2>
-        </div>
-        <p>Start with foundations, move into measurement and observation, then use deeper references when the grow actually demands them.</p>
-      </div>
-      <div class="learning-split">
-        <div class="learning-copy">
-          <h3 style="font-size:clamp(1.8rem,3vw,2.8rem)">Understand the plant as a system.</h3>
-          <p>Plant biology, light, air, media, temperature, water, nutrients, pest pressure, genetics, and post-harvest outcomes are connected. The learning system should make those connections obvious.</p>
-          <div class="actions">
-            <a class="btn primary" href="/learn/">Open learning system</a>
-            <a class="btn" style="color:#102b1a;border-color:#b9aa79" href="/courses/">View courses</a>
-          </div>
-        </div>
-        <div class="learning-steps" aria-label="Learning progression">
-          <div class="learning-step"><strong>01</strong><div><h3>Foundations</h3><p>Build vocabulary, lifecycle knowledge, and environmental basics.</p></div></div>
-          <div class="learning-step"><strong>02</strong><div><h3>Observe</h3><p>Learn what healthy structure and development look like before diagnosing problems.</p></div></div>
-          <div class="learning-step"><strong>03</strong><div><h3>Measure</h3><p>Use pH, EC, VPD, light, irrigation, and environmental records correctly.</p></div></div>
-          <div class="learning-step"><strong>04</strong><div><h3>Decide</h3><p>Compare evidence, act deliberately, and record what happened next.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" aria-labelledby="dtf-tools-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">Cultivation tools</p>
-          <h2 id="dtf-tools-title">Observe → measure → compare → track.</h2>
-        </div>
-        <p>Open a tool directly, or browse the complete toolbox.</p>
-      </div>
-      <div class="tool-grid">
-        <article class="tool-card">
-          <h3>THC Grow Doc</h3>
-          <p>Structure plant-health evidence and compare plausible causes before acting on a visual symptom.</p>
-          <a class="text-link" href="/thc-grow-doc/">Diagnose a plant →</a>
-        </article>
-        <article class="tool-card">
-          <h3>THC GrowLens</h3>
-          <p>Track plants, spaces, environmental readings, irrigation, tasks, observations, photos, harvests, and reports.</p>
-          <a class="text-link" href="/growlens/">Track a grow →</a>
-        </article>
-      </div>
-      <div class="actions"><a class="btn primary" href="/tools/">View all tools</a></div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="dtf-community-title">
-    <div class="wrap">
-      <div class="community-band">
-        <div>
-          <p class="section-kicker">More from DTF</p>
-          <h2 id="dtf-community-title">Games and community</h2>
-          <p>Discover original browser games, community activities and discussion.</p>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="/games/">Open game hub</a>
-          <a class="btn" href="/community/">Community</a>
-          <a class="btn" href="https://discord.gg/xJbUeHFPMt" target="_blank" rel="noopener noreferrer">Discord</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <div class="legal">
     <div class="wrap">Adults only. Follow applicable local laws. Cultivation information is educational and does not replace legal, medical, electrical, pesticide-label, or workplace-safety guidance. Breeding observations are not guarantees of phenotype, yield, potency, aroma, or finish date.</div>
   </div>
