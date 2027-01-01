@@ -345,7 +345,15 @@ function subjectMini(topic) {
 
 async function buildHome() {
   // Single canonical homepage source for both editorial and Learning owner lanes.
-  return readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');
+  const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');
+  const registry = JSON.parse(await readFile(join(process.cwd(), 'data/public-navigation.json'), 'utf8'));
+  let artwork = {};
+  try { artwork = JSON.parse(await readFile(join(process.cwd(), 'data/directory-artwork.json'), 'utf8')); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const grid = renderDirectoryGrid(registry.directoryPresentation.home, artwork).replace('aria-label="Directory"', 'aria-label="Explore DTF Genetics"');
+  const pattern = /<nav class="dtf-directory-grid" aria-label="Explore DTF Genetics">[\s\S]*?<\/nav>/;
+  if (!pattern.test(template)) throw new Error('Canonical homepage directory placeholder missing');
+  return template.replace(pattern, () => grid);
 }
 
 async function buildLearn() {
