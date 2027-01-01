@@ -65,8 +65,8 @@ requireText('learningFollowupPrepare', 'Stored Learn V4 owner verification faile
 requireText('learningFollowupPrepare', 'Learning Visual V1 verification failed', 'Learning follow-up publisher no longer fails closed on visual storage proof.');
 requireText('learningExpanded', "storageVerification: 'success'", 'Expanded Learning references are no longer verified through stored Learn ownership.');
 
-requireText('productionGateway', "check '/' 'Genetics first. Learn the plant behind the pack.'", 'Production gateway no longer verifies Home through stable visitor semantics.');
-requireText('productionGateway', "check '/learn/' 'Learn in a sequence that makes the plant easier to understand.'", 'Production gateway no longer verifies Learn through stable visitor semantics.');
+requireText('productionGateway', "check '/' 'Explore DTF Genetics'", 'Production gateway no longer verifies Home through stable visitor semantics.');
+requireText('productionGateway', "check '/learn/' 'THC Lab'", 'Production gateway no longer verifies Learn through stable visitor semantics.');
 rejectText('productionGateway', "check '/' 'data-dtf-layout=\"home-v3\"'", 'Production gateway again treats private Home storage attributes as visitor requirements.');
 rejectText('productionGateway', "check '/learn/' 'data-dtf-layout=\"learn-v3\"'", 'Production gateway again treats private Learn storage attributes as visitor requirements.');
 requireText('productionGateway', 'Trust education child workflow verification', 'Production gateway no longer delegates education visitor proof to the child workflow.');
