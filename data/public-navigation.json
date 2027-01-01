@@ -866,37 +866,76 @@
         "id": "thc-lab",
         "label": "THC Lab",
         "route": "/learn/",
-        "artwork": "thc-lab"
+        "artwork": "thc-lab",
+        "parent": "home",
+        "keywords": [
+          "THC Lab",
+          "thc lab",
+          "home",
+          "education",
+          "tools",
+          "academy"
+        ]
       },
       {
         "id": "game-hub",
         "label": "Game Hub",
         "route": "/games/",
-        "artwork": "game-hub"
+        "artwork": "game-hub",
+        "parent": "home",
+        "keywords": [
+          "Game Hub",
+          "game hub",
+          "home"
+        ]
       },
       {
         "id": "genetics",
         "label": "Genetics",
         "route": "/seeds/",
-        "artwork": "genetics"
+        "artwork": "genetics",
+        "parent": "home",
+        "keywords": [
+          "Genetics",
+          "genetics",
+          "home"
+        ]
       },
       {
         "id": "community",
         "label": "Community",
         "route": "/community/",
-        "artwork": "community"
+        "artwork": "community",
+        "parent": "home",
+        "keywords": [
+          "Community",
+          "community",
+          "home"
+        ]
       },
       {
         "id": "media",
         "label": "Media",
         "route": "/gallery/",
-        "artwork": "media"
+        "artwork": "media",
+        "parent": "home",
+        "keywords": [
+          "Media",
+          "media",
+          "home"
+        ]
       },
       {
         "id": "about-dtf",
         "label": "About DTF",
         "route": "/about/",
-        "artwork": "about-dtf"
+        "artwork": "about-dtf",
+        "parent": "home",
+        "keywords": [
+          "About DTF",
+          "about dtf",
+          "home"
+        ]
       }
     ],
     "thcLab": {
@@ -909,91 +948,181 @@
               "id": "encyclopedia",
               "label": "Encyclopedia",
               "route": "/learn/encyclopedia/",
-              "artwork": "encyclopedia"
+              "artwork": "encyclopedia",
+              "parent": "thc-lab",
+              "keywords": [
+                "Encyclopedia",
+                "encyclopedia",
+                "thc lab"
+              ]
             },
             {
               "id": "academy",
               "label": "Academy",
               "route": "/courses/",
-              "artwork": "academy"
+              "artwork": "academy",
+              "parent": "thc-lab",
+              "keywords": [
+                "Academy",
+                "academy",
+                "thc lab"
+              ]
             },
             {
               "id": "grow-guides",
               "label": "Grow Guides",
               "route": "/learn/beginner-guides/",
-              "artwork": "grow-guides"
+              "artwork": "grow-guides",
+              "parent": "thc-lab",
+              "keywords": [
+                "Grow Guides",
+                "grow guides",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-0",
               "label": "Atlas Learning Library",
               "route": "/learn/atlas/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Atlas Learning Library",
+                "learn section 0",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-1",
               "label": "Start Here",
               "route": "/learn/start-here/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Start Here",
+                "learn section 1",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-2",
               "label": "Plant Health & IPM",
               "route": "/learn/plant-health/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Plant Health & IPM",
+                "learn section 2",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-3",
               "label": "Cultivation Science",
               "route": "/learn/cultivation-science/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Cultivation Science",
+                "learn section 3",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-4",
               "label": "Symptom Differentials",
               "route": "/learn/symptoms/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Symptom Differentials",
+                "learn section 4",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-5",
               "label": "Infographics",
               "route": "/learn/infographics/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Infographics",
+                "learn section 5",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-6",
               "label": "SOPs & Measurement",
               "route": "/learn/sops/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "SOPs & Measurement",
+                "learn section 6",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-7",
               "label": "Glossary",
               "route": "/learn/glossary/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Glossary",
+                "learn section 7",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-8",
               "label": "Printables & Records",
               "route": "/learn/records/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Printables & Records",
+                "learn section 8",
+                "thc lab"
+              ]
             },
             {
               "id": "learn-section-9",
               "label": "Evidence & Sources",
               "route": "/learn/sources/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Evidence & Sources",
+                "learn section 9",
+                "thc lab"
+              ]
             },
             {
               "id": "course-section-0",
               "label": "Learning Hub",
               "route": "/learn/learning-hub/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Learning Hub",
+                "course section 0",
+                "thc lab"
+              ]
             },
             {
               "id": "course-section-1",
               "label": "Course 1 — Safety, Responsible Practice & Cultivation Workflows",
               "route": "/learn/learning-hub/cultivation-technician-i/safety-responsible-practice-cultivation-workflows/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "Course 1 — Safety, Responsible Practice & Cultivation Workflows",
+                "course section 1",
+                "thc lab"
+              ]
             }
           ]
         },
@@ -1004,19 +1133,38 @@
               "id": "atlas",
               "label": "Plant Atlas",
               "route": "/atlas/",
-              "artwork": "plant-atlas"
+              "artwork": "plant-atlas",
+              "parent": "thc-lab",
+              "keywords": [
+                "Plant Atlas",
+                "atlas",
+                "thc lab",
+                "plant anatomy"
+              ]
             },
             {
               "id": "terpene-atlas",
               "label": "Terpene Atlas",
               "route": "/terpene-atlas/",
-              "artwork": "terpene-atlas"
+              "artwork": "terpene-atlas",
+              "parent": "thc-lab",
+              "keywords": [
+                "Terpene Atlas",
+                "terpene atlas",
+                "thc lab"
+              ]
             },
             {
               "id": "applied-learning",
               "label": "Applied Learning",
               "route": "/applied-learning/",
-              "artwork": "applied-learning"
+              "artwork": "applied-learning",
+              "parent": "thc-lab",
+              "keywords": [
+                "Applied Learning",
+                "applied learning",
+                "thc lab"
+              ]
             }
           ]
         },
@@ -1027,43 +1175,93 @@
               "id": "tools",
               "label": "All tools",
               "route": "/tools/",
-              "artwork": null
+              "artwork": null,
+              "parent": "thc-lab",
+              "keywords": [
+                "All tools",
+                "tools",
+                "thc lab"
+              ]
             },
             {
               "id": "growlens",
               "label": "GrowLens",
               "route": "/growlens/",
-              "artwork": "growlens"
+              "artwork": "growlens",
+              "parent": "thc-lab",
+              "keywords": [
+                "GrowLens",
+                "growlens",
+                "thc lab"
+              ]
             },
             {
               "id": "grow-doc",
               "label": "Grow Doc",
               "route": "/thc-grow-doc/",
-              "artwork": "grow-doc"
+              "artwork": "grow-doc",
+              "parent": "thc-lab",
+              "keywords": [
+                "Grow Doc",
+                "grow doc",
+                "thc lab"
+              ]
             },
             {
               "id": "ph-meter",
               "label": "pH",
               "route": "/ph-meter/",
-              "artwork": "ph"
+              "artwork": "ph",
+              "parent": "thc-lab",
+              "keywords": [
+                "pH",
+                "ph meter",
+                "thc lab"
+              ]
             },
             {
               "id": "tds-meter",
               "label": "EC / TDS",
               "route": "/tds-meter/",
-              "artwork": "ec-tds"
+              "artwork": "ec-tds",
+              "parent": "thc-lab",
+              "keywords": [
+                "EC / TDS",
+                "tds meter",
+                "thc lab",
+                "electrical conductivity",
+                "EC",
+                "TDS"
+              ]
             },
             {
               "id": "vpd-chart",
               "label": "VPD",
               "route": "/vpd-chart/",
-              "artwork": "vpd"
+              "artwork": "vpd",
+              "parent": "thc-lab",
+              "keywords": [
+                "VPD",
+                "vpd chart",
+                "thc lab",
+                "vapor pressure deficit",
+                "humidity"
+              ]
             },
             {
               "id": "ppfd-chart",
               "label": "Light Lab / PPFD / DLI",
               "route": "/ppfd-chart/",
-              "artwork": "light-lab"
+              "artwork": "light-lab",
+              "parent": "thc-lab",
+              "keywords": [
+                "Light Lab / PPFD / DLI",
+                "ppfd chart",
+                "thc lab",
+                "lighting",
+                "DLI",
+                "PPFD"
+              ]
             }
           ]
         }
@@ -1077,168 +1275,312 @@
           "label": "High IQ — Test Higher Cognition",
           "route": "/games/high-iq/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "High IQ — Test Higher Cognition",
+            "high iq",
+            "game hub"
+          ]
         },
         {
           "id": "high-life",
           "label": "High Life: From Bagseed to Legacy",
           "route": "/games/high-life/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "High Life: From Bagseed to Legacy",
+            "high life",
+            "game hub"
+          ]
         },
         {
           "id": "seed-man-platformer",
           "label": "Seed Man: Grow. Fight. Restore.",
           "route": "/games/seed-man-platformer/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Seed Man: Grow. Fight. Restore.",
+            "seed man platformer",
+            "game hub"
+          ]
         },
         {
           "id": "grower-conversations",
           "label": "Grow Room Confessions",
           "route": "/games/grower-conversations/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Grow Room Confessions",
+            "grower conversations",
+            "game hub"
+          ]
         },
         {
           "id": "high-land",
           "label": "High Land: The Sweet Escape",
           "route": "/games/high-land/",
           "artwork": "high-land",
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "High Land: The Sweet Escape",
+            "high land",
+            "game hub"
+          ]
         },
         {
           "id": "weedopolis",
           "label": "Weedopolis: Strain City Edition",
           "route": "/games/weedopolis/",
           "artwork": "weedopolis",
-          "status": "candidate"
+          "status": "candidate",
+          "parent": "game-hub",
+          "keywords": [
+            "Weedopolis: Strain City Edition",
+            "weedopolis",
+            "game hub"
+          ]
         },
         {
           "id": "strain-showdown",
           "label": "Strain Showdown",
           "route": "/games/strain-showdown/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Strain Showdown",
+            "strain showdown",
+            "game hub"
+          ]
         },
         {
           "id": "crossword",
           "label": "THC Daily Crossword",
           "route": "/games/crossword/",
           "artwork": null,
-          "status": "candidate"
+          "status": "candidate",
+          "parent": "game-hub",
+          "keywords": [
+            "THC Daily Crossword",
+            "crossword",
+            "game hub"
+          ]
         },
         {
           "id": "who-took-it",
           "label": "Who Took It?",
           "route": "/games/who-took-it/",
           "artwork": null,
-          "status": "candidate"
+          "status": "candidate",
+          "parent": "game-hub",
+          "keywords": [
+            "Who Took It?",
+            "who took it",
+            "game hub"
+          ]
         },
         {
           "id": "protect-the-plants",
           "label": "Burn Buds",
           "route": "/games/protect-the-plants/",
           "artwork": null,
-          "status": "multiplayer"
+          "status": "multiplayer",
+          "parent": "game-hub",
+          "keywords": [
+            "Burn Buds",
+            "protect the plants",
+            "game hub"
+          ]
         },
         {
           "id": "bud-or-bluff",
           "label": "Bud or Bluff",
           "route": "/games/bud-or-bluff/",
           "artwork": null,
-          "status": "multiplayer"
+          "status": "multiplayer",
+          "parent": "game-hub",
+          "keywords": [
+            "Bud or Bluff",
+            "bud or bluff",
+            "game hub"
+          ]
         },
         {
           "id": "terpocalypse",
           "label": "Terpocalypse: Grow Room From Hell",
           "route": "/games/terpocalypse/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Terpocalypse: Grow Room From Hell",
+            "terpocalypse",
+            "game hub"
+          ]
         },
         {
           "id": "phenoquest",
           "label": "PhenoQuest: The Living Seed Vault",
           "route": "/games/phenoquest/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "PhenoQuest: The Living Seed Vault",
+            "phenoquest",
+            "game hub"
+          ]
         },
         {
           "id": "strain-match",
           "label": "Strain Match",
           "route": "/games/strain-match/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Strain Match",
+            "strain match",
+            "game hub"
+          ]
         },
         {
           "id": "grow-room-bingo",
           "label": "Grow Room Bingo / Bongwater Bingo",
           "route": "/games/grow-room-bingo/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Grow Room Bingo / Bongwater Bingo",
+            "grow room bingo",
+            "game hub"
+          ]
         },
         {
           "id": "lost-in-the-terps",
           "label": "Lost in the Terps",
           "route": "/games/lost-in-the-terps/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Lost in the Terps",
+            "lost in the terps",
+            "game hub"
+          ]
         },
         {
           "id": "mystery-strain",
           "label": "Mystery Strain",
           "route": "/games/mystery-strain/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Mystery Strain",
+            "mystery strain",
+            "game hub"
+          ]
         },
         {
           "id": "spin-the-strain",
           "label": "Spin the Strain",
           "route": "/games/spin-the-strain/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Spin the Strain",
+            "spin the strain",
+            "game hub"
+          ]
         },
         {
           "id": "grow-room-defense",
           "label": "Grow Room Defense",
           "route": "/games/grow-room-defense/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Grow Room Defense",
+            "grow room defense",
+            "game hub"
+          ]
         },
         {
           "id": "harvest-hustle",
           "label": "Harvest Hustle",
           "route": "/games/harvest-hustle/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Harvest Hustle",
+            "harvest hustle",
+            "game hub"
+          ]
         },
         {
           "id": "trichome-trials",
           "label": "Trichome Trials",
           "route": "/games/trichome-trials/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Trichome Trials",
+            "trichome trials",
+            "game hub"
+          ]
         },
         {
           "id": "pheno-draft",
           "label": "Pheno Draft",
           "route": "/games/pheno-draft/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Pheno Draft",
+            "pheno draft",
+            "game hub"
+          ]
         },
         {
           "id": "high-lines",
           "label": "High Lines",
           "route": "/games/high-lines/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "High Lines",
+            "high lines",
+            "game hub"
+          ]
         },
         {
           "id": "pheno-hunter",
           "label": "Pheno Hunter",
           "route": "/games/pheno-hunter/",
           "artwork": null,
-          "status": "play-now"
+          "status": "play-now",
+          "parent": "game-hub",
+          "keywords": [
+            "Pheno Hunter",
+            "pheno hunter",
+            "game hub"
+          ]
         }
       ]
     },
@@ -1254,13 +1596,25 @@
           "id": "grow-gallery",
           "label": "Grow Gallery",
           "route": "/gallery/",
-          "artwork": "grow-gallery"
+          "artwork": "grow-gallery",
+          "parent": "community",
+          "keywords": [
+            "Grow Gallery",
+            "grow gallery",
+            "community"
+          ]
         },
         {
           "id": "discord",
           "label": "Discord",
           "route": "https://discord.gg/xJbUeHFPMt",
-          "artwork": "discord"
+          "artwork": "discord",
+          "parent": "community",
+          "keywords": [
+            "Discord",
+            "discord",
+            "community"
+          ]
         }
       ]
     }
