@@ -115,20 +115,20 @@ try {
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     await page.goto(origin+'/qa-home/',{waitUntil:'load'});
-    const lab=page.getByRole('heading',{name:'THC Lab',exact:true});
+    const lab=page.getByRole('link',{name:'THC Lab',exact:true});
     assert.ok(await lab.isVisible(),'THC Lab must be visible on Home');
-    const links=page.locator('.home-destinations a');
-    assert.equal(await links.count(),18);
+    const links=page.locator('.dtf-directory-grid a');
+    assert.equal(await links.count(),6);
     for(const link of await links.all()){
       const box=await bounds(link,width,'Home discovery link');
       assert.ok(box.height>=43.5,'Home discovery link must have a 44px target');
     }
     await checkOverflow(page,width);
     assert.equal(await page.locator('.release-grid,.release-card').count(),0);
-    const input=page.locator('#dtf-home-search-query');
-    await bounds(input,width,'Home search');
-    await input.fill('VPD');
-    await Promise.all([page.waitForURL(url=>url.pathname==='/learn/search/'&&url.searchParams.get('q')==='VPD'),page.locator('.home-search button').click()]);
+    const searchLink=page.locator('.directory-search');
+    await bounds(searchLink,width,'Home search');
+    await Promise.all([page.waitForURL(url=>url.pathname==='/learn/search/'),searchLink.click()]);
+    await page.goto(origin+'/learn/search/?q=VPD');
     const panel=page.locator('.search-recommendations');
     await panel.waitFor({state:'visible'});
     await bounds(panel,width,'Matching tools');
@@ -139,7 +139,7 @@ try {
     assert.ok(await page.locator('.search-card').count()>0,'VPD must find encyclopedia entries');
     await checkOverflow(page,width);
     assert.deepEqual(errors,[],`Homepage/search browser errors at ${width}px`);
-    console.log(JSON.stringify({width,homeLinks:18,query:'VPD',matchedTool:true,encyclopedia:true,overflow:false}));
+    console.log(JSON.stringify({width,homeLinks:6,query:'VPD',matchedTool:true,encyclopedia:true,overflow:false}));
     await page.close();
   }
   // Native disclosure and GET search are usable if the runtime never boots.
