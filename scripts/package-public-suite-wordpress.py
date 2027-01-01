@@ -24,6 +24,7 @@ import sys
 import tempfile
 import zipfile
 from wordpress_suite_registry_patch import registered_local_static_apps
+from directory_artwork_scope import directory_artwork_paths
 
 if len(sys.argv) != 3:
     raise SystemExit("usage: package-public-suite-wordpress.py RELEASE_DIR OUTPUT_ZIP")
@@ -522,6 +523,12 @@ required = [
     "dtf-content-overlay/seed-ascent.html",
     "dtf-content-overlay/seed-ascent/engine.js",
 ]
+# The existing app packager admits exact approved image files only.
+for artwork_path in directory_artwork_paths(repo_root, root):
+    if artwork_path not in allowed:
+        allowed.append(artwork_path)
+    if artwork_path not in required:
+        required.append(artwork_path)
 for target in registered_local_static_apps(repo_root):
     if target not in allowed:
         allowed.append(target)

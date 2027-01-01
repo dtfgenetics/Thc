@@ -1,4 +1,4 @@
-import {renderDirectoryGrid} from './lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectorySection} from './lib/directory-presentation.mjs';
 import dns from 'node:dns';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -251,19 +251,12 @@ await writeFile(
 // owners may be declared read-only through DTF_PRESERVE_PAGE_SLUGS. Those routes
 // must already exist and remain published, but this reconciler will never create,
 // retitle, replace, or republish their page bodies.
+const presentation = await loadDirectoryPresentation();
 const prepared = [];
 for (const [slug, title] of pageDefinitions) {
   const sourcePath = join(contentDir, `${slug}.html`);
   let content = await readFile(sourcePath, 'utf8');
-  if (slug === 'community') {
-    const registry = JSON.parse(await readFile('data/public-navigation.json','utf8'));
-    let artwork = {};
-    try { artwork = JSON.parse(await readFile('data/directory-artwork.json','utf8')); }
-    catch (error) { if (error.code !== 'ENOENT') throw error; }
-    const pattern = /<nav class="dtf-directory-grid" aria-label="Community">[\s\S]*?<\/nav>/;
-    if (!pattern.test(content)) throw new Error('Community directory placeholder missing');
-    content = content.replace(pattern, () => renderDirectoryGrid(registry.directoryPresentation.community.tiles, artwork).replace('aria-label="Directory"','aria-label="Community"'));
-  }
+  if (slug === 'community') content = renderDirectorySection(content, 'community', presentation);
   if (!content.trim()) throw new Error(`Missing or empty content file: ${sourcePath}`);
   for (const phrase of forbiddenPhrases) {
     if (content.toLowerCase().includes(phrase.toLowerCase())) {

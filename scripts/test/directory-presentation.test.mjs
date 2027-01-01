@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {renderDirectoryGrid,renderDirectoryHeader} from '../lib/directory-presentation.mjs';
+import {readFile,mkdtemp,cp,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader} from '../lib/directory-presentation.mjs';
 const registry=JSON.parse(await readFile(new URL('../../data/public-navigation.json',import.meta.url),'utf8'));
 test('home has six distinct public destinations and no commerce',()=>{
  const tiles=registry.directoryPresentation.home;
@@ -36,4 +38,41 @@ test('artwork paths reject external and non-WebP sources',()=>{
  for(const path of ['https://example.com/lab.webp','/assets/lab.png','/assets/../lab.webp']){
   assert.throws(()=>renderDirectoryGrid(tiles,{lab:path}));
  }
+});
+
+test('canonical manifest is complete for assigned tiles; five directories retain their original routes', async () => {
+ const { directory, artwork } = await loadDirectoryPresentation();
+ assert.ok(Object.keys(artwork).length >= 31);
+ const groups = [directory.home,...directory.thcLab.groups.map(g=>g.tiles),directory.gameHub.tiles,directory.genetics.tiles,directory.community.tiles];
+ for (const tiles of groups) {
+  const html=renderDirectoryGrid(tiles,artwork);
+  assert.equal((html.match(/<a class="dtf-directory-tile"/g)||[]).length,tiles.length);
+  assert.equal((html.match(/<img src="\/directory-artwork\//g)||[]).length,tiles.filter(t=>t.artwork).length);
+ }
+ assert.equal(directory.home.filter(tile=>tile.artwork).length,6);
+});
+
+test('all canonical section owners replace exactly once, with idempotent output', async () => {
+ const presentation=await loadDirectoryPresentation();
+ for (const [kind,path] of [['thcLab','site/public-route-patch/learn/index.html'],['gameHub','site/public-route-patch/games/index.html'],['community','site/wordpress/pages/community.html']]) {
+  const source=await readFile(new URL('../../'+path,import.meta.url),'utf8');
+  const result=renderDirectorySection(source,kind,presentation);
+  assert.match(result,/<img src="\/directory-artwork\//);
+  assert.equal(renderDirectorySection(result,kind,presentation),result);
+  assert.throws(()=>renderDirectorySection(source+source,kind,presentation),/exactly one/);
+  assert.throws(()=>renderDirectorySection('<main></main>',kind,presentation),/exactly one/);
+ }
+});
+
+test('missing or malformed staged artwork fails closed instead of silently dropping images', async () => {
+ const root=await mkdtemp(join(tmpdir(),'dtf-artwork-test-'));
+ try {
+  await cp(new URL('../../site/public-route-patch/directory-artwork/',import.meta.url),join(root,'directory-artwork'),{recursive:true});
+  await loadDirectoryPresentation({assetRoot:root});
+  const asset=join(root,'directory-artwork/thc-lab.webp');
+  await writeFile(asset,'not a WebP');
+  await assert.rejects(loadDirectoryPresentation({assetRoot:root}),/Invalid WebP/);
+  await rm(asset);
+  await assert.rejects(loadDirectoryPresentation({assetRoot:root}),/ENOENT/);
+ } finally { await rm(root,{recursive:true,force:true}); }
 });

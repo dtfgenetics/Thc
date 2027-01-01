@@ -10,6 +10,7 @@ import sys
 import tempfile
 
 from public_suite_resource_ownership import transform_bridge
+from directory_artwork_scope import directory_artwork_paths
 
 if len(sys.argv) != 2:
     raise SystemExit('usage: assemble-wordpress-suite-resource-aware.py OUTPUT_MJS')
@@ -141,6 +142,56 @@ async function __MEDIA_FUNCTION__(tag) {
     return text.replace(anchor, verify + '\n' + anchor + f'\n  await {function}(tag);')
 
 
+def add_directory_artwork_check(text: str, repo: Path) -> str:
+    """Verify all approved directory images before the existing rollback closes."""
+    assets = []
+    for path in directory_artwork_paths(repo):
+        data = (repo / 'site/public-route-patch' / path).read_bytes()
+        assets.append({'path': '/' + path, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+    anchor = 'async function verifyLive() {\n  const tag = process.env.GITHUB_RUN_ID || Date.now().toString();'
+    if text.count(anchor) != 1:
+        raise SystemExit('Directory artwork transaction hook is missing or ambiguous')
+    verifier = r"""
+async function verifyDirectoryArtwork(tag) {
+  const assets = __DIRECTORY_ARTWORK__;
+  for (let i = 0; i < assets.length; i += 4) {
+    await Promise.all(assets.slice(i, i + 4).map(async item => {
+      let last;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const url = new URL(siteUrl + item.path);
+          url.searchParams.set('dtf_directory_verify', tag + '-' + attempt);
+          const response = await fetch(url.href, {
+            redirect: 'error', signal: AbortSignal.timeout(15_000),
+            headers: { 'Cache-Control': 'no-cache, no-store, max-age=0', Pragma: 'no-cache', Accept: 'image/webp' },
+          });
+          if (response.status !== 200 || response.url !== url.href || !/^image\/webp(?:\s*;|\s*$)/i.test(response.headers.get('content-type') || '')) {
+            throw new Error('Unexpected HTTP status or WebP content type');
+          }
+          if (!response.body) throw new Error('Missing image body');
+          const hash = crypto.createHash('sha256');
+          let size = 0;
+          for await (const chunk of response.body) {
+            size += chunk.length;
+            if (size > item.size) throw new Error('Image exceeds packaged byte count');
+            hash.update(chunk);
+          }
+          if (size !== item.size || hash.digest('hex') !== item.sha256) throw new Error('Image differs from package');
+          return;
+        } catch (error) {
+          last = error;
+          if (attempt < 3) await sleep(1200 * attempt);
+        }
+      }
+      throw new Error('Directory artwork verification failed: ' + item.path + ': ' + last?.message);
+    }));
+  }
+  console.log('Verified ' + assets.length + ' directory artwork files before finalization');
+}
+""".replace('__DIRECTORY_ARTWORK__', json.dumps(assets))
+    return text.replace(anchor, verifier + '\n' + anchor + '\n  await verifyDirectoryArtwork(tag);', 1)
+
+
 def add_atlas_runtime_transaction_check(text: str, repo: Path) -> str:
     """Prepare the archive readback before mutation; verify before rollback closes."""
     verifier = (repo / 'scripts/verify-atlas-runtime-live.mjs').read_text(encoding='utf-8')
@@ -178,6 +229,7 @@ with tempfile.TemporaryDirectory(prefix='dtf-suite-resource-aware-') as temp:
     scoped = add_media_transaction_check(scoped, repo, asset=GAMES_HUB_WEBP, function='verifyGamesHubArtwork',
                                          label='Games Hub artwork', mime_pattern=r'image\/webp',
                                          cache_key='dtf_hub_art_verify', max_bytes=256 * 1024)
+    scoped = add_directory_artwork_check(scoped, repo)
     transformed, report = transform_bridge(add_atlas_runtime_transaction_check(scoped, repo), repo)
 
     for marker in [*ATLAS_TARGETS, *ATLAS_REQUIRED, *ATLAS_PREFIXES]:

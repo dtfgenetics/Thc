@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url';
-const {renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} = await import(pathToFileURL(process.cwd() + '/scripts/lib/directory-presentation.mjs').href);
+const {loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} = await import(pathToFileURL(process.cwd() + '/scripts/lib/directory-presentation.mjs').href);
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import crypto from 'node:crypto';
@@ -22,6 +22,8 @@ const apply = String(process.env.APPLY_LEARNING_V3 || '').toLowerCase() === 'tru
 const backupRoot = process.env.BACKUP_ROOT || '/tmp/dtf-learning-v3';
 const topicPath = process.env.TOPIC_LITERATURE_PATH || join(process.cwd(), 'site/wordpress/education/topic-literature.json');
 if (!username || !password) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are required');
+// Fail before any WordPress request if directory artwork is unavailable.
+await loadDirectoryPresentation();
 
 const auth = `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const headers = { Authorization: auth, Accept: 'application/json', 'User-Agent': 'DTFSeeds-Learning-V3/1.0' };
@@ -347,10 +349,7 @@ function subjectMini(topic) {
 async function buildHome() {
   // Single canonical homepage source for both editorial and Learning owner lanes.
   const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');
-  const registry = JSON.parse(await readFile(join(process.cwd(), 'data/public-navigation.json'), 'utf8'));
-  let artwork = {};
-  try { artwork = JSON.parse(await readFile(join(process.cwd(), 'data/directory-artwork.json'), 'utf8')); }
-  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const { registry, artwork } = await loadDirectoryPresentation();
   const grid = renderDirectoryGrid(registry.directoryPresentation.home, artwork).replace('aria-label="Directory"', 'aria-label="Explore DTF Genetics"');
   const pattern = /<nav class="dtf-directory-grid" aria-label="Explore DTF Genetics">[\s\S]*?<\/nav>/;
   if (!pattern.test(template)) throw new Error('Canonical homepage directory placeholder missing');
@@ -361,14 +360,8 @@ async function buildHome() {
 }
 
 async function buildLearn() {
-  const registry = JSON.parse(await readFile(join(process.cwd(), 'data/public-navigation.json'), 'utf8'));
+  const { registry, artwork } = await loadDirectoryPresentation();
   const directory = registry.directoryPresentation.thcLab;
-  let artwork = {};
-  try {
-    artwork = JSON.parse(await readFile(join(process.cwd(), 'data/directory-artwork.json'), 'utf8'));
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-  }
   const groups = directory.groups.map(group => '<section><h2>'+esc(group.label)+'</h2>'+renderDirectoryGrid(group.tiles, artwork)+'</section>').join('');
   return '<style>'+directoryCSS+directoryHeaderCSS+'.dtf-learn-directory{background:#061008;color:#f4f8f4;padding:20px}.dtf-learn-directory section{margin:24px auto;max-width:1200px}</style><div class="dtf-learn-directory" data-dtf-layout="learn-v3">'+renderDirectoryHeader('THC Lab',registry.directoryPresentation.header.searchRoute)+groups+'</div>';
 }

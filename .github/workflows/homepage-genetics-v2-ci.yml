@@ -186,7 +186,9 @@ jobs:
             const existing = await getPage(slug);
             if (existing) return existing;`;
           if(!publisher.includes(pageLookup)) throw new Error('V3 global-slug page lookup patch target drifted.');
-          if(!publisher.includes("return readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');")) throw new Error('Canonical Home source read drifted.');
+          if(!publisher.includes("const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');") ||
+             !publisher.includes('await loadDirectoryPresentation()') ||
+             !publisher.includes('renderDirectoryGrid(registry.directoryPresentation.home, artwork)')) throw new Error('Canonical Home source read drifted.');
           if(!publisher.includes('refusing to publish stale homepage seed listings')) throw new Error('Canonical Home sales-hold guard drifted.');
           console.log('Learning V3 parent-namespace and single canonical Home source contracts are stable.');
           NODE

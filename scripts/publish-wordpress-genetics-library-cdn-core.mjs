@@ -1,4 +1,4 @@
-import {renderDirectoryGrid,directoryCSS} from './lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectoryGrid,directoryCSS} from './lib/directory-presentation.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
@@ -13,6 +13,7 @@ const identitiesPath = process.env.GENETICS_CDN_IDENTITIES || 'site/wordpress/pr
 const backupRoot = process.env.BACKUP_ROOT || '/tmp/wordpress-genetics-library';
 
 if (!username || !password) throw new Error('WordPress credentials are required.');
+const { directory: directoryPresentation, artwork: directoryArtwork } = await loadDirectoryPresentation();
 
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const identities = JSON.parse(await readFile(identitiesPath, 'utf8'));
@@ -356,11 +357,7 @@ const currentProjectsHtml = currentProjects.map((entry) => catalogCardHtml(entry
 const libraryProjectsHtml = libraryProjects.map((entry) => catalogCardHtml(entry)).join('');
 const blueMango = prepared.find(({ line }) => line.id === 'blue-mango');
 
-const directoryRegistry = JSON.parse(await readFile('data/public-navigation.json','utf8'));
-let directoryArtwork = {};
-try { directoryArtwork = JSON.parse(await readFile('data/directory-artwork.json','utf8')); }
-catch (error) { if (error.code !== 'ENOENT') throw error; }
-const geneticsDirectory = renderDirectoryGrid(directoryRegistry.directoryPresentation.genetics.tiles,directoryArtwork);
+const geneticsDirectory = renderDirectoryGrid(directoryPresentation.genetics.tiles, directoryArtwork);
 const seedsHtml = `<div data-dtf-genetics-library="2026" data-dtf-genetics-structure="release-first-v2" style="background:#f4f8f4;color:#173522">
 <style>${directoryCSS}</style><section aria-label="Genetics directory" style="max-width:1200px;margin:auto;padding:20px;background:#061008;color:#f4f8f4"><h2>Genetics directory</h2>${geneticsDirectory}</section>
 <section style="max-width:1240px;margin:auto;padding:58px 22px 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:38px;align-items:center">

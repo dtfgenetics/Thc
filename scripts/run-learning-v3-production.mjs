@@ -166,7 +166,9 @@ publisher = publisher.replace(originalPlaceholderCss, brandedPlaceholderCss);
 
 // Never reconstruct a competing homepage from media records during the sales hold.
 // The owner publishes the canonical editorial HTML and validates its design before writing.
-if (!publisher.includes("return readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');") ||
+if (!publisher.includes("const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');") ||
+    !publisher.includes('await loadDirectoryPresentation()') ||
+    !publisher.includes('renderDirectoryGrid(registry.directoryPresentation.home, artwork)') ||
     !publisher.includes('refusing to publish stale homepage seed listings')) {
   throw new Error('Learning V3 canonical THC Lab homepage source contract drifted');
 }

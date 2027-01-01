@@ -33,11 +33,14 @@ assert.ok(verifyHomeSalesHold(canonical).ok);
 for (const bad of [
   canonical.replace('data-dtf-home-design="thc-lab-v1"','data-dtf-home-design="old"'),
   canonical.replace('Seed sales temporarily on hold','Seed sales available'),
-  canonical.replace('action="/learn/search/"','action="/"'),
-  canonical.replace('name="q"','name="s"'),
-  canonical.replace('href="/atlas/"','href="/product/example/"'),
+  canonical.replace('href="/learn/search/"','href="/"'),
+  canonical.replace('aria-label="Search directory"','aria-label="Unrelated link"'),
+  canonical.replace('href="/seeds/"','href="/product/example/"'),
   canonical.replace('<p class="sales-hold-notice"', '<div class="release-grid">old listing</div><p class="sales-hold-notice"'),
   '<!--'+canonical.replace(/<!--[\s\S]*?-->/g,'')+'-->',
   section
-]) assert.equal(verifyHomeSalesHold(bad).ok,false);
+]) {
+  assert.notEqual(bad,canonical,'Negative fixture must change the current canonical template');
+  assert.equal(verifyHomeSalesHold(bad).ok,false);
+}
 console.log('Active final verification rejects stale release cards and requires the canonical THC Lab sales-hold layout.');
