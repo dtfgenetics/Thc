@@ -1,3 +1,4 @@
+import {renderDirectoryGrid,directoryCSS} from './lib/directory-presentation.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
@@ -78,6 +79,10 @@ function normalize(source, rel) {
   return html;
 }
 
+const registry = JSON.parse(await readFile('data/public-navigation.json','utf8'));
+let artwork = {};
+try { artwork = JSON.parse(await readFile('data/directory-artwork.json','utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
 const report = [];
 for (const rel of targets) {
   const file = resolve(suiteRoot, rel);
@@ -86,6 +91,14 @@ for (const rel of targets) {
   catch (error) {
     if (error?.code === 'ENOENT') { report.push({ rel, skipped: true, reason: 'missing from this suite' }); continue; }
     throw error;
+  }
+  if (rel === 'games/index.html') {
+    const grid = renderDirectoryGrid(registry.directoryPresentation.gameHub.tiles, artwork).replace('aria-label="Directory"','aria-label="Game Hub"');
+    const pattern = /<section class="dtf-hub-directory" aria-label="Game Hub directory">[\s\S]*?<\/section>/;
+    const section = '<section class="dtf-hub-directory" aria-label="Game Hub directory"><style>'+directoryCSS+'</style><h2>Game Hub directory</h2>'+grid+'</section>';
+    if (pattern.test(source)) source = source.replace(pattern, () => section);
+    else if (/<main\b[^>]*>/i.test(source)) source = source.replace(/<main\b[^>]*>/i, match => match + section);
+    else throw new Error('Packaged Game Hub missing main landmark');
   }
   const output = normalize(source, rel);
   await writeFile(file, output);
