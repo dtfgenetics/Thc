@@ -617,13 +617,13 @@ manifest_bytes = (json.dumps(manifest, sort_keys=True, separators=(",", ":")) + 
 out.parent.mkdir(parents=True, exist_ok=True)
 if out.exists():
     out.unlink()
-with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as zf:
+with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9, allowZip64=True) as zf:
     for rel in sorted(files):
         zf.write(root / rel, arcname=rel)
     info = zipfile.ZipInfo(".dtf-suite-manifest.json")
     info.compress_type = zipfile.ZIP_DEFLATED
     info.external_attr = (0o100644 & 0xFFFF) << 16
-    zf.writestr(info, manifest_bytes)
+    zf.writestr(info, manifest_bytes, compresslevel=9)
 
 archive_sha = hashlib.sha256(out.read_bytes()).hexdigest()
 summary = {
