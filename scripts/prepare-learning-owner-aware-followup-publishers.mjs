@@ -16,7 +16,7 @@ const v4Replacement = `if (apply) {
   }
   const storedPage = await request(\`/wp-json/wp/v2/pages/\${page.id}?context=edit\`);
   const storedContent = raw(storedPage?.content);
-  const storedRequirements = ['data-dtf-layout="learn-v3"', styleId, 'data-dtf-learning-map="v4"', goalHeading, mapHeading, foundationHeading];
+  const storedRequirements = ['data-dtf-layout="learn-v3"', ...verificationMarkers];
   const storedMissing = storedRequirements.filter(marker => !storedContent.includes(marker));
   if (typeof storedPage?.content?.raw !== 'string' || storedPage.content.raw !== content) throw new Error('Learn V4 stored content differs from the canonical connected map.');
   if (Number(storedPage?.id || 0) !== Number(page.id) || storedPage?.status !== 'publish' || storedMissing.length) {
