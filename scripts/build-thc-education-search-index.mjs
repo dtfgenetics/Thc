@@ -195,6 +195,19 @@ for(const x of Array.isArray(terpenes)?terpenes:(terpenes?.compounds||terpenes?.
   },40);
 }
 
+// Extend the existing index without replacing richer lesson/course records.
+const directory=nav?.directoryPresentation;
+if(directory){
+  const groups=[['Directory',directory.home],...directory.thcLab.groups.map(g=>[g.label,g.tiles]),['Games',directory.gameHub.tiles],['Genetics',directory.genetics.tiles],['Community',directory.community.tiles]];
+  for(const [type,tiles] of groups) for(const tile of tiles||[]){
+    if(typeof tile.route!=='string'||!tile.route.startsWith('/')||tile.route.startsWith('//')||/^\/(shop|cart|checkout|product)(\/|$)/i.test(tile.route))continue;
+    const owner=routeOwners.get(tile.route);
+    if(owner){
+      const row=docs.get(owner.id);
+      row.keywords=[...new Set([...row.keywords,...(tile.keywords||[]),tile.label].map(clean).filter(Boolean))].slice(0,48);
+    }else add({id:'directory-'+tile.parent+'-'+tile.id,type,title:tile.label,route:tile.route,keywords:tile.keywords||[],summary:'Public '+type+' directory destination.'},5);
+  }
+}
 const documents=[...docs.values()].sort((a,b)=>a.type.localeCompare(b.type)||a.title.localeCompare(b.title));
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,JSON.stringify({schemaVersion:3,generated:new Date().toISOString(),documents},null,2)+'\n');
