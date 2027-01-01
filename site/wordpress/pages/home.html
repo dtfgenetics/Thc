@@ -64,9 +64,19 @@ body:has(.dtf-home-v2) :where(.wp-block-post-title,.entry-title,.page-title){dis
 @media(max-width:1199px){.dtf-home-v2 .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.dtf-home-v2 .mobile-extra{display:flex}.dtf-home-v2 .feature-copy{padding:9px}.dtf-home-v2 .feature-grid{gap:8px}}
 @media(max-width:389px){.dtf-home-v2 .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dtf-home-v2 .brand-banner{background:linear-gradient(90deg,rgba(6,16,8,.85),rgba(6,16,8,.35)),var(--dtf-home-brand-photo,radial-gradient(ellipse at 75% 20%,#365c2e,#061008 75%));background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
+.dtf-home-v2 .brand-banner-inner{width:min(var(--max),calc(100% - 32px));margin:auto;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;min-height:176px;padding:18px 0}
+.dtf-home-v2 .brand-dtf{font-family:Georgia,serif;font-weight:900;font-size:clamp(24px,3vw,42px);color:var(--text);line-height:1}
+.dtf-home-v2 .brand-dtf span{display:block;font-size:.5em;letter-spacing:.18em}
+.dtf-home-v2 .brand-thc{display:grid;justify-items:center;text-align:center;gap:6px}
+.dtf-home-v2 .brand-monogram{font-size:clamp(48px,7vw,88px);font-weight:900;line-height:1;letter-spacing:.06em;color:var(--text)}
+.dtf-home-v2 .brand-expansion{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em}
+.dtf-home-v2 .brand-lab{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-weight:800}
+@media(max-width:767px){.dtf-home-v2 .brand-banner-inner{grid-template-columns:1fr;gap:12px;min-height:220px}.dtf-home-v2 .brand-dtf{text-align:center;font-size:24px}.dtf-home-v2 .brand-monogram{color:var(--dtf-brand-gold,#e2d19a)}}
 </style>
 
 <main class="dtf-home-v2" data-dtf-layout="home-v3" data-dtf-home-design="thc-lab-v1">
+  <div class="brand-banner" aria-label="DTF Genetics and Teaching Healthy Cultivation"><div class="brand-banner-inner"><span class="brand-dtf">DTF <span>GENETICS</span></span><div class="brand-thc"><span class="brand-monogram">THC</span><span class="brand-expansion">Teaching Healthy Cultivation</span><a href="/learn/" class="brand-lab">THC LAB →</a></div></div></div>
   <section class="hero" aria-labelledby="dtf-home-title">
     <div class="wrap">
       <p class="kicker">DTF Genetics · Teaching Healthy Cultivation</p>
