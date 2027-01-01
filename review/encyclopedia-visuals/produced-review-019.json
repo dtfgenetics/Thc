@@ -1,0 +1,1865 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-019",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "852a0776343aa2fc8eb91d14800f00785b84762f167758c7b0a624d41e8acae7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Water Uptake Pathways Through Roots — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_04_measurement-or-data-reference.png",
+      "candidateSha256": "21b700413ff86466a3ef158f34168e0ca948e620c84152006c737f7427d2e119",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Water Uptake Pathways Through Roots — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_05_comparison-or-contrast.png",
+      "candidateSha256": "dd83cf8f43f566e10058b80e3eacd520613c9ded9bab8da06577fab7ee6e2784",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Water Uptake Pathways Through Roots — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "94f0ce85d35f2b01632225d3504d8b126484e131ad59d9533fbfd2967b41c77a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Water Uptake Pathways Through Roots — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_07_environment-or-cultivation-context.png",
+      "candidateSha256": "b2ee9a328b899208a546c4bcc8cc079124652b3ff06bd9faf4adc5ef2c009818",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Water Uptake Pathways Through Roots — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_08_microscopy-or-detail-view.png",
+      "candidateSha256": "e1b76779165ebb41492d5f47887923cb0ee73e5c4f7a76a164755e3b1ba42793",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Water Uptake Pathways Through Roots — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_09_misconception-correction.png",
+      "candidateSha256": "3f68ec64ae594284d3459efe605e04ca851e7aadc714931ac663a5aa83834d3d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Water Uptake Pathways Through Roots — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-044",
+      "visualTaskId": "THC-ENC-044:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Water Uptake Pathways Through Roots",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Water Uptake Pathways Through Roots. Objective: Trace water from the external root zone to the xylem and explain why uptake depends on gradients, anatomy, contact, and hydraulic regulation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-044_10_summary-reference-graphic.png",
+      "candidateSha256": "29a45aa0adce2aad7fe10921e0b5bc23a2f1f67f57d0223644d3dfff2ed4c023",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-044_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Water Uptake Pathways Through Roots: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Water Uptake Pathways Through Roots — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Apoplast",
+        "Symplast",
+        "Aquaporin",
+        "Endodermis"
+      ],
+      "accuracyRequirements": [
+        "Water moves through soil or substrate pores toward root surfaces, crosses the root radially, and then travels upward in xylem. Radial movement can use apoplastic, cell-to-cell, and symplastic routes. Endodermal barriers restrict uncontrolled apoplastic flow and require water and dissolved substances to cross membranes before entering the stele.",
+        "The driving force is a water-potential gradient across the soil-plant-atmosphere continuum. Transpiration often supplies the largest pull, while root pressure and osmotic effects can contribute under particular conditions. Aquaporins adjust membrane water permeability; they are gates within a regulated system, not pumps that pull water uphill.",
+        "Contact is essential. A container can have substantial average water content while moisture remains spatially uneven around roots. Sensor readings and spot samples depend on placement, substrate, container geometry, root distribution, and irrigation pattern. Conversely, saturated zones may provide water but too little oxygen for sustained uptake. Root hydraulic conductance changes with age, temperature, salinity, oxygen, and stress."
+      ],
+      "misconceptionGuards": [
+        "Roots drink on a fixed clock: Uptake changes with atmospheric demand, plant size, and root-zone conditions.",
+        "A wet pot proves water is available: Oxygen shortage, salinity, cold, or poor contact can restrict uptake."
+      ],
+      "sourceAnchors": [
+        "Zarebanadkouki M, et al. Root water uptake and its pathways across the root: quantification at the cellular scale. Scientific Reports. 2019;9:12979. doi:10.1038/s41598-019-49528-9. Open source",
+        "Hagen ED, Fulcher A, Sun X. Determining Sensor Orientation and Depth within an 11.4 L Container to Estimate Whole Container Volumetric Water Content. Applied Engineering in Agriculture. 2015;31(4):597-603. doi:10.13031/aea.31.10556. Open abstract",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Nemali K. Greenhouse and Indoor Production of Horticultural Crops: Understanding the Pores of a Soilless Substrate. Purdue Extension HO-287-W. 2018. Open source",
+        "Javot H, Maurel C. The role of aquaporins in root water uptake. Annals of Botany. 2002;90(3):301–313. doi:10.1093/aob/mcf199. Review of membrane permeability and composite root-water pathways; broad plant physiology context."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-014"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0016",
+          "ENC-EVID-0017"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_01_core-concept-overview.png",
+      "candidateSha256": "1a139b3df58d59ebc86c749a3903be1326e456e1a2bc66140441b37f82f13fb8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Ion Uptake and Membrane Transport — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "f268960fd8d6657280fa3de9eb3f37faa2109e4b9bce8f5312d0fc0f7e65d84f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Ion Uptake and Membrane Transport — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "e588cf5d846c2ee9a995970936514526a45788d03decf87f2bbbb06740608b76",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Ion Uptake and Membrane Transport — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_04_measurement-or-data-reference.png",
+      "candidateSha256": "83bfe9313320aebd26b1162ce1a6015986d4d57c82dae2ed81065df2920b49c9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Ion Uptake and Membrane Transport — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_05_comparison-or-contrast.png",
+      "candidateSha256": "21aa0338dbfcfed611a24f630cf1a7262dc9497ec431b2121f0f6f43288b9230",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Ion Uptake and Membrane Transport — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0fd8b8dcd693b48e3e9ee349b8f07beb0764f44a70029f370ecd65abc1cd2352",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Ion Uptake and Membrane Transport — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_07_environment-or-cultivation-context.png",
+      "candidateSha256": "cd2852402181f7e819422eaaaa23b2f12786532e586757d0bda738e92ba5fb17",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Ion Uptake and Membrane Transport — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_08_microscopy-or-detail-view.png",
+      "candidateSha256": "aa137524582ec0f8fda21ec186cc564e570e8894ec983168eb539c0ff9a16e58",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Ion Uptake and Membrane Transport — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_09_misconception-correction.png",
+      "candidateSha256": "9c63f7b1ebf80736d8f8ea82bf697adb3e71ef6881e9e3246ade975a9d9828fb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Ion Uptake and Membrane Transport — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-045",
+      "visualTaskId": "THC-ENC-045:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Ion Uptake and Membrane Transport",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Ion Uptake and Membrane Transport. Objective: Explain how mineral ions cross root-cell membranes and why solution concentration alone does not prove nutrient uptake. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-045_10_summary-reference-graphic.png",
+      "candidateSha256": "f346461d436f66a036bccc6104218ac9c7faba05be83ab5c8ce60c7da74e1222",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-045_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Ion Uptake and Membrane Transport: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Ion Uptake and Membrane Transport — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ion",
+        "Transporter",
+        "Channel",
+        "Proton motive force"
+      ],
+      "accuracyRequirements": [
+        "Plants acquire essential elements as ions or small molecules in the root-zone solution. Before an ion becomes plant biomass, it must reach a living root surface, cross membranes through selective transport proteins, move through tissues, and be loaded into long-distance transport pathways. Concentration in a fertilizer tank is only the beginning of that sequence.",
+        "Plasma-membrane proton pumps use ATP to export hydrogen ions, establishing electrical and pH gradients. Channels, carriers, symporters, and antiporters use those gradients to regulate uptake and compartmentation. Different transporter systems operate across concentration ranges and respond to plant demand, ion identity, temperature, pH, and competing ions.",
+        "Uptake is therefore not a passive sponge effect. Oxygen shortage can limit ATP production; salinity lowers external water potential; root damage removes membrane area; pH changes ion form and availability; and antagonistic ions can alter transport. Plants can also exclude, retrieve, store, or export ions."
+      ],
+      "misconceptionGuards": [
+        "If an ion is in solution the plant absorbed it: Availability, membrane transport, and plant demand still control uptake.",
+        "Higher EC means better nutrition: It means more dissolved charge and can also signal osmotic stress."
+      ],
+      "sourceAnchors": [
+        "Blatt MR. A charged existence: A century of transmembrane ion transport in plants. Plant Physiology. 2024;195(1):79–110. doi:10.1093/plphys/kiad630. Open source",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1.  Project source packet supplied by the publisher.",
+        "Camberato DM, Lopez RG, Mickelbart MV. Commercial Greenhouse Production: pH and Electrical Conductivity Measurements in Soilless Substrates. Purdue Extension HO-237-W. 2009. Open source"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-013",
+          "ENC-AUTH-015"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0018",
+          "ENC-EVID-0019"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_01_core-concept-overview.png",
+      "candidateSha256": "42a9df546dfbb7b31ac26a31bf1c14b65a9c4f25da13f66038d93bd790e3eb87",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "a88ac4765f5cf337614d0837289b94ab79cf14ebaee1f1caa9174072fa61755e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "be6a7493f44e71d78f1d64cc962f284da87e65ea99e2804fda20e16d8bb380bd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_04_measurement-or-data-reference.png",
+      "candidateSha256": "df34a142fe95d771fbab2d0cf53df4b51c32374618d0d5adb37bed09513f76ca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_05_comparison-or-contrast.png",
+      "candidateSha256": "115b86f28dcd8c455501ad3dec0ff748200cc6b752ae46801d5dfc992f89e03a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-046",
+      "visualTaskId": "THC-ENC-046:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Root Exudates and Rhizosphere Signaling",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Root Exudates and Rhizosphere Signaling. Objective: Describe root exudates as dynamic carbon and signaling flows without turning them into unsupported claims about guaranteed microbial benefits. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-046_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8cbc1f369722e7b1ed373eefdf23b8fcfbfdfd2df87a9047c29b2474c7fd6067",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-046_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Root Exudates and Rhizosphere Signaling: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Root Exudates and Rhizosphere Signaling — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root exudate",
+        "Rhizodeposition",
+        "Mucilage",
+        "Chemotaxis"
+      ],
+      "accuracyRequirements": [
+        "Roots release sugars, amino acids, organic acids, phenolics, ions, mucilage, enzymes, and many other compounds. Some release is passive; some is regulated transport; some material comes from border cells or damaged tissues. The mixture changes with plant age, nutrient status, light, stress, genotype, and root-zone conditions.",
+        "These compounds alter pH and mineral availability, feed microorganisms, and create chemical signals. Microbes can move toward, consume, transform, or compete for exudates. Pathogens can also exploit root-derived resources. 'Feeding the soil food web' is therefore a partial description, not proof of a favorable outcome.",
+        "Exudation is difficult to measure without disturbing roots or changing the chemical environment. Hydroponic collection can simplify sampling but may not reproduce diffusion, sorption, and microbial consumption in soil or organic media."
+      ],
+      "misconceptionGuards": [
+        "All exudates are beneficial: They may support mutualists, neutral organisms, competitors, or pathogens.",
+        "Sugar added to media is equivalent to natural exudation: Location, rate, chemistry, and regulation differ."
+      ],
+      "sourceAnchors": [
+        "Enagbonma BJ, Fadiji AE, Ayangbenro AS, Babalola OO. Communication between Plants and Rhizosphere Microbiome: Exploring the Root Microbiome for Sustainable Agriculture. Microorganisms. 2023;11(8):2003. doi:10.3390/microorganisms11082003. Open source",
+        "Ahmed B, Hijri M. Potential impacts of soil microbiota manipulation on secondary metabolites production in cannabis. Journal of Cannabis Research. 2021;3:25. doi:10.1186/s42238-021-00082-0. Open source",
+        "Suwanchaikasem P, Idnurm A, Selby-Pham J, et al. Root-TRAPR: a modular plant growth device to visualize root development and monitor growth parameters, as applied to an elicitor response of Cannabis sativa. Plant Methods. 2022;18:46. doi:10.1186/s13007-022-00875-1. Open source",
+        "Root Exudation: An In-Depth Experimental Guide. Plant, Cell & Environment. DOI: 10.1111/pce.15311. Experimental-methods review; not a cannabis-specific exudation-rate validation.",
+        "Metabolomics of plant root exudates: From sample preparation to data analysis. Frontiers in Plant Science. 2022;13:1062982. DOI: 10.3389/fpls.2022.1062982. Sampling, chromatography/mass spectrometry and interpretation methods."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0374"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

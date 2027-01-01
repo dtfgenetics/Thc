@@ -1,0 +1,2075 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-168",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-401",
+      "visualTaskId": "THC-ENC-401:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Measurement Units and Conversion Discipline",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Measurement Units and Conversion Discipline. Objective: Use quantities, units, symbols, prefixes, bases, and dimensional checks consistently so cultivation records can be interpreted and reproduced. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-401_09_misconception-correction.png",
+      "candidateSha256": "da7f4fe8c5d1629df133706184dc27f0c66406e9c7a5065eef3927885fbefbee",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-401_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Measurement Units and Conversion Discipline: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Measurement Units and Conversion Discipline — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "quantity",
+        "unit",
+        "SI",
+        "unit symbol",
+        "prefix",
+        "dimension",
+        "conversion factor",
+        "mass fraction"
+      ],
+      "accuracyRequirements": [
+        "A number without a defined quantity and unit is not a complete measurement. “500” could mean microlitres, millilitres, litres, milligrams per litre, microsiemens per centimetre, watts, micromoles per square metre per second, or an instrument count. Controlled records name the quantity first, then the value, unit, method, basis, position, and time. SI rules distinguish unit symbols from abbreviations: symbols are not pluralized, are case sensitive, and do not take periods except at the end of a sentence.",
+        "Conversions must preserve dimensions and basis. A conversion factor can change litres to millilitres, but it cannot convert electrical conductivity to dissolved-solids concentration without a model and stated factor. Percent can represent mass fraction, volume fraction, mass per volume, relative change, or percentage points; these are not interchangeable. Moisture content on a wet basis differs from moisture on a dry basis. Cannabinoid concentration in fresh material differs from a dry-mass-corrected result. Records must state numerator, denominator, sample state, and calculation.",
+        "Dimensional analysis is a practical error control. Units should cancel through a calculation, leaving the expected result. Equations should preserve unrounded input values, while reported digits should reflect measurement resolution and uncertainty. Spreadsheets need locked unit columns, validation rules, and explicit conversions rather than mixed units hidden inside formulas. A unit conversion can be mathematically correct while the conclusion remains biologically wrong if sample identity, time, or basis changed."
+      ],
+      "misconceptionGuards": [
+        "ppm is one universal concentration unit in every context: Parts per million is a ratio and its practical meaning depends on whether the basis is mass/mass, mass/volume, or an instrument-specific estimate.",
+        "EC can be converted to ppm without naming the instrument factor: EC is a conductivity measurement, while displayed ppm is an estimated TDS value based on a selected conversion factor."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-003",
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-003",
+          "V21-SRC-004",
+          "V21-SRC-005"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0261"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-401",
+      "visualTaskId": "THC-ENC-401:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Measurement Units and Conversion Discipline",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Measurement Units and Conversion Discipline. Objective: Use quantities, units, symbols, prefixes, bases, and dimensional checks consistently so cultivation records can be interpreted and reproduced. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-401_10_summary-reference-graphic.png",
+      "candidateSha256": "38cb00c65d1d2caa186bbebd0edb9865608cd59b571b8169f0ed19e3ae92709b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-401_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Measurement Units and Conversion Discipline: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Measurement Units and Conversion Discipline — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "quantity",
+        "unit",
+        "SI",
+        "unit symbol",
+        "prefix",
+        "dimension",
+        "conversion factor",
+        "mass fraction"
+      ],
+      "accuracyRequirements": [
+        "A number without a defined quantity and unit is not a complete measurement. “500” could mean microlitres, millilitres, litres, milligrams per litre, microsiemens per centimetre, watts, micromoles per square metre per second, or an instrument count. Controlled records name the quantity first, then the value, unit, method, basis, position, and time. SI rules distinguish unit symbols from abbreviations: symbols are not pluralized, are case sensitive, and do not take periods except at the end of a sentence.",
+        "Conversions must preserve dimensions and basis. A conversion factor can change litres to millilitres, but it cannot convert electrical conductivity to dissolved-solids concentration without a model and stated factor. Percent can represent mass fraction, volume fraction, mass per volume, relative change, or percentage points; these are not interchangeable. Moisture content on a wet basis differs from moisture on a dry basis. Cannabinoid concentration in fresh material differs from a dry-mass-corrected result. Records must state numerator, denominator, sample state, and calculation.",
+        "Dimensional analysis is a practical error control. Units should cancel through a calculation, leaving the expected result. Equations should preserve unrounded input values, while reported digits should reflect measurement resolution and uncertainty. Spreadsheets need locked unit columns, validation rules, and explicit conversions rather than mixed units hidden inside formulas. A unit conversion can be mathematically correct while the conclusion remains biologically wrong if sample identity, time, or basis changed."
+      ],
+      "misconceptionGuards": [
+        "ppm is one universal concentration unit in every context: Parts per million is a ratio and its practical meaning depends on whether the basis is mass/mass, mass/volume, or an instrument-specific estimate.",
+        "EC can be converted to ppm without naming the instrument factor: EC is a conductivity measurement, while displayed ppm is an estimated TDS value based on a selected conversion factor."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-003",
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-003",
+          "V21-SRC-004",
+          "V21-SRC-005"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0261"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_01_core-concept-overview.png",
+      "candidateSha256": "56723abc19e6b4cbf246b0492c2b2f42e4ae20a19ed29f0b1dceb97ee015c7aa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "d081ab0be007545bd7d7eec92ced044910da5d18d411df5ae99b16d64eb90ac3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "c13886a5d1f13a241721b8845aee1d546514ba5d33a645d6f23f5f108b5421c7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_04_measurement-or-data-reference.png",
+      "candidateSha256": "dffd47b680182917d6cf013eff92daf76d6e0b48c6d51ed9dd462d5f58cca202",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_05_comparison-or-contrast.png",
+      "candidateSha256": "fe42bb8eecaa33fce0d717110d8abf27db821a605bdd262669627ed3479c9c65",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "ba5de2c4736144f3eb4d61b196a01dd0fb43137f9e23571e7dd1cbd7866edc7b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_07_environment-or-cultivation-context.png",
+      "candidateSha256": "a03da75197a6dd7da0ce6d93502a0a14bf0572392353780254fec5b39ebc7b5b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_08_microscopy-or-detail-view.png",
+      "candidateSha256": "5f8be00e2939e3646b1a06c223cb625f33198a763f8294d5b9450e5f39454e98",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_09_misconception-correction.png",
+      "candidateSha256": "469cc20beabb7babe704d99c696880e7e4be2330452924ec5ade9376bbeadb67",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "visualTaskId": "THC-ENC-402:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Accuracy, Precision, Resolution, and Uncertainty. Objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-402_10_summary-reference-graphic.png",
+      "candidateSha256": "be0500d5d35a9f01d6c80350a0da523750e4b375632fa5f063182a6903fdb6b1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-402_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Accuracy, Precision, Resolution, and Uncertainty: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Accuracy, Precision, Resolution, and Uncertainty — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "accuracy",
+        "trueness",
+        "precision",
+        "repeatability",
+        "reproducibility",
+        "resolution",
+        "bias",
+        "random effect"
+      ],
+      "accuracyRequirements": [
+        "Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+        "Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+        "Measurement uncertainty describes a range of values reasonably attributable to the measurand, based on defined components and a model. Components can include reference standards, calibration, resolution, repeatability, drift, temperature, sampling, preparation, and model assumptions. Uncertainty is not a confession that the result is useless; it defines how strongly the result supports a decision. Comparisons near a specification or action limit need an explicit decision rule rather than treating every displayed difference as real."
+      ],
+      "misconceptionGuards": [
+        "More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+        "Three readings from one sample are three independent biological replicates: Repeat readings estimate measurement repeatability on that sample; they do not increase the number of independent biological units."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-004",
+          "V21-SRC-005",
+          "V21-SRC-007",
+          "V21-SRC-018",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0262"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_01_core-concept-overview.png",
+      "candidateSha256": "9a0d507aa78f26bef316d643389714af835eb25ce1afa8f51a32334f379833e8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Calibration, Verification, and Traceability — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "a8da7715f4f067cd803d1e0596c3b90aa11d7991d68510606db75c697e51aefc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Calibration, Verification, and Traceability — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "26e36a3836f20ca50c1d1c40a27c12722f85dcae39207f49a4255b34d3f5ea22",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Calibration, Verification, and Traceability — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_04_measurement-or-data-reference.png",
+      "candidateSha256": "d139594b2f421686306f71dc0af6f620f09e4d0798d2d5058a9c0de7b2707125",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Calibration, Verification, and Traceability — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_05_comparison-or-contrast.png",
+      "candidateSha256": "d4b33599f2a3aec70bceccfb577337f2f8a6b65e6807ddf18d6aba93a5ea65c5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Calibration, Verification, and Traceability — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "abd2f5335912d61400822887b53ba118d3123522fbbffcceb22a9a089e736325",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Calibration, Verification, and Traceability — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f181844dad63a8bc87c80c6a594c61d2731ed000089d947360eaa8e0fec495bf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Calibration, Verification, and Traceability — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_08_microscopy-or-detail-view.png",
+      "candidateSha256": "4e6bd8d79dbb8b32dccbbae2ad870e180414780213867cdf87290d0d7c4ecb56",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Calibration, Verification, and Traceability — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_09_misconception-correction.png",
+      "candidateSha256": "dd469e010accc85a3cb20035f99818a5ff307f3fd9e3f502288732068a6f71e4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Calibration, Verification, and Traceability — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "visualTaskId": "THC-ENC-403:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Calibration, Verification, and Traceability",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Calibration, Verification, and Traceability. Objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-403_10_summary-reference-graphic.png",
+      "candidateSha256": "7032e077923d88bb8d01e693f351d758e406bccc851a8dcadb1afcedd2e19dae",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-403_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Calibration, Verification, and Traceability: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Calibration, Verification, and Traceability — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "calibration",
+        "verification",
+        "adjustment",
+        "reference standard",
+        "traceability",
+        "as-found",
+        "as-left",
+        "tolerance"
+      ],
+      "accuracyRequirements": [
+        "Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+        "Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+        "Records should preserve as-found and as-left results. When an instrument fails verification, evaluate the affected data window rather than simply recalibrating and continuing. Consider drift direction, magnitude, prior checks, use frequency, environmental exposure, maintenance, and whether a second method or retained sample can bound impact. Reference materials need identity, lot, expiry, storage, preparation, assigned value, uncertainty, and suitability for the instrument range."
+      ],
+      "misconceptionGuards": [
+        "A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+        "Calibration and verification are the same activity: Calibration establishes the relationship between indication and reference values; verification checks whether performance meets a defined requirement."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008",
+        "V21-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-007",
+          "V21-SRC-004",
+          "V21-SRC-006",
+          "V21-SRC-007",
+          "V21-SRC-008",
+          "V21-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0013",
+          "ENC-EVID-0263"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_01_core-concept-overview.png",
+      "candidateSha256": "4b4d2e5633c9a3ec611d910cd485970910839ef3ea4304d77963277598dbbe1d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Sampling Plans and Representative Measurements — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "8863bb6a889d1cc8cf208a1078ae9da9eccd5fc5c24f05675cc45d64dde5721d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Sampling Plans and Representative Measurements — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

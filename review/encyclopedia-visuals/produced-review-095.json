@@ -1,0 +1,1879 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-095",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-226",
+      "visualTaskId": "THC-ENC-226:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Trichome Density, Distribution, and Sampling",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Trichome Density, Distribution, and Sampling. Objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-226_07_environment-or-cultivation-context.png",
+      "candidateSha256": "05a4aec4dbe321ef5d7b6ebc3b39809898ec0f96907a807090a7a967fe5f32f9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-226_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Trichome Density, Distribution, and Sampling: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Trichome Density, Distribution, and Sampling — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trichome density",
+        "sampling frame",
+        "adaxial",
+        "abaxial",
+        "observer bias"
+      ],
+      "accuracyRequirements": [
+        "Trichome density is only meaningful when the numerator and denominator are defined. A raw count per photograph can change because magnification, crop area, surface curvature, image cropping, or field selection changed even when biological density did not.",
+        "Cannabis glandular trichomes are spatially heterogeneous. Organ identity, bract versus leaf tissue, surface, flower position, plant age, genotype, and developmental stage can change both the abundance and proportions of bulbous, sessile, and stalked structures.",
+        "Density also changes for reasons other than new initiation. Tissue expansion can dilute the number per unit area; sessile-appearing structures can change developmental class on floral tissues; mature glands can senesce, collapse, dehisce, detach, or be removed during handling. A lower later count is therefore not automatically evidence that initiation decreased."
+      ],
+      "misconceptionGuards": [
+        "One sugar leaf represents the trichome density of an entire flower or plant: Local observations cannot establish the distribution of a heterogeneous epidermal feature throughout an organism.",
+        "More trichomes per photograph always means more trichomes per unit area: Counts require a calibrated area denominator before density can be compared."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct microscopy demonstrated asynchronous development and genotype/age-dependent changes in trichome type, abundance, and morphology.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated that spatial position and method can materially alter measured cannabis chemical profiles, supporting position-defined sampling.",
+        "The controlled Volume 12 manuscript requires a declared denominator, tissue, surface, developmental stage, observer controls, image retention, and matched chemistry before density is used in a chemical claim."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-069"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0101"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-226",
+      "visualTaskId": "THC-ENC-226:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Trichome Density, Distribution, and Sampling",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Trichome Density, Distribution, and Sampling. Objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-226_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9994ccf07545c17b4ab75f0a726b39d9c1b88fd0aa756cc784d0a2f46fc00664",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-226_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Trichome Density, Distribution, and Sampling: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Trichome Density, Distribution, and Sampling — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trichome density",
+        "sampling frame",
+        "adaxial",
+        "abaxial",
+        "observer bias"
+      ],
+      "accuracyRequirements": [
+        "Trichome density is only meaningful when the numerator and denominator are defined. A raw count per photograph can change because magnification, crop area, surface curvature, image cropping, or field selection changed even when biological density did not.",
+        "Cannabis glandular trichomes are spatially heterogeneous. Organ identity, bract versus leaf tissue, surface, flower position, plant age, genotype, and developmental stage can change both the abundance and proportions of bulbous, sessile, and stalked structures.",
+        "Density also changes for reasons other than new initiation. Tissue expansion can dilute the number per unit area; sessile-appearing structures can change developmental class on floral tissues; mature glands can senesce, collapse, dehisce, detach, or be removed during handling. A lower later count is therefore not automatically evidence that initiation decreased."
+      ],
+      "misconceptionGuards": [
+        "One sugar leaf represents the trichome density of an entire flower or plant: Local observations cannot establish the distribution of a heterogeneous epidermal feature throughout an organism.",
+        "More trichomes per photograph always means more trichomes per unit area: Counts require a calibrated area denominator before density can be compared."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct microscopy demonstrated asynchronous development and genotype/age-dependent changes in trichome type, abundance, and morphology.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated that spatial position and method can materially alter measured cannabis chemical profiles, supporting position-defined sampling.",
+        "The controlled Volume 12 manuscript requires a declared denominator, tissue, surface, developmental stage, observer controls, image retention, and matched chemistry before density is used in a chemical claim."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-069"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0101"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-226",
+      "visualTaskId": "THC-ENC-226:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Trichome Density, Distribution, and Sampling",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Trichome Density, Distribution, and Sampling. Objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-226_09_misconception-correction.png",
+      "candidateSha256": "dac1db97c60b840a72dcd4d6e818eefcc6b2cff47e196db911dff22bd2c44b55",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-226_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Trichome Density, Distribution, and Sampling: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Trichome Density, Distribution, and Sampling — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trichome density",
+        "sampling frame",
+        "adaxial",
+        "abaxial",
+        "observer bias"
+      ],
+      "accuracyRequirements": [
+        "Trichome density is only meaningful when the numerator and denominator are defined. A raw count per photograph can change because magnification, crop area, surface curvature, image cropping, or field selection changed even when biological density did not.",
+        "Cannabis glandular trichomes are spatially heterogeneous. Organ identity, bract versus leaf tissue, surface, flower position, plant age, genotype, and developmental stage can change both the abundance and proportions of bulbous, sessile, and stalked structures.",
+        "Density also changes for reasons other than new initiation. Tissue expansion can dilute the number per unit area; sessile-appearing structures can change developmental class on floral tissues; mature glands can senesce, collapse, dehisce, detach, or be removed during handling. A lower later count is therefore not automatically evidence that initiation decreased."
+      ],
+      "misconceptionGuards": [
+        "One sugar leaf represents the trichome density of an entire flower or plant: Local observations cannot establish the distribution of a heterogeneous epidermal feature throughout an organism.",
+        "More trichomes per photograph always means more trichomes per unit area: Counts require a calibrated area denominator before density can be compared."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct microscopy demonstrated asynchronous development and genotype/age-dependent changes in trichome type, abundance, and morphology.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated that spatial position and method can materially alter measured cannabis chemical profiles, supporting position-defined sampling.",
+        "The controlled Volume 12 manuscript requires a declared denominator, tissue, surface, developmental stage, observer controls, image retention, and matched chemistry before density is used in a chemical claim."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-069"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0101"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-226",
+      "visualTaskId": "THC-ENC-226:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Trichome Density, Distribution, and Sampling",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Trichome Density, Distribution, and Sampling. Objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-226_10_summary-reference-graphic.png",
+      "candidateSha256": "9d16f3db4aef688a107ef83493aa9ef2328476f420ea9a459c53c360d108f3f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-226_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Trichome Density, Distribution, and Sampling: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Trichome Density, Distribution, and Sampling — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trichome density",
+        "sampling frame",
+        "adaxial",
+        "abaxial",
+        "observer bias"
+      ],
+      "accuracyRequirements": [
+        "Trichome density is only meaningful when the numerator and denominator are defined. A raw count per photograph can change because magnification, crop area, surface curvature, image cropping, or field selection changed even when biological density did not.",
+        "Cannabis glandular trichomes are spatially heterogeneous. Organ identity, bract versus leaf tissue, surface, flower position, plant age, genotype, and developmental stage can change both the abundance and proportions of bulbous, sessile, and stalked structures.",
+        "Density also changes for reasons other than new initiation. Tissue expansion can dilute the number per unit area; sessile-appearing structures can change developmental class on floral tissues; mature glands can senesce, collapse, dehisce, detach, or be removed during handling. A lower later count is therefore not automatically evidence that initiation decreased."
+      ],
+      "misconceptionGuards": [
+        "One sugar leaf represents the trichome density of an entire flower or plant: Local observations cannot establish the distribution of a heterogeneous epidermal feature throughout an organism.",
+        "More trichomes per photograph always means more trichomes per unit area: Counts require a calibrated area denominator before density can be compared."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct microscopy demonstrated asynchronous development and genotype/age-dependent changes in trichome type, abundance, and morphology.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated that spatial position and method can materially alter measured cannabis chemical profiles, supporting position-defined sampling.",
+        "The controlled Volume 12 manuscript requires a declared denominator, tissue, surface, developmental stage, observer controls, image retention, and matched chemistry before density is used in a chemical claim."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-003",
+          "ENC-AUTH-069"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0101"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_01_core-concept-overview.png",
+      "candidateSha256": "cc748d31b0a86e538de0dbb1acae23efdaa1def4650617da0aa757f1a7c36d90",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "9711cc3db88c6cdc75895e55c940da8c79ec0ec879b2722f378c63125afe704e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "45b4c7ed5ba43947dd390bb33a1b921c57bdeaeec28053d96a32c0ac48a06ce3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_04_measurement-or-data-reference.png",
+      "candidateSha256": "db309e9c0955adb59097529550b3b08bdfbc0727199331e2a78df10401c72c4f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_05_comparison-or-contrast.png",
+      "candidateSha256": "9f07829e5d40570613cf06c9b974eb73de0ea0ea1af6ae13327af59d0bb90158",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "e7eb0aa1c5268de2b5a1d3a5ecbffb36321c56542d315cd2f3fcac2c93dd4257",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f0e75cd2153ad99800778b128b912623b898ecb4ddcdfc59dac98000e26cdd96",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_08_microscopy-or-detail-view.png",
+      "candidateSha256": "55bffebc95a76194fca924496268bcc56644a67576e6a8c3d54ad2b147882425",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_09_misconception-correction.png",
+      "candidateSha256": "706719945e83e91ad6fc00c16b04241b4745212835003478d3044c2c1e1232ad",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "visualTaskId": "THC-ENC-227:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Primary Precursors: Hexanoate and Geranyl Diphosphate. Objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-227_10_summary-reference-graphic.png",
+      "candidateSha256": "423bb011de5aca487c9ef8a49b2fcdead6eaee6833fa74dd24a6b3a13738d2ca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-227_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Primary Precursors: Hexanoate and Geranyl Diphosphate — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "hexanoate",
+        "hexanoyl-CoA",
+        "acyl-activating enzyme",
+        "geranyl diphosphate",
+        "MEP pathway"
+      ],
+      "accuracyRequirements": [
+        "Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+        "Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+        "The upstream biological origin of all hexanoate used by intact cannabis trichomes is less completely resolved. Expression patterns support fatty-acid oxygenation and cleavage routes as plausible contributors, but evidence for a proposed source pathway should be distinguished from direct measurement of the activated hexanoyl-CoA pool."
+      ],
+      "misconceptionGuards": [
+        "Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+        "More GPP automatically increases every cannabinoid and terpene: Shared intermediates participate in branching metabolic networks rather than determining every product proportionally."
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-070",
+          "ENC-AUTH-071"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0102"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_01_core-concept-overview.png",
+      "candidateSha256": "f811bb869547df863eadb2217751a09493bebe8b0a5c58a863f594e9fc826e19",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Olivetolic Acid Formation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Olivetolic Acid Formation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "d96450654642683ef715ca906540afd4857be726b28c057e9f672bdd5ff5017b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Olivetolic Acid Formation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Olivetolic Acid Formation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "b54734824d6324d9bf867c9a389666e5e9cf8362771b0b04a56e5da42dc83fc3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Olivetolic Acid Formation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Olivetolic Acid Formation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_04_measurement-or-data-reference.png",
+      "candidateSha256": "4e22193216ae4b631739a10385786481be3e9626f6c12f67d909598cd913340f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Olivetolic Acid Formation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Olivetolic Acid Formation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_05_comparison-or-contrast.png",
+      "candidateSha256": "0d22e3edca3a5f56ff42aa6a4518dec5522d150652d27b87878db5f0dfba4222",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Olivetolic Acid Formation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Olivetolic Acid Formation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "c900541954d049b1455e5d880f54376713afb620df823b847fcb386aac1d4424",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Olivetolic Acid Formation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Olivetolic Acid Formation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f256bee57bd25e3be2aa0c2882513e14e83b64716f6ee2e7c8b6db8baf98183f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Olivetolic Acid Formation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Olivetolic Acid Formation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9e94bc3f773d07fcc39ae345c53dd6bede55b4dc9a0f8254bedc30cda2cac026",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Olivetolic Acid Formation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Olivetolic Acid Formation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_09_misconception-correction.png",
+      "candidateSha256": "28523f3296bdf2eaffbacd1e07b3f5ce9a3848e077b3760419acb215c64803c2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Olivetolic Acid Formation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Olivetolic Acid Formation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "visualTaskId": "THC-ENC-228:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Olivetolic Acid Formation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Olivetolic Acid Formation. Objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-228_10_summary-reference-graphic.png",
+      "candidateSha256": "0f1baf74ee4fb336d150053155db5ef07f47d3487ed9dd9e06700c2f6c13e7a7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-228_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Olivetolic Acid Formation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Olivetolic Acid Formation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "olivetolic acid",
+        "tetraketide synthase",
+        "olivetolic acid cyclase",
+        "malonyl-CoA",
+        "aldol cyclization"
+      ],
+      "accuracyRequirements": [
+        "Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+        "TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+        "Structural work later resolved OAC as an unusual plant polyketide cyclase with a hydrophobic pocket and active-site geometry suited to the pentyl tetraketide substrate. This provides direct mechanistic evidence for cyclization rather than treating OAC as a pathway annotation inferred only from sequence."
+      ],
+      "misconceptionGuards": [
+        "Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+        "Tetraketide synthase alone performs all chemistry needed to make olivetolic acid efficiently: Distinct enzyme activities contribute different chemical transformations within the biochemical pathway."
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-072"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0103"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

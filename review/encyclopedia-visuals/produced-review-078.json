@@ -1,0 +1,1945 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-078",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-185",
+      "visualTaskId": "THC-ENC-185:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Topping and Meristem Removal",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Topping and Meristem Removal. Objective: Explain what changes biologically when an actively growing shoot apex is removed, how topping differs from simple bending or branch removal, and how to evaluate recovery and architecture without promising a universal yield response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-185_09_misconception-correction.png",
+      "candidateSha256": "19c1a588b0ee66c2e75651b9900d47868cd64dbccd8e757ad7d3af1be0f0b1f6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-185_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Topping and Meristem Removal: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Topping and Meristem Removal — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "shoot apical meristem",
+        "topping",
+        "decapitation",
+        "axillary bud",
+        "wound response",
+        "branch hierarchy",
+        "source-sink relationship"
+      ],
+      "accuracyRequirements": [
+        "Topping removes an actively growing shoot apex and therefore changes both structure and regulation. The removed apex no longer produces new phytomers or participates in the same apical-dominance network, while axillary buds below the cut can become stronger competing shoots depending on their developmental status, light exposure, vascular connection, hormones, resources, and competing sinks.",
+        "Removing a meristem does not create a fixed number of equal replacement branches. Multiple axillary buds may respond, one or more may become dominant, and subsequent architecture depends on genotype, node position, plant vigor, environment, and later management. Branch symmetry should therefore be measured rather than assumed.",
+        "Topping is also a wound. Cutting disrupts tissue and temporarily creates an exposed surface while the plant seals and reorganizes growth. Recovery should be evaluated separately from the architectural objective, especially when plants are already experiencing root-zone stress, water imbalance, disease pressure, transplant shock, or another major intervention."
+      ],
+      "misconceptionGuards": [
+        "Topping always creates exactly two equal leaders: The number and relative growth of surviving meristems depend on their developmental state and signaling context.",
+        "Removing the top automatically increases final yield: Removal of an apex changes architecture but does not by itself establish an increase in final biomass."
+      ],
+      "sourceAnchors": [
+        "Crispim Massuela D, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; used for general branching-control mechanisms, not a cannabis-specific topping protocol.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-057",
+          "ENC-AUTH-059"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0068"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-185",
+      "visualTaskId": "THC-ENC-185:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Topping and Meristem Removal",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Topping and Meristem Removal. Objective: Explain what changes biologically when an actively growing shoot apex is removed, how topping differs from simple bending or branch removal, and how to evaluate recovery and architecture without promising a universal yield response. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-185_10_summary-reference-graphic.png",
+      "candidateSha256": "a249160538164d0f7e3bf2f9e9fa1e1694bd012815f5ee4329f825f057606e1b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-185_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Topping and Meristem Removal: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Topping and Meristem Removal — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "shoot apical meristem",
+        "topping",
+        "decapitation",
+        "axillary bud",
+        "wound response",
+        "branch hierarchy",
+        "source-sink relationship"
+      ],
+      "accuracyRequirements": [
+        "Topping removes an actively growing shoot apex and therefore changes both structure and regulation. The removed apex no longer produces new phytomers or participates in the same apical-dominance network, while axillary buds below the cut can become stronger competing shoots depending on their developmental status, light exposure, vascular connection, hormones, resources, and competing sinks.",
+        "Removing a meristem does not create a fixed number of equal replacement branches. Multiple axillary buds may respond, one or more may become dominant, and subsequent architecture depends on genotype, node position, plant vigor, environment, and later management. Branch symmetry should therefore be measured rather than assumed.",
+        "Topping is also a wound. Cutting disrupts tissue and temporarily creates an exposed surface while the plant seals and reorganizes growth. Recovery should be evaluated separately from the architectural objective, especially when plants are already experiencing root-zone stress, water imbalance, disease pressure, transplant shock, or another major intervention."
+      ],
+      "misconceptionGuards": [
+        "Topping always creates exactly two equal leaders: The number and relative growth of surviving meristems depend on their developmental state and signaling context.",
+        "Removing the top automatically increases final yield: Removal of an apex changes architecture but does not by itself establish an increase in final biomass."
+      ],
+      "sourceAnchors": [
+        "Crispim Massuela D, Hartung J, Munz S, Erpenbach F, Graeff-Hönninger S. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; used for general branching-control mechanisms, not a cannabis-specific topping protocol.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-057",
+          "ENC-AUTH-059"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0068"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_01_core-concept-overview.png",
+      "candidateSha256": "f6daeb2f8169b67d434224634e0644fc57817bf6c11d34089aff75370fb7dadc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2f4f30e5371f51ef3f13c8b3495b8477992edea3d991ed34d4e80ede8206e9c3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "5bac019d4e1bdbd4847075615c209d3bda1503419a588832f38a3b322d36577e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_04_measurement-or-data-reference.png",
+      "candidateSha256": "d7d8862ffb06f9897620295fc6fbbab7f0769e1e9095c5f047ba8209c36c0cba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_05_comparison-or-contrast.png",
+      "candidateSha256": "206fd371555e82ee93f24833c52fc8df1dbc9f0bad327575aac8e134b4d0cd09",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "e5c827752eba7f83b7dacc299255cd96aef2f5c586581a80aaecadb5833ed6f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_07_environment-or-cultivation-context.png",
+      "candidateSha256": "9807e3131223ebc20d31fa38610eab12ea4f988fdad437797f1c4600a0a1ad5a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_08_microscopy-or-detail-view.png",
+      "candidateSha256": "4054f8386b90e85cd9b93a3acc7c83049d23ce24acba080e839ec3c9a4bb498e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_09_misconception-correction.png",
+      "candidateSha256": "fd4ebea37674252cfe7b64bed74dd1dcf71d67649c369e7474484991d8aaabdd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-186",
+      "visualTaskId": "THC-ENC-186:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "FIM-Style Cuts and Variable Outcomes",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: FIM-Style Cuts and Variable Outcomes. Objective: Explain why partial or irregular cuts through an actively developing shoot apex can produce variable architecture, and distinguish documented meristem biology from informal claims about predictable FIM outcomes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-186_10_summary-reference-graphic.png",
+      "candidateSha256": "18cd37b5d3955357c3d10380c54be25d45b5d6f77283d8898b18ae63f7fea068",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-186_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "FIM-Style Cuts and Variable Outcomes: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "FIM-Style Cuts and Variable Outcomes — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "FIM-style cut",
+        "shoot apical meristem",
+        "leaf primordium",
+        "meristem injury",
+        "organogenesis",
+        "variable outcome"
+      ],
+      "accuracyRequirements": [
+        "The shoot tip is a small, three-dimensional developmental system containing the shoot apical meristem and surrounding young leaf primordia. A clean topping cut removes the terminal growth region. A partial or irregular cut can instead damage a mixture of meristematic tissue and developing organs while leaving other portions intact.",
+        "Because the exact depth, angle, tissue boundary, and developmental stage of a partial cut are difficult to reproduce, subsequent growth can vary. The original apex may continue in altered form, multiple nearby growing points may become visible, damaged primordia can produce distorted leaves, and axillary buds below the cut may also change growth as apical control is weakened.",
+        "FIM is cultivation terminology rather than a well-standardized experimental treatment in Cannabis. The peer-reviewed cannabis literature contains evidence for topping, pruning, branch removal, defoliation, and broader architecture manipulation, but direct replicated trials establishing a predictable number of new leaders from a defined FIM cut are sparse."
+      ],
+      "misconceptionGuards": [
+        "A FIM-style cut reliably produces the same number of leaders every time: Partial injury can leave different meristems viable, so subsequent developmental outcomes are not fixed.",
+        "Partial meristem injury is a precisely standardized cannabis research treatment: A colloquial procedure name does not establish a reproducible experimental intervention without operational definitions."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary synthesis noting FIM/fimming terminology and the scarcity of standardized cannabis training literature.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general shoot-branching context.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528; direct cannabis architecture evidence, not a FIM trial."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-054",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0069"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_01_core-concept-overview.png",
+      "candidateSha256": "8ca1be795f12a4023f4b49073c69a411e3d6b648b6e19606c05f7665277d1c57",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Mainlining and Repeated Structural Training — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "6b0094381ccad11d9ccd903773278320ba1dbb0ebbb651904f201a228e82cabd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Mainlining and Repeated Structural Training — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "4bee62b397a568fbac46d5ef013de00751e07daf2b1b8eb3c933a6268727c170",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Mainlining and Repeated Structural Training — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_04_measurement-or-data-reference.png",
+      "candidateSha256": "22478a11b0599536a890a7e0ea1b7ab2970d0a8c75d6813b86d08dfafd191688",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Mainlining and Repeated Structural Training — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_05_comparison-or-contrast.png",
+      "candidateSha256": "d52058747124c6ba8b1617628d78cac030507cb3e31aee813f23b7103e3b5136",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Mainlining and Repeated Structural Training — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8b1344bf547a7c464800309b7ea6e59bf35d82429ae6fda29dda2aba83a95bd6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Mainlining and Repeated Structural Training — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_07_environment-or-cultivation-context.png",
+      "candidateSha256": "6463aeca7e14f8178e8aacb629ee15bca04a72c79db18bc12bc7ed792ff6e797",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Mainlining and Repeated Structural Training — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_08_microscopy-or-detail-view.png",
+      "candidateSha256": "f5edf29f77a722b3e3d401a5a2810cb260110ea1a645231c60560ca71fa951ac",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Mainlining and Repeated Structural Training — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_09_misconception-correction.png",
+      "candidateSha256": "92e1af2bf5e599c6f03e7802f44b919730c6771865df8c5e7fa04bf73a8907df",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Mainlining and Repeated Structural Training — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-187",
+      "visualTaskId": "THC-ENC-187:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Mainlining and Repeated Structural Training",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Mainlining and Repeated Structural Training. Objective: Analyze mainlining as a sequence of repeated structural interventions that changes branch hierarchy and canopy geometry, while separating its plausible plant-development mechanisms from cultivation claims that remain weakly standardized or insufficiently tested. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-187_10_summary-reference-graphic.png",
+      "candidateSha256": "74d4a46fbd458754b30e3f24feaa19f1021d0a72a63e386e7976f455ea065375",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-187_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Mainlining and Repeated Structural Training: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Mainlining and Repeated Structural Training — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mainlining",
+        "manifold",
+        "repeated intervention",
+        "branch hierarchy",
+        "architectural symmetry",
+        "recovery interval"
+      ],
+      "accuracyRequirements": [
+        "Mainlining is not one biological mechanism. It is a management sequence that combines effects already covered by apical-dominance disruption, selective pruning, branch positioning, altered light distribution, wound recovery, and repeated changes to source-sink relationships. Because the interventions occur in sequence, the response to a later cut depends on the architecture and physiological state produced by earlier steps.",
+        "Creating a visually symmetrical framework can reduce height differences among retained leaders and make canopy positioning more deliberate, but equal-looking branches are not guaranteed to receive exactly equal hormones, carbohydrates, water, mineral nutrients, or light. Vascular development, branch age, branch angle, leaf area, root status, and local irradiance still differ.",
+        "A 2026 review specifically examining cannabis mainlining concluded that the practice is widespread but its scientific literature remains limited and protocols are not standardized. Many mechanistic explanations are inferred from general apical-dominance, meristem, vascular-development, and stress-recovery research rather than from replicated cannabis experiments that isolate the complete mainlining sequence."
+      ],
+      "misconceptionGuards": [
+        "A symmetrical manifold guarantees equal nutrient and hormone flow to every branch: External symmetry does not establish equal vascular conductance, signaling concentrations or resource distribution among organs.",
+        "Mainlining is one standardized treatment with one scientifically established protocol: A descriptive name does not establish experimental equivalence when the actual interventions and conditions differ."
+      ],
+      "sourceAnchors": [
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; review explicitly identifies major standardization and evidence gaps.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Crispim Massuela D et al. (2022). Impact of Harvest Time and Pruning Technique on Total CBD Concentration and Yield of Medicinal Cannabis. Plants 11(1):140. DOI 10.3390/plants11010140.",
+        "Beveridge CA et al. (2023). Strigolactones and Shoot Branching: What Is the Real Hormone and How Does It Work? Plant and Cell Physiology 64(9):967–983; general branching evidence only."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056",
+          "ENC-AUTH-058"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0070"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-188",
+      "visualTaskId": "THC-ENC-188:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Screen and Trellis Systems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Screen and Trellis Systems. Objective: Explain screens and trellises as physical canopy-support and shoot-positioning systems, and show how their effects depend on architecture, spacing, light distribution, airflow, access, and the training decisions made around the support structure. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-188_01_core-concept-overview.png",
+      "candidateSha256": "0db8dd78d22a6d30260d5caaed39263bcb9a75488bd077dab1eb21725ce80960",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-188_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Screen and Trellis Systems: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Screen and Trellis Systems — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trellis",
+        "screen",
+        "shoot positioning",
+        "canopy plane",
+        "self-shading",
+        "support load",
+        "canopy access"
+      ],
+      "accuracyRequirements": [
+        "A screen or trellis is not itself a plant physiological treatment. It is a physical framework that changes what growers can support and where shoots can be positioned. Its biological effects arise indirectly through altered shoot orientation, spacing, light exposure, self-shading, branch loading, airflow pathways, and the pruning or bending decisions used with it.",
+        "Cannabis can form substantial vertical gradients in light environment, leaf condition, inflorescence development, and cannabinoid concentration within a dense canopy. Research on plant density and architecture manipulation shows that reducing lower-canopy light deprivation or removing poorly exposed lower growth can change crop uniformity. A support system can assist spatial organization, but it does not guarantee uniform irradiance by itself.",
+        "A visually level canopy is not necessarily a physiologically uniform canopy. Leaves differ in angle, overlap, age, photosynthetic capacity, and distance from fixtures or sunlight. Representative light measurements and plant observations are required to determine whether a screen has actually improved exposure."
+      ],
+      "misconceptionGuards": [
+        "A flat-looking screen guarantees equal light to every flowering site: Light varies with source geometry, occlusion and surface orientation even across an apparently flat plane.",
+        "SCROG is a standardized scientific treatment with one validated cannabis protocol: A common name for a support system does not specify a standardized experimental treatment or establish its validation."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary source documenting SCROG/trellis terminology and evidence gaps.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0071"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-188",
+      "visualTaskId": "THC-ENC-188:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Screen and Trellis Systems",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Screen and Trellis Systems. Objective: Explain screens and trellises as physical canopy-support and shoot-positioning systems, and show how their effects depend on architecture, spacing, light distribution, airflow, access, and the training decisions made around the support structure. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-188_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "34d843238a20e7c310d066ff58d05554b24d7930e1da0e460cfd2918026f5965",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-188_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Screen and Trellis Systems: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Screen and Trellis Systems — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "trellis",
+        "screen",
+        "shoot positioning",
+        "canopy plane",
+        "self-shading",
+        "support load",
+        "canopy access"
+      ],
+      "accuracyRequirements": [
+        "A screen or trellis is not itself a plant physiological treatment. It is a physical framework that changes what growers can support and where shoots can be positioned. Its biological effects arise indirectly through altered shoot orientation, spacing, light exposure, self-shading, branch loading, airflow pathways, and the pruning or bending decisions used with it.",
+        "Cannabis can form substantial vertical gradients in light environment, leaf condition, inflorescence development, and cannabinoid concentration within a dense canopy. Research on plant density and architecture manipulation shows that reducing lower-canopy light deprivation or removing poorly exposed lower growth can change crop uniformity. A support system can assist spatial organization, but it does not guarantee uniform irradiance by itself.",
+        "A visually level canopy is not necessarily a physiologically uniform canopy. Leaves differ in angle, overlap, age, photosynthetic capacity, and distance from fixtures or sunlight. Representative light measurements and plant observations are required to determine whether a screen has actually improved exposure."
+      ],
+      "misconceptionGuards": [
+        "A flat-looking screen guarantees equal light to every flowering site: Light varies with source geometry, occlusion and surface orientation even across an apparently flat plane.",
+        "SCROG is a standardized scientific treatment with one validated cannabis protocol: A common name for a support system does not specify a standardized experimental treatment or establish its validation."
+      ],
+      "sourceAnchors": [
+        "Danziger N, Bernstein N. (2022). Too Dense or Not Too Dense: Higher Planting Density Reduces Cannabinoid Uniformity but Increases Yield/Area in Drug-Type Medical Cannabis. Frontiers in Plant Science 13:713481. DOI 10.3389/fpls.2022.713481.",
+        "Danziger N, Bernstein N. (2021). Plant architecture manipulation increases cannabinoid standardization in drug-type medical cannabis. Industrial Crops and Products 167:113528. DOI 10.1016/j.indcrop.2021.113528.",
+        "Ijoma GN et al. (2026). The curious origins of a high-stress training technique mainlining: its molecular, biochemical, and agronomic perspectives for the cultivation of Cannabis sativa. Journal of Cannabis Research 8:3. DOI 10.1186/s42238-025-00339-y; secondary source documenting SCROG/trellis terminology and evidence gaps.",
+        "Spitzer-Rimon B, Duchin S, Bernstein N, Kamenetsky R. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. DOI 10.3389/fpls.2019.00350."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-055",
+          "ENC-AUTH-056"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0071"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

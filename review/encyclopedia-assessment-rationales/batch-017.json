@@ -1,0 +1,1975 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-017",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-321",
+      "title": "IPM Principles and the Prevention Hierarchy",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-321.json",
+      "prompts": [
+        "For \"IPM Principles and the Prevention Hierarchy\", explain the mechanism behind this objective: Explain integrated pest management as a recurring evidence-based decision process that prioritizes prevention, monitoring, correct identification, context-specific action thresholds, lower-risk interventions, and verification rather than routine calendar pesticide use. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"IPM means never using pesticides\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build crop protection around preventing introductions and establishment rather than waiting for visible damage. Build a verification plan using the lesson's record set (Pest or disease target, Monitoring result, Decision trigger). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-321-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain integrated pest management as a recurring evidence-based decision process that prioritizes prevention, monitoring, correct identification, context-specific action thresholds, lower-risk interventions, and verification rather than routine calendar pesticide use.",
+            "Use the lesson mechanism or workflow: IPM is a process rather than a single control method. EPA describes a four-part decision sequence built around action thresholds, monitoring and accurate identification, prevention, and control selected for effectiveness and risk.",
+            "Select a discriminating observation or measurement: Pest or disease target: Record the organism or syndrome, confidence in identification, life stage or symptom pattern, and diagnostic source.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-321-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: IPM means never using pesticides: IPM can include lawful pesticide use when justified by monitoring, identification, risk and the available alternatives.",
+            "Correct it using controlled lesson science: Prevention is the first line of defense because keeping pests and pathogens out, removing reservoirs, using clean plant material, and reducing favorable conditions can prevent a population or epidemic from becoming established.",
+            "Apply the stated transfer limit: The IPM framework is well established across agriculture, but pest-specific economic thresholds, control efficacy, beneficial compatibility, and legal pesticide options can differ by Cannabis/hemp production system and jurisdiction. Current labels and state rules govern pesticide use.",
+            "Name a measurement that could distinguish the explanations: Monitoring result: Record date, location, sampling method, count or severity measure, crop stage, and relevant beneficial organisms or environmental observations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-321-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build crop protection around preventing introductions and establishment rather than waiting for visible damage.",
+            "Record a baseline and the intervention with the same method: Pest or disease target: Record the organism or syndrome, confidence in identification, life stage or symptom pattern, and diagnostic source. | Monitoring result: Record date, location, sampling method, count or severity measure, crop stage, and relevant beneficial organisms or environmental observations. | Decision trigger: Document the threshold or contextual reason for action, including uncertainty when no validated Cannabis-specific economic threshold exists.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The IPM framework is well established across agriculture, but pest-specific economic thresholds, control efficacy, beneficial compatibility, and legal pesticide options can differ by Cannabis/hemp production system and jurisdiction. Current labels and state rules govern pesticide use."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "US Environmental Protection Agency. Integrated Pest Management (IPM) Principles. Last updated 2026-07-22. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles",
+        "Virginia Cooperative Extension. Integrated Pest Management of Hemp in Virginia. Current publication accessed 2026-09-01. https://www.pubs.ext.vt.edu/ENTO/ENTO-349/ENTO-349.html",
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. https://extension.missouri.edu/publications/ipm1026"
+      ],
+      "evidenceLimits": [
+        "The IPM framework is well established across agriculture, but pest-specific economic thresholds, control efficacy, beneficial compatibility, and legal pesticide options can differ by Cannabis/hemp production system and jurisdiction. Current labels and state rules govern pesticide use."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-321-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-321-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-321-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-322",
+      "title": "Facility Zoning and Clean-to-Dirty Workflow",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-322.json",
+      "prompts": [
+        "For \"Facility Zoning and Clean-to-Dirty Workflow\", explain the mechanism behind this objective: Design plant-health work flow so people, tools, carts, plant material, and waste move in ways that reduce transfer from suspect, infested, or contaminated areas into cleaner propagation and production zones. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A colored floor map by itself creates biosecurity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map receiving, quarantine, propagation, mother stock, production, suspect/positive holding, sanitation, and waste-removal areas according to actual plant-health risk. Build a verification plan using the lesson's record set (Zone map, Workflow sequence, Shared equipment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-322-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design plant-health work flow so people, tools, carts, plant material, and waste move in ways that reduce transfer from suspect, infested, or contaminated areas into cleaner propagation and production zones.",
+            "Use the lesson mechanism or workflow: Greenhouse biosecurity is strongly affected by movement. Soil, plant debris, insects, spores, infected sap, contaminated containers, shoes, tools, carts, and plant material can all create transfer pathways between crops and production areas.",
+            "Select a discriminating observation or measurement: Zone map: Maintain current zone names, purpose, biological risk, entrances, material routes, sanitation points, and restricted transitions.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-322-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A colored floor map by itself creates biosecurity: A map documents intended boundaries, but implemented movement controls and verification determine whether those boundaries function.",
+            "Correct it using controlled lesson science: Extension greenhouse guidance recommends moving through cleaner areas before infested areas when possible and separating clean stock or incoming quarantine material from general production. This is a risk-reduction principle rather than proof that a particular worker or route caused an outbreak.",
+            "Apply the stated transfer limit: Most facility-zoning evidence comes from greenhouse, nursery, horticultural sanitation, and general biosecurity practice rather than controlled Cannabis experiments. Cannabis-specific HLVd evidence strengthens concern about sap-contaminated handling, while exact transmission probability for a given movement route remains pathogen- and system-dependent.",
+            "Name a measurement that could distinguish the explanations: Workflow sequence: Record the normal order for scouting, irrigation service, pruning, propagation, harvest, maintenance, and waste removal where plant-health transfer is relevant."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-322-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map receiving, quarantine, propagation, mother stock, production, suspect/positive holding, sanitation, and waste-removal areas according to actual plant-health risk.",
+            "Record a baseline and the intervention with the same method: Zone map: Maintain current zone names, purpose, biological risk, entrances, material routes, sanitation points, and restricted transitions. | Workflow sequence: Record the normal order for scouting, irrigation service, pruning, propagation, harvest, maintenance, and waste removal where plant-health transfer is relevant. | Shared equipment: Identify tools, carts, hoses, ladders, containers, and other mobile equipment that cross zones and define cleaning or dedicated-use controls.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Most facility-zoning evidence comes from greenhouse, nursery, horticultural sanitation, and general biosecurity practice rather than controlled Cannabis experiments. Cannabis-specific HLVd evidence strengthens concern about sap-contaminated handling, while exact transmission probability for a given movement route remains pathogen- and system-dependent."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Minnesota greenhouse pest-control guidance. Clean stock, quarantine, inspection, and clean-area-first worker movement guidance. https://ncipmhort.cfans.umn.edu/sites/ncipmhort.cfans.umn.edu/files/2022-04/6d%2BGreenhouse%2BPest%2BControl%2BStudy%2BGuide.pdf",
+        "University of Kentucky Grow Forward. Sanitation for Management of Plant Diseases. https://growforward.mgcafe.uky.edu/modules/sanitation-management-plant-diseases",
+        "UMass Amherst Greenhouse & Floriculture. Cleaning and Disinfecting the Greenhouse. Current fact sheet accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/cleaning-disinfecting-greenhouse",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/"
+      ],
+      "evidenceLimits": [
+        "Most facility-zoning evidence comes from greenhouse, nursery, horticultural sanitation, and general biosecurity practice rather than controlled Cannabis experiments. Cannabis-specific HLVd evidence strengthens concern about sap-contaminated handling, while exact transmission probability for a given movement route remains pathogen- and system-dependent."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-322-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-322-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-322-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-323",
+      "title": "Plant Intake and Quarantine",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-323.json",
+      "prompts": [
+        "For \"Plant Intake and Quarantine\", explain the mechanism behind this objective: Use receiving inspection, source records, physical separation, appropriate testing, and defined release criteria to reduce the chance that incoming Cannabis/hemp plants introduce pests or pathogens into established production. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Healthy-looking incoming clones are pathogen-free\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Receive new plants into a physically and procedurally separated area before placing them with established mother stock or production crops. Build a verification plan using the lesson's record set (Source identity, Receiving inspection, Quarantine location). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-323-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use receiving inspection, source records, physical separation, appropriate testing, and defined release criteria to reduce the chance that incoming Cannabis/hemp plants introduce pests or pathogens into established production.",
+            "Use the lesson mechanism or workflow: Incoming vegetative material can carry arthropod pests, pathogens, or latent infections despite appearing healthy. Virginia Tech specifically recommends briefly quarantining purchased hemp clones and seedlings before introduction because pests such as aphids and mites may arrive on transplants and establish rapidly in enclosed production.",
+            "Select a discriminating observation or measurement: Source identity: Record supplier, source location when available, cultivar/genotype, lot or batch, plant count, propagation type, receipt date, and any supplied diagnostic documentation.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-323-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Healthy-looking incoming clones are pathogen-free: Visual appearance cannot exclude latent infection or organisms below the detection limit.",
+            "Correct it using controlled lesson science: Visual inspection is necessary but insufficient. HLVd and other pathogens can occur in asymptomatic Cannabis plants, while very small arthropods or early life stages can be missed during a single inspection.",
+            "Apply the stated transfer limit: Quarantine duration and release criteria are pest-, pathogen-, assay-, facility-, and risk-dependent. Evidence supports separation, inspection, traceability, and targeted testing, but no single quarantine interval can guarantee that all Cannabis pests or latent pathogens will be detected.",
+            "Name a measurement that could distinguish the explanations: Receiving inspection: Record inspected plant parts, pest signs, symptoms, sticky-card or magnification findings, root/media observations when relevant, and photo evidence for abnormalities."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-323-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Receive new plants into a physically and procedurally separated area before placing them with established mother stock or production crops.",
+            "Record a baseline and the intervention with the same method: Source identity: Record supplier, source location when available, cultivar/genotype, lot or batch, plant count, propagation type, receipt date, and any supplied diagnostic documentation. | Receiving inspection: Record inspected plant parts, pest signs, symptoms, sticky-card or magnification findings, root/media observations when relevant, and photo evidence for abnormalities. | Quarantine location: Record the separated zone, dates held, movement restrictions, dedicated/shared equipment rules, and plants added or removed during the hold.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Quarantine duration and release criteria are pest-, pathogen-, assay-, facility-, and risk-dependent. Evidence supports separation, inspection, traceability, and targeted testing, but no single quarantine interval can guarantee that all Cannabis pests or latent pathogens will be detected."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Virginia Cooperative Extension. Integrated Pest Management of Hemp in Virginia. Recommends quarantine/inspection of incoming hemp clones and seedling starts. https://www.pubs.ext.vt.edu/ENTO/ENTO-349/ENTO-349.html",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. Current risk-assessment guidance for purchased plugs, stock plants, virus indexing, sanitation, and propagation separation. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/"
+      ],
+      "evidenceLimits": [
+        "Quarantine duration and release criteria are pest-, pathogen-, assay-, facility-, and risk-dependent. Evidence supports separation, inspection, traceability, and targeted testing, but no single quarantine interval can guarantee that all Cannabis pests or latent pathogens will be detected."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-323-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-323-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-323-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-324",
+      "title": "Personnel Entry and Clothing Controls",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-324.json",
+      "prompts": [
+        "For \"Personnel Entry and Clothing Controls\", explain the mechanism behind this objective: Explain how hands, footwear, clothing, gloves, and work sequence can move pests, soil, sap, and plant pathogens, and how plant-health entry controls reduce transfer without implying that personnel movement alone proves an outbreak source. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"People are the cause of every greenhouse disease spread event\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Limit non-essential entry into propagation, pathogen-screened mother stock, quarantine, and active incident zones according to plant-health risk. Build a verification plan using the lesson's record set (Entry rule, Work sequence, Visitor/contractor access). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-324-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how hands, footwear, clothing, gloves, and work sequence can move pests, soil, sap, and plant pathogens, and how plant-health entry controls reduce transfer without implying that personnel movement alone proves an outbreak source.",
+            "Use the lesson mechanism or workflow: People can move biologically relevant material between greenhouse zones on hands, gloves, footwear, clothing, tools, carts, and other carried items. Greenhouse sanitation guidance therefore treats hand hygiene, clean footwear, clothing management, access control, and clean-area-first work sequence as components of prevention.",
+            "Select a discriminating observation or measurement: Entry rule: Document which zones require restricted access, hand hygiene, footwear cleaning, dedicated or changed clothing/gloves, or other plant-health controls.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-324-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: People are the cause of every greenhouse disease spread event: Personnel are one potential pathway among several, and attribution requires evidence of actual transmission.",
+            "Correct it using controlled lesson science: Personnel controls should match the hazard. Sap-transmitted agents are most relevant during cutting, pruning, training, defoliation, and other plant-contact work; soilborne pathogens may move with contaminated footwear or debris; arthropods can hitchhike on clothing or carried materials.",
+            "Apply the stated transfer limit: Personnel-control recommendations are supported mainly by greenhouse/nursery biosecurity guidance plus pathogen-specific transmission biology. Exact transfer probabilities vary by pest/pathogen, contact type, organic load, surface, workflow, and production system; controls should be risk-based rather than ritualized.",
+            "Name a measurement that could distinguish the explanations: Work sequence: Record standard clean-to-higher-risk order for recurring high-contact tasks and the reset procedure when reverse movement is necessary."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-324-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Limit non-essential entry into propagation, pathogen-screened mother stock, quarantine, and active incident zones according to plant-health risk.",
+            "Record a baseline and the intervention with the same method: Entry rule: Document which zones require restricted access, hand hygiene, footwear cleaning, dedicated or changed clothing/gloves, or other plant-health controls. | Work sequence: Record standard clean-to-higher-risk order for recurring high-contact tasks and the reset procedure when reverse movement is necessary. | Visitor/contractor access: Define plant-health briefing, escort, clothing/footwear, equipment, and restricted-zone requirements proportional to risk.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Personnel-control recommendations are supported mainly by greenhouse/nursery biosecurity guidance plus pathogen-specific transmission biology. Exact transfer probabilities vary by pest/pathogen, contact type, organic load, surface, workflow, and production system; controls should be risk-based rather than ritualized."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UMass Amherst Greenhouse & Floriculture. Cleaning and Disinfecting the Greenhouse. Current fact sheet accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/cleaning-disinfecting-greenhouse",
+        "University of Kentucky Grow Forward. Sanitation for Management of Plant Diseases. https://growforward.mgcafe.uky.edu/modules/sanitation-management-plant-diseases",
+        "Washington State University Extension. Greenhouse Construction and Management — good greenhouse sanitation practices. https://extension.wsu.edu/pnw-gardeners-handbook/chapter-26-greenhouse-construction-and-management/",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/"
+      ],
+      "evidenceLimits": [
+        "Personnel-control recommendations are supported mainly by greenhouse/nursery biosecurity guidance plus pathogen-specific transmission biology. Exact transfer probabilities vary by pest/pathogen, contact type, organic load, surface, workflow, and production system; controls should be risk-based rather than ritualized."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-324-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-324-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-324-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-325",
+      "title": "Tool, Bench, and Container Sanitation",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-325.json",
+      "prompts": [
+        "For \"Tool, Bench, and Container Sanitation\", explain the mechanism behind this objective: Distinguish physical cleaning from subsequent sanitation/disinfection and apply traceable surface-control practices to tools, benches, reusable containers, hose ends, and other crop-contact equipment without inventing universal chemical concentrations or contact times. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cleaning and disinfection are the same step\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Remove visible plant material, media, soil, sap, algae, and other debris before applying a sanitation or disinfection procedure where required. Build a verification plan using the lesson's record set (Surface/equipment ID, Cleaning step, Disinfection procedure). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-325-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish physical cleaning from subsequent sanitation/disinfection and apply traceable surface-control practices to tools, benches, reusable containers, hose ends, and other crop-contact equipment without inventing universal chemical concentrations or contact times.",
+            "Use the lesson mechanism or workflow: Greenhouse sanitation is not one step. Current extension guidance consistently separates removal of soil, plant material, media, algae, sap, and other organic debris from the subsequent use of an appropriate disinfectant or other validated sanitation process.",
+            "Select a discriminating observation or measurement: Surface/equipment ID: Identify the tool, bench, container class, cart, hose/nozzle, or other crop-contact surface and the zones/crops it serves.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-325-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cleaning and disinfection are the same step: Cleaning removes material from a surface; disinfection aims to reduce viable microorganisms under specified conditions.",
+            "Correct it using controlled lesson science: Organic matter can reduce the activity of several disinfectants, so applying a chemical to visibly dirty tools, benches, trays, or pots is not equivalent to a validated clean-and-disinfect procedure.",
+            "Apply the stated transfer limit: Greenhouse sanitation principles are strong, but exact disinfectant efficacy is product-, pathogen-, surface-, concentration-, organic-load-, temperature-, and contact-time-dependent. Product labels and current legal/safety requirements govern use. Surface PCR detection may indicate contamination but does not alone establish viability or a completed transmission event.",
+            "Name a measurement that could distinguish the explanations: Cleaning step: Record how visible soil, media, sap, plant debris, algae, or organic residue is removed before disinfection when applicable."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-325-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Remove visible plant material, media, soil, sap, algae, and other debris before applying a sanitation or disinfection procedure where required.",
+            "Record a baseline and the intervention with the same method: Surface/equipment ID: Identify the tool, bench, container class, cart, hose/nozzle, or other crop-contact surface and the zones/crops it serves. | Cleaning step: Record how visible soil, media, sap, plant debris, algae, or organic residue is removed before disinfection when applicable. | Disinfection procedure: Record product/process, current label or validated SOP reference, preparation date when relevant, required contact condition, surface compatibility, and responsible worker.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Greenhouse sanitation principles are strong, but exact disinfectant efficacy is product-, pathogen-, surface-, concentration-, organic-load-, temperature-, and contact-time-dependent. Product labels and current legal/safety requirements govern use. Surface PCR detection may indicate contamination but does not alone establish viability or a completed transmission event."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UMass Amherst Greenhouse & Floriculture. Cleaning and Disinfecting the Greenhouse. Current fact sheet accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/cleaning-disinfecting-greenhouse",
+        "NC State Extension. Prevention and Management of Soilborne Diseases of Ornamental Plants and Vegetables in the Greenhouse. https://content.ces.ncsu.edu/prevention-and-management-of-soilborne-diseases-of-ornamental-plants-and-vegetables-in-the-greenhouse",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/"
+      ],
+      "evidenceLimits": [
+        "Greenhouse sanitation principles are strong, but exact disinfectant efficacy is product-, pathogen-, surface-, concentration-, organic-load-, temperature-, and contact-time-dependent. Product labels and current legal/safety requirements govern use. Surface PCR detection may indicate contamination but does not alone establish viability or a completed transmission event."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-325-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-325-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-325-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-326",
+      "title": "Cleaning Versus Disinfection",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-326.json",
+      "prompts": [
+        "For \"Cleaning Versus Disinfection\", explain the mechanism behind this objective: Separate physical removal of contamination from microbial inactivation so sanitation procedures are designed as validated sequences rather than treating a disinfectant application as a substitute for cleaning. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Spraying disinfectant on dirt is the same as cleaning and disinfecting\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build sanitation SOPs as explicit sequences: remove debris, clean, rinse/dry where required, apply the validated disinfection step when indicated, meet the required contact condition, and store the item to prevent recontamination. Build a verification plan using the lesson's record set (Contamination type, Cleaning method, Disinfection method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-326-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate physical removal of contamination from microbial inactivation so sanitation procedures are designed as validated sequences rather than treating a disinfectant application as a substitute for cleaning.",
+            "Use the lesson mechanism or workflow: Cleaning and disinfection solve different problems. Cleaning removes material from a surface; disinfection attempts to inactivate susceptible microorganisms that remain under the conditions supported by the procedure or product label.",
+            "Select a discriminating observation or measurement: Contamination type: Record visible soil, media, sap, plant debris, algae, biofilm, or other residue and the surface/material involved.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-326-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Spraying disinfectant on dirt is the same as cleaning and disinfecting: Cleaning and disinfection have different purposes, and organic material can interfere with microbial inactivation.",
+            "Correct it using controlled lesson science: Greenhouse extension guidance consistently places cleaning before disinfection because residual soil, media, plant debris, sap, algae, and other organic matter can shield organisms or reduce the effectiveness of several disinfectants.",
+            "Apply the stated transfer limit: The cleaning-before-disinfection principle is well supported in greenhouse sanitation, but exact microbial inactivation depends on the organism, surface, organic load, product formulation, concentration, temperature, contact time, and label directions. This lesson therefore teaches process logic rather than a universal chemical recipe.",
+            "Name a measurement that could distinguish the explanations: Cleaning method: Record physical removal method, detergent or cleaning agent when used, rinse requirements, and completion status."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-326-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build sanitation SOPs as explicit sequences: remove debris, clean, rinse/dry where required, apply the validated disinfection step when indicated, meet the required contact condition, and store the item to prevent recontamination.",
+            "Record a baseline and the intervention with the same method: Contamination type: Record visible soil, media, sap, plant debris, algae, biofilm, or other residue and the surface/material involved. | Cleaning method: Record physical removal method, detergent or cleaning agent when used, rinse requirements, and completion status. | Disinfection method: Record the validated SOP/product, target surface, label reference, preparation, contact condition, and compatibility constraints.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The cleaning-before-disinfection principle is well supported in greenhouse sanitation, but exact microbial inactivation depends on the organism, surface, organic load, product formulation, concentration, temperature, contact time, and label directions. This lesson therefore teaches process logic rather than a universal chemical recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UMass Amherst Greenhouse & Floriculture. Cleaning and Disinfecting the Greenhouse. Current fact sheet accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/cleaning-disinfecting-greenhouse",
+        "NC State Extension. Prevention and Management of Soilborne Diseases of Ornamental Plants and Vegetables in the Greenhouse. https://content.ces.ncsu.edu/prevention-and-management-of-soilborne-diseases-of-ornamental-plants-and-vegetables-in-the-greenhouse",
+        "Penn State Extension. Bedding Plant Diseases — preventing recontamination and cleaning before disinfestation. https://extension.psu.edu/bedding-plant-diseases"
+      ],
+      "evidenceLimits": [
+        "The cleaning-before-disinfection principle is well supported in greenhouse sanitation, but exact microbial inactivation depends on the organism, surface, organic load, product formulation, concentration, temperature, contact time, and label directions. This lesson therefore teaches process logic rather than a universal chemical recipe."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-326-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-326-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-326-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-327",
+      "title": "Disinfectant Contact Time and Surface Preparation",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-327.json",
+      "prompts": [
+        "For \"Disinfectant Contact Time and Surface Preparation\", explain the mechanism behind this objective: Explain why disinfectant performance depends on prepared surfaces, effective wet/contact time, product concentration/formulation, surface compatibility, and target-organism evidence rather than product name alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A brief mist is equivalent to the label-required contact time\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Write sanitation SOPs around the exact surface, contamination type, product/process, current label, preparation step, required contact condition, rinse/dry requirement, and equipment compatibility. Build a verification plan using the lesson's record set (Surface preparation, Product/process identity, Contact condition). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-327-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why disinfectant performance depends on prepared surfaces, effective wet/contact time, product concentration/formulation, surface compatibility, and target-organism evidence rather than product name alone.",
+            "Use the lesson mechanism or workflow: Disinfectant efficacy is conditional. Product chemistry, concentration, target organism, organic load, surface material, temperature, solution age, and contact time can all influence whether an inactivation claim applies.",
+            "Select a discriminating observation or measurement: Surface preparation: Record debris removal, cleaning, rinse/dry steps, and surface condition before disinfectant application.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-327-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A brief mist is equivalent to the label-required contact time: Contact time refers to the validated exposure conditions specified for the relevant product claim.",
+            "Correct it using controlled lesson science: Greenhouse guidance emphasizes removing soil and plant debris before disinfection because organic material can neutralize or shield against several commonly used disinfectants.",
+            "Apply the stated transfer limit: Specific concentrations and contact times are product- and claim-specific and can change with formulation or registration. This lesson intentionally does not prescribe a universal Cannabis sanitation recipe; current labels, SDS information, validated SOPs, surface compatibility, and worker-safety requirements control specific use.",
+            "Name a measurement that could distinguish the explanations: Product/process identity: Record current label/SOP reference, formulation or process, preparation date/time when relevant, and approved target surface."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-327-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Write sanitation SOPs around the exact surface, contamination type, product/process, current label, preparation step, required contact condition, rinse/dry requirement, and equipment compatibility.",
+            "Record a baseline and the intervention with the same method: Surface preparation: Record debris removal, cleaning, rinse/dry steps, and surface condition before disinfectant application. | Product/process identity: Record current label/SOP reference, formulation or process, preparation date/time when relevant, and approved target surface. | Contact condition: Record required wet/contact time or physical-process condition and how completion was verified.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Specific concentrations and contact times are product- and claim-specific and can change with formulation or registration. This lesson intentionally does not prescribe a universal Cannabis sanitation recipe; current labels, SDS information, validated SOPs, surface compatibility, and worker-safety requirements control specific use."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UMass Amherst Greenhouse & Floriculture. Cleaning and Disinfecting the Greenhouse. Current fact sheet accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/cleaning-disinfecting-greenhouse",
+        "NC State Extension. Prevention and Management of Soilborne Diseases of Ornamental Plants and Vegetables in the Greenhouse. https://content.ces.ncsu.edu/prevention-and-management-of-soilborne-diseases-of-ornamental-plants-and-vegetables-in-the-greenhouse",
+        "Oregon State University Horticulture. Chemical Control — disinfectants for tools and equipment, cleaning and contact-time principles. https://horticulture.oregonstate.edu/nursery/nursery/chemical-control"
+      ],
+      "evidenceLimits": [
+        "Specific concentrations and contact times are product- and claim-specific and can change with formulation or registration. This lesson intentionally does not prescribe a universal Cannabis sanitation recipe; current labels, SDS information, validated SOPs, surface compatibility, and worker-safety requirements control specific use."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-327-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-327-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-327-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-328",
+      "title": "Water-System and Irrigation-Line Hygiene",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-328.json",
+      "prompts": [
+        "For \"Water-System and Irrigation-Line Hygiene\", explain the mechanism behind this objective: Explain how irrigation sources, reservoirs, recirculating systems, hose ends, lines, emitters, and biofilm can become plant-health transfer pathways, and how source control, maintenance, targeted testing, and validated treatment reduce risk without equating microbial detection with disease. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Clear-looking irrigation water is pathogen-free\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map the source water, storage tanks, reservoirs, return lines, filters, pumps, distribution lines, emitters, hose ends, and recirculation points that connect crop zones. Build a verification plan using the lesson's record set (Water source and system map, Hygiene inspection, Maintenance). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-328-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how irrigation sources, reservoirs, recirculating systems, hose ends, lines, emitters, and biofilm can become plant-health transfer pathways, and how source control, maintenance, targeted testing, and validated treatment reduce risk without equating microbial detection with disease.",
+            "Use the lesson mechanism or workflow: Irrigation water can be a disease pathway. Greenhouse guidance identifies Pythium and Phytophthora as important plant pathogens that may enter production through contaminated surface water, runoff, reservoirs, hydroponic systems, or recirculating irrigation.",
+            "Select a discriminating observation or measurement: Water source and system map: Record source type, storage/reservoirs, treatment points, recirculation loops, filters, crop zones served, and any shared return-water pathways.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-328-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Clear-looking irrigation water is pathogen-free: Water appearance does not establish microbial identity, abundance or viability.",
+            "Correct it using controlled lesson science: Hemp-specific extension guidance confirms that Pythium can spread in water and recommends sanitation and water-quality control in greenhouse production. This supports water-system hygiene as a Cannabis/hemp disease-prevention layer without implying that every detection or wet root symptom is Pythium disease.",
+            "Apply the stated transfer limit: Waterborne disease risk depends on source water, pathogen biology, system design, crop susceptibility, root-zone conditions, sampling method, and treatment performance. Detection in water may support a plausible exposure pathway but does not alone prove infection, viability, dose, or causation. Specific water-treatment parameters require current equipment guidance, validated SOPs, labels where applicable, and local legal/safety requirements.",
+            "Name a measurement that could distinguish the explanations: Hygiene inspection: Record visible sediment, algae, plant debris, biofilm-like buildup, standing water, clogged emitters, hose-end contact, leaks, or drainage failures."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-328-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map the source water, storage tanks, reservoirs, return lines, filters, pumps, distribution lines, emitters, hose ends, and recirculation points that connect crop zones.",
+            "Record a baseline and the intervention with the same method: Water source and system map: Record source type, storage/reservoirs, treatment points, recirculation loops, filters, crop zones served, and any shared return-water pathways. | Hygiene inspection: Record visible sediment, algae, plant debris, biofilm-like buildup, standing water, clogged emitters, hose-end contact, leaks, or drainage failures. | Maintenance: Record cleaning, flushing, filter service, reservoir service, line or emitter replacement, and any validated treatment step completed.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Waterborne disease risk depends on source water, pathogen biology, system design, crop susceptibility, root-zone conditions, sampling method, and treatment performance. Detection in water may support a plausible exposure pathway but does not alone prove infection, viability, dose, or causation. Specific water-treatment parameters require current equipment guidance, validated SOPs, labels where applicable, and local legal/safety requirements."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Penn State Extension. Pythium. Updated 2023-11-21. Describes surface-water, reservoir, hydroponic, and ebb-and-flow risks plus reservoir cleaning and targeted water-treatment options. https://extension.psu.edu/pythium",
+        "Penn State Extension. Sources of Plant Disease in Greenhouses. Updated 2023-11-20. Identifies Pythium and Phytophthora as important pathogens that can enter through water. https://extension.psu.edu/sources-of-plant-disease-in-greenhouses",
+        "NC State Extension. Pythium Root and Crown Rot of Industrial Hemp. Hemp-specific water-spread and greenhouse water-quality guidance. https://content.ces.ncsu.edu/pythium-root-and-crown-rot-of-industrial-hemp",
+        "UMass Amherst Plant Diagnostics Laboratory. Irrigation Water Testing for Pythium, Phytophthora, and Rhizoctonia. Current service guidance accessed 2026-09-01. https://www.umass.edu/agriculture-food-environment/services/plant-diagnostics-laboratory/irrigation-water-testing"
+      ],
+      "evidenceLimits": [
+        "Waterborne disease risk depends on source water, pathogen biology, system design, crop susceptibility, root-zone conditions, sampling method, and treatment performance. Detection in water may support a plausible exposure pathway but does not alone prove infection, viability, dose, or causation. Specific water-treatment parameters require current equipment guidance, validated SOPs, labels where applicable, and local legal/safety requirements."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-328-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-328-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-328-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-329",
+      "title": "Pest Exclusion and Structural Sealing",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-329.json",
+      "prompts": [
+        "For \"Pest Exclusion and Structural Sealing\", explain the mechanism behind this objective: Explain how screening, door and vent management, structural sealing, receiving controls, and exterior maintenance reduce pest entry while preserving ventilation, access, and operational safety. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The finest possible screen is always the best greenhouse screen\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect door seals, vent screens, cooling-pad openings, roof vents, wall joints, utility penetrations, drains, and other potential entry points on a defined schedule. Build a verification plan using the lesson's record set (Entry-point map, Screen specification, Structural inspection). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-329-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how screening, door and vent management, structural sealing, receiving controls, and exterior maintenance reduce pest entry while preserving ventilation, access, and operational safety.",
+            "Use the lesson mechanism or workflow: Exclusion is a preventive IPM layer. Greenhouse extension guidance shows that aphids, whiteflies, thrips, and other flying pests can enter through vents, sidewalls, cooling-pad openings, roof vents, doors, and damaged screening.",
+            "Select a discriminating observation or measurement: Entry-point map: Record vents, doors, cooling pads, roof openings, drains, utility penetrations, receiving doors, and other pathways that connect production to outside or higher-risk zones.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-329-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The finest possible screen is always the best greenhouse screen: Screen selection involves tradeoffs between exclusion capability and resistance to airflow.",
+            "Correct it using controlled lesson science: Screen effectiveness depends on target pest size and screen characteristics. Finer screens may exclude smaller insects but also increase resistance to airflow, so exclusion design must account for cooling and ventilation performance rather than treating the smallest mesh as universally best.",
+            "Apply the stated transfer limit: Most exclusion data come from greenhouse vegetable and ornamental systems rather than Cannabis-specific trials. Target pest size, screen material, air resistance, greenhouse ventilation design, local climate, and operating pressure determine performance. Exclusion reduces entry probability but does not create a sterile or pest-proof production environment.",
+            "Name a measurement that could distinguish the explanations: Screen specification: Record manufacturer/product identification, intended target pest, installation location, condition, and ventilation/airflow constraints."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-329-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect door seals, vent screens, cooling-pad openings, roof vents, wall joints, utility penetrations, drains, and other potential entry points on a defined schedule.",
+            "Record a baseline and the intervention with the same method: Entry-point map: Record vents, doors, cooling pads, roof openings, drains, utility penetrations, receiving doors, and other pathways that connect production to outside or higher-risk zones. | Screen specification: Record manufacturer/product identification, intended target pest, installation location, condition, and ventilation/airflow constraints. | Structural inspection: Record tears, gaps, failed seals, doors that do not close fully, damaged flashing, loose screens, or other defects and repair dates.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Most exclusion data come from greenhouse vegetable and ornamental systems rather than Cannabis-specific trials. Target pest size, screen material, air resistance, greenhouse ventilation design, local climate, and operating pressure determine performance. Exclusion reduces entry probability but does not create a sterile or pest-proof production environment."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Florida IFAS Extension. Exclusion Methods for Managing Greenhouse Vegetable Pests (ENY-846/IN730). Current version accessed 2026-09-01. Describes insect screening, airflow penalties, roof-vent entry, and double-door systems. https://ask.ifas.ufl.edu/publication/IN730",
+        "University of Florida IFAS Extension. Thrips Management Program for Horticultural Crops (ENY-987/IN1145). Current version accessed 2026-09-01. Describes pest-specific screen sizing and the need to compensate for restricted airflow. https://ask.ifas.ufl.edu/publication/IN1145",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. Current guidance on screening vents/cooling pads and structural risk review. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses"
+      ],
+      "evidenceLimits": [
+        "Most exclusion data come from greenhouse vegetable and ornamental systems rather than Cannabis-specific trials. Target pest size, screen material, air resistance, greenhouse ventilation design, local climate, and operating pressure determine performance. Exclusion reduces entry probability but does not create a sterile or pest-proof production environment."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-329-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-329-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-329-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-330",
+      "title": "Environmental Management for Disease Prevention",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-330.json",
+      "prompts": [
+        "For \"Environmental Management for Disease Prevention\", explain the mechanism behind this objective: Explain how temperature, humidity, condensation, air movement, plant density, irrigation, and root-zone moisture change disease pressure, while avoiding unsupported universal Cannabis setpoints. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One room humidity reading represents every point inside a dense Cannabis canopy\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Measure temperature and humidity where the crop actually experiences them, including representative canopy or inflorescence zones, rather than relying only on one wall-mounted room sensor. Build a verification plan using the lesson's record set (Canopy environment, Condensation or leaf wetness, Air movement and density). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-330-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how temperature, humidity, condensation, air movement, plant density, irrigation, and root-zone moisture change disease pressure, while avoiding unsupported universal Cannabis setpoints.",
+            "Use the lesson mechanism or workflow: Disease develops through interactions among a susceptible host, a capable pathogen, and a conducive environment. Environmental management therefore reduces risk by making infection, spread, or pathogen survival less favorable while still supporting crop growth.",
+            "Select a discriminating observation or measurement: Canopy environment: Record representative temperature and relative humidity at crop height and, when relevant, within dense or flowering canopy zones rather than only at the room controller.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-330-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One room humidity reading represents every point inside a dense Cannabis canopy: Humidity can vary spatially within a canopy, so one reading cannot characterize every local microclimate.",
+            "Correct it using controlled lesson science: Humidity, condensation, free moisture, temperature, and air movement affect several important Cannabis diseases, including Botrytis bud rot and powdery mildew. Cannabis-specific greenhouse research supports environmental management as part of integrated disease management but also notes that standardized optimum cultural parameters are not fully established across all Cannabis genotypes and production systems.",
+            "Apply the stated transfer limit: Environmental effects are disease-, cultivar-, crop-stage-, canopy-, and facility-dependent. Cannabis-specific literature supports climate and airflow management as disease-prevention tools, but exact optimal setpoints remain incompletely standardized and can conflict with plant-growth, energy, and production objectives. Environmental observations should therefore be interpreted with pathogen biology, crop response, and diagnostic evidence.",
+            "Name a measurement that could distinguish the explanations: Condensation or leaf wetness: Record visible condensation, dripping, wet foliage/inflorescences, dew-point events, overhead-irrigation wetting, or other free-moisture conditions and their duration when known."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-330-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Measure temperature and humidity where the crop actually experiences them, including representative canopy or inflorescence zones, rather than relying only on one wall-mounted room sensor.",
+            "Record a baseline and the intervention with the same method: Canopy environment: Record representative temperature and relative humidity at crop height and, when relevant, within dense or flowering canopy zones rather than only at the room controller. | Condensation or leaf wetness: Record visible condensation, dripping, wet foliage/inflorescences, dew-point events, overhead-irrigation wetting, or other free-moisture conditions and their duration when known. | Air movement and density: Record fan operation, blocked airflow, canopy density, spacing changes, and areas with stagnant or uneven environmental conditions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Environmental effects are disease-, cultivar-, crop-stage-, canopy-, and facility-dependent. Cannabis-specific literature supports climate and airflow management as disease-prevention tools, but exact optimal setpoints remain incompletely standardized and can conflict with plant-growth, energy, and production objectives. Environmental observations should therefore be interpreted with pathogen biology, crop response, and diagnostic evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. (Cannabis) under Greenhouse Conditions. Plants. 2024;13(6):786. doi:10.3390/plants13060786. Cannabis-specific environmental, airflow, seasonal, and disease-management review. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Management Science. 2021;77(9):3857-3870. doi:10.1002/ps.6307. Discusses environmental management of Botrytis and other Cannabis diseases. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "UMass Amherst Greenhouse & Floriculture. Reducing Humidity in the Greenhouse. Current fact sheet accessed 2026-09-01. Describes condensation, leaf wetness, airflow, and greenhouse humidity management. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/reducing-humidity-in-greenhouse",
+        "NC State Extension. Pythium Root and Crown Rot of Industrial Hemp. Hemp-specific relationship among water spread, wet conditions, drainage, sanitation, and root-rot risk. https://content.ces.ncsu.edu/pythium-root-and-crown-rot-of-industrial-hemp"
+      ],
+      "evidenceLimits": [
+        "Environmental effects are disease-, cultivar-, crop-stage-, canopy-, and facility-dependent. Cannabis-specific literature supports climate and airflow management as disease-prevention tools, but exact optimal setpoints remain incompletely standardized and can conflict with plant-growth, energy, and production objectives. Environmental observations should therefore be interpreted with pathogen biology, crop response, and diagnostic evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-330-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-330-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-330-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-331",
+      "title": "Scouting Routes and Representative Sampling",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-331.json",
+      "prompts": [
+        "For \"Scouting Routes and Representative Sampling\", explain the mechanism behind this objective: Build repeatable scouting routes and representative sampling plans that detect pest and disease trends early, cover crop and risk zones systematically, and preserve enough denominator and location information for meaningful decisions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Looking at a few visibly damaged plants is representative scouting\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a mapped route that covers every production zone on a defined schedule and includes risk-based stops at entrances, propagation, irrigation trouble spots, crop edges, prior hot spots, and symptomatic plants. Build a verification plan using the lesson's record set (Route and zones, Sampling denominator, Detection data). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-331-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build repeatable scouting routes and representative sampling plans that detect pest and disease trends early, cover crop and risk zones systematically, and preserve enough denominator and location information for meaningful decisions.",
+            "Use the lesson mechanism or workflow: Regular monitoring is the information backbone of IPM. Current greenhouse guidance recommends repeatable routes, maps, visual plant inspection, sticky cards where appropriate, magnification, root checks, and records that preserve pest identity, location, abundance, life stage, and treatment response.",
+            "Select a discriminating observation or measurement: Route and zones: Record the mapped route, zones covered, high-risk stops, and any areas skipped or inaccessible during the scouting event.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-331-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Looking at a few visibly damaged plants is representative scouting: Selecting plants because they already show symptoms biases the sample toward affected individuals. Separate targeted investigations from representative surveys and describe the population to which each result applies.",
+            "Correct it using controlled lesson science: Representative scouting is not the same as inspecting only visibly damaged plants. A useful route includes ordinary crop areas plus biologically important risk points such as receiving zones, doors and vents, propagation, wet areas, crop edges, prior hot spots, and suspect plants.",
+            "Apply the stated transfer limit: Exact sampling intensity depends on crop value, pest biology, facility size, spatial pattern, disease risk, and the precision required for a decision. Greenhouse extension examples provide useful methods, but a single universal number of plants, traps, or square feet should not be imposed on every Cannabis production system without validation.",
+            "Name a measurement that could distinguish the explanations: Sampling denominator: Record how many plants, leaves, shoots, roots, traps, benches, or area units were examined and the sampling method used."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-331-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a mapped route that covers every production zone on a defined schedule and includes risk-based stops at entrances, propagation, irrigation trouble spots, crop edges, prior hot spots, and symptomatic plants.",
+            "Record a baseline and the intervention with the same method: Route and zones: Record the mapped route, zones covered, high-risk stops, and any areas skipped or inaccessible during the scouting event. | Sampling denominator: Record how many plants, leaves, shoots, roots, traps, benches, or area units were examined and the sampling method used. | Detection data: Record pest or symptom identity/confidence, count or severity, life stage when relevant, exact location, crop stage, and photographs for unusual findings.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Exact sampling intensity depends on crop value, pest biology, facility size, spatial pattern, disease risk, and the precision required for a decision. Greenhouse extension examples provide useful methods, but a single universal number of plants, traps, or square feet should not be imposed on every Cannabis production system without validation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "UMass Amherst Greenhouse & Floriculture. IPM Scouting and Decision Making. Current fact sheet accessed 2026-09-01. Describes mapped routes, sticky cards, plant inspection, indicator plants, records, and treatment evaluation. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/ipm-scouting-decision-making",
+        "UMass Amherst Greenhouse & Floriculture. Integrated Pest Management — Greenhouse Best Management Practices. Current guidance on systematic scouting routes, plant-part inspection, roots, sticky cards, sanitation during scouting, and record review. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/greenhouse-best-management-practices-bmp-manual/integrated-pest-management",
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Routine scouting, visual inspection, sticky cards, and abundance/life-stage records. https://extension.missouri.edu/publications/ipm1026"
+      ],
+      "evidenceLimits": [
+        "Exact sampling intensity depends on crop value, pest biology, facility size, spatial pattern, disease risk, and the precision required for a decision. Greenhouse extension examples provide useful methods, but a single universal number of plants, traps, or square feet should not be imposed on every Cannabis production system without validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-331-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-331-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-331-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-332",
+      "title": "Pest and Disease Identification Escalation",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-332.json",
+      "prompts": [
+        "For \"Pest and Disease Identification Escalation\", explain the mechanism behind this objective: Use an evidence-based escalation path from field observation to magnification, reference comparison, representative sampling, and laboratory diagnostics so management actions are not built on symptom guessing or overconfident identification. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A symptom photograph always identifies the causal pathogen\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record the initial observation and plausible differential causes before selecting a treatment so evidence gathered afterward can confirm or reject the working diagnosis. Build a verification plan using the lesson's record set (Observation, Identification confidence, Differential causes). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-332-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use an evidence-based escalation path from field observation to magnification, reference comparison, representative sampling, and laboratory diagnostics so management actions are not built on symptom guessing or overconfident identification.",
+            "Use the lesson mechanism or workflow: Many plant problems share visual symptoms. Yellowing, wilting, root discoloration, leaf spots, distortion, necrosis, or reduced vigor can arise from pathogens, arthropods, nutrition, pH/EC problems, irrigation, temperature, chemical injury, root stress, or combinations of factors.",
+            "Select a discriminating observation or measurement: Observation: Record symptoms, signs, affected plant parts, distribution pattern, onset, severity, cultivar/genotype, crop stage, and representative photographs.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-332-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A symptom photograph always identifies the causal pathogen: Several unrelated causes can produce similar visible symptoms; a photograph is evidence of appearance, not proof of etiology. Diagnostic conclusions require appropriate corroborating evidence.",
+            "Correct it using controlled lesson science: Identification confidence should match the evidence. Obvious arthropods may sometimes be identified by morphology and life stage with magnification and authoritative references, while ambiguous diseases may require microscopy, culturing, serology, PCR or other laboratory methods.",
+            "Apply the stated transfer limit: Diagnostic accuracy depends on symptom timing, sample quality, tissue selection, target biology, assay performance, laboratory scope, and production history. Some organisms are identified only to genus or complex, some diseases require multiple lines of evidence, and even molecular assays can produce uninterpretable or context-limited results.",
+            "Name a measurement that could distinguish the explanations: Identification confidence: Record whether the working identification is suspected, probable, morphologically confirmed, laboratory detected, or otherwise qualified; do not collapse all confidence levels into confirmed."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-332-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record the initial observation and plausible differential causes before selecting a treatment so evidence gathered afterward can confirm or reject the working diagnosis.",
+            "Record a baseline and the intervention with the same method: Observation: Record symptoms, signs, affected plant parts, distribution pattern, onset, severity, cultivar/genotype, crop stage, and representative photographs. | Identification confidence: Record whether the working identification is suspected, probable, morphologically confirmed, laboratory detected, or otherwise qualified; do not collapse all confidence levels into confirmed. | Differential causes: Record plausible biotic and abiotic alternatives and the observations or tests that would discriminate among them.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Diagnostic accuracy depends on symptom timing, sample quality, tissue selection, target biology, assay performance, laboratory scope, and production history. Some organisms are identified only to genus or complex, some diseases require multiple lines of evidence, and even molecular assays can produce uninterpretable or context-limited results."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Plant Diagnostic Clinic: Guidelines for Collecting and Submitting Samples. Reviewed March 2026. Representative living tissue, symptom stages, transition tissue, photos, and diagnostic methods. https://extension.missouri.edu/publications/f260",
+        "University of Missouri Extension Plant Diagnostic Clinic. Physical sample submission. Current page accessed 2026-09-01. Emphasizes similar-looking symptoms and escalation beyond photographs to microscopy/testing. https://extension.missouri.edu/programs/plant-diagnostic-clinic/sample-submission",
+        "NC State Extension Plant Disease and Insect Clinic. Submitting Samples From Plants in a Greenhouse. Updated 2026-02-27. Greenhouse-specific representative sampling guidance. https://pdic.ces.ncsu.edu/submitting-samples-from-plants-in-a-greenhouse/",
+        "Colorado State University Extension. Molecular Methods for Diagnosing Plant Diseases. Reviewed 2025-08. Sampling and molecular diagnostic method boundaries. https://extension.colostate.edu/resource/molecular-methods-for-diagnosing-plant-diseases/"
+      ],
+      "evidenceLimits": [
+        "Diagnostic accuracy depends on symptom timing, sample quality, tissue selection, target biology, assay performance, laboratory scope, and production history. Some organisms are identified only to genus or complex, some diseases require multiple lines of evidence, and even molecular assays can produce uninterpretable or context-limited results."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-332-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-332-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-332-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-333",
+      "title": "Thresholds, Tolerances, and Decision Records",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-333.json",
+      "prompts": [
+        "For \"Thresholds, Tolerances, and Decision Records\", explain the mechanism behind this objective: Use thresholds and tolerances as explicit, evidence-bounded decision tools that combine monitoring data, crop stage, injury, vector/disease risk, crop value, beneficial organisms, and uncertainty rather than inventing universal Cannabis treatment numbers. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every Cannabis pest has a validated economic threshold\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define triggers separately for routine rescouting, diagnostic escalation, isolation, localized intervention, and broader control rather than using one number for every action. Build a verification plan using the lesson's record set (Target and confidence, Monitoring evidence, Threshold source). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-333-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use thresholds and tolerances as explicit, evidence-bounded decision tools that combine monitoring data, crop stage, injury, vector/disease risk, crop value, beneficial organisms, and uncertainty rather than inventing universal Cannabis treatment numbers.",
+            "Use the lesson mechanism or workflow: IPM thresholds prevent both reflexive treatment and delayed response by defining when monitoring information is important enough to change management. A threshold can trigger more scouting or diagnostics as well as a control action; it is not automatically a pesticide trigger.",
+            "Select a discriminating observation or measurement: Target and confidence: Record pest/pathogen or syndrome, life stage where relevant, and identification confidence supporting the decision.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-333-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every Cannabis pest has a validated economic threshold: Thresholds depend on the organism, crop, quality requirements and supporting evidence. An unvalidated threshold should be identified as a provisional decision rule rather than an established economic threshold.",
+            "Correct it using controlled lesson science: Validated economic thresholds are crop- and pest-specific. Virginia Tech notes that economic thresholds and injury levels remain unestablished for important hemp insect and mite pests because the crop has not been studied long enough to support those values.",
+            "Apply the stated transfer limit: Threshold evidence in Cannabis/hemp remains incomplete for many pests and production systems. Greenhouse ornamental or vegetable thresholds and local grower experience can inform hypotheses and program tolerances but should not be relabeled as validated Cannabis economic injury levels without crop-specific data.",
+            "Name a measurement that could distinguish the explanations: Monitoring evidence: Record count/severity, denominator, sampling method, location, trend through time, crop stage, injury, symptoms, and relevant beneficial organisms."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-333-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define triggers separately for routine rescouting, diagnostic escalation, isolation, localized intervention, and broader control rather than using one number for every action.",
+            "Record a baseline and the intervention with the same method: Target and confidence: Record pest/pathogen or syndrome, life stage where relevant, and identification confidence supporting the decision. | Monitoring evidence: Record count/severity, denominator, sampling method, location, trend through time, crop stage, injury, symptoms, and relevant beneficial organisms. | Threshold source: Identify whether the trigger is a validated economic threshold, extension guideline, label constraint, internal tolerance, biosecurity rule, or provisional local criterion.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Threshold evidence in Cannabis/hemp remains incomplete for many pests and production systems. Greenhouse ornamental or vegetable thresholds and local grower experience can inform hypotheses and program tolerances but should not be relabeled as validated Cannabis economic injury levels without crop-specific data."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Virginia Cooperative Extension. Integrated Pest Management of Hemp in Virginia. Current publication accessed 2026-09-01. States that economic thresholds and injury levels remain unestablished for important hemp pests. https://www.pubs.ext.vt.edu/ENTO/ENTO-349/ENTO-349.html",
+        "UMass Amherst Greenhouse & Floriculture. IPM Scouting and Decision Making. Current fact sheet accessed 2026-09-01. Shows monitoring-based decision making and context-dependent grower thresholds. https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/ipm-scouting-decision-making",
+        "University of Missouri Extension. Insect Pests of Industrial Hemp in Missouri. Current page accessed 2026-09-01. Discusses monitoring, records, economic thresholds, biological and mechanical controls in hemp. https://extension.missouri.edu/publications/mx83",
+        "US Environmental Protection Agency. Integrated Pest Management Principles. Current page accessed 2026-09-01. Defines action thresholds as an IPM decision element. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles"
+      ],
+      "evidenceLimits": [
+        "Threshold evidence in Cannabis/hemp remains incomplete for many pests and production systems. Greenhouse ornamental or vegetable thresholds and local grower experience can inform hypotheses and program tolerances but should not be relabeled as validated Cannabis economic injury levels without crop-specific data."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-333-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-333-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-333-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-334",
+      "title": "Cultural Controls",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-334.json",
+      "prompts": [
+        "For \"Cultural Controls\", explain the mechanism behind this objective: Use crop, irrigation, fertility, sanitation, host, spacing, timing, weed, and environmental practices to make pest establishment and disease development less favorable while preserving plant health and documenting tradeoffs. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cultural control means intentionally stressing plants so pests dislike them\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Start with clean or appropriately screened planting material and remove unmanaged weeds, volunteer plants, decaying debris, and other documented reservoirs inside and near production areas. Build a verification plan using the lesson's record set (Cultural risk factor, Intervention, Crop response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-334-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use crop, irrigation, fertility, sanitation, host, spacing, timing, weed, and environmental practices to make pest establishment and disease development less favorable while preserving plant health and documenting tradeoffs.",
+            "Use the lesson mechanism or workflow: Cultural controls reduce pest or disease pressure by changing production conditions rather than directly killing the target. In greenhouse IPM this can include sanitation, weed removal, clean planting material, irrigation and fertility management, spacing, crop sequencing, resistant or less-susceptible material when available, and environmental practices.",
+            "Select a discriminating observation or measurement: Cultural risk factor: Record the observed reservoir or condition being addressed, such as weeds, debris, excessive fertility, wet media, poor drainage, dense canopy, or susceptible incoming stock.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-334-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cultural control means intentionally stressing plants so pests dislike them: Cultural controls address environmental or management factors associated with risk. Deliberately injuring plants is not equivalent to reducing an identified hazard.",
+            "Correct it using controlled lesson science: Plant vigor and pest risk do not always move in the same direction. For example, excessive nitrogen can produce soft growth favorable to some aphids and spider mites, while excessive moisture or poor drainage can favor root diseases. The goal is balanced crop management rather than deliberate plant stress.",
+            "Apply the stated transfer limit: Cultural-control effects depend on pest/pathogen biology, cultivar, crop stage, substrate, climate, facility design, and the interaction among practices. Much greenhouse evidence is crop-general; Cannabis-specific environmental and disease literature supports the principles but does not establish one universal production recipe.",
+            "Name a measurement that could distinguish the explanations: Intervention: Record the cultural change, date, zone/crop affected, responsible person, and the biological rationale linking the practice to the target risk."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-334-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Start with clean or appropriately screened planting material and remove unmanaged weeds, volunteer plants, decaying debris, and other documented reservoirs inside and near production areas.",
+            "Record a baseline and the intervention with the same method: Cultural risk factor: Record the observed reservoir or condition being addressed, such as weeds, debris, excessive fertility, wet media, poor drainage, dense canopy, or susceptible incoming stock. | Intervention: Record the cultural change, date, zone/crop affected, responsible person, and the biological rationale linking the practice to the target risk. | Crop response: Record growth, stress, nutrition, irrigation, environmental, or quality effects so pest reduction is not achieved at unacceptable crop cost.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cultural-control effects depend on pest/pathogen biology, cultivar, crop stage, substrate, climate, facility design, and the interaction among practices. Much greenhouse evidence is crop-general; Cannabis-specific environmental and disease literature supports the principles but does not establish one universal production recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Cultural practices include sanitation, proper watering/fertility, clean stock, weeds/debris removal, and avoiding excessive nitrogen. https://extension.missouri.edu/publications/ipm1026",
+        "Cornell University Biological Control Program. Integrated Pest Management. Lists cultural, physical/mechanical, biological, resistant-host, and chemical tactics as integrated control categories. https://biocontrol.entomology.cornell.edu/ipm.php",
+        "Cornell CALS. Pesticides and Pest Management. Current greenhouse guidance on pest identification, monitoring, weeds, and cultural/mechanical/physical controls. https://cals.cornell.edu/occupational-environmental-health-program/greenhouses/pesticides-and-pest-management",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. Cannabis-specific environmental and cultural disease-management context. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidenceLimits": [
+        "Cultural-control effects depend on pest/pathogen biology, cultivar, crop stage, substrate, climate, facility design, and the interaction among practices. Much greenhouse evidence is crop-general; Cannabis-specific environmental and disease literature supports the principles but does not establish one universal production recipe."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-334-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-334-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-334-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-335",
+      "title": "Mechanical and Physical Controls",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-335.json",
+      "prompts": [
+        "For \"Mechanical and Physical Controls\", explain the mechanism behind this objective: Apply barriers, exclusion, trapping, removal, pruning, isolation, environmental or process-based physical methods, and other nonchemical interventions according to target biology, scale, crop stage, and measurable effectiveness. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Sticky traps control every greenhouse pest life stage\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use hand removal, pruning, vacuuming, trapping, screens, barriers, or localized plant removal only where the target biology and production scale make the method practical and measurable. Build a verification plan using the lesson's record set (Target and life stage, Method and coverage, Removal handling). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-335-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Apply barriers, exclusion, trapping, removal, pruning, isolation, environmental or process-based physical methods, and other nonchemical interventions according to target biology, scale, crop stage, and measurable effectiveness.",
+            "Use the lesson mechanism or workflow: Mechanical and physical controls act without depending primarily on pesticide toxicity. Common greenhouse examples include hand removal, pruning, trapping, screens and barriers, weed removal, isolation, and other methods that directly change pest access or abundance.",
+            "Select a discriminating observation or measurement: Target and life stage: Record the pest, disease reservoir, or pathway addressed and which life stage or exposure route the intervention can realistically affect.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-335-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Sticky traps control every greenhouse pest life stage: Sticky traps sample or intercept selected mobile organisms. Other life stages and organisms may not be represented, so trap catches cannot establish comprehensive control.",
+            "Correct it using controlled lesson science: A physical method must match the target life stage and pathway. Sticky traps can capture certain flying adults and support monitoring or suppression, but they do not eliminate eggs, larvae, mites, root pests, or pathogens that are not exposed to the trap.",
+            "Apply the stated transfer limit: Mechanical and physical-control efficacy is strongly target-, life-stage-, scale-, equipment-, and environment-dependent. Many techniques reduce rather than eradicate populations, and process-based physical treatments require validation for the organism, crop material, surface or water matrix, and operational conditions used.",
+            "Name a measurement that could distinguish the explanations: Method and coverage: Record barrier/trap/removal/process type, placement, area or plants treated, duration, equipment settings where relevant, and any material compatibility constraints."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-335-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use hand removal, pruning, vacuuming, trapping, screens, barriers, or localized plant removal only where the target biology and production scale make the method practical and measurable.",
+            "Record a baseline and the intervention with the same method: Target and life stage: Record the pest, disease reservoir, or pathway addressed and which life stage or exposure route the intervention can realistically affect. | Method and coverage: Record barrier/trap/removal/process type, placement, area or plants treated, duration, equipment settings where relevant, and any material compatibility constraints. | Removal handling: Record containment, route, disposal or quarantine destination, and sanitation/reset steps used after removing affected material.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Mechanical and physical-control efficacy is strongly target-, life-stage-, scale-, equipment-, and environment-dependent. Many techniques reduce rather than eradicate populations, and process-based physical treatments require validation for the organism, crop material, surface or water matrix, and operational conditions used."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. Includes physical/mechanical strategies, localized treatment, screening, scouting, and sanitation. https://extension.missouri.edu/publications/ipm1026",
+        "University of Missouri Extension. Insect Pests of Industrial Hemp in Missouri. Current page accessed 2026-09-01. Includes traps, row covers/netting, and mechanical/physical approaches in hemp IPM. https://extension.missouri.edu/publications/mx83",
+        "Cornell University Biological Control Program. Integrated Pest Management. Defines physical/mechanical controls within integrated pest management. https://biocontrol.entomology.cornell.edu/ipm.php",
+        "University of Florida IFAS Extension. Exclusion Methods for Managing Greenhouse Vegetable Pests. Current version accessed 2026-09-01. Evidence on insect screening and airflow tradeoffs. https://ask.ifas.ufl.edu/publication/IN730"
+      ],
+      "evidenceLimits": [
+        "Mechanical and physical-control efficacy is strongly target-, life-stage-, scale-, equipment-, and environment-dependent. Many techniques reduce rather than eradicate populations, and process-based physical treatments require validation for the organism, crop material, surface or water matrix, and operational conditions used."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-335-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-335-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-335-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-336",
+      "title": "Biological Controls",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-336.json",
+      "prompts": [
+        "For \"Biological Controls\", explain the mechanism behind this objective: Select, deploy, and evaluate biological-control organisms or microbial products by matching the target pest or pathogen, life stage, crop environment, release timing, compatibility, and follow-up monitoring. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One beneficial insect controls every greenhouse pest\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Confirm pest identity and life stage before selecting a predator, parasitoid, nematode, fungus, bacterium, or other biological tactic. Build a verification plan using the lesson's record set (Target, Biological agent, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-336-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select, deploy, and evaluate biological-control organisms or microbial products by matching the target pest or pathogen, life stage, crop environment, release timing, compatibility, and follow-up monitoring.",
+            "Use the lesson mechanism or workflow: Biological control is most reliable when the beneficial organism is matched to the target species and life stage, because predators, parasitoids, entomopathogens, and antagonists differ in host range and environmental requirements.",
+            "Select a discriminating observation or measurement: Target: Record pest/pathogen identity, life stage, abundance, and crop location before release.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-336-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One beneficial insect controls every greenhouse pest: Host ranges and feeding behavior differ among natural enemies, so the presence of one species does not establish effectiveness against unrelated targets or developmental stages.",
+            "Correct it using controlled lesson science: Preventive or early releases can outperform rescue releases after a pest population is already widespread because establishment and reproduction of the beneficial population take time.",
+            "Apply the stated transfer limit: Performance is target-, environment-, crop-, timing-, supplier-, and compatibility-dependent. Greenhouse evidence is strong for many biological-control systems, but results should not be generalized into universal Cannabis release rates or efficacy claims without crop- and facility-specific evidence.",
+            "Name a measurement that could distinguish the explanations: Biological agent: Record species or product, supplier/lot where applicable, release rate or method, date, and location."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-336-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Confirm pest identity and life stage before selecting a predator, parasitoid, nematode, fungus, bacterium, or other biological tactic.",
+            "Record a baseline and the intervention with the same method: Target: Record pest/pathogen identity, life stage, abundance, and crop location before release. | Biological agent: Record species or product, supplier/lot where applicable, release rate or method, date, and location. | Environment: Record temperature, humidity, crop stage, canopy condition, and any factor known to affect establishment or activity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Performance is target-, environment-, crop-, timing-, supplier-, and compatibility-dependent. Greenhouse evidence is strong for many biological-control systems, but results should not be generalized into universal Cannabis release rates or efficacy claims without crop- and facility-specific evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. https://extension.missouri.edu/publications/ipm1026",
+        "Cornell University Biological Control Program. Integrated Pest Management and biological-control resources. https://biocontrol.entomology.cornell.edu/ipm.php",
+        "Cornell Integrated Pest Management. Biocontrol. Current page reviewed 2026-10-03. Defines biological control as reducing pest populations with living organisms or their products and distinguishes conservation, classical, and augmentative biocontrol. https://cals.cornell.edu/integrated-pest-management/eco-resilience/biocontrol",
+        "Cornell Integrated Pest Management. How to Use Biocontrol. Current page reviewed 2026-10-03. Notes that success depends on timing, target presence, release rate, agent health, storage, and compatibility with other pest-management strategies. https://cals.cornell.edu/integrated-pest-management/eco-resilience/biocontrol/how-use-biocontrol"
+      ],
+      "evidenceLimits": [
+        "Performance is target-, environment-, crop-, timing-, supplier-, and compatibility-dependent. Greenhouse evidence is strong for many biological-control systems, but results should not be generalized into universal Cannabis release rates or efficacy claims without crop- and facility-specific evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-336-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-336-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-336-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-337",
+      "title": "Pesticide Law, Label Compliance, and Resistance Management",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-337.json",
+      "prompts": [
+        "For \"Pesticide Law, Label Compliance, and Resistance Management\", explain the mechanism behind this objective: Interpret pesticide labels, legal use boundaries, worker and environmental protections, and resistance-management principles without turning general IPM guidance into unauthorized product-use instructions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If a pesticide is sold in a store, it is legal on Cannabis\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Verify the current product label and jurisdiction before use; do not rely on an old recommendation, retailer claim, or another state's program. Build a verification plan using the lesson's record set (Legal basis, Application record, Worker/environmental controls). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-337-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret pesticide labels, legal use boundaries, worker and environmental protections, and resistance-management principles without turning general IPM guidance into unauthorized product-use instructions.",
+            "Use the lesson mechanism or workflow: In the United States, pesticide labeling is legally enforceable. A registered product must be used consistently with its labeling and applicable federal, state, tribal, and local requirements.",
+            "Select a discriminating observation or measurement: Legal basis: Record the current label and jurisdictional authorization used to confirm the crop/site and application are permitted.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-337-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If a pesticide is sold in a store, it is legal on Cannabis: Commercial availability does not establish crop or use-site eligibility. Current applicable labeling and jurisdictional requirements determine whether the proposed use is permitted.",
+            "Correct it using controlled lesson science: The label defines critical conditions such as permitted sites and crops, target pests where required, application rates, timing, equipment, personal protective equipment, restricted-entry intervals, preharvest intervals where applicable, and environmental precautions.",
+            "Apply the stated transfer limit: Pesticide legality and registration change by product, crop, jurisdiction, and date. This lesson provides regulatory and resistance-management literacy, not product authorization or a treatment recommendation. Verification must use the current product-specific documentation and the competent authority; historical examples cannot establish present authorization.",
+            "Name a measurement that could distinguish the explanations: Application record: Record product identity, registration information where applicable, rate, volume, method, target, area, date/time, and applicator."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-337-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Verify the current product label and jurisdiction before use; do not rely on an old recommendation, retailer claim, or another state's program.",
+            "Record a baseline and the intervention with the same method: Legal basis: Record the current label and jurisdictional authorization used to confirm the crop/site and application are permitted. | Application record: Record product identity, registration information where applicable, rate, volume, method, target, area, date/time, and applicator. | Worker/environmental controls: Record required PPE, restricted-entry interval, ventilation or posting requirements, and relevant environmental precautions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Pesticide legality and registration change by product, crop, jurisdiction, and date. This lesson provides regulatory and resistance-management literacy, not product authorization or a treatment recommendation. Verification must use the current product-specific documentation and the competent authority; historical examples cannot establish present authorization."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "U.S. EPA. Introduction to Pesticide Labels. https://www.epa.gov/pesticide-labels/introduction-pesticide-labels",
+        "U.S. EPA. About Pesticide Registration. https://www.epa.gov/pesticide-registration/about-pesticide-registration",
+        "U.S. EPA. Pesticide Labeling Questions & Answers. https://www.epa.gov/pesticide-labels/pesticide-labeling-questions-answers",
+        "U.S. EPA. Introduction to Pesticide Labels. Current page reviewed 2026-10-03. EPA states pesticide labels are legally enforceable and define where, how, how much, and how often a registered pesticide may be used. https://www.epa.gov/pesticide-labels/introduction-pesticide-labels"
+      ],
+      "evidenceLimits": [
+        "Pesticide legality and registration change by product, crop, jurisdiction, and date. This lesson provides regulatory and resistance-management literacy, not product authorization or a treatment recommendation. Verification must use the current product-specific documentation and the competent authority; historical examples cannot establish present authorization."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-337-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-337-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-337-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-338",
+      "title": "Isolation, Removal, and Waste Handling",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-338.json",
+      "prompts": [
+        "For \"Isolation, Removal, and Waste Handling\", explain the mechanism behind this objective: Use isolation, plant or material removal, containment, transport, and waste controls to reduce biological spread while preserving identity, worker safety, and traceable records. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Removing one symptomatic plant proves the incident is over\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define suspect, confirmed, cleared, and waste status visibly enough that workers do not accidentally move held material. Build a verification plan using the lesson's record set (Material identity, Containment, Disposition). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-338-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use isolation, plant or material removal, containment, transport, and waste controls to reduce biological spread while preserving identity, worker safety, and traceable records.",
+            "Use the lesson mechanism or workflow: Isolation reduces opportunities for contact and transfer but does not prove that unaffected material is pathogen- or pest-free.",
+            "Select a discriminating observation or measurement: Material identity: Record plant/batch/lot, room or zone, quantity, condition, and reason for isolation or removal.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-338-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Removing one symptomatic plant proves the incident is over: A visible symptom marks one observation, not the boundary of exposure. Other material may have been exposed or affected without showing the same symptom at the same time.",
+            "Correct it using controlled lesson science: Removal can lower pest abundance or inoculum, yet movement of affected plants or debris can spread arthropods, spores, sap, soil, water, or contaminated tools if handling is poorly controlled.",
+            "Apply the stated transfer limit: The correct isolation radius, hold duration, testing plan, and waste method depend on the suspected hazard, transmission route, crop system, jurisdiction, and facility controls; no single quarantine or disposal procedure fits every Cannabis incident. Uncertainty about transmission should be recorded rather than treated as proof of safety.",
+            "Name a measurement that could distinguish the explanations: Containment: Record bag/container type, route, staging area, tools, personnel, and sanitation controls used during movement."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-338-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define suspect, confirmed, cleared, and waste status visibly enough that workers do not accidentally move held material.",
+            "Record a baseline and the intervention with the same method: Material identity: Record plant/batch/lot, room or zone, quantity, condition, and reason for isolation or removal. | Containment: Record bag/container type, route, staging area, tools, personnel, and sanitation controls used during movement. | Disposition: Record final waste or quarantine destination and any jurisdiction-required handling or destruction record.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The correct isolation radius, hold duration, testing plan, and waste method depend on the suspected hazard, transmission route, crop system, jurisdiction, and facility controls; no single quarantine or disposal procedure fits every Cannabis incident. Uncertainty about transmission should be recorded rather than treated as proof of safety."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Using Integrated Pest Management in Greenhouses and Herbaceous Nurseries. https://extension.missouri.edu/publications/ipm1026",
+        "THC-ENC-310, THC-ENC-316, and THC-ENC-317 for viroid/pathogen transmission and facility reservoirs.",
+        "U.S. EPA. Integrated Pest Management (IPM) Principles. Current page reviewed 2026-10-03. Supports prevention, monitoring, identification, thresholds, and use of lower-risk physical/mechanical controls before escalation. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles",
+        "USDA APHIS. United States-Canada Greenhouse-Grown Plant Certification Program Technical Requirements, Version 1.0, 2024. Describes systems and surveillance audits, objective evidence, integrated pest-risk measures, and corrective measures for greenhouse facilities. https://www.aphis.usda.gov/sites/default/files/2016-gcp-technical-requirement-mou_1.pdf"
+      ],
+      "evidenceLimits": [
+        "The correct isolation radius, hold duration, testing plan, and waste method depend on the suspected hazard, transmission route, crop system, jurisdiction, and facility controls; no single quarantine or disposal procedure fits every Cannabis incident. Uncertainty about transmission should be recorded rather than treated as proof of safety."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-338-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-338-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-338-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-339",
+      "title": "Corrective and Preventive Action",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-339.json",
+      "prompts": [
+        "For \"Corrective and Preventive Action\", explain the mechanism behind this objective: Use a documented corrective-and-preventive-action process to contain plant-health problems, identify contributing causes, implement proportionate changes, and verify that recurrence risk is actually reduced. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"CAPA means writing down what happened after the fact\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Open CAPA for recurring, systemic, severe, high-risk, or audit-significant failures rather than for every trivial observation. Build a verification plan using the lesson's record set (Problem statement, Containment/correction, Cause analysis). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-339-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use a documented corrective-and-preventive-action process to contain plant-health problems, identify contributing causes, implement proportionate changes, and verify that recurrence risk is actually reduced.",
+            "Use the lesson mechanism or workflow: A correction fixes the immediate condition; a corrective action addresses why it happened. Removing an infested plant, for example, does not by itself address the intake, scouting, sanitation, environmental, or movement failure that allowed the problem to establish.",
+            "Select a discriminating observation or measurement: Problem statement: Record what happened, where, when, affected material, evidence, and the operational or plant-health consequence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-339-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: CAPA means writing down what happened after the fact: Documentation is necessary but does not itself change a process. CAPA connects a defined problem, supported causal reasoning, assigned actions and evidence of subsequent effectiveness.",
+            "Correct it using controlled lesson science: Root-cause analysis should distinguish verified causes from hypotheses and consider interacting contributors such as stock quality, facility design, training, environmental conditions, equipment, procedures, records, and timing.",
+            "Apply the stated transfer limit: CAPA is a quality-system method rather than a Cannabis-specific biological law. The depth of investigation and documentation should scale with risk, recurrence, regulatory requirements, and the complexity of the production system. A documented association is not proof of causation or of lasting effectiveness.",
+            "Name a measurement that could distinguish the explanations: Containment/correction: Record immediate steps taken to control exposure or restore the process."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-339-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Open CAPA for recurring, systemic, severe, high-risk, or audit-significant failures rather than for every trivial observation.",
+            "Record a baseline and the intervention with the same method: Problem statement: Record what happened, where, when, affected material, evidence, and the operational or plant-health consequence. | Containment/correction: Record immediate steps taken to control exposure or restore the process. | Cause analysis: Record verified contributing causes, unresolved hypotheses, and supporting evidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: CAPA is a quality-system method rather than a Cannabis-specific biological law. The depth of investigation and documentation should scale with risk, recurrence, regulatory requirements, and the complexity of the production system. A documented association is not proof of causation or of lasting effectiveness."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "U.S. FDA. Corrective and Preventive Actions (CAPA), Quality System Inspection Technique. Current document reviewed 2026-10-03. Supports collecting and analyzing quality information, investigating problems, taking corrective/preventive action, verifying effectiveness, communicating responsibilities, and documenting results. https://www.fda.gov/media/76038/download",
+        "U.S. EPA. Integrated Pest Management (IPM) Principles. Current page reviewed 2026-10-03. Describes IPM as an iterative sequence of evaluation, decision, prevention, control, and further monitoring rather than a single treatment. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles",
+        "Transfer note: FDA CAPA is cited for general quality-system reasoning, not as a Cannabis cultivation regulation. Cannabis-specific implementation remains facility-, jurisdiction-, and risk-dependent."
+      ],
+      "evidenceLimits": [
+        "CAPA is a quality-system method rather than a Cannabis-specific biological law. The depth of investigation and documentation should scale with risk, recurrence, regulatory requirements, and the complexity of the production system. A documented association is not proof of causation or of lasting effectiveness."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-339-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-339-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-339-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-340",
+      "title": "IPM Program Audit and Continuous Improvement",
+      "canonicalFile": "content/encyclopedia/volume-17/lessons/thc-enc-340.json",
+      "prompts": [
+        "For \"IPM Program Audit and Continuous Improvement\", explain the mechanism behind this objective: Audit an IPM program as a complete system by reviewing prevention, monitoring, diagnosis, decisions, interventions, records, outcomes, recurring failures, and improvement actions over time. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"An IPM audit is the same as checking whether pesticides were applied correctly\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Audit IPM at a defined cadence and after major incidents or crop cycles rather than only when severe problems occur. Build a verification plan using the lesson's record set (Scope, Process indicators, Outcome indicators). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-340-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Audit an IPM program as a complete system by reviewing prevention, monitoring, diagnosis, decisions, interventions, records, outcomes, recurring failures, and improvement actions over time.",
+            "Use the lesson mechanism or workflow: An IPM audit should evaluate the full prevention-to-verification chain rather than counting pesticide applications or checking whether a scouting form exists.",
+            "Select a discriminating observation or measurement: Scope: Record crop cycles, rooms, pests/pathogens, time period, and IPM processes included in the audit.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-340-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: An IPM audit is the same as checking whether pesticides were applied correctly: An audit examines the full system of prevention, observation, decision-making and verification. Correct application records represent only one component of that wider evidence base.",
+            "Correct it using controlled lesson science: Useful audits combine leading indicators such as inspection completion, quarantine compliance, sanitation verification, trap servicing, training, and response time with lagging indicators such as pest incidence, disease severity, crop loss, repeat events, and treatment frequency.",
+            "Apply the stated transfer limit: Audit metrics are only as reliable as the underlying sampling, denominators, definitions, and record quality. Benchmarks should be interpreted within the crop, facility, season, and management system rather than treated as universal Cannabis standards. Apparent changes may reflect differences in observation rather than genuine changes in outcomes.",
+            "Name a measurement that could distinguish the explanations: Process indicators: Record compliance and timeliness for scouting, quarantine, sanitation, trap service, training, response, and follow-up."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-340-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Audit IPM at a defined cadence and after major incidents or crop cycles rather than only when severe problems occur.",
+            "Record a baseline and the intervention with the same method: Scope: Record crop cycles, rooms, pests/pathogens, time period, and IPM processes included in the audit. | Process indicators: Record compliance and timeliness for scouting, quarantine, sanitation, trap service, training, response, and follow-up. | Outcome indicators: Record incidence/severity trends, crop impact, recurrence, intervention frequency, and unresolved incidents using comparable denominators.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Audit metrics are only as reliable as the underlying sampling, denominators, definitions, and record quality. Benchmarks should be interpreted within the crop, facility, season, and management system rather than treated as universal Cannabis standards. Apparent changes may reflect differences in observation rather than genuine changes in outcomes."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "U.S. EPA. Integrated Pest Management (IPM) Principles. Current page reviewed 2026-10-03. Defines IPM as a series of evaluations, decisions, prevention, monitoring, thresholds, and controls. https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles",
+        "U.S. EPA. Integrated Pest Management Toolkit 2021. Recordkeeping section states accurate records are critical for determining program efficacy, identifying trends and repetitive issues, evaluating objectives, and improving decisions. https://www.epa.gov/system/files/documents/2021-07/integrated-pest-management-toolkit-2021_4.pdf",
+        "USDA APHIS. United States-Canada Greenhouse-Grown Plant Certification Program Technical Requirements, Version 1.0, 2024. Systems and surveillance audits gather objective evidence that integrated pest-risk measures are implemented and effective, with corrective measures when noncompliances are found. https://www.aphis.usda.gov/sites/default/files/2016-gcp-technical-requirement-mou_1.pdf",
+        "Transfer note: these sources support general IPM evaluation, recordkeeping, audit, and continuous-improvement principles; they do not establish universal Cannabis performance benchmarks."
+      ],
+      "evidenceLimits": [
+        "Audit metrics are only as reliable as the underlying sampling, denominators, definitions, and record quality. Benchmarks should be interpreted within the crop, facility, season, and management system rather than treated as universal Cannabis standards. Apparent changes may reflect differences in observation rather than genuine changes in outcomes."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-340-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-340-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-340-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

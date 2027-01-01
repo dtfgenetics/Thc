@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-067",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_05_comparison-or-contrast.png",
+      "candidateSha256": "93d73c7664673e1182c79bb7f804e6c23d587623ecf23761181de7a419967d02",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0221e9c23df2ed748d01e1eb7778c94dd98a79d3a89497a9400eef3d853c231d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_07_environment-or-cultivation-context.png",
+      "candidateSha256": "cb6b32cc4d45e0d3f0f3f5d441f013352f5ace00ad33ac5d56ab4011be1de7eb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_08_microscopy-or-detail-view.png",
+      "candidateSha256": "7828dd4de045ee01cceaac36e0c15622921315a93fd10a7b894cb1c4126d791f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_09_misconception-correction.png",
+      "candidateSha256": "2ea2ad181a4eadbdc2047aebdbc2bcbaaea8e6960aa3157e90bfcc3dbf94899b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "visualTaskId": "THC-ENC-159:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Clonal Fidelity, Somatic Mutation, and Off-Types. Objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-159_10_summary-reference-graphic.png",
+      "candidateSha256": "bf9b9e07fb5564178718a6f9f52c6d44b950e5cf0580d0dce3956d141a6c295a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-159_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Clonal Fidelity, Somatic Mutation, and Off-Types — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Ramet",
+        "Somatic mutation",
+        "Genetic mosaicism",
+        "Off-type"
+      ],
+      "accuracyRequirements": [
+        "Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+        "Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+        "More common causes must be checked in parallel: mislabeling, pollen-derived seedlings, pathogens, viroids, root disorders, altered mother condition, cutting position, nutrition, environment, chemical injury, and sampling. A clean common-environment retest plus identity and health testing is stronger than visual comparison alone."
+      ],
+      "misconceptionGuards": [
+        "Clones never mutate: Somatic variants can arise and be propagated.",
+        "Any mutation ruins the clone: Most detected variants may have no measurable effect."
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0455"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_01_core-concept-overview.png",
+      "candidateSha256": "fd32a047ea1bb483b1e68bd3ab8d318123d14a7899f135763c890d8d649218e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "652c8f435fd21ee3014ba4e20ca0c09c9004c580ab49d7f56614a87b04a1bf9d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "3c609cfc1fa950e84c6ec4124a9dcba0484e89f764328571ab974b27bd63671a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_04_measurement-or-data-reference.png",
+      "candidateSha256": "849a36f84fecfef81767001ac4a45a9c88d45492d4d332860a436ddd38cd4570",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_05_comparison-or-contrast.png",
+      "candidateSha256": "a12d43112284e4189a3ecf033521707b07b7ff4ac2055e4a632f9d32d6ed1dce",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "ce7aa930f01b186f49f7a352f21261056785ab0c1cbc6e218c0234e11e778754",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_07_environment-or-cultivation-context.png",
+      "candidateSha256": "36992d6daaec445008b9d0ce752394af76e6b7dcf4d1fdad40640ef2acb62afe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_08_microscopy-or-detail-view.png",
+      "candidateSha256": "31b5cc982bdc718f89923fb8992749fd6c1ce136a32efcaec8ba7569a91eb97b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_09_misconception-correction.png",
+      "candidateSha256": "7f576397125697b3fe8dafa3ba65ddebb06db297e90802f8e67ae6fa171ea54f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "visualTaskId": "THC-ENC-160:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Genetic Claims, Naming Integrity, and Evidence Standards. Objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-160_10_summary-reference-graphic.png",
+      "candidateSha256": "5e89c0fb39af0d3c69b635690a6874b7d8812fa83fc037b10aadfc3e7e1d12f6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-160_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Genetic Claims, Naming Integrity, and Evidence Standards: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Genetic Claims, Naming Integrity, and Evidence Standards — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Provenance",
+        "Pedigree",
+        "Authentication",
+        "Claim scope"
+      ],
+      "accuracyRequirements": [
+        "A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+        "Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+        "Claims must match the biological unit. A clone claim applies to verified ramets of one source genotype. A seed-lot claim requires population sampling and uniformity data. A family claim requires generation and parent records. A chemistry claim requires sample and method. A legal variety claim requires the applicable authority and criteria."
+      ],
+      "misconceptionGuards": [
+        "A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+        "Matching aroma confirms identity: Chemical and sensory similarities are not unique fingerprints."
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0456"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_01_core-concept-overview.png",
+      "candidateSha256": "8e8ba7c17cbfe2c7248027915d6b9945607685fbf9d3cb60e4578fb78893dd46",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Why Cuttings Preserve Genotype — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "68c5efe62b007868f067efba302dfd16e37cb3f683ecb6dd706b7d6d9a1ed60c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Why Cuttings Preserve Genotype — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "01cbb9d8595f47bc5dbeb87cf24fdcd586f2d3b2996b5b2002f0c92d8e4a508e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Why Cuttings Preserve Genotype — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_04_measurement-or-data-reference.png",
+      "candidateSha256": "13dae8088517d940de7d955feb4c5f3cf827c78007b1d8fd00151e4c8a421ca6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Why Cuttings Preserve Genotype — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_05_comparison-or-contrast.png",
+      "candidateSha256": "af59eaa03e873adc43fbc8adbd4a7b8cc4cb1d7b1a7f329cf32c2f6420926beb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Why Cuttings Preserve Genotype — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "78374fef3ab2be92d4dc28d8df62a09249da9cc51ed1b0e2510517bd1a47d3aa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Why Cuttings Preserve Genotype — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_07_environment-or-cultivation-context.png",
+      "candidateSha256": "369a8faa8b2d740ca050d74b778a0a2883ed2da52eeedbeb45b40c52ff6b27ad",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Why Cuttings Preserve Genotype — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-161",
+      "visualTaskId": "THC-ENC-161:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Why Cuttings Preserve Genotype",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Why Cuttings Preserve Genotype. Objective: Explain why a stem cutting normally retains the donor plant’s inherited genotype while also carrying biological history that can alter later performance. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-161_08_microscopy-or-detail-view.png",
+      "candidateSha256": "00955b6109b3244d4981d45c499f78546260accd217cbf25f0ac84fd8b562d59",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-161_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Why Cuttings Preserve Genotype: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Why Cuttings Preserve Genotype — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "clone",
+        "ramet",
+        "ortet",
+        "genotype",
+        "phenotype",
+        "somatic mutation",
+        "epigenetic state",
+        "off-type"
+      ],
+      "accuracyRequirements": [
+        "Vegetative propagation produces a new plant from somatic tissue rather than from meiosis and fertilization. The cutting is therefore a ramet derived from the donor ortet, and its nuclear genotype is expected to match the sampled donor tissue. This is the central reason growers use clones to retain a selected plant’s inherited traits.",
+        "Genetic identity does not make every clone phenotypically identical. Rooting conditions, plant age, source position, nutrition, water status, light, pathogens, viroids, and later cultivation conditions can change morphology, vigor, flowering behavior, and chemical expression. A clone can also carry physiological history and transmissible biological agents present in donor tissue; specific microbes or pathogens must be evidenced separately.",
+        "Clonal fidelity is a testable expectation, not a guarantee. Somatic mutation, chimerism, labeling errors, sample mix-ups, and culture-associated genetic or epigenetic changes can create off-types. Marker studies can test selected regions or genome-wide variation, but no finite test proves absolute identity in every cell."
+      ],
+      "misconceptionGuards": [
+        "A clone is automatically identical in every visible trait: Identical genotypes can express different phenotypes because environment, developmental state and health influence gene expression and growth.",
+        "A healthy-looking clone is pathogen-free: Latent infections may be present without visible symptoms; appropriate diagnostic testing and traceable stock records are needed to evaluate health."
+      ],
+      "sourceAnchors": [
+        "V09-SRC-001 — THC Cannabis Plant Science Source Packet v1.0 (project control source).",
+        "Campbell LG, Naraine SGU, Dusfresne J. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434. DOI 10.1371/journal.pone.0213434.",
+        "Ioannidis K et al. (2022). Genetic evaluation of in vitro micropropagated and regenerated plants of Cannabis sativa L. using SSR molecular markers. Plants 11:2569. DOI 10.3390/plants11192569.",
+        "Lefebvre V et al. (2026). Micropropagation of Cannabis sativa: genetic and epigenetic stability assessment over multiple generations. Journal of Cannabis Research 8:43. DOI 10.1186/s42238-026-00406-y."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132",
+          "ENC-AUTH-135",
+          "ENC-AUTH-136"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0281"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

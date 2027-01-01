@@ -1,0 +1,2045 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-169",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "63da1320ca197a045bc29790b865ef20adbee8f21ad1d1c7f08b66ab5f6b4826",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Sampling Plans and Representative Measurements — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_04_measurement-or-data-reference.png",
+      "candidateSha256": "c8339659c0698aeae35abfdfb53ed76bc99c82d57ccfef0bae4f12394d854eaa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Sampling Plans and Representative Measurements — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_05_comparison-or-contrast.png",
+      "candidateSha256": "fbf878798b9a98e3d5044065417ddb70cb20af7dd056642e94d961dda9318a12",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Sampling Plans and Representative Measurements — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "3912bbe489943f97b120b440d0016f2778f8c3e6659b83f116e32ce19f09e03e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Sampling Plans and Representative Measurements — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0eea5f436b499e5ed5ff561d41dcf0ea769e50a29b495bb754ba5b3d9d144e55",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Sampling Plans and Representative Measurements — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_08_microscopy-or-detail-view.png",
+      "candidateSha256": "e7c84d5d8312d5d56e8cbc41ad00425c582d4963dc12464f818647c1e64fe696",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Sampling Plans and Representative Measurements — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_09_misconception-correction.png",
+      "candidateSha256": "5dc72239c44e19d7f535b1625daea78230e8de3d95956b8ffee7bdede4771eff",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Sampling Plans and Representative Measurements — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "visualTaskId": "THC-ENC-404:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Sampling Plans and Representative Measurements",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Sampling Plans and Representative Measurements. Objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-404_10_summary-reference-graphic.png",
+      "candidateSha256": "fcfd104281d8a294e80d7b5353324e643a3d448d610887f48b432181844500ce",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-404_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Sampling Plans and Representative Measurements: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Sampling Plans and Representative Measurements — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "population",
+        "sampling frame",
+        "sampling unit",
+        "increment",
+        "composite",
+        "random sample",
+        "stratified sample",
+        "systematic sample"
+      ],
+      "accuracyRequirements": [
+        "A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+        "Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+        "Sample integrity continues after collection. Tools, containers, labeling, temperature, moisture loss, transport time, grinding, homogenization, subsampling, and chain of custody can alter results. Replicate laboratory analyses do not repair a biased field sample. A sampling plan should state how missing units, damaged samples, outliers, and deviations will be handled before results are known."
+      ],
+      "misconceptionGuards": [
+        "A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+        "Several measurements from one plant represent several independent plants: Repeated or subsampled observations remain nested within the same biological unit unless the design defines otherwise."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-026"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-009",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0264"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_01_core-concept-overview.png",
+      "candidateSha256": "17c9d5e2b6ce60d7f3d6550dafe8ff1a9fba42dee53af066fb66fd839dce1861",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "c99ba4ab9b8983bee7ef6ee1b519777e5584358763e2f64e992cb1d854beb6c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "445ff695c34d2c4f67022ef85254e387e3f1b97f0dd2f2b4140fbec17f9c28f4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_04_measurement-or-data-reference.png",
+      "candidateSha256": "03f35681b62ccffd8bf91c1eb3b86f6010c314360a7fc30484354f53b2e05503",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_05_comparison-or-contrast.png",
+      "candidateSha256": "010f31e0583cd5ba4eb5a68de714ab41b4572772b35528e48b93b2be15442d4a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "5feede225262b16ae4d3e4fbd5a7565b9b4aab97d353fe67b1bfca8c393afd54",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_07_environment-or-cultivation-context.png",
+      "candidateSha256": "761a954b7a4f6b604b46936577af0b23142d1406a9d036602ae073d62a0742ae",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_08_microscopy-or-detail-view.png",
+      "candidateSha256": "eb9e2d96c58e249db892fd6c06060da3938a56994c4d9ba420810ed7b8316334",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_09_misconception-correction.png",
+      "candidateSha256": "c64b6b22ebfdbf185473b7ab42873e721a9a89d42d874fb5e76c4e4eff88ab98",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "visualTaskId": "THC-ENC-405:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Plant, Batch, Room, and Genetic Identifiers. Objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-405_10_summary-reference-graphic.png",
+      "candidateSha256": "c74efd9e4ef7e67c0616267de151ecd3d0e035d781aebaf16d0c8c7ce5f7ec35",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-405_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Plant, Batch, Room, and Genetic Identifiers: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Plant, Batch, Room, and Genetic Identifiers — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "identifier",
+        "identity",
+        "location",
+        "parent-child relationship",
+        "lot",
+        "batch",
+        "accession",
+        "clone"
+      ],
+      "accuracyRequirements": [
+        "Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+        "Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+        "Identifiers must remain unique across time and systems. Reusing a plant tag after harvest can silently connect new observations to the wrong history. Barcodes and QR codes reduce transcription but do not guarantee correct attachment or database logic. Corrections should preserve the original value, reason, author, date, and superseding relationship rather than deleting the evidence."
+      ],
+      "misconceptionGuards": [
+        "A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+        "A room number can serve as the plant identifier: Rooms identify locations or environments; plants need independent IDs so movement does not destroy traceability."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-010",
+          "V21-SRC-011",
+          "V21-SRC-013",
+          "V21-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0265"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_01_core-concept-overview.png",
+      "candidateSha256": "76fd38a8877deed085b7324b9c2f6b04cf5d6b20d8a02ce116972e968b65162c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Environmental Data Logging: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Environmental Data Logging — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "9aacbffec441b3d848cbc68a3e658bc6e13711fab38a78bc484bd15cf3eb021d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Environmental Data Logging: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Environmental Data Logging — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "0a2386f8476f652ac140032307aa32476d43eee79a3c4fa131536ffbf940be9c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Environmental Data Logging: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Environmental Data Logging — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_04_measurement-or-data-reference.png",
+      "candidateSha256": "8e69fb263e40ff3c402f0c7919af2ab768b999ca4ffddd2a75396714788267a1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Environmental Data Logging: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Environmental Data Logging — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_05_comparison-or-contrast.png",
+      "candidateSha256": "85068de6b6dc92a8e5ce93656cb9d2f79083d3845f0aa1fbe034a22b832299e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Environmental Data Logging: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Environmental Data Logging — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "visualTaskId": "THC-ENC-406:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Environmental Data Logging",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Environmental Data Logging. Objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-406_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "991af4b3ff83b6dd1c929e895f5638384f03ee6f124ad8fc8becefa3bc64eeb5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-406_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Environmental Data Logging: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Environmental Data Logging — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "time series",
+        "timestamp",
+        "time zone",
+        "sampling interval",
+        "logging interval",
+        "sensor placement",
+        "aggregation",
+        "missing data"
+      ],
+      "accuracyRequirements": [
+        "Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+        "Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+        "Aggregation changes meaning. A daily average can hide a damaging thirty-minute heat spike, condensation event, dark-period light leak, or repeated oscillation. Minimum, maximum, percentile, duration above or below limits, rate of change, and spatial spread may be more relevant than mean. Autocorrelation means thousands of minute readings are not thousands of independent environmental replicates."
+      ],
+      "misconceptionGuards": [
+        "More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+        "A daily mean proves the crop never exceeded a limit: A mean can hide short excursions, spatial extremes, or sensor failures that matter biologically."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-006",
+          "V21-SRC-009",
+          "V21-SRC-010",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0266"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

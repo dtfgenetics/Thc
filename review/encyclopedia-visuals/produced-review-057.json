@@ -1,0 +1,1797 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-057",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_05_comparison-or-contrast.png",
+      "candidateSha256": "dc1dfed7099d41acb40a3b0da01bff88ef9c99cccf1b82d3b2ca9a4622a617c3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "7795c53ba4b618afcfbd520e1a7959ee6fc483df6741d5b75f9648b2f4db17ff",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_07_environment-or-cultivation-context.png",
+      "candidateSha256": "465574c2437b082cc56d1361223ee2e4cb6ae3ec6ce9ae3a02429ffa87e38111",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_08_microscopy-or-detail-view.png",
+      "candidateSha256": "eaf0d2ab9946f210e0cd820f99082383834e6b7074d3339f65d880e939b64987",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_09_misconception-correction.png",
+      "candidateSha256": "0a91b924093265b81bfa6c6947609aeab9212faadbaa73fbc1d8a8a2441ca68e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-135",
+      "visualTaskId": "THC-ENC-135:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "PPM Scales and Why EC Is More Transferable",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: PPM Scales and Why EC Is More Transferable. Objective: Distinguish true mass concentration from meter-derived TDS or ppm displays and standardize nutrient records in direct units. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-135_10_summary-reference-graphic.png",
+      "candidateSha256": "75ce92dff291c9ebd60e3f6d5ae92551605df3415b49f1dcd1494ffd298d8262",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-135_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "PPM Scales and Why EC Is More Transferable: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "PPM Scales and Why EC Is More Transferable — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "mg/L",
+        "TDS",
+        "500 scale",
+        "700 scale"
+      ],
+      "accuracyRequirements": [
+        "The word ppm is ambiguous in cultivation. A fertilizer formulation may specify 150 mg/L elemental N, which identifies both substance and mass concentration. A conductivity meter's ppm display is usually an estimated TDS value calculated from EC with a built-in factor. It does not measure elemental N or actual fertilizer mass.",
+        "At 2.0 mS/cm, a 500-scale meter may display about 1000 ppm while a 700-scale meter displays about 1400 ppm for the same solution. Neither number changes the solution. Natural-water EC-to-TDS factors also vary with ion composition, so even a laboratory estimate needs a stated method.",
+        "EC in mS/cm is more transferable because it reports the direct conductivity measurement without hiding the conversion convention. Formulation should use actual elemental mg/L, mmol/L, or mass per volume; field monitoring should preserve EC plus temperature and method. If a ppm display is retained, record the factor and meter model."
+      ],
+      "misconceptionGuards": [
+        "One ppm is one universal unit on every meter: A meter-derived ppm value depends on the selected EC conversion factor.",
+        "1000 ppm fertilizer means 1000 mg/L nitrogen: The display estimates total dissolved solids, not a specific nutrient."
+      ],
+      "sourceAnchors": [
+        "U.S. Geological Survey (2023). Salinity and total dissolved-solid determinations using PHREEQCI.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0441"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_01_core-concept-overview.png",
+      "candidateSha256": "03d1e04c437b6866e66bb9228420060cda22d50bcc71c6b9377ab5b598dfe677",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "0193c7cabea4f1dc86fd1745e1ddaa54891ec70a8f2ae69a5923fb460d4fc100",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "986b79b26d6216a40f46e12b030aa80f6111911f0ae96403b9c418e332f93ca6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_04_measurement-or-data-reference.png",
+      "candidateSha256": "f4cada24684b78602968067d7f21e7827441866c3f9b2bbfba4837e0dd2b2a47",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_05_comparison-or-contrast.png",
+      "candidateSha256": "51dc782785bca1d285da9bf554acc10b67d64a71a70cc07369b76e1fbf825f44",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "3bf9b22d4bd9d11a9f8a041bb2839b00361130606c7fbfe0d3f6ab970531486e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_07_environment-or-cultivation-context.png",
+      "candidateSha256": "9c64084ae13f364a262fb85a201e53348c889547772134c4620a9a43c5f02310",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_08_microscopy-or-detail-view.png",
+      "candidateSha256": "dce2f4ce4ef1255dbf004347725c3cd4e49a4417eb29556a763bb4530c5937df",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_09_misconception-correction.png",
+      "candidateSha256": "6b0bd7cb4ad2e208cc50f8cd37d79d628391edf9e01b56ea5665c4a4360f89e5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-136",
+      "visualTaskId": "THC-ENC-136:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Nutrient Antagonism, Synergy, and Ratio Myths",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Nutrient Antagonism, Synergy, and Ratio Myths. Objective: Interpret nutrient interactions through absolute supply, chemistry, transport, and plant response instead of pursuing a universal ratio. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-136_10_summary-reference-graphic.png",
+      "candidateSha256": "013cff114f1dae9bf1ac51deefb031afdd9edef946766e8da93367a78f85250c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-136_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Nutrient Antagonism, Synergy, and Ratio Myths: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Nutrient Antagonism, Synergy, and Ratio Myths — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Antagonism",
+        "Synergy",
+        "Ion activity",
+        "Sufficiency"
+      ],
+      "accuracyRequirements": [
+        "Nutrient interactions are real. Excess K can suppress Mg or Ca acquisition; high NH4 can alter cation balance and pH; high P can affect micronutrient availability; salinity can change water flow and ion selectivity. The mechanism may occur in solution, at exchange sites, at root transporters, during xylem loading, or within metabolism.",
+        "A ratio is not a diagnosis. The same Ca:Mg or K:Ca value can be produced when both elements are deficient, both are adequate, or both are excessive. Ratios also discard concentration, pH, EC, water status, activity, substrate, root health, and demand. Sufficiency of each element and the complete ion balance must be established first.",
+        "Synergy claims require the same control. If adding one product improves growth, the result may come from correcting a missing element, changing pH, lowering an antagonist, altering water delivery, or adding a counter-ion. Controlled trials and full formulation accounting are needed before naming the mechanism."
+      ],
+      "misconceptionGuards": [
+        "There is one perfect Ca:Mg ratio: Research and extension guidance support adequate absolute supply, not manipulation toward one universal soil ratio.",
+        "Every low tissue value is an antagonism: Low input, pH, roots, dilution, sample position, and lab variation may explain the result."
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension (2025). How Excess Nutrients Can Cause Deficiencies in Crops.",
+        "Iowa State University Extension. Soil calcium:magnesium ratios.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0442"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_01_core-concept-overview.png",
+      "candidateSha256": "05a4f05484e59be697aaaebd9a200cc85e02f5753387bf471c0a46c5abb6c974",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "12adba8775632ecf27768e37a154249ecf191a631e9a9d8213379bd6e886acc3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "0cc11cef6a349ba6e4f90ffe0cca92fbb545211041e391edf186cc5bf92e26bb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_04_measurement-or-data-reference.png",
+      "candidateSha256": "b96be9c3aee63d97460b61d65f0871a62e519b0927d83eb44d1f6b989f59287d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_05_comparison-or-contrast.png",
+      "candidateSha256": "8798404b0992f517e74130a246dbae1bb7c97919e6bd2f6decad95b9e3271639",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "b395ce3b3ff83e7eb4329f9fa5187d18d5c293864d632624f2b7b719efbd6fd6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_07_environment-or-cultivation-context.png",
+      "candidateSha256": "a28ca62c47cb3da8c1d17f92775950f60c2956349a9fb0015785c4e8d53dc223",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_08_microscopy-or-detail-view.png",
+      "candidateSha256": "5a5dac6ee70229c8271bcb5bf49313ab816c162af93006c64281b013601472f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

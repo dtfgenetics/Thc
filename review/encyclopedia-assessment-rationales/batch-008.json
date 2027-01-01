@@ -1,0 +1,2001 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-008",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-141",
+      "title": "DNA, Genes, Alleles, and Chromosomes",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-141.json",
+      "prompts": [
+        "For \"DNA, Genes, Alleles, and Chromosomes\", explain the mechanism behind this objective: Explain how DNA sequence, genes, alleles, and chromosomes relate without treating a detected variant as a complete prediction of crop performance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A gene equals a trait\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Identity control starts with an unambiguous plant or lot ID connected to the sampled tissue, source, propagation history, and assay. A leaf tube without chain of custody cannot validate the plant later sold under the same name. Build a verification plan using the lesson's record set (Sample identity, Assay, Genotype call). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-141-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how DNA sequence, genes, alleles, and chromosomes relate without treating a detected variant as a complete prediction of crop performance.",
+            "Use the lesson mechanism or workflow: DNA is organized into chromosomes, but only part of the sequence consists of protein-coding genes. Promoters, other regulatory regions, transposable elements, repeated sequences, and noncoding RNAs also influence genome function. A gene is therefore not a detachable instruction for an entire named trait; it operates within a genomic, developmental, and environmental network.",
+            "Select a discriminating observation or measurement: Sample identity: Plant ID, lot or clone code, tissue, position, date, collector, seal, and custody transfers.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-141-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A gene equals a trait: Most production traits emerge from multiple loci, regulation, development, and environment.",
+            "Correct it using controlled lesson science: A diploid cannabis plant usually carries two homologous copies of each autosome, one inherited through each gamete, plus a pair of sex chromosomes in commonly studied dioecious material. The two copies at a locus may carry the same allele or different alleles. Sequence differences range from single-nucleotide variants to insertions, deletions, copy-number differences, inversions, and larger rearrangements.",
+            "Apply the stated transfer limit: Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits. An association reported in one study population does not establish predictive accuracy in unrelated populations.",
+            "Name a measurement that could distinguish the explanations: Assay: Laboratory, platform, marker coordinates, reference genome, software version, quality thresholds, and controls."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-141-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Identity control starts with an unambiguous plant or lot ID connected to the sampled tissue, source, propagation history, and assay. A leaf tube without chain of custody cannot validate the plant later sold under the same name.",
+            "Record a baseline and the intervention with the same method: Sample identity: Plant ID, lot or clone code, tissue, position, date, collector, seal, and custody transfers. | Assay: Laboratory, platform, marker coordinates, reference genome, software version, quality thresholds, and controls. | Genotype call: Alleles, read depth or signal quality, missing data, heterozygosity rule, and confidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits. An association reported in one study population does not establish predictive accuracy in unrelated populations."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "van Bakel H. et al. (2011). The draft genome and transcriptome of Cannabis sativa. Genome Biology 12:R102.",
+        "Grassa C.J. et al. (2021). A new Cannabis genome assembly associates elevated CBD with hemp introgressed into marijuana. New Phytologist 230:1665-1679.",
+        "Ryu B.R. et al. (2024). Chromosome-level haploid assembly of Cannabis sativa L. Scientific Data.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Chromosome number and genome organization are well supported for commonly studied C. sativa, but assemblies, coordinates, structural variants, and gene annotations differ among references and germplasm. Always name the reference build and assay limits. An association reported in one study population does not establish predictive accuracy in unrelated populations."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-141-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-141-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-141-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-142",
+      "title": "Diploidy, Meiosis, and Genetic Recombination",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-142.json",
+      "prompts": [
+        "For \"Diploidy, Meiosis, and Genetic Recombination\", explain the mechanism behind this objective: Trace chromosome segregation and recombination from a diploid parent to genetically variable haploid gametes and offspring. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every sibling receives 50 percent of each parent's traits\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — A breeding record must identify both parents, their sex-expression method, plant IDs, direction of the cross, pollen isolation, seed family, and generation. A cultivar name alone cannot reconstruct the recombination event. Build a verification plan using the lesson's record set (Cross identity, Generation, Population). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-142-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace chromosome segregation and recombination from a diploid parent to genetically variable haploid gametes and offspring.",
+            "Use the lesson mechanism or workflow: A typical diploid cannabis plant forms haploid reproductive cells through meiosis. Homologous chromosomes pair, exchange segments through crossing over, and segregate; sister chromatids then separate. Fertilization restores diploidy. The result is not a shuffled copy of a whole parent but a new combination of chromosome segments from both parents.",
+            "Select a discriminating observation or measurement: Cross identity: Female and pollen parents, clone or line IDs, direction, dates, isolation, and operator.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-142-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every sibling receives 50 percent of each parent's traits: Offspring receive chromosome segments, not equal halves of visible traits.",
+            "Correct it using controlled lesson science: Independent assortment applies most cleanly to loci on different chromosomes or far apart. Linked loci can travel together, while recombination frequency depends on physical position, chromosome structure, sex, and the cross. Suppressed recombination around differentiated sex-chromosome regions and rearranged cannabinoid-synthase regions can make simple probability assumptions fail.",
+            "Apply the stated transfer limit: Recombination landscapes are not equally resolved across cannabis genomes, populations, and sexes. Small families provide unstable segregation and linkage estimates, especially for rare classes.",
+            "Name a measurement that could distinguish the explanations: Generation: F1, F2, backcross, selfed family, open-pollinated family, or other defined relationship."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-142-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: A breeding record must identify both parents, their sex-expression method, plant IDs, direction of the cross, pollen isolation, seed family, and generation. A cultivar name alone cannot reconstruct the recombination event.",
+            "Record a baseline and the intervention with the same method: Cross identity: Female and pollen parents, clone or line IDs, direction, dates, isolation, and operator. | Generation: F1, F2, backcross, selfed family, open-pollinated family, or other defined relationship. | Population: Seeds produced, plants germinated, plants scored, exclusions, deaths, and missing observations.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Recombination landscapes are not equally resolved across cannabis genomes, populations, and sexes. Small families provide unstable segregation and linkage estimates, especially for rare classes."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Laverty K.U. et al. (2019). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 29:146-156.",
+        "Prentout D. et al. (2020). RNA-seq segregation analysis identifies the sex chromosomes of Cannabis sativa. Genome Research 30:164-172.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Recombination landscapes are not equally resolved across cannabis genomes, populations, and sexes. Small families provide unstable segregation and linkage estimates, especially for rare classes.",
+        "Segregation ratios and recombination estimates are conditional on the tested parents, loci, population size, scoring accuracy, survival, and linkage structure. A small family or one cross should not be generalized as a universal inheritance pattern."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-142-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-142-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-142-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-143",
+      "title": "Mendelian Inheritance and Its Limits",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-143.json",
+      "prompts": [
+        "For \"Mendelian Inheritance and Its Limits\", explain the mechanism behind this objective: Use segregation ratios as testable models while recognizing linkage, incomplete penetrance, multiple loci, structural variation, and measurement error. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Dominant means stronger or better\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use simple inheritance models for traits that can be scored clearly and tied to validated markers. Keep chemical ratio, absolute concentration, total yield, and legal compliance as separate outcomes. Build a verification plan using the lesson's record set (Hypothesis, Parents, Scoring). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-143-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use segregation ratios as testable models while recognizing linkage, incomplete penetrance, multiple loci, structural variation, and measurement error.",
+            "Use the lesson mechanism or workflow: Mendelian models are powerful because they make falsifiable predictions. A single locus with two alleles and complete dominance can yield familiar F2 ratios, while codominance can reveal all three genotypic classes. The ratio applies to a specified cross and phenotype definition, not to every characteristic of the plant.",
+            "Select a discriminating observation or measurement: Hypothesis: Locus model, allele symbols, dominance relationship, linkage assumption, and predicted classes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-143-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dominant means stronger or better: Dominance describes heterozygote expression, not quality, frequency, or vigor.",
+            "Correct it using controlled lesson science: Cannabis offers useful examples and warnings. Major cannabinoid-ratio classes can often be predicted from functional synthase genotypes, yet the synthase region contains linked genes, pseudogenes, rearrangements, and expression differences. Absolute cannabinoid concentration, aroma, architecture, yield, and stress response are not explained by a one-locus ratio.",
+            "Apply the stated transfer limit: Validated major-locus models are valuable but do not eliminate assay error or synthase-locus complexity. Mendelian language should not be applied to loosely defined traits such as quality, stability, or effect.",
+            "Name a measurement that could distinguish the explanations: Parents: Verified genotypes and phenotypes, sample dates, assay methods, and cross direction."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-143-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use simple inheritance models for traits that can be scored clearly and tied to validated markers. Keep chemical ratio, absolute concentration, total yield, and legal compliance as separate outcomes.",
+            "Record a baseline and the intervention with the same method: Hypothesis: Locus model, allele symbols, dominance relationship, linkage assumption, and predicted classes. | Parents: Verified genotypes and phenotypes, sample dates, assay methods, and cross direction. | Scoring: Trait definition, threshold, stage, observer or laboratory, blind status, and missing-data rule.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Validated major-locus models are valuable but do not eliminate assay error or synthase-locus complexity. Mendelian language should not be applied to loosely defined traits such as quality, stability, or effect."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Wenger J.P. et al. (2020). Validating a predictive model of cannabinoid inheritance with feral, clinical, and industrial Cannabis sativa. American Journal of Botany 107:1423-1432.",
+        "Welling M.T. et al. (2016). Characterisation of cannabinoid composition in a diverse Cannabis sativa germplasm collection. Euphytica 208:463-475.",
+        "Laverty K.U. et al. (2019). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 29:146-156.",
+        "van Velzen R. and Schranz M.E. (2021). Origin and evolution of the cannabinoid oxidocyclase gene family. Genome Biology and Evolution 13:evab130."
+      ],
+      "evidenceLimits": [
+        "Validated major-locus models are valuable but do not eliminate assay error or synthase-locus complexity. Mendelian language should not be applied to loosely defined traits such as quality, stability, or effect.",
+        "A statistical fit does not prove that a model is uniquely correct; alternative explanations can produce indistinguishable observations."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-143-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-143-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-143-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-144",
+      "title": "Quantitative Traits and Polygenic Inheritance",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-144.json",
+      "prompts": [
+        "For \"Quantitative Traits and Polygenic Inheritance\", explain the mechanism behind this objective: Explain continuous trait variation using multiple loci, environmental effects, linkage, and interactions rather than a single-gene story. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A QTL is the gene\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define each breeding target numerically before selection. 'Strong,' 'frosty,' or 'fast' must become measurable endpoints with sampling rules, dates, and environmental context. Build a verification plan using the lesson's record set (Trait protocol, Population, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-144-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain continuous trait variation using multiple loci, environmental effects, linkage, and interactions rather than a single-gene story.",
+            "Use the lesson mechanism or workflow: Plant height, flowering date, biomass, branch architecture, disease response, and most chemical concentrations vary quantitatively. Many loci contribute small or moderate effects; the environment, development, and measurement process add more variation. A smooth distribution does not mean genes are unimportant, and a significant QTL does not mean one gene controls the trait.",
+            "Select a discriminating observation or measurement: Trait protocol: Operational definition, unit, sample organ, stage, instrument, observer, and repeatability.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-144-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A QTL is the gene: A QTL is an associated region until causal variants and mechanism are demonstrated.",
+            "Correct it using controlled lesson science: QTL location and effect size depend on the parents, recombination represented in the mapping population, sample size, environment, statistical model, and marker density. Linked causal variants can appear as one broad region. Pleiotropy and tight linkage can also make several traits map together without proving one mechanism.",
+            "Apply the stated transfer limit: Published cannabis QTL studies represent limited crosses and germplasm. Effect sizes often shrink when tested in new populations or environments, and association is not proof of causation.",
+            "Name a measurement that could distinguish the explanations: Population: Pedigree, family structure, n, missing plants, selection history, and relatedness."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-144-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define each breeding target numerically before selection. 'Strong,' 'frosty,' or 'fast' must become measurable endpoints with sampling rules, dates, and environmental context.",
+            "Record a baseline and the intervention with the same method: Trait protocol: Operational definition, unit, sample organ, stage, instrument, observer, and repeatability. | Population: Pedigree, family structure, n, missing plants, selection history, and relatedness. | Environment: Site or room, season, substrate, light, nutrition, stress, and spatial block.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published cannabis QTL studies represent limited crosses and germplasm. Effect sizes often shrink when tested in new populations or environments, and association is not proof of causation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Published cannabis QTL studies represent limited crosses and germplasm. Effect sizes often shrink when tested in new populations or environments, and association is not proof of causation.",
+        "Marker effects, trait means, and estimated breeding values depend on the population, environments, model, and measurement protocol used. Associations can shrink or disappear in new genetic backgrounds, and correlation does not by itself identify a causal gene."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-144-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-144-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-144-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "title": "Heritability and Environmental Variance",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-145.json",
+      "prompts": [
+        "For \"Heritability and Environmental Variance\", explain the mechanism behind this objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Heritability is fixed for a trait\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Selection intensity should follow estimate quality. Traits with weak repeatability need improved measurement and replicated testing before discarding genetics. Build a verification plan using the lesson's record set (Population, Design, Trait quality). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-145-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control.",
+            "Use the lesson mechanism or workflow: Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+            "Select a discriminating observation or measurement: Population: Entries, relatedness, generations, sample size, missing data, and selection before trial.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-145-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+            "Correct it using controlled lesson science: Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+            "Apply the stated transfer limit: Reliable cannabis heritability estimates remain trait-, germplasm-, and trial-specific. Estimates from fiber hemp, field trials, or one breeding population should not be transferred directly to indoor drug-type production.",
+            "Name a measurement that could distinguish the explanations: Design: Sites, rooms, blocks, replicates, randomization, checks, and experimental unit."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-145-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Selection intensity should follow estimate quality. Traits with weak repeatability need improved measurement and replicated testing before discarding genetics.",
+            "Record a baseline and the intervention with the same method: Population: Entries, relatedness, generations, sample size, missing data, and selection before trial. | Design: Sites, rooms, blocks, replicates, randomization, checks, and experimental unit. | Trait quality: Protocol, operator, instrument, technical repeats, repeatability, and outlier rule.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Reliable cannabis heritability estimates remain trait-, germplasm-, and trial-specific. Estimates from fiber hemp, field trials, or one breeding population should not be transferred directly to indoor drug-type production."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidenceLimits": [
+        "Reliable cannabis heritability estimates remain trait-, germplasm-, and trial-specific. Estimates from fiber hemp, field trials, or one breeding population should not be transferred directly to indoor drug-type production.",
+        "Heritability is specific to the population, trait definition, environment, and statistical model. It does not prove genetic causation for an individual plant and should not be transferred unchanged to unrelated populations or production systems."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-145-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-145-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-145-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-146.json",
+      "prompts": [
+        "For \"Genotype, Phenotype, and Phenotypic Plasticity\", explain the mechanism behind this objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Clones should look identical\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use clones as paired environmental tests only when identity and health are confirmed and the ramets are randomized. Otherwise source-plant position, cutting size, or pathogen status can masquerade as treatment plasticity. Build a verification plan using the lesson's record set (Genotype identity, Phenotype definition, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-146-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method.",
+            "Use the lesson mechanism or workflow: Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+            "Select a discriminating observation or measurement: Genotype identity: Clone or seed-family ID, source, generation, markers if used, and custody.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-146-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+            "Correct it using controlled lesson science: Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+            "Apply the stated transfer limit: Cannabis plasticity studies cover limited genotypes and traits. Common-environment retesting can separate some causes, but it does not prove the molecular mechanism.",
+            "Name a measurement that could distinguish the explanations: Phenotype definition: Trait, organ, stage, position, unit, instrument, and scoring threshold."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-146-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use clones as paired environmental tests only when identity and health are confirmed and the ramets are randomized. Otherwise source-plant position, cutting size, or pathogen status can masquerade as treatment plasticity.",
+            "Record a baseline and the intervention with the same method: Genotype identity: Clone or seed-family ID, source, generation, markers if used, and custody. | Phenotype definition: Trait, organ, stage, position, unit, instrument, and scoring threshold. | Environment: Light, photoperiod, air and root-zone conditions, nutrition, water, density, and stress.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis plasticity studies cover limited genotypes and traits. Common-environment retesting can separate some causes, but it does not prove the molecular mechanism."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Cannabis plasticity studies cover limited genotypes and traits. Common-environment retesting can separate some causes, but it does not prove the molecular mechanism.",
+        "A difference among clones does not automatically prove plasticity because hidden differences in health, propagation, measurement, or microenvironment may remain. Conversely, one stable trait under a narrow set of conditions does not prove environmental insensitivity."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-146-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-146-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-146-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "title": "Genotype-by-Environment Interaction",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-147.json",
+      "prompts": [
+        "For \"Genotype-by-Environment Interaction\", explain the mechanism behind this objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The best cultivar is best everywhere\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Trial promising cultivars across the real production envelope before scaling. Include a common check genotype and replicated positions so room drift and spatial gradients can be separated from genetics. Build a verification plan using the lesson's record set (Target environments, Design, Covariates). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-147-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking.",
+            "Use the lesson mechanism or workflow: A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
+            "Select a discriminating observation or measurement: Target environments: Sites or rooms, seasons, management ranges, expected stresses, and market objective.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-147-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The best cultivar is best everywhere: Crossover interactions can reverse rankings.",
+            "Correct it using controlled lesson science: Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
+            "Apply the stated transfer limit: Multi-environment cannabis datasets remain much stronger for hemp than for controlled-environment drug-type germplasm. Environment categories must be measured, not inferred from room labels.",
+            "Name a measurement that could distinguish the explanations: Design: Genotypes, checks, replicates, blocks, randomization, and common protocol."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-147-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Trial promising cultivars across the real production envelope before scaling. Include a common check genotype and replicated positions so room drift and spatial gradients can be separated from genetics.",
+            "Record a baseline and the intervention with the same method: Target environments: Sites or rooms, seasons, management ranges, expected stresses, and market objective. | Design: Genotypes, checks, replicates, blocks, randomization, and common protocol. | Covariates: Actual light, temperature, humidity, root-zone EC/pH, water, disease, and maturity.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Multi-environment cannabis datasets remain much stronger for hemp than for controlled-environment drug-type germplasm. Environment categories must be measured, not inferred from room labels."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Multi-environment cannabis datasets remain much stronger for hemp than for controlled-environment drug-type germplasm. Environment categories must be measured, not inferred from room labels.",
+        "A significant interaction does not by itself identify the mechanism, and an interaction estimated from a narrow set of environments cannot predict every future condition. Environmental differences must be measured, not inferred only from room or season labels."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-147-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-147-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-147-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-148",
+      "title": "Cannabis Genome Structure and Repetitive DNA",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-148.json",
+      "prompts": [
+        "For \"Cannabis Genome Structure and Repetitive DNA\", explain the mechanism behind this objective: Describe the chromosome-scale cannabis genome while accounting for assembly differences, repeat content, structural variation, and reference bias. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The reference genome is the cannabis genome\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record the reference assembly and annotation used for every marker, assay, or coordinate. 'Chromosome 6' is incomplete if different literature uses a different naming scheme. Build a verification plan using the lesson's record set (Reference, Assay coordinates, Sequence quality). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-148-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe the chromosome-scale cannabis genome while accounting for assembly differences, repeat content, structural variation, and reference bias.",
+            "Use the lesson mechanism or workflow: Cannabis is usually described as having ten chromosomes in the haploid set. Modern assemblies place most sequence on chromosome-scale scaffolds, but total assembled size, chromosome labels, gap content, and gene models vary. A recent haploid assembly reported about 770 Mb and more than three-quarters repetitive sequence, illustrating why short-read assembly and marker placement can be difficult.",
+            "Select a discriminating observation or measurement: Reference: Assembly name, accession, version, chromosome naming, annotation release, and download date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-148-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The reference genome is the cannabis genome: It is a coordinate model derived from particular samples.",
+            "Correct it using controlled lesson science: Repetitive elements are not disposable noise. They influence genome size, recombination, gene regulation, and assembly accuracy. Tandem arrays and transposable elements are prominent near cannabinoid oxidocyclase genes and differentiated sex-chromosome regions. Similar gene copies and pseudogenes can cause primers or reads to map to the wrong target.",
+            "Apply the stated transfer limit: Genome resources are improving rapidly. Reported genome size and repeat fraction depend on biological material, technology, assembly method, and annotation; numerical values must remain attached to their source assembly.",
+            "Name a measurement that could distinguish the explanations: Assay coordinates: Reference chromosome, start/end, strand, target sequence, alternative haplotypes, and paralogs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-148-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record the reference assembly and annotation used for every marker, assay, or coordinate. 'Chromosome 6' is incomplete if different literature uses a different naming scheme.",
+            "Record a baseline and the intervention with the same method: Reference: Assembly name, accession, version, chromosome naming, annotation release, and download date. | Assay coordinates: Reference chromosome, start/end, strand, target sequence, alternative haplotypes, and paralogs. | Sequence quality: Coverage, read length, mapping quality, missing regions, heterozygosity, and contamination.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Genome resources are improving rapidly. Reported genome size and repeat fraction depend on biological material, technology, assembly method, and annotation; numerical values must remain attached to their source assembly."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ryu B.R. et al. (2024). Chromosome-level haploid assembly of Cannabis sativa L. Scientific Data.",
+        "Grassa C.J. et al. (2021). A new Cannabis genome assembly associates elevated CBD with hemp introgressed into marijuana. New Phytologist 230:1665-1679.",
+        "Laverty K.U. et al. (2019). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 29:146-156.",
+        "Lynch R.C. et al. (2025). Domesticated cannabinoid synthases amid a wild mosaic cannabis pangenome. Nature."
+      ],
+      "evidenceLimits": [
+        "Genome resources are improving rapidly. Reported genome size and repeat fraction depend on biological material, technology, assembly method, and annotation; numerical values must remain attached to their source assembly.",
+        "A variant call is conditional on the reference and analytical pipeline. Absence from one assay does not prove biological absence, and a sequence difference does not establish a functional trait effect without separate evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-148-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-148-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-148-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-149",
+      "title": "Population Structure in Hemp and Drug-Type Cannabis",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-149.json",
+      "prompts": [
+        "For \"Population Structure in Hemp and Drug-Type Cannabis\", explain the mechanism behind this objective: Interpret population clusters, ancestry, gene flow, and market categories without converting legal or commercial labels into biological absolutes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Hemp and drug-type are separate species\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Choose breeding parents using verified phenotype, pedigree confidence, genotype, and adaptation rather than a broad market category. Build a verification plan using the lesson's record set (Sampling frame, Genotyping, Structure model). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-149-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret population clusters, ancestry, gene flow, and market categories without converting legal or commercial labels into biological absolutes.",
+            "Use the lesson mechanism or workflow: Cannabis populations have been shaped by selection for fiber, seed, flowering time, cannabinoids, architecture, and regional adaptation, followed by migration and extensive crossing. Genetic studies commonly separate broad hemp and drug-type pools while also finding admixture, substructure, and inconsistency among names.",
+            "Select a discriminating observation or measurement: Sampling frame: Accessions, markets, geography, legal class, tissue source, duplicates, and inclusion criteria.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-149-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Hemp and drug-type are separate species: They are breeding and legal groupings within a connected, admixed species complex.",
+            "Correct it using controlled lesson science: Hemp and drug-type are useful legal or production categories, but a regulatory THC threshold is not a species boundary. High-CBD drug-type material can contain hemp-derived genomic regions, and feral or historical accessions can hold mixed ancestry. Population clusters depend on sampling and marker ascertainment.",
+            "Apply the stated transfer limit: Published collections are not a random census of global cannabis diversity. Prohibition, proprietary germplasm, duplicate samples, missing provenance, and reference bias constrain population inferences.",
+            "Name a measurement that could distinguish the explanations: Genotyping: Marker type, density, missingness, reference, filtering, and ascertainment source."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-149-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Choose breeding parents using verified phenotype, pedigree confidence, genotype, and adaptation rather than a broad market category.",
+            "Record a baseline and the intervention with the same method: Sampling frame: Accessions, markets, geography, legal class, tissue source, duplicates, and inclusion criteria. | Genotyping: Marker type, density, missingness, reference, filtering, and ascertainment source. | Structure model: Method, assumed clusters, cross-validation, principal components, and uncertainty.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published collections are not a random census of global cannabis diversity. Prohibition, proprietary germplasm, duplicate samples, missing provenance, and reference bias constrain population inferences."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Sawler J. et al. (2015). The genetic structure of marijuana and hemp. PLOS ONE 10:e0133292.",
+        "Grassa C.J. et al. (2021). A new Cannabis genome assembly associates elevated CBD with hemp introgressed into marijuana. New Phytologist 230:1665-1679.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Lynch R.C. et al. (2025). Domesticated cannabinoid synthases amid a wild mosaic cannabis pangenome. Nature."
+      ],
+      "evidenceLimits": [
+        "Published collections are not a random census of global cannabis diversity. Prohibition, proprietary germplasm, duplicate samples, missing provenance, and reference bias constrain population inferences.",
+        "Structure inferred from one collection may change when additional populations are sampled. Statistical ancestry components are not species designations, and apparent geographic or market clusters can reflect sampling bias, recent breeding, or relatedness."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-149-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-149-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-149-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-150",
+      "title": "Cultivar, Strain, Line, Accession, and Clone",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-150.json",
+      "prompts": [
+        "For \"Cultivar, Strain, Line, Accession, and Clone\", explain the mechanism behind this objective: Use plant-genetic-resource terms precisely and attach each name to a reproducible biological unit. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A strain name is a genotype\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a layered identity string: displayed name; breeder or repository; cultivar, line, accession, or clone status; generation or seed lot; internal plant ID; and verified genotype or chemotype records. Build a verification plan using the lesson's record set (Displayed name, Biological unit, Propagation history). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-150-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use plant-genetic-resource terms precisely and attach each name to a reproducible biological unit.",
+            "Use the lesson mechanism or workflow: These words describe different kinds of identity. A cultivar or protected variety is a plant grouping, not merely a memorable name. A line is defined by breeding history and may still segregate. An accession is a conserved sample and documentation unit. A clone is a vegetatively propagated ramet derived from one source genotype.",
+            "Select a discriminating observation or measurement: Displayed name: Exact spelling, breeder or source, date received, and claims supplied.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-150-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A strain name is a genotype: The same market name can contain genetically divergent material.",
+            "Correct it using controlled lesson science: In cannabis commerce, strain often labels a product or claimed lineage without an enforceable identity standard. Samples sold under one name have shown substantial genetic differences, while differently named samples can be close. The word can be retained for audience recognition, but it must not replace source, generation, clone code, or test data.",
+            "Apply the stated transfer limit: Legal definitions of cultivar or variety vary by jurisdiction and protection system. Genetic similarity alone does not establish ownership, distinctness, uniformity, stability, or right to use a name.",
+            "Name a measurement that could distinguish the explanations: Biological unit: Clone, seed lot, family, line, accession, population, or unknown."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-150-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a layered identity string: displayed name; breeder or repository; cultivar, line, accession, or clone status; generation or seed lot; internal plant ID; and verified genotype or chemotype records.",
+            "Record a baseline and the intervention with the same method: Displayed name: Exact spelling, breeder or source, date received, and claims supplied. | Biological unit: Clone, seed lot, family, line, accession, population, or unknown. | Propagation history: Parent IDs, generation, lot, mother source, number of passages, and dates.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Legal definitions of cultivar or variety vary by jurisdiction and protection system. Genetic similarity alone does not establish ownership, distinctness, uniformity, stability, or right to use a name."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "International Union for the Protection of New Varieties of Plants. 1991 Act of the UPOV Convention: variety definition.",
+        "FAO. Plant genetic resources concepts and definitions: accession.",
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Jin D. et al. (2021). Classification of cannabis strains in the Canadian market with discriminant analysis of principal components. PLOS ONE 16:e0253387."
+      ],
+      "evidenceLimits": [
+        "Legal definitions of cultivar or variety vary by jurisdiction and protection system. Genetic similarity alone does not establish ownership, distinctness, uniformity, stability, or right to use a name.",
+        "No single naming system guarantees genetic identity. Commercial names can be duplicated or reassigned, and even documented pedigrees can contain errors; critical identity claims require traceable source records and, when appropriate, independent genetic verification."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-150-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-150-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-150-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-151",
+      "title": "Chemotype as a Measured Chemical Phenotype",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-151.json",
+      "prompts": [
+        "For \"Chemotype as a Measured Chemical Phenotype\", explain the mechanism behind this objective: Define chemotype from a qualified chemical sample and distinguish ratio class from absolute concentration, yield, and product effect. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The name predicts chemotype\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use chemistry to confirm breeding populations, select parents, monitor segregation, and verify name claims. Do not substitute a terpene impression or effect report for analytical composition. Build a verification plan using the lesson's record set (Sample, Method, Reporting basis). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-151-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Define chemotype from a qualified chemical sample and distinguish ratio class from absolute concentration, yield, and product effect.",
+            "Use the lesson mechanism or workflow: Chemotype is observed chemistry, not a name or DNA result. Traditional major classes distinguish THCA-dominant, mixed THCA/CBDA, and CBDA-dominant material; additional CBGA-dominant and other profiles require explicit criteria. Ratio class and absolute concentration answer different questions.",
+            "Select a discriminating observation or measurement: Sample: Plant ID, organ, canopy position, maturity, date/time, mass, drying, storage, and custody.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-151-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The name predicts chemotype: Names are unreliable without a representative sample and a validated chemical measurement.",
+            "Correct it using controlled lesson science: A valid chemotype record names the organ, position, maturity, harvest and drying state, storage, extraction, analytical method, analytes, reporting basis, and laboratory. Acid cannabinoids in living inflorescences must not be silently reported as neutral cannabinoids. Total-potential calculations must state the conversion factor and whether values are mass fraction or concentration.",
+            "Apply the stated transfer limit: Chemotype boundaries differ among studies and laws. Laboratory bias, sample heterogeneity, decarboxylation, moisture, and developmental timing can change classification near a threshold.",
+            "Name a measurement that could distinguish the explanations: Method: Laboratory, extraction, instrument, analyte panel, calibration, LOQ, uncertainty, and accreditation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-151-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use chemistry to confirm breeding populations, select parents, monitor segregation, and verify name claims. Do not substitute a terpene impression or effect report for analytical composition.",
+            "Record a baseline and the intervention with the same method: Sample: Plant ID, organ, canopy position, maturity, date/time, mass, drying, storage, and custody. | Method: Laboratory, extraction, instrument, analyte panel, calibration, LOQ, uncertainty, and accreditation. | Reporting basis: Fresh or dry mass, acid and neutral forms, total formula, units, and moisture correction.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Chemotype boundaries differ among studies and laws. Laboratory bias, sample heterogeneity, decarboxylation, moisture, and developmental timing can change classification near a threshold."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Welling M.T. et al. (2016). Characterisation of cannabinoid composition in a diverse Cannabis sativa germplasm collection. Euphytica 208:463-475.",
+        "Wenger J.P. et al. (2020). Validating a predictive model of cannabinoid inheritance with feral, clinical, and industrial Cannabis sativa. American Journal of Botany 107:1423-1432.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Chemotype boundaries differ among studies and laws. Laboratory bias, sample heterogeneity, decarboxylation, moisture, and developmental timing can change classification near a threshold.",
+        "Classification near a boundary may be uncertain even when the laboratory follows a validated procedure. Report uncertainty rather than treating every numerical distinction as biologically meaningful."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-151-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-151-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-151-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-152",
+      "title": "THCAS, CBDAS, and Major Cannabinoid-Acid Synthases",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-152.json",
+      "prompts": [
+        "For \"THCAS, CBDAS, and Major Cannabinoid-Acid Synthases\", explain the mechanism behind this objective: Connect cannabinoid-acid synthase genotype and expression to chemical potential while accounting for linked paralogs, pseudogenes, and pathway limits. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More synthase copies always mean more product\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a marker only after validation against chemistry in the target germplasm. Include positive, negative, heterozygous, and no-template controls, and retest discordant genotype-chemotype pairs. Build a verification plan using the lesson's record set (Target, Assay quality, Chemistry match). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-152-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Connect cannabinoid-acid synthase genotype and expression to chemical potential while accounting for linked paralogs, pseudogenes, and pathway limits.",
+            "Use the lesson mechanism or workflow: THCAS and CBDAS encode related secreted oxidocyclase enzymes that compete for CBGA in glandular trichome metabolism. Functional presence, sequence, transcription, enzyme activity, substrate supply, trichome development, and whole-pathway flux all affect the final profile. A gene call is not a direct concentration measurement.",
+            "Select a discriminating observation or measurement: Target: Gene, allele, haplotype, primer or probe sequence, reference coordinate, and known paralogs.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-152-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More synthase copies always mean more product: Paralogs and pseudogenes can inflate copy estimates without increasing functional enzyme.",
+            "Correct it using controlled lesson science: The synthase region is structurally complex. Functional genes, related CBCAS-like copies, tandem arrays, and pseudogenes can be closely linked and highly similar. Physical maps and comparative genomics have revised older single-locus interpretations and show why some amplicon or copy-number assays count off-target relatives.",
+            "Apply the stated transfer limit: Models continue to change as haplotype-resolved genomes and pangenomes improve the locus. Assays designed on a narrow sample set may miss structural or sequence diversity.",
+            "Name a measurement that could distinguish the explanations: Assay quality: Controls, amplification efficiency, read depth, allele balance, missing calls, and replicate agreement."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-152-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a marker only after validation against chemistry in the target germplasm. Include positive, negative, heterozygous, and no-template controls, and retest discordant genotype-chemotype pairs.",
+            "Record a baseline and the intervention with the same method: Target: Gene, allele, haplotype, primer or probe sequence, reference coordinate, and known paralogs. | Assay quality: Controls, amplification efficiency, read depth, allele balance, missing calls, and replicate agreement. | Chemistry match: Plant ID, sample stage, laboratory result, ratio class, absolute concentration, and discordance.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Models continue to change as haplotype-resolved genomes and pangenomes improve the locus. Assays designed on a narrow sample set may miss structural or sequence diversity."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Laverty K.U. et al. (2019). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 29:146-156.",
+        "van Velzen R. and Schranz M.E. (2021). Origin and evolution of the cannabinoid oxidocyclase gene family. Genome Biology and Evolution 13:evab130.",
+        "Grassa C.J. et al. (2021). A new Cannabis genome assembly associates elevated CBD with hemp introgressed into marijuana. New Phytologist 230:1665-1679.",
+        "Vergara D. et al. (2019). Gene copy number is associated with phytochemistry in Cannabis sativa. AoB PLANTS 11:plz074."
+      ],
+      "evidenceLimits": [
+        "Models continue to change as haplotype-resolved genomes and pangenomes improve the locus. Assays designed on a narrow sample set may miss structural or sequence diversity.",
+        "Synthase-region markers are validated within particular populations and assay designs. A positive marker does not guarantee enzyme function, concentration, legal classification, or identical chemotype in every genetic background."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-152-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-152-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-152-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-153",
+      "title": "Sex Chromosomes and Sex-Linked Markers",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-153.json",
+      "prompts": [
+        "For \"Sex Chromosomes and Sex-Linked Markers\", explain the mechanism behind this objective: Explain the XX/XY framework in dioecious cannabis and use sex-linked assays as validated predictions rather than guarantees of floral phenotype. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"XX means no male flowers can appear\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Sex screening can reduce space spent on unwanted male plants, but destructive decisions require sample identity, controls, and a confirmed report. Build a verification plan using the lesson's record set (Sample, Assay, Result). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-153-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain the XX/XY framework in dioecious cannabis and use sex-linked assays as validated predictions rather than guarantees of floral phenotype.",
+            "Use the lesson mechanism or workflow: Cytogenetic and genomic studies support an XX/XY system in commonly studied dioecious cannabis, with males usually XY and females XX. The X and Y are heteromorphic, and the male-specific region of the Y has reduced recombination and repeat accumulation. This chromosomal framework is not identical to visible flower expression under every sexual system.",
+            "Select a discriminating observation or measurement: Sample: Plant ID, leaf position, collector, plate position, date, custody, and contamination controls.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-153-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: XX means no male flowers can appear: Chromosomal sex and flower expression are related but not identical.",
+            "Correct it using controlled lesson science: Early-sex assays usually detect Y-associated sequence or linked variants. A valid assay includes an autosomal amplification control so failed DNA extraction is not mistaken for an XX result. Sensitivity, specificity, germplasm coverage, sample contamination, and mixed tissue determine the value of the prediction.",
+            "Apply the stated transfer limit: Marker validation is population- and platform-specific. Monoecious and rare atypical phenotypes expose limits of a binary assay, while contamination can produce false mixed signals.",
+            "Name a measurement that could distinguish the explanations: Assay: Marker names, autosomal control, primers, platform, validation population, and call threshold."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-153-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Sex screening can reduce space spent on unwanted male plants, but destructive decisions require sample identity, controls, and a confirmed report.",
+            "Record a baseline and the intervention with the same method: Sample: Plant ID, leaf position, collector, plate position, date, custody, and contamination controls. | Assay: Marker names, autosomal control, primers, platform, validation population, and call threshold. | Result: Y target, control target, replicate, confidence, failed or ambiguous status, and reviewer.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Marker validation is population- and platform-specific. Monoecious and rare atypical phenotypes expose limits of a binary assay, while contamination can produce false mixed signals."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Divashuk M.G. et al. (2014). Molecular cytogenetic characterization of dioecious Cannabis sativa with an XY sex-determination system. PLOS ONE 9:e85118.",
+        "Prentout D. et al. (2020). RNA-seq segregation analysis identifies the sex chromosomes of Cannabis sativa. Genome Research 30:164-172.",
+        "Torres A. et al. (2022). High-throughput methods to identify male Cannabis sativa plants at an early developmental stage. Applications in Plant Sciences 10:e12462.",
+        "Garcia-de Heer L. et al. (2024). Why not XY? Male monoecious sexual phenotypes challenge conventional Cannabis sex categories. Frontiers in Plant Science 15:1330257."
+      ],
+      "evidenceLimits": [
+        "Marker validation is population- and platform-specific. Monoecious and rare atypical phenotypes expose limits of a binary assay, while contamination can produce false mixed signals.",
+        "Marker accuracy depends on the assay and population in which it was validated. Genetic-sex prediction does not guarantee the exact reproductive phenotype expressed under every environment or after hormonal manipulation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-153-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-153-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-153-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-154",
+      "title": "Monoecy and Alternative Sexual Systems",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-154.json",
+      "prompts": [
+        "For \"Monoecy and Alternative Sexual Systems\", explain the mechanism behind this objective: Distinguish stable monoecious breeding systems, dioecy, and occasional intersex expression using separate genetic and floral observations. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Monoecious means unstable female\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a controlled scoring system instead of the single field 'male/female/herm.' It should preserve genetic-sex assay, sexual system, and actual flower observations. Build a verification plan using the lesson's record set (Genetic context, Flower morphology, Timing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-154-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish stable monoecious breeding systems, dioecy, and occasional intersex expression using separate genetic and floral observations.",
+            "Use the lesson mechanism or workflow: Cannabis includes predominantly dioecious populations, bred monoecious hemp cultivars, and plants with mixed or atypical flower expression. Monoecy is a population and breeding-system concept, not simply a synonym for one late anther on an otherwise pistillate plant.",
+            "Select a discriminating observation or measurement: Genetic context: Cultivar or population, pedigree, chromosome or marker result, and breeding system claimed.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-154-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Monoecious means unstable female: Stable monoecious cultivars are deliberately bred sexual systems.",
+            "Correct it using controlled lesson science: Many monoecious hemp cultivars have been described as XX, showing that an XX genome can support both flower types. Recent observations of male monoecious phenotypes challenge overly simple categories and indicate that sex-chromosome complement, regulatory genes, hormones, and development must be considered together.",
+            "Apply the stated transfer limit: Terminology is inconsistent across cannabis literature, and different authors group monoecy, hermaphroditism, and intersex expression differently. Describe observed organs before assigning a category.",
+            "Name a measurement that could distinguish the explanations: Flower morphology: Staminate, pistillate, or bisexual; nodes, inflorescence positions, counts, and photographs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-154-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a controlled scoring system instead of the single field 'male/female/herm.' It should preserve genetic-sex assay, sexual system, and actual flower observations.",
+            "Record a baseline and the intervention with the same method: Genetic context: Cultivar or population, pedigree, chromosome or marker result, and breeding system claimed. | Flower morphology: Staminate, pistillate, or bisexual; nodes, inflorescence positions, counts, and photographs. | Timing: First observation, developmental stage, photoperiod, duration, and changes over time.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Terminology is inconsistent across cannabis literature, and different authors group monoecy, hermaphroditism, and intersex expression differently. Describe observed organs before assigning a category."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Garcia-de Heer L. et al. (2024). Why not XY? Male monoecious sexual phenotypes challenge conventional Cannabis sex categories. Frontiers in Plant Science 15:1330257.",
+        "Shi J. et al. (2025). Identification of genes associated with sex expression and sex determination in hemp. Journal of Experimental Botany 76(1):175-190.",
+        "Divashuk M.G. et al. (2014). Molecular cytogenetic characterization of dioecious Cannabis sativa with an XY sex-determination system. PLOS ONE 9:e85118.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Terminology is inconsistent across cannabis literature, and different authors group monoecy, hermaphroditism, and intersex expression differently. Describe observed organs before assigning a category.",
+        "One plant or one flowering cycle cannot establish population-wide inheritance or stability. Reproductive expression can vary with genotype, developmental stage, treatment, and environment, and appearance alone does not establish pollen function."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-154-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-154-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-154-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-155",
+      "title": "Intersex Expression: Genetics, Development, and Stress",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-155.json",
+      "prompts": [
+        "For \"Intersex Expression: Genetics, Development, and Stress\", explain the mechanism behind this objective: Document unexpected mixed sex expression without assuming that genetics, a single stress event, or cultural folklore is the proven cause. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every intersex plant was stressed\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect systematically through flowering and after equipment or environmental deviations. Isolation and pollen-control decisions should follow the facility's risk threshold, not certainty about cause. Build a verification plan using the lesson's record set (Plant and lineage, Morphology, Timeline). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-155-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Document unexpected mixed sex expression without assuming that genetics, a single stress event, or cultural folklore is the proven cause.",
+            "Use the lesson mechanism or workflow: Intersex expression is a phenotype, not a complete diagnosis. Genetic background, developmental stage, hormone signaling, photoperiod disruption, temperature, injury, disease, water stress, chemical exposure, and other conditions may contribute. Evidence for a universal stress trigger or threshold is not available.",
+            "Select a discriminating observation or measurement: Plant and lineage: Clone or family ID, parents, generation, seed type, related plants, and prior observations.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-155-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every intersex plant was stressed: Stress may contribute, but genotype and development cannot be excluded.",
+            "Correct it using controlled lesson science: Staminate structures can occur as separate flowers, clusters, or exposed anthers within pistillate inflorescences. Timing and distribution matter. Early widespread expression may represent a different risk and biological pattern than a few late anthers. Pollen viability and seed set must be tested rather than inferred from appearance.",
+            "Apply the stated transfer limit: Controlled cannabis studies are limited and terminology varies. Observational crop records can generate hypotheses but cannot prove causation when multiple stressors and genotypes change together.",
+            "Name a measurement that could distinguish the explanations: Morphology: Structure type, node or inflorescence, count, proportion, photographs, pollen and seed evidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-155-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect systematically through flowering and after equipment or environmental deviations. Isolation and pollen-control decisions should follow the facility's risk threshold, not certainty about cause.",
+            "Record a baseline and the intervention with the same method: Plant and lineage: Clone or family ID, parents, generation, seed type, related plants, and prior observations. | Morphology: Structure type, node or inflorescence, count, proportion, photographs, pollen and seed evidence. | Timeline: First and last detection, days after transition, inspection frequency, and progression.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Controlled cannabis studies are limited and terminology varies. Observational crop records can generate hypotheses but cannot prove causation when multiple stressors and genotypes change together."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja Z.K. and Holmes J.E. (2020). Hermaphroditism in marijuana inflorescences: floral morphology, seed formation, progeny sex ratios, and genetic variation. Frontiers in Plant Science 11:718.",
+        "Garcia-de Heer L. et al. (2024). Why not XY? Male monoecious sexual phenotypes challenge conventional Cannabis sex categories. Frontiers in Plant Science 15:1330257.",
+        "Shi J. et al. (2025). Identification of genes associated with sex expression and sex determination in hemp. Journal of Experimental Botany 76(1):175-190.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Controlled cannabis studies are limited and terminology varies. Observational crop records can generate hypotheses but cannot prove causation when multiple stressors and genotypes change together.",
+        "Many proposed triggers are confounded with one another in production settings. Without controlled comparisons, repeated related material, or genetic evidence, the cause of intersex expression should remain a hypothesis rather than a confirmed mechanism."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-155-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-155-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-155-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-156",
+      "title": "Polyploidy and Chromosome-Doubling Claims",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-156.json",
+      "prompts": [
+        "For \"Polyploidy and Chromosome-Doubling Claims\", explain the mechanism behind this objective: Evaluate polyploid plants with verified ploidy, matched controls, fertility tests, and replicated phenotype and chemistry rather than size or potency assumptions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Bigger cells mean a verified tetraploid\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat induced polyploids as experimental germplasm requiring containment, verification, and replicated comparison with the original diploid clone under the same environment. Build a verification plan using the lesson's record set (Induction, Ploidy verification, Stability). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-156-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate polyploid plants with verified ploidy, matched controls, fertility tests, and replicated phenotype and chemistry rather than size or potency assumptions.",
+            "Use the lesson mechanism or workflow: Chromosome doubling can be induced by antimitotic chemicals that disrupt spindle formation, but treatment also causes mortality, chimerism, abnormal growth, and occupational hazards. Large stomata, thick leaves, or altered morphology can suggest polyploidy but cannot confirm it.",
+            "Select a discriminating observation or measurement: Induction: Starting genotype, tissue, agent, concentration, exposure, controls, survival, and safety authorization.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-156-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Bigger cells mean a verified tetraploid: Morphology is a screen, not a ploidy measurement.",
+            "Correct it using controlled lesson science: Verification should combine calibrated flow cytometry with chromosome counts or another orthogonal method when claims are consequential. Samples from multiple shoots can detect mixoploidy. Stable transmission, pollen fertility, seed set, and offspring ploidy determine whether the material functions as a breeding line.",
+            "Apply the stated transfer limit: Available cannabis studies cover few cultivars, induction protocols, and environments. Survivorship and selection bias can exaggerate success, and long-term stability remains incompletely characterized.",
+            "Name a measurement that could distinguish the explanations: Ploidy verification: Instrument, diploid standard, peak ratio, coefficient of variation, tissue sites, and chromosome confirmation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-156-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat induced polyploids as experimental germplasm requiring containment, verification, and replicated comparison with the original diploid clone under the same environment.",
+            "Record a baseline and the intervention with the same method: Induction: Starting genotype, tissue, agent, concentration, exposure, controls, survival, and safety authorization. | Ploidy verification: Instrument, diploid standard, peak ratio, coefficient of variation, tissue sites, and chromosome confirmation. | Stability: Resampling dates, shoots tested, mixoploidy, vegetative passages, and offspring ploidy.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Available cannabis studies cover few cultivars, induction protocols, and environments. Survivorship and selection bias can exaggerate success, and long-term stability remains incompletely characterized."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Parsons J.L. et al. (2019). Polyploidization for the genetic improvement of Cannabis sativa. Frontiers in Plant Science 10:476.",
+        "Fernandes H.P. et al. (2023). Cultivar-dependent phenotypic and chemotypic responses to induced polyploidy in Cannabis sativa. Frontiers in Plant Science 14:1233191.",
+        "Ryu B.R. et al. (2024). Chromosome-level haploid assembly of Cannabis sativa L. Scientific Data.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Available cannabis studies cover few cultivars, induction protocols, and environments. Survivorship and selection bias can exaggerate success, and long-term stability remains incompletely characterized.",
+        "Morphological changes do not prove polyploidy, and verified ploidy does not guarantee improved agronomic performance. Induction response and phenotype can be genotype- and protocol-dependent, while mixoploidy may change after propagation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-156-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-156-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-156-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-157",
+      "title": "Epigenetics and Developmental Memory",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-157.json",
+      "prompts": [
+        "For \"Epigenetics and Developmental Memory\", explain the mechanism behind this objective: Explain epigenetic regulation and developmental carryover while keeping cannabis-specific inheritance and reset claims within the available evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Clonal decline is always epigenetic\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Standardize mother environment, cutting position, physiological age, and passage number before diagnosing clonal decline. Retain clean reference stock and matched controls. Build a verification plan using the lesson's record set (History, Phenotype, Molecular assay). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-157-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain epigenetic regulation and developmental carryover while keeping cannabis-specific inheritance and reset claims within the available evidence.",
+            "Use the lesson mechanism or workflow: Plants regulate genes through DNA methylation, histone modification, chromatin remodeling, and small RNAs. These systems help control development and transposable elements. Some states persist through cell division; fewer persist through meiosis because reproductive development can reset parts of the epigenome.",
+            "Select a discriminating observation or measurement: History: Mother ID, age, environment, stress, nutrition, pathogen status, node position, and passage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-157-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Clonal decline is always epigenetic: Pathogens, mutation, aging, environment, and management can produce the same pattern.",
+            "Correct it using controlled lesson science: Carryover between cannabis cuttings can also arise without a stable epimutation. Mother-plant nutrition, node age, carbohydrate status, pathogens, hormones, cutting size, and rooting environment affect descendants. Calling every persistent difference 'epigenetic' skips competing mechanisms.",
+            "Apply the stated transfer limit: Direct cannabis evidence linking a specific epigenetic change to a stable cultivation trait is limited. General plant mechanisms are strong, but causal and transgenerational claims in cannabis require dedicated experiments.",
+            "Name a measurement that could distinguish the explanations: Phenotype: Defined trait, stage, environment, replicates, persistence, and recovery after common conditions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-157-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Standardize mother environment, cutting position, physiological age, and passage number before diagnosing clonal decline. Retain clean reference stock and matched controls.",
+            "Record a baseline and the intervention with the same method: History: Mother ID, age, environment, stress, nutrition, pathogen status, node position, and passage. | Phenotype: Defined trait, stage, environment, replicates, persistence, and recovery after common conditions. | Molecular assay: Tissue, methylation or chromatin method, genomic coverage, controls, batch, and analysis.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct cannabis evidence linking a specific epigenetic change to a stable cultivation trait is limited. General plant mechanisms are strong, but causal and transgenerational claims in cannabis require dedicated experiments."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "Boissinot J. et al. (2024). Comparative restriction enzyme analysis of methylation (CREAM) reveals epigenetic variability within clonal lines of medicinal cannabis produced through tissue culture. Frontiers in Plant Science 15:1381154."
+      ],
+      "evidenceLimits": [
+        "Direct cannabis evidence linking a specific epigenetic change to a stable cultivation trait is limited. General plant mechanisms are strong, but causal and transgenerational claims in cannabis require dedicated experiments.",
+        "Persistent phenotype is not synonymous with epigenetic inheritance. DNA sequence differences, pathogens, developmental age, organ position, and unmeasured environment can produce similar observations, and many molecular marks are correlated with rather than proven causes of traits."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-157-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-157-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-157-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-158",
+      "title": "Genetic Identity Testing and Marker Systems",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-158.json",
+      "prompts": [
+        "For \"Genetic Identity Testing and Marker Systems\", explain the mechanism behind this objective: Select and validate marker systems for the identity question, biological unit, reference set, and error tolerance. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A DNA profile proves the commercial name\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a controlled reference sample at intake before plants are multiplied or distributed. A later sample labeled by reputation cannot retroactively authenticate earlier inventory. Build a verification plan using the lesson's record set (Question, Reference set, Panel). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-158-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select and validate marker systems for the identity question, biological unit, reference set, and error tolerance.",
+            "Use the lesson mechanism or workflow: Identity testing is comparative. A marker panel can show that two samples match within its resolution, differ, or have an estimated relationship; it cannot authenticate a name without a verified reference tied to that name. The same panel may be suitable for clone matching but weak for parentage, population ancestry, or trait prediction.",
+            "Select a discriminating observation or measurement: Question: Clone match, parentage, duplicate detection, population assignment, sex, chemotype, or trait marker.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-158-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A DNA profile proves the commercial name: Only a verified reference can connect the profile to a controlled name.",
+            "Correct it using controlled lesson science: SSRs are economical and informative but can suffer allele-calling differences between laboratories. SNP panels are scalable but depend on marker selection and reference populations. GBS and whole-genome sequencing provide more loci while adding missing data, mapping, batch, and bioinformatic choices.",
+            "Apply the stated transfer limit: Marker performance depends on allele frequencies and relatedness in the tested population. Proprietary panels without disclosed validation, references, or match rules cannot support independently auditable claims.",
+            "Name a measurement that could distinguish the explanations: Reference set: Verified samples, source documents, duplicates, custody, storage, and version."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-158-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a controlled reference sample at intake before plants are multiplied or distributed. A later sample labeled by reputation cannot retroactively authenticate earlier inventory.",
+            "Record a baseline and the intervention with the same method: Question: Clone match, parentage, duplicate detection, population assignment, sex, chemotype, or trait marker. | Reference set: Verified samples, source documents, duplicates, custody, storage, and version. | Panel: Loci, coordinates, allele definitions, platform, missingness, error rate, and resolution study.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Marker performance depends on allele frequencies and relatedness in the tested population. Proprietary panels without disclosed validation, references, or match rules cannot support independently auditable claims."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "Borin M. et al. (2021). Developing and testing molecular markers in Cannabis sativa for sex and chemotype. Plants 10:2109.",
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Cascini F. et al. (2019). Highly predictive genetic markers distinguish drug-type from fiber-type Cannabis sativa L. Plants 8:496."
+      ],
+      "evidenceLimits": [
+        "Marker performance depends on allele frequencies and relatedness in the tested population. Proprietary panels without disclosed validation, references, or match rules cannot support independently auditable claims.",
+        "A genetic match is only as reliable as the marker resolution, reference labels, population coverage, and error model. Matching at a limited panel does not prove whole-genome identity, while close relatives can appear more similar than unrelated reference material."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-158-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-158-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-158-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-159",
+      "title": "Clonal Fidelity, Somatic Mutation, and Off-Types",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-159.json",
+      "prompts": [
+        "For \"Clonal Fidelity, Somatic Mutation, and Off-Types\", explain the mechanism behind this objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Clones never mutate\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Maintain low-passage, tested reference stock and a custody-controlled mother register. Avoid repeated relabeling or undocumented movement between rooms. Build a verification plan using the lesson's record set (Lineage, Phenotype, Identity and health). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-159-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Investigate clonal differences through identity, health, environment, development, and mutation evidence instead of assuming genetic degradation.",
+            "Use the lesson mechanism or workflow: Cuttings begin with the source tissue's genotype, but plants are not genetically frozen. Meristems accumulate somatic mutations, and a branch can contain cell lineages not represented elsewhere in the mother. Whether a variant becomes fixed in a cutting depends on its layer, position, and contribution to the regenerated shoot.",
+            "Select a discriminating observation or measurement: Lineage: Reference mother, ramet ID, cutting position, dates, passage number, operators, and moves.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-159-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Clones never mutate: Somatic variants can arise and be propagated.",
+            "Correct it using controlled lesson science: Cannabis sequencing studies have detected within-plant mosaicism and variant accumulation during repeated micropropagation. The number observed depends heavily on sequencing depth, reference, filtering, and false-positive control. Detected variants do not automatically explain an off-type phenotype.",
+            "Apply the stated transfer limit: Mutation-rate estimates vary with propagation system and analytical pipeline. Current studies do not support a universal maximum mother age or passage count for all cultivars and systems.",
+            "Name a measurement that could distinguish the explanations: Phenotype: Deviation definition, onset, organ, stage, photographs, measurements, and affected proportion."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-159-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Maintain low-passage, tested reference stock and a custody-controlled mother register. Avoid repeated relabeling or undocumented movement between rooms.",
+            "Record a baseline and the intervention with the same method: Lineage: Reference mother, ramet ID, cutting position, dates, passage number, operators, and moves. | Phenotype: Deviation definition, onset, organ, stage, photographs, measurements, and affected proportion. | Identity and health: Fingerprint, pathogen panel, roots, nutrition, environment, and contamination checks.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Mutation-rate estimates vary with propagation system and analytical pipeline. Current studies do not support a universal maximum mother age or passage count for all cultivars and systems."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Adamek K. et al. (2022). Accumulation of somatic mutations leads to genetic mosaicism in cannabis. The Plant Genome 15:e20169.",
+        "Adamek K. et al. (2024). Somatic mutation accumulations in micropropagated cannabis are proportional to the number of subcultures. Frontiers in Plant Science 15:1450320.",
+        "Lata H. et al. (2016). In vitro mass propagation of Cannabis sativa and assessment of genetic fidelity. Journal of Applied Research on Medicinal and Aromatic Plants 3:18-26.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidenceLimits": [
+        "Mutation-rate estimates vary with propagation system and analytical pipeline. Current studies do not support a universal maximum mother age or passage count for all cultivars and systems.",
+        "Failure to detect a variant does not exclude mosaicism or changes outside the assay's scope, while detection of a sequence difference does not prove it caused the phenotype. Environmental and health explanations must remain in the differential."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-159-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-159-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-159-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-160",
+      "title": "Genetic Claims, Naming Integrity, and Evidence Standards",
+      "canonicalFile": "content/encyclopedia/volume-08/lessons/thc-enc-160.json",
+      "prompts": [
+        "For \"Genetic Claims, Naming Integrity, and Evidence Standards\", explain the mechanism behind this objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A breeder's statement is genetic proof\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a master identity record with permanent IDs, aliases, breeder and source, biological unit, generation, custody, reference fingerprint, chemistry, phenotype trials, and claim approvals. Build a verification plan using the lesson's record set (Claim text, Provenance, Evidence package). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-160-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build claims from controlled identity, provenance, pedigree, genotype, phenotype, and chemistry while labeling uncertainty and conflicts.",
+            "Use the lesson mechanism or workflow: A cannabis name can carry history and community value without functioning as a scientific identifier. Published market studies found substantial inconsistency among same-name samples and weak correspondence between indica/sativa labels and genome-wide variation. Renaming, undocumented crossing, seed segregation, and reference absence make unsupported certainty common.",
+            "Select a discriminating observation or measurement: Claim text: Exact statement, biological unit, intended audience, date, owner, and decision use.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-160-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A breeder's statement is genetic proof: It is provenance evidence whose strength depends on records and custody.",
+            "Correct it using controlled lesson science: Evidence should be layered. Provenance documents establish custody; pedigree records establish what was crossed; fingerprinting tests identity or relatedness against references; trait markers estimate specific genetic potential; replicated phenotyping tests performance; chemistry measures the sampled chemical phenotype. No single layer replaces all others.",
+            "Apply the stated transfer limit: Reference collections and public nomenclature remain incomplete, and DNA similarity does not by itself determine legal ownership or naming rights. Some historical identities may remain irreducibly uncertain.",
+            "Name a measurement that could distinguish the explanations: Provenance: Source documents, transfers, lot or clone IDs, dates, photographs, and custody."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-160-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a master identity record with permanent IDs, aliases, breeder and source, biological unit, generation, custody, reference fingerprint, chemistry, phenotype trials, and claim approvals.",
+            "Record a baseline and the intervention with the same method: Claim text: Exact statement, biological unit, intended audience, date, owner, and decision use. | Provenance: Source documents, transfers, lot or clone IDs, dates, photographs, and custody. | Evidence package: Pedigree, genotype, chemistry, phenotype trials, sample size, environment, and uncertainty.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Reference collections and public nomenclature remain incomplete, and DNA similarity does not by itself determine legal ownership or naming rights. Some historical identities may remain irreducibly uncertain."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Schwabe A.L. and McGlaughlin M.E. (2019). Genetic tools weed out misconceptions of strain reliability in Cannabis sativa. Journal of Cannabis Research 1:3.",
+        "Watts S. et al. (2021). Cannabis labelling is associated with genetic variation in terpene synthase genes. Nature Plants 7:1330-1334.",
+        "Henry P. et al. (2020). A single nucleotide polymorphism assay sheds light on cannabis population structure and genetic relatedness. Journal of Cannabis Research 2:26.",
+        "FAO. Plant genetic resources concepts and definitions: accession."
+      ],
+      "evidenceLimits": [
+        "Reference collections and public nomenclature remain incomplete, and DNA similarity does not by itself determine legal ownership or naming rights. Some historical identities may remain irreducibly uncertain.",
+        "No evidence package removes all uncertainty. Genetic and performance claims can change as references improve, additional environments are tested, or identity discrepancies emerge; wording should match the strongest directly supported conclusion and avoid implying more precision than the data provide."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-160-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-160-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-160-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

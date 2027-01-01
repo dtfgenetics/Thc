@@ -1,0 +1,1972 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-012",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-221",
+      "title": "Trichome Initiation and Development",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-221.json",
+      "prompts": [
+        "For \"Trichome Initiation and Development\", explain the mechanism behind this objective: Explain glandular trichome initiation as epidermal cell-fate and organ-development processes influenced by tissue, genotype, plant age, and developmental state. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All trichomes on a cannabis flower appear and mature at the same time\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Stage the tissue and trichome rather than labeling an entire flower as uniformly mature. Build a verification plan using the lesson's record set (Sample identity, Imaging method, Developmental class). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-221-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain glandular trichome initiation as epidermal cell-fate and organ-development processes influenced by tissue, genotype, plant age, and developmental state.",
+            "Use the lesson mechanism or workflow: Trichomes are epidermal outgrowths that begin when selected epidermal cells adopt a specialized developmental fate. Cannabis glandular trichomes subsequently differentiate structural and secretory regions including a basal attachment, a short or elongated support, a disk of secretory cells, and a cuticle-bounded extracellular storage cavity.",
+            "Select a discriminating observation or measurement: Sample identity: Record genotype, plant ID, organ, surface, branch/node position, and developmental milestone.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-221-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All trichomes on a cannabis flower appear and mature at the same time: Individual epidermal structures originate at different developmental times and therefore need not share a maturity state.",
+            "Correct it using controlled lesson science: Initiation, head enlargement, stalk elongation, secretion, maturation, senescence, collapse, and dehiscence are distinct developmental events. Direct microscopy of female cannabis bracts shows asynchronous development, meaning young, mature, senescing, and damaged glandular heads can coexist on the same tissue at one sampling date.",
+            "Apply the stated transfer limit: Cannabis trichome developmental stages are directly observed, but classification boundaries can depend on microscopy, tissue preparation, genotype, and organ. CsMIXTA evidence includes strong expression and heterologous functional data; direct causal control of intact-crop trichome density by one transcription factor remains incompletely resolved.",
+            "Name a measurement that could distinguish the explanations: Imaging method: Record microscope type, magnification, calibration, illumination, image field, and fresh or postharvest state."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-221-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Stage the tissue and trichome rather than labeling an entire flower as uniformly mature.",
+            "Record a baseline and the intervention with the same method: Sample identity: Record genotype, plant ID, organ, surface, branch/node position, and developmental milestone. | Imaging method: Record microscope type, magnification, calibration, illumination, image field, and fresh or postharvest state. | Developmental class: Record trichome type plus young, enlarging, mature, senescing, collapsed, damaged, or dehisced state using a declared classification key.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis trichome developmental stages are directly observed, but classification boundaries can depend on microscopy, tissue preparation, genotype, and organ. CsMIXTA evidence includes strong expression and heterologous functional data; direct causal control of intact-crop trichome density by one transcription factor remains incompletely resolved."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct light/SEM observations of two genotypes across flowering documented asynchronous trichome development, genotype and age effects, and postharvest morphological change.",
+        "Haiden SR et al. (2022). Overexpression of CsMIXTA, a Transcription Factor from Cannabis sativa, Increases Glandular Trichome Density in Tobacco Leaves. Plants 11(11):1519. Provides cannabis gene-expression evidence plus heterologous functional evidence, not intact-cannabis single-gene causation.",
+        "The controlled Volume 12 manuscript requires separation of morphology, secretion, tissue chemistry, whole-plant yield, and commercial potency."
+      ],
+      "evidenceLimits": [
+        "Cannabis trichome developmental stages are directly observed, but classification boundaries can depend on microscopy, tissue preparation, genotype, and organ. CsMIXTA evidence includes strong expression and heterologous functional data; direct causal control of intact-crop trichome density by one transcription factor remains incompletely resolved."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-221-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-221-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-221-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-222",
+      "title": "Bulbous Glandular Trichomes",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-222.json",
+      "prompts": [
+        "For \"Bulbous Glandular Trichomes\", explain the mechanism behind this objective: Identify bulbous glandular trichomes and explain what their size, distribution, and detected chemistry do and do not establish about whole-flower cannabinoid production. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Bulbous trichomes contain no specialized metabolites\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use adequate microscopy before classifying very small glandular structures; do not rely on unaided visual appearance. Build a verification plan using the lesson's record set (Tissue context, Imaging, Classification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-222-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify bulbous glandular trichomes and explain what their size, distribution, and detected chemistry do and do not establish about whole-flower cannabinoid production.",
+            "Use the lesson mechanism or workflow: Bulbous glandular trichomes are the smallest commonly described secretory trichomes on cannabis. They have a small glandular head and very short base and can occur on vegetative as well as reproductive surfaces.",
+            "Select a discriminating observation or measurement: Tissue context: Record organ, surface, position, plant identity, and developmental stage.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-222-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Bulbous trichomes contain no specialized metabolites: Small glandular structures can contain specialized metabolites; size alone does not establish chemical inactivity.",
+            "Correct it using controlled lesson science: Their small size creates a classification problem. Under low magnification, bulbous trichomes can be missed or confused with young capitate forms, non-glandular structures, droplets, dust, or other surface features. Tissue preparation, focus, lighting, and viewing angle can change apparent morphology.",
+            "Apply the stated transfer limit: Bulbous cannabis trichomes are recognized anatomically, but their small dimensions make field classification method-sensitive. Isolated-trichome chemistry supports metabolic activity in multiple gland classes, while the quantitative contribution of bulbous glands to whole-flower cannabinoid yield requires additional mass, secretion-volume, and representative chemical measurements.",
+            "Name a measurement that could distinguish the explanations: Imaging: Record microscope, magnification, calibration, focus method, illumination, and image quality."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-222-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use adequate microscopy before classifying very small glandular structures; do not rely on unaided visual appearance.",
+            "Record a baseline and the intervention with the same method: Tissue context: Record organ, surface, position, plant identity, and developmental stage. | Imaging: Record microscope, magnification, calibration, focus method, illumination, and image quality. | Classification: Record the morphological criteria used to call a structure bulbous and note uncertain or excluded objects separately.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Bulbous cannabis trichomes are recognized anatomically, but their small dimensions make field classification method-sensitive. Isolated-trichome chemistry supports metabolic activity in multiple gland classes, while the quantitative contribution of bulbous glands to whole-flower cannabinoid yield requires additional mass, secretion-volume, and representative chemical measurements."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Journal of Cannabis Research 5:12. Direct microscopy recognized bulbous and capitate glandular forms while documenting developmental and genotype-dependent variability in cannabis inflorescences.",
+        "Andre CM, Hausman JF, Guerriero G. (2016). Cannabis sativa: The Plant of the Thousand and One Molecules. Frontiers in Plant Science 7:19. Reviews recognized hemp trichome classes including bulbous, capitate-sessile, and capitate-stalked forms and summarizes cannabinoid localization literature.",
+        "Happyana N et al. (2013). Analysis of cannabinoids in laser-microdissected trichomes of medicinal Cannabis sativa using LCMS and cryogenic NMR. Phytochemistry 87:51–59. Detected major cannabinoids in isolated capitate classes; isolated-fraction findings do not quantify bulbous contribution to whole flower."
+      ],
+      "evidenceLimits": [
+        "Bulbous cannabis trichomes are recognized anatomically, but their small dimensions make field classification method-sensitive. Isolated-trichome chemistry supports metabolic activity in multiple gland classes, while the quantitative contribution of bulbous glands to whole-flower cannabinoid yield requires additional mass, secretion-volume, and representative chemical measurements."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-222-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-222-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-222-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-223",
+      "title": "Capitate-Sessile Trichomes",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-223.json",
+      "prompts": [
+        "For \"Capitate-Sessile Trichomes\", explain the mechanism behind this objective: Describe capitate-sessile morphology and distinguish gland classification, developmental transition, and metabolic function without assuming every sessile gland is simply an immature stalked gland. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Capitate-sessile trichomes are chemically inactive\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Preserve separate counts for sessile and stalked glands when comparing developmental stages or treatments. Build a verification plan using the lesson's record set (Sample context, Morphology, Density). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-223-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe capitate-sessile morphology and distinguish gland classification, developmental transition, and metabolic function without assuming every sessile gland is simply an immature stalked gland.",
+            "Use the lesson mechanism or workflow: Capitate-sessile trichomes have a visible glandular head with secretory cells but lack the conspicuous elongated multicellular stalk of mature capitate-stalked trichomes. They occur on cannabis leaves and reproductive tissues, with abundance varying by organ, surface, genotype, and developmental stage.",
+            "Select a discriminating observation or measurement: Sample context: Record plant ID, organ, surface, branch/node or inflorescence position, and developmental date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-223-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Capitate-sessile trichomes are chemically inactive: Sessile glandular structures have secretory functions and cannot be classified as chemically inactive by shape alone.",
+            "Correct it using controlled lesson science: Direct flower-development studies show that many sessile-appearing glands on young bracts are associated with later stalk formation as the bract matures. In the 2023 Punja study, sessile-capitate trichomes predominated earlier while stalked-capitate forms became more abundant later, supporting a developmental relationship on those floral tissues.",
+            "Apply the stated transfer limit: The developmental relationship between sessile-appearing and stalked glands is directly supported on maturing cannabis bracts, but it should not be generalized to every gland population or organ. Destructive preparation, surface geometry, and imaging resolution can change apparent stalk morphology.",
+            "Name a measurement that could distinguish the explanations: Morphology: Record head diameter, stalk/base height where resolved, and the declared threshold or key used for sessile classification."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-223-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Preserve separate counts for sessile and stalked glands when comparing developmental stages or treatments.",
+            "Record a baseline and the intervention with the same method: Sample context: Record plant ID, organ, surface, branch/node or inflorescence position, and developmental date. | Morphology: Record head diameter, stalk/base height where resolved, and the declared threshold or key used for sessile classification. | Density: Count sessile and stalked structures separately per calibrated area and report excluded/ambiguous glands.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The developmental relationship between sessile-appearing and stalked glands is directly supported on maturing cannabis bracts, but it should not be generalized to every gland population or organ. Destructive preparation, surface geometry, and imaging resolution can change apparent stalk morphology."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Journal of Cannabis Research 5:12. Observed sessile-capitate predominance at earlier flower development and increased stalked-capitate abundance at later stages in two genotypes, while noting that not all sessile-capitate glands progress to stalked forms.",
+        "Happyana N et al. (2013). Phytochemistry 87:51–59. LCMS and cryogenic NMR of laser-microdissected cannabis trichomes confirmed major cannabinoids in capitate-sessile and capitate-stalked fractions.",
+        "The controlled Volume 12 source requires classification by calibrated morphology and prevents chemical conclusions from gland class alone."
+      ],
+      "evidenceLimits": [
+        "The developmental relationship between sessile-appearing and stalked glands is directly supported on maturing cannabis bracts, but it should not be generalized to every gland population or organ. Destructive preparation, surface geometry, and imaging resolution can change apparent stalk morphology."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-223-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-223-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-223-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-224",
+      "title": "Capitate-Stalked Trichomes",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-224.json",
+      "prompts": [
+        "For \"Capitate-Stalked Trichomes\", explain the mechanism behind this objective: Explain why capitate-stalked trichomes are major cannabis secretory structures while separating gland anatomy, developmental state, visual appearance, and measured chemical output. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every large capitate-stalked head contains the same amount of cannabinoid\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use capitate-stalked glands as defined anatomical and sampling units, not as a direct field potency meter. Build a verification plan using the lesson's record set (Sample state, Tissue position, Morphology). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-224-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why capitate-stalked trichomes are major cannabis secretory structures while separating gland anatomy, developmental state, visual appearance, and measured chemical output.",
+            "Use the lesson mechanism or workflow: Capitate-stalked trichomes develop a multicellular stalk supporting a large glandular head. A disk of secretory cells lies beneath an extracellular, cuticle-bounded storage cavity where cannabinoid- and terpene-rich resin accumulates.",
+            "Select a discriminating observation or measurement: Sample state: Record fresh, dried, frozen, stored, or processed condition plus elapsed postharvest time.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-224-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every large capitate-stalked head contains the same amount of cannabinoid: Individual glands vary in volume, developmental history and chemical composition.",
+            "Correct it using controlled lesson science: These trichomes become abundant on female floral bracts and are major sites of cannabinoid and terpene biosynthesis. Modern ultrastructural work shows highly polarized secretory cells with specialized organelles and membrane-contact architecture that support intense metabolite production and export.",
+            "Apply the stated transfer limit: Capitate-stalked trichome anatomy and their central role in cannabis specialized metabolism are strongly supported by microscopy and localization studies. The contribution of one gland to whole-tissue chemistry, however, requires secretion volume, metabolite concentration, tissue abundance, and representative sampling rather than morphology alone.",
+            "Name a measurement that could distinguish the explanations: Tissue position: Record plant, branch, inflorescence position, bract or leaf identity, and surface."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-224-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use capitate-stalked glands as defined anatomical and sampling units, not as a direct field potency meter.",
+            "Record a baseline and the intervention with the same method: Sample state: Record fresh, dried, frozen, stored, or processed condition plus elapsed postharvest time. | Tissue position: Record plant, branch, inflorescence position, bract or leaf identity, and surface. | Morphology: Record density, calibrated head diameter, stalk length, cavity condition, and developmental/senescence class.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Capitate-stalked trichome anatomy and their central role in cannabis specialized metabolism are strongly supported by microscopy and localization studies. The contribution of one gland to whole-tissue chemistry, however, requires secretion volume, metabolite concentration, tissue abundance, and representative sampling rather than morphology alone."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Journal of Cannabis Research 5:12. Directly measured capitate-trichome development, stalk formation, head morphology, senescence, dehiscence, genotype effects, plant-age effects, and drying-related changes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultra-rapid cryofixation and electron microscopy demonstrated polarized secretory-cell architecture and localized the start and final stages of cannabinoid/terpene metabolism across trichome compartments.",
+        "Happyana N et al. (2013). Phytochemistry 87:51–59. Chemical analysis of laser-microdissected cannabis trichomes confirmed major cannabinoids in capitate-stalked heads while showing that trichome chemistry requires direct analysis rather than visual inference."
+      ],
+      "evidenceLimits": [
+        "Capitate-stalked trichome anatomy and their central role in cannabis specialized metabolism are strongly supported by microscopy and localization studies. The contribution of one gland to whole-tissue chemistry, however, requires secretion volume, metabolite concentration, tissue abundance, and representative sampling rather than morphology alone."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-224-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-224-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-224-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-225",
+      "title": "Secretory Disk Cells and the Storage Cavity",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-225.json",
+      "prompts": [
+        "For \"Secretory Disk Cells and the Storage Cavity\", explain the mechanism behind this objective: Trace cannabinoid precursor formation across secretory-cell compartments and explain how cannabis glandular trichomes export and store specialized metabolites in an extracellular cavity without treating that cavity as a passive container. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cannabinoids are synthesized uniformly throughout cannabis flower tissue\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat secretory-head integrity and sample history as variables when interpreting isolated-trichome or cavity chemistry. Build a verification plan using the lesson's record set (Gland identity, Collection method, Cellular evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-225-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace cannabinoid precursor formation across secretory-cell compartments and explain how cannabis glandular trichomes export and store specialized metabolites in an extracellular cavity without treating that cavity as a passive container.",
+            "Use the lesson mechanism or workflow: Cannabis capitate glandular heads contain a disk of specialized secretory cells beneath a large extracellular storage cavity. The cavity develops as cell-wall and cuticular domains remodel and separate, creating space for resin accumulation while secretory tissues remain beneath it.",
+            "Select a discriminating observation or measurement: Gland identity: Record trichome class, tissue position, plant ID, developmental state, head integrity, and evidence of leakage or collapse.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-225-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cannabinoids are synthesized uniformly throughout cannabis flower tissue: Specialized metabolism is spatially heterogeneous and depends on the distribution of differentiated cells and enzymes.",
+            "Correct it using controlled lesson science: Cannabinoid biosynthesis is spatially compartmentalized. Modern ultrastructural and enzyme-localization studies support plastid involvement in the isoprenoid branch and cytosolic involvement in the polyketide branch, followed by prenylation to form CBGA and extracellular or cell-wall-associated oxidocyclase activity toward the storage cavity.",
+            "Apply the stated transfer limit: Cannabis secretory-disk anatomy, extracellular cavity formation, polarized organelle organization, and extracellular-facing THCA synthase localization are directly supported. Exact trafficking routes for every precursor, enzyme, and metabolite remain incompletely resolved, so pathway diagrams should distinguish established localization from proposed transport.",
+            "Name a measurement that could distinguish the explanations: Collection method: Record microdissection, cavity sampling, isolated gland fraction, whole tissue, or other sampling method plus recovered mass or volume."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-225-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat secretory-head integrity and sample history as variables when interpreting isolated-trichome or cavity chemistry.",
+            "Record a baseline and the intervention with the same method: Gland identity: Record trichome class, tissue position, plant ID, developmental state, head integrity, and evidence of leakage or collapse. | Collection method: Record microdissection, cavity sampling, isolated gland fraction, whole tissue, or other sampling method plus recovered mass or volume. | Cellular evidence: Record microscopy, immunolocalization, transcript, protein, or enzyme method and which compartment or structure was actually measured.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis secretory-disk anatomy, extracellular cavity formation, polarized organelle organization, and extracellular-facing THCA synthase localization are directly supported. Exact trafficking routes for every precursor, enzyme, and metabolite remain incompletely resolved, so pathway diagrams should distinguish established localization from proposed transport."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Cryofixation, electron microscopy, and immunogold labeling demonstrated polarized secretory-cell architecture, non-photosynthetic plastid specialization, membrane-contact networks, and THCAS localization at the cavity-facing cell wall.",
+        "Sirikantaramas S et al. (2005). Tetrahydrocannabinolic acid synthase, the enzyme controlling marijuana psychoactivity, is secreted into the storage cavity of the glandular trichomes. Plant and Cell Physiology 46(9):1578–1582. Detected THCAS expression/activity in glandular trichomes and storage-cavity contents.",
+        "Livingston SJ et al. (2021). Cannabis Glandular Trichome Cell Walls Undergo Remodeling to Store Specialized Metabolites. Plant Physiology. Documented developmental remodeling and separation of wall domains during extracellular storage-cavity biogenesis.",
+        "The controlled Volume 12 manuscript explicitly treats transport steps and some subcellular boundaries as unresolved rather than settled fact."
+      ],
+      "evidenceLimits": [
+        "Cannabis secretory-disk anatomy, extracellular cavity formation, polarized organelle organization, and extracellular-facing THCA synthase localization are directly supported. Exact trafficking routes for every precursor, enzyme, and metabolite remain incompletely resolved, so pathway diagrams should distinguish established localization from proposed transport."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-225-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-225-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-225-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-226",
+      "title": "Trichome Density, Distribution, and Sampling",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-226.json",
+      "prompts": [
+        "For \"Trichome Density, Distribution, and Sampling\", explain the mechanism behind this objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"One sugar leaf represents the trichome density of an entire flower or plant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Compare like with like: the same organ, surface, position class, developmental milestone, magnification, and denominator. Build a verification plan using the lesson's record set (Target population, Sampling frame, Image calibration). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-226-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design reproducible cannabis trichome counts that preserve tissue identity, surface, position, developmental stage, calibrated area, classification rules, and observer controls.",
+            "Use the lesson mechanism or workflow: Trichome density is only meaningful when the numerator and denominator are defined. A raw count per photograph can change because magnification, crop area, surface curvature, image cropping, or field selection changed even when biological density did not.",
+            "Select a discriminating observation or measurement: Target population: Define whether the estimate represents a leaf surface, bract, flower position, plant, genotype, treatment, or production batch.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-226-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One sugar leaf represents the trichome density of an entire flower or plant: Local observations cannot establish the distribution of a heterogeneous epidermal feature throughout an organism.",
+            "Correct it using controlled lesson science: Cannabis glandular trichomes are spatially heterogeneous. Organ identity, bract versus leaf tissue, surface, flower position, plant age, genotype, and developmental stage can change both the abundance and proportions of bulbous, sessile, and stalked structures.",
+            "Apply the stated transfer limit: Cannabis microscopy demonstrates strong developmental and genotype effects, while chemical studies demonstrate spatial variation among inflorescence positions. Exact sampling designs must match the question being asked; no single leaf, bract, microscope field, or canopy position is universally representative. Density remains only one component of chemical production because gland volume, secretion composition, tissue biomass, developmental state, and analytical sampling also matter.",
+            "Name a measurement that could distinguish the explanations: Sampling frame: Record plant/branch/node or inflorescence position, organ, surface, coordinates or selection rule, developmental stage, and number of biological replicates."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-226-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Compare like with like: the same organ, surface, position class, developmental milestone, magnification, and denominator.",
+            "Record a baseline and the intervention with the same method: Target population: Define whether the estimate represents a leaf surface, bract, flower position, plant, genotype, treatment, or production batch. | Sampling frame: Record plant/branch/node or inflorescence position, organ, surface, coordinates or selection rule, developmental stage, and number of biological replicates. | Image calibration: Record microscope, magnification, pixel-to-distance calibration, field area, focus method, illumination, and image-retention location.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis microscopy demonstrates strong developmental and genotype effects, while chemical studies demonstrate spatial variation among inflorescence positions. Exact sampling designs must match the question being asked; no single leaf, bract, microscope field, or canopy position is universally representative. Density remains only one component of chemical production because gland volume, secretion composition, tissue biomass, developmental state, and analytical sampling also matter."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis inflorescences. Journal of Cannabis Research 5:12. Direct microscopy demonstrated asynchronous development and genotype/age-dependent changes in trichome type, abundance, and morphology.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated that spatial position and method can materially alter measured cannabis chemical profiles, supporting position-defined sampling.",
+        "The controlled Volume 12 manuscript requires a declared denominator, tissue, surface, developmental stage, observer controls, image retention, and matched chemistry before density is used in a chemical claim."
+      ],
+      "evidenceLimits": [
+        "Cannabis microscopy demonstrates strong developmental and genotype effects, while chemical studies demonstrate spatial variation among inflorescence positions. Exact sampling designs must match the question being asked; no single leaf, bract, microscope field, or canopy position is universally representative. Density remains only one component of chemical production because gland volume, secretion composition, tissue biomass, developmental state, and analytical sampling also matter."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-226-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-226-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-226-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-227",
+      "title": "Primary Precursors: Hexanoate and Geranyl Diphosphate",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-227.json",
+      "prompts": [
+        "For \"Primary Precursors: Hexanoate and Geranyl Diphosphate\", explain the mechanism behind this objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Feeding hexanoate directly guarantees higher cannabinoid production\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use precursor biology to understand pathway structure rather than as a justification for feeding hexanoate, acetate, sugars, or terpene precursors to force cannabinoid production. Build a verification plan using the lesson's record set (Sample context, Precursor measurement, Pathway evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-227-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain the fatty-acid/polyketide and plastidial isoprenoid precursor branches that converge in cannabinoid biosynthesis while separating precursor presence from pathway flux or cultivation claims.",
+            "Use the lesson mechanism or workflow: Major pentyl cannabinoids have mixed biosynthetic origin. Their aromatic polyketide portion begins with the short-chain fatty-acid branch, while the prenyl portion is supplied by an isoprenoid branch that produces geranyl diphosphate.",
+            "Select a discriminating observation or measurement: Sample context: Record genotype, tissue or isolated trichome fraction, developmental stage, plant position, fresh/dry basis, and environmental treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-227-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Feeding hexanoate directly guarantees higher cannabinoid production: The presence of a biochemical precursor does not demonstrate its uptake, metabolic fate or effect on product formation.",
+            "Correct it using controlled lesson science: Direct cannabis work detected hexanoyl-CoA in female flowers and identified CsAAE1 as a highly trichome-enriched acyl-activating enzyme capable of converting hexanoate and related short-chain fatty acids to acyl-CoA products. Its cytosolic localization and expression support a role supplying hexanoyl-CoA to the cannabinoid pathway.",
+            "Apply the stated transfer limit: Hexanoyl-CoA occurrence, CsAAE1 biochemical activity/expression, GPP-pathway expression, and trichome compartmentation are supported by direct cannabis studies. Upstream hexanoate origin and control of pathway flux in intact plants remain less completely resolved. Heterologous pathway engineering proves biochemical capability but does not establish the limiting step in a cultivated plant.",
+            "Name a measurement that could distinguish the explanations: Precursor measurement: Record hexanoate, hexanoyl-CoA, GPP or related intermediates, extraction/recovery method, analytical platform, standard, denominator, and uncertainty."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-227-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use precursor biology to understand pathway structure rather than as a justification for feeding hexanoate, acetate, sugars, or terpene precursors to force cannabinoid production.",
+            "Record a baseline and the intervention with the same method: Sample context: Record genotype, tissue or isolated trichome fraction, developmental stage, plant position, fresh/dry basis, and environmental treatment. | Precursor measurement: Record hexanoate, hexanoyl-CoA, GPP or related intermediates, extraction/recovery method, analytical platform, standard, denominator, and uncertainty. | Pathway evidence: Record transcript, protein, localization, or enzyme assay method for CsAAE, GPPS/MEP-pathway genes, and downstream enzymes when relevant.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Hexanoyl-CoA occurrence, CsAAE1 biochemical activity/expression, GPP-pathway expression, and trichome compartmentation are supported by direct cannabis studies. Upstream hexanoate origin and control of pathway flux in intact plants remain less completely resolved. Heterologous pathway engineering proves biochemical capability but does not establish the limiting step in a cultivated plant."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Stout JM, Boubakir Z, Ambrose SJ, Purves RW, Page JE. (2012). The hexanoyl-CoA precursor for cannabinoid biosynthesis is formed by an acyl-activating enzyme in Cannabis sativa trichomes. The Plant Journal 71:353–365. Directly measured hexanoyl-CoA in cannabis tissues and provided biochemical, expression, and localization evidence for CsAAE1.",
+        "Livingston SJ et al. (2020). Cannabis glandular trichomes alter morphology and metabolite content during flower maturation. The Plant Journal. Trichome transcriptomes showed enrichment of the MEP/GPP and olivetolic-acid precursor pathways and coordinated expression of cannabinoid-pathway genes.",
+        "Livingston SJ et al. (2022). A polarized supercell produces specialized metabolites in cannabis trichomes. Current Biology 32:4040–4051.e5. Ultrastructural and enzyme-localization evidence supports specialized plastid participation and polarized pathway compartmentation.",
+        "The controlled Volume 12 source explicitly prohibits converting pathway ingredients or precursor pools into unsupported fertilizer or potency-enhancement claims."
+      ],
+      "evidenceLimits": [
+        "Hexanoyl-CoA occurrence, CsAAE1 biochemical activity/expression, GPP-pathway expression, and trichome compartmentation are supported by direct cannabis studies. Upstream hexanoate origin and control of pathway flux in intact plants remain less completely resolved. Heterologous pathway engineering proves biochemical capability but does not establish the limiting step in a cultivated plant."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-227-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-227-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-227-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-228",
+      "title": "Olivetolic Acid Formation",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-228.json",
+      "prompts": [
+        "For \"Olivetolic Acid Formation\", explain the mechanism behind this objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use the TKS/OAC sequence to explain plant biochemistry and genetic targets, not to justify untested additives claimed to 'feed' olivetolic acid or force potency. Build a verification plan using the lesson's record set (Biological sample, TKS/OAC evidence, Substrates/products). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-228-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe formation of the olivetolic-acid polyketide nucleus through tetraketide synthase and olivetolic acid cyclase, and distinguish established enzyme chemistry from unresolved intact-plant pathway control.",
+            "Use the lesson mechanism or workflow: Olivetolic acid provides the aromatic polyketide nucleus used to form major pentyl cannabinoids. Its carbon skeleton is assembled from hexanoyl-CoA plus three malonyl-CoA extender units by the cannabis type III polyketide synthase commonly called tetraketide synthase.",
+            "Select a discriminating observation or measurement: Biological sample: Record genotype, tissue or trichome fraction, developmental stage, plant position, fresh/dry state, and biological replicate.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-228-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Olivetolic acid forms spontaneously from hexanoate in cannabis trichomes: Formation of this metabolite involves enzyme-mediated reactions rather than spontaneous conversion of a single substrate.",
+            "Correct it using controlled lesson science: TKS alone does not efficiently produce olivetolic acid because its linear polyketide intermediate can cyclize into alternative products. In 2012, Gagne and colleagues identified olivetolic acid cyclase from cannabis glandular-trichome transcriptomes and showed that TKS plus OAC is required to direct the characteristic C2-C7 aldol cyclization with carboxylate retention that forms olivetolic acid.",
+            "Apply the stated transfer limit: TKS/OAC function and OAC catalytic mechanism are strongly supported by purified-enzyme biochemistry and structural studies. Their quantitative control over cannabinoid flux in intact cannabis plants is less resolved. Engineered or cell-free systems establish biochemical capability but should not be converted into field-crop rate-limit claims without direct plant evidence.",
+            "Name a measurement that could distinguish the explanations: TKS/OAC evidence: Record transcript, protein, purified/recombinant enzyme, localization, or activity assay and the controls used."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-228-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use the TKS/OAC sequence to explain plant biochemistry and genetic targets, not to justify untested additives claimed to 'feed' olivetolic acid or force potency.",
+            "Record a baseline and the intervention with the same method: Biological sample: Record genotype, tissue or trichome fraction, developmental stage, plant position, fresh/dry state, and biological replicate. | TKS/OAC evidence: Record transcript, protein, purified/recombinant enzyme, localization, or activity assay and the controls used. | Substrates/products: Record hexanoyl-CoA, malonyl-CoA, olivetolic acid, side products, substrate concentrations, reaction conditions, and analytical standards where enzyme chemistry is measured.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: TKS/OAC function and OAC catalytic mechanism are strongly supported by purified-enzyme biochemistry and structural studies. Their quantitative control over cannabinoid flux in intact cannabis plants is less resolved. Engineered or cell-free systems establish biochemical capability but should not be converted into field-crop rate-limit claims without direct plant evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Gagne SJ, Stout JM, Liu E, Boubakir Z, Clark SM, Page JE. (2012). Identification of olivetolic acid cyclase from Cannabis sativa reveals a unique catalytic route to plant polyketides. PNAS 109:12811–12816. Demonstrated that cannabis TKS requires OAC to direct formation of olivetolic acid from the linear tetraketide intermediate.",
+        "Yang X et al. (2016). Structural basis for olivetolic acid formation by a polyketide cyclase from Cannabis sativa. FEBS Journal. Resolved OAC apo and OAC-bound structures and identified active-site features supporting its C2-C7 aldol cyclization mechanism.",
+        "Stout JM et al. (2012). The Plant Journal 71:353–365. Established the hexanoyl-CoA precursor context feeding the polyketide branch.",
+        "The controlled Volume 12 source explicitly separates established enzyme chemistry from unknown intact-crop control coefficients."
+      ],
+      "evidenceLimits": [
+        "TKS/OAC function and OAC catalytic mechanism are strongly supported by purified-enzyme biochemistry and structural studies. Their quantitative control over cannabinoid flux in intact cannabis plants is less resolved. Engineered or cell-free systems establish biochemical capability but should not be converted into field-crop rate-limit claims without direct plant evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-228-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-228-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-228-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-229",
+      "title": "CBGA as a Central Cannabinoid-Acid Precursor",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-229.json",
+      "prompts": [
+        "For \"CBGA as a Central Cannabinoid-Acid Precursor\", explain the mechanism behind this objective: Explain formation of CBGA by prenylation of olivetolic acid with geranyl diphosphate and use branch-point language precisely without claiming that every detected cannabinoid is a direct CBGA product. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every cannabinoid detected in cannabis is a direct enzymatic product of CBGA\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Interpret CBGA alongside downstream cannabinoid acids, genotype, tissue position, and developmental stage rather than as a stand-alone maturity marker. Build a verification plan using the lesson's record set (Biological identity, CBGA chemistry, Branch products). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-229-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain formation of CBGA by prenylation of olivetolic acid with geranyl diphosphate and use branch-point language precisely without claiming that every detected cannabinoid is a direct CBGA product.",
+            "Use the lesson mechanism or workflow: CBGA forms when an aromatic prenyltransferase couples olivetolic acid from the polyketide branch with geranyl diphosphate from the isoprenoid branch. This reaction joins the two major precursor streams before cannabinoid-acid oxidocyclases generate prominent downstream products.",
+            "Select a discriminating observation or measurement: Biological identity: Record genotype/pedigree, tissue, plant and inflorescence position, developmental stage, and environmental treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-229-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every cannabinoid detected in cannabis is a direct enzymatic product of CBGA: Detected compounds can arise through multiple biochemical or subsequent chemical transformations rather than a single direct reaction.",
+            "Correct it using controlled lesson science: The CBGA-forming reaction was demonstrated biochemically in cannabis extracts as geranylpyrophosphate:olivetolate geranyltransferase activity. Later pathway reconstruction identified functional cannabis prenyltransferases including CsPT4 that can produce CBGA from olivetolic acid and GPP in heterologous systems.",
+            "Apply the stated transfer limit: CBGA formation from olivetolic acid and GPP is strongly supported by biochemical and heterologous pathway studies, including functional cannabis prenyltransferases. Which prenyltransferase contributes most under every intact-plant genotype and developmental condition, and how branch-point pool size relates quantitatively to flux, remain more complex than a single universal model.",
+            "Name a measurement that could distinguish the explanations: CBGA chemistry: Record CBGA concentration, moisture basis, extraction and analytical method, standards, replicate, detection/quantitation limits, and uncertainty."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-229-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Interpret CBGA alongside downstream cannabinoid acids, genotype, tissue position, and developmental stage rather than as a stand-alone maturity marker.",
+            "Record a baseline and the intervention with the same method: Biological identity: Record genotype/pedigree, tissue, plant and inflorescence position, developmental stage, and environmental treatment. | CBGA chemistry: Record CBGA concentration, moisture basis, extraction and analytical method, standards, replicate, detection/quantitation limits, and uncertainty. | Branch products: Record THCA, CBDA, CBCA and relevant alternate cannabinoid acids together with CBGA where pathway balance is interpreted.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: CBGA formation from olivetolic acid and GPP is strongly supported by biochemical and heterologous pathway studies, including functional cannabis prenyltransferases. Which prenyltransferase contributes most under every intact-plant genotype and developmental condition, and how branch-point pool size relates quantitatively to flux, remain more complex than a single universal model."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Fellermeier M, Zenk MH. (1998). Prenylation of olivetolate by a hemp transferase yields cannabigerolic acid, the precursor of tetrahydrocannabinol. FEBS Letters 427:283–285. Demonstrated cannabis olivetolate geranyltransferase activity producing CBGA from olivetolic acid and GPP.",
+        "Luo X et al. (2019). Complete biosynthesis of cannabinoids and their unnatural analogues in yeast. Nature 567:123–126. Reconstructed major cannabinoid pathways and identified functional cannabis aromatic prenyltransferase activity including CsPT4 for CBGA biosynthesis.",
+        "Tanaya R et al. (2024). Substrate-Dependent Alteration in the C- and O-Prenylation Specificities of Cannabis Prenyltransferase. Biological & Pharmaceutical Bulletin. Confirms CsPT4 as a CBGA-forming aromatic prenyltransferase while documenting broader substrate behavior.",
+        "The controlled Volume 12 source restricts the phrase 'mother of all cannabinoids' because alternate precursors, transformations, and minor pathways make it an oversimplification."
+      ],
+      "evidenceLimits": [
+        "CBGA formation from olivetolic acid and GPP is strongly supported by biochemical and heterologous pathway studies, including functional cannabis prenyltransferases. Which prenyltransferase contributes most under every intact-plant genotype and developmental condition, and how branch-point pool size relates quantitatively to flux, remain more complex than a single universal model."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-229-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-229-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-229-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-230",
+      "title": "THCA Synthase and THCA Formation",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-230.json",
+      "prompts": [
+        "For \"THCA Synthase and THCA Formation\", explain the mechanism behind this objective: Explain THCA synthase as the cannabinoid oxidocyclase that converts CBGA to THCA, while separating functional enzyme evidence, synthase-locus genotype, expression, tissue chemistry, and measured chemotype. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"THCA synthase makes neutral THC directly inside the living plant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use synthase genetics to describe inherited chemotype potential, not to substitute for chemical testing of a specific crop or batch. Build a verification plan using the lesson's record set (Genetic identity, Functional evidence, Cannabinoid chemistry). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-230-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain THCA synthase as the cannabinoid oxidocyclase that converts CBGA to THCA, while separating functional enzyme evidence, synthase-locus genotype, expression, tissue chemistry, and measured chemotype.",
+            "Use the lesson mechanism or workflow: THCA synthase catalyzes oxidative cyclization of CBGA to THCA. Direct cloning and heterologous-expression work established the enzyme-substrate relationship: functional THCAS converts CBGA into the acidic cannabinoid THCA rather than directly producing neutral THC.",
+            "Select a discriminating observation or measurement: Genetic identity: Record plant identity, pedigree or accession, assay type, marker or sequence coordinates, reference assembly where relevant, allele/haplotype interpretation, and validation population.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-230-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: THCA synthase makes neutral THC directly inside the living plant: THCA is the acidic product; neutral THC is chemically distinct and can arise through decarboxylation.",
+            "Correct it using controlled lesson science: Living cannabis tissues generally accumulate cannabinoid acids in glandular trichomes. Neutral THC can increase later through non-enzymatic decarboxylation during drying, storage, heating, or some analytical conditions, so THCA biosynthesis and THC formation must not be treated as the same reaction.",
+            "Apply the stated transfer limit: The catalytic conversion of CBGA to THCA by THCA synthase is established by direct biochemical and heterologous-expression evidence. Translating sequence data into crop-level THCA concentration is more complex because cannabinoid-oxidocyclase regions contain closely related and structurally variable sequences, and because absolute concentration depends on development, tissue, environment, sampling, and analysis. Marker performance is therefore population- and assay-specific rather than universally deterministic.",
+            "Name a measurement that could distinguish the explanations: Functional evidence: Distinguish sequence similarity from intact coding sequence, expression, protein detection, purified or heterologous enzyme activity, and in-plant chemistry."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-230-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use synthase genetics to describe inherited chemotype potential, not to substitute for chemical testing of a specific crop or batch.",
+            "Record a baseline and the intervention with the same method: Genetic identity: Record plant identity, pedigree or accession, assay type, marker or sequence coordinates, reference assembly where relevant, allele/haplotype interpretation, and validation population. | Functional evidence: Distinguish sequence similarity from intact coding sequence, expression, protein detection, purified or heterologous enzyme activity, and in-plant chemistry. | Cannabinoid chemistry: Record THCA, THC, CBGA, CBDA and other relevant analytes; extraction and analytical method; standards; moisture basis; replicate; detection limits; and uncertainty.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The catalytic conversion of CBGA to THCA by THCA synthase is established by direct biochemical and heterologous-expression evidence. Translating sequence data into crop-level THCA concentration is more complex because cannabinoid-oxidocyclase regions contain closely related and structurally variable sequences, and because absolute concentration depends on development, tissue, environment, sampling, and analysis. Marker performance is therefore population- and assay-specific rather than universally deterministic."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Sirikantaramas S et al. (2004). The gene controlling marijuana psychoactivity: molecular cloning and heterologous expression of delta1-tetrahydrocannabinolic acid synthase from Cannabis sativa L. Journal of Biological Chemistry 279:39767–39774. Directly established THCAS as an enzyme catalyzing oxidative cyclization of CBGA to THCA.",
+        "Grassa CJ et al. (2018). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 28:833–842. Demonstrated a large repetitive, structurally rearranged region containing THCAS/CBDAS-related chemotype loci and emphasized the complexity of genotype interpretation.",
+        "The Structure of the Chemotype Determining Locus in Cannabis sativa (2026). Chromosome-level comparative analysis further resolves the cannabinoid oxidocyclase locus as a structurally complex region containing THCAS or CBDAS together with related oxidocyclase genes and pseudogenes; functional-gene interpretation requires locus-scale evidence rather than a short similarity call.",
+        "Cannabis marker studies report that chemotype prediction can be strong in some populations but weaker when markers are transferred across unrelated germplasm, supporting population-specific validation before genetic prediction is used as a chemical claim."
+      ],
+      "evidenceLimits": [
+        "The catalytic conversion of CBGA to THCA by THCA synthase is established by direct biochemical and heterologous-expression evidence. Translating sequence data into crop-level THCA concentration is more complex because cannabinoid-oxidocyclase regions contain closely related and structurally variable sequences, and because absolute concentration depends on development, tissue, environment, sampling, and analysis. Marker performance is therefore population- and assay-specific rather than universally deterministic."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-230-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-230-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-230-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-231",
+      "title": "CBDA Synthase and CBDA Formation",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-231.json",
+      "prompts": [
+        "For \"CBDA Synthase and CBDA Formation\", explain the mechanism behind this objective: Describe CBDA synthase as a cannabinoid oxidocyclase that converts CBGA to CBDA and distinguish functional synthase evidence, inherited chemotype potential, and measured CBD-dominant chemistry. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"CBDAS converts THCA into CBDA\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use CBDAS genetics as evidence of inherited chemotype potential, then confirm plant or batch chemistry analytically. Build a verification plan using the lesson's record set (Genetic evidence, Functional evidence, Chemical profile). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-231-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe CBDA synthase as a cannabinoid oxidocyclase that converts CBGA to CBDA and distinguish functional synthase evidence, inherited chemotype potential, and measured CBD-dominant chemistry.",
+            "Use the lesson mechanism or workflow: CBDA synthase converts CBGA to CBDA through oxidative cyclization. Purified-enzyme and recombinant-expression studies established CBGA as the preferred biosynthetic substrate and demonstrated that CBDAS is closely related structurally and functionally to THCA synthase.",
+            "Select a discriminating observation or measurement: Genetic evidence: Record plant identity, assay type, marker or sequence coordinates, reference assembly or haplotype where relevant, allele interpretation, and validation population.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-231-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: CBDAS converts THCA into CBDA: CBDAS catalyzes formation of CBDA from CBGA rather than converting THCA into CBDA.",
+            "Correct it using controlled lesson science: Living cannabis tissues primarily accumulate acidic cannabinoids in glandular trichomes. Neutral CBD is formed largely through non-enzymatic decarboxylation of CBDA during drying, storage, heating, or analytical conditions, so CBDAS should not be described as an enzyme that directly produces neutral CBD.",
+            "Apply the stated transfer limit: The biochemical function of CBDA synthase is established by purified-enzyme and recombinant-expression work. Translating CBDAS genotype into absolute crop concentration remains conditional because synthase-locus structure, expression, precursor supply, trichome development, environment, tissue sampling, and analytical method all contribute to the measured phenotype.",
+            "Name a measurement that could distinguish the explanations: Functional evidence: Distinguish intact coding sequence, transcript expression, protein evidence, enzyme assay, and tissue chemistry rather than combining them into one statement."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-231-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use CBDAS genetics as evidence of inherited chemotype potential, then confirm plant or batch chemistry analytically.",
+            "Record a baseline and the intervention with the same method: Genetic evidence: Record plant identity, assay type, marker or sequence coordinates, reference assembly or haplotype where relevant, allele interpretation, and validation population. | Functional evidence: Distinguish intact coding sequence, transcript expression, protein evidence, enzyme assay, and tissue chemistry rather than combining them into one statement. | Chemical profile: Record CBGA, CBDA, CBD, THCA, THC and other relevant analytes, analytical platform, standards, moisture basis, replicate, and uncertainty.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The biochemical function of CBDA synthase is established by purified-enzyme and recombinant-expression work. Translating CBDAS genotype into absolute crop concentration remains conditional because synthase-locus structure, expression, precursor supply, trichome development, environment, tissue sampling, and analytical method all contribute to the measured phenotype."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Taura F et al. (1996). Purification and characterization of cannabidiolic-acid synthase from Cannabis sativa L. Demonstrated purified CBDA synthase activity converting CBGA predominantly to CBDA.",
+        "Taura F et al. (2007). Cannabidiolic-acid synthase, the chemotype-determining enzyme in the fiber-type Cannabis sativa. FEBS Letters 581:2929–2934. Cloned and biochemically characterized recombinant CBDAS as a covalently flavinylated oxidase closely related to THCAS.",
+        "Grassa CJ et al. (2018). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 28:833–842. Provides genomic context for the structurally complex THCAS/CBDAS chemotype region.",
+        "The controlled Volume 12 manuscript requires genetic predictions to remain separate from measured chemistry and prohibits treating CBD-dominance as proof that THCA is absent."
+      ],
+      "evidenceLimits": [
+        "The biochemical function of CBDA synthase is established by purified-enzyme and recombinant-expression work. Translating CBDAS genotype into absolute crop concentration remains conditional because synthase-locus structure, expression, precursor supply, trichome development, environment, tissue sampling, and analytical method all contribute to the measured phenotype."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-231-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-231-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-231-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-232",
+      "title": "CBCA Synthase and Minor Pathways",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-232.json",
+      "prompts": [
+        "For \"CBCA Synthase and Minor Pathways\", explain the mechanism behind this objective: Place CBCA formation and minor cannabinoid pathways within an evidence hierarchy so compound detection, synthase sequence, enzyme activity, and non-enzymatic transformation are not treated as interchangeable proof. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every minor cannabinoid has one known dedicated synthase\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat CBCA and other minor cannabinoids as measured chemical traits rather than assuming they reveal one dedicated active gene. Build a verification plan using the lesson's record set (Compound identity, Biological sample, Synthase evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-232-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Place CBCA formation and minor cannabinoid pathways within an evidence hierarchy so compound detection, synthase sequence, enzyme activity, and non-enzymatic transformation are not treated as interchangeable proof.",
+            "Use the lesson mechanism or workflow: CBCA-forming oxidocyclase activity converts CBGA toward cannabichromenic acid. Genetic and biochemical work identified a cannabis CBCAS gene and characterized catalytic activity, placing CBCA formation within the same broader oxidocyclase family as THCAS and CBDAS.",
+            "Select a discriminating observation or measurement: Compound identity: Record authentic standard where available, retention data, mass-spectral or other orthogonal evidence, concentration, detection/quantitation limits, and uncertainty.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-232-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every minor cannabinoid has one known dedicated synthase: Some minor compounds arise through subsequent chemical transformations, and dedicated enzymes have not been demonstrated for every compound.",
+            "Correct it using controlled lesson science: Cannabinoid oxidocyclases are evolutionarily related and can show product promiscuity in recombinant systems. Modern structure-function and ancestral-enzyme studies demonstrate that some oxidocyclase variants can generate mixtures of THCA, CBDA, CBCA, or other cannabinoid products rather than acting as perfectly exclusive one-product enzymes.",
+            "Apply the stated transfer limit: CBCAS function is supported by genetic and catalytic studies, but the biosynthetic origin of many minor cannabinoids remains incomplete or partly non-enzymatic. Recombinant and ancestral-enzyme work also shows oxidocyclase promiscuity, so pathway diagrams should distinguish dominant activity from absolute specificity and should not assign a dedicated enzyme without direct evidence.",
+            "Name a measurement that could distinguish the explanations: Biological sample: Record genotype, tissue, plant and inflorescence position, developmental stage, harvest state, storage, and extraction method."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-232-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat CBCA and other minor cannabinoids as measured chemical traits rather than assuming they reveal one dedicated active gene.",
+            "Record a baseline and the intervention with the same method: Compound identity: Record authentic standard where available, retention data, mass-spectral or other orthogonal evidence, concentration, detection/quantitation limits, and uncertainty. | Biological sample: Record genotype, tissue, plant and inflorescence position, developmental stage, harvest state, storage, and extraction method. | Synthase evidence: Record gene or allele identity, locus context, expression, recombinant or purified-enzyme assay, substrates, products, and controls.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: CBCAS function is supported by genetic and catalytic studies, but the biosynthetic origin of many minor cannabinoids remains incomplete or partly non-enzymatic. Recombinant and ancestral-enzyme work also shows oxidocyclase promiscuity, so pathway diagrams should distinguish dominant activity from absolute specificity and should not assign a dedicated enzyme without direct evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Grassa CJ et al. (2018). A physical and genetic map of Cannabis sativa identifies extensive rearrangements at the THC/CBD acid synthase loci. Genome Research 28:833–842. Identified the gene encoding CBCA synthase and characterized catalytic activity.",
+        "Zirpel B et al. (2018). Elucidation of structure-function relationship of THCA and CBDA synthase from Cannabis sativa L. Demonstrated that recombinant THCAS and CBDAS variants can generate multiple cannabinoid products including CBCA, supporting product-promiscuity boundaries.",
+        "Resurrected Ancestral Cannabis Enzymes Unveil the Origin and Functional Evolution of Cannabinoid Synthases (2025/2026 publication record). Ancestral oxidocyclase reconstruction found early promiscuous enzymes capable of producing THCA, CBDA, and CBCA, supporting an evolutionary model of later subfunctionalization.",
+        "The controlled Volume 12 manuscript requires minor-pathway claims to distinguish dedicated enzyme evidence, promiscuous catalysis, alternate precursors, chemical transformation, and analytical uncertainty."
+      ],
+      "evidenceLimits": [
+        "CBCAS function is supported by genetic and catalytic studies, but the biosynthetic origin of many minor cannabinoids remains incomplete or partly non-enzymatic. Recombinant and ancestral-enzyme work also shows oxidocyclase promiscuity, so pathway diagrams should distinguish dominant activity from absolute specificity and should not assign a dedicated enzyme without direct evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-232-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-232-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-232-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-233",
+      "title": "Varin Cannabinoids and Alternate Precursors",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-233.json",
+      "prompts": [
+        "For \"Varin Cannabinoids and Alternate Precursors\", explain the mechanism behind this objective: Explain propyl-side-chain varin cannabinoids through alternate starter substrates and inherited pathway variation without treating THCV or CBDV as degradation products of their pentyl analogs. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"THCV is produced by degrading or shortening THC\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat varin abundance as a measured chemotype trait and select breeding parents from replicated chemical data rather than cultivar-name folklore. Build a verification plan using the lesson's record set (Chemical profile, Genetic identity, Developmental context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-233-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain propyl-side-chain varin cannabinoids through alternate starter substrates and inherited pathway variation without treating THCV or CBDV as degradation products of their pentyl analogs.",
+            "Use the lesson mechanism or workflow: Major pentyl cannabinoids contain a five-carbon side chain, whereas varin cannabinoids such as THCVA and CBDVA contain a three-carbon propyl side chain. The difference originates upstream in precursor chemistry rather than by shortening THC or CBD after they are formed.",
+            "Select a discriminating observation or measurement: Chemical profile: Record THCVA, THCV, CBDVA, CBDV, CBGVA and corresponding pentyl cannabinoids with absolute concentrations, ratios, method, standards, moisture basis, replicate, and uncertainty.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-233-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: THCV is produced by degrading or shortening THC: THCV has a different alkyl side chain from THC and is not ordinarily explained as a degradation product of THC.",
+            "Correct it using controlled lesson science: Reconstructed cannabinoid pathways support an alternate precursor route in which shorter acyl starters such as butanoyl-CoA contribute to divarinic-acid-type intermediates, which can be prenylated to CBGVA and then used by cannabinoid oxidocyclases to form varin acids.",
+            "Apply the stated transfer limit: Reconstructed pathways and cannabis segregation studies strongly support alternate starter chemistry and inherited control of alkyl side-chain composition, but the relative contribution of precursor supply, linked loci, synthase specificity, and regulatory genes is population- and genotype-dependent. Marker transfer and simplified monogenic explanations require validation rather than assumption.",
+            "Name a measurement that could distinguish the explanations: Genetic identity: Record pedigree, accession or genotype, synthase markers or sequence data where used, and the population in which marker performance was validated."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-233-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat varin abundance as a measured chemotype trait and select breeding parents from replicated chemical data rather than cultivar-name folklore.",
+            "Record a baseline and the intervention with the same method: Chemical profile: Record THCVA, THCV, CBDVA, CBDV, CBGVA and corresponding pentyl cannabinoids with absolute concentrations, ratios, method, standards, moisture basis, replicate, and uncertainty. | Genetic identity: Record pedigree, accession or genotype, synthase markers or sequence data where used, and the population in which marker performance was validated. | Developmental context: Record tissue, plant and flower position, developmental stage, harvest state, storage, and environmental treatment.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Reconstructed pathways and cannabis segregation studies strongly support alternate starter chemistry and inherited control of alkyl side-chain composition, but the relative contribution of precursor supply, linked loci, synthase specificity, and regulatory genes is population- and genotype-dependent. Marker transfer and simplified monogenic explanations require validation rather than assumption."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Welling MT et al. (2019). Complex Patterns of Cannabinoid Alkyl Side-Chain Inheritance in Cannabis. Scientific Reports 9:11421. Found non-simple segregation of C3/C5 alkyl cannabinoid composition and interactions with synthase-genotype background.",
+        "Luo X et al. (2019). Complete biosynthesis of cannabinoids and their unnatural analogues in yeast. Nature 567:123–126. Reconstructed pentyl and varin cannabinoid pathways and demonstrated alternate short-chain precursor use in engineered systems.",
+        "The controlled Volume 12 manuscript requires propyl and pentyl homologs to be reported as separate biosynthetic branches and prohibits describing THCV or CBDV as degradation products of THC or CBD."
+      ],
+      "evidenceLimits": [
+        "Reconstructed pathways and cannabis segregation studies strongly support alternate starter chemistry and inherited control of alkyl side-chain composition, but the relative contribution of precursor supply, linked loci, synthase specificity, and regulatory genes is population- and genotype-dependent. Marker transfer and simplified monogenic explanations require validation rather than assumption."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-233-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-233-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-233-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-234",
+      "title": "Acidic Versus Neutral Cannabinoids",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-234.json",
+      "prompts": [
+        "For \"Acidic Versus Neutral Cannabinoids\", explain the mechanism behind this objective: Distinguish biosynthesized cannabinoid acids from neutral cannabinoids and interpret laboratory totals without treating acidic and neutral measurements as chemically interchangeable. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Raw or living flower contains only neutral THC or CBD\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Keep acidic and neutral results visible when comparing living, freshly harvested, dried, stored, or otherwise handled plant material. Build a verification plan using the lesson's record set (Analyte panel, Analytical method, Calculation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-234-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish biosynthesized cannabinoid acids from neutral cannabinoids and interpret laboratory totals without treating acidic and neutral measurements as chemically interchangeable.",
+            "Use the lesson mechanism or workflow: Living cannabis glandular trichomes predominantly accumulate cannabinoid acids such as THCA, CBDA, CBGA, and CBCA. Neutral THC, CBD, and related cannabinoids can be present at lower levels and can increase later as acids decarboxylate during drying, storage, heating, processing, or some analytical conditions.",
+            "Select a discriminating observation or measurement: Analyte panel: Report acidic and neutral cannabinoids separately before any calculated total is presented.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-234-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Raw or living flower contains only neutral THC or CBD: Acidic and neutral cannabinoid forms are distinct analytes and their relative abundance depends on sample history and chemical transformations.",
+            "Correct it using controlled lesson science: Acidic and neutral forms are different molecules with different molecular masses. Their concentrations therefore should not be added directly as if one unit of acid becomes one equal-mass unit of neutral cannabinoid. Total-potential calculations use a declared molecular-mass correction to account for carbon dioxide loss.",
+            "Apply the stated transfer limit: The acid-to-neutral relationship is chemically well established, but reported totals depend on validated analytical method, sample preparation, moisture basis, and calculation convention. Regulatory formulas and reporting requirements can change by jurisdiction, so scientific interpretation should preserve the underlying measured analytes rather than relying on a label alone.",
+            "Name a measurement that could distinguish the explanations: Analytical method: Record LC, GC, or other platform; sample preparation; derivatization if used; standards; calibration; detection limits; and validation status."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-234-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Keep acidic and neutral results visible when comparing living, freshly harvested, dried, stored, or otherwise handled plant material.",
+            "Record a baseline and the intervention with the same method: Analyte panel: Report acidic and neutral cannabinoids separately before any calculated total is presented. | Analytical method: Record LC, GC, or other platform; sample preparation; derivatization if used; standards; calibration; detection limits; and validation status. | Calculation: Record the exact total-potential formula and mass-conversion factor used rather than only the final total.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The acid-to-neutral relationship is chemically well established, but reported totals depend on validated analytical method, sample preparation, moisture basis, and calculation convention. Regulatory formulas and reporting requirements can change by jurisdiction, so scientific interpretation should preserve the underlying measured analytes rather than relying on a label alone."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Wang M et al. (2016). Decarboxylation Study of Acidic Cannabinoids. Cannabis and Cannabinoid Research 1:262–271. Demonstrated time- and temperature-dependent conversion of THCA, CBDA, and CBGA and quantified acid/neutral relationships under controlled analytical conditions.",
+        "Cannabis analytical-method literature consistently distinguishes liquid-chromatography measurement of acidic and neutral forms from gas-chromatography workflows that can induce decarboxylation without appropriate method controls.",
+        "The controlled Volume 12 manuscript requires acidic and neutral results, calculation method, moisture basis, and analytical platform to remain explicit in cannabinoid claims."
+      ],
+      "evidenceLimits": [
+        "The acid-to-neutral relationship is chemically well established, but reported totals depend on validated analytical method, sample preparation, moisture basis, and calculation convention. Regulatory formulas and reporting requirements can change by jurisdiction, so scientific interpretation should preserve the underlying measured analytes rather than relying on a label alone."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-234-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-234-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-234-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-235",
+      "title": "Decarboxylation Chemistry",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-235.json",
+      "prompts": [
+        "For \"Decarboxylation Chemistry\", explain the mechanism behind this objective: Explain cannabinoid-acid decarboxylation as matrix-, time-, temperature-, atmosphere-, and method-dependent chemistry without turning the lesson into an operational processing recipe. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Decarboxylation is instantaneous at one universal temperature\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use decarboxylation chemistry to interpret changes between fresh, dried, stored, and analyzed samples rather than assuming every neutral-cannabinoid increase occurred in the living plant. Build a verification plan using the lesson's record set (Starting material, Exposure conditions, Time series). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-235-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabinoid-acid decarboxylation as matrix-, time-, temperature-, atmosphere-, and method-dependent chemistry without turning the lesson into an operational processing recipe.",
+            "Use the lesson mechanism or workflow: Decarboxylation removes the carboxyl group from an acidic cannabinoid and releases carbon dioxide, producing the corresponding neutral cannabinoid. Heat can accelerate the reaction, but observed behavior also depends on time, moisture, particle size, matrix, atmosphere, vessel, oxygen exposure, and analytical method.",
+            "Select a discriminating observation or measurement: Starting material: Record matrix, tissue or extract identity, mass, moisture, particle state, starting acidic/neutral cannabinoid profile, and homogenization.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-235-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Decarboxylation is instantaneous at one universal temperature: Reaction rates depend on chemical identity and conditions, and a single universal transition point does not describe reaction kinetics.",
+            "Correct it using controlled lesson science: Controlled cannabinoid studies have reported exponential concentration-versus-time behavior consistent with first-order or pseudo-first-order models under the conditions tested. THCA, CBDA, and CBGA do not necessarily share identical rate constants or product recovery.",
+            "Apply the stated transfer limit: Controlled studies establish that cannabinoid-acid decarboxylation is condition- and matrix-dependent and can often be modeled kinetically within a defined experiment. They do not justify one universal operational temperature or time. Product recovery and degradation pathways vary among cannabinoids, matrices, atmospheres, and analytical methods, so process claims require material-specific validation.",
+            "Name a measurement that could distinguish the explanations: Exposure conditions: Record measured sample temperature, elapsed time, atmosphere/headspace, vessel, oxygen/light exposure, and relevant process conditions without substituting set point for actual sample condition."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-235-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use decarboxylation chemistry to interpret changes between fresh, dried, stored, and analyzed samples rather than assuming every neutral-cannabinoid increase occurred in the living plant.",
+            "Record a baseline and the intervention with the same method: Starting material: Record matrix, tissue or extract identity, mass, moisture, particle state, starting acidic/neutral cannabinoid profile, and homogenization. | Exposure conditions: Record measured sample temperature, elapsed time, atmosphere/headspace, vessel, oxygen/light exposure, and relevant process conditions without substituting set point for actual sample condition. | Time series: Record multiple validated sampling points sufficient to evaluate a kinetic model rather than inferring rate from only start and finish values.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Controlled studies establish that cannabinoid-acid decarboxylation is condition- and matrix-dependent and can often be modeled kinetically within a defined experiment. They do not justify one universal operational temperature or time. Product recovery and degradation pathways vary among cannabinoids, matrices, atmospheres, and analytical methods, so process claims require material-specific validation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Wang M et al. (2016). Decarboxylation Study of Acidic Cannabinoids. Cannabis and Cannabinoid Research 1:262–271. Reported first- or pseudo-first-order behavior under tested conditions and different rate behavior for THCA, CBDA, and CBGA, with incomplete product recovery for some analytes.",
+        "Comparison of decarboxylation rates of acidic cannabinoids between secretory cavity contents and air-dried inflorescence extracts in Cannabis sativa 'Cherry Wine' (2024). Directly demonstrated matrix-dependent decarboxylation behavior between trichome-cavity material and dried-flower extracts.",
+        "Thermo-chemical conversion kinetics of cannabinoid acids in hemp (2024). Supports reaction-, matrix-, temperature-, and time-specific kinetic interpretation rather than a single universal conversion rule.",
+        "The controlled Volume 12 manuscript authorizes chemistry and evidence limits only; it explicitly withholds operational decarboxylation recipes."
+      ],
+      "evidenceLimits": [
+        "Controlled studies establish that cannabinoid-acid decarboxylation is condition- and matrix-dependent and can often be modeled kinetically within a defined experiment. They do not justify one universal operational temperature or time. Product recovery and degradation pathways vary among cannabinoids, matrices, atmospheres, and analytical methods, so process claims require material-specific validation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-235-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-235-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-235-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-236",
+      "title": "Oxidation and Cannabinoid Degradation",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-236.json",
+      "prompts": [
+        "For \"Oxidation and Cannabinoid Degradation\", explain the mechanism behind this objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All lost THC becomes measurable CBN\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record postharvest storage and handling before comparing cannabinoid results across dates, because chemistry can change after the plant is harvested. Build a verification plan using the lesson's record set (Material identity, Storage conditions, Time series). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-236-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain postharvest cannabinoid change as a network of decarboxylation, oxidation, photochemistry, isomerization, matrix effects, and analytical loss rather than a one-step THC-to-CBN clock.",
+            "Use the lesson mechanism or workflow: After harvest, cannabinoid profiles can change through decarboxylation, oxidation, photochemical reactions, isomerization, and other transformations. Light, oxygen exposure, temperature, moisture, time, particle size, grinding, solvent, packaging, and trichome damage can alter reaction rates and measured profiles.",
+            "Select a discriminating observation or measurement: Material identity: Record batch, genotype or product, whole/ground/extract state, mass, moisture, and starting cannabinoid profile.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-236-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All lost THC becomes measurable CBN: Loss of a parent compound can involve several chemical transformations and does not imply quantitative conversion into one measured derivative.",
+            "Correct it using controlled lesson science: THC can decline while CBN increases, but loss of THC should not be assumed to equal one-to-one formation of CBN. Storage studies show that reaction stoichiometry depends on conditions and that parent-cannabinoid loss can involve additional products that may not be included in a routine analytical panel.",
+            "Apply the stated transfer limit: Cannabis storage studies demonstrate strong effects of time, temperature, light, sample form, and matrix, but degradation networks and reaction rates are condition-specific. CBN can be a useful measured degradation product in some THC-rich materials, yet it does not universally close the mass balance or provide a transferable age estimate. Product-specific stability claims require product-specific studies.",
+            "Name a measurement that could distinguish the explanations: Storage conditions: Record container, barrier properties where known, headspace, light exposure, temperature, relative humidity or water activity where relevant, and duration."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-236-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record postharvest storage and handling before comparing cannabinoid results across dates, because chemistry can change after the plant is harvested.",
+            "Record a baseline and the intervention with the same method: Material identity: Record batch, genotype or product, whole/ground/extract state, mass, moisture, and starting cannabinoid profile. | Storage conditions: Record container, barrier properties where known, headspace, light exposure, temperature, relative humidity or water activity where relevant, and duration. | Time series: Use multiple planned intervals and retained samples rather than a single before/after comparison when estimating degradation behavior.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis storage studies demonstrate strong effects of time, temperature, light, sample form, and matrix, but degradation networks and reaction rates are condition-specific. CBN can be a useful measured degradation product in some THC-rich materials, yet it does not universally close the mass balance or provide a transferable age estimate. Product-specific stability claims require product-specific studies."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Frontiers in Plant Science 11:583605. One-year study comparing whole/ground inflorescences and extracts under multiple temperatures; demonstrated time-, matrix-, and sample-form-dependent cannabinoid changes.",
+        "Trofin IG et al. (2019). The role of time and storage conditions on the composition of hashish and marijuana samples: a four-year study. Demonstrated first-order-like THC degradation/CBN formation under tested conditions and showed that light and temperature altered the conversion relationship.",
+        "The controlled Volume 12 manuscript requires degradation claims to preserve mass-balance uncertainty and prohibits treating amber color, THC loss, or CBN alone as a universal chemical clock."
+      ],
+      "evidenceLimits": [
+        "Cannabis storage studies demonstrate strong effects of time, temperature, light, sample form, and matrix, but degradation networks and reaction rates are condition-specific. CBN can be a useful measured degradation product in some THC-rich materials, yet it does not universally close the mass balance or provide a transferable age estimate. Product-specific stability claims require product-specific studies."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-236-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-236-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-236-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-237",
+      "title": "Genetics Versus Environment in Cannabinoid Profiles",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-237.json",
+      "prompts": [
+        "For \"Genetics Versus Environment in Cannabinoid Profiles\", explain the mechanism behind this objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Genetics determines cannabinoid concentration completely\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use replicated genotypes and randomized or blocked comparisons when testing environmental effects on cannabinoid traits. Build a verification plan using the lesson's record set (Genetic identity, Environment/treatment, Development). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-237-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate inherited chemotype potential from environment, development, biomass, sampling, and analytical effects when interpreting cannabinoid profiles.",
+            "Use the lesson mechanism or workflow: Functional cannabinoid-synthase genetics strongly influences the major ratio of cannabinoid acids, but absolute concentration is a quantitative phenotype. Trichome development, precursor supply, tissue biomass, flowering stage, and many environmental variables can change the measured amount.",
+            "Select a discriminating observation or measurement: Genetic identity: Record clone, accession, pedigree, seed family, or genomic identifier and the number of independent biological replicates.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-237-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Genetics determines cannabinoid concentration completely: Chemical phenotype reflects genetic and environmental influences as well as their interactions.",
+            "Correct it using controlled lesson science: Controlled hemp experiments demonstrate that genotype can interact with daylength, temperature, and nitrogen. In one tropical/subtropical study, varieties differed in phenology and growth responses, and cannabinoid concentrations changed with daylength and environmental conditions. These responses were not identical across genotypes.",
+            "Apply the stated transfer limit: Genotype, environment, and their interaction can influence cannabinoid traits, but effect sizes apply to the germplasm, developmental stages, and environments actually tested. Major acid ratios can be strongly genetically constrained while absolute concentrations remain environmentally and method dependent. Generalization requires replication rather than transfer of a single treatment result.",
+            "Name a measurement that could distinguish the explanations: Environment/treatment: Record light/photoperiod, temperature, water status, nutrition, density, production system, and any manipulated factor with appropriate controls."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-237-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use replicated genotypes and randomized or blocked comparisons when testing environmental effects on cannabinoid traits.",
+            "Record a baseline and the intervention with the same method: Genetic identity: Record clone, accession, pedigree, seed family, or genomic identifier and the number of independent biological replicates. | Environment/treatment: Record light/photoperiod, temperature, water status, nutrition, density, production system, and any manipulated factor with appropriate controls. | Development: Record flowering milestone, chronological date, plant and inflorescence position, tissue composition, and visible stress or disease.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Genotype, environment, and their interaction can influence cannabinoid traits, but effect sizes apply to the germplasm, developmental stages, and environments actually tested. Major acid ratios can be strongly genetically constrained while absolute concentrations remain environmentally and method dependent. Generalization requires replication rather than transfer of a single treatment result."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "De Prato L et al. (2022). The cannabinoid profile and growth of hemp (Cannabis sativa L.) is influenced by tropical daylengths and temperatures, genotype and nitrogen nutrition. Industrial Crops and Products 178:114605. Controlled experiments demonstrated genotype-specific responses in phenology, biomass, and cannabinoid concentrations across daylength, temperature, and nitrogen conditions.",
+        "Namdar D et al. (2018). Variation in the compositions of cannabinoid and terpenoids in Cannabis sativa derived from inflorescence position along the stem and extraction methods. Industrial Crops and Products 113:376–382. Demonstrated position- and method-dependent chemical variation relevant to controlling sampling confounds.",
+        "The controlled Volume 12 manuscript requires concentration to remain separate from total cannabinoid yield and requires genotype-by-environment claims to identify tested germplasm, environment, sampling, and analytical method."
+      ],
+      "evidenceLimits": [
+        "Genotype, environment, and their interaction can influence cannabinoid traits, but effect sizes apply to the germplasm, developmental stages, and environments actually tested. Major acid ratios can be strongly genetically constrained while absolute concentrations remain environmentally and method dependent. Generalization requires replication rather than transfer of a single treatment result."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-237-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-237-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-237-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-238",
+      "title": "Developmental Stage and Cannabinoid Accumulation",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-238.json",
+      "prompts": [
+        "For \"Developmental Stage and Cannabinoid Accumulation\", explain the mechanism behind this objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cannabinoid concentration increases continuously until harvest\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define a reproducible flowering milestone and fixed sampling positions before building a cannabinoid accumulation curve. Build a verification plan using the lesson's record set (Developmental stage, Sampling position, Biomass and moisture). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-238-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Track cannabinoid accumulation through flowering while separating developmental stage, tissue position, concentration, total content, trichome turnover, and postharvest change.",
+            "Use the lesson mechanism or workflow: Flower development is dynamic: new glandular trichomes initiate, existing glands expand and secrete, floral biomass accumulates, and older heads can senesce, collapse, dehisce, or detach. A cannabinoid result at one date is therefore a snapshot of several concurrent processes.",
+            "Select a discriminating observation or measurement: Developmental stage: Record a defined flowering milestone, chronological date, days from induction where relevant, and macroscopic or microscopic stage criteria.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-238-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cannabinoid concentration increases continuously until harvest: Concentration can rise, plateau or decline as tissue develops and its chemical composition changes.",
+            "Correct it using controlled lesson science: Cannabinoid concentration and total cannabinoid content can follow different trajectories. Concentration can rise while biomass is still accumulating, plateau while total content continues to increase, or decline because of dilution, trichome loss, chemical transformation, disease, seed development, or changing tissue composition.",
+            "Apply the stated transfer limit: Cannabinoid developmental trajectories are genotype-, tissue-, environment-, and method-specific. Direct microscopy establishes asynchronous trichome maturation, spatial studies establish positional chemical variation, and newer stage-resolved datasets show that visual and chemical maxima need not coincide. These findings support measured local trajectories, not a universal harvest week or universal color percentage.",
+            "Name a measurement that could distinguish the explanations: Sampling position: Record plant, branch, node or inflorescence position, exterior/interior tissue, organ composition, and a fixed selection rule across time points."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-238-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define a reproducible flowering milestone and fixed sampling positions before building a cannabinoid accumulation curve.",
+            "Record a baseline and the intervention with the same method: Developmental stage: Record a defined flowering milestone, chronological date, days from induction where relevant, and macroscopic or microscopic stage criteria. | Sampling position: Record plant, branch, node or inflorescence position, exterior/interior tissue, organ composition, and a fixed selection rule across time points. | Biomass and moisture: Record fresh/dry mass as appropriate, moisture basis, sample mass, and total flower or plant biomass when total cannabinoid production is interpreted.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabinoid developmental trajectories are genotype-, tissue-, environment-, and method-specific. Direct microscopy establishes asynchronous trichome maturation, spatial studies establish positional chemical variation, and newer stage-resolved datasets show that visual and chemical maxima need not coincide. These findings support measured local trajectories, not a universal harvest week or universal color percentage."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Demonstrated asynchronous trichome formation, genotype/age effects, senescence, and drying-related morphology changes.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated spatial chemical gradients relevant to longitudinal sampling.",
+        "Integrating trichome traits, CBDA accumulation, and hyperspectral signatures for harvest-stage assessment in CBDA-dominant medicinal cannabis (2026). Stage-resolved work linked morphology and chemistry while showing that peak observed CBDA concentration and visually later maturity criteria were not identical endpoints.",
+        "The controlled Volume 12 manuscript prohibits universal harvest-week claims and requires concentration, total content, tissue position, and developmental stage to remain separate."
+      ],
+      "evidenceLimits": [
+        "Cannabinoid developmental trajectories are genotype-, tissue-, environment-, and method-specific. Direct microscopy establishes asynchronous trichome maturation, spatial studies establish positional chemical variation, and newer stage-resolved datasets show that visual and chemical maxima need not coincide. These findings support measured local trajectories, not a universal harvest week or universal color percentage."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-238-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-238-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-238-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-239",
+      "title": "Trichome Color as a Subjective Field Indicator",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-239.json",
+      "prompts": [
+        "For \"Trichome Color as a Subjective Field Indicator\", explain the mechanism behind this objective: Use trichome color as a documented morphological observation while preventing unsupported claims that clear, cloudy, amber, or brown appearance directly measures cannabinoid concentration or defines a universal harvest point. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cloudy trichomes always contain maximum THC\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — If trichome color is used for field staging, sample the same defined flower tissue and canopy positions over time rather than switching between sugar leaves and bracts. Build a verification plan using the lesson's record set (Sample identity, Imaging, Scoring). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-239-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use trichome color as a documented morphological observation while preventing unsupported claims that clear, cloudy, amber, or brown appearance directly measures cannabinoid concentration or defines a universal harvest point.",
+            "Use the lesson mechanism or workflow: Cannabis glandular heads can appear clear, cloudy, white, yellow, amber, or brown as secretion, cuticle properties, internal material, senescence, damage, drying, illumination, and optical settings change. Color is therefore a visual phenotype, not a direct chemical assay.",
+            "Select a discriminating observation or measurement: Sample identity: Record plant, branch/inflorescence position, organ and surface, developmental date, and fresh/dried state.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-239-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cloudy trichomes always contain maximum THC: Cloudiness is an optical observation rather than a compound-specific chemical measurement.",
+            "Correct it using controlled lesson science: A 2023 cannabis microscopy study associated maturation of stalked-capitate heads with brown color development, reduced UV autofluorescence, senescence, dehiscence, collapse, and other structural changes in the tested genotypes. The same study also demonstrated asynchronous development, meaning different maturity states coexist on the same bract.",
+            "Apply the stated transfer limit: Cannabis microscopy supports relationships among trichome development, color, autofluorescence, senescence, and morphology in studied genotypes, but it does not establish a universal color-to-cannabinoid conversion. Imaging conditions and observer rules affect classification, and chemistry varies by tissue, position, development, and storage. Color can support a validated local staging system; it cannot replace chemical analysis.",
+            "Name a measurement that could distinguish the explanations: Imaging: Record microscope or lens, magnification, light source, exposure, white balance, background, focus method, and image files."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-239-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: If trichome color is used for field staging, sample the same defined flower tissue and canopy positions over time rather than switching between sugar leaves and bracts.",
+            "Record a baseline and the intervention with the same method: Sample identity: Record plant, branch/inflorescence position, organ and surface, developmental date, and fresh/dried state. | Imaging: Record microscope or lens, magnification, light source, exposure, white balance, background, focus method, and image files. | Scoring: Define color classes before counting, record number of heads per class, ambiguous/damaged heads, number of fields, observer, and inter-observer agreement where possible.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis microscopy supports relationships among trichome development, color, autofluorescence, senescence, and morphology in studied genotypes, but it does not establish a universal color-to-cannabinoid conversion. Imaging conditions and observer rules affect classification, and chemistry varies by tissue, position, development, and storage. Color can support a validated local staging system; it cannot replace chemical analysis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Sutton DB, Kim T. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high-THC cannabis inflorescences. Journal of Cannabis Research 5:12. Reported brown color development with reduced UV autofluorescence, senescence, dehiscence, asynchronous maturation, and drying-related morphology changes in the studied material.",
+        "Milay L et al. (2020). Metabolic Profiling of Cannabis Secondary Metabolites for Evaluation of Optimal Postharvest Storage Conditions. Demonstrated condition-dependent cannabinoid change after harvest, reinforcing that color cannot be equated directly with one degradation product.",
+        "The controlled Volume 12 manuscript explicitly restricts trichome color to a subjective field observation unless tissue, imaging, scoring, and matched chemistry have been locally validated."
+      ],
+      "evidenceLimits": [
+        "Cannabis microscopy supports relationships among trichome development, color, autofluorescence, senescence, and morphology in studied genotypes, but it does not establish a universal color-to-cannabinoid conversion. Imaging conditions and observer rules affect classification, and chemistry varies by tissue, position, development, and storage. Color can support a validated local staging system; it cannot replace chemical analysis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-239-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-239-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-239-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-240",
+      "title": "Cannabinoid Sampling, Testing, and Claims Discipline",
+      "canonicalFile": "content/encyclopedia/volume-12/lessons/thc-enc-240.json",
+      "prompts": [
+        "For \"Cannabinoid Sampling, Testing, and Claims Discipline\", explain the mechanism behind this objective: Build defensible cannabinoid claims from representative sampling, documented chain of custody, validated analysis, uncertainty, and language that does not overgeneralize a laboratory result beyond the submitted sample. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A certificate of analysis proves every item in the batch is chemically identical\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define the target population before collecting samples: one flower, one plant, a room, a harvest lot, or a packaged batch are different populations and require different sampling designs. Build a verification plan using the lesson's record set (Target population, Sampling plan, Chain of custody). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-240-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build defensible cannabinoid claims from representative sampling, documented chain of custody, validated analysis, uncertainty, and language that does not overgeneralize a laboratory result beyond the submitted sample.",
+            "Use the lesson mechanism or workflow: A cannabinoid laboratory result describes the submitted sample under a specific preparation and analytical method. It does not automatically establish the exact composition of every flower, plant, container, or future time point in the source batch.",
+            "Select a discriminating observation or measurement: Target population: Define the batch/lot/plant population, boundaries, size, material form, and decision the result is intended to support.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-240-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A certificate of analysis proves every item in the batch is chemically identical: A laboratory report describes the analyzed sample and its stated sampling basis, not every individual item in a lot.",
+            "Correct it using controlled lesson science: Cannabis flower is heterogeneous. Inflorescence position can affect cannabinoid composition, and a 2025 greenhouse study found substantial total-THC variation within strata, among top/middle/bottom positions, and among plants from the same cultivar batches. Representative sampling is therefore part of the measurement, not merely a logistics step.",
+            "Apply the stated transfer limit: Cannabis-specific studies establish meaningful within-plant, between-plant, position, extraction, and market-label variability, while pharmacopeial guidance emphasizes representative sampling. The exact sampling plan, acceptance limits, uncertainty treatment, and legal action rules remain jurisdiction- and program-specific. This lesson provides measurement and claims discipline, not regulatory certification.",
+            "Name a measurement that could distinguish the explanations: Sampling plan: Record number, mass, and location of increments; randomization/stratification rule; tissue included; composite procedure; excluded material; collector; date/time; and retained samples."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-240-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define the target population before collecting samples: one flower, one plant, a room, a harvest lot, or a packaged batch are different populations and require different sampling designs.",
+            "Record a baseline and the intervention with the same method: Target population: Define the batch/lot/plant population, boundaries, size, material form, and decision the result is intended to support. | Sampling plan: Record number, mass, and location of increments; randomization/stratification rule; tissue included; composite procedure; excluded material; collector; date/time; and retained samples. | Chain of custody: Record unique sample ID, container, seal where used, transfers, storage/transport conditions, hold time, and any deviations.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific studies establish meaningful within-plant, between-plant, position, extraction, and market-label variability, while pharmacopeial guidance emphasizes representative sampling. The exact sampling plan, acceptance limits, uncertainty treatment, and legal action rules remain jurisdiction- and program-specific. This lesson provides measurement and claims discipline, not regulatory certification."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Sarrafpour S et al. (2020). Cannabis Inflorescence for Medical Purposes: USP Considerations for Quality Attributes. Journal of Natural Products 83:1334–1351. Recommends representative batch sampling and identifies upper-flower selection and trichome/resin handling as sources of sampling bias.",
+        "Namdar D et al. (2018). Variation in cannabinoid and terpenoid composition by inflorescence position and extraction method. Industrial Crops and Products 113:376–382. Demonstrated positional and methodological variation relevant to representative chemical sampling.",
+        "Variability of total THC in greenhouse cultivated dried Cannabis (Scientific Reports, 2025). Quantified substantial within-stratum, top/middle/bottom, and plant-to-plant potency variability, illustrating limits of single-sample representation.",
+        "Giordano G et al. (2025). Accuracy of labeled THC potency across flower and concentrate cannabis products. Scientific Reports 15:20822. Independent Colorado retail audit found product-type-dependent disagreement between labeled and observed THC; the study is market-specific and supports rigorous sampling/testing rather than a universal labeling-error estimate."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific studies establish meaningful within-plant, between-plant, position, extraction, and market-label variability, while pharmacopeial guidance emphasizes representative sampling. The exact sampling plan, acceptance limits, uncertainty treatment, and legal action rules remain jurisdiction- and program-specific. This lesson provides measurement and claims discipline, not regulatory certification."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-240-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-240-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-240-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}
