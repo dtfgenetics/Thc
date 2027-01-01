@@ -1,4 +1,5 @@
-import {renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} from './lib/directory-presentation.mjs';
+import { pathToFileURL } from 'node:url';
+const {renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} = await import(pathToFileURL(process.cwd() + '/scripts/lib/directory-presentation.mjs').href);
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import crypto from 'node:crypto';
