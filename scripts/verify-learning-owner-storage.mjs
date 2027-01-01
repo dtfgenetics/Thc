@@ -60,7 +60,10 @@ const requirements = [
   ['Learn V3 marker', learnContent, 'data-dtf-layout="learn-v3"'],
   ['Learn Start Here route', learnContent, '/learn/start-here/'],
   ['Learn Atlas route', learnContent, '/learn/atlas/'],
-  ['Learn Atlas CTA', learnContent, 'Open the THC Living Plant Atlas']
+  ['Learn Plant Atlas destination', learnContent, 'href="/atlas/"'],
+  ['Learn directory navigation', learnContent, 'class="dtf-directory-grid"'],
+  ['Home directory navigation', homeContent, 'class="dtf-directory-grid"'],
+  ['Learn search destination', learnContent, 'href="/learn/search/"']
 ];
 
 if (['v4', 'expanded', 'visual'].includes(stage)) {
