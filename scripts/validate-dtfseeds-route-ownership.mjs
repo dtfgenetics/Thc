@@ -60,7 +60,7 @@ requireText('learningV3AtlasPrepare', 'Open the THC Living Plant Atlas', 'Learni
 requireText('learningV3Prepare', "rootVerification: 'wordpress-rest'", 'Learning V3 preparation no longer proves root storage through WordPress REST.');
 requireText('learningV3Prepare', "topicVerification: 'anonymous-public'", 'Learning V3 preparation no longer separates topic visitor proof.');
 requireText('learningStorage', "verification: 'wordpress-rest-storage'", 'Learning root storage verifier no longer proves WordPress storage.');
-requireText('learningStorage', 'Open the THC Living Plant Atlas', 'Learning root storage verifier no longer proves the Atlas affordance.');
+requireText('learningStorage', 'href="/atlas/"', 'Learning root storage verifier no longer proves the Atlas destination.');
 requireText('learningFollowupPrepare', 'Stored Learn V4 owner verification failed', 'Learning follow-up publisher no longer fails closed on V4 storage proof.');
 requireText('learningFollowupPrepare', 'Learning Visual V1 verification failed', 'Learning follow-up publisher no longer fails closed on visual storage proof.');
 requireText('learningExpanded', "storageVerification: 'success'", 'Expanded Learning references are no longer verified through stored Learn ownership.');
