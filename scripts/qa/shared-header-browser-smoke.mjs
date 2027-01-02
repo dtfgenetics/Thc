@@ -125,10 +125,10 @@ try {
     }
     await checkOverflow(page,width);
     assert.equal(await page.locator('.release-grid,.release-card').count(),0);
-    const searchLink=page.locator('.directory-search');
-    await bounds(searchLink,width,'Home search');
-    await Promise.all([page.waitForURL(url=>url.pathname==='/learn/search/'),searchLink.click()]);
-    await page.goto(origin+'/learn/search/?q=VPD');
+    const homeSearch=page.locator('form.thc-lab-search');
+    await bounds(homeSearch,width,'Home search');
+    await homeSearch.locator('input[name="q"]').fill('VPD');
+    await Promise.all([page.waitForURL(url=>url.pathname==='/learn/search/'&&url.searchParams.get('q')==='VPD'),homeSearch.locator('button[type="submit"]').click()]);
     const panel=page.locator('.search-recommendations');
     await panel.waitFor({state:'visible'});
     await bounds(panel,width,'Matching tools');
