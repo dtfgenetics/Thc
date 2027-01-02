@@ -1,4 +1,7 @@
 /* Light Lab application shell. Scoped to avoid changes to other tool routes. */
+/* Route and disclosure navigation should settle immediately: shared smooth
+   scrolling can move the target under a user's second tap. */
+html{scroll-behavior:auto}
 .lightlab-app .topin{min-height:54px;gap:8px;padding-block:8px;align-items:center}
 .lightlab-app .top .nav a{font-size:.88rem;padding:6px 9px}
 .lightlab-app .lightlab-heading{padding:18px 0 12px;background:#0d2017}
@@ -13,6 +16,14 @@
 .lightlab-view{min-width:0}
 .lightlab-view[hidden]{display:none!important}
 .lightlab-view-title{font-size:1.35rem;line-height:1.25;margin:0 0 10px;letter-spacing:-.015em}
+#lightLabQuickConnect[hidden],#lightLabCalibrationLink[hidden],#lightLabQuickMeasure[hidden],#lightLabCameraCheck[hidden]{display:none!important}
+#lightLabQuickConnect{margin:0 0 10px}
+#lightLabConnect,#lightLabCameraCheck{width:100%}
+#lightLabConnectStatus{margin:8px 0 0}
+#lightLabQuickMeasure{margin-top:10px}
+#lightLabQuickMeasure .field{margin:0}
+#lightLabCameraCheck:not([hidden]),#lightLabCalibrationLink:not([hidden]){display:inline-flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none}
+#lightLabOtherSources .lightlab-source-links{padding:10px;margin:0}
 .lightlab-source-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
 .lightlab-source-links .toolbtn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;text-align:center;text-decoration:none;white-space:normal}
 .lightlab-app .workspace,.lightlab-app .mapper{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 0 12px}
@@ -50,6 +61,20 @@
 .lightlab-app .gridwrap,.lightlab-app .table-wrap{min-width:0;max-width:100%;overflow-x:auto}
 .lightlab-app .light-log-chart{min-width:0;max-width:100%;overflow-x:auto}
 .lightlab-app input[type=file]{max-width:100%;min-width:0}
+.lightlab-grower{display:grid;gap:12px;margin:0 0 12px}
+.lightlab-grower h2{margin:0;font-size:1.15rem}
+.lightlab-grower video{width:100%;max-height:160px;object-fit:cover;border-radius:14px;background:#07170f}
+@media(min-width:700px){.lightlab-grower video{max-height:220px}}
+.lightlab-grower-readout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lightlab-grower-ppfd,.lightlab-grower-dli{margin:0;padding:14px 10px;border-radius:14px;background:#14271c;color:#f4fff7;text-align:center}
+.lightlab-grower-ppfd b,.lightlab-grower-dli b{display:block;font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.1}
+.lightlab-grower-ppfd span,.lightlab-grower-dli span{color:#c5dacc;font-size:.82rem}
+.lightlab-verdict{margin:0;padding:12px 14px;border-radius:12px;background:#eef4ef;font-weight:750}
+.lightlab-verdict[data-level="low"],.lightlab-verdict[data-level="high"]{background:#f4edc5}
+.lightlab-verdict[data-level="good"]{background:#dff1df}
+#lightLabAllowCamera{width:100%}
+#lightLabAdvanced{margin-top:4px}
+.lightlab-app [data-context-panel]{display:none}
 .lightlab-app footer{font-size:.8rem;padding-block:18px}
 @media(max-width:900px){.lightlab-app .workspace,.lightlab-app .mapper{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:840px){.lightlab-app .topin{flex-direction:row;align-items:center;justify-content:space-between}.lightlab-app .top .nav.open{top:54px}}

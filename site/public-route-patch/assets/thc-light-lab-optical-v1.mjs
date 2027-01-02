@@ -89,6 +89,37 @@ export function summarizeOpticalWindow(frames){
 // This profile is valid only in one uninterrupted capture session with the same
 // reported settings. Processed pixels are fitted empirically; never normalize
 // them by ISO/shutter or apply a universal RGB-to-lux conversion.
+// Uncalibrated phone-camera estimate for the grower flow.
+// Prefer current exposure and ISO when the browser reports them.
+// Fall back to processed brightness only when those settings are missing.
+// Never treat the result as a calibrated quantum-meter reading.
+export function exposureTimeToSeconds(exposureTime){
+ if(!Number.isFinite(exposureTime)||exposureTime<=0)return null;
+ // W3C Image Capture exposureTime is in 100 microsecond units.
+ return exposureTime*1e-4;
+}
+
+export function estimateUncalibratedCameraPpfd({mean,exposureTime,iso,aperture,nearWhiteFraction}={}){
+ if(!Number.isFinite(mean)||mean<0||mean>255)return null;
+ const saturated=Number.isFinite(nearWhiteFraction)&&nearWhiteFraction>.08;
+ const seconds=exposureTimeToSeconds(exposureTime);
+ const n=Number.isFinite(aperture)&&aperture>0?aperture:2;
+ let ppfd=null,method='brightness';
+ if(seconds&&Number.isFinite(iso)&&iso>0){
+  const lux=250*(n*n)/(seconds*(iso/100));
+  const brightnessScale=Math.min(1.4,Math.max(.35,mean/118));
+  ppfd=lux*.014334661309605815*brightnessScale;
+  method='exposure';
+ }else{
+  const linear=Math.max(0,Math.min(1,mean/255));
+  ppfd=(linear*linear)*1600;
+ }
+ if(!Number.isFinite(ppfd)||ppfd<0)return null;
+ ppfd=Math.min(3000,ppfd);
+ const rounded=ppfd<20?Math.round(ppfd):Math.round(ppfd/10)*10;
+ return {ppfd:rounded,method,saturated,status:'uncalibrated-camera-estimate'};
+}
+
 export function cameraSettingsKey(s){
  if(!s||typeof s.deviceId!=='string'||!s.deviceId||s.exposureMode!=='manual'||s.whiteBalanceMode!=='manual')return null;
  const keys=['exposureTime','iso','colorTemperature','width','height'];
