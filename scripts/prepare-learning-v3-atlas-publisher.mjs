@@ -10,7 +10,15 @@ const atlasAware = "${btn('/learn/atlas/', 'Open the THC Living Plant Atlas', tr
 
 const originalCount = source.split(original).length - 1;
 const atlasCount = source.split(atlasAware).length - 1;
-if (originalCount === 1) source = source.replace(original, atlasAware);
+const registryDirectory = source.includes('registry.directoryPresentation.thcLab') && source.includes('renderDirectoryGrid(group.tiles, artwork)');
+if (registryDirectory) {
+  const registry = JSON.parse(await readFile('data/public-navigation.json','utf8'));
+  const routes = registry.directoryPresentation.thcLab.groups.flatMap(group => group.tiles.map(tile => tile.route));
+  for (const route of ['/learn/atlas/','/learn/start-here/','/learn/infographics/','/atlas/']) {
+    if (!routes.includes(route)) throw new Error('THC Lab registry missing '+route);
+  }
+  if (registry.directoryPresentation.header.searchRoute !== '/learn/search/') throw new Error('THC Lab search route mismatch');
+} else if (originalCount === 1) source = source.replace(original, atlasAware);
 else if (atlasCount !== 1) throw new Error(`Expected one canonical Learn hero action group, found original=${originalCount}, atlasAware=${atlasCount}`);
 
 // Subject pages should scan like a reference index instead of rendering every
@@ -77,8 +85,7 @@ if (topicCheckLine && !topicCheckLine.includes('data-progressive-disclosure')) {
 
 for (const marker of [
   'data-dtf-layout="learn-v3"',
-  "btn('/learn/atlas/', 'Open the THC Living Plant Atlas', true)",
-  "btn('/learn/start-here/', 'Start here', false)",
+  ...(registryDirectory ? ['registry.directoryPresentation.thcLab'] : ["btn('/learn/atlas/', 'Open the THC Living Plant Atlas', true)", "btn('/learn/start-here/', 'Start here', false)"]),
   'data-progressive-disclosure="true"',
   'data-progressive-disclosure="true"',
   progressivePublicCheckMarker,

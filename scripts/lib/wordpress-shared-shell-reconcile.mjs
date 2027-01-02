@@ -52,15 +52,17 @@ export function replaceShell(original,type,replacement){
 }
 
 export const PUBLIC_HEADER_NAV = Object.freeze([
-  ['/','Home'], ['/seeds/','Seeds'], ['/learn/','Learn'], ['/courses/','Courses'],
-  ['/tools/','Tools'], ['/games/','Games'], ['/community/','Community'],
+  ['/','Home'], ['/learn/','THC Lab'], ['/learn/encyclopedia/','Encyclopedia'], ['/courses/','Academy'],
+  ['/tools/','Tools'], ['/atlas/','Atlases'], ['/games/','Games'], ['/seeds/','Genetics'], ['/community/','Community'],
 ].map(Object.freeze));
 
 export const PUBLIC_HEADER_DROPDOWNS = Object.freeze([
-  ['Learn', [['/learn/start-here/','Start here'],['/learn/encyclopedia/','Encyclopedia'],['/learn/infographics/','Visual library'],['/learn/search/','Search learning resources']]],
-  ['Courses', [['/learn/learning-hub/cultivation-technician-i/','Cultivation Technician I'],['/learn/learning-hub/cultivation-technician-ii/','Cultivation Technician II'],['/courses/#credentials','Credentials']]],
+  ['THC Lab', [['/learn/start-here/','Start here'],['/learn/infographics/','Visual library'],['/learn/search/','Search learning resources']]],
+  ['Academy', [['/learn/learning-hub/cultivation-technician-i/','Cultivation Technician I'],['/learn/learning-hub/cultivation-technician-ii/','Cultivation Technician II'],['/courses/#credentials','Credentials']]],
   ['Tools', [['/tools/#choose-tool','Find a tool'],['/tools/#measure','Measurement tools'],['/tools/#diagnose','Diagnostic tools'],['/tools/#learn','Learning tools']]],
-  ['Community', [['/gallery/','Photo gallery'],['/games/','Games'],['/contact/','Contact us']]],
+  ['Atlases', [['/atlas/','Plant Atlas'],['/terpene-atlas/','Terpene Atlas']]],
+  ['Genetics', [['/seeds/','Seeds'],['/breeder-pedigree/','Breeding &amp; Pedigree Builder'],['/learn/genetics-breeding/','Genetics &amp; Breeding Education']]],
+  ['Community', [['/gallery/','Photo gallery'],['/contact/','Contact us']]],
 ].map(([label,links])=>Object.freeze([label,Object.freeze(links.map(Object.freeze))])));
 
 export function assertPublicHeaderNavigation(content,{siteUrl}={}){

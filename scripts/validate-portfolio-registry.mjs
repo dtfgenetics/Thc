@@ -180,11 +180,13 @@ if (fleetArchiveDoc?.type !== 'archive-pointer' ||
 
 const canonicalNavigation = [
   { id: 'home', label: 'Home', route: '/' },
-  { id: 'seeds', label: 'Seeds', route: '/seeds/' },
-  { id: 'learn', label: 'Learn', route: '/learn/' },
-  { id: 'courses', label: 'Courses', route: '/courses/' },
+  { id: 'thc-lab', label: 'THC Lab', route: '/learn/' },
+  { id: 'encyclopedia', label: 'Encyclopedia', route: '/learn/encyclopedia/' },
+  { id: 'academy', label: 'Academy', route: '/courses/' },
   { id: 'diagnostic', label: 'Tools', route: '/tools/' },
+  { id: 'atlases', label: 'Atlases', route: '/atlas/' },
   { id: 'games', label: 'Games', route: '/games/' },
+  { id: 'genetics', label: 'Genetics', route: '/seeds/' },
   { id: 'community', label: 'Community', route: '/community/' },
   { id: 'shop', label: 'Shop', route: '/shop/' }
 ];
@@ -220,7 +222,7 @@ const labels = Array.isArray(siteNavigation) ? siteNavigation.map((item) => item
 for (const required of canonicalNavigation.map((item) => item.label)) {
   if (!labels.includes(required)) errors.push(`site-navigation-v6: required primary label '${required}' is missing`);
 }
-for (const obsolete of ['Genetics', 'Diagnostic']) {
+for (const obsolete of ['Diagnostic']) {
   if (labels.includes(obsolete)) errors.push(`site-navigation-v6: retired primary label '${obsolete}' is not allowed`);
 }
 if (!shellDoc.sectionOwnership?.courses?.includes('/courses/')) errors.push('site-navigation-v6: Courses must own /courses/');

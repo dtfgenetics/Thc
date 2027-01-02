@@ -121,8 +121,17 @@ await writeFile(join(backupDir, `learn-page-${page.id}-before.json`), `${JSON.st
 
 let content = raw(page.content);
 content = stripStyle(content, styleId);
+// Remove the entire owned disclosure, including expanded references nested inside it.
+content = content.replace(/<details class="dtf-learning-map-disclosure">[\s\S]*?<\/details>/g, '');
 content = stripMarked(content, startMarker, endMarker);
 
+const directoryLayout = content.includes('class="dtf-learn-directory"') && content.includes('data-dtf-layout="learn-v3"');
+const foundationHeading = 'Three systems explain most downstream decisions.';
+if (directoryLayout) {
+  if (!content.includes('class="dtf-directory-grid"')) throw new Error('Learning directory missing navigation');
+  const disclosure = '<details class="dtf-learning-map-disclosure"><summary>Explore the connected learning map</summary>'+mapMarkup+'</details>';
+  content = styles + '\n' + content + '\n' + disclosure;
+} else {
 if (!content.includes('class="v3"') || !content.includes('data-dtf-layout="learn-v3"') || !content.includes('dtf-learning-v3-style')) {
   throw new Error('Canonical Learning Experience V3 markers were not found; refusing to modify an unknown Learn layout.');
 }
@@ -138,7 +147,7 @@ for (const anchor of ['Choose your goal', 'path-grid', '/learn/start-here/', '/t
   if (!goalSection.includes(anchor)) throw new Error(`Learn goal chooser is missing expected anchor: ${anchor}`);
 }
 
-const foundationHeading = 'Three systems explain most downstream decisions.';
+
 const foundationAt = content.indexOf(foundationHeading, goalSectionEndExclusive);
 if (foundationAt < 0) throw new Error(`Foundation section was not found: ${foundationHeading}`);
 const foundationSectionStart = content.lastIndexOf('<section', foundationAt);
@@ -157,6 +166,10 @@ if (!(goalPosition < mapPosition && mapPosition < foundationPosition)) {
   throw new Error(`Learning hierarchy order is invalid: goal=${goalPosition}, map=${mapPosition}, foundation=${foundationPosition}`);
 }
 
+}
+const verificationMarkers = [styleId, 'data-dtf-learning-map="v4"', mapHeading, ...(directoryLayout ? ['class="dtf-directory-grid"'] : [goalHeading, foundationHeading])];
+for (const marker of verificationMarkers) if (!content.includes(marker)) throw new Error('Learning V4 missing '+marker);
+
 if (apply) {
   await request(`/wp-json/wp/v2/pages/${page.id}`, { method: 'POST', body: JSON.stringify({ content, status: 'publish' }) });
 
@@ -168,7 +181,7 @@ if (apply) {
       signal: AbortSignal.timeout(60_000)
     });
     const html = await response.text();
-    if (response.ok && html.includes('data-dtf-layout="learn-v3"') && html.includes(styleId) && html.includes('data-dtf-learning-map="v4"') && html.includes(goalHeading) && html.includes(mapHeading) && html.includes(foundationHeading)) {
+    if (response.ok && html.includes('data-dtf-layout="learn-v3"') && verificationMarkers.every(marker => html.includes(marker))) {
       verified = true;
       break;
     }

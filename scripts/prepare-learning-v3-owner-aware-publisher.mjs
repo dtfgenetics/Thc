@@ -9,8 +9,7 @@ let source = await readFile(sourcePath, 'utf8');
 // Learning V3 must never fill public educational image slots by loosely keyword-
 // matching the WordPress media library. Generic Learning media may only come from
 // the dedicated approved-learning visual family. Strain cards are intentionally
-// excluded here: the dedicated homepage release-card reconciler owns those exact
-// product images after the Learning transaction. Missing educational matches must
+// excluded here: strain cards are not part of the homepage during the sales hold. Missing educational matches must
 // fall through to the publisher's image-less placeholder.
 const originalMediaChooser = `function chooseMedia(media, groups, used = new Set()) {
   for (const group of groups) {
@@ -200,6 +199,6 @@ console.log(JSON.stringify({
   progressiveTopicVerification: source.includes('data-progressive-disclosure="true"'),
   mediaSelection: 'approved-learning-only',
   relatedMediaSelection: 'approved-learning-only',
-  strainCardsOwnedBy: 'homepage-release-reconciler',
+  strainCardsOwnedBy: 'none-on-home-during-sales-hold',
   imageLessFallback: true
 }, null, 2));

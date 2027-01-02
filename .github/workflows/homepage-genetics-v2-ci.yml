@@ -10,6 +10,9 @@ on:
       - 'scripts/rebuild-wordpress-learning-experience-v3.mjs'
       - 'scripts/test-learning-v3-home-sales-hold.mjs'
       - 'scripts/test-home-owner-usability.mjs'
+      - 'site/wordpress/pages/home.html'
+      - 'scripts/test-home-sales-hold.mjs'
+      - 'scripts/apply-learning-visual-v1.mjs'
       - 'scripts/lib/reviewed-genetics-media.mjs'
       - 'scripts/test-reviewed-genetics-media.mjs'
       - 'scripts/verify-home-release-artwork.mjs'
@@ -59,9 +62,8 @@ jobs:
           bash -n scripts/run-learning-v3-connected-production.sh
           grep -Fq 'data-dtf-home-genetics-v2' scripts/finalize-wordpress-home-genetics-art.mjs
           grep -Fq 'Current releases, shown with the real strain cards.' scripts/finalize-wordpress-home-genetics-art.mjs
-          grep -Fq 'dtf-strain-card-blue-mango-f2-regular' scripts/run-learning-v3-production.mjs
-          grep -Fq 'dtf-strain-card-blue-mango-f2-feminized' scripts/run-learning-v3-production.mjs
-          grep -Fq 'dtf-strain-card-blue-bubblegum-f1-regular' scripts/run-learning-v3-production.mjs
+          grep -Fq 'Learning V3 canonical THC Lab homepage source contract drifted' scripts/run-learning-v3-production.mjs
+          node scripts/test-home-sales-hold.mjs
           grep -Fq 'WordPress hierarchical pages may legitimately reuse a leaf slug under different parents.' scripts/run-learning-v3-production.mjs
           grep -Fq 'Number(page.parent || 0) === Number(parent || 0)' scripts/run-learning-v3-production.mjs
           grep -Fq 'dtf-strain-card-mango-bubbles-f1-regular' scripts/finalize-wordpress-home-genetics-art.mjs
@@ -183,18 +185,12 @@ jobs:
           async function ensurePage(slug, title, parent = 0) {
             const existing = await getPage(slug);
             if (existing) return existing;`;
-          const releaseBlock=`const releaseImages = {
-            mangoRegular: chooseMedia(media, [['flower', 'anatomy'], ['trichome']], used) || fallbackHero,
-            mangoFem: chooseMedia(media, [['trichome'], ['flower']], used) || fallbackHero,
-            bubblegum: chooseMedia(media, [['sex', 'expression'], ['genetics']], used) || fallbackHero
-          };`;
-          const hero=`<div class="hero-media">${'${'}img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div>`;
-          const releaseCss='.v3 .release img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}';
           if(!publisher.includes(pageLookup)) throw new Error('V3 global-slug page lookup patch target drifted.');
-          if(!publisher.includes(releaseBlock)) throw new Error('V3 release-image patch target drifted.');
-          if(!publisher.includes(hero)) throw new Error('V3 Home hero patch target drifted.');
-          if(!publisher.includes(releaseCss)) throw new Error('V3 release CSS patch target drifted.');
-          console.log('Learning V3 parent-namespace and reviewed-genetics patch targets are stable.');
+          if(!publisher.includes("const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');") ||
+             !publisher.includes('await loadDirectoryPresentation()') ||
+             !publisher.includes('renderDirectoryGrid(registry.directoryPresentation.home, artwork)')) throw new Error('Canonical Home source read drifted.');
+          if(!publisher.includes('refusing to publish stale homepage seed listings')) throw new Error('Canonical Home sales-hold guard drifted.');
+          console.log('Learning V3 parent-namespace and single canonical Home source contracts are stable.');
           NODE
 
       - name: Verify genetics artwork survives education media filtering

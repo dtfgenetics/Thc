@@ -34,6 +34,9 @@ for (const token of [
   'min-height:44px',
   'scroll-padding-top:',
   '--dtf-ux-reading:72ch',
+  '--dtf-ux-heading-leading:1.12',
+  '.v3 .feature{min-height:0!important}',
+  '.v3 .hero{padding-block:clamp(28px,7vw,48px)!important}',
   '--dtf-ux-max:var(--dtf-layout-max,1360px)',
   '--dtf-ux-section:var(--dtf-layout-section,clamp(56px,7vw,92px))',
   'text-wrap:balance',
@@ -48,7 +51,7 @@ for (const token of [
   'aria-expanded="false"',
   'aria-controls="dtf-global-primary-nav"',
   "event.key==='Escape'",
-  "if(window.innerWidth>1120)setOpen(false)",
+  "if(window.innerWidth>1259)setOpen(false)",
   'SITEWIDE_MOBILE_POLISH_STYLE_TAG',
 ]) requireToken(header, token, 'header');
 
@@ -58,7 +61,7 @@ for (const token of [
   'href="/tools/">Tools</a>',
 ]) requireToken(footer, token, 'footer');
 
-const canonicalLabels = ['Home','Seeds','Learn','Courses','Tools','Games','Community','Shop'];
+const canonicalLabels = ['Home','THC Lab','Encyclopedia','Academy','Tools','Atlases','Games','Genetics','Community','Shop'];
 for (const [label, nav] of [['public-navigation', publicNav.primaryNavigation], ['site-navigation-v6', siteNav.primaryNavigation], ['site-registry', siteRegistry.information_architecture?.canonical_primary_navigation]]) {
   const labels = (nav || []).map(item => item.label);
   if (JSON.stringify(labels) !== JSON.stringify(canonicalLabels)) failures.push(`${label}: canonical labels drifted: ${JSON.stringify(labels)}`);
@@ -66,7 +69,7 @@ for (const [label, nav] of [['public-navigation', publicNav.primaryNavigation], 
 
 const registryFamilies = siteRegistry.information_architecture?.route_families || [];
 for (const required of canonicalLabels) {
-  const route = required === 'Home' ? '/' : `/${required.toLowerCase()}/`;
+  const route = ({ Home: '/', 'THC Lab': '/learn/', Encyclopedia: '/learn/encyclopedia/', Academy: '/courses/', Genetics: '/seeds/', Atlases: '/atlas/' })[required] || `/${required.toLowerCase()}/`;
   if (!registryFamilies.some(item => item.root === route)) failures.push(`site-registry: missing canonical route family ${route}`);
 }
 
@@ -82,18 +85,20 @@ const scriptMatch = header.match(/const SITEWIDE_HEADER_SCRIPT=String\.raw`([^\x
 if (!scriptMatch) failures.push('Unable to locate shared header runtime');
 else {
   const links = [
-    ['/', 'home'], ['/seeds/', ''], ['/learn/', 'learn'], ['/courses/', 'courses'],
-    ['/tools/', 'tools'], ['/games/', ''], ['/community/', 'community'],
+    ['/', 'home'], ['/learn/', 'thc-lab'], ['/learn/encyclopedia/', 'encyclopedia'], ['/courses/', 'academy'],
+    ['/tools/', 'tools'], ['/atlas/', 'atlases'], ['/games/', 'games'], ['/seeds/', 'genetics'], ['/community/', 'community'],
   ];
   const cases = [
     ['/', '/'], ['/seeds/blue-mango/', '/seeds/'], ['/learn/search/', '/learn/'],
-    ['/learn/encyclopedia/topic/', '/learn/'], ['/learn/learning-hub/', '/courses/'],
+    ['/learn/encyclopedia/topic/', '/learn/encyclopedia/'], ['/learn/learning-hub/', '/courses/'],
     ['/learn/learning-hub/technician-i/lesson/', '/courses/'],
     ['/courses/', '/courses/'], ['/games/high-land/', '/games/'],
     ['/gallery/', '/community/'], ['/shop/', null], ['/cart/', null],
     ['/checkout/', null], ['/my-account/', null], ['/unknown/', null],
-    ...publicNav.tools.filter(item => item.route).map(item => [item.route, '/tools/']),
+    ...publicNav.tools.filter(item => item.route && !/^\/(atlas|terpene-atlas|breeder-pedigree)\/$/.test(item.route)).map(item => [item.route, '/tools/']),
     ['/science-labs/', '/tools/'], ['/anatomy-explorer/', '/tools/'],
+    ['/atlas/', '/atlas/'], ['/terpene-atlas/', '/atlas/'], ['/breeder-pedigree/', '/seeds/'],
+    ['/learn/genetics-breeding/', '/seeds/'], ['/learn/start-here/', '/learn/'],
   ];
   for (const [pathname, expected] of cases) {
     const anchors = links.map(([href, group]) => {
@@ -227,10 +232,12 @@ if (scriptMatch) {
 // Test rendered native markup, not a hand-written substitute.
 const navHtml = SITEWIDE_HEADER_HTML.match(/<nav id="dtf-global-primary-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
 const expectedGroups = {
-  Learn: ['/learn/start-here/', '/learn/encyclopedia/', '/learn/infographics/', '/learn/search/'],
-  Courses: ['/learn/learning-hub/cultivation-technician-i/', '/learn/learning-hub/cultivation-technician-ii/', '/courses/#credentials'],
+  'THC Lab': ['/learn/start-here/', '/learn/infographics/', '/learn/search/'],
+  Academy: ['/learn/learning-hub/cultivation-technician-i/', '/learn/learning-hub/cultivation-technician-ii/', '/courses/#credentials'],
   Tools: ['/tools/#choose-tool', '/tools/#measure', '/tools/#diagnose', '/tools/#learn'],
-  Community: ['/gallery/', '/games/', '/contact/'],
+  Atlases: ['/atlas/', '/terpene-atlas/'],
+  Genetics: ['/seeds/', '/breeder-pedigree/', '/learn/genetics-breeding/'],
+  Community: ['/gallery/', '/contact/'],
 };
 const groupMarkup = [...navHtml.matchAll(/<details class="dtf-global-nav-disclosure"><summary aria-label="More ([^"]+) destinations">[\s\S]*?<\/summary><div class="dtf-global-nav-panel">([\s\S]*?)<\/div><\/details>/g)];
 if (JSON.stringify(groupMarkup.map(match=>match[1]))!==JSON.stringify(Object.keys(expectedGroups))) failures.push('Native category disclosures missing or reordered');
@@ -262,7 +269,7 @@ const stripDetails = markup => {
 };
 const topLevel = stripDetails(navHtml);
 const primaryLinks = [...topLevel.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match=>[match[1],match[2]]);
-if (JSON.stringify(primaryLinks)!==JSON.stringify([['/','Home'],['/seeds/','Seeds'],['/learn/','Learn'],['/courses/','Courses'],['/tools/','Tools'],['/games/','Games'],['/community/','Community']])) failures.push('Direct public navigation changed or commerce became visible');
+if (JSON.stringify(primaryLinks)!==JSON.stringify([['/','Home'],['/learn/','THC Lab'],['/learn/encyclopedia/','Encyclopedia'],['/courses/','Academy'],['/tools/','Tools'],['/atlas/','Atlases'],['/games/','Games'],['/seeds/','Genetics'],['/community/','Community']])) failures.push('Direct public navigation changed or commerce became visible');
 if (/<(?:a|details|summary)\b[^>]*\brole="(?:menu|menuitem|menubar)"/.test(navHtml)) failures.push('Site navigation must use ordinary links and native disclosures, not application menu roles');
 for (const token of [
   '.dtf-global-header .dtf-global-nav-disclosure:not([open])>.dtf-global-nav-panel{display:none!important}',

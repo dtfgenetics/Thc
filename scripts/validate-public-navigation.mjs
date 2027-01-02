@@ -61,11 +61,13 @@ try {
 assert(!wordpressNavigationRepair.includes("['Shop', '/shop/']"), 'WordPress presentation repair must not reinsert Shop in primary nav');
 const canonicalPrimary = [
   { id: 'home', label: 'Home', route: '/' },
-  { id: 'seeds', label: 'Seeds', route: '/seeds/' },
-  { id: 'learn', label: 'Learn', route: '/learn/' },
-  { id: 'courses', label: 'Courses', route: '/courses/' },
+  { id: 'thc-lab', label: 'THC Lab', route: '/learn/' },
+  { id: 'encyclopedia', label: 'Encyclopedia', route: '/learn/encyclopedia/' },
+  { id: 'academy', label: 'Academy', route: '/courses/' },
   { id: 'diagnostic', label: 'Tools', route: '/tools/' },
+  { id: 'atlases', label: 'Atlases', route: '/atlas/' },
   { id: 'games', label: 'Games', route: '/games/' },
+  { id: 'genetics', label: 'Genetics', route: '/seeds/' },
   { id: 'community', label: 'Community', route: '/community/' },
   { id: 'shop', label: 'Shop', route: '/shop/' }
 ];
@@ -84,10 +86,10 @@ for (let index = 0; index < canonicalPrimary.length; index += 1) {
 }
 
 const primaryLabels = shell.primaryNavigation.map((item) => item.label);
-for (const required of ['Home', 'Seeds', 'Learn', 'Courses', 'Tools', 'Games', 'Community', 'Shop']) {
+for (const required of ['Home', 'THC Lab', 'Encyclopedia', 'Academy', 'Tools', 'Atlases', 'Games', 'Genetics', 'Community', 'Shop']) {
   assert(primaryLabels.includes(required), `required primary label '${required}' must appear in the V6 primary navigation`);
 }
-for (const obsolete of ['Genetics', 'Diagnostic']) {
+for (const obsolete of ['Diagnostic']) {
   assert(!primaryLabels.includes(obsolete), `retired primary label '${obsolete}' must not appear in the V6 primary navigation`);
 }
 
@@ -115,28 +117,29 @@ for (const rel of deployableShellFiles) {
     if (hrefIndex < 0) continue;
     const linkTail = normalizedPrimary.slice(hrefIndex, hrefIndex + 220);
     assert(linkTail.includes(`>${item.label}</a>`), `${rel} primary navigation route ${item.route} must be labeled ${item.label}`);
-    assert(hrefIndex > lastIndex, `${rel} primary navigation order must match the canonical eight-section sequence`);
+    assert(hrefIndex > lastIndex, `${rel} primary navigation order must match the canonical nine-section sequence`);
     lastIndex = hrefIndex;
   }
 
-  assert(!/>\s*Genetics\s*<\/a>/i.test(primary), `${rel} still exposes retired primary label Genetics`);
   assert(!/>\s*Diagnostic\s*<\/a>/i.test(primary), `${rel} still exposes retired primary label Diagnostic`);
 }
 
 for (const [label, source] of [['v5 WordPress header', headerV5], ['v6 WordPress header', headerV6]]) {
-  assert(source.includes('data-dtf-sitewide-header="canonical-five-v1"'), `${label} must retain the deployed compatibility marker while rendering the canonical eight-section header`);
+  assert(source.includes('data-dtf-sitewide-header="canonical-five-v1"'), `${label} must retain the deployed compatibility marker while rendering the canonical nine-section header`);
   for (const item of canonicalPrimary) {
     if (item.route === '/shop/') continue;
+    // The v5 template is retained only as the base style source for v6; its markup is not rendered.
+    if (label === 'v5 WordPress header' && ['/learn/encyclopedia/', '/atlas/'].includes(item.route)) continue;
     assert(source.includes(`href="${item.route}"`), `${label} must include primary route ${item.route}`);
   }
   assert(!source.includes('href="/shop/" data-dtf-nav-group="shop"'), `${label} must not expose Shop during sales hold`);
   assert(!source.includes('href="/cart/" aria-label="Cart"'), `${label} must not expose Cart during sales hold`);
 }
 assert(headerV6.includes("if(group==='home')active=path==='/';"), 'v6 WordPress header must activate Home only at the root route');
-assert(headerV6.includes("else if(group==='courses')active=/^\\/(courses|learn\\/learning-hub)\\//.test(path);"), 'v6 WordPress header must map Learning Hub course routes into Courses');
+assert(headerV6.includes("else if(group==='academy')active=/^\\/(courses|learn\\/learning-hub)\\//.test(path);"), 'v6 WordPress header must map Learning Hub course routes into Academy');
 assert(headerV6.includes("else if(group==='community')active=/^\\/(community|gallery)\\//.test(path);"), 'v6 WordPress header must map Gallery into Community');
 assert(headerV5.includes("if(group==='home')active=path==='/';"), 'v5 compatibility header must activate Home only at the root route');
-assert(headerV5.includes("else if(group==='courses')active=/^\\/(courses|learn\\/learning-hub)\\//.test(path);"), 'v5 compatibility header must map Learning Hub course routes into Courses');
+assert(headerV5.includes("else if(group==='academy')active=/^\\/(courses|learn\\/learning-hub)\\//.test(path);"), 'v5 compatibility header must map Learning Hub course routes into Academy');
 
 assert(shell.sectionOwnership?.courses?.includes('/courses/'), 'Courses must own /courses/');
 assert(shell.sectionOwnership?.courses?.includes('/learn/learning-hub/'), 'Courses must own historical Learning Hub course URLs');

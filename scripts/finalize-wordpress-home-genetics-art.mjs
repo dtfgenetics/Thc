@@ -1,4 +1,11 @@
 import process from 'node:process';
+import { readFileSync } from 'node:fs';
+
+// Historical manual recovery must never restore release listings while current Home is on hold.
+const canonicalHome = readFileSync('site/wordpress/pages/home.html','utf8');
+if (/Seed sales temporarily on hold/i.test(canonicalHome) || canonicalHome.includes('data-dtf-home-design="thc-lab-v1"')) {
+  throw new Error('Historical homepage strain-art writer disabled during the seed-sales hold.');
+}
 
 const siteUrl = (process.env.WP_SITE_URL || 'https://dtfseeds.com').replace(/\/$/, '');
 const username = process.env.WP_API_USERNAME || '';

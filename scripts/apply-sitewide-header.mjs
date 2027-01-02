@@ -85,11 +85,14 @@ function verifyDocument(source, rel) {
   }
   const canonicalNavTokens = [
     ['href="/" data-dtf-nav-group="home">Home</a>', 'Home'],
-    ['href="/seeds/">Seeds</a>', 'Seeds'],
-    ['href="/learn/" data-dtf-nav-group="learn">Learn</a>', 'Learn'],
-    ['href="/courses/" data-dtf-nav-group="courses">Courses</a>', 'Courses'],
+    ['href="/learn/" data-dtf-nav-group="thc-lab">THC Lab</a>', 'THC Lab'],
+    ['href="/learn/encyclopedia/" data-dtf-nav-group="encyclopedia">Encyclopedia</a>', 'Encyclopedia'],
+    ['href="/courses/" data-dtf-nav-group="academy">Academy</a>', 'Academy'],
     ['href="/tools/" data-dtf-nav-group="tools">Tools</a>', 'Tools'],
-    ['href="/games/">Games</a>', 'Games'],
+    ['href="/atlas/" data-dtf-nav-group="atlases">Atlases</a>', 'Atlases'],
+    ['href="/games/" data-dtf-nav-group="games">Games</a>', 'Games'],
+    ['href="/seeds/" data-dtf-nav-group="genetics">Genetics</a>', 'Genetics'],
+    ['href="/seeds/" data-dtf-nav-secondary="true">Seeds</a>', 'Seeds'],
     ['href="/community/" data-dtf-nav-group="community">Community</a>', 'Community'],
   ];
   if (['/shop/', '/cart/', '/checkout/', '/my-account/'].some(route => SITEWIDE_HEADER_HTML.includes(`href="${route}"`))) {

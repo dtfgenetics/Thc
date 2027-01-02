@@ -12,6 +12,13 @@ on:
       - site/public-route-patch/atlas/**
       - site/public-route-patch/terpene-atlas/**
       - data/public-navigation.json
+      - data/directory-artwork.json
+      - site/public-route-patch/directory-artwork/**
+      - scripts/lib/directory-presentation.mjs
+      - scripts/render-public-directory-artwork.mjs
+      - scripts/test/directory-presentation.test.mjs
+      - scripts/directory_artwork_scope.py
+      - scripts/test-directory-artwork-scope.py
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
       - games/grow-room-defense/**
@@ -73,6 +80,13 @@ on:
       - scripts/reconcile-project-os-deployment.mjs
       - scripts/verify-project-os-release-fingerprint-live.mjs
       - data/public-navigation.json
+      - data/directory-artwork.json
+      - site/public-route-patch/directory-artwork/**
+      - scripts/lib/directory-presentation.mjs
+      - scripts/render-public-directory-artwork.mjs
+      - scripts/test/directory-presentation.test.mjs
+      - scripts/directory_artwork_scope.py
+      - scripts/test-directory-artwork-scope.py
       - docs/ATLAS_ROUTE_OWNERSHIP.md
       - scripts/validate-atlas-route-ownership.mjs
       - scripts/validate-crossword-release-source.mjs
@@ -890,6 +904,15 @@ jobs:
           }
           JSON
 
+      - name: Render canonical directory artwork in staged release
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/test/directory-presentation.test.mjs
+          python3 scripts/test-directory-artwork-scope.py
+          node scripts/render-public-directory-artwork.mjs release
+          node scripts/render-public-directory-artwork.mjs release --check
+
       - name: Apply approved sitewide header to release HTML
         shell: bash
         run: |
@@ -905,8 +928,11 @@ jobs:
             grep -Fq 'dtf-shared-footer-v6-style' "$file"
             grep -Fq '>Home</a>' "$file"
             grep -Fq '>Seeds</a>' "$file"
-            grep -Fq '>Learn</a>' "$file"
-            grep -Fq '>Courses</a>' "$file"
+            grep -Fq '>THC Lab</a>' "$file"
+            grep -Fq '>Academy</a>' "$file"
+            grep -Fq '>Encyclopedia</a>' "$file"
+            grep -Fq '>Atlases</a>' "$file"
+            grep -Fq '>Genetics</a>' "$file"
             grep -Fq '>Tools</a>' "$file"
             grep -Fq '>Games</a>' "$file"
             grep -Fq '>Community</a>' "$file"

@@ -67,6 +67,11 @@ function stripStyle(content, id) {
 
 function markRoot(content, layout) {
   const withoutDuplicate = String(content || '').replace(/\sdata-dtf-visual=["']v1["']/g, '');
+  if (layout === "home-v3") {
+    const home = `<main class="dtf-home-v2" data-dtf-layout="home-v3" data-dtf-home-design="thc-lab-v1">`;
+    if (withoutDuplicate.includes(home)) return withoutDuplicate.replace(home, home.slice(0, -1) + ` data-dtf-visual="v1">`);
+    throw new Error("Missing canonical THC Lab homepage root for visual migration");
+  }
   const exact = `<div class="v3" data-dtf-layout="${layout}">`;
   if (withoutDuplicate.includes(exact)) {
     return withoutDuplicate.replace(exact, `<div class="v3 dtf-v1" data-dtf-layout="${layout}" data-dtf-visual="v1">`);
@@ -94,7 +99,8 @@ const targets = [
     layout: 'home-v3',
     required: [
       'Genetics first. Learn the plant behind the pack.',
-      'Blue Mango F2 Regular DTF Genetics strain card',
+      'data-dtf-home-design="thc-lab-v1"',
+      'class="lab-group"',
       '/seeds/',
       '/learn/',
       '/tools/',

@@ -1,3 +1,4 @@
+import {loadDirectoryPresentation,renderDirectorySection} from './lib/directory-presentation.mjs';
 import dns from 'node:dns';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -250,10 +251,12 @@ await writeFile(
 // owners may be declared read-only through DTF_PRESERVE_PAGE_SLUGS. Those routes
 // must already exist and remain published, but this reconciler will never create,
 // retitle, replace, or republish their page bodies.
+const presentation = await loadDirectoryPresentation();
 const prepared = [];
 for (const [slug, title] of pageDefinitions) {
   const sourcePath = join(contentDir, `${slug}.html`);
-  const content = await readFile(sourcePath, 'utf8');
+  let content = await readFile(sourcePath, 'utf8');
+  if (slug === 'community') content = renderDirectorySection(content, 'community', presentation);
   if (!content.trim()) throw new Error(`Missing or empty content file: ${sourcePath}`);
   for (const phrase of forbiddenPhrases) {
     if (content.toLowerCase().includes(phrase.toLowerCase())) {
@@ -262,12 +265,18 @@ for (const [slug, title] of pageDefinitions) {
   }
 
   const page = await getCanonicalPageBySlug(slug);
-  // Seed sales are suspended. Keep the exact shop owner in draft when it is
-  // intentionally hidden; a broad content sync must never republish commerce.
-  if (slug === 'shop' && !page) {
-    throw new Error('Canonical /shop/ owner missing; refusing to generate a new Shop page during seed-sales hold');
+  // Seed sales are suspended. A missing or unpublished Shop owner may be created
+  // or published only as the informational sales-hold page from shop.html.
+  // Commerce markup (product, cart or checkout links) is never published here.
+  const shopHoldSource = slug === 'shop' && /Seed sales are temporarily on hold\./i.test(content);
+  const shopSourceHasCommerce = slug === 'shop' && /href\s*=\s*["']\/(?:product|cart|checkout)(?:\/|\?|["'])/i.test(content);
+  if (slug === 'shop' && !page && (!shopHoldSource || shopSourceHasCommerce)) {
+    throw new Error('Canonical /shop/ owner missing and shop.html is not an informational sales-hold page; refusing to generate a Shop page during seed-sales hold');
   }
-  const suspendedShopDraft = slug === 'shop' && page?.status === 'draft';
+  if (slug === 'shop' && page && page.status !== 'publish' && (!shopHoldSource || shopSourceHasCommerce)) {
+    throw new Error(`Canonical /shop/ owner page ${page.id} is ${page.status} and shop.html is not an informational sales-hold page; refusing to republish commerce`);
+  }
+  const suspendedShopDraft = false;
   const preserved = preservePageSlugs.has(slug) || suspendedShopDraft;
   if (preserved && !page) {
     throw new Error(`Delegated WordPress /${slug}/ owner is missing; refusing to create it from the broad canonical lane`);

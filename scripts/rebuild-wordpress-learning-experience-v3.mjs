@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+const {loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} = await import(pathToFileURL(process.cwd() + '/scripts/lib/directory-presentation.mjs').href);
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import crypto from 'node:crypto';
@@ -20,6 +22,8 @@ const apply = String(process.env.APPLY_LEARNING_V3 || '').toLowerCase() === 'tru
 const backupRoot = process.env.BACKUP_ROOT || '/tmp/dtf-learning-v3';
 const topicPath = process.env.TOPIC_LITERATURE_PATH || join(process.cwd(), 'site/wordpress/education/topic-literature.json');
 if (!username || !password) throw new Error('WP_API_USERNAME and WP_API_PASSWORD are required');
+// Fail before any WordPress request if directory artwork is unavailable.
+await loadDirectoryPresentation();
 
 const auth = `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const headers = { Authorization: auth, Accept: 'application/json', 'User-Agent': 'DTFSeeds-Learning-V3/1.0' };
@@ -114,11 +118,34 @@ async function ensurePage(slug, title, parent = 0) {
 }
 
 async function updatePage(page, content, title) {
+  // WordPress stores plain-text titles and HTML text with equivalent entity spellings
+  // (for example "Plant Biology & Anatomy" can come back as "Plant Biology &amp; Anatomy"
+  // or "Plant Biology &#038; Anatomy"). Exact byte comparison then fails even though the
+  // stored page is the content that was written. Compare after canonicalizing only those
+  // equivalent spellings, and report the first difference when verification still fails.
+  function canonicalStoredText(value) {
+    return String(value ?? '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/&#0*38;|&#x0*26;|&amp;/gi, '&')
+      .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+      .replace(/&#0*34;|&#x0*22;|&quot;/gi, '"');
+  }
+  function storedTextMatches(stored, expected) {
+    return stored === expected || canonicalStoredText(stored) === canonicalStoredText(expected);
+  }
+  function firstStoredDifference(stored, expected) {
+    const a = canonicalStoredText(stored);
+    const b = canonicalStoredText(expected);
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
+    return `first difference at ${i}: stored=${JSON.stringify(a.slice(Math.max(0, i - 40), i + 80))} expected=${JSON.stringify(b.slice(Math.max(0, i - 40), i + 80))} (stored length ${a.length}, expected length ${b.length})`;
+  }
+
   if (!page?.id || !apply) return;
   if (typeof page?.content?.raw !== 'string' || typeof page?.title?.raw !== 'string') {
     throw new Error(`Learning V3 page ${page.id} lacks authoritative edit-context content/title; refusing to mutate.`);
   }
-  if (page.content.raw === content && page.title.raw === title && page.status === 'publish') {
+  if (storedTextMatches(page.content.raw, content) && storedTextMatches(page.title.raw, title) && page.status === 'publish') {
     console.log(`Learning V3 page ${page.id} (${page.slug}) already matches desired stored state; skipping redundant WordPress mutation.`);
     return;
   }
@@ -139,8 +166,11 @@ async function updatePage(page, content, title) {
   });
   const {body:stored} = await request(`/wp-json/wp/v2/pages/${pageId}?context=edit`);
   if (Number(stored?.id) !== pageId || stored?.status !== 'publish' ||
-      stored?.content?.raw !== content || stored?.title?.raw !== title) {
-    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification; stop publication and retain recovery snapshot.`);
+      !storedTextMatches(stored?.content?.raw, content) || !storedTextMatches(stored?.title?.raw, title)) {
+    const detail = !storedTextMatches(stored?.title?.raw, title)
+      ? `title ${firstStoredDifference(stored?.title?.raw, title)}`
+      : `content ${firstStoredDifference(stored?.content?.raw, content)}`;
+    throw new Error(`Learning V3 page ${page.id} failed exact stored-content verification (${detail}); stop publication and retain recovery snapshot.`);
   }
 }
 
@@ -334,61 +364,39 @@ function topicImage(topic, reserve = true) {
 
 const topicImages = Object.fromEntries(topics.map(topic => [topic.id, topicImage(topic)]));
 const fallbackHero = chooseMedia(media, [['plant', 'anatomy'], ['whole', 'plant'], ['flower', 'anatomy']], used) || Object.values(topicImages).find(Boolean) || null;
-const releaseImages = {
-  mangoRegular: chooseMedia(media, [['flower', 'anatomy'], ['trichome']], used) || fallbackHero,
-  mangoFem: chooseMedia(media, [['trichome'], ['flower']], used) || fallbackHero,
-  bubblegum: chooseMedia(media, [['sex', 'expression'], ['genetics']], used) || fallbackHero
-};
-
 const route = id => topicById[id]?.route || '/learn/';
 const title = id => topicById[id]?.title || id;
 const summary = id => topicById[id]?.summary || '';
-
-function releaseCard({ tag, name, lineage, href, image }) {
-  return `<article class="release">${img(image, `${name} genetics reference`, { ratio: '16/10', sizes: '(max-width: 620px) calc(100vw - 48px), (max-width: 980px) 45vw, 370px' })}<div class="release-copy"><span class="pill">${esc(tag)}</span><h3>${esc(name)}</h3><p><strong>${esc(lineage)}</strong></p>${textLink(href, 'Open release')}</div></article>`;
-}
 
 function subjectMini(topic) {
   return `<article class="subject-mini"><span class="pill">THC subject</span><h3>${esc(topic.title)}</h3><p>${esc(topic.summary)}</p>${textLink(topic.route, 'Open subject')}</article>`;
 }
 
-function buildHome() {
-  const biology = topicById['plant-biology'];
-  const environment = topicById['environment-vpd'];
-  const nutrition = topicById['nutrition-media'];
-  return `${css}<div class="v3" data-dtf-layout="home-v3">
-  <section class="hero"><div class="wrap hero-grid"><div><p class="kicker">DTF Genetics · Dream the Future</p><h1>Genetics first. Learn the plant behind the pack.</h1><p class="lede">Explore our genetics library, education, tools, games and community.</p><nav class="home-task-nav" aria-label="Explore DTF Genetics"><h2>What would you like to do?</h2><div class="home-task-grid">${btn('/learn/', 'Learn', true)}${btn('/courses/', 'Take a course', false)}${btn('/tools/', 'Find a tool', false)}${btn('/seeds/', 'Genetics library', false)}${btn('/games/', 'Play games', false)}${btn('/community/', 'Community', false)}</div></nav></div><div class="hero-media">${img(fallbackHero, 'DTF Genetics and Teaching Healthy Cultivation plant science', { ratio: '1/1', eager: true })}</div></div></section>
-
-  <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Current releases</p><h2>Current genetics stay simple and direct.</h2></div><p>Seed sales are temporarily on hold. These genetics profiles provide lineage and breeding context; purchasing is unavailable.</p></div><div class="release-grid">${releaseCard({ tag: 'F2 · Regular', name: 'Blue Mango', lineage: 'Somango XXL × Blueberry Butcher', href: '/seeds/blue-mango/', image: releaseImages.mangoRegular })}${releaseCard({ tag: 'F2 · Feminized', name: 'Blue Mango', lineage: 'Somango XXL × Blueberry Butcher', href: '/seeds/blue-mango/', image: releaseImages.mangoFem })}${releaseCard({ tag: 'F1 · Regular', name: 'Blue Bubblegum', lineage: 'Bubblegum Kush × Blueberry Butcher', href: '/seeds/blue-bubblegum/', image: releaseImages.bubblegum })}</div><div class="actions light-actions">${btn('/seeds/', 'Read genetics context', true)}<span class="v3-sales-hold" role="status">Seed sales temporarily on hold</span></div></div></section>
-
-  <section class="section dark"><div class="wrap"><div class="heading"><div><p class="eyebrow">Teaching Healthy Cultivation</p><h2>Understand the systems that control the plant.</h2></div><p>Browse featured plant-science topics or open the learning library.</p></div><details class="home-disclosure"><summary>Explore featured learning topics</summary><div class="primary-grid"><article class="feature">${img(topicImages[biology.id] || fallbackHero, biology.title, { ratio: '16/10' })}<div class="feature-copy"><span class="pill">Foundation 01</span><h3>${esc(biology.title)}</h3><p>${esc(biology.summary)}</p>${textLink(biology.route, 'Open plant biology')}</div></article><div class="stack"><article class="compact"><span class="pill">Foundation 02</span><h3>${esc(environment.title)}</h3><p>${esc(environment.summary)}</p>${textLink(environment.route, 'Open environment')}</article><article class="compact"><span class="pill">Foundation 03</span><h3>${esc(nutrition.title)}</h3><p>${esc(nutrition.summary)}</p>${textLink(nutrition.route, 'Open nutrition & media')}</article></div></div></details><div class="actions">${btn('/learn/', 'Open the learning system', true)}${btn('/courses/', 'View courses', false)}</div></div></section>
-
-  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Use the knowledge</p><h2>Observe → measure → compare → track.</h2></div><p>Open the tools directory or go directly to a research tool.</p></div><details class="home-disclosure"><summary>How observations and records are organized</summary><div class="path-grid"><article class="path"><h3>Observe</h3><p>Record symptom location, pattern, plant stage, recent changes, and progression.</p></article><article class="path"><h3>Measure</h3><p>Add environment, irrigation, root-zone conditions, pH/EC where relevant, and pest evidence.</p></article><article class="path"><h3>Compare</h3><p>Use Grow Doc and subject literature to compare plausible causes before acting.</p></article><article class="path"><h3>Track</h3><p>Document the correction and watch new growth so the interpretation can be tested.</p></article></div></details><div class="actions light-actions">${btn('/thc-grow-doc/', 'Open Grow Doc', true)}${btn('/growlens/', 'Open GrowLens', false)}${btn('/tools/', 'View all tools', false)}</div></div></section>
-
-  <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Community & play</p><h2>Community and gallery</h2></div></div><div class="all-subjects"><article class="subject-mini"><h3>DTF Community</h3><p>Grow discussion, education, grow-offs, project feedback, testing, and creative participation.</p>${textLink('/community/', 'Open community')}</article><article class="subject-mini"><h3>Visual Gallery</h3><p>Browse approved plant science, genetics, tools, game development, and community visual work.</p>${textLink('/gallery/', 'Open gallery')}</article></div></div></section>
-  </div>`;
+async function buildHome() {
+  // Single canonical homepage source for both editorial and Learning owner lanes.
+  const template = await readFile(join(process.cwd(), 'site/wordpress/pages/home.html'), 'utf8');
+  const { registry, artwork } = await loadDirectoryPresentation();
+  const grid = renderDirectoryGrid(registry.directoryPresentation.home, artwork).replace('aria-label="Directory"', 'aria-label="Explore DTF Genetics"');
+  const pattern = /<nav class="dtf-directory-grid" aria-label="Explore DTF Genetics">[\s\S]*?<\/nav>/;
+  if (!pattern.test(template)) throw new Error('Canonical homepage directory placeholder missing');
+  // The shared sitewide header already provides search and the menu, so the homepage
+  // no longer renders the "DTF Seeds" directory title strip. Drop it from older sources too.
+  const headerPattern = /<header class="(?:dtf-)?directory-header">[\s\S]*?<\/header>\n?/;
+  return template.replace(pattern, () => grid).replace(headerPattern, '').replace('</style>', directoryCSS + directoryHeaderCSS + '.dtf-home-v2 .dtf-directory-tile{flex-direction:column;gap:12px}</style>');
 }
 
-function buildLearn() {
+async function buildLearn() {
+  const { registry, artwork } = await loadDirectoryPresentation();
+  const directory = registry.directoryPresentation.thcLab;
+  const groups = directory.groups.map(group => '<section><h2>'+esc(group.label)+'</h2>'+renderDirectoryGrid(group.tiles, artwork)+'</section>').join('');
   const featured = ['plant-biology', 'environment-vpd', 'water-root-zone'].map(id => topicById[id]).filter(Boolean);
   const remaining = topics.filter(topic => !featured.some(item => item.id === topic.id));
-  return `${css}<div class="v3" data-dtf-layout="learn-v3">
-  <section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Teaching Healthy Cultivation</p><h1>Learn the plant as one connected system.</h1><p class="lede">Learn in a sequence that makes the plant easier to understand. Use Learn for explanations and reference; use Courses for structured training with assessments. If you are new, begin with Start Here and build the plant-science foundations in order.</p><div class="actions">${btn('/learn/start-here/', 'Start here', true)}${btn('/learn/search/', 'Search education', false)}${btn('/learn/infographics/', 'Browse visuals', false)}</div></div><div class="hero-media">${img(topicImages['plant-biology'] || fallbackHero, 'Cannabis plant biology educational reference', { ratio: '1/1', eager: true })}</div></div></section>
-
-  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Choose your goal</p><h2>Start with the question you are trying to answer.</h2></div><p>Four ways into one knowledge system—stage, problem, system, and skill—without making you learn the library structure before you can use it.</p></div><div class="path-grid"><article class="path"><span class="pill">Beginner</span><h3>I am learning to grow</h3><p>Build plant biology, environment, lighting, root-zone, stage, sanitation, and observation fundamentals in order.</p>${textLink('/learn/start-here/', 'Start beginner path')}</article><article class="path"><span class="pill">Plant health</span><h3>I am trying to diagnose a problem</h3><p>Start with evidence intake, then follow the clues into roots, environment, nutrition, pests, disease, or crop stage.</p>${textLink('/thc-grow-doc/', 'Start diagnosis')}</article><article class="path"><span class="pill">Control</span><h3>I want better environment & lighting</h3><p>Connect temperature, RH, leaf temperature, VPD, airflow, PPFD, DLI, photoperiod, and measurement.</p>${textLink(route('environment-vpd'), 'Open environment')}</article><article class="path"><span class="pill">Breeding</span><h3>I am documenting genetics or selections</h3><p>Study identity, phenotype, inheritance, filial generations, selection, uncertainty, and repeatable records.</p>${textLink(route('genetics-breeding'), 'Open genetics')}</article></div></div></section>
-
-  <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Reference desk</p><h2>Keep the core references beside the lesson.</h2></div><p>Use the Atlas and measurement references while reading so anatomy, chemistry, root-zone numbers, and environment stay connected to the concept you are studying.</p></div><div class="reference-desk"><a href="/atlas/" target="_blank" rel="noopener"><b>Plant Atlas</b><span>Interactive anatomy, structures, systems, and diagnostics.</span></a><a href="/terpene-atlas/" target="_blank" rel="noopener"><b>Terpene Atlas</b><span>Compound families, measured samples, chemistry, and evidence.</span></a><a href="/ph-meter/" target="_blank" rel="noopener"><b>pH Reference</b><span>Interpret calibrated pH readings and root-zone context.</span></a><a href="/tds-meter/" target="_blank" rel="noopener"><b>TDS / EC</b><span>Conductivity and 500/700-scale conversion reference.</span></a><a href="/vpd-chart/" target="_blank" rel="noopener"><b>VPD Chart</b><span>Air temperature, RH, leaf temperature, and vapor-pressure context.</span></a></div></div></section>
-
-  <section class="section dark"><div class="wrap"><div class="heading"><div><p class="eyebrow">Foundations first</p><h2>Three systems explain most downstream decisions.</h2></div><p>These subjects receive the strongest visual weight because they support nearly every later cultivation question.</p></div><div class="primary-grid"><article class="feature">${img(topicImages[featured[0].id] || fallbackHero, featured[0].title, { ratio: '16/10' })}<div class="feature-copy"><span class="pill">Foundation 01</span><h3>${esc(featured[0].title)}</h3><p>${esc(featured[0].summary)}</p>${textLink(featured[0].route, 'Open subject')}</div></article><div class="stack"><article class="compact"><span class="pill">Foundation 02</span><h3>${esc(featured[1].title)}</h3><p>${esc(featured[1].summary)}</p>${textLink(featured[1].route, 'Open subject')}</article><article class="compact"><span class="pill">Foundation 03</span><h3>${esc(featured[2].title)}</h3><p>${esc(featured[2].summary)}</p>${textLink(featured[2].route, 'Open subject')}</article></div></div></div></section>
-
-  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Specialized subjects</p><h2>Go deeper when the question requires it.</h2></div><p>These subjects remain easy to scan without repeating the same large image-card treatment twelve times.</p></div><div class="all-subjects">${remaining.map(subjectMini).join('')}</div></div></section>
-
-  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">How THC teaches</p><h2>Every strong lesson should answer eight questions.</h2></div><p>Progressive disclosure keeps beginner answers simple without sacrificing professional depth.</p></div><div class="quick-reference"><article><strong>1 · What is it?</strong><p>Start with the short orientation.</p></article><article><strong>2 · What do I observe?</strong><p>Describe evidence before naming a cause.</p></article><article><strong>3 · What do I measure?</strong><p>Collect the smallest useful measurement set.</p></article><article><strong>4 · What explains it?</strong><p>Connect observation to mechanism.</p></article><article><strong>5 · What decision follows?</strong><p>Use bounded decision rules instead of folklore.</p></article><article><strong>6 · What can fool me?</strong><p>Expose confounders, errors, and evidence limits.</p></article><article><strong>7 · How do I verify it?</strong><p>Re-measure or re-observe after the change.</p></article><article><strong>8 · Where do I go deeper?</strong><p>Open the relevant tool, visual, course, or encyclopedia entry.</p></article></div></div></section>
-
+  const learningPaths = `  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Specialized subjects</p><h2>Go deeper when the question requires it.</h2></div><p>These subjects remain easy to scan without repeating the same large image-card treatment twelve times.</p></div><div class="all-subjects">${remaining.map(subjectMini).join('')}</div></div></section>
   <section class="section soft"><div class="wrap"><div class="heading"><div><p class="eyebrow">Choose how you want to learn</p><h2>Quick answer, structured course, deep reference, or visual guide.</h2></div><p>Use the shortest format that answers the question. Move into Courses when you want a sequence with assessments; use the Encyclopedia when you need deeper reference material.</p></div><div class="ref-grid"><article class="ref-card"><span class="pill">Pathway</span><h3>Start Here</h3><p>Beginner-friendly order of operations and foundational decisions.</p>${textLink('/learn/start-here/', 'Open Start Here')}</article><article class="ref-card"><span class="pill">Course</span><h3>Professional Courses</h3><p>Certification-oriented curriculum with sequenced lessons, practice, workbooks, practicals, and course assessments.</p>${textLink('/courses/', 'Open Courses')}</article><article class="ref-card"><span class="pill">Reference</span><h3>Plant Science Encyclopedia</h3><p>Deeper, reference-level entries for concepts that need more detail.</p>${textLink('/learn/encyclopedia/', 'Open Encyclopedia')}</article><article class="ref-card"><span class="pill">Visual</span><h3>Infographic Library</h3><p>Finished visual references embedded by subject and searchable in one library.</p>${textLink('/learn/infographics/', 'Open visuals')}</article></div></div></section>
-
   <section class="section dark"><div class="wrap"><div class="split"><div>${img(topicImages['plant-health-ipm'] || topicImages['nutrition-media'] || fallbackHero, 'Cannabis plant health diagnostic reference', { ratio: '4/3' })}</div><div><p class="eyebrow">Plant-health reasoning</p><h2>A symptom is evidence, not a diagnosis.</h2><p>Use symptom location and pattern, plant stage, environment, irrigation, roots, pH/EC when appropriate, recent changes, pest evidence, and progression together. Keep more than one possible cause until the evidence separates them.</p><div class="actions">${btn('/thc-grow-doc/', 'Use Grow Doc', true)}${btn('/yellow-leaves/', 'Yellow-leaves guide', false)}${btn(route('plant-health-ipm'), 'Plant Health & IPM', false)}</div></div></div></div></section>
-  </div>`;
+  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">Choose your goal</p><h2>Start with the question you are trying to answer.</h2></div><p>Four ways into one knowledge system—stage, problem, system, and skill—without making you learn the library structure before you can use it.</p></div><div class="path-grid"><article class="path"><span class="pill">Beginner</span><h3>I am learning to grow</h3><p>Build plant biology, environment, lighting, root-zone, stage, sanitation, and observation fundamentals in order.</p>${textLink('/learn/start-here/', 'Start beginner path')}</article><article class="path"><span class="pill">Plant health</span><h3>I am trying to diagnose a problem</h3><p>Start with evidence intake, then follow the clues into roots, environment, nutrition, pests, disease, or crop stage.</p>${textLink('/thc-grow-doc/', 'Start diagnosis')}</article><article class="path"><span class="pill">Control</span><h3>I want better environment & lighting</h3><p>Connect temperature, RH, leaf temperature, VPD, airflow, PPFD, DLI, photoperiod, and measurement.</p>${textLink(route('environment-vpd'), 'Open environment')}</article><article class="path"><span class="pill">Breeding</span><h3>I am documenting genetics or selections</h3><p>Study identity, phenotype, inheritance, filial generations, selection, uncertainty, and repeatable records.</p>${textLink(route('genetics-breeding'), 'Open genetics')}</article></div></div></section>
+  <section class="section"><div class="wrap"><div class="heading"><div><p class="eyebrow">How THC teaches</p><h2>Every strong lesson should answer eight questions.</h2></div><p>Progressive disclosure keeps beginner answers simple without sacrificing professional depth.</p></div><div class="quick-reference"><article><strong>1 · What is it?</strong><p>Start with the short orientation.</p></article><article><strong>2 · What do I observe?</strong><p>Describe evidence before naming a cause.</p></article><article><strong>3 · What do I measure?</strong><p>Collect the smallest useful measurement set.</p></article><article><strong>4 · What explains it?</strong><p>Connect observation to mechanism.</p></article><article><strong>5 · What decision follows?</strong><p>Use bounded decision rules instead of folklore.</p></article><article><strong>6 · What can fool me?</strong><p>Expose confounders, errors, and evidence limits.</p></article><article><strong>7 · How do I verify it?</strong><p>Re-measure or re-observe after the change.</p></article><article><strong>8 · Where do I go deeper?</strong><p>Open the relevant tool, visual, course, or encyclopedia entry.</p></article></div></div></section>`;
+  return css+'<style>'+directoryCSS+directoryHeaderCSS+'.dtf-learn-directory{background:#061008;color:#f4f8f4;padding:20px}.dtf-learn-directory section{margin:24px auto;max-width:1200px}</style><div class="dtf-learn-directory v3" data-dtf-layout="learn-v3">'+renderDirectoryHeader('THC Lab',registry.directoryPresentation.header.searchRoute)+'<section class="wrap"><p>Learn in a sequence that makes the plant easier to understand.</p></section>'+groups+learningPaths+'</div>';
 }
 
 function findRelatedMedia(topic, count = 3) {
@@ -527,12 +535,18 @@ async function publicCheck(path, marker) {
 
 const home = await ensurePage('home', 'DTF Genetics | Dream the Future');
 const learn = await ensurePage('learn', 'Teaching Healthy Cultivation');
-const homeMarkup = buildHome();
+const homeMarkup = await buildHome();
 if (/href\s*=\s*["']\/(?:shop|product|cart|checkout)(?:\/|\?|["'])/i.test(homeMarkup)) {
   throw new Error('Seed-sales hold: refusing to republish purchasing links in the WordPress homepage');
 }
 if (!homeMarkup.includes('Seed sales temporarily on hold')) {
   throw new Error('Seed-sales hold: refusing to republish a homepage without the visible hold notice');
+}
+if (!homeMarkup.includes('data-dtf-home-design="thc-lab-v1"') ||
+    !homeMarkup.includes('class="dtf-directory-grid"') ||
+    !homeMarkup.includes('href="/learn/"') ||
+    /(?:release-grid|release-card|dtf-release-card-image|Current releases|Featured genetics)/i.test(homeMarkup)) {
+  throw new Error('Seed-sales hold: refusing to publish stale homepage seed listings or an unrecognized THC Lab design');
 }
 await updatePage(home, homeMarkup, 'DTF Genetics | Dream the Future');
 
@@ -546,7 +560,7 @@ for (const topic of topics) {
 }
 
 // Do not replace the Learn root if any prerequisite subject write failed.
-await updatePage(learn, buildLearn(), 'Teaching Healthy Cultivation');
+await updatePage(learn, await buildLearn(), 'Teaching Healthy Cultivation');
 
 const cacheFlushed = apply ? await flushCacheBestEffort() : false;
 const checks = [];

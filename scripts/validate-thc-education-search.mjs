@@ -67,6 +67,7 @@ if(!errors.length){
      const context={PAGE_SIZE:30,shown:30,ready:true,activeType:'all',input:{value:'light',focus(){focused='input';}},status:{},results:{querySelectorAll(){return Array.from({length:Math.min(context.shown,91)},(_,i)=>({focus(){focused=i;}}));}},more:{},reset:{},filterHost:{querySelectorAll:()=>buttons},normalize:v=>String(v).toLowerCase(),syncUrl:()=>{},esc:String,explainSearchMatch:()=>null,visibleDocs:()=>rows.filter(r=>context.activeType==='all'||r.type===context.activeType)};
      vm.runInNewContext(renderer+';'+selector+';render()',context);
      if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==30||context.more.hidden||!context.status.textContent.includes('91 results')||!context.status.textContent.includes('showing 30 of 91'))errors.push('initial search pagination or total result count incorrect');
+     if(!context.results.innerHTML.includes('class="search-recommendations"')||!context.results.innerHTML.includes('href="/resource/90/"'))errors.push('matching tools crowded by encyclopedia entries must be discoverable above the first page');
      if(context.reset.hidden||!context.results.innerHTML.includes('Resource details')||context.results.innerHTML.includes('Open resource →'))errors.push('search cards must retain optional metadata and one accessible result link');
      const loadMore=runtime.match(/function showMore\(\)\{[\s\S]*?\n\}/)?.[0];
      const resetFn=runtime.match(/function resetFilters\(\)\{[\s\S]*?\n\}/)?.[0];
@@ -86,6 +87,7 @@ if(!errors.length){
      vm.runInNewContext(renderer+';render()',context);
      if((context.results.innerHTML.match(/class="search-card"/g)||[]).length!==91||!context.more.hidden)errors.push('all ranked matches must be reachable');
      vm.runInNewContext(renderer+';'+selector+';selectType("Tool")',context);
+     if(context.results.innerHTML.includes('class="search-recommendations"'))errors.push('recommendations must not duplicate the dedicated Tool filter');
      if(context.shown!==30||buttons[2].pressed!=='true'||buttons[0].pressed!=='false'||!context.more.hidden||context.reset.hidden||!context.status.textContent.includes('· Tool'))errors.push('tool filter must reset pagination and pressed state');
      vm.runInNewContext(renderer+';'+selector+';selectType("all")',context);
      if(buttons[0].pressed!=='true'||buttons[2].pressed!=='false'||context.more.hidden)errors.push('All filter must clear previous category pressed state');

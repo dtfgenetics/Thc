@@ -382,6 +382,10 @@ for variable in ("targets", "required", "exact_files"):
         fingerprint = b"\n        'assets/project-os-release-fingerprint.json',"
         payload = replace_once(payload, old, old + fingerprint, "Project OS release fingerprint required file")
 
+# Admit only the exact manifest-approved WebP files; never grant a new prefix.
+from directory_artwork_scope import extend_bridge_artwork_scope
+payload = extend_bridge_artwork_scope(payload, pathlib.Path(__file__).resolve().parents[1])
+
 final_actual = hashlib.sha256(payload).hexdigest()
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 OUTPUT.write_bytes(payload)

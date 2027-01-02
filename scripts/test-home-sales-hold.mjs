@@ -8,28 +8,22 @@ assert.equal(purchaseLinks.length, 0, 'Homepage must not link directly to purcha
 assert.match(html, /Seed sales temporarily on hold/i, 'Homepage must explicitly communicate the sales hold');
 assert.match(html, /href="\/seeds\/"/, 'Genetics library must remain accessible');
 
-const geneticsLinks = [...html.matchAll(/<a class="text-link" href="\/seeds\/">Explore genetics/g)];
-assert.equal(geneticsLinks.length, 3, 'All three strain-card CTAs must lead to informational genetics');
-console.log('Homepage sales-hold contract passed: no purchasing CTAs, three genetics links, visible hold notice.');
+assert.doesNotMatch(html, /Current releases|Featured genetics|release-card|release-grid|release-meta/i, 'No seed listings or release cards may appear on the homepage during the sales hold');
+console.log('Homepage sales-hold contract passed: no purchasing CTAs or seed listings, visible hold notice.');
 
 const registry = JSON.parse(readFileSync(resolve('data/public-navigation.json'), 'utf8'));
-const nav = html.match(/<nav class="home-destinations" aria-label="Explore DTF Genetics">([\s\S]*?)<\/nav>/)?.[1];
-assert.ok(nav, 'Homepage must contain a visible navigation landmark near its heading');
-assert.ok(html.indexOf('class="home-destinations"') < html.indexOf('aria-labelledby="dtf-releases-title"'), 'Navigation must precede featured genetics');
-const routes = [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]);
-const primary = [...nav.matchAll(/<a class="destination-primary" href="([^"]+)"/g)].map(match => match[1]);
-const expectedPrimary = registry.primaryNavigation.filter(item => !['home', 'shop'].includes(item.id)).map(item => item.route);
-assert.equal(primary.length, expectedPrimary.length);
-assert.deepEqual([...primary].sort(), [...expectedPrimary].sort(), 'Every non-commerce primary destination must be available directly');
-const direct = ['/learn/start-here/', '/learn/encyclopedia/', '/learn/glossary/', '/learn/learning-hub/', '/thc-grow-doc/', '/growlens/', '/ppfd-chart/', '/atlas/', '/terpene-atlas/', '/applied-learning/'];
-const registered = new Set([...registry.learn.sections, ...registry.courses.sections, ...registry.tools.filter(tool => tool.public === true)].map(item => item.route));
-for (const route of direct) {
-  assert.ok(registered.has(route), 'Shortcut must be registered and public: ' + route);
-  assert.ok(routes.includes(route), 'Missing homepage shortcut: ' + route);
-}
-assert.equal(new Set(routes).size, routes.length, 'No duplicate navigation shortcuts');
-assert.doesNotMatch(nav, /<button|onclick=|\bhidden(?:\s|>)/i, 'Navigation must function without JavaScript');
-assert.match(html, /\.home-destinations a:focus-visible\{outline:3px solid/);
-assert.match(html, /\.destination-primary\{[^}]*min-height:48px/);
-assert.match(html, /\.destination-links a,\.dtf-home-v2 \.home-shortcuts a\{[^}]*min-height:44px/);
-console.log('Homepage discovery contract passed: six primary destinations, ten public direct shortcuts, no duplicate links and no JS dependency.');
+const nav = html.match(/<nav class="dtf-directory-grid" aria-label="Explore DTF Genetics">([\s\S]*?)<\/nav>/)?.[1];
+assert.ok(nav, 'Homepage must have a visible directory navigation landmark');
+const routes = [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(routes,registry.directoryPresentation.home.map(t=>t.route),'Homepage must match the canonical directory registry');
+assert.equal(new Set(routes).size,6);
+assert.match(html, /<form class="thc-lab-search" action="\/learn\/search\/" method="get" role="search">/);
+assert.ok(html.indexOf('class="thc-lab-search"') < html.indexOf('<nav class="dtf-directory-grid"'));
+assert.doesNotMatch(html, /class="(?:dtf-)?directory-header"/, 'The duplicate DTF Seeds title strip must not render');
+assert.doesNotMatch(nav, /<button|onclick=|\bhidden(?:\s|>)/i);
+assert.match(html,/a:focus-visible\{outline:3px solid/);
+assert.match(html,/\.dtf-directory-tile\{[^}]*min-height:112px/);
+assert.doesNotMatch(html,/class="home-promos"|class="resource-directory"|class="home-search"/);
+const labRoutes = new Set(registry.directoryPresentation.thcLab.groups.flatMap(g=>g.tiles.map(t=>t.route)));
+for(const route of ['/courses/','/tools/','/atlas/','/terpene-atlas/','/applied-learning/','/learn/encyclopedia/','/thc-grow-doc/','/growlens/','/ppfd-chart/','/learn/glossary/','/learn/learning-hub/','/learn/start-here/']) assert.ok(labRoutes.has(route),'THC Lab missing '+route);
+console.log('Homepage directory and THC Lab resource coverage contract passed.');

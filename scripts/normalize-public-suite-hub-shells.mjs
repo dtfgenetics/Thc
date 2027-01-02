@@ -1,3 +1,4 @@
+import {loadDirectoryPresentation,renderDirectorySection} from './lib/directory-presentation.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
@@ -78,6 +79,7 @@ function normalize(source, rel) {
   return html;
 }
 
+const presentation = await loadDirectoryPresentation({ assetRoot: suiteRoot });
 const report = [];
 for (const rel of targets) {
   const file = resolve(suiteRoot, rel);
@@ -87,6 +89,7 @@ for (const rel of targets) {
     if (error?.code === 'ENOENT') { report.push({ rel, skipped: true, reason: 'missing from this suite' }); continue; }
     throw error;
   }
+  if (rel === 'games/index.html') source = renderDirectorySection(source, 'gameHub', presentation);
   const output = normalize(source, rel);
   await writeFile(file, output);
   report.push({ rel, changed: output !== source, bytes: Buffer.byteLength(output) });

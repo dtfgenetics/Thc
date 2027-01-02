@@ -94,6 +94,7 @@ const hubArt = '/games/assets/high-land-board-hub-720.webp';
 const hubArtBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', hubArt.slice(1)));
 const atlasAsset = '/assets/education/infographics/chlorosis-pattern-check.svg';
 const atlasBytes = fs.readFileSync(path.join(root, 'site/public-route-patch', atlasAsset.slice(1)));
+const directoryArtwork = new Map(Object.values(JSON.parse(fs.readFileSync(path.join(root, 'data/directory-artwork.json'), 'utf8'))).map(entry => [entry, fs.readFileSync(path.join(root, 'site/public-route-patch', entry.slice(1)))]));
 let assembled, resourceAssembled, productionAssembled;
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'dtf-hub-transaction-'));
 try {
@@ -108,6 +109,11 @@ try {
   }
   fs.copyFileSync(path.join(root, 'scripts/wordpress_suite_registry_patch.py'), path.join(fixtureScripts, 'wordpress_suite_registry_patch.py'));
   fs.cpSync(path.join(root, 'site/deployment'), path.join(temporary, 'site/deployment'), { recursive: true });
+  // The assembler validates exact artwork bytes against its own repository root.
+  fs.copyFileSync(path.join(root, 'scripts/directory_artwork_scope.py'), path.join(fixtureScripts, 'directory_artwork_scope.py'));
+  fs.mkdirSync(path.join(temporary, 'data'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'data/directory-artwork.json'), path.join(temporary, 'data/directory-artwork.json'));
+  fs.cpSync(path.join(root, 'site/public-route-patch/directory-artwork'), path.join(temporary, 'site/public-route-patch/directory-artwork'), { recursive: true });
   const report = execFileSync(python, [path.join(fixtureScripts, 'assemble-wordpress-suite-v2.py'), output], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 60000 });
   assert.match(report, /base_sha256=479252d39c24435f69d56daede14bf91a91532dd150b392b89bdad9df700b95c/);
   execFileSync(process.execPath, ['--check', output], { windowsHide: true, timeout: 60000 });
@@ -155,6 +161,10 @@ ${anchor}`);
     console: { log: message => messages.push(String(message)), warn() {}, error() {} },
     fetch: async (url, settings) => {
       calls.push('fetch:' + new URL(url).pathname);
+      if (directoryArtwork.has(new URL(url).pathname)) {
+        assert.equal(settings.redirect, 'error');
+        return { status: 200, url, headers: { get: name => name === 'content-type' ? 'image/webp' : null }, body: [directoryArtwork.get(new URL(url).pathname)] };
+      }
       if (new URL(url).pathname === hubArt) {
         return { status: 200, url, headers: { get: () => 'image/webp' }, body: [hubArtBytes], ...hubArtResponse };
       }

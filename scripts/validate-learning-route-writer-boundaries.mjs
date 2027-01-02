@@ -232,7 +232,9 @@ assert.match(noRaw.error.message,/authoritative edit-context/);assert.equal(noRa
 assert.equal((await v3WriteFixture({apply:false})).calls.length,0);
 const traversalSlug=await v3WriteFixture({page:{...fixturePage,slug:'../../etc/passwd'}});
 assert.match(traversalSlug.error.message,/not filename-safe/);assert.equal(traversalSlug.calls.length,0);assert.equal(traversalSlug.backups.length,0);
-assert.ok(v3Source.indexOf("await updatePage(learn, buildLearn()")>v3Source.indexOf("await updatePage(page, buildTopic(topic)"));
+const topicWriteAt = v3Source.indexOf("await updatePage(page, buildTopic(topic)");
+const learnRootWriteAt = v3Source.indexOf("await updatePage(learn, await buildLearn()");
+assert.ok(topicWriteAt >= 0 && learnRootWriteAt > topicWriteAt, 'Learn root must be written only after the child topic writes');
 console.log('Base Learning V3 mutation snapshots, exact readback, no replay and deferred Learn root tests passed.');
 
 if(errors.length){

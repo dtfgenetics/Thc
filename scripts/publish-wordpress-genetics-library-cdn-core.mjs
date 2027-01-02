@@ -1,3 +1,4 @@
+import {loadDirectoryPresentation,renderDirectoryGrid,directoryCSS} from './lib/directory-presentation.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join } from 'node:path';
@@ -12,6 +13,7 @@ const identitiesPath = process.env.GENETICS_CDN_IDENTITIES || 'site/wordpress/pr
 const backupRoot = process.env.BACKUP_ROOT || '/tmp/wordpress-genetics-library';
 
 if (!username || !password) throw new Error('WordPress credentials are required.');
+const { directory: directoryPresentation, artwork: directoryArtwork } = await loadDirectoryPresentation();
 
 const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 const identities = JSON.parse(await readFile(identitiesPath, 'utf8'));
@@ -138,6 +140,8 @@ function imageInfo(bytes) {
 
 async function getPage(slug, parentId = null) {
   const params = new URLSearchParams({ slug, context: 'edit', per_page: '20' });
+  // The Seeds root may be draft or private while still owning /seeds/.
+  if (slug === 'seeds' && !parentId) params.set('status', 'any');
   if (parentId) params.set('parent', String(parentId));
   const rows = await wpRequest(`/wp-json/wp/v2/pages?${params}`);
   if (!Array.isArray(rows)) throw new Error(`Unexpected WordPress page response for ${slug}`);
@@ -301,8 +305,25 @@ await writeFile(join(backupDir, 'cdn-preflight.json'), `${JSON.stringify({
   })))
 }, null, 2)}\n`);
 
-const seedsPage = await getPage('seeds');
-if (!seedsPage?.id) throw new Error('Canonical /seeds/ page was not found.');
+let seedsPage = await getPage('seeds');
+if (seedsPage && seedsPage.status === 'trash') seedsPage = null;
+if (!seedsPage?.id) {
+  const seedsSource = await readFile(join(process.cwd(), 'site/wordpress/pages/seeds.html'), 'utf8');
+  if (!/Seed sales are temporarily on hold\./i.test(seedsSource) || /href\s*=\s*["']\/(?:product|cart|checkout)(?:\/|\?|["'])/i.test(seedsSource)) {
+    throw new Error('Canonical /seeds/ page was not found and seeds.html is not an informational sales-hold page.');
+  }
+  if (!apply) {
+    console.warn('Canonical /seeds/ page was not found; dry run would create the informational sales-hold Seeds page.');
+    seedsPage = { id: null, slug: 'seeds', status: 'missing' };
+  } else {
+    seedsPage = await wpRequest('/wp-json/wp/v2/pages', {
+      method: 'POST',
+      body: JSON.stringify({ slug: 'seeds', title: 'Seeds / Genetics', content: seedsSource, status: 'publish' })
+    });
+    if (!seedsPage?.id || seedsPage?.slug !== 'seeds') throw new Error(`Created Seeds page did not keep the seeds slug (id=${seedsPage?.id}, slug=${seedsPage?.slug}).`);
+    console.log(`Created informational sales-hold Seeds page ${seedsPage.id}.`);
+  }
+}
 await writeFile(join(backupDir, 'seeds-before.json'), `${JSON.stringify(seedsPage, null, 2)}\n`);
 
 const prepared = [];
@@ -355,7 +376,9 @@ const currentProjectsHtml = currentProjects.map((entry) => catalogCardHtml(entry
 const libraryProjectsHtml = libraryProjects.map((entry) => catalogCardHtml(entry)).join('');
 const blueMango = prepared.find(({ line }) => line.id === 'blue-mango');
 
+const geneticsDirectory = renderDirectoryGrid(directoryPresentation.genetics.tiles, directoryArtwork);
 const seedsHtml = `<div data-dtf-genetics-library="2026" data-dtf-genetics-structure="release-first-v2" style="background:#f4f8f4;color:#173522">
+<style>${directoryCSS}</style><section aria-label="Genetics directory" style="max-width:1200px;margin:auto;padding:20px;background:#061008;color:#f4f8f4"><h2>Genetics directory</h2>${geneticsDirectory}</section>
 <section style="max-width:1240px;margin:auto;padding:58px 22px 38px;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:38px;align-items:center">
   <div><p style="color:#2d7d48;font-weight:900;text-transform:uppercase">DTF Genetics · documented breeding library</p><h2 style="font-size:clamp(2.6rem,6vw,5rem);margin:0 0 20px">Explore our documented breeding projects.</h2><p style="font-size:1.13rem;line-height:1.8;color:#46604e">Explore the documented genetics profiles, including projects previously listed in our store, without purchasing or checkout links. Every profile preserves reviewed strain-card art, generation context, documented lineage where available, and clearly labeled unknowns.</p><p>${button('#current-genetics', 'Featured breeding projects')}${button('#genetics-library', 'Full breeding library', false)}</p></div>
   <div>${image(blueMango?.mediaList?.[0], blueMango?.line?.releaseCards?.[0]?.altText || 'Blue Mango strain card', true)}</div>

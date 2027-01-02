@@ -1,37 +1,44 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import {loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS} from './lib/directory-presentation.mjs';
+import { verifyHomeSalesHold } from './verify-home-release-artwork.mjs';
 
 const path = process.argv[2] || 'scripts/rebuild-wordpress-learning-experience-v3.mjs';
 const source = readFileSync(path, 'utf8');
-const start = source.indexOf('function buildHome()');
-const end = source.indexOf('function buildLearn(', start);
+const start = source.indexOf('async function buildHome()');
+const end = source.indexOf('async function buildLearn(', start);
 assert.ok(start >= 0 && end > start);
 const renderer = source.slice(start, end);
-const topicById = Object.fromEntries(['plant-biology', 'environment-vpd', 'nutrition-media'].map(id => [id, {id, title:id, summary:'Fixture topic', route:'/fixture/'+id+'/'}]));
-const esc = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-const btn = (href,label) => '<a href="'+esc(href)+'">'+esc(label)+'</a>';
-const img = (_,alt) => '<img src="fixture.png" alt="'+esc(alt)+'">';
-const releaseCard = ({name,href}) => '<article class="release">'+btn(href,name)+'</article>';
-// Exercise the actual Home template with isolated data and no publisher/network execution.
-const html = new Function('css','topicById','topicImages','fallbackHero','releaseImages','btn','img','esc','textLink','releaseCard',renderer+'\nreturn buildHome();')('',topicById,{},null,{},btn,img,esc,btn,releaseCard);
-const navigation = html.match(/<nav class="home-task-nav"[^>]*>([\s\S]*?)<\/nav>/);
-assert.ok(navigation, 'Home has a task navigation landmark');
-const links = value => Array.from(value.matchAll(/href="([^"]+)"/g), match=>match[1]);
-assert.deepEqual(links(navigation[1]), ['/learn/','/courses/','/tools/','/seeds/','/games/','/community/']);
-assert.ok(html.indexOf(navigation[0]) < html.indexOf('<div class="hero-media">'));
-assert.equal((html.match(/<details class="home-disclosure">/g)||[]).length,2);
-assert.equal((html.match(/<\/details>/g)||[]).length,2);
-assert.equal((html.match(/<summary>/g)||[]).length,2);
-assert.ok(!/<details\b[^>]*\bopen\b/.test(html));
-for (const route of ['/learn/','/courses/','/tools/','/seeds/','/games/','/community/','/gallery/','/thc-grow-doc/','/growlens/','/seeds/blue-mango/','/seeds/blue-bubblegum/']) {
-  const outside = html.replace(/<details\b[\s\S]*?<\/details>/g,'');
-  assert.ok(links(outside).includes(route), 'Missing immediately available destination: '+route);
-}
-for (const topic of Object.values(topicById)) assert.ok(links(html).includes(topic.route), 'Missing featured topic: '+topic.route);
-assert.equal((html.match(/<article class="release">/g)||[]).length,3);
+// Execute the actual (possibly owner-transformed) function with a real canonical source read.
+const build = new Function('readFile','join','process','loadDirectoryPresentation','renderDirectoryGrid','directoryCSS','renderDirectoryHeader','directoryHeaderCSS',renderer+'\nreturn buildHome();');
+const html = await build(readFile,join,process,loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS);
+// The duplicate "DTF Seeds" title strip (search icon + hamburger) was removed; the shared header owns search and navigation.
+assert.doesNotMatch(html,/class="(?:dtf-)?directory-header"|aria-label="Open navigation menu"|<h1>DTF Seeds<\/h1>/);
+assert.equal((html.match(/<h1\b/g)||[]).length,1,'Homepage must expose exactly one h1');
+assert.match(html,/<h1 class="thc-lab-title" id="thc-lab-title">/);
+assert.equal(await build(readFile,join,process,loadDirectoryPresentation,renderDirectoryGrid,directoryCSS,renderDirectoryHeader,directoryHeaderCSS),html,'Owner output must be deterministic');
+assert.ok(verifyHomeSalesHold(html).ok, 'Owner output must pass the visitor sales-hold contract');
+assert.match(source,/const homeMarkup = await buildHome\(\)/);
+assert.match(source,/refusing to publish stale homepage seed listings/);
+assert.match(source,/await updatePage\(home, homeMarkup,/);
+const nav=html.match(/<nav class="dtf-directory-grid"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+assert.ok(nav);
+assert.equal((nav.match(/<img src="\/directory-artwork\//g)||[]).length,6,'Every Home tile must render its actual artwork');
+for(const route of ['/learn/','/seeds/','/games/','/community/','/gallery/','/about/']) assert.ok(nav.includes('href="'+route+'"'), 'Missing visitor route '+route);
 assert.match(html,/role="status">Seed sales temporarily on hold/);
-assert.doesNotMatch(html,/href="\/(?:shop|cart|checkout|product)(?:\/|")/i);
 assert.match(html,/data-dtf-layout="home-v3"/);
-assert.match(html,/Genetics first\. Learn the plant behind the pack\./);
-assert.match(source,/\.v3\[data-dtf-layout="home-v3"\] \.home-task-grid/);
-console.log('Home owner usability fixture passed: '+path);
+assert.match(html,/data-dtf-home-design="thc-lab-v1"/);
+assert.doesNotMatch(html,/Current releases|Featured genetics|release-grid|release-card/);
+console.log('Home owner uses canonical THC Lab source with all core destinations and no listings: '+path);
+
+const visual = readFileSync('scripts/apply-learning-visual-v1.mjs','utf8');
+const markStart = visual.indexOf('function markRoot(');
+const markEnd = visual.indexOf('\nconst sharedCss',markStart);
+const mark = new Function(visual.slice(markStart,markEnd)+'\nreturn markRoot;')();
+const marked=mark(html,'home-v3');
+assert.match(marked,/data-dtf-home-design="thc-lab-v1" data-dtf-visual="v1"/);
+assert.equal(mark(marked,'home-v3'),marked,'Visual owner must be idempotent');
+assert.ok(verifyHomeSalesHold(marked).ok);
+console.log('Visual owner preserves the canonical sales-hold homepage.');
