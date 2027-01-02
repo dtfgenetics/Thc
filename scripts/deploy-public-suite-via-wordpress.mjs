@@ -11,7 +11,7 @@ if (!archivePath || !fs.existsSync(archivePath)) throw new Error(`Public-suite a
 const archive = fs.readFileSync(archivePath);
 const archiveBytes = archive.length;
 const archiveSha256 = crypto.createHash('sha256').update(archive).digest('hex');
-if (archiveBytes < 1 || archiveBytes > 64 * 1024 * 1024) throw new Error(`Archive size ${archiveBytes} is outside the protected 1..64 MiB deployment limit.`);
+if (archiveBytes < 1 || archiveBytes > 96 * 1024 * 1024) throw new Error(`Archive size ${archiveBytes} is outside the protected 1..96 MiB deployment limit.`);
 
 const auth = `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 const repairToken = crypto.randomBytes(32).toString('hex');
@@ -174,7 +174,7 @@ add_action('rest_api_init', function () {
 
     $work_root = wp_normalize_path(ABSPATH . '.dtf-suite-work');
     $lock_key = 'dtf_suite_deploy_lock';
-    $max_archive = 64 * 1024 * 1024;
+    $max_archive = 96 * 1024 * 1024;
     $max_uncompressed = 256 * 1024 * 1024;
     $max_file = 64 * 1024 * 1024;
     $max_files = 5000;

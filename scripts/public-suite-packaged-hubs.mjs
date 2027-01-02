@@ -7,7 +7,7 @@ const HUB_ZIP_READER = String.raw`
 import io, json, sys, zipfile
 paths = ['games/index.html', 'tools/index.html', 'projects/index.html']
 limit = 1024 * 1024
-with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as archive:
+with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(96 * 1024 * 1024 + 1))) as archive:
     entries = archive.infolist()
     if len(entries) > 5001:
         raise ValueError('Archive entry count exceeds hub inspection limit')
@@ -28,7 +28,7 @@ with zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read(64 * 1024 * 1024 + 1))) as
 `;
 
 export function readPackagedHubSources(archive, { exec = hubExecFileSync } = {}) {
-  if (!Buffer.isBuffer(archive) || archive.length < 22 || archive.length > 64 * 1024 * 1024) throw new Error('Invalid Public Suite archive bytes for hub preflight');
+  if (!Buffer.isBuffer(archive) || archive.length < 22 || archive.length > 96 * 1024 * 1024) throw new Error('Invalid Public Suite archive bytes for hub preflight');
   const python = process.platform === 'win32' ? 'python' : 'python3';
   const sources = JSON.parse(exec(python, ['-I', '-c', HUB_ZIP_READER], { input: archive, encoding: 'utf8', timeout: 60000, maxBuffer: 20 * 1024 * 1024, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] }));
   if (!sources || typeof sources !== 'object' || Array.isArray(sources) || Object.keys(sources).length !== PACKAGED_HUB_ENTRIES.length) throw new Error('Packaged hub source result is incomplete');
