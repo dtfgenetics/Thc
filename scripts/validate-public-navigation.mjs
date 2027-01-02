@@ -94,6 +94,15 @@ for (const obsolete of ['Genetics', 'Diagnostic']) {
 for (const rel of deployableShellFiles) {
   const html = fs.readFileSync(path.join(root, rel), 'utf8');
   const primary = primaryNavMarkup(html);
+  // /tools/ is a byte-for-byte dtfgenetics/Tools mirror. Its source nav is owned
+  // by Tools; Public Suite packaging injects the canonical V6 header afterwards.
+  if (rel === 'site/public-route-patch/tools/index.html') {
+    if (primary) {
+      const normalizedPrimary = primary.replaceAll("'", '"').replace(/\s+/g, ' ');
+      assert(!normalizedPrimary.includes('href="/shop/"'), `${rel} must not expose Shop while seed sales are on hold`);
+    }
+    continue;
+  }
   assert(Boolean(primary), `${rel} must expose a canonical primary navigation`);
   if (!primary) continue;
 
@@ -102,10 +111,6 @@ for (const rel of deployableShellFiles) {
   for (const item of canonicalPrimary) {
     const hrefIndex = normalizedPrimary.indexOf(`href="${item.route}"`);
     if (item.route === '/shop/' && hrefIndex < 0) continue; // Sales hold permits Shop-free public navigation.
-    if (item.route === '/shop/' && rel === 'site/public-route-patch/tools/index.html') {
-      assert(hrefIndex < 0, `${rel} must not expose Shop while seed sales are on hold`);
-      continue;
-    }
     assert(hrefIndex >= 0, `${rel} primary navigation is missing route ${item.route}`);
     if (hrefIndex < 0) continue;
     const linkTail = normalizedPrimary.slice(hrefIndex, hrefIndex + 220);

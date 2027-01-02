@@ -41,8 +41,8 @@ export function readEncyclopediaLessonIdentity(html) {
 
 export function buildPublicRouteInventory({nav, encyclopedia, search, deployment}) {
   if (nav?.site !== origin || deployment?.site !== origin ||
-      nav?.schemaVersion !== 2 || encyclopedia?.schemaVersion !== 1 ||
-      search?.schemaVersion !== 2 || deployment?.schemaVersion !== 1) throw new Error('Unexpected public route inventory source schema/site');
+      nav?.schemaVersion !== 2 || ![1, 4].includes(encyclopedia?.schemaVersion) ||
+      ![2, 3].includes(search?.schemaVersion) || deployment?.schemaVersion !== 1) throw new Error('Unexpected public route inventory source schema/site');
   const routes = new Map();
   const intentionallyExcluded = new Map();
   const navTools = requiredArray(nav.tools,'tools');
