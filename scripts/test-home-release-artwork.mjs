@@ -37,7 +37,7 @@ for (const bad of [
   canonical.replace('aria-label="Search directory"','aria-label="Unrelated link"'),
   canonical.replace('href="/seeds/"','href="/product/example/"'),
   canonical.replace('<p class="sales-hold-notice"', '<div class="release-grid">old listing</div><p class="sales-hold-notice"'),
-  '<!--'+canonical.replace(/<!--[\s\S]*?-->/g,'')+'-->',
+  '<!--'+canonical.split('-->').join('-- >').split('<!--').join('< !--')+'-->',
   section
 ]) {
   assert.notEqual(bad,canonical,'Negative fixture must change the current canonical template');
