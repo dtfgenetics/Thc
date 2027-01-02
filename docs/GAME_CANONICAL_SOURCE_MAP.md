@@ -9,7 +9,7 @@ Updated: 2026-10-09
 | Bud or Bluff | /games/bud-or-bluff/ | dtfgenetics/Thc | games/bud-or-bluff | dtfgenetics/Thc · site/public-route-patch/games/bud-or-bluff · local-static-php | `public-unverified` |
 | Burn Buds | /games/protect-the-plants/ | dtfgenetics/Thc | games/protect-the-plants | dtfgenetics/Thc · site/public-route-patch/games/protect-the-plants · local-static-php | `public-unverified` |
 | Chess & Checkers | /games/chess-checkers/ | dtfgenetics/Thc | site/public-route-patch/games/chess-checkers | dtfgenetics/Thc · site/public-route-patch/games/chess-checkers · local-static | `packaged` |
-| Ganjumanji: The Lost Grower's Temple | /games/ganjumanji/ | dtfgenetics/GANJUMANJI-The-Lost-Grower-s-Temple | src, public | dtfgenetics/Thc · site/public-route-patch/games/ganjumanji/source-revision.txt · external-pinned-static-build | `packaged` |
+| Ganjumanji: The Lost Grower's Temple | /games/ganjumanji/ | dtfgenetics/GANJUMANJI-The-Lost-Grower-s-Temple | src, public | dtfgenetics/Thc · site/public-route-patch/games/ganjumanji/source-revision.txt · external-pinned-static-build | `public-unverified` |
 | Grow Room Bingo / Bongwater Bingo | /games/grow-room-bingo/ | dtfgenetics/Thc | games/grow-room-bingo | dtfgenetics/Thc · site/public-route-patch/games/grow-room-bingo · local-static | `public-unverified` |
 | Grow Room Confessions | /games/grower-conversations/ | dtfgenetics/Thc | games/grower-conversations | dtfgenetics/Thc · site/public-route-patch/games/grower-conversations · local-static | `public-unverified` |
 | Grow Room Defense | /games/grow-room-defense/ | dtfgenetics/Thc | games/grow-room-defense | dtfgenetics/Thc · site/public-route-patch/games/grow-room-defense · local-static | `public-unverified` |

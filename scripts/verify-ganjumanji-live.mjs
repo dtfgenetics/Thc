@@ -51,11 +51,39 @@ for (const marker of [
   'Glasshouse Ruins',
   'Seed Throne',
   'Continue from Safe Checkpoint',
+  'Begin Expedition',
   '/games/ganjumanji/assets/'
 ]) {
   if (!html.includes(marker)) throw new Error(`Ganjumanji HTML missing marker: ${marker}`);
 }
 if (html.includes('/src/main.ts')) throw new Error('Ganjumanji live HTML references TypeScript source.');
+if (html.includes('route-placeholder') || html.includes('Packaged and awaiting deployment')) {
+  throw new Error('Ganjumanji live route is serving the Game Hub placeholder instead of the game.');
+}
+
+const assetHrefs = [...html.matchAll(/(?:src|href)="(\/games\/ganjumanji\/[^"]+)"/g)].map((match) => match[1]);
+if (!assetHrefs.some((href) => href.includes('/games/ganjumanji/assets/') && href.endsWith('.js'))) {
+  throw new Error('Ganjumanji live HTML is missing its JavaScript bundle.');
+}
+if (!assetHrefs.some((href) => href.includes('/games/ganjumanji/assets/') && href.endsWith('.css'))) {
+  throw new Error('Ganjumanji live HTML is missing its stylesheet.');
+}
+for (const href of [...new Set(assetHrefs)]) {
+  const response = await fetch(new URL(href, `${site}/`), {
+    cache: 'no-store',
+    redirect: 'manual',
+    headers: { 'user-agent': 'DTFSeeds-Ganjumanji-live-verifier/1.0' }
+  });
+  if (!response.ok) throw new Error(`Ganjumanji asset ${href} returned HTTP ${response.status}`);
+}
+for (const art of ['hero-explorer.webp', 'relic-seed.webp', 'wall.webp', 'floor-a.webp']) {
+  const response = await fetch(new URL(`./art/${art}`, base), {
+    cache: 'no-store',
+    redirect: 'manual',
+    headers: { 'user-agent': 'DTFSeeds-Ganjumanji-live-verifier/1.0' }
+  });
+  if (!response.ok) throw new Error(`Ganjumanji art ${art} returned HTTP ${response.status}`);
+}
 
 if (!revisionText.includes(`commit=${expectedRevision}`)) {
   throw new Error(`Live Ganjumanji source revision does not match pinned revision ${expectedRevision}`);
