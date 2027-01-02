@@ -63,6 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           auth="$(printf '%s:%s' "$WP_API_USERNAME" "$WP_API_PASSWORD" | base64 -w0)"
+          echo "::add-mask::$auth"
           for attempt in 1 2 3 4 5 6; do
             if curl -4 --fail --silent --show-error --location \
               --connect-timeout 15 --max-time 45 --retry 2 --retry-all-errors --retry-delay 2 \
