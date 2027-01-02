@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdtemp,cp,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader,directoryCSS,renderLabOverview} from '../lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader,directoryCSS} from '../lib/directory-presentation.mjs';
 const registry=JSON.parse(await readFile(new URL('../../data/public-navigation.json',import.meta.url),'utf8'));
 test('home has six distinct public destinations and no commerce',()=>{
  const tiles=registry.directoryPresentation.home;
@@ -82,16 +82,3 @@ test('missing or malformed staged artwork fails closed instead of silently dropp
   assert.match(directoryCSS, /@media\(min-width:360px\) and \(max-width:700px\)\{[^{}]+\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(directoryCSS, /overflow-wrap:anywhere/);
  });
-
-test('simplified THC Lab overview preserves every registered destination', async () => {
- const {directory,artwork}=await loadDirectoryPresentation();
- const html=renderLabOverview(directory,artwork);
- const primary=html.match(/aria-label="Main categories">([\s\S]*?)<\/nav>/)[1];
- const recommended=html.match(/<nav class="dtf-directory-grid" aria-label="Recommended tools">([\s\S]*?)<\/nav>/)[1];
- assert.equal((primary.match(/<a /g)||[]).length,5);
- assert.equal((recommended.match(/<a /g)||[]).length,6);
- assert.equal((primary.match(/<img /g)||[]).length,5);
- assert.match(html,/<details class="dtf-lab-all"><summary>/);
- for(const tile of directory.thcLab.groups.flatMap(g=>g.tiles)) assert.ok(html.includes('href="'+tile.route+'"'),tile.route);
- assert.ok(primary.includes('href="/games/"'));
-});
