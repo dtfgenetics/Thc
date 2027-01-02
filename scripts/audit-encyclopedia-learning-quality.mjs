@@ -8,6 +8,7 @@ import { explainedMisconceptionCount, indexLearningLessons, publicationState } f
 import { inspectLessonCrossLinks } from './lib/encyclopedia-crosslinks.mjs';
 import { prose } from './lib/encyclopedia-instructional-depth.mjs';
 
+import { curatedVisualInventory, mergeCuratedVisuals } from './lib/encyclopedia-curated-visuals.mjs';
 const root=process.cwd();
 const strict=process.argv.includes('--strict');
 const encRoot=path.join(root,'content','encyclopedia');
@@ -26,6 +27,7 @@ const approvedLedgerPath=path.join(root,'data','encyclopedia-visual-approved-ass
 const approvedLedger=readJson(approvedLedgerPath);
 const visualLedgerStatus=Array.isArray(approvedLedger?.assets)?'available':fs.existsSync(approvedLedgerPath)?'invalid':'missing';
 const verifiedVisuals=approvedVisualInventory(root,arr(approvedLedger?.assets));
+const curatedVisuals=curatedVisualInventory(root,registry.entries);
 
 const termsOf=l=>arr(l.terms).length?arr(l.terms):arr(l.termsToKnow);
 const measuresOf=l=>arr(l.measureAndRecord).length?arr(l.measureAndRecord):arr(l.measurements);
@@ -34,7 +36,7 @@ const validIds=new Set(registry.entries.map(entry=>entry.id));
 const crossOf=l=>inspectLessonCrossLinks(l.crossLinks,validIds,l.id);
 const misconceptionRows=l=>arr(l.misconceptions);
 const pairedMisconceptionCount=l=>explainedMisconceptionCount(misconceptionRows(l));
-const approvedVisualCount=id=>uniqueApprovedVisuals(verifiedVisuals.get(id)||[]).length;
+const approvedVisualCount=id=>mergeCuratedVisuals(uniqueApprovedVisuals(verifiedVisuals.get(id)||[]),curatedVisuals.get(id)).length;
 const sourceCopyIssue=l=>sourcesOf(l).some(s=>/\b(?:Open|ppen) sourc(?:\b|ee\b)|\bsourcee\b|\babstracte\b/i.test(prose(s)));
 const placeholderIssue=l=>misconceptionRows(l).some(x=>/see the (controlled )?lesson evidence and context/i.test(typeof x==='string'?x:JSON.stringify(x)));
 
@@ -60,6 +62,13 @@ const rows=registry.entries.map(entry=>{
     sources:sourcesOf(l||{}).length,
     approvedVisual:exists&&approvedVisualCount(entry.id)>0,
     approvedVisualCount:approvedVisualCount(entry.id),
+    curatedVisual:exists&&curatedVisuals.has(entry.id),
+    ...(exists&&curatedVisuals.has(entry.id)?{curatedVisualAsset:{
+      repositoryPath:curatedVisuals.get(entry.id).repositoryPath,
+      sourceMap:curatedVisuals.get(entry.id).sourceMap,
+      sha256:curatedVisuals.get(entry.id).sha256,
+      integrityBasis:curatedVisuals.get(entry.id).integrityBasis
+    }}:{}),
     visualBriefReady:visualBriefById.has(entry.id),
     sourceCopyIssue:exists?sourceCopyIssue(l):false,
     placeholderIssue:exists?placeholderIssue(l):false
@@ -81,6 +90,7 @@ const summary={
   publicationAuthorizationConflicts:count('publicationAuthorizationConflict'),
   visualLedgerStatus,
   visualComplete:count('approvedVisual'),
+  curatedVisuals:count('curatedVisual'),
   visualBriefReady:count('visualBriefReady'),
   fullyComplete:count('complete'),
   sourceCopyIssues:count('sourceCopyIssue'),

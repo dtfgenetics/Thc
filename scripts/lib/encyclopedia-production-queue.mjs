@@ -36,7 +36,8 @@ export function buildProductionQueue(audit, substantiveAudit = null) {
   const rows = audit.lessons.map(row => {
     const gaps = fields.filter(([field, , , whenTrue]) => whenTrue ? row[field] === true : row[field] !== true)
       .map(([, code, weight]) => ({code, weight}));
-    if (visualLedgerStatus === 'missing' || visualLedgerStatus === 'invalid') {
+    const verifiedCurated = row.approvedVisual === true && row.curatedVisual === true;
+    if (!verifiedCurated && (visualLedgerStatus === 'missing' || visualLedgerStatus === 'invalid')) {
       const index = gaps.findIndex(gap => gap.code === 'missing_approved_visual');
       if (index >= 0) gaps.splice(index, 1);
       gaps.push({code:'visual_verification_unavailable',weight:55});
@@ -49,7 +50,7 @@ export function buildProductionQueue(audit, substantiveAudit = null) {
     if ((row.crossLinks ?? 0) < 2) gaps.push({code:'missing_crosslinks',weight:25});
     if ((row.sources ?? 0) < 2) gaps.push({code:'insufficient_source_references',weight:65});
     // A missing visual brief is actionable but does not undo an already approved visual.
-    if (row.approvedVisual === true && visualLedgerStatus !== 'missing' && visualLedgerStatus !== 'invalid') {
+    if (row.approvedVisual === true && (verifiedCurated || (visualLedgerStatus !== 'missing' && visualLedgerStatus !== 'invalid'))) {
       const briefIndex = gaps.findIndex(gap => gap.code === 'missing_visual_brief');
       if (briefIndex >= 0) gaps.splice(briefIndex, 1);
     }
