@@ -8,10 +8,10 @@
  * site/wordpress/assets/sitewide-ux-polish-v1.css, which the shared shell
  * (scripts/apply-sitewide-header.mjs, scripts/rebuild-wordpress-shared-shell-v3.mjs,
  * scripts/normalize-public-suite-hub-shells.mjs) already inlines on every public
- * route as <style id="dtf-sitewide-ux-polish-v1">. Do not link this file directly.
+ * route as the style element. Do not link this file directly.
  *
  * Scope: every rule is opt-in. A page opts in by putting
- * data-dtf-theme="botanical" on <body> or on its page wrapper. Pages that do not
+ * data-dtf-theme="botanical" on the body element or on its page wrapper. Pages that do not
  * opt in render exactly as before. Component classes use the tl- prefix.
  * Spec: docs/design/THC_LAB_DESIGN_SYSTEM.md
  */
@@ -570,3 +570,75 @@ body[data-dtf-theme="botanical"] :where([data-dtf-shell="footer-v6"],.dtf-footer
 @media (prefers-reduced-motion:reduce){
   .tl-card{transition:none}
 }
+
+/* ---------- Existing canonical page families (opt-in adapters) ----------
+ * Recolors the established .dtf-v1 and .dtf-blog page components when their
+ * wrapper opts in. The attribute is repeated so these win over page-local
+ * `.page .block h2` rules without !important. Layout, copy and links stay owned by each page source. */
+body:has(main[data-dtf-theme="botanical"],.dtf-blog[data-dtf-theme="botanical"]){background:var(--dtf-brand-bg)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog){
+  --about-line:var(--dtf-brand-border);
+  --community-line:var(--dtf-brand-border);--community-muted:var(--dtf-brand-muted);
+  --contact-line:var(--dtf-brand-border);--contact-muted:var(--dtf-brand-muted);
+  --gallery-line:var(--dtf-brand-border);--gallery-muted:var(--dtf-brand-muted);
+  --gen-line:var(--dtf-brand-border);--gen-muted:var(--dtf-brand-muted);
+  --shop-cream:var(--dtf-brand-bg);--shop-paper:var(--dtf-brand-panel);--shop-ink:var(--dtf-brand-text);
+  --shop-muted:var(--dtf-brand-muted);--shop-leaf:var(--dtf-brand-accent);--shop-line:var(--dtf-brand-border);
+}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.section,.section-light,.section-mid,.soft,.site-hero,.gen-section){background:transparent}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(h1,h2,h3){font-family:var(--dtf-brand-font);letter-spacing:0;line-height:1.15;color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) h1{font-size:var(--dtf-brand-h1);font-weight:800;color:var(--dtf-brand-silver-hi)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) h2{color:var(--dtf-brand-gold)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.section-heading,.gen-heading,.section-head) h2{font-size:clamp(1.3rem,2.8vw,2rem)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.section-heading,.gen-heading,.section-head,.hero-copy,.genetics-hero-copy)>p{color:var(--dtf-brand-muted)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.eyebrow,.participation-index,.genetics-hero-copy>p:first-child,.standard-title p:first-child){color:var(--dtf-brand-gold)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.about-card,.participation-card,.route-card,.collection-card,.line-card,.release-card,.release-copy,.category,.ecosystem a,.journal-grid a,.grid a,.record-flow,.record-disclosure,.library-disclosure,.community-growth-notice,.release-list li a){
+  border-color:var(--dtf-brand-gold-line);
+  background:linear-gradient(180deg,var(--dtf-brand-card-top),var(--dtf-brand-card-bottom));
+  color:var(--dtf-brand-text);
+  box-shadow:var(--dtf-brand-shadow);
+}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.about-card,.participation-card,.route-card,.collection-card,.line-card,.release-card,.category) h3{color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.about-card p,.about-principles p,.contact-rule,.grid a span,.journal-grid a span,.standard-copy p,.adult-note,.fine-print,.lineage){color:var(--dtf-brand-muted)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) details{border-color:var(--dtf-brand-border);background:transparent;color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) summary,
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) summary strong{color:var(--dtf-brand-gold)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.card-link,.line-links a,.hero-copy a:not(.btn),.about-cta a:not(.btn)){color:var(--dtf-brand-accent)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.record-step span,.standard-item span,.standard-row span,.privacy-item span,.line-stage,.tag,.release-actions .profile){background:var(--dtf-brand-chip-bg);color:var(--dtf-brand-chip-text);border:1px solid var(--dtf-brand-border)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) .standard-copy{background:var(--dtf-brand-panel);border-left-color:var(--dtf-brand-accent)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.community-command,.gallery-stage,.genetics-board,.parent-panel,.standard-intro,.privacy-intro,.about-cta){background:linear-gradient(145deg,var(--dtf-brand-card-bottom),#0f3320);border:1px solid var(--dtf-brand-gold-line);box-shadow:var(--dtf-brand-shadow)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) .dtf-sales-hold-notice{background:var(--dtf-brand-panel);color:var(--dtf-brand-text);border-color:var(--dtf-brand-gold-line-strong)}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.btn,.genetics-actions a){display:inline-flex;align-items:center;justify-content:center;min-height:var(--dtf-layout-touch,44px);padding:8px 18px;border:1px solid var(--dtf-brand-gold-line);border-radius:var(--dtf-brand-radius-sm);background:rgba(11,27,15,.85);color:var(--dtf-brand-text);font-weight:700;text-decoration:none;box-shadow:none}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(.btn-primary,.btn.primary,.genetics-actions a:first-child){background:linear-gradient(180deg,var(--dtf-brand-action-hi),var(--dtf-brand-action-lo));color:var(--dtf-brand-on-action);border-color:transparent}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) :is(a,summary):focus-visible{outline:3px solid var(--dtf-brand-accent);outline-offset:3px}
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.dtf-v1,.dtf-blog) .section-head>p{color:var(--dtf-brand-muted)}
+@media (min-width:701px){[data-dtf-theme="botanical"][data-dtf-theme].contact-v2 .privacy-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}}
+[data-dtf-theme="botanical"][data-dtf-theme].dtf-blog{background:var(--dtf-brand-bg);color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme] .library-disclosure>summary span:last-child{color:var(--dtf-brand-gold)}
+[data-dtf-theme="botanical"][data-dtf-theme].dtf-v1 :is(.site-hero,.section){padding-block:clamp(18px,2.6vw,34px)}
+[data-dtf-theme="botanical"][data-dtf-theme].dtf-v1 .hero-grid{gap:clamp(18px,3vw,34px)}
+[data-dtf-theme="botanical"][data-dtf-theme].dtf-v1 .section-heading{margin-bottom:16px}
+[data-dtf-theme="botanical"].game-hub-page .hero-grid :is(.eyebrow,.lede),
+[data-dtf-theme="botanical"][data-dtf-theme].game-hub-page main .section-heading>p:not(.eyebrow){color:var(--dtf-brand-muted)}
+/* Game Hub and generated THC Lab pages: remap the shared palette variables first,
+ * so older rules that use them (including !important ones) follow the theme. */
+[data-dtf-theme="botanical"][data-dtf-theme]:is(.v3,.game-hub-page){
+  --dtf-ux-cream:var(--dtf-brand-bg);--dtf-ux-ink:var(--dtf-brand-text);--dtf-ux-muted:var(--dtf-brand-muted);--dtf-ux-leaf:var(--dtf-brand-accent);
+}
+[data-dtf-theme="botanical"][data-dtf-theme].v3{
+  --v3-cream:var(--dtf-brand-bg);--v3-soft:var(--dtf-brand-panel);--v3-line:var(--dtf-brand-border);
+  --v3-ink:var(--dtf-brand-text);--v3-muted:var(--dtf-brand-muted);--v3-green:var(--dtf-brand-accent);
+  color:var(--dtf-brand-text);
+}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 .soft{background:var(--dtf-brand-panel)!important}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 :is(.compact,.path,.subject-mini,.ref-card,.reference-desk a,.quick-reference article,.field-guide article,.decision-card,.scenario-card,.release,.visual,.route-strip a){
+  background:linear-gradient(180deg,var(--dtf-brand-card-top),var(--dtf-brand-card-bottom))!important;
+  border-color:var(--dtf-brand-gold-line)!important;color:var(--dtf-brand-text);
+}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 .checks li{background:var(--dtf-brand-panel)!important;border-color:var(--dtf-brand-border)!important;color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 .evidence-boundary{background:var(--dtf-brand-panel);color:var(--dtf-brand-text)}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 :is(.pill,details.lesson>summary:after){background:var(--dtf-brand-chip-bg);color:var(--dtf-brand-chip-text);border-color:var(--dtf-brand-border)}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 .topic-toc strong{color:var(--dtf-brand-gold)}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 section:not(.hero):not(.dark) .v3-btn.secondary{background:var(--dtf-brand-panel);border-color:var(--dtf-brand-gold-line);color:var(--dtf-brand-text)!important}
+[data-dtf-theme="botanical"][data-dtf-theme].v3 .v3-image-placeholder{background:var(--dtf-brand-panel);color:var(--dtf-brand-text)}

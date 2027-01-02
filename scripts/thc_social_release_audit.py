@@ -10,7 +10,7 @@ import pathlib
 import sys
 from urllib.parse import urlsplit
 
-CANONICAL_INVITE = "https://discord.gg/ZzYTUWKKW"
+CANONICAL_INVITE = "https://discord.gg/xJbUeHFPMt"
 VIDEO_SUFFIXES = (".mp4", ".mov", ".m4v", ".webm")
 VIDEO_TYPES = {"REEL", "STORY", "VIDEO", "SHORT"}
 

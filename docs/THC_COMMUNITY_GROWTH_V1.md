@@ -8,7 +8,7 @@
 ## Attribution contract
 - Internal referral URL `/community/?source=learn` identifies Learn traffic *in the landing URL only*. It is **not** a claim of logged analytics or join conversion.
 - Use separate Discord-issued invite links for website / creator / QR / events when a server admin configures them. Do not append UTM values to Discord invite URLs, and do not invent codes.
-- The currently configured code is `ZzYTUWKKW` as recorded in canonical repository documentation. Confirm validity with a Discord server admin before deploying; other user-shared code `xJbUeHFPMt` requires reconciliation.
+- The currently configured code is `xJbUeHFPMt` as recorded in canonical repository documentation. Confirm validity with a Discord server admin before deploying; other user-shared code `xJbUeHFPMt` requires reconciliation.
 - To measure: count landing-page views by first-party source parameter and Discord invite uses from server invite statistics; calculate clicks or conversions only after suitable privacy-respecting instrumentation is deployed.
 
 ## Publishing and rollback

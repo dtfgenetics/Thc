@@ -1,5 +1,5 @@
 # THC — 30-day editorial and event launch kit
-**Draft status:** scripts and messages ready for science/moderation review; **not recorded, uploaded, published, or scheduled**. Brand = THC — Teaching Healthy Cultivation; DTF Genetics is related parent brand. Adults-only educational discussion; no sales, trades, sourcing, medical recommendations, or unverified diagnoses. Existing repo canonical invitation: https://discord.gg/ZzYTUWKKW — reverify code in Discord UI prior to use.
+**Draft status:** scripts and messages ready for science/moderation review; **not recorded, uploaded, published, or scheduled**. Brand = THC — Teaching Healthy Cultivation; DTF Genetics is related parent brand. Adults-only educational discussion; no sales, trades, sourcing, medical recommendations, or unverified diagnoses. Existing repo canonical invitation: https://discord.gg/xJbUeHFPMt — reverify code in Discord UI prior to use.
 
 ## Seven 20–40-second short-video production scripts
 **Production format for each:** vertical 9:16, accessible burned-in captions, brand opening 1–2 seconds, observation/demo illustration, one useful takeaway, final source credit plus invite/landing-page CTA. Any scientific diagrams and visuals must be licensed or original; verify visible scientific labels. Avoid promising diagnoses from photos.

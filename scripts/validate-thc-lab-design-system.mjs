@@ -21,6 +21,9 @@ const shell = read('scripts/apply-sitewide-header.mjs');
 
 if (!source.includes('THC Lab design system v1')) fail('design system marker missing from ' + SOURCE);
 if (/<\/style/i.test(source)) fail(SOURCE + ' must not contain </style (it is inlined into a <style> block)');
+// The shell injector locates the first body tag by regex, so tag text in a CSS
+// comment would swallow the shared header into the style block.
+if (/<\/?[a-z]/i.test(source) || /<\/?[a-z]/i.test(host)) fail('inlined CSS must not contain HTML tag text, even in comments');
 if (/@import/i.test(source)) fail(SOURCE + ' must not use @import (it is inlined into a <style> block)');
 
 let embedded = null;
@@ -116,6 +119,11 @@ for (const [fg, bg] of contrastPairs) {
   const r = ratio(a, b);
   contrastReport.push(fg + ' on ' + bg + ': ' + r.toFixed(2));
   if (r < 4.5) fail('contrast below 4.5: ' + fg + ' (' + a + ') on ' + bg + ' (' + b + ') = ' + r.toFixed(2));
+}
+
+// Canonical pages already migrated to the theme must stay opted in.
+for (const page of ['about', 'blog', 'community', 'contact', 'gallery', 'journal', 'learn', 'seeds', 'shop']) {
+  if (!/<(?:main|div)\b[^>]*data-dtf-theme="botanical"/.test(read('site/wordpress/pages/' + page + '.html'))) fail(page + '.html no longer opts in to the botanical theme');
 }
 
 if (!/@media \(max-width:700px\)/.test(source)) fail('mobile tab bar must use the shared 700px phone band');

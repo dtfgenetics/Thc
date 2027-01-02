@@ -29,7 +29,7 @@ function stripElements(markup,tag){
 }
 const body=stripElements(html,'style');
 const hrefs=markup=>[...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map(m=>m[1]);
-const discord='https://discord.gg/ZzYTUWKKW';
+const discord='https://discord.gg/xJbUeHFPMt';
 assert.deepEqual(hrefs(body),[discord,'/community/','/seeds/','/learn/','/games/',discord,'/tools/',discord],'Preserve all eight established contact links, in order');
 assert.equal((body.match(/<h1\b/gi)||[]).length,1,'Source must contain one primary heading');
 assert.match(body,/data-dtf-layout="contact-visual-v2"/,'Preserve ownership marker');

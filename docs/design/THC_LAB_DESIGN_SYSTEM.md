@@ -89,6 +89,10 @@ Spacing and breakpoints follow `docs/RESPONSIVE_LAYOUT_STANDARD.md`: phone at 70
 | Footer | automatic inside opt-in pages | Tints the shared footer dark. Footer markup and links are not changed here. |
 | Mobile tab bar | `.tl-tabbar` | Fixed bottom bar, six items, visible at 700px and below, safe-area padding. Only add it where the route owner wants the homepage tab bar repeated; it must not duplicate an existing page tab bar. |
 
+## Migrated pages
+
+About, Blog, Community, Contact, Gallery, Journal, Learn, Seeds and Shop sources opt in on their page wrapper, and the Game Hub opts in on its body. The "Existing canonical page families" block at the end of the source recolors their established `.dtf-v1` / `.dtf-blog` components, so no copy, link or layout markup was rewritten. Seeds and Shop are also written by delegated production publishers, which need the same opt-in before their live output changes. Tools is mirrored from `dtfgenetics/Tools` and must be changed there.
+
 ## Minimal page skeleton
 
 ```html
