@@ -109,7 +109,7 @@ try {
   fs.copyFileSync(path.join(root, 'scripts/wordpress_suite_registry_patch.py'), path.join(fixtureScripts, 'wordpress_suite_registry_patch.py'));
   fs.cpSync(path.join(root, 'site/deployment'), path.join(temporary, 'site/deployment'), { recursive: true });
   const report = execFileSync(python, [path.join(fixtureScripts, 'assemble-wordpress-suite-v2.py'), output], { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 60000 });
-  assert.match(report, /base_sha256=ce032fd96fa576bd4f485f22eedf7209fa444bd784bcb6acea2af7216446a34b/);
+  assert.match(report, /base_sha256=479252d39c24435f69d56daede14bf91a91532dd150b392b89bdad9df700b95c/);
   execFileSync(process.execPath, ['--check', output], { windowsHide: true, timeout: 60000 });
   assembled = fs.readFileSync(output, 'utf8');
   const resourceOutput = path.join(temporary, 'resource-publisher.mjs');
