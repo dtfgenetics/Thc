@@ -1,0 +1,31 @@
+name: THC Lab Design System CI
+
+on:
+  pull_request:
+    paths:
+      - site/wordpress/assets/thc-lab-design-system.css
+      - site/wordpress/assets/sitewide-ux-polish-v1.css
+      - site/wordpress/pages/home.html
+      - scripts/sync-thc-lab-design-system.mjs
+      - scripts/validate-thc-lab-design-system.mjs
+      - docs/design/THC_LAB_DESIGN_SYSTEM.md
+      - .github/workflows/thc-lab-design-system-ci.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate THC Lab design system source, sitewide embed, scoping and contrast
+        run: npm run verify:thc-lab-design-system
+      - name: Existing shared UI and responsive contracts still hold
+        run: |
+          npm run verify:shared-ui-standard
+          npm run verify:responsive

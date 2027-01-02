@@ -63,7 +63,7 @@ Record a date or elapsed-time marker, the specimen identifier, visible stage, an
 
 **Human narrator:** “The most important moment to recognize is the emergence of the first root. Learn to record what you can actually observe, and build your understanding from there. Continue the discussion in THC — Teaching Healthy Cultivation. You'll find our adults-only educational community through the link in the channel profile.”
 
-**On-screen:** THC — Teaching Healthy Cultivation | Dream the Future | adults-only plant-science community | https://discord.gg/ZzYTUWKKW  
+**On-screen:** THC — Teaching Healthy Cultivation | Dream the Future | adults-only plant-science community | https://discord.gg/xJbUeHFPMt  
 **Important:** Verify the actual channel-profile link before saying “link in profile”; Shorts description URLs are not assumed clickable.
 
 ## Science visuals / image placement map

@@ -237,27 +237,51 @@ add_action('wp_footer', static function (): void {
         'version' => DTF_LEARNING_SEARCH_VERSION,
         'searchIndexUrl' => rest_url(DTF_LEARNING_SEARCH_NAMESPACE . '/index/search'),
         'encyclopediaIndexUrl' => rest_url(DTF_LEARNING_SEARCH_NAMESPACE . '/index/encyclopedia'),
+        'staticSearchIndexUrl' => home_url('/learn/search/search-index.json'),
+        'staticEncyclopediaIndexUrl' => home_url('/learn/encyclopedia/encyclopedia-index.json'),
         'runtimeUrl' => $asset_base . $runtime . '?v=' . rawurlencode($runtime_revision ?: DTF_LEARNING_SEARCH_VERSION),
     ];
     ?>
     <div data-dtf-learning-search-runtime="mu-v1" data-dtf-learning-search-surface="<?php echo esc_attr($surface); ?>" hidden></div>
     <script type="module" data-dtf-learning-search-bootstrap="mu-v1">
     const config=<?php echo wp_json_encode($config, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?>;
+    async function loadIndex(primary, fallback, key) {
+      for (const url of [primary, fallback]) {
+        try {
+          const response = await fetch(url, {credentials:'same-origin', cache:'no-store'});
+          if (!response.ok) throw new Error('HTTP '+response.status);
+          const payload = await response.json();
+          if (!Array.isArray(payload?.[key]) || !payload[key].length) throw new Error('Invalid index');
+          return payload;
+        } catch (error) { console.warn('[DTF Learning Search] index unavailable', url, error); }
+      }
+      throw new Error('Both index sources unavailable');
+    }
     try {
       if (config.surface === 'search') {
-        const response = await fetch(config.searchIndexUrl, {credentials:'same-origin', cache:'no-store'});
-        if (!response.ok) throw new Error('Search index request failed: '+response.status);
-        window.__THC_SEARCH_INDEX__ = await response.json();
+        window.__THC_SEARCH_INDEX__ = await loadIndex(config.searchIndexUrl, config.staticSearchIndexUrl, 'documents');
         window.__THC_ENCYCLOPEDIA_INDEX__ = {lessons:[]};
       } else {
-        const response = await fetch(config.encyclopediaIndexUrl, {credentials:'same-origin', cache:'no-store'});
-        if (!response.ok) throw new Error('Encyclopedia index request failed: '+response.status);
-        window.__THC_ENCYCLOPEDIA_INDEX__ = await response.json();
+        window.__THC_ENCYCLOPEDIA_INDEX__ = await loadIndex(config.encyclopediaIndexUrl, config.staticEncyclopediaIndexUrl, 'lessons');
       }
       await import(config.runtimeUrl);
     } catch (error) {
       console.error('[DTF Learning Search]', error);
       document.documentElement.dataset.dtfLearningSearchError = 'true';
+      if (config.surface === 'search') {
+        const input = document.querySelector('[data-search-input]');
+        const status = document.querySelector('[data-search-status]');
+        if (input && status) {
+          input.value = new URLSearchParams(location.search).get('q') || input.value;
+          const link = document.createElement('a');
+          const update = () => { const url = new URL('/', location.origin); url.searchParams.set('s', input.value.trim()); link.href = url.href; };
+          link.textContent = 'Search published WordPress content instead';
+          update();
+          input.addEventListener('input', update);
+          input.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); location.assign(link.href); } });
+          status.replaceChildren(document.createTextNode('Education index unavailable. '), link);
+        }
+      }
     }
     </script>
     <?php

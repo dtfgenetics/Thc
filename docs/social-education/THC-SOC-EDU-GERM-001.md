@@ -48,7 +48,7 @@ Water activates metabolism, but roots and embryos also need oxygen. That is why 
 Try an observation log: note seed count, temperature, moisture method, and the date the radicle actually appears. What can you measure rather than assume?
 
 Research: Bewley (1997), doi.org/10.1105/tpc.9.7.1055; Finch-Savage & Leubner-Metzger (2006), doi.org/10.1111/j.1469-8137.2006.01787.x.
-THC — Teaching Healthy Cultivation | Educational discussion: https://discord.gg/ZzYTUWKKW
+THC — Teaching Healthy Cultivation | Educational discussion: https://discord.gg/xJbUeHFPMt
 
 ## Instagram caption — DRAFT
 🌱 Germination ≠ seedling emergence.
@@ -59,7 +59,7 @@ THC — Teaching Healthy Cultivation | Educational discussion: https://discord.g
 📏 Photograph the same seed lot with a ruler and record your observations. A single picture is not a diagnosis.
 
 Sources: Bewley 1997; Finch-Savage & Leubner-Metzger 2006 (DOIs in lesson/source record).
-THC — Teaching Healthy Cultivation. Community link: https://discord.gg/ZzYTUWKKW (Instagram caption links may not be clickable; only say 'link in bio' after verifying the profile).
+THC — Teaching Healthy Cultivation. Community link: https://discord.gg/xJbUeHFPMt (Instagram caption links may not be clickable; only say 'link in bio' after verifying the profile).
 
 ## Three-frame story script — DRAFT
 1. 'Germination or emergence?' Authentic macro seed photo; stage and species labeled.

@@ -619,6 +619,24 @@ async function verifyLive() {
     console.log(`Verified ${path}`);
   }
 
+  // A successful HTML response is not enough: all referenced artwork must
+  // be served as the exact packaged WebP, not a WordPress 404 HTML document.
+  const artwork = JSON.parse(fs.readFileSync(new URL('../data/directory-artwork.json', import.meta.url), 'utf8'));
+  for (const path of Object.values(artwork)) {
+    const expected = fs.readFileSync(new URL('../site/public-route-patch'+path, import.meta.url));
+    let good = false;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const response = await fetch(siteUrl+path+'?dtf_suite='+encodeURIComponent(runTag)+'-'+attempt, {headers:{'Cache-Control':'no-cache, no-store'},signal:AbortSignal.timeout(15000)});
+        const actual = Buffer.from(await response.arrayBuffer());
+        if (response.ok && /^image\/webp(?:;|$)/i.test(response.headers.get('content-type')||'') && actual.equals(expected)) { good=true; break; }
+      } catch {}
+      await sleep(1000*attempt);
+    }
+    if (!good) throw new Error('Live directory artwork missing or mismatched: '+path);
+    console.log('Verified artwork '+path);
+  }
+
   const puzzle = await fetch(`${siteUrl}/puzzles/current.json?dtf_suite=${encodeURIComponent(runTag)}`, { headers: { 'Cache-Control': 'no-cache, no-store, max-age=0' } });
   if (!puzzle.ok) throw new Error(`/puzzles/current.json returned HTTP ${puzzle.status}.`);
   const puzzleText = await puzzle.text();
