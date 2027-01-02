@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdtemp,cp,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader} from '../lib/directory-presentation.mjs';
+import {loadDirectoryPresentation,renderDirectorySection,renderDirectoryGrid,renderDirectoryHeader,directoryCSS} from '../lib/directory-presentation.mjs';
 const registry=JSON.parse(await readFile(new URL('../../data/public-navigation.json',import.meta.url),'utf8'));
 test('home has six distinct public destinations and no commerce',()=>{
  const tiles=registry.directoryPresentation.home;
@@ -76,3 +76,9 @@ test('missing or malformed staged artwork fails closed instead of silently dropp
   await assert.rejects(loadDirectoryPresentation({assetRoot:root}),/ENOENT/);
  } finally { await rm(root,{recursive:true,force:true}); }
 });
+
+ test('mobile directory keeps three columns on standard phones and two on narrow phones',()=>{
+  assert.match(directoryCSS, /@media\(max-width:359px\)\{[^{}]+\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(directoryCSS, /@media\(min-width:360px\) and \(max-width:700px\)\{[^{}]+\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(directoryCSS, /overflow-wrap:anywhere/);
+ });
