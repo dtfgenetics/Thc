@@ -29,8 +29,8 @@ const server = http.createServer((req,res)=>{
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
 const origin = `http://127.0.0.1:${server.address().port}`;
 let browser;
-const groups = ['Learn','Courses','Tools','Community'];
-const widths = [320,390,768,1120,1121,1280];
+const groups = ['THC Lab','Academy','Tools','Atlases','Genetics','Community'];
+const widths = [320,390,768,1120,1121,1259,1260,1280,1440];
 const bounds = async (locator, width, label) => {
   const box=await locator.boundingBox();
   assert.ok(box && box.width>0 && box.height>0,`${label} not visible at ${width}px`);
@@ -54,13 +54,13 @@ try {
     const menu=page.locator('.dtf-global-menu');
     const search=page.locator('.dtf-global-search>summary');
     await page.locator('[data-dtf-menu-ready="true"]').waitFor();
-    if(width<=1120){
+    if(width<=1259){
       assert.equal(await nav.isVisible(),false,'Mobile navigation must start closed');
       await menu.click();
       assert.equal(await menu.getAttribute('aria-expanded'),'true');
     }
     const top=nav.locator('a:not([data-dtf-nav-secondary])');
-    assert.equal(await top.count(),7);
+    assert.equal(await top.count(),9);
     for(const link of await top.all()) await bounds(link,width,'Primary link');
     await checkOverflow(page,width);
     for(const group of groups){
@@ -82,8 +82,8 @@ try {
       assert.ok(await summary.evaluate(el=>document.activeElement===el),'Escape must restore disclosure focus');
       await checkOverflow(page,width);
     }
-    const learn=nav.locator('summary[aria-label="More Learn destinations"]');
-    const courses=nav.locator('summary[aria-label="More Courses destinations"]');
+    const learn=nav.locator('summary[aria-label="More THC Lab destinations"]');
+    const courses=nav.locator('summary[aria-label="More Academy destinations"]');
     if(width===390){await learn.tap();await courses.tap();}
     else{await learn.click();await courses.click();}
     await courses.locator('..').locator('.dtf-global-nav-panel').waitFor({state:'visible',timeout:5000});
@@ -91,20 +91,20 @@ try {
     await search.click();
     await page.locator('.dtf-global-search__panel').waitFor({state:'visible'});
     assert.equal(await courses.locator('..').getAttribute('open'),null,'Search must dismiss navigation dropdown');
-    if(width<=1120){
+    if(width<=1259){
       await page.waitForFunction(()=>document.querySelector('.dtf-global-menu').getAttribute('aria-expanded')==='false',{},{timeout:1500});
       assert.equal(await menu.getAttribute('aria-expanded'),'false','Search must close mobile navigation');
     }
     await bounds(page.locator('.dtf-global-search__panel'),width,'Search panel');
     await page.keyboard.press('Escape');
     assert.ok(await search.evaluate(el=>document.activeElement===el),'Search Escape must restore focus');
-    if(width<=1120) await menu.click();
+    if(width<=1259) await menu.click();
     await learn.click();
     await page.locator('#outside').focus();
     assert.equal(await learn.locator('..').getAttribute('open'),null,'Outside focus must dismiss dropdown');
     await checkOverflow(page,width);
     assert.deepEqual(errors,[],`Browser errors at ${width}px`);
-    console.log(JSON.stringify({width,primaryLinks:7,dropdowns:4,keyboard:true,overflow:false}));
+    console.log(JSON.stringify({width,primaryLinks:9,dropdowns:6,keyboard:true,overflow:false}));
     await page.close();
   }
   // Exercise the actual canonical Home and the same search runtime/index shipped
@@ -115,7 +115,7 @@ try {
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
     await page.goto(origin+'/qa-home/',{waitUntil:'load'});
-    const lab=page.getByRole('link',{name:'THC Lab',exact:true});
+    const lab=page.locator('.dtf-directory-grid').getByRole('link',{name:'THC Lab',exact:true});
     assert.ok(await lab.isVisible(),'THC Lab must be visible on Home');
     const links=page.locator('.dtf-directory-grid a');
     assert.equal(await links.count(),6);
@@ -149,9 +149,9 @@ try {
   await page.goto(origin+'/');
   assert.equal(await page.locator('#dtf-global-primary-nav').isVisible(),true);
   assert.equal(await page.locator('.dtf-global-menu').isVisible(),false);
-  await page.locator('summary[aria-label="More Learn destinations"]').click();
-  assert.equal(await page.locator('.dtf-global-nav-disclosure[open] a').count(),4);
-  await page.locator('summary[aria-label="More Learn destinations"]').click();
+  await page.locator('summary[aria-label="More THC Lab destinations"]').click();
+  assert.equal(await page.locator('.dtf-global-nav-disclosure[open] a').count(),3);
+  await page.locator('summary[aria-label="More THC Lab destinations"]').click();
   await page.locator('.dtf-global-search>summary').click();
   await page.locator('#dtf-global-search-query').fill('fixture search');
   await Promise.all([page.waitForURL(url=>url.searchParams.get('s')==='fixture search'),page.locator('.dtf-global-search__form button').click()]);

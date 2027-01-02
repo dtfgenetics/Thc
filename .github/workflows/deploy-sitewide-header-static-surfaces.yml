@@ -66,10 +66,10 @@ jobs:
           grep -Fq 'data-dtf-sitewide-footer="canonical-eight-v1"' scripts/lib/sitewide-footer-template-v6.mjs
           grep -Fq 'data-dtf-shell="footer-v6"' scripts/lib/sitewide-footer-template-v6.mjs
           grep -Fq "./lib/sitewide-footer-template-v6.mjs" scripts/apply-sitewide-header.mjs
-          for required in '>Seeds</a>' '>Learn</a>' '>Tools</a>' '>Games</a>' ; do
+          for required in '>THC Lab</a>' '>Encyclopedia</a>' '>Academy</a>' '>Tools</a>' '>Atlases</a>' '>Games</a>' '>Genetics</a>' '>Seeds</a>' ; do
             grep -Fq "$required" scripts/lib/sitewide-header-template-v6.mjs || { echo "Missing canonical nav label: $required" >&2; exit 1; }
           done
-          ! grep -Fq '>Genetics</a>' scripts/lib/sitewide-header-template-v6.mjs
+          grep -Fq 'data-dtf-nav-group="genetics">Genetics</a>' scripts/lib/sitewide-header-template-v6.mjs
           grep -Fq 'dtf-content-density-v1-style' scripts/lib/sitewide-content-density-v1.mjs
           grep -Fq 'dtf-sitewide-visual-repair-v2-style' scripts/lib/sitewide-visual-repair-v2.mjs
           grep -Fq 'dtf-sitewide-visual-repair-v2-script' scripts/lib/sitewide-visual-repair-v2.mjs

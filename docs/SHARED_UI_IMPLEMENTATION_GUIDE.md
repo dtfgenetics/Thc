@@ -20,8 +20,8 @@ Do not hard-code alternate global container widths or touch targets unless a doc
 
 The shared system currently defines four practical states:
 
-- Wide desktop: above 1120px
-- Tablet / compact desktop: 701–1120px
+- Wide desktop: 1260px and above (the shared header shows the nine-destination row; 1121–1259px uses the collapsed Menu)
+- Tablet / compact desktop: 701–1259px for the shared header Menu (page layout bands stay 701–1120px)
 - Mobile: 421–700px
 - Narrow mobile: 420px and below
 
@@ -174,18 +174,21 @@ Do not replace native controls with generic divs unless there is a strong reason
 
 ## Global navigation
 
-Canonical primary navigation:
+Canonical primary navigation (owner-approved 2027-01-01, replacing Home, Seeds, Learn, Courses, Tools, Games, Community, Shop):
 
 1. Home
-2. Seeds
-3. Learn
-4. Courses
+2. THC Lab
+3. Encyclopedia
+4. Academy
 5. Tools
-6. Games
-7. Community
-8. Shop
+6. Atlases
+7. Games
+8. Genetics
+9. Community
 
-`/tools/` is the Tools hub. Diagnostics is one capability within the Tools ecosystem, not the label for the whole hub.
+Seeds remains reachable under Genetics (Genetics links to `/seeds/`, and Seeds is the first Genetics menu item). `/tools/` is the Tools hub. Diagnostics is one capability within the Tools ecosystem, not the label for the whole hub. Shop and other purchase controls stay hidden while seed sales are on hold.
+
+This menu is rendered once, from the shared header source `scripts/lib/sitewide-header-template-v6.mjs`, on every page. Do not add a page-specific second navigation row. Tablet (768 px) and widths up to 1259 px use the collapsed Menu button with the same nine destinations.
 
 Do not create route-local copies with different labels.
 

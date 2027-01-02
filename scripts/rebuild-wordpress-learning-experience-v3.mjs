@@ -356,10 +356,7 @@ async function buildHome() {
   const headerPattern = /<header class="directory-header">[\s\S]*?<\/header>/;
   if (!headerPattern.test(template)) throw new Error('Canonical homepage header placeholder missing');
   const header = renderDirectoryHeader('DTF Seeds', registry.directoryPresentation.header.searchRoute).replace('aria-label="Search directory"', 'class="directory-search" aria-label="Search directory"');
-  // Desktop top navigation for the approved THC Lab homepage (mockup 2). Hidden below 1000px by the homepage CSS.
-  const topnav = '<nav class="thc-lab-topnav" aria-label="THC Lab sections"><a href="/" aria-current="page">Home</a><a href="/learn/">THC Lab</a><a href="/learn/encyclopedia/">Encyclopedia</a><a href="/courses/">Academy</a><a href="/tools/">Tools</a><a href="/atlas/">Atlases</a><a href="/games/">Games</a><a href="/breeder-pedigree/">Genetics</a><a href="/community/">Community</a></nav>';
-  const headerWithNav = header.replace('</h1>', '</h1>' + topnav);
-  return template.replace(pattern, () => grid).replace(headerPattern, () => headerWithNav).replace('</style>', directoryCSS + directoryHeaderCSS + '.dtf-home-v2 .dtf-directory-tile{flex-direction:column;gap:12px}</style>');
+  return template.replace(pattern, () => grid).replace(headerPattern, () => header).replace('</style>', directoryCSS + directoryHeaderCSS + '.dtf-home-v2 .dtf-directory-tile{flex-direction:column;gap:12px}</style>');
 }
 
 async function buildLearn() {

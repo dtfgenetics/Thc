@@ -74,7 +74,7 @@ jobs:
           const header=fs.readFileSync(process.argv[2],'utf8');
           const nav=header.match(/<nav\b[^>]*id=["']dtf-global-primary-nav["'][^>]*>([\s\S]*?)<\/nav>/i)?.[1]||'';
           const labels=[...nav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>m[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim());
-          const expected=['Home','Seeds','Learn','Courses','Diagnostic','Games','Community','Shop'];
+          const expected=['Home','THC Lab','Start here','Visual library','Search learning resources','Encyclopedia','Academy','Cultivation Technician I','Cultivation Technician II','Credentials','Tools','Find a tool','Measurement tools','Diagnostic tools','Learning tools','Atlases','Plant Atlas','Terpene Atlas','Games','Genetics','Seeds','Breeding &amp; Pedigree Builder','Genetics &amp; Breeding Education','Community','Photo gallery','Contact us'];
           if(JSON.stringify(labels)!==JSON.stringify(expected)) throw new Error(`Unexpected V6 navigation: ${JSON.stringify(labels)}`);
           NODE
           fi

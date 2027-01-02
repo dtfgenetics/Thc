@@ -85,7 +85,7 @@ jobs:
           if(!match) throw new Error('V6 header fragment missing');
           fs.writeFileSync(process.argv[3],match[0]);
           NODE
-          expected='Home|Seeds|Learn|Courses|Diagnostic|Games|Community|Shop'
+          expected='Home|THC Lab|Start here|Visual library|Search learning resources|Encyclopedia|Academy|Cultivation Technician I|Cultivation Technician II|Credentials|Tools|Find a tool|Measurement tools|Diagnostic tools|Learning tools|Atlases|Plant Atlas|Terpene Atlas|Games|Genetics|Seeds|Breeding &amp; Pedigree Builder|Genetics &amp; Breeding Education|Community|Photo gallery|Contact us'
           actual="$(node - "$header" <<'NODE'
           const fs=require('node:fs');
           const source=fs.readFileSync(process.argv[2],'utf8');
@@ -94,10 +94,7 @@ jobs:
           NODE
           )"
           [[ "$actual" == "$expected" ]] || { echo "Unexpected Home V6 nav: $actual" >&2; exit 1; }
-          for obsolete in '>Genetics</a>' '>Tools</a>'; do
-            ! grep -Fqi -- "$obsolete" "$header" || { echo "Obsolete primary label remains: $obsolete" >&2; exit 1; }
-          done
-      - name: Upload V3 rollback package
+                - name: Upload V3 rollback package
         if: always()
         uses: actions/upload-artifact@v4
         with:
