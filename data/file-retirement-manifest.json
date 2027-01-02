@@ -61,6 +61,20 @@
       ],
       "historyRetention": "git-history",
       "reintroductionAllowed": false
+    },
+    {
+      "id": "genetic-wars-legacy-duplicate",
+      "retiredPaths": [
+        "games/genetic-wars/",
+        ".github/workflows/genetic-wars-core.yml"
+      ],
+      "disposition": "removed-from-active-tree",
+      "reason": "Older duplicate of the canonical Genetic Wars implementation. The standalone repository contains all eight core files; six are identical and two received later updates there.",
+      "canonicalOwners": [
+        "dtfgenetics/Thc-tcg"
+      ],
+      "historyRetention": "git-history",
+      "reintroductionAllowed": false
     }
   ]
 }

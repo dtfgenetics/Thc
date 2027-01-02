@@ -1,3 +1,5 @@
+Historical copy. Current Genetic Wars development is maintained in [dtfgenetics/Thc-tcg](https://github.com/dtfgenetics/Thc-tcg); see the [current project charter](https://github.com/dtfgenetics/Thc-tcg/blob/main/docs/genetic-wars/project-charter.md).
+
 # Genetic Wars TCG — project charter and content contract
 Status: proposed product specification; the existing approved emblem placement and independent project identity are mandatory.
 ## Goal
