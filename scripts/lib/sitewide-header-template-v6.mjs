@@ -32,13 +32,14 @@ export const SITEWIDE_HEADER_STYLE_TAG = `${V5_BASE_STYLE_TAG}<style id="dtf-sit
   .dtf-global-header__inner{grid-template-columns:minmax(118px,146px) minmax(0,1fr) auto!important;gap:9px!important}
   .dtf-global-nav a{padding-inline:7px!important;font-size:.78rem!important}
 }
+/* responsive-exception: 1259px keeps the nine-destination shared header collapsed until the full row and its section menus fit without overlap (owner-approved THC Lab nav, 2027-01-01). */
 @media(min-width:1121px) and (max-width:1259px){
   .dtf-global-header__inner{min-height:66px!important;grid-template-columns:minmax(0,1fr) auto auto!important}
   .dtf-global-brand{min-width:0!important}
   .dtf-global-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .dtf-global-header:not([data-dtf-menu-ready]) .dtf-global-nav{display:grid!important}
   .dtf-global-header:not([data-dtf-menu-ready]) .dtf-global-menu{display:none!important}
-  .dtf-global-nav.is-open{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
+  .dtf-global-nav.is-open{max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}
 }
 @media(max-width:1120px){
   .dtf-global-header__inner{min-height:66px!important;grid-template-columns:minmax(0,1fr) auto auto!important}
@@ -85,6 +86,7 @@ export const SITEWIDE_HEADER_STYLE_TAG = `${V5_BASE_STYLE_TAG}<style id="dtf-sit
 .dtf-global-header .dtf-global-nav-group:last-child .dtf-global-nav-panel{left:auto!important;right:0!important}
 .dtf-global-header .dtf-global-nav-panel a{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height:44px!important;padding:10px 12px!important;white-space:normal!important;text-align:left!important;line-height:1.35!important;text-decoration:none!important}
 .dtf-global-header .dtf-global-nav :is(a,summary):focus-visible{outline:3px solid #d6eabc!important;outline-offset:2px!important}
+/* responsive-exception: 1259px keeps the nine-destination shared header collapsed until the full row and its section menus fit without overlap (owner-approved THC Lab nav, 2027-01-01). */
 @media(min-width:1121px) and (max-width:1259px){
   .dtf-global-header .dtf-global-nav,.dtf-global-header .dtf-global-nav.is-open{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}
   .dtf-global-header .dtf-global-nav>a,.dtf-global-header .dtf-global-nav-group>a{justify-content:flex-start!important;text-align:left!important}
