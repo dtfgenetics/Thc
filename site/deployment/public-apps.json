@@ -980,6 +980,17 @@
       "notes": "Self-hosted deterministic six-case cultivation diagnostics deduction game. Browser runtime now imports the canonical tested module engine through a thin app bootstrap; the duplicate browser rules engine is no longer loaded. Regression coverage protects diagnostic limits, challenge sharing fallback, V5 header/admin-bar offsets, stacked-result reveal, 44px controls, reduced motion, and forced colors. Included in the central public-suite validation gate; exact post-deploy live-route verification remains required."
     },
     {
+      "id": "chess-checkers",
+      "title": "Chess & Checkers",
+      "repository": "dtfgenetics/Thc",
+      "sourcePath": "site/public-route-patch/games/chess-checkers",
+      "route": "/games/chess-checkers/",
+      "runtime": "static",
+      "status": "ready-to-package",
+      "build": "node scripts/test-chess-checkers.mjs && node --check site/public-route-patch/games/chess-checkers/chess-checkers.js && test -s site/public-route-patch/games/chess-checkers/index.html && test -s site/public-route-patch/games/chess-checkers/chess-checkers.css",
+      "notes": "Self-hosted full-rules chess and checkers with computer opponents at three difficulties and same-device two-player play. Castling, en passant, promotion, mandatory captures, and multi-jumps are enforced. The Game Hub already links this route; packaging requires this ready-to-package registry entry so the public-suite allowlist copies the runtime."
+    },
+    {
       "id": "applied-learning",
       "title": "THC Applied Learning Lab",
       "repository": "dtfgenetics/Thc-learning-courses-",
