@@ -169,6 +169,9 @@ add_action('rest_api_init', function () {
         'methods' => 'POST',
         'permission_callback' => $permission,
         'callback' => static function () use ($target, $disabled, $expected, $state_key) {
+            if (get_option('dtf_suite_deploy_lock', false) || get_option('dtf_game_route_swap_lock', false)) {
+                return new WP_Error('dtf_publisher_active', 'A deployment lock exists; no MU files were changed. Inspect the lock before recovery.', ['status' => 409]);
+            }
             if (!is_dir(WPMU_PLUGIN_DIR) || !is_writable(WPMU_PLUGIN_DIR)) return new WP_Error('dtf_mu_dir', 'MU plugin directory is not writable.', ['status' => 500]);
             if (!is_file($target) && is_file($disabled)) {
                 $sha = hash_file('sha256', $disabled);
@@ -294,7 +297,7 @@ try {
     method: 'POST', headers: { 'X-DTF-Repair-Token': token },
   });
   if (result.body?.ok !== true) throw new Error('MU override disable endpoint did not return success.');
-  overrideDisabled = true;
+  overrideDisabled = result.body?.changed === true;
   await flushHostingerCache();
   await verifyWordPressOrigin();
   console.log(JSON.stringify({ ok: true, changed: Boolean(result.body?.changed), sha256: result.body?.sha256 || expectedSha, origin_verified: true }));

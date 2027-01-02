@@ -48,7 +48,7 @@ jobs:
           node --check scripts/wordpress-ipv4-fetch-bootstrap.mjs
           bash -n scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'a32f9a10a5f79580d665d8d2c4718993a9d4bc14070eb8a26a4a2386f8535a3c' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq '<h1>DTF Seeds</h1>' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'data-dtf-home-design="thc-lab-v1"' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq '<h1>THC Lab</h1>' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'Learn the plant as one connected system.' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq '/seeds/?dtf_origin_check=' scripts/run-dtf-wordpress-override-repair-current.sh
@@ -59,8 +59,9 @@ jobs:
           grep -Fq '/learn/atlas/' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'atlas-runtime.js' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'Pick what is playable. See what is coming next.' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq 'Cultivation tools' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'Record first. Investigate second. Verify over time.' scripts/run-dtf-wordpress-override-repair-current.sh
           auth="$(printf '%s:%s' "$WP_API_USERNAME" "$WP_API_PASSWORD" | base64 -w0)"
+          printf "::add-mask::%s\n" "$auth"
           curl -4 --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 \
             --connect-timeout 15 --max-time 60 \
             -H "Authorization: Basic $auth" \
@@ -125,15 +126,15 @@ jobs:
             }
             echo "$path verified"
           }
-          verify '/' '<h1>DTF Seeds</h1>'
+          verify '/' 'data-dtf-home-design="thc-lab-v1"'
           verify '/learn/' '<h1>THC Lab</h1>' 'Learn the plant as one connected system.' 'Learn the plant as a connected system.'
-          verify '/seeds/' 'From breeding notes to current releases.' 'Explore our documented breeding projects.'
+          verify '/seeds/' 'From breeding notes to documented genetics.' 'Explore our documented breeding projects.'
           verify '/gallery/' 'DTF gallery.' 'See the genetics first. Explore the science behind them.'
           verify '/shop/' 'Explore DTF Genetics breeding projects while seed sales are on hold.' 'Seed sales on hold. Explore the genetics.'
-          verify '/learn/atlas/' 'THC Living Plant Atlas'
+          verify '/learn/atlas/' 'Living Plant Atlas Explorer'
           verify '/learn/atlas/atlas-3d/index.html' 'atlas-runtime.js'
           verify '/games/' 'Pick what is playable. See what is coming next.'
-          verify '/tools/' 'Cultivation tools'
+          verify '/tools/' 'Record first. Investigate second. Verify over time.'
 
       - name: Record MU override repair
         if: always()
