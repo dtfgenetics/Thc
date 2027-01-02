@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dtfseeds-wordpress-mu-override-repair
+  group: dtfseeds-wordpress-route-repair
   cancel-in-progress: false
 
 jobs:
@@ -48,13 +48,18 @@ jobs:
           node --check scripts/wordpress-ipv4-fetch-bootstrap.mjs
           bash -n scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'a32f9a10a5f79580d665d8d2c4718993a9d4bc14070eb8a26a4a2386f8535a3c' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq 'data-dtf-layout="home-v3"' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq 'data-dtf-layout="learn-v3"' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq 'Open the THC Living Plant Atlas' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq '<h1>DTF Seeds</h1>' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq '<h1>THC Lab</h1>' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'Learn the plant as one connected system.' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq '/seeds/?dtf_origin_check=' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq '/gallery/?dtf_origin_check=' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq '/shop/?dtf_origin_check=' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'wp-theme-hostinger-ai-theme' scripts/repair-dtf-wordpress-override.mjs
+          grep -Fq "legacyAssetPath = '/assets/dtf-home/'" scripts/repair-dtf-wordpress-override.mjs
           grep -Fq '/learn/atlas/' scripts/run-dtf-wordpress-override-repair-current.sh
           grep -Fq 'atlas-runtime.js' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq '23 playable browser games' scripts/run-dtf-wordpress-override-repair-current.sh
-          grep -Fq 'Grow with records. Diagnose with evidence.' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'Pick what is playable. See what is coming next.' scripts/run-dtf-wordpress-override-repair-current.sh
+          grep -Fq 'Cultivation tools' scripts/run-dtf-wordpress-override-repair-current.sh
           auth="$(printf '%s:%s' "$WP_API_USERNAME" "$WP_API_PASSWORD" | base64 -w0)"
           curl -4 --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 \
             --connect-timeout 15 --max-time 60 \
@@ -78,22 +83,38 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Stable markers: the WordPress theme body class proves the legacy MU renderer
+          # (bare <body>) no longer answers, the route heading proves the published
+          # WordPress content is what visitors receive, and /assets/dtf-home/ must be absent.
           verify() {
             local path="$1"
-            local marker="$2"
-            local stale="$3"
+            shift
             local body="$RUNNER_TEMP/mu-final-$(printf '%s' "$path" | tr '/?' '__').html"
             local ok=0
+            local heading_found=0
+            local marker
             for attempt in 1 2 3 4 5 6 7 8; do
+              heading_found=0
               if curl -4 --fail --silent --show-error --location --retry 2 --retry-all-errors --retry-delay 2 \
                 --connect-timeout 15 --max-time 60 \
                 -H 'Cache-Control: no-cache, no-store, max-age=0' \
                 -H 'Pragma: no-cache' \
-                "$WP_SITE_URL${path}?dtf_mu_final=${GITHUB_RUN_ID}-${attempt}" -o "$body" \
-                && grep -Fqi -- "$marker" "$body" \
-                && ! grep -Fqi -- "$stale" "$body"; then
-                ok=1
-                break
+                "$WP_SITE_URL${path}?dtf_mu_final=${GITHUB_RUN_ID}-${attempt}" -o "$body"; then
+                for marker in "$@"; do
+                  if grep -Fqi -- "$marker" "$body"; then heading_found=1; break; fi
+                done
+                # Static suite routes are not theme-rendered; WordPress routes must carry the theme body class.
+                local theme_ok=0
+                case "$path" in
+                  /games/*|/tools/*|/learn/atlas/*) theme_ok=1 ;;
+                  *) if grep -Eqi '<body[^>]*wp-theme-hostinger-ai-theme' "$body"; then theme_ok=1; fi ;;
+                esac
+                if [[ "$heading_found" -eq 1 ]] \
+                  && [[ "$theme_ok" -eq 1 ]] \
+                  && ! grep -Fqi -- '/assets/dtf-home/' "$body"; then
+                  ok=1
+                  break
+                fi
               fi
               sleep 5
             done
@@ -104,13 +125,15 @@ jobs:
             }
             echo "$path verified"
           }
-          verify '/' 'data-dtf-layout="home-v3"' 'THC Grow Doc, genetics, cultivation education, and games in one home.'
-          verify '/learn/' 'data-dtf-layout="learn-v3"' 'Grow education belongs in a clean, readable library.'
-          verify '/learn/' 'Open the THC Living Plant Atlas' 'Grow education belongs in a clean, readable library.'
-          verify '/learn/atlas/' 'THC Living Plant Atlas' '__dtf_no_stale_atlas_marker__'
-          verify '/learn/atlas/atlas-3d/index.html' 'atlas-runtime.js' '__dtf_no_stale_atlas_runtime_marker__'
-          verify '/games/' '23 playable browser games' '__dtf_no_stale_games_marker__'
-          verify '/tools/' 'Grow with records. Diagnose with evidence.' '__dtf_no_stale_tools_marker__'
+          verify '/' '<h1>DTF Seeds</h1>'
+          verify '/learn/' '<h1>THC Lab</h1>' 'Learn the plant as one connected system.' 'Learn the plant as a connected system.'
+          verify '/seeds/' 'From breeding notes to current releases.' 'Explore our documented breeding projects.'
+          verify '/gallery/' 'DTF gallery.' 'See the genetics first. Explore the science behind them.'
+          verify '/shop/' 'Explore DTF Genetics breeding projects while seed sales are on hold.' 'Seed sales on hold. Explore the genetics.'
+          verify '/learn/atlas/' 'THC Living Plant Atlas'
+          verify '/learn/atlas/atlas-3d/index.html' 'atlas-runtime.js'
+          verify '/games/' 'Pick what is playable. See what is coming next.'
+          verify '/tools/' 'Cultivation tools'
 
       - name: Record MU override repair
         if: always()

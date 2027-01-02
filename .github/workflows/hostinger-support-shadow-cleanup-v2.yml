@@ -18,7 +18,7 @@ permissions:
 # proven Public Suite deployer. Serialize those mutations so no two temporary
 # WordPress deployment bridges can race each other.
 concurrency:
-  group: dtf-wordpress-temporary-code-snippets-bridge
+  group: dtfseeds-wordpress-route-repair
   cancel-in-progress: false
 
 jobs:

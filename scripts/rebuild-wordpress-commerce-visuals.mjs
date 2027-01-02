@@ -28,10 +28,24 @@ async function request(path,options={}){
   return body;
 }
 
-async function getPage(slug){
-  const rows=await request(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&context=edit&per_page=10`);
-  if(!Array.isArray(rows)||rows.length!==1) throw new Error(`Expected exactly one page for ${slug}; saw ${Array.isArray(rows)?rows.length:'invalid response'}`);
-  return rows[0];
+async function getPage(slug,{allowMissing=false}={}){
+  // Draft, private and pending pages still own their slug. A publish-only lookup
+  // reported "saw 0" for a hidden Shop owner and blocked the whole commerce pass.
+  const statusQuery=slug==='shop'?'&status=any':'';
+  const rows=await request(`/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&context=edit${statusQuery}&per_page=20`);
+  if(!Array.isArray(rows)) throw new Error(`Expected exactly one page for ${slug}; saw invalid response`);
+  const exact=rows.filter(row=>String(row?.slug||'')===slug && row?.status!=='trash');
+  if(exact.length>1) throw new Error(`Expected exactly one page for ${slug}; saw ${exact.length}`);
+  if(exact.length===0){
+    if(allowMissing) return null;
+    throw new Error(`Expected exactly one page for ${slug}; saw 0`);
+  }
+  return exact[0];
+}
+
+function assertInformationalSalesHold(html,label){
+  if(!/Seed sales are temporarily on hold\./i.test(html)) throw new Error(`${label} is missing the seed-sales hold notice; refusing to publish it during the sales hold`);
+  if(/href\s*=\s*["']\/(?:product|cart|checkout)(?:\/|\?|["'])/i.test(html)) throw new Error(`${label} links to product, cart or checkout; refusing to publish commerce links during the sales hold`);
 }
 
 async function fetchAllMedia(){
@@ -76,9 +90,24 @@ async function backupAndUpdate(page,payload){
 // /seeds/ and /seeds/* are intentionally absent here. The genetics publisher
 // is the sole writer for genetics routes so broad WordPress deployments cannot
 // replace richer catalog content with a smaller hard-coded page.
-const [home,shop,media,settings,index]=await Promise.all([
-  getPage('home'),getPage('shop'),fetchAllMedia(),request('/wp-json/wp/v2/settings?context=edit'),request('/wp-json/')
+const shopSource=await readFile(join(process.cwd(),'site/wordpress/pages/shop.html'),'utf8');
+const salesHoldActive=/Seed sales are temporarily on hold\./i.test(shopSource);
+if(salesHoldActive) assertInformationalSalesHold(shopSource,'site/wordpress/pages/shop.html');
+const [home,shopFound,media,settings,index]=await Promise.all([
+  getPage('home'),getPage('shop',{allowMissing:true}),fetchAllMedia(),request('/wp-json/wp/v2/settings?context=edit'),request('/wp-json/')
 ]);
+let shop=shopFound;
+if(!shop){
+  if(!salesHoldActive) throw new Error('Expected exactly one page for shop; saw 0');
+  if(!apply){
+    console.warn('Shop page is missing; dry run would create the informational sales-hold Shop page from site/wordpress/pages/shop.html.');
+    shop={id:null,slug:'shop',status:'missing'};
+  }else{
+    shop=await request('/wp-json/wp/v2/pages',{method:'POST',body:JSON.stringify({slug:'shop',title:'Shop',content:shopSource,status:'publish'})});
+    if(!shop?.id||shop?.slug!=='shop') throw new Error(`Created Shop page did not keep the shop slug (id=${shop?.id}, slug=${shop?.slug}); refusing to continue`);
+    console.log(`Created informational sales-hold Shop page ${shop.id}.`);
+  }
+}
 await writeFile(join(backupDir,'settings-before.json'),`${JSON.stringify(settings,null,2)}\n`);
 
 const brand=await ensureBrandMedia();
@@ -114,7 +143,13 @@ if(Object.prototype.hasOwnProperty.call(settings,'site_logo')) settingsPayload.s
 if(apply&&Object.keys(settingsPayload).length) await request('/wp-json/wp/v2/settings',{method:'POST',body:JSON.stringify(settingsPayload)});
 
 await backupAndUpdate(home,{featured_media:brandId});
-await backupAndUpdate(shop,{title:'DTF Genetics Shop | Current Releases',content:shopHtml,featured_media:brandId});
+if(salesHoldActive){
+  // Keep the informational Shop page and the sales hold. Do not write the
+  // transactional storefront markup, which links to product pages.
+  if(shop?.id) await backupAndUpdate(shop,{title:'Shop',content:shopSource,featured_media:brandId});
+}else{
+  await backupAndUpdate(shop,{title:'DTF Genetics Shop | Current Releases',content:shopHtml,featured_media:brandId});
+}
 
 const aioseoRoutes=Object.keys(index?.routes||{}).filter(key=>/aioseo|social|open-graph/i.test(key));
 const report={generatedAt:new Date().toISOString(),siteUrl,apply,backupDir,brandMediaId:brandId,brandMediaUrl:brand?.source_url||null,settingsPayload,selectedMedia:Object.fromEntries(Object.entries(picks).map(([k,v])=>[k,v?{id:v.id,title:plain(rendered(v.title)),url:v.source_url}:null])),updatedPages:[{id:home.id,slug:'home',featuredMedia:brandId},{id:shop.id,slug:'shop',featuredMedia:brandId}],aioseoRoutes};
@@ -124,4 +159,8 @@ console.log(JSON.stringify(report,null,2));
 
 // Final presentation pass stays inside the commerce owner. It only modifies
 // Shop/page CSS and theme CSS; transaction fields remain controlled elsewhere.
-await import('./apply-wordpress-shop-visual-v1.mjs');
+if(salesHoldActive){
+  console.log('Seed sales hold active: skipped Shop Visual V1, which requires the premium storefront and product routes.');
+}else{
+  await import('./apply-wordpress-shop-visual-v1.mjs');
+}
