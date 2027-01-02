@@ -43,13 +43,43 @@
 </nav></div></section>
 <main class="shell" id="mainContent" tabindex="-1"><section class="print-summary" aria-hidden="true"><h2>THC Light Lab — Survey Report</h2><div class="print-grid" id="printSummaryGrid"></div></section>
 <div id="meter" class="lightlab-view" data-light-view="meter" aria-labelledby="meterViewTitle"><h2 id="meterViewTitle" class="lightlab-view-title" tabindex="-1">Meter</h2>
+<section class="panel lightlab-grower" id="lightLabGrower" aria-labelledby="lightLabGrowerTitle">
+<h2 id="lightLabGrowerTitle">Point the camera at the lights</h2>
+<video id="phoneCameraPreview" aria-label="Live camera preview" muted playsinline hidden></video>
+<p id="lightLabGrowerStatus" class="session-status" role="status">Allow the camera, then hold the phone at canopy height with the rear camera facing the lights.</p>
+<button type="button" id="lightLabAllowCamera" class="toolbtn primary">Allow camera</button>
+<div class="lightlab-grower-readout" aria-live="polite">
+<p class="lightlab-grower-ppfd"><b id="lightLabGrowerPpfd">—</b><span>PPFD · µmol·m⁻²·s⁻¹</span></p>
+<p class="lightlab-grower-dli"><b id="lightLabGrowerDli">—</b><span>DLI · mol/m²/day</span></p>
+</div>
+<div class="fields">
+<div class="field"><label for="lightLabGrowerHours">Light hours per day</label><input id="lightLabGrowerHours" type="number" min="1" max="24" step="0.25" value="12" inputmode="decimal"></div>
+<div class="field"><label for="lightLabGrowerStage">Plant stage</label><select id="lightLabGrowerStage"><option value="seedling">Seedling / young plant</option><option value="earlyveg">Early vegetative</option><option value="veg">Established vegetative</option><option value="transition">Transition</option><option value="flower" selected>Flowering</option><option value="finish">Late flower / finish</option></select></div>
+</div>
+<p id="lightLabVerdict" class="lightlab-verdict" role="status">A stage verdict appears when a reading is ready.</p>
+<p id="lightLabAccuracyNote" class="muted">Uncalibrated phone estimate. Typical error can be large. Use a quantum meter when the number must be trusted.</p>
+<button class="toolbtn primary lightlab-save" id="meterSaveReading" type="button">Save reading</button>
+<p class="session-status" id="meterSaveStatus" role="status"></p>
+</section>
+<details class="lightlab-disclosure" id="lightLabAdvanced"><summary>Advanced</summary><div class="lightlab-disclosure-body">
+<section id="lightLabQuickConnect" class="panel" hidden aria-label="Phone measurement">
+<button type="button" id="lightLabConnect" class="toolbtn primary" aria-describedby="lightLabConnectStatus">Measure with phone</button>
+<p id="lightLabConnectStatus" class="session-status" role="status">Find a compatible measurement source.</p>
+<div id="lightLabQuickMeasure" hidden>
+<div class="field"><label for="lightLabQuickLightType">Light type</label><select id="lightLabQuickLightType"><option value="">Choose your light type</option><option value="led-warm">White LED — warm</option><option value="led-neutral">White LED — neutral</option><option value="led-cool">White LED — cool</option><option value="sun">Sunlight / daylight</option><option value="hps">HPS / sodium</option><option value="fluorescent">Fluorescent (cool white)</option><option value="red-blue">Red/blue LED — reference calibration needed</option><option value="other">Other — reference calibration needed</option><option value="reference">Reference-calibrated setup (advanced)</option></select></div>
+<p class="muted">Choose the light type to estimate PPFD and DLI. This is an experimental conversion, not a calibrated quantum-meter reading.</p>
+</div>
+<button type="button" id="lightLabCameraCheck" class="toolbtn" hidden>Check camera framing</button>
+<a id="lightLabCalibrationLink" class="toolbtn" href="#luxCalibrationWizard" hidden>Optional quantum-meter calibration</a>
+</section>
+<details class="lightlab-disclosure" id="lightLabOtherSources"><summary>Other measurement options</summary>
 <nav class="lightlab-source-links" aria-label="Reading sources">
-<a class="toolbtn primary" href="#ppfd">Enter PPFD</a>
+<a class="toolbtn" href="#ppfd">Enter PPFD</a>
 <a class="toolbtn" href="#externalMeterPanel">Connect meter</a>
 <a class="toolbtn" href="#phone-light-meter">Phone options</a>
-</nav>
+</nav></details>
 <div class="workspace" id="measureWorkspace">
-<section class="panel"><h2>Enter a PPFD reading</h2><p id="firstReadingGuide" class="muted">Use the number shown on your PAR meter, then enter how long the lights are on each day. No meter? Open Phone options to check whether your device supports an estimate. A camera alone does not give a calibrated reading.</p><div class="fields"><div class="field"><label for="ppfd">PPFD (µmol·m⁻²·s⁻¹)</label><input id="ppfd" type="number" min="0" max="3000" step="1" placeholder="Enter PPFD" inputmode="numeric" aria-describedby="firstReadingGuide"></div><div class="field"><label for="hours">Hours lights are on per day</label><input id="hours" type="number" min="1" max="24" step="0.25" value="12" inputmode="decimal" aria-describedby="lightHoursHint"><small id="lightHoursHint" class="muted">Starts at 12 hours. Change it to match your schedule.</small></div><div class="field"><label for="method">Measurement method</label><select id="method"><option value="quantum">Quantum PAR meter</option><option value="epar">ePAR meter</option><option value="phone">Calibrated phone app</option><option value="map">Manufacturer PPFD map</option><option value="estimate" selected>Estimate / unknown</option></select></div></div><div class="result" id="readingOut" aria-live="polite"></div><p id="readingSourceStatus" class="session-status" role="status">Manual entry · no connected reading selected.</p><details class="lightlab-disclosure" id="lightLabDeviceCheck"><summary>Check my device</summary><div class="lightlab-disclosure-body"><p class="muted">Checks available measurement sources and live signal quality. It does not certify accuracy, calibrate your phone, or enable absolute PPFD.</p><ul id="lightLabDeviceRoutes"></ul><p id="lightLabDeviceNext" role="status"></p><div class="actions"><button class="toolbtn" id="lightLabDeviceRefresh" type="button">Check again</button> <button class="toolbtn" id="lightLabDeviceAction" type="button">Open suggested source</button></div></div></details><button class="toolbtn primary lightlab-save" id="meterSaveReading" type="button">Save reading</button><p class="session-status" id="meterSaveStatus" role="status"></p><div class="gauge"><div class="track"><span class="pointer" id="pointer"></span></div><div class="labels"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000+</span></div></div><details class="lightlab-disclosure"><summary>Targets and plant stage</summary><div class="lightlab-disclosure-body"><div class="fields"><div class="field"><label for="stage">Plant stage</label><select id="stage"><option value="seedling">Seedling / young plant</option><option value="earlyveg">Early vegetative</option><option value="veg">Established vegetative</option><option value="transition">Transition</option><option value="flower" selected>Flowering</option><option value="finish">Late flower / finish</option></select></div><div class="field"><label for="targetMin">Your target low (optional)</label><input id="targetMin" type="number" min="0" max="3000" step="1" placeholder="e.g. 600" inputmode="numeric"></div><div class="field"><label for="targetMax">Your target high (optional)</label><input id="targetMax" type="number" min="0" max="3000" step="1" placeholder="e.g. 1000" inputmode="numeric"></div></div></div></details><div class="learnline"><strong>PPFD is intensity now. DLI is exposure over time.</strong><span id="methodNote">Select your actual measurement source; no sensor reading is assumed.</span></div></section>
+<section class="panel"><h2>Enter a PPFD reading</h2><p id="firstReadingGuide" class="muted">Enter a meter reading and your daily light hours, or measure with the phone above. Camera images alone cannot provide calibrated PPFD.</p><div class="fields"><div class="field"><label for="ppfd">PPFD (µmol·m⁻²·s⁻¹)</label><input id="ppfd" type="number" min="0" max="3000" step="1" placeholder="Enter PPFD" inputmode="numeric" aria-describedby="firstReadingGuide"></div><div class="field"><label for="hours">Light hours per day</label><input id="hours" type="number" min="1" max="24" step="0.25" value="12" inputmode="decimal" aria-describedby="lightHoursHint"><small id="lightHoursHint" class="muted">Starts at 12 hours. Change it to match your schedule.</small></div><div class="field"><label for="method">Measurement method</label><select id="method"><option value="quantum">Quantum PAR meter</option><option value="epar">ePAR meter</option><option value="phone">Calibrated phone app</option><option value="map">Manufacturer PPFD map</option><option value="estimate" selected>Estimate / unknown</option></select></div></div><div class="result" id="readingOut" aria-live="polite"></div><p id="readingSourceStatus" class="session-status" role="status">Manual entry · no connected reading selected.</p><details class="lightlab-disclosure" id="lightLabDeviceCheck"><summary>Device diagnostics</summary><div class="lightlab-disclosure-body"><p class="muted">Checks available measurement sources and live signal quality. It does not certify accuracy, calibrate your phone, or enable absolute PPFD.</p><ul id="lightLabDeviceRoutes"></ul><p id="lightLabDeviceNext" role="status"></p><div class="actions"><button class="toolbtn" id="lightLabDeviceRefresh" type="button">Check again</button> <button class="toolbtn" id="lightLabDeviceAction" type="button">Open suggested source</button></div></div></details><div class="gauge"><div class="track"><span class="pointer" id="pointer"></span></div><div class="labels"><span>0</span><span>500</span><span>1000</span><span>1500</span><span>2000+</span></div></div><details class="lightlab-disclosure"><summary>Targets and plant stage</summary><div class="lightlab-disclosure-body"><div class="fields"><div class="field"><label for="stage">Plant stage</label><select id="stage"><option value="seedling">Seedling / young plant</option><option value="earlyveg">Early vegetative</option><option value="veg">Established vegetative</option><option value="transition">Transition</option><option value="flower" selected>Flowering</option><option value="finish">Late flower / finish</option></select></div><div class="field"><label for="targetMin">Your target low (optional)</label><input id="targetMin" type="number" min="0" max="3000" step="1" placeholder="e.g. 600" inputmode="numeric"></div><div class="field"><label for="targetMax">Your target high (optional)</label><input id="targetMax" type="number" min="0" max="3000" step="1" placeholder="e.g. 1000" inputmode="numeric"></div></div></div></details><div class="learnline"><strong>PPFD is intensity now. DLI is exposure over time.</strong><span id="methodNote">Select your actual measurement source; no sensor reading is assumed.</span></div></section>
 <section class="panel"><h2>Daily light exposure</h2><div class="clock" aria-label="Photoperiod visualization"><div class="clockfill" id="clockfill"></div></div><p class="muted"><span id="hoursLabel">12</span> hours light in a 24-hour day</p><div class="metrics lightlab-dli-primary"><div class="metric"><b id="dliValue">—</b><span>Calculated DLI · mol/m²/day</span></div></div><details class="lightlab-disclosure"><summary>DLI targets and light pattern</summary><div class="lightlab-disclosure-body"><div class="fields"><div class="field"><label for="targetDli">Target DLI (optional)</label><input id="targetDli" type="number" min="0" max="150" step=".1" placeholder="e.g. 30" inputmode="decimal"></div><div class="field"><label for="lightPattern">Light pattern</label><select id="lightPattern"><option value="constant">Stable electric-light output</option><option value="variable">Sunlight / variable output</option></select></div></div><div class="metrics"><div class="metric"><b id="requiredPpfd">—</b><span>PPFD for your target DLI</span></div><div class="metric"><b id="stageContext">—</b><span>Stage context</span></div><div class="metric"><b id="confidence">—</b><span>Measurement context</span></div></div></div></details><div class="learnline"><strong>Why it changes</strong><span id="dliCaution">At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes PPFD is stable while the lights are on; variable sunlight or dimming schedules require integrated measurements over time.</span></div></section></div><details class="lightlab-disclosure" id="phoneOptions"><summary>Use your phone · experimental</summary><div class="lightlab-disclosure-body"><section class="panel" id="phone-light-meter" aria-labelledby="phoneLightTitle">
 <h2 id="phoneLightTitle">Estimate PPFD from lux</h2><p class="session-status" id="phoneCapabilityStatus" role="status">Checking available browser measurement sources…</p>
 <p class="muted">Use a supported ambient-light sensor or enter lux from a separate meter. A phone camera image is not a calibrated light reading. Choose the light type, then start a supported sensor. Stable lux readings update estimated PPFD and DLI automatically using your light hours above. General light types give approximate conversions; reference calibration requires a quantum meter under the same setup.</p>
@@ -64,7 +94,7 @@
 <div class="toolbar"><button class="toolbtn" type="button" id="startPhoneLux" disabled>Start phone sensor</button><button class="toolbtn" type="button" id="stopPhoneLux" disabled>Stop sensor</button><button class="toolbtn primary" type="button" id="applyPhoneLux" disabled>Use current PPFD estimate</button></div>
 <div class="metrics"><div class="metric"><b id="phoneLuxOut">—</b><span>lux</span></div><div class="metric"><b id="phoneFcOut">—</b><span>foot-candles</span></div><div class="metric"><b id="phonePpfdOut">—</b><span>estimated PPFD</span></div><div class="metric"><b id="phoneDliOut">—</b><span>estimated DLI (constant light)</span></div></div>
 <p class="session-status" id="phoneLightStatus" role="status" aria-live="polite">Choose your light type to begin.</p><p class="muted" id="phoneStabilityStatus">Phone sensor estimates require five fresh, stable readings. Manual lux remains available.</p>
-<details id="luxCalibrationWizard" class="lightlab-disclosure"><summary>Multipoint sensor calibration (optional)</summary><div class="lightlab-disclosure-body">
+<details id="luxCalibrationWizard" class="lightlab-disclosure"><summary>Reference calibration (advanced)</summary><div class="lightlab-disclosure-body">
 <p class="muted">Requires a supported phone ambient sensor and a calibrated quantum reference meter. Keep the same phone, diffuser, spectrum and measurement plane. Camera-only phones cannot use this wizard.</p>
 <div class="fields" id="luxCalSetup">
 <div class="field"><label for="luxCalSpectrum">Fixture / spectrum</label><input id="luxCalSpectrum" maxlength="160"></div>
@@ -86,7 +116,7 @@
 <div class="field"><label for="phoneCameraFacing">Camera</label><select id="phoneCameraFacing"><option value="environment">Rear camera (preferred)</option><option value="user">Front camera (preferred)</option></select></div>
 <div class="toolbar"><button class="toolbtn primary" type="button" id="startPhoneCamera">Start phone camera</button><button class="toolbtn" type="button" id="stopPhoneCamera" disabled>Stop camera</button></div>
 <div id="phoneCameraDeviceOptions" hidden><div class="field"><label for="phoneCameraDevice">Specific camera (optional)</label><select id="phoneCameraDevice"><option value="">Automatic camera preference</option></select></div><p class="muted">Camera names are provided by the browser after permission. A named camera is not a calibrated sensor.</p></div>
-<video id="phoneCameraPreview" aria-label="Local camera preview" muted playsinline hidden style="width:100%;max-height:220px;object-fit:contain;margin-top:12px;border-radius:12px;background:#07170f"></video>
+<p class="muted">The live preview is on the main meter screen.</p>
 <div class="metrics"><div class="metric"><b id="cameraBrightness">—</b><span>Image brightness (0–255)</span></div><div class="metric"><b id="cameraClipping">—</b><span>Near-white pixels</span></div></div>
 <p class="session-status" id="cameraQuality" role="status">Start camera to check frame quality.</p>
 <details id="cameraControls" style="margin-top:12px"><summary>Camera exposure controls (advanced)</summary>
@@ -125,6 +155,7 @@
 </div></details>
 </div></details>
 </section></div></details><details class="lightlab-disclosure" id="scheduleOptions"><summary>Variable-light DLI schedule</summary><div class="lightlab-disclosure-body"><section class="panel"><h2>Variable-light DLI schedule</h2><p class="muted">Use this when PPFD changes during the light period. Add each stable time block; the tool integrates photon exposure across the schedule instead of pretending one reading represents the whole day.</p><div id="scheduleRows" class="schedule" aria-live="polite"></div><div class="toolbar"><button class="toolbtn" id="addScheduleRow" type="button">Add time block</button><button class="toolbtn" id="loadScheduleExample" type="button">Load ramp example</button><button class="toolbtn" id="clearSchedule" type="button">Clear schedule</button></div><div class="schedule-summary"><strong id="scheduleDli">0.0 mol·m⁻²·day⁻¹</strong><div id="scheduleHours" class="muted">0.0 scheduled hours</div><div id="scheduleNote" class="muted">DLI = Σ(PPFD × hours × 0.0036) for each block.</div></div><div class="learnline"><strong>Use blocks only when output is reasonably stable inside each block.</strong><span>For sunlight, cloud-driven changes, or frequent dimming, use a logger that records PPFD repeatedly and integrate the time series.</span></div></section></div></details></div>
+</div></details>
 <div id="map" class="lightlab-view" data-light-view="map" aria-labelledby="mapViewTitle"><h2 id="mapViewTitle" class="lightlab-view-title" tabindex="-1">Map</h2><section class="section" id="mapper"><div class="sectionhead"><div><p class="eyebrow">Canopy mapper</p><h2>One center reading is not a canopy.</h2></div><p>Enter a grid of readings to expose hotspots, weak corners and uneven coverage. The map keeps every numeric value visible so color is never the only information.</p></div><div class="mapper"><section class="panel"><h2>Map setup</h2><div class="fields"><div class="field"><label for="rows">Rows</label><select id="rows"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label for="cols">Columns</label><select id="cols"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div><div class="field"><label id="widthLabel" for="width">Grow width (ft)</label><input id="width" type="number" min="1" max="20" step=".5" value="4"></div><div class="field"><label id="depthLabel" for="depth">Grow depth (ft)</label><input id="depth" type="number" min="1" max="20" step=".5" value="4"></div></div><p class="muted">Measure at the same canopy plane. Keep fixture height, power and room conditions consistent while mapping.</p><div class="toolbar"><button id="sampleMap" class="toolbtn" type="button">Load teaching example</button><button id="fillReading" class="toolbtn" type="button">Fill grid with current PPFD</button><button id="clearMap" class="toolbtn" type="button">Clear map</button></div>
 <details class="lightlab-disclosure" id="guidedMapOptions"><summary>Guided point-by-point survey</summary><div class="lightlab-disclosure-body">
 <p class="muted">Start with an empty map. Move to each indicated location and enter a fresh PPFD reading from the same instrument or experimental estimate method. No automatic phone readings are assumed.</p>
@@ -143,7 +174,7 @@
 </div></details></div>
 <div id="more" class="lightlab-view" data-light-view="more" aria-labelledby="moreViewTitle"><h2 id="moreViewTitle" class="lightlab-view-title" tabindex="-1">More</h2><details class="lightlab-disclosure" id="calibrationOptions"><summary>Fixture calibration</summary><div class="lightlab-disclosure-body"><section class="section" id="fixture-calibration"><div class="sectionhead"><div><p class="eyebrow">Fixture calibration</p><h2>Map the dimmer to measured light.</h2></div><p>Grow-light output is often non-linear. Save measured output points for a fixture, then estimate PPFD and DLI between those points instead of assuming 50% dimmer means 50% photons.</p></div><section class="panel"><div class="fields"><div class="field"><label for="calibrationName">Profile name</label><input id="calibrationName" type="text" maxlength="80" placeholder="Fixture + height + canopy setup"></div><div class="field"><label for="calibrationDate">Calibration date</label><input id="calibrationDate" type="date"></div><div class="field"><label for="calibrationProfiles">Saved fixture profiles</label><select id="calibrationProfiles"><option value="">No saved profile selected</option></select></div><div class="field"><label for="calibrationTargetDimmer">Estimate at dimmer (%)</label><input id="calibrationTargetDimmer" type="number" min="0" max="100" step="1" value="80"></div><div class="field full"><label for="calibrationPoints">Measured response points</label><textarea id="calibrationPoints" class="notes" aria-describedby="calibrationStatus" maxlength="1200" placeholder="0:0&#10;25:220&#10;50:510&#10;75:790&#10;100:1040"></textarea><span class="muted">One point per line as dimmer%:PPFD. Use at least two points. Values between measurements are interpolated; values outside the measured range are not extrapolated.</span></div></div><div class="metrics"><div class="metric"><b id="calibrationEstimate">—</b><span>Estimated PPFD</span></div><div class="metric"><b id="calibrationDli">—</b><span>Estimated DLI at current photoperiod</span></div><div class="metric"><b id="calibrationRange">—</b><span>Measured dimmer range</span></div><div class="metric"><b id="calibrationFreshness">—</b><span>Calibration age</span></div></div><div class="toolbar"><button class="toolbtn primary" id="saveCalibrationProfile" type="button">Save fixture profile</button><button class="toolbtn" id="loadCalibrationProfile" type="button">Load selected</button><button class="toolbtn" id="deleteCalibrationProfile" type="button">Delete selected</button><button class="toolbtn" id="useCurrentCalibrationReading" type="button">Add current dimmer + PPFD</button></div><div class="session-status" id="calibrationStatus" aria-live="polite">Calibration profiles stay in this browser unless included in an exported survey.</div><div class="learnline"><strong>Calibration is setup-specific.</strong><span>Changing fixture model, fixture count, mounting height, optics, diffuser, canopy plane, sensor, or major room geometry can invalidate the response curve. Re-check after material changes.</span></div></section></section>
 
-</div></details><details class="lightlab-disclosure" id="instrumentsOptions"><summary>Connected instruments</summary><div class="lightlab-disclosure-body"><section class="panel" id="externalMeterPanel" aria-labelledby="externalMeterTitle"><h2 id="externalMeterTitle">Bluetooth light meter</h2><p class="muted">Compatible THC protocol instruments only. No automatic pairing or conversion to other measurement units.</p><div class="result" role="status"><strong data-ble-value>—</strong><div data-ble-unit>No current reading</div></div><div class="toolbar"><button type="button" class="toolbtn primary" data-ble-connect disabled>Connect instrument</button><button type="button" class="toolbtn" data-ble-stop disabled>Disconnect</button><button type="button" class="toolbtn primary" data-ble-use disabled>Use fresh reading in Meter</button></div><p class="session-status" data-ble-status role="status">Checking browser support.</p></section><section class="section" id="connected-light-provider"><div class="sectionhead"><div><p class="eyebrow">Connected measurement</p><h2>Authenticated light provider.</h2></div><p>Read normalized PPFD from the same-origin telemetry gateway when a compatible provider/device is configured. Provider credentials remain server-side.</p></div><section class="panel"><div class="fields"><div class="field"><label for="lightProviderSelect">Provider</label><select id="lightProviderSelect"><option value="">Choose configured provider</option></select></div><div class="field"><label for="lightProviderDevice">Device / sensor</label><select id="lightProviderDevice"><option value="">Choose device</option></select></div><div class="field"><label for="lightProviderInterval">Polling interval (seconds)</label><input id="lightProviderInterval" type="number" min="10" max="3600" step="10" value="60"></div></div><div class="toolbar"><button class="toolbtn" id="refreshLightProviders" type="button">Refresh providers</button><button class="toolbtn" id="loadLightProviderDevices" type="button">Load devices</button><button class="toolbtn primary" id="loadLightProviderReading" type="button">Load latest PPFD</button><button class="toolbtn" id="startLightProviderPolling" type="button">Start read-only polling</button><button class="toolbtn" id="stopLightProviderPolling" type="button" disabled>Stop polling</button></div><div class="logger-metrics"><div class="metric"><b id="lightProviderSource">—</b><span>provider</span></div><div class="metric"><b id="lightProviderMetricCount">0</b><span>mapped metrics</span></div><div class="metric"><b id="lightProviderLastSeen">—</b><span>latest observation</span></div></div><div class="session-status" id="lightProviderStatus" aria-live="polite">No authenticated provider loaded. Provider polling updates the current reading only; it never auto-logs or changes PAR/ePAR basis.</div></section></section>
+</div></details><details class="lightlab-disclosure" id="instrumentsOptions"><summary>Connected instruments</summary><div class="lightlab-disclosure-body"><section class="panel" id="externalMeterPanel" aria-labelledby="externalMeterTitle"><h2 id="externalMeterTitle">Bluetooth light meter</h2><p class="muted">Compatible THC protocol instruments only. Choose your meter when your browser asks; the handshake checks protocol and fresh readings, not physical calibration.</p><div class="result" role="status"><strong data-ble-value>—</strong><div data-ble-unit>No current reading</div></div><div class="toolbar"><button type="button" class="toolbtn primary" data-ble-connect disabled>Connect instrument</button><button type="button" class="toolbtn" data-ble-stop disabled>Disconnect</button><button type="button" class="toolbtn primary" data-ble-use disabled>Use fresh reading in Meter</button></div><p class="session-status" data-ble-status role="status">Checking browser support.</p></section><section class="section" id="connected-light-provider"><div class="sectionhead"><div><p class="eyebrow">Connected measurement</p><h2>Authenticated light provider.</h2></div><p>Read normalized PPFD from the same-origin telemetry gateway when a compatible provider/device is configured. Provider credentials remain server-side.</p></div><section class="panel"><div class="fields"><div class="field"><label for="lightProviderSelect">Provider</label><select id="lightProviderSelect"><option value="">Choose configured provider</option></select></div><div class="field"><label for="lightProviderDevice">Device / sensor</label><select id="lightProviderDevice"><option value="">Choose device</option></select></div><div class="field"><label for="lightProviderInterval">Polling interval (seconds)</label><input id="lightProviderInterval" type="number" min="10" max="3600" step="10" value="60"></div></div><div class="toolbar"><button class="toolbtn" id="refreshLightProviders" type="button">Refresh providers</button><button class="toolbtn" id="loadLightProviderDevices" type="button">Load devices</button><button class="toolbtn primary" id="loadLightProviderReading" type="button">Load latest PPFD</button><button class="toolbtn" id="startLightProviderPolling" type="button">Start read-only polling</button><button class="toolbtn" id="stopLightProviderPolling" type="button" disabled>Stop polling</button></div><div class="logger-metrics"><div class="metric"><b id="lightProviderSource">—</b><span>provider</span></div><div class="metric"><b id="lightProviderMetricCount">0</b><span>mapped metrics</span></div><div class="metric"><b id="lightProviderLastSeen">—</b><span>latest observation</span></div></div><div class="session-status" id="lightProviderStatus" aria-live="polite">No authenticated provider loaded. Provider polling updates the current reading only; it never auto-logs or changes PAR/ePAR basis.</div></section></section>
 <section class="section"><div id="liveToolAdapter"></div></section>
 </div></details><details class="lightlab-disclosure" id="educationOptions"><summary>Learn and scientific references</summary><div class="lightlab-disclosure-body"><section class="section"><div class="sectionhead"><div><p class="eyebrow">Teaching Healthy Cultivation</p><h2>Learn while you measure.</h2></div><p>The tool explains what each number can tell you—and what it cannot prove by itself.</p></div><div class="education">
 <details class="edu" open><summary>PPFD vs PAR</summary><p>PAR describes the photosynthetically active waveband conventionally measured from 400–700 nm. PPFD describes how many photons in that band arrive at a square meter each second.</p></details>
@@ -179,7 +210,7 @@ import {timeSeriesStats} from '/assets/thc-timeseries-core-v1.mjs';
 import {renderTimeSeriesChart} from '/assets/thc-timeseries-chart-v1.mjs';
 import {csvTable} from '/assets/thc-history-core-v1.mjs';
 import {normalizeLightReading,loggerBasis,snapshotLogFields,lightLogProvenance,classifyLightLogRow,lightLogQuality,inspectLightLog,appendStoredLightLog,clearStoredLightLogBasis} from '/assets/thc-light-lab-reading-v1.mjs?v=d6e2e1e965b73115';
-import {mountWebDeviceAssessment,reportDeviceObservation} from '/assets/thc-light-lab-device-policy-v1.mjs?v=55a2a37c545d77bf';
+import {mountWebDeviceAssessment,reportDeviceObservation} from '/assets/thc-light-lab-device-policy-v1.mjs?v=3da816d2da705e6a';
 const THC=window.THC,$=id=>document.getElementById(id);
 mountWebDeviceAssessment();
 const ppfd=$('ppfd'),hours=$('hours'),stage=$('stage'),method=$('method'),targetMin=$('targetMin'),targetMax=$('targetMax'),targetDli=$('targetDli'),lightPattern=$('lightPattern'),readingOut=$('readingOut'),pointer=$('pointer'),clockfill=$('clockfill');
@@ -212,9 +243,56 @@ function renderReading(){
  $('methodNote').textContent=activeSnapshot?(activeSnapshot.verification==='instrument-reported-unverified'?'Instrument-reported snapshot; calibration and physical accuracy are not independently verified.':activeSnapshot.verification==='spectrum-estimate-unverified'?'Spectrum-based lux estimate; meter accuracy and the selected light spectrum are unverified.':'Experimental reference-calibrated snapshot; verify the setup and reference meter.'):methods[method.value][1];
  $('dliCaution').textContent=lightPattern.value==='constant'?'At the same PPFD, a longer photoperiod increases DLI. This shortcut assumes output remains reasonably constant while the lights are on.':(surveyLight.dli===null?'Complete every schedule block with valid PPFD and hours, totaling no more than 24 hours. No partial DLI is shown.':'The displayed DLI comes from your time-block schedule. Use a logger for sunlight, clouds, or output that changes too often to represent with stable blocks.');
  renderMapStats();
+ renderGrowerMeter(p,surveyLight.dli);
 }
+const STAGE_BANDS={seedling:[100,300],earlyveg:[200,450],veg:[400,700],transition:[500,800],flower:[600,1000],finish:[500,900]};
+let hoursTouched=false,cameraLive=true;
+function renderGrowerMeter(p,dli){
+ const growerPpfd=$('lightLabGrowerPpfd'),growerDli=$('lightLabGrowerDli'),verdict=$('lightLabVerdict');
+ if(!growerPpfd||!growerDli||!verdict)return;
+ growerPpfd.textContent=p===null?'—':formatLightReadout(p,0);
+ growerDli.textContent=dli===null?'—':formatLightReadout(dli);
+ const band=STAGE_BANDS[stage.value]||STAGE_BANDS.flower;
+ const stageLabel=(stage.options[stage.selectedIndex]?.text||'this stage').toLowerCase();
+ if(p===null){verdict.textContent='A stage verdict appears when a reading is ready.';verdict.dataset.level='';return}
+ if(p<band[0]){verdict.textContent='Too low for '+stageLabel+'. General guidance is about '+band[0]+'–'+band[1]+' PPFD.';verdict.dataset.level='low';return}
+ if(p>band[1]){verdict.textContent='Too high for '+stageLabel+'. General guidance is about '+band[0]+'–'+band[1]+' PPFD.';verdict.dataset.level='high';return}
+ verdict.textContent='Good for '+stageLabel+'. General guidance is about '+band[0]+'–'+band[1]+' PPFD.';verdict.dataset.level='good';
+}
+function syncGrowerControls(){
+ const growerHours=$('lightLabGrowerHours'),growerStage=$('lightLabGrowerStage');
+ if(!growerHours||!growerStage)return;
+ growerHours.value=hours.value;growerStage.value=stage.value;
+}
+$('lightLabGrowerHours')?.addEventListener('input',()=>{hoursTouched=true;hours.value=$('lightLabGrowerHours').value;hours.dispatchEvent(new Event('input',{bubbles:true}));});
+$('lightLabGrowerStage')?.addEventListener('change',()=>{
+ stage.value=$('lightLabGrowerStage').value;
+ stage.dispatchEvent(new Event('change',{bubbles:true}));
+ if(!hoursTouched){
+  const next=['flower','finish'].includes(stage.value)?'12':'18';
+  hours.value=next;$('lightLabGrowerHours').value=next;
+  hours.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+});
+hours.addEventListener('input',()=>{if($('lightLabGrowerHours')&&$('lightLabGrowerHours').value!==hours.value)$('lightLabGrowerHours').value=hours.value;});
+stage.addEventListener('change',()=>{if($('lightLabGrowerStage')&&$('lightLabGrowerStage').value!==stage.value)$('lightLabGrowerStage').value=stage.value;});
+document.addEventListener('lightlab:camera-estimate',event=>{
+ if(!cameraLive)return;
+ const value=event.detail?.ppfd;
+ if(!Number.isFinite(value)||value<0||value>3000)return;
+ applyingSnapshot=true;
+ ppfd.value=String(value);
+ method.value='phone';
+ ppfd.dispatchEvent(new Event('input',{bubbles:true}));
+ applyingSnapshot=false;
+ renderReading();
+ const status=$('lightLabGrowerStatus');
+ if(status)status.textContent=event.detail?.saturated?'Camera image is clipped. Move back or shade the lens, then hold still.':'Hold still at canopy height. This is an uncalibrated camera estimate.';
+ $('readingSourceStatus').textContent='Uncalibrated camera estimate · not a quantum-meter reading.';
+});
+$('lightLabAllowCamera')?.addEventListener('click',()=>{cameraLive=true;});
 
-ppfd.addEventListener('input',()=>{if(!applyingSnapshot){activeSnapshot=null;$('readingSourceStatus').textContent='Manual entry · no connected reading selected.'}});
+ppfd.addEventListener('input',()=>{if(!applyingSnapshot){cameraLive=false;activeSnapshot=null;$('readingSourceStatus').textContent='Manual entry · no connected reading selected.'}});
 method.addEventListener('change',()=>{activeSnapshot=null;$('readingSourceStatus').textContent='Manual source selection · no connected reading selected.'});
 [ppfd,hours,targetMin,targetMax,targetDli].forEach(x=>x.addEventListener('input',renderReading));[stage,method,lightPattern].forEach(x=>x.addEventListener('change',renderReading));
 
@@ -802,8 +880,8 @@ diary.addEventListener('click',()=>{
 });
 </script>
 <script type="module">
-import {reportDeviceObservation} from '/assets/thc-light-lab-device-policy-v1.mjs?v=55a2a37c545d77bf';
-import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSettingsKey,createCameraReferenceSession} from '/assets/thc-light-lab-optical-v1.mjs?v=ac2baff77a6d5755';
+import {reportDeviceObservation} from '/assets/thc-light-lab-device-policy-v1.mjs?v=3da816d2da705e6a';
+import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSettingsKey,createCameraReferenceSession,estimateUncalibratedCameraPpfd} from '/assets/thc-light-lab-optical-v1.mjs?v=78de472266aaae83';
 (() => {
   const el=id=>document.getElementById(id);
   const start=el('startPhoneCamera'),stop=el('stopPhoneCamera'),video=el('phoneCameraPreview'),
@@ -1026,6 +1104,7 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
     lastFrame=null;lastFrameAt=0;clear();
     heldExposure=null;exposureBusy=false;exposureFault='';refreshExposure();
     start.disabled=false;stop.disabled=true;qualityText('Start camera to check frame quality.');say(message);
+    const allow=el('lightLabAllowCamera');if(allow)allow.hidden=false;
   }
   function sample(){
     if(!stream)return;
@@ -1053,7 +1132,10 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
       const summary=summarizeOpticalWindow(frames);
       reportDeviceObservation(document,'camera-diagnostic',!summary?'waiting':summary.passesProvisionalQuality?'screened':'unstable');
       qualityText(!summary?'Collecting fresh frames for image diagnostics.':summary.passesProvisionalQuality?'Image quality screening passed; not a calibrated light measurement.':'Image quality flags: '+summary.reasons.map(x=>x.replaceAll('-',' ')).join(', ')+'; not a calibrated light measurement.');
-      say('Camera active. Image diagnostics are not lux or PPFD; use the reference calibration section for an experimental PPFD estimate.');
+      const settings=track()?.getSettings?.()||{};
+      const estimate=estimateUncalibratedCameraPpfd({mean:diagnostic.mean,exposureTime:settings.exposureTime,iso:settings.iso,aperture:settings.aperture,nearWhiteFraction:diagnostic.nearWhiteFraction});
+      if(estimate)document.dispatchEvent(new CustomEvent('lightlab:camera-estimate',{detail:estimate}));
+      say(estimate?'Camera active. Showing an uncalibrated PPFD estimate.':'Camera active. Waiting for a usable frame.');
     }catch{end('Camera frames could not be processed. Use manual lux or a compatible sensor.')}
   }
   async function begin(deviceId=''){
@@ -1073,6 +1155,8 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
       stream=acquired;reportDeviceObservation(document,'camera-diagnostic','waiting');armStartupTimer(request,15000,'Camera preview did not start. Close other camera apps and retry.');refreshExposure();renderCameraCalibration();
       for(const track of acquired.getVideoTracks())track.addEventListener('ended',()=>{if(stream===acquired)end('Camera disconnected. Start again or use manual lux.')},{once:true});
       video.srcObject=acquired;video.hidden=false;
+      const allow=el('lightLabAllowCamera');if(allow)allow.hidden=true;
+      const growerStatus=el('lightLabGrowerStatus');if(growerStatus)growerStatus.textContent='Point the rear camera at the lights and hold still.';
       await video.play();
       if(request!==generation)return;
       clearStartupTimer();
@@ -1081,10 +1165,14 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
     }catch(error){
       if(request!==generation)return;
       const reasons={NotAllowedError:'Camera permission denied or blocked. Check site permissions and retry.',NotFoundError:'No available camera was found. Try a different device.',NotReadableError:'Camera is busy or could not be opened. Close other camera apps and retry.',OverconstrainedError:'Requested camera settings are unavailable. Select automatic camera preference and retry.',SecurityError:'Camera access is blocked by browser or site security settings.',AbortError:'Camera startup was interrupted. Retry.'};
+      const allow=el('lightLabAllowCamera');if(allow)allow.hidden=false;
+      const growerStatus=el('lightLabGrowerStatus');if(growerStatus)growerStatus.textContent=reasons[error?.name]||'Camera unavailable. You can still enter a meter reading in Advanced.';
       end(reasons[error?.name]||'Camera unavailable. Try your phone browser or use manual lux.');
     }
   }
   start.addEventListener('click',()=>begin());
+  el('lightLabAllowCamera')?.addEventListener('click',()=>{if(!start.disabled)begin();});
+  if(el('lightLabGrower')&&!start.disabled)queueMicrotask(()=>begin());
   deviceChoice.addEventListener('change',()=>{
     if(!stream)return;
     const selected=deviceChoice.value;end('Switching camera…');void begin(selected);
@@ -1098,7 +1186,7 @@ import {analyzeOpticalFrame,summarizeOpticalWindow,readExposureMetadata,cameraSe
   window.addEventListener('pagehide',endAll);
   document.addEventListener('lightlab:viewchange',event=>{if(event.detail.view!=='meter')endAll()});
   for(const id of ['phoneOptions','phoneCameraDiagnostics']){
-    el(id).addEventListener('toggle',event=>{if(!event.target.open)endAll()});
+    el(id).addEventListener('toggle',event=>{if(!event.target.open&&!el('lightLabGrower'))endAll()});
   }
 })();
 </script>
