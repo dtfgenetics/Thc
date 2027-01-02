@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const portfolio=JSON.parse(readFileSync(resolve(root,'data/portfolio-repository-discovery.json'),'utf8'));
 const ownership=JSON.parse(readFileSync(resolve(root,'data/tool-execution-registry.json'),'utf8'));
+const repositoryRegistry=JSON.parse(readFileSync(resolve(root,'data/repository-registry.json'),'utf8'));
 const err=[];const seen=new Set();
 if(portfolio.schema_version!==1)err.push('Invalid schema');
 if(!Array.isArray(portfolio.repositories))err.push('Repositories must be an array');
@@ -14,6 +15,9 @@ for(const r of portfolio.repositories||[]){
  seen.add(r.full_name);
  if(!r.role||!r.evidence)err.push('Missing role/evidence: '+r.full_name);
 }
+const known=new Set((repositoryRegistry.repositories||[]).map(r=>r.repo));
+for(const repo of known) if(!seen.has(repo)) err.push('Repository ownership entry missing from discovery: '+repo);
+for(const repo of seen) if(!known.has(repo)) err.push('Discovered repository missing from ownership registry: '+repo);
 for(const t of ownership.tools){
  if(!seen.has(t.canonical.repo))err.push('Canonical tool owner missing from portfolio: '+t.canonical.repo);
 }

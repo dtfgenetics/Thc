@@ -16,7 +16,7 @@ The current controlled catalog contains **24 public-route games**. A public rout
 4. **Grow Room Confessions** — `grower-conversations` — /games/grower-conversations/ — `public-unverified`
 5. **Grow Room Defense** — `grow-room-defense` — /games/grow-room-defense/ — `public-unverified`
 6. **Harvest Hustle** — `harvest-hustle` — /games/harvest-hustle/ — `public-unverified`
-7. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-unverified`
+7. **High IQ — Test Higher Cognition** — `high-iq` — /games/high-iq/ — `public-verified`
 8. **High Land: The Sweet Escape** — `high-land` — /games/high-land/ — `public-unverified`
 9. **High Life: From Bagseed to Legacy** — `high-life` — /games/high-life/ — `public-unverified`
 10. **High Lines** — `high-lines` — /games/high-lines/ — `public-unverified`
@@ -37,6 +37,7 @@ The current controlled catalog contains **24 public-route games**. A public rout
 
 ## Built prototype not yet promoted
 
+- **Chess & Checkers** — `packaged` — Publish /games/chess-checkers/ through the public-suite packager and verify the live route.
 - **Ganjumanji: The Lost Grower's Temple** — `packaged` — Publish the qualified package to the DTFSeeds public suite, then verify /games/ganjumanji/ against exact revision 257c5a60c8ec0e7f6a87170f232c37e047458b22.
 - **Kush Kings Chess** — `playable-local` — Configure the five Kush Kings production secrets, run the exact-SHA deploy, pass frontend/API/Socket.IO live verification, then complete two-browser/mobile multiplayer acceptance.
 - **Quack & Bake: Stoner Duck Race** — `playable-local` — Complete multiplayer/browser presentation QA, lock production ownership/public route, then package through the DTFSeeds release pipeline.

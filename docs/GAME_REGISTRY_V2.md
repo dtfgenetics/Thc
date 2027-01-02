@@ -2,9 +2,9 @@
 
 > GENERATED FROM data/game-registry-v2.json. Do not manually edit this file; run `npm run games:registry:docs`.
 
-Updated: 2026-10-09
+Updated: 2027-01-01
 
-Tracked games: **31**  
+Tracked games: **32**  
 Concept bank: **18**
 
 ## Canonical game portfolio
@@ -13,12 +13,13 @@ Concept bank: **18**
 | --- | --- | --- | --- | --- | --- | --- |
 | Bud or Bluff | `bud-or-bluff` | dtfgenetics/Thc | /games/bud-or-bluff/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Burn Buds | `protect-the-plants` | dtfgenetics/Thc | /games/protect-the-plants/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
+| Chess & Checkers | `chess-checkers` | dtfgenetics/Thc | /games/chess-checkers/ | `packaged` | dtfgenetics/Thc | Publish /games/chess-checkers/ through the public-suite packager and verify the live route. |
 | Ganjumanji: The Lost Grower's Temple | `ganjumanji` | dtfgenetics/GANJUMANJI-The-Lost-Grower-s-Temple | /games/ganjumanji/ | `packaged` | dtfgenetics/Thc | Publish the qualified package to the DTFSeeds public suite, then verify /games/ganjumanji/ against exact revision 257c5a60c8ec0e7f6a87170f232c37e047458b22. |
 | Grow Room Bingo / Bongwater Bingo | `grow-room-bingo` | dtfgenetics/Thc | /games/grow-room-bingo/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Grow Room Confessions | `grower-conversations` | dtfgenetics/Thc | /games/grower-conversations/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Grow Room Defense | `grow-room-defense` | dtfgenetics/Thc | /games/grow-room-defense/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | Harvest Hustle | `harvest-hustle` | dtfgenetics/Thc | /games/harvest-hustle/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
-| High IQ — Test Higher Cognition | `high-iq` | dtfgenetics/Thc | /games/high-iq/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
+| High IQ — Test Higher Cognition | `high-iq` | dtfgenetics/Thc | /games/high-iq/ | `public-verified` | dtfgenetics/Thc | Continue source-backed question review and verify each future release against the live route. |
 | High Land: The Sweet Escape | `high-land` | dtfgenetics/Thc | /games/high-land/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | High Life: From Bagseed to Legacy | `high-life` | dtfgenetics/Thc | /games/high-life/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |
 | High Lines | `high-lines` | dtfgenetics/Thc | /games/high-lines/ | `public-unverified` | dtfgenetics/Thc | Record exact live URL/revision/timestamp after verification. |

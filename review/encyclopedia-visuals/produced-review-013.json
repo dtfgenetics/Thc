@@ -1,0 +1,1787 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-013",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-029",
+      "visualTaskId": "THC-ENC-029:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Moisture Without Oxygen Deprivation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Moisture Without Oxygen Deprivation. Objective: Manage water availability and pore-space aeration as simultaneous requirements during germination. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-029_09_misconception-correction.png",
+      "candidateSha256": "6956cac92e8eb3958ec299ffdefbc05c61ef4e7bb170ce8c30e8bcb289a84cb6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-029_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Moisture Without Oxygen Deprivation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Moisture Without Oxygen Deprivation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Water availability",
+        "Air-filled porosity",
+        "Hypoxia",
+        "Saturation"
+      ],
+      "accuracyRequirements": [
+        "Germination requires water and oxygen. Water supports hydration and biochemical reactions; oxygen supports aerobic respiration as metabolic demand increases. A saturated paper, plug, or substrate can contain abundant water but insufficient gas exchange, especially when warm, compacted, deep, or sealed.",
+        "The correct condition is moist and aerated, not alternately flooded and dry. Substrate texture, compression, container depth, drainage path, water volume, temperature, and seed placement all influence the balance. Visible surface dryness does not necessarily describe moisture at seed depth.",
+        "Low oxygen can constrain aerobic seed metabolism and radicle development; disease risk under wet conditions is a separate, organism- and temperature-dependent process. Insufficient contact between seed and moist substrate can also interrupt imbibition. Do not diagnose either mechanism from surface wetness alone: use a repeatable preparation and watering method and record germination stage, moisture condition, temperature, and disease signs."
+      ],
+      "misconceptionGuards": [
+        "Wet means hydrated correctly: Saturation can deprive the seed and root of oxygen.",
+        "A humidity dome replaces watering control: Air humidity and substrate water are related but not interchangeable."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Ocamb C.M. (rev. 2026). Hemp (Cannabis sativa) - Damping-off. Pacific Northwest Plant Disease Management Handbook.  https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "Rolletschek H. et al. (2025). Advances in seed hypoxia research. Plant Physiology 197:kiae556. https://doi.org/10.1093/plphys/kiae556"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-178"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0363"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-029",
+      "visualTaskId": "THC-ENC-029:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Moisture Without Oxygen Deprivation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Moisture Without Oxygen Deprivation. Objective: Manage water availability and pore-space aeration as simultaneous requirements during germination. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-029_10_summary-reference-graphic.png",
+      "candidateSha256": "2d96d95702130b7da47a2f9107530b3aaef07d723d98d13aba5c27b20fb0abaf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-029_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Moisture Without Oxygen Deprivation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Moisture Without Oxygen Deprivation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Water availability",
+        "Air-filled porosity",
+        "Hypoxia",
+        "Saturation"
+      ],
+      "accuracyRequirements": [
+        "Germination requires water and oxygen. Water supports hydration and biochemical reactions; oxygen supports aerobic respiration as metabolic demand increases. A saturated paper, plug, or substrate can contain abundant water but insufficient gas exchange, especially when warm, compacted, deep, or sealed.",
+        "The correct condition is moist and aerated, not alternately flooded and dry. Substrate texture, compression, container depth, drainage path, water volume, temperature, and seed placement all influence the balance. Visible surface dryness does not necessarily describe moisture at seed depth.",
+        "Low oxygen can constrain aerobic seed metabolism and radicle development; disease risk under wet conditions is a separate, organism- and temperature-dependent process. Insufficient contact between seed and moist substrate can also interrupt imbibition. Do not diagnose either mechanism from surface wetness alone: use a repeatable preparation and watering method and record germination stage, moisture condition, temperature, and disease signs."
+      ],
+      "misconceptionGuards": [
+        "Wet means hydrated correctly: Saturation can deprive the seed and root of oxygen.",
+        "A humidity dome replaces watering control: Air humidity and substrate water are related but not interchangeable."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Ocamb C.M. (rev. 2026). Hemp (Cannabis sativa) - Damping-off. Pacific Northwest Plant Disease Management Handbook.  https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "Rolletschek H. et al. (2025). Advances in seed hypoxia research. Plant Physiology 197:kiae556. https://doi.org/10.1093/plphys/kiae556"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-178"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0363"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_01_core-concept-overview.png",
+      "candidateSha256": "e8319f66da57e1ff158f79def55e428a2abc9ef3bb9f8f8b4dc58bc04b279736",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "03672d56a5ed78cbb5ca62474c04ee5869d012ed232c0e7b1e3606cc2609ec20",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "a887f80fe70dad866af644908a3575bf1f2b8bd0393d8827adabb4e720c96b69",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_04_measurement-or-data-reference.png",
+      "candidateSha256": "db90b060a5dbce53d065cbc511801749f1a6d532e7140b4574bf6fbcd78b8970",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_05_comparison-or-contrast.png",
+      "candidateSha256": "b36af71fa9f8dc7e44c2eb7c8c21b469605b127645e32b1a8d6ac0996fd302f7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "4d0f9ed85c6f9aef3a8a31369cfa5d8182d4bf6f388aff02e25209d4b2eae346",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0803ceced07868057da7aea592f0ec693be552771cf8eac561ce41c5bef17536",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_08_microscopy-or-detail-view.png",
+      "candidateSha256": "6200b70da12d9717bb970db0546f243e13791449908e998f4421225c511388b5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_09_misconception-correction.png",
+      "candidateSha256": "aaef471c8f0cee16ef30e13e1d9b3301ae2cf00de2d34aca9946757d1655f08a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-030",
+      "visualTaskId": "THC-ENC-030:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Radicle Emergence and Germination Scoring",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Radicle Emergence and Germination Scoring. Objective: Use a defined, repeatable endpoint for germination and keep it separate from emergence and establishment. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-030_10_summary-reference-graphic.png",
+      "candidateSha256": "d6b14514d5f9da527130f09e03d234906412c67844e1ef90ed4fc2fc2aff2af7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-030_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Radicle Emergence and Germination Scoring: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Radicle Emergence and Germination Scoring — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Radicle protrusion",
+        "Germination event",
+        "Emergence",
+        "Censoring"
+      ],
+      "accuracyRequirements": [
+        "In physiological studies, germination commonly ends at radicle protrusion. This macroscopic endpoint can be scored consistently and timed. Production success continues beyond it: the radicle must grow, the hypocotyl must emerge, cotyledons must open, and a normal seedling must establish.",
+        "The scoring rule must be written before the test. Define the minimum visible radicle criterion, observation interval, final test time, handling method, and categories for contamination, damage, and abnormal development. More frequent checks improve time resolution. Whether inspection alters moisture or temperature depends on the container and method; closed imaging can avoid that potential disturbance.",
+        "Counts should record new events at each interval rather than only cumulative totals. This supports final germination percentage, median or mean time, spread, and comparison among replicates. A seed transferred immediately after scoring must retain its lot and event-time identity if later seedling quality is evaluated."
+      ],
+      "misconceptionGuards": [
+        "A visible radicle means the plant is established: It marks germination, not complete seedling success.",
+        "Final percentage describes uniformity: Lots with the same final result can germinate on very different schedules."
+      ],
+      "sourceAnchors": [
+        "Geneve R.L. et al. (2022). Temperature Limits for Seed Germination in Industrial Hemp (Cannabis sativa L.). Crops 2:415-427.  https://doi.org/10.3390/crops2040029",
+        "Ranal M.A. and Santana D.G. (2006). How and Why to Measure the Germination Process? Brazilian Journal of Botany 29:1-11.  https://doi.org/10.1590/S0100-84042006000100002",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Matthews S. et al. (2011). Towards automated single counts of radicle emergence to predict seed and seedling vigour. Seed Testing International 142:44-48. https://www.seedtest.org/api/rm/643TD7S8VT7656R/sti-142.pdf"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0364"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_01_core-concept-overview.png",
+      "candidateSha256": "ee77284e938b70ae75ed0bd3ef70150e6e406a23bc8d4a9c444baba36e149005",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "b1e019266b369aba4fc75aa5b304e0e02aaa47afa801bf56e173311a0f2b6a01",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "fe1258f1e96f2ed0695b0aa644adc1390479d9f97a3f0e47596489809ab339b0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_04_measurement-or-data-reference.png",
+      "candidateSha256": "a15fdf5f2dcc9601d14d1507abebfa0edac1cb74dd3e3f645e481a51fb26afc3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_05_comparison-or-contrast.png",
+      "candidateSha256": "1978a05463fb5b13e0dd598ca531c5b141af0fe2f7593778c0e5ad3f5c1fd1b3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "a4f8a667a6a1e4e8c04f9425f3e6093612b96b4db5e8dd19a76f83b301db0795",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f3098eb57137f75e8f1984a91c1828e40c796936cbab298119a54406d9df593d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_08_microscopy-or-detail-view.png",
+      "candidateSha256": "025078fece61d2918eaf7463c436bae64427e9769a733286518ad8c022a7e110",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_09_misconception-correction.png",
+      "candidateSha256": "b7b3dc89081186685de5a72a5a769dad33c40d89afc1d2749da950068ed1bd31",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-031",
+      "visualTaskId": "THC-ENC-031:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Root Hairs and Early Nutrient Acquisition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Root Hairs and Early Nutrient Acquisition. Objective: Explain how the young root develops absorptive surface area and why physical root-zone conditions precede aggressive feeding. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-031_10_summary-reference-graphic.png",
+      "candidateSha256": "e234506a848a7a06e888a125c41753660cd3bcce76fd563a878912b962fd9459",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-031_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Root Hairs and Early Nutrient Acquisition: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Root Hairs and Early Nutrient Acquisition — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Root hair",
+        "Zone of maturation",
+        "Rhizosphere",
+        "Mass flow"
+      ],
+      "accuracyRequirements": [
+        "The radicle becomes the primary root. Near its tip, protected by a root cap, cells divide and then elongate. Farther back, cells differentiate and root hairs develop. Root hairs greatly expand the contact surface between the young root and water films, dissolved ions, particles, and microorganisms.",
+        "Root hairs are short-lived and vulnerable to drying and physical disturbance. Their density and length also respond to nutrient conditions in general plant research. Because the evidence cited here is not cannabis-specific, treat visible root hairs as a context-dependent observation rather than a stand-alone health score; root color alone cannot establish water or nutrient acquisition.",
+        "The early seedling still uses seed reserves while root uptake increases. General plant physiology describes ion delivery by mass flow, diffusion, and root interception followed by membrane transport; this lesson does not claim cannabis-specific quantification of those pathways. Raising solution concentration does not prove uptake, so interpret nutrition with root condition, moisture, temperature, pH, and EC."
+      ],
+      "misconceptionGuards": [
+        "Root hairs are tiny lateral roots: They are extensions of individual epidermal cells.",
+        "White roots prove perfect health: Color is useful but does not measure oxygen, uptake, pathogens, or microscopic injury."
+      ],
+      "sourceAnchors": [
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Tanaka N. et al. (2014). Characteristics of a root hair-less line of Arabidopsis thaliana under physiological stresses. Journal of Experimental Botany 65:1497-1512. https://doi.org/10.1093/jxb/eru014"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0365"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-032",
+      "visualTaskId": "THC-ENC-032:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Hypocotyl Elongation and Seed-Coat Shedding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Hypocotyl Elongation and Seed-Coat Shedding. Objective: Describe emergence mechanics and diagnose common coat-retention and elongation problems without unnecessary handling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-032_01_core-concept-overview.png",
+      "candidateSha256": "d85c5d602ae91ee517c7f0f92fe60ad0bf158d1a9243f16eb83cfcb1ddfcb573",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-032_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Hypocotyl Elongation and Seed-Coat Shedding: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Hypocotyl Elongation and Seed-Coat Shedding — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Hypocotyl",
+        "Hypocotyl hook",
+        "Seed-coat retention",
+        "Etiolation"
+      ],
+      "accuracyRequirements": [
+        "After radicle establishment, hypocotyl cells elongate and lift the cotyledons. In an epigeal emergence pattern, the hypocotyl often curves as it moves through or out of the medium, reducing direct injury to the shoot apex. Light and mechanical release then support straightening and cotyledon expansion.",
+        "A retained fruit or seed covering is an observation, not a diagnosis. Record planting depth, moisture history, emergence time, and visible damage, but do not assign a cause from appearance alone; the current evidence does not support a universal causal list for cannabis. Manual removal creates a mechanical-injury risk, so any intervention should be cautious, documented, and compared with non-intervention when practical.",
+        "Excessive hypocotyl length commonly reflects low light, delayed light exposure after emergence, crowding, or a warm environment that drives elongation faster than structural development. Depth and obstruction also affect emergence energy. Long, thin seedlings are not made stronger by adding more water or fertilizer."
+      ],
+      "misconceptionGuards": [
+        "Every retained coat must be pulled off: Premature handling can cause more damage than the coat.",
+        "Stretch is fixed with deeper watering: Low light and temperature-driven elongation are more relevant causes."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0366"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-032",
+      "visualTaskId": "THC-ENC-032:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Hypocotyl Elongation and Seed-Coat Shedding",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Hypocotyl Elongation and Seed-Coat Shedding. Objective: Describe emergence mechanics and diagnose common coat-retention and elongation problems without unnecessary handling. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-032_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "f308ac11a6f8959bfef2ff66f375ff56f36a20b801113df60878e0afd5776b35",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-032_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Hypocotyl Elongation and Seed-Coat Shedding: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Hypocotyl Elongation and Seed-Coat Shedding — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Hypocotyl",
+        "Hypocotyl hook",
+        "Seed-coat retention",
+        "Etiolation"
+      ],
+      "accuracyRequirements": [
+        "After radicle establishment, hypocotyl cells elongate and lift the cotyledons. In an epigeal emergence pattern, the hypocotyl often curves as it moves through or out of the medium, reducing direct injury to the shoot apex. Light and mechanical release then support straightening and cotyledon expansion.",
+        "A retained fruit or seed covering is an observation, not a diagnosis. Record planting depth, moisture history, emergence time, and visible damage, but do not assign a cause from appearance alone; the current evidence does not support a universal causal list for cannabis. Manual removal creates a mechanical-injury risk, so any intervention should be cautious, documented, and compared with non-intervention when practical.",
+        "Excessive hypocotyl length commonly reflects low light, delayed light exposure after emergence, crowding, or a warm environment that drives elongation faster than structural development. Depth and obstruction also affect emergence energy. Long, thin seedlings are not made stronger by adding more water or fertilizer."
+      ],
+      "misconceptionGuards": [
+        "Every retained coat must be pulled off: Premature handling can cause more damage than the coat.",
+        "Stretch is fixed with deeper watering: Low light and temperature-driven elongation are more relevant causes."
+      ],
+      "sourceAnchors": [
+        "El-Maarouf-Bouteau H. (2022). The Seed and the Metabolism Regulation. Biology 11:168.  https://doi.org/10.3390/biology11020168",
+        "Canadian Food Inspection Agency (2021). The Biology of Cannabis sativa L. (Cannabis, hemp, marijuana).  https://inspection.canada.ca/en/plant-varieties/plants-novel-traits/applicants/directive-94-08/biology-documents/cannabis-sativa",
+        "THC - Teaching Healthy Cultivation. Cannabis Plant Science Source Packet, version 1. Project source packet supplied by the publisher; seedling physiology, measurement, root-zone, light, and diagnostic context framework."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0366"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

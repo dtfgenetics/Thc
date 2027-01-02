@@ -1,0 +1,1803 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-058",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_09_misconception-correction.png",
+      "candidateSha256": "b90094bd4a5426e75e23ea5ea351883e9610e977f961f51f0aac74caaca423a8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-137",
+      "visualTaskId": "THC-ENC-137:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Fertigation Mixing Order and Precipitation Risk",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Fertigation Mixing Order and Precipitation Risk. Objective: Build a verified fertigation solution without concentrating incompatible salts, losing nutrients to precipitates, or creating avoidable worker and equipment hazards. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-137_10_summary-reference-graphic.png",
+      "candidateSha256": "f9113088a5a0293f39b3d8255b63b0697ede6d2822ad99527df13d2c98f3af83",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-137_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Fertigation Mixing Order and Precipitation Risk: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Fertigation Mixing Order and Precipitation Risk — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Stock solution",
+        "Precipitate",
+        "Compatibility",
+        "Injector ratio"
+      ],
+      "accuracyRequirements": [
+        "Mixing order is chemistry control. Calcium salts can react with concentrated phosphate or sulfate to form poorly soluble solids. Micronutrients can precipitate or become unstable at unsuitable pH, and hard or alkaline source water can increase risk. A clear tank does not prove complete recovery, while visible sediment is an immediate deviation.",
+        "Commercial programs commonly separate incompatible concentrates into A and B stocks, then inject them into moving water at sufficient dilution. Each salt is dissolved according to manufacturer solubility and compatibility information. Concentrates are never combined casually, and fertilizer is added to an adequate water volume under controlled mixing rather than creating localized supersaturation.",
+        "The safe sequence is site-specific because products, acids, disinfectants, water, temperature, injector design, and materials differ. Acid handling and oxidizer compatibility belong under dedicated SDS- and manufacturer-based procedures. Fertilizers, pesticides, sanitizers, and concentrated acids must not be improvised into one stock system."
+      ],
+      "misconceptionGuards": [
+        "If each product dissolves alone, they can share a concentrate: Compatible individual solubility does not prevent reactions between concentrated ions.",
+        "EC proves every nutrient stayed in solution: A precipitate can change specific ions while the remaining solution still conducts electricity."
+      ],
+      "sourceAnchors": [
+        "University of Tennessee Extension. Plant Nutrition and Fertilizers for Greenhouse Production.",
+        "University of Georgia Extension. Fertilizer Injectors: Selection, Maintenance and Calibration.",
+        "Penn State Extension. Interpreting Irrigation Water Tests.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0443"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_01_core-concept-overview.png",
+      "candidateSha256": "8dff82104c02af12e783c10179557275b5ec2a9cfe7fa014cef511805a380dde",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "b78640d65be399e256c6ec888f489903c3bd72394bb891d6c833b1e00d4cf497",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "8d8537c38d9c5c50506b3fee9259237a28cddc0f5f682adba3e8125ef0b6890b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_04_measurement-or-data-reference.png",
+      "candidateSha256": "71e029c8bdbdb4396e373404baafb5490ab7ffa929f23a565a406ee613187d76",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_05_comparison-or-contrast.png",
+      "candidateSha256": "d79d922517efc67aca4a9e6d1c0401c3649fc8375dfaf8dc476118c574d88171",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "7153e45dab10c1e7d76be11172ac3994e7661b7e77a58356a0a8fe912ce9599f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_07_environment-or-cultivation-context.png",
+      "candidateSha256": "6a7b2712afef53377675caa8ccfe93be75000330ed0baef522680dae5d1c7a81",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_08_microscopy-or-detail-view.png",
+      "candidateSha256": "ab6a48353e12cad50d81f8757ae71459c2015e256e0ebce2322d332a5785cc35",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_09_misconception-correction.png",
+      "candidateSha256": "70b73758ca82823525a11770f3080a003272f7d713f7b28aa7d3c4877f1c152a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-138",
+      "visualTaskId": "THC-ENC-138:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Runoff, Pour-Through, Slurry, and Tissue Testing",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Runoff, Pour-Through, Slurry, and Tissue Testing. Objective: Select, standardize, and interpret root-zone and plant tests without comparing values generated by incompatible methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-138_10_summary-reference-graphic.png",
+      "candidateSha256": "4f3a4a77eb55b2b7c1842d269fb360789abc9fdd007aea7079d47b1cce15d3a6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-138_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Runoff, Pour-Through, Slurry, and Tissue Testing — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Runoff",
+        "Pour-through",
+        "Slurry or dilution extract",
+        "Tissue analysis"
+      ],
+      "accuracyRequirements": [
+        "Every testing method samples a different fraction. Casual runoff is convenient but strongly affected by irrigation volume, dryback, preferential flow, and container geometry. Standardized pour-through estimates pore-water conditions with minimal root disturbance. Slurry, 1:2 dilution, saturated-media extract, and squeeze methods use different dilution and extraction conditions.",
+        "Method-specific reference ranges cannot be exchanged. An EC from a 1:2 extract is expected to differ from a pour-through or saturated-media extract from the same container. Trend value depends on repeating sample timing, water volume, plant size, container, instrument, and procedure.",
+        "Tissue analysis integrates acquisition and growth but is sensitive to organ, node, age, contamination, washing, stage, time, cultivar, and laboratory method. A high tissue concentration can reflect luxury uptake or slow growth; a low concentration can reflect dilution by rapid growth. Pair tissue with input, root zone, growth, and symptom evidence."
+      ],
+      "misconceptionGuards": [
+        "Runoff is a direct root-zone biopsy: It is a mixed drainage sample shaped by irrigation and flow path.",
+        "All media EC methods should match: Different extraction ratios and solution fractions produce systematically different readings."
+      ],
+      "sourceAnchors": [
+        "LeBude A.V. and Bilderback T.E. The Pour-Through Extraction Procedure: A Nutrient Management Tool for Nursery Crops. NC State Extension.",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Cox D.A. Soluble Salts and Electrical Conductivity for Greenhouse Crops. University of Massachusetts Extension.",
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0444"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_01_core-concept-overview.png",
+      "candidateSha256": "1d76cf9f13fc5aa1c57ee47fd29b82fc4e1ffe7742795fb290d1d6a6494b08d3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "2a630b7abe738fd4635c169c75d4d6d9b6c41af1062570f8a6398314b53c53bb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "1d709be8e1321bdad5ff26cb3ac3683746314bc1447daa79fe7ffabf1c5b3df7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_04_measurement-or-data-reference.png",
+      "candidateSha256": "3a891b52ae5205a8d03c302b1cf02d01bb8323a62ed1c362f0af1753e6f8557e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_05_comparison-or-contrast.png",
+      "candidateSha256": "fe3c4e6c549bc54fc014bb046ebaa1ed2d6b70baf9fd39ab100920c560f85530",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8ae7c257419797368391032a43938dce7cd2c4d45da0524ffa4fb836efd5ce23",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_07_environment-or-cultivation-context.png",
+      "candidateSha256": "687fe8cef599d5d5bec9cd5e1ce9391cd4e921f4d2ec16caa41ee412ed122ae1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_08_microscopy-or-detail-view.png",
+      "candidateSha256": "692e0b7ed69d997dbe3efb874ea4a9893563ec46dc2e42791085ca293b2bc278",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_09_misconception-correction.png",
+      "candidateSha256": "a129e3805e2768f621a81dbfe3732ec186bc8a88d16c25e55adeafb190755779",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-139",
+      "visualTaskId": "THC-ENC-139:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Deficiency, Toxicity, and Root-Cause Diagnosis",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Deficiency, Toxicity, and Root-Cause Diagnosis. Objective: Run a differential diagnosis that distinguishes inadequate supply, unavailable supply, excessive supply, transport failure, and non-nutrient look-alikes. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-139_10_summary-reference-graphic.png",
+      "candidateSha256": "928377f01042a1884cdf5305168bf4442ff7957dec6166f69ce4d19cb5331d2d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-139_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Deficiency, Toxicity, and Root-Cause Diagnosis — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Deficiency",
+        "Toxicity",
+        "Lockout",
+        "Differential diagnosis"
+      ],
+      "accuracyRequirements": [
+        "A nutrient-looking symptom can arise from five broad categories: inadequate input, chemical unavailability, impaired root acquisition, impaired transport, or excessive/imbalanced supply. Light stress, drought, hypoxia, temperature, pests, pathogens, sprays, genetics, senescence, and physical injury can imitate these categories.",
+        "Diagnosis starts with identity and distribution: cultivar, stage, tissue age, symptom geometry, population pattern, and timeline. Next verify measurement systems, input formula, pH, EC, alkalinity, irrigation uniformity, substrate moisture, roots, and environment. Tissue or ion-specific analysis is added when it can distinguish the remaining hypotheses.",
+        "Corrective action should change the smallest verified cause and include a stop condition. Broad flushing, heavy feeding, pH chasing, or multiple supplements at once destroys diagnostic information and can create osmotic or chemical injury. Track new growth, halted progression, root recovery, and standardized re-tests."
+      ],
+      "misconceptionGuards": [
+        "A symptom chart gives a diagnosis: Charts suggest hypotheses; overlapping symptoms require system measurements and differential testing.",
+        "Flushing is a universal reset: It can alter oxygen, ions, pH, water status, and waste while failing to correct the actual cause."
+      ],
+      "sourceAnchors": [
+        "Cockson P. et al. (2022). Visual Symptoms of Nitrogen, Phosphorus, Potassium, and Magnesium Deficiency in Hemp. e-GRO Edible Alert 8.11.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "Massuela D.C. et al. (2023). Cannabis Hunger Games: nutrient stress induction in medicinal cannabis. Frontiers in Plant Science 14:1233232."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0445"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-140",
+      "visualTaskId": "THC-ENC-140:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Nutrient Records, Trend Review, and Corrective Action",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Nutrient Records, Trend Review, and Corrective Action. Objective: Convert fertility measurements into a controlled decision system with traceable formulas, trend limits, deviations, corrective action, and effectiveness review. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-140_01_core-concept-overview.png",
+      "candidateSha256": "3fa380b31ab09d13dcc4751253d1b112b4c4106565e57f1d2e08ccdfe806ce6f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-140_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Nutrient Records, Trend Review, and Corrective Action: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Nutrient Records, Trend Review, and Corrective Action — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Control limit",
+        "Deviation",
+        "Corrective action",
+        "Effectiveness check"
+      ],
+      "accuracyRequirements": [
+        "A nutrient log is valuable only when records share units, methods, timing, and identities. Each batch links water source, fertilizer lots, elemental calculation, stock preparation, injector setting, emitter verification, irrigation volume, root-zone sample, environment, cultivar, stage, and plant response.",
+        "Trend review is stronger than isolated readings. Use method-specific control bands developed from validated recipes and healthy crops. Review spatial patterns by zone and temporal patterns by stage, dryback, source-water season, stock age, and operator. A statistical alarm still requires biological and operational interpretation.",
+        "Corrective action follows a controlled sequence: contain risk, verify the measurement, define the deviation, identify root cause, approve the smallest change, set a recheck interval, evaluate new growth and measurements, and update prevention controls. A successful crop response without documentation is not a reproducible process."
+      ],
+      "misconceptionGuards": [
+        "More data automatically improves decisions: Uncontrolled units, methods, timestamps, and sample identities create noise rather than evidence.",
+        "A target is valid because the crop survived: Survival does not establish efficiency, quality, safety, uniformity, or optimality."
+      ],
+      "sourceAnchors": [
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "Bevan L., Jones M., and Zheng Y. (2021). Optimisation of nitrogen, phosphorus, and potassium for soilless production of Cannabis sativa in the flowering stage using response surface analysis. Frontiers in Plant Science 12:764103."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-171"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0325"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-140",
+      "visualTaskId": "THC-ENC-140:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Nutrient Records, Trend Review, and Corrective Action",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Nutrient Records, Trend Review, and Corrective Action. Objective: Convert fertility measurements into a controlled decision system with traceable formulas, trend limits, deviations, corrective action, and effectiveness review. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-140_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "c606be1f78df7816a02026c0e56e6c13317aabd5ae7e50297ae99f9bc6ecf260",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-140_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Nutrient Records, Trend Review, and Corrective Action: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Nutrient Records, Trend Review, and Corrective Action — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Control limit",
+        "Deviation",
+        "Corrective action",
+        "Effectiveness check"
+      ],
+      "accuracyRequirements": [
+        "A nutrient log is valuable only when records share units, methods, timing, and identities. Each batch links water source, fertilizer lots, elemental calculation, stock preparation, injector setting, emitter verification, irrigation volume, root-zone sample, environment, cultivar, stage, and plant response.",
+        "Trend review is stronger than isolated readings. Use method-specific control bands developed from validated recipes and healthy crops. Review spatial patterns by zone and temporal patterns by stage, dryback, source-water season, stock age, and operator. A statistical alarm still requires biological and operational interpretation.",
+        "Corrective action follows a controlled sequence: contain risk, verify the measurement, define the deviation, identify root cause, approve the smallest change, set a recheck interval, evaluate new growth and measurements, and update prevention controls. A successful crop response without documentation is not a reproducible process."
+      ],
+      "misconceptionGuards": [
+        "More data automatically improves decisions: Uncontrolled units, methods, timestamps, and sample identities create noise rather than evidence.",
+        "A target is valid because the crop survived: Survival does not establish efficiency, quality, safety, uniformity, or optimality."
+      ],
+      "sourceAnchors": [
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026).",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "Cox D.A. How to Use pH and EC Pens to Monitor Greenhouse Crop Nutrition. University of Massachusetts Extension.",
+        "Kpai P.Y. et al. (2024). Mineral nutrition for Cannabis sativa in the vegetative stage using response surface analysis. Frontiers in Plant Science 15:1501484.",
+        "Bevan L., Jones M., and Zheng Y. (2021). Optimisation of nitrogen, phosphorus, and potassium for soilless production of Cannabis sativa in the flowering stage using response surface analysis. Frontiers in Plant Science 12:764103."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-171"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0325"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

@@ -1,0 +1,1821 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-042",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_05_comparison-or-contrast.png",
+      "candidateSha256": "fd0beec44b26b0e663eabb5403cea02ffc3f696ad1a566e52c8effe16f640552",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "9b300371230a8bb82a45157ef150ab6ea572eaacf569cbddfe2e5260a32abf07",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_07_environment-or-cultivation-context.png",
+      "candidateSha256": "754d58212ed0c718461e53c42afd197bc1d94518ef8e3a40bd610d1de1d84dc5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_08_microscopy-or-detail-view.png",
+      "candidateSha256": "6d03dc4381ca581cea8a0f1d31bfab47fde727d4d20cf0cbb8fa09d67450eccb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_09_misconception-correction.png",
+      "candidateSha256": "c48a30850d37427e902198ad9c299b24effeddfd3f137a91f551fd48ddafe330",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-099",
+      "visualTaskId": "THC-ENC-099:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Sensor Placement, Mapping, and Calibration",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Sensor Placement, Mapping, and Calibration. Objective: Build a traceable environmental measurement system that distinguishes representative control sensors, diagnostic mapping instruments, and independent safety devices. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-099_10_summary-reference-graphic.png",
+      "candidateSha256": "542b2d72b63ff48f0ecc5246d6808452edd5e255f2261a6ce8f32516be9d61cc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-099_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Sensor Placement, Mapping, and Calibration: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Sensor Placement, Mapping, and Calibration — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Calibration",
+        "Verification",
+        "Control sensor",
+        "Measurement uncertainty"
+      ],
+      "accuracyRequirements": [
+        "A sensor measures its own location and exposure. Direct fixture radiation, cold walls, supply jets, humidifier plumes, wet leaves, irrigation splash, body heat, and poor shielding can bias temperature, RH, CO2, and leaf-temperature readings. Representative placement is a design decision, not whatever wall position is convenient.",
+        "Control and mapping require different architectures. A stable shielded canopy-level control sensor may drive HVAC, while a grid of portable or fixed sensors reveals spatial distribution. Independent safety sensors should not be treated as interchangeable with plant-control sensors, especially for CO2.",
+        "Calibration is more than pressing a reset button. It requires an appropriate reference, stabilization time, defined points across the operating range, as-found and as-left results, tolerance, adjustment authority, and traceability. RH sensors can drift or become contaminated; substrate probes require medium-specific validation; CO2 sensors may show age, cross-sensitivity, or placement bias."
+      ],
+      "misconceptionGuards": [
+        "A new sensor is calibrated for this room: Factory specification does not prove field placement or current agreement with a reference.",
+        "Two sensors that disagree can be averaged: The cause must be investigated before combining biased data."
+      ],
+      "sourceAnchors": [
+        "University of Massachusetts Extension (2016). Managing Light, Temperature, and Relative Humidity in Greenhouses.",
+        "Sui R. and Baggard J. (2015). Wireless Sensor Network for Monitoring Soil Moisture and Weather Conditions. Applied Engineering in Agriculture 31:193-200.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0414"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_01_core-concept-overview.png",
+      "candidateSha256": "f02923680cb78f036280c973b0ca542a4c7cb7996153e63c2b8d0344319d9f75",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "567f1a285020f8b5dc296dce1fdac27e99ffc849460163d89029559ebe368579",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "e517a3a0ba0af4bc989c5e9614538be8a432281df66ee576e4167ce5d6c51ed8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_04_measurement-or-data-reference.png",
+      "candidateSha256": "4577efe5c0cd5aae57cdd6f37c0ce54aa61f726a93ea03f6240c89bba8531f2a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_05_comparison-or-contrast.png",
+      "candidateSha256": "b2bfdf77b983b5725505e84df0d9ff3ea2b2032b70216048da96ad99ef08bd24",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "0032ed087ecd3a6bb689c3258058c98fa1ef75bfc8a8b55bf805e45b73116955",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_07_environment-or-cultivation-context.png",
+      "candidateSha256": "8c2a5d6fe93da7caae5c8545f0af3fc30b0d04c079f9261ec03d6642a00a209d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_08_microscopy-or-detail-view.png",
+      "candidateSha256": "357db41c8ada88cb5b3b70b9ec035d6a52734b345cebd7abc59b2b48c4499666",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_09_misconception-correction.png",
+      "candidateSha256": "1fd9df21bf1dd771dc5f1203f49c85bb20e5bade134505f5e0005e19b87e04ba",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-100",
+      "visualTaskId": "THC-ENC-100:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Stage-Aware Environmental Setpoints and Risk Review",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Stage-Aware Environmental Setpoints and Risk Review. Objective: Build environmental control envelopes from plant stage, measured tissue conditions, facility capability, and documented risk instead of copying a universal chart. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-100_10_summary-reference-graphic.png",
+      "candidateSha256": "5f2817f8895e00166aff45a668a2034c6e60c798e95d177138cb5b3f98a70993",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-100_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Stage-Aware Environmental Setpoints and Risk Review: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Stage-Aware Environmental Setpoints and Risk Review — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Setpoint",
+        "Control band",
+        "Deadband",
+        "Risk review"
+      ],
+      "accuracyRequirements": [
+        "Environmental targets are coupled. Changing air temperature alters saturation vapor pressure, VPD, leaf energy balance, HVAC load, and possibly dew-point margin. Changing RH changes evaporative demand and condensation risk. Airflow changes boundary layers and distribution. CO2 response depends on light and plant capacity. Setpoints must therefore be designed as a coordinated control envelope.",
+        "Stage changes the crop but does not create exact universal numbers. Propagules have limited roots and benefit from restrained demand; established vegetative canopies have greater hydraulic capacity; transition changes canopy density and heat load; flowering increases concealed humidity and disease consequences. Genotype, container, substrate, plant size, PPFD, irrigation, and facility design remain essential.",
+        "A robust program separates normal bands, warning limits, action limits, and emergency limits. It also defines measurement locations, persistence time, sensor disagreement rules, equipment staging, alarm routing, manual override, recovery, and crop disposition. Tight targets unsupported by equipment capacity produce cycling and unstable plant conditions."
+      ],
+      "misconceptionGuards": [
+        "A stage chart is a universal recipe: It is only a starting hypothesis until qualified for the actual genotype and system.",
+        "Tighter control is always better: Unrealistic bands can increase cycling, instability, energy use, and alarm fatigue."
+      ],
+      "sourceAnchors": [
+        "Shamshiri R.R. et al. (2018). Review of optimum temperature, humidity and vapour pressure deficit for greenhouse microclimate evaluation and control. International Agrophysics 32:287-302.",
+        "Corredor-Perilla I.C. et al. (2025). Elevated Relative Humidity Significantly Decreases Cannabinoid Concentrations in Medical Cannabis. Frontiers in Plant Science 16:1678142.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-166",
+          "ENC-AUTH-169"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0323"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_01_core-concept-overview.png",
+      "candidateSha256": "49fe8815fefe0c6c4ab3342afdc4a86e792cf59b674f91ce1e63dd1a6d8295d6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Light as Photons: PAR and ePAR — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "79010d2286c68eccf38c23e0634be76195b40dcd12a030ef93ed28909aea6aab",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Light as Photons: PAR and ePAR — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "0f9a449f7e9c7d16c150e24d3dd24ad650d912cd9d61357e3edea580aeccc178",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Light as Photons: PAR and ePAR — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_04_measurement-or-data-reference.png",
+      "candidateSha256": "9a8803622b50185ccb103746882daf91f9c3eedbd73ea7c0d8cd6024eb51cb45",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Light as Photons: PAR and ePAR — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_05_comparison-or-contrast.png",
+      "candidateSha256": "6635170399785c6dfb3f7a8bcdf77519ebe8c5dbfc69aa1fb36ae6ab25dc9aab",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Light as Photons: PAR and ePAR — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "01fe524b4ea9b2ce05dfa3e77abed84f23f7df01614f4a043dab9c37c8195253",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Light as Photons: PAR and ePAR — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_07_environment-or-cultivation-context.png",
+      "candidateSha256": "6625b511079fc70dc23f8c1113aeab3908e9735f66c6323afcdaca1e28137dde",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Light as Photons: PAR and ePAR — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_08_microscopy-or-detail-view.png",
+      "candidateSha256": "6955dd8bea4dab2b2810bfc3452ed77b7f5c311bca9e90eb37d4c50a77b366d6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Light as Photons: PAR and ePAR — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

@@ -1,0 +1,1963 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-146",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_01_core-concept-overview.png",
+      "candidateSha256": "4660e464a24da4c13dfdad8bab6726d0752b2945defc62d0e32c9d63cf70c58f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "e8c077b15dce42378f8050aa40ccf3a15d037287f57ae8878fd131e3dcbb7bfa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7b70f1a910418126dae13c34bcef23b38804170b66569412980e67295cacf709",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_04_measurement-or-data-reference.png",
+      "candidateSha256": "198bce5ba548a4375e65ae8249e9c2396b5bfb464bcf6788576f057a8de14461",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_05_comparison-or-contrast.png",
+      "candidateSha256": "b2bcf9b187b5f0c298df9123c8b968a79b3fda96c228c80f38398b397e4ce3b1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "33f4b55be79c10ee0d1e9cd3433b7baedb587bb586c428522ea011fc6dbc5536",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_07_environment-or-cultivation-context.png",
+      "candidateSha256": "2c1fe0910e024f86b2b555aa6c971d859f4c9eb6ff7d37634f83fdc69e12b1fa",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_08_microscopy-or-detail-view.png",
+      "candidateSha256": "811535aa19cbc21b778ee987dcf1d28fc15bccbc656691608c49b28b7b67c56d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_09_misconception-correction.png",
+      "candidateSha256": "b5efafe02e389fa5cfc878dd5397a59851f3bb6f257caabf487afbc2e20df99c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-349",
+      "visualTaskId": "THC-ENC-349:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Airflow, Loading Density, and Drying Uniformity",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Airflow, Loading Density, and Drying Uniformity. Objective: Map how rack spacing, flower density, obstructions, fan paths, and recirculation create drying distributions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-349_10_summary-reference-graphic.png",
+      "candidateSha256": "6571f4273a6a3dffecd604a521c6e94c0ec09c3c7dd738756730cd4309e12231",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-349_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Airflow, Loading Density, and Drying Uniformity: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Airflow, Loading Density, and Drying Uniformity — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "loading density",
+        "airflow distribution",
+        "dead zone",
+        "short circuit",
+        "pressure drop",
+        "rack spacing",
+        "uniformity",
+        "edge effect"
+      ],
+      "accuracyRequirements": [
+        "Airflow carries heat and vapor, but the load resists and redirects it. Dense hanging plants, trays, bins, racks, walls, and packaging create pressure drops, bypass paths, and sheltered pockets.",
+        "High velocity at one location can overdry surfaces or damage material while other locations remain wet. Visible branch movement does not prove uniform exchange inside flowers or behind racks.",
+        "Uniformity must be assessed across space and time. Mean room mass loss can hide wet sub-batches and overdried edge material."
+      ],
+      "misconceptionGuards": [
+        "More fan speed always creates more uniform drying: Higher circulation does not ensure uniform distribution. The local flow field also depends on geometry and resistance along available paths.",
+        "Equal rack spacing guarantees equal airflow: Similar spacing does not establish equal local velocity because surrounding obstacles and flow resistance can differ."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-002",
+        "V18-SRC-011",
+        "V18-SRC-016"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-011",
+          "V18-SRC-016"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0209"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_01_core-concept-overview.png",
+      "candidateSha256": "ea25e2cb09dc3dae0503adfc50f69d2a0cb167cf6268d1c8a6b9bc2d2fff5c8e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "8c6b73d5cb6ac31a56652dad7938cdde830ec304505ef3c8f40e5696c42b1955",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "d4c37579db9bee8816824ab71b177abcabcf208682b86c5bab6e6b7ed0186196",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_04_measurement-or-data-reference.png",
+      "candidateSha256": "8148f2f5958e0dddd9d05fb8f94501e5f94a5b7ad4943648d89916b60312f23a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_05_comparison-or-contrast.png",
+      "candidateSha256": "4b491916ea3753150c81007749b494685ff5f4174148363ab5ca33ca3a335de9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "f71db258fd853aaedb08d4ded2e729826db7fa144e67ebc2dc9dce4291d9a6b9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_07_environment-or-cultivation-context.png",
+      "candidateSha256": "be14afcd3aaa3bb5a996aac5d82d1b285a23e4e8bb8d0dc63e39b6c870705148",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_08_microscopy-or-detail-view.png",
+      "candidateSha256": "92194ad3c65563b2fc2fe44209a0c779be678f31afef99d8495939ac47725869",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_09_misconception-correction.png",
+      "candidateSha256": "72eba1c533452714507085682ffce721ead0add208975964905c02088dbd843a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-350",
+      "visualTaskId": "THC-ENC-350:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Drying Curves and Rate-of-Change Interpretation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Drying Curves and Rate-of-Change Interpretation. Objective: Use mass, moisture, aW, temperature, and time-series data to distinguish drying phases, stalls, overshoot, and spatial variation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-350_10_summary-reference-graphic.png",
+      "candidateSha256": "ac0768182b1449f0cacb6673abc567812f7f6025acda6a7c37534dcc85991166",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-350_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Drying Curves and Rate-of-Change Interpretation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Drying Curves and Rate-of-Change Interpretation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "drying curve",
+        "mass loss",
+        "drying rate",
+        "slope",
+        "plateau",
+        "endpoint",
+        "overshoot",
+        "sample interval"
+      ],
+      "accuracyRequirements": [
+        "A drying curve plots a defined moisture-related measure against time. Container or representative-product mass can provide continuous trend, while destructive moisture or aW tests provide periodic endpoints.",
+        "The rate changes as available surface water declines and internal resistance increases. A plateau can indicate approach to equilibrium, sensor resolution, airflow failure, high room humidity, or a sample no longer representing the load.",
+        "Calculated slopes depend on interval, smoothing, missing data, scale drift, product removal, and container changes. An apparent endpoint requires confirmation with the relevant quality and safety measurements."
+      ],
+      "misconceptionGuards": [
+        "A flat mass curve proves every flower is dry: A flat aggregate curve can result from equilibrium, instrument limitations or offsetting changes. It does not establish uniform internal condition.",
+        "One plant’s mass curve represents the entire room: A single curve describes one experimental unit under its recorded conditions and cannot establish variability across a larger population."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-010",
+        "V18-SRC-011",
+        "V18-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V18-SRC-010",
+          "V18-SRC-011",
+          "V18-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0210"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-351",
+      "visualTaskId": "THC-ENC-351:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Terpene Retention and Volatile Loss",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Terpene Retention and Volatile Loss. Objective: Explain volatile retention through biosynthetic starting profile, vapor pressure, temperature, airflow, tissue damage, time, and packaging. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-351_01_core-concept-overview.png",
+      "candidateSha256": "89d455dd3ac4bc0fc5d2cf56444cb724933d0ac36bac7a941857541a149bdebf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-351_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Terpene Retention and Volatile Loss: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Terpene Retention and Volatile Loss — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "volatile organic compound",
+        "terpene",
+        "sulfur compound",
+        "vapor pressure",
+        "emission",
+        "oxidation",
+        "retention",
+        "absolute mass"
+      ],
+      "accuracyRequirements": [
+        "Volatile compounds can leave material through evaporation, air exchange, damaged trichomes, and packaging permeation, or change through oxidation and other reactions. Compounds differ greatly in volatility and odor threshold.",
+        "Postharvest cannabis studies show cultivar- and method-specific changes in terpene and broader volatilome profiles during drying and storage. Relative percentages can rise when other compounds are lost, so absolute quantification and mass basis matter.",
+        "Grinding and trimming increase exposed surface and can disrupt secretory cavities. Long drying can extend exposure even at moderate temperature; more intense conditions can accelerate both drying and volatile loss."
+      ],
+      "misconceptionGuards": [
+        "Total terpene percentage alone measures aroma retention: Total concentration does not describe the composition of the mixture, individual odor thresholds, or sensory interactions. Aroma retention needs evidence appropriate to the sensory or chemical endpoint.",
+        "A cooler process automatically retains every volatile: Temperature is only one variable influencing volatile exchange and chemical change. A general relationship cannot establish retention of every compound."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-018",
+        "V18-SRC-019",
+        "V18-SRC-020"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-006",
+          "V18-SRC-018",
+          "V18-SRC-019",
+          "V18-SRC-020"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0006",
+          "ENC-EVID-0211"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-351",
+      "visualTaskId": "THC-ENC-351:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Terpene Retention and Volatile Loss",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Terpene Retention and Volatile Loss. Objective: Explain volatile retention through biosynthetic starting profile, vapor pressure, temperature, airflow, tissue damage, time, and packaging. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-351_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "dc2f20621fef5ba6042acf9756d4f023b4997ee5d1788728671b44b236a14d0d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-351_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Terpene Retention and Volatile Loss: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Terpene Retention and Volatile Loss — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "volatile organic compound",
+        "terpene",
+        "sulfur compound",
+        "vapor pressure",
+        "emission",
+        "oxidation",
+        "retention",
+        "absolute mass"
+      ],
+      "accuracyRequirements": [
+        "Volatile compounds can leave material through evaporation, air exchange, damaged trichomes, and packaging permeation, or change through oxidation and other reactions. Compounds differ greatly in volatility and odor threshold.",
+        "Postharvest cannabis studies show cultivar- and method-specific changes in terpene and broader volatilome profiles during drying and storage. Relative percentages can rise when other compounds are lost, so absolute quantification and mass basis matter.",
+        "Grinding and trimming increase exposed surface and can disrupt secretory cavities. Long drying can extend exposure even at moderate temperature; more intense conditions can accelerate both drying and volatile loss."
+      ],
+      "misconceptionGuards": [
+        "Total terpene percentage alone measures aroma retention: Total concentration does not describe the composition of the mixture, individual odor thresholds, or sensory interactions. Aroma retention needs evidence appropriate to the sensory or chemical endpoint.",
+        "A cooler process automatically retains every volatile: Temperature is only one variable influencing volatile exchange and chemical change. A general relationship cannot establish retention of every compound."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-018",
+        "V18-SRC-019",
+        "V18-SRC-020"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-006",
+          "V18-SRC-018",
+          "V18-SRC-019",
+          "V18-SRC-020"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0006",
+          "ENC-EVID-0211"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-351",
+      "visualTaskId": "THC-ENC-351:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Terpene Retention and Volatile Loss",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Terpene Retention and Volatile Loss. Objective: Explain volatile retention through biosynthetic starting profile, vapor pressure, temperature, airflow, tissue damage, time, and packaging. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-351_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "25a8ebb30ac992718b8797264db0c7071db85eca4f46f2e49b3e0dfd22ee17c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-351_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Terpene Retention and Volatile Loss: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Terpene Retention and Volatile Loss — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "volatile organic compound",
+        "terpene",
+        "sulfur compound",
+        "vapor pressure",
+        "emission",
+        "oxidation",
+        "retention",
+        "absolute mass"
+      ],
+      "accuracyRequirements": [
+        "Volatile compounds can leave material through evaporation, air exchange, damaged trichomes, and packaging permeation, or change through oxidation and other reactions. Compounds differ greatly in volatility and odor threshold.",
+        "Postharvest cannabis studies show cultivar- and method-specific changes in terpene and broader volatilome profiles during drying and storage. Relative percentages can rise when other compounds are lost, so absolute quantification and mass basis matter.",
+        "Grinding and trimming increase exposed surface and can disrupt secretory cavities. Long drying can extend exposure even at moderate temperature; more intense conditions can accelerate both drying and volatile loss."
+      ],
+      "misconceptionGuards": [
+        "Total terpene percentage alone measures aroma retention: Total concentration does not describe the composition of the mixture, individual odor thresholds, or sensory interactions. Aroma retention needs evidence appropriate to the sensory or chemical endpoint.",
+        "A cooler process automatically retains every volatile: Temperature is only one variable influencing volatile exchange and chemical change. A general relationship cannot establish retention of every compound."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-018",
+        "V18-SRC-019",
+        "V18-SRC-020"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-006",
+          "V18-SRC-018",
+          "V18-SRC-019",
+          "V18-SRC-020"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0006",
+          "ENC-EVID-0211"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-351",
+      "visualTaskId": "THC-ENC-351:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Terpene Retention and Volatile Loss",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Terpene Retention and Volatile Loss. Objective: Explain volatile retention through biosynthetic starting profile, vapor pressure, temperature, airflow, tissue damage, time, and packaging. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-351_04_measurement-or-data-reference.png",
+      "candidateSha256": "2f123642d36a04dea94307d6c66d59e6a5be39f14fc2ca067f07eec7f9dd28e9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-351_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Terpene Retention and Volatile Loss: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Terpene Retention and Volatile Loss — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "volatile organic compound",
+        "terpene",
+        "sulfur compound",
+        "vapor pressure",
+        "emission",
+        "oxidation",
+        "retention",
+        "absolute mass"
+      ],
+      "accuracyRequirements": [
+        "Volatile compounds can leave material through evaporation, air exchange, damaged trichomes, and packaging permeation, or change through oxidation and other reactions. Compounds differ greatly in volatility and odor threshold.",
+        "Postharvest cannabis studies show cultivar- and method-specific changes in terpene and broader volatilome profiles during drying and storage. Relative percentages can rise when other compounds are lost, so absolute quantification and mass basis matter.",
+        "Grinding and trimming increase exposed surface and can disrupt secretory cavities. Long drying can extend exposure even at moderate temperature; more intense conditions can accelerate both drying and volatile loss."
+      ],
+      "misconceptionGuards": [
+        "Total terpene percentage alone measures aroma retention: Total concentration does not describe the composition of the mixture, individual odor thresholds, or sensory interactions. Aroma retention needs evidence appropriate to the sensory or chemical endpoint.",
+        "A cooler process automatically retains every volatile: Temperature is only one variable influencing volatile exchange and chemical change. A general relationship cannot establish retention of every compound."
+      ],
+      "sourceAnchors": [
+        "V18-SRC-018",
+        "V18-SRC-019",
+        "V18-SRC-020"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-006",
+          "V18-SRC-018",
+          "V18-SRC-019",
+          "V18-SRC-020"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0006",
+          "ENC-EVID-0211"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

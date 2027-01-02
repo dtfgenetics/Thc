@@ -1,0 +1,2027 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-171",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_01_core-concept-overview.png",
+      "candidateSha256": "1d50e47c06e63d56df2821d92e581fea1eaa827e9bac98eb98fb7cafe4578510",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Morphology and Growth Measurements: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Morphology and Growth Measurements — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "c192d4528774149b8b8218a03c670cf0326d4634155d11ea433dfbcc69a421ea",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Morphology and Growth Measurements: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Morphology and Growth Measurements — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "b4509522832d794bcea7d05255724893c8018dd6f22e93a2e5d815208fcf14fb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Morphology and Growth Measurements: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Morphology and Growth Measurements — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_04_measurement-or-data-reference.png",
+      "candidateSha256": "cb8b1f76a0fb9980d48f29847be86f0602e9a7e23920d962630c89b0f673467f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Morphology and Growth Measurements: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Morphology and Growth Measurements — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_05_comparison-or-contrast.png",
+      "candidateSha256": "a6f595b5364d8aa0d68a2cca7e875de65a568e0141acdf096b13c05a69cef9ad",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Morphology and Growth Measurements: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Morphology and Growth Measurements — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "3ad57694039b0782d2717d2c879ca42f9945b75a14e2142f61b28a26c4e01e21",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Morphology and Growth Measurements: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Morphology and Growth Measurements — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_07_environment-or-cultivation-context.png",
+      "candidateSha256": "ce6e1acb9cd784ca24c2daa77356f4789497c3cb98742bdb3ff144957eb64ac6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Morphology and Growth Measurements: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Morphology and Growth Measurements — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_08_microscopy-or-detail-view.png",
+      "candidateSha256": "b35c60fdf9d6f49d97bdda29859333d1b06c99bb73ca02a46c16d5449c228cb7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Morphology and Growth Measurements: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Morphology and Growth Measurements — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_09_misconception-correction.png",
+      "candidateSha256": "6566411d3a71b76c264a5683498da71400fa1f5d9fd669540a7a48cbc30c8884",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Morphology and Growth Measurements: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Morphology and Growth Measurements — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "visualTaskId": "THC-ENC-409:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Morphology and Growth Measurements",
+      "visualFamily": "comparison-matrix",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Morphology and Growth Measurements. Objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-409_10_summary-reference-graphic.png",
+      "candidateSha256": "270a8fb129538c36997f7231b4defc02b304602ece9418a8a7a27a2f81d27c64",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-409_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Morphology and Growth Measurements: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Morphology and Growth Measurements — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "operational definition",
+        "phenotyping",
+        "landmark",
+        "sampling position",
+        "canopy width",
+        "internode",
+        "biomass",
+        "image scale"
+      ],
+      "accuracyRequirements": [
+        "Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+        "Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+        "Images can improve auditing but introduce perspective, lens distortion, lighting, color, focus, and scale errors. Use a fixed camera position, reference scale, color target where needed, background, orientation, and file naming. Automated image analysis should preserve software, model version, thresholds, training data limits, and manual correction history. Observer training and blinded repeat scoring can reveal ambiguity."
+      ],
+      "misconceptionGuards": [
+        "Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+        "A photograph is objective without a scale and standardized viewpoint: Perspective, lighting, distance, stage, and camera settings can change apparent morphology."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-017",
+          "ENC-AUTH-018",
+          "V21-SRC-011",
+          "V21-SRC-012"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0028",
+          "ENC-EVID-0269"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_01_core-concept-overview.png",
+      "candidateSha256": "f487237840b22063e56cd290aae8d90499336e924baf4af46e70c0f1507433c8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Scouting and Plant-Health Records: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Scouting and Plant-Health Records — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "72ffd967115dc76b1bac84940208c123ebabf45ae409d9f0c44ccf6e3e30056c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Scouting and Plant-Health Records: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Scouting and Plant-Health Records — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "4cc26a9f2e545f6d9eb6c1c2db833dad5941ec5f1908dff38b53bc510a731679",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Scouting and Plant-Health Records: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Scouting and Plant-Health Records — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_04_measurement-or-data-reference.png",
+      "candidateSha256": "0a09b0a13951bf4006be6406185f548adc5b94848a0ef76ca543c4347b787d52",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Scouting and Plant-Health Records: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Scouting and Plant-Health Records — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_05_comparison-or-contrast.png",
+      "candidateSha256": "12ca23b56da9728acddc1cbfb2e5da310d2292d56d58a1bbb70e09acb2e0e844",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Scouting and Plant-Health Records: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Scouting and Plant-Health Records — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "49d213d11135abd63f176c14a133dee7adeeb5b5584578ece13cb45a5eae4fdf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Scouting and Plant-Health Records: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Scouting and Plant-Health Records — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_07_environment-or-cultivation-context.png",
+      "candidateSha256": "0ecc768be4e5a78ca500ede7c6353fbee9ccc1d3cd3b23661dba31bcf895a260",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Scouting and Plant-Health Records: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Scouting and Plant-Health Records — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_08_microscopy-or-detail-view.png",
+      "candidateSha256": "2d886f464f106d16734319a2d7a3a2af62e831f2aae04753ab2c0b0d7cb1a6e4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Scouting and Plant-Health Records: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Scouting and Plant-Health Records — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_09_misconception-correction.png",
+      "candidateSha256": "58d8e8dd1a25c817102d83bf244a7a9c5d3729f21c1fb495e9a804b4cdd26557",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Scouting and Plant-Health Records: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Scouting and Plant-Health Records — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "visualTaskId": "THC-ENC-410:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Scouting and Plant-Health Records",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Scouting and Plant-Health Records. Objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-410_10_summary-reference-graphic.png",
+      "candidateSha256": "6bc2561997a1cda59b8a06dd7f88149e2d5a15b74e4e4affcfd33b15620e2cc1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-410_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Scouting and Plant-Health Records: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Scouting and Plant-Health Records — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "scouting unit",
+        "incidence",
+        "severity",
+        "prevalence",
+        "symptom",
+        "sign",
+        "distribution",
+        "specimen"
+      ],
+      "accuracyRequirements": [
+        "Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+        "Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+        "Scouting records should distinguish observation, preliminary interpretation, confirmatory test, action threshold, intervention, and outcome. A positive molecular test may detect an organism without proving that it caused every symptom. A favorable environment does not prove infection. Absence from a limited sample does not prove absence from the crop."
+      ],
+      "misconceptionGuards": [
+        "One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+        "A pest present on a trap proves crop damage: Traps indicate presence or activity but do not automatically establish infestation level, injury, or economic impact on plants."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-024",
+          "V21-SRC-011",
+          "V21-SRC-026"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0037",
+          "ENC-EVID-0270"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "visualTaskId": "THC-ENC-411:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Harvest, Drying, Curing, and Storage Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Harvest, Drying, Curing, and Storage Records. Objective: Preserve batch identity and measured conditions from harvest decision through drying, conditioning, storage, sampling, hold, and release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-411_01_core-concept-overview.png",
+      "candidateSha256": "98e09fbf778a6640b5a5901eb6ed0af52b71c9576606ebe62d5e0c50a9cbe437",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-411_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Harvest, Drying, Curing, and Storage Records: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Harvest, Drying, Curing, and Storage Records — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "harvest batch",
+        "sub-batch",
+        "chain of identity",
+        "incoming mass",
+        "drying load",
+        "water activity",
+        "storage excursion",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Postharvest records begin before the first cut. Link the harvest decision to crop identity, cultivar or line, field or room, flowering history, plant-health status, treatments, weather, maturity observations, assigned batch, tools, workers, and destination. Whole-plant, branch, wet-trim, dry-trim, and separated-flower workflows create different units and must retain labels through every transfer.",
+        "Drying records need load geometry and position as well as room averages. Record rack, line, height, incoming mass and form, sensor locations, air and product temperature, humidity, dew point, airflow or equipment state, mass change, moisture or water activity samples, inspection findings, interventions, and final transfer. Conditioning or curing records should define the process, starting material state, container, fill, headspace, openings or mixing, sampling, and acceptance evidence.",
+        "Storage records connect package, seal, product form, mass, environment, light, oxygen controls where used, excursions, retained samples, laboratory results, inventory movements, and disposition. A stem snap, jar humidity, calendar day, or one water-activity result is not a complete release decision. Suspect contamination, identity loss, or unexplained wetness requires hold and investigation."
+      ],
+      "misconceptionGuards": [
+        "A dry-room average describes every flower: Product temperature, airflow, density, position, and flower size can create substantial within-room variation.",
+        "A fixed day count defines drying or curing completion: Time alone does not establish moisture distribution, water activity, chemical stability, or microbial risk."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-008",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-023"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-023"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0271"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "visualTaskId": "THC-ENC-411:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Harvest, Drying, Curing, and Storage Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Harvest, Drying, Curing, and Storage Records. Objective: Preserve batch identity and measured conditions from harvest decision through drying, conditioning, storage, sampling, hold, and release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-411_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "39d930548906d083f9cee6c2671a76493576ed02453468471727403a1c3da62a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-411_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Harvest, Drying, Curing, and Storage Records: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Harvest, Drying, Curing, and Storage Records — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "harvest batch",
+        "sub-batch",
+        "chain of identity",
+        "incoming mass",
+        "drying load",
+        "water activity",
+        "storage excursion",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Postharvest records begin before the first cut. Link the harvest decision to crop identity, cultivar or line, field or room, flowering history, plant-health status, treatments, weather, maturity observations, assigned batch, tools, workers, and destination. Whole-plant, branch, wet-trim, dry-trim, and separated-flower workflows create different units and must retain labels through every transfer.",
+        "Drying records need load geometry and position as well as room averages. Record rack, line, height, incoming mass and form, sensor locations, air and product temperature, humidity, dew point, airflow or equipment state, mass change, moisture or water activity samples, inspection findings, interventions, and final transfer. Conditioning or curing records should define the process, starting material state, container, fill, headspace, openings or mixing, sampling, and acceptance evidence.",
+        "Storage records connect package, seal, product form, mass, environment, light, oxygen controls where used, excursions, retained samples, laboratory results, inventory movements, and disposition. A stem snap, jar humidity, calendar day, or one water-activity result is not a complete release decision. Suspect contamination, identity loss, or unexplained wetness requires hold and investigation."
+      ],
+      "misconceptionGuards": [
+        "A dry-room average describes every flower: Product temperature, airflow, density, position, and flower size can create substantial within-room variation.",
+        "A fixed day count defines drying or curing completion: Time alone does not establish moisture distribution, water activity, chemical stability, or microbial risk."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-008",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-023"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-023"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0271"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "visualTaskId": "THC-ENC-411:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Harvest, Drying, Curing, and Storage Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Harvest, Drying, Curing, and Storage Records. Objective: Preserve batch identity and measured conditions from harvest decision through drying, conditioning, storage, sampling, hold, and release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-411_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "57fbca879ab3dfc438d1369d9a609be0d7c52dacc16d701585c70ac800f85c16",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-411_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Harvest, Drying, Curing, and Storage Records: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Harvest, Drying, Curing, and Storage Records — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "harvest batch",
+        "sub-batch",
+        "chain of identity",
+        "incoming mass",
+        "drying load",
+        "water activity",
+        "storage excursion",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Postharvest records begin before the first cut. Link the harvest decision to crop identity, cultivar or line, field or room, flowering history, plant-health status, treatments, weather, maturity observations, assigned batch, tools, workers, and destination. Whole-plant, branch, wet-trim, dry-trim, and separated-flower workflows create different units and must retain labels through every transfer.",
+        "Drying records need load geometry and position as well as room averages. Record rack, line, height, incoming mass and form, sensor locations, air and product temperature, humidity, dew point, airflow or equipment state, mass change, moisture or water activity samples, inspection findings, interventions, and final transfer. Conditioning or curing records should define the process, starting material state, container, fill, headspace, openings or mixing, sampling, and acceptance evidence.",
+        "Storage records connect package, seal, product form, mass, environment, light, oxygen controls where used, excursions, retained samples, laboratory results, inventory movements, and disposition. A stem snap, jar humidity, calendar day, or one water-activity result is not a complete release decision. Suspect contamination, identity loss, or unexplained wetness requires hold and investigation."
+      ],
+      "misconceptionGuards": [
+        "A dry-room average describes every flower: Product temperature, airflow, density, position, and flower size can create substantial within-room variation.",
+        "A fixed day count defines drying or curing completion: Time alone does not establish moisture distribution, water activity, chemical stability, or microbial risk."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-008",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-023"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-023"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0271"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "visualTaskId": "THC-ENC-411:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Harvest, Drying, Curing, and Storage Records",
+      "visualFamily": "measurement-workflow",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Harvest, Drying, Curing, and Storage Records. Objective: Preserve batch identity and measured conditions from harvest decision through drying, conditioning, storage, sampling, hold, and release. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-411_04_measurement-or-data-reference.png",
+      "candidateSha256": "8f556cb272390af3ae9c9c494065293f2ba857eb149645a57a2621608d328cb6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-411_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Harvest, Drying, Curing, and Storage Records: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Harvest, Drying, Curing, and Storage Records — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "harvest batch",
+        "sub-batch",
+        "chain of identity",
+        "incoming mass",
+        "drying load",
+        "water activity",
+        "storage excursion",
+        "hold"
+      ],
+      "accuracyRequirements": [
+        "Postharvest records begin before the first cut. Link the harvest decision to crop identity, cultivar or line, field or room, flowering history, plant-health status, treatments, weather, maturity observations, assigned batch, tools, workers, and destination. Whole-plant, branch, wet-trim, dry-trim, and separated-flower workflows create different units and must retain labels through every transfer.",
+        "Drying records need load geometry and position as well as room averages. Record rack, line, height, incoming mass and form, sensor locations, air and product temperature, humidity, dew point, airflow or equipment state, mass change, moisture or water activity samples, inspection findings, interventions, and final transfer. Conditioning or curing records should define the process, starting material state, container, fill, headspace, openings or mixing, sampling, and acceptance evidence.",
+        "Storage records connect package, seal, product form, mass, environment, light, oxygen controls where used, excursions, retained samples, laboratory results, inventory movements, and disposition. A stem snap, jar humidity, calendar day, or one water-activity result is not a complete release decision. Suspect contamination, identity loss, or unexplained wetness requires hold and investigation."
+      ],
+      "misconceptionGuards": [
+        "A dry-room average describes every flower: Product temperature, airflow, density, position, and flower size can create substantial within-room variation.",
+        "A fixed day count defines drying or curing completion: Time alone does not establish moisture distribution, water activity, chemical stability, or microbial risk."
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-008",
+        "V21-SRC-019",
+        "V21-SRC-020",
+        "V21-SRC-023"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V21-SRC-008",
+          "V21-SRC-019",
+          "V21-SRC-020",
+          "V21-SRC-023"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0271"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

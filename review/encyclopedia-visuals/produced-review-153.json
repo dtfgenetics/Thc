@@ -1,0 +1,2023 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-153",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-365",
+      "visualTaskId": "THC-ENC-365:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Sun Path, Shade, and Outdoor DLI",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Sun Path, Shade, and Outdoor DLI. Objective: Measure how solar geometry, weather, obstructions, structures, and canopy development shape outdoor daily light integral. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-365_09_misconception-correction.png",
+      "candidateSha256": "dacb29316378f9943b12a09df4ee3948d5ff9ae90739def0e091c125dfc6ac76",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-365_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Sun Path, Shade, and Outdoor DLI: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Sun Path, Shade, and Outdoor DLI — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "sun path",
+        "solar elevation",
+        "azimuth",
+        "photosynthetic photon flux density",
+        "daily light integral",
+        "direct radiation",
+        "diffuse radiation",
+        "shade fraction"
+      ],
+      "accuracyRequirements": [
+        "Outdoor light changes continuously with latitude, date, time, cloud cover, smoke, terrain, trees, buildings, greenhouse coverings, and the crop itself. Sun-path diagrams show where the sun can appear, while measurements show how much photosynthetically active radiation reaches a specific position.",
+        "Daily light integral is the total photosynthetic photon exposure over a day. A noon PPFD reading cannot describe DLI, and an unshaded weather-station value cannot describe a plant beside a tree line or under polyethylene. Diffuse light can penetrate canopies differently from direct sun. Greenhouse and tunnel films reduce and redistribute radiation according to material, age, condensation, dust, and structure.",
+        "Cannabis generally responds positively to increasing light within studied ranges, but outdoor responses are constrained by temperature, water, nutrition, wind, disease, canopy architecture, and cultivar. More light is not automatically better when leaves overheat or roots cannot support transpiration."
+      ],
+      "misconceptionGuards": [
+        "Full sun means the same DLI in every season: An unobstructed view of the sky does not establish identical cumulative photon exposure across dates or weather conditions.",
+        "A single noon reading proves adequate light: A single reading describes an instantaneous rate, not the daily integral or a biological adequacy criterion."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-016",
+        "V19-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-016",
+          "V19-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0225"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-365",
+      "visualTaskId": "THC-ENC-365:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Sun Path, Shade, and Outdoor DLI",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Sun Path, Shade, and Outdoor DLI. Objective: Measure how solar geometry, weather, obstructions, structures, and canopy development shape outdoor daily light integral. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-365_10_summary-reference-graphic.png",
+      "candidateSha256": "f77d16b6d2b37e3168c624fc973d00c8e72f93d58d1d394521768f1af1e81e05",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-365_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Sun Path, Shade, and Outdoor DLI: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Sun Path, Shade, and Outdoor DLI — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "sun path",
+        "solar elevation",
+        "azimuth",
+        "photosynthetic photon flux density",
+        "daily light integral",
+        "direct radiation",
+        "diffuse radiation",
+        "shade fraction"
+      ],
+      "accuracyRequirements": [
+        "Outdoor light changes continuously with latitude, date, time, cloud cover, smoke, terrain, trees, buildings, greenhouse coverings, and the crop itself. Sun-path diagrams show where the sun can appear, while measurements show how much photosynthetically active radiation reaches a specific position.",
+        "Daily light integral is the total photosynthetic photon exposure over a day. A noon PPFD reading cannot describe DLI, and an unshaded weather-station value cannot describe a plant beside a tree line or under polyethylene. Diffuse light can penetrate canopies differently from direct sun. Greenhouse and tunnel films reduce and redistribute radiation according to material, age, condensation, dust, and structure.",
+        "Cannabis generally responds positively to increasing light within studied ranges, but outdoor responses are constrained by temperature, water, nutrition, wind, disease, canopy architecture, and cultivar. More light is not automatically better when leaves overheat or roots cannot support transpiration."
+      ],
+      "misconceptionGuards": [
+        "Full sun means the same DLI in every season: An unobstructed view of the sky does not establish identical cumulative photon exposure across dates or weather conditions.",
+        "A single noon reading proves adequate light: A single reading describes an instantaneous rate, not the daily integral or a biological adequacy criterion."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-016",
+        "V19-SRC-017"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-016",
+          "V19-SRC-017"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0225"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_01_core-concept-overview.png",
+      "candidateSha256": "5dba9067b0de6d2ee769da19f526a60d3f845bc70fa43f1a82d57017d5c9fca0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Field Soil Testing and Preparation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Field Soil Testing and Preparation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "8ba3f06e6299d017a3fdeea9b59a4d8b488308cecaaac5ae513d431f95ec043c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Field Soil Testing and Preparation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Field Soil Testing and Preparation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "b8c02bb9c32565438591951fd59fd745a7b4bc4c098e83d4c2a0c443a6b3b3da",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Field Soil Testing and Preparation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Field Soil Testing and Preparation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_04_measurement-or-data-reference.png",
+      "candidateSha256": "bd650d328501a8a478f2a739527638fca5bc9fada9b2cfcca4390c06d1b6c542",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Field Soil Testing and Preparation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Field Soil Testing and Preparation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_05_comparison-or-contrast.png",
+      "candidateSha256": "1490c7d44812e069a984f6bec0d551fe0d4d77c15188d88b02380d40838474c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Field Soil Testing and Preparation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Field Soil Testing and Preparation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8dcacb8210db6fd74b5da2bb3781e4db76e9cedf4ff67345b971dcfde4a06640",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Field Soil Testing and Preparation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Field Soil Testing and Preparation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_07_environment-or-cultivation-context.png",
+      "candidateSha256": "f17887feda01bca0dd8de4f6dac9a076166fb1408138e0f62ac8d59411f668ac",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Field Soil Testing and Preparation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Field Soil Testing and Preparation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_08_microscopy-or-detail-view.png",
+      "candidateSha256": "a43f242f7b799c4405ee7d4a1e6dc803fbacabbf28f6dd33ef2734b61682075b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Field Soil Testing and Preparation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Field Soil Testing and Preparation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_09_misconception-correction.png",
+      "candidateSha256": "177377533a7617b8abfb9de52a87e38cffeeaa340328fdd2b81841b15b39f42a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Field Soil Testing and Preparation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Field Soil Testing and Preparation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "visualTaskId": "THC-ENC-366:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Field Soil Testing and Preparation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Field Soil Testing and Preparation. Objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-366_10_summary-reference-graphic.png",
+      "candidateSha256": "782598ba446ea518bbb8d63f88ae7ce19d2ca8cf83081802e64e27b297355878",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-366_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Field Soil Testing and Preparation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Field Soil Testing and Preparation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "soil map unit",
+        "horizon",
+        "texture",
+        "structure",
+        "bulk density",
+        "infiltration",
+        "drainage class",
+        "composite sample"
+      ],
+      "accuracyRequirements": [
+        "Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+        "Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+        "Preparation should follow diagnosis. Deep tillage does not permanently fix poor structure when traffic and wet working continue. Adding compost can change nutrients, salts, water retention, and contaminants. Lime, sulfur, gypsum, fertilizers, and organic amendments require rates based on test results, material analysis, incorporation depth, and crop purpose. Product crops require particular caution with metal-contaminated or historically treated soils."
+      ],
+      "misconceptionGuards": [
+        "Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+        "One sample represents an entire field: A sample represents the material collected under its documented sampling design. Spatial variability limits inference from one sample to an entire field."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-009",
+          "V19-SRC-004",
+          "V19-SRC-010",
+          "V19-SRC-011",
+          "V19-SRC-034"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0010",
+          "ENC-EVID-0226"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_01_core-concept-overview.png",
+      "candidateSha256": "ed1b7096613d9d3e3e20608b0ab7ce5b466c115e1df1a4078b75205b29d3fffc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "621e9543ad4b970fe7a238c86b178d48347d50341b72bdaab06d4386b4cf1ea8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "22d89daf6aa93b705fb0bca164299a13fc1256b85299f7234817a6b498410912",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_04_measurement-or-data-reference.png",
+      "candidateSha256": "f61158ff2b76e5de4f534cfb76bd8b49414cafaeaed0edd6366e51129e9348fd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_05_comparison-or-contrast.png",
+      "candidateSha256": "2187fd7c079817496054a4e9af0e2ce4d41a726dbfa5b80852256482731ed751",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "ae84c0050aaf9b5129c5dd95a861e61eb7b8458ae830722b60d3e87ca88fd7e7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_07_environment-or-cultivation-context.png",
+      "candidateSha256": "dbedfc2ac99291456fba83cad67505aa5d68f13c392f1192f231f4a878c754a7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_08_microscopy-or-detail-view.png",
+      "candidateSha256": "bff93722076af3c187ed7326408ec29f2fb393e0562f3b8d7bb4f0014771ada1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_09_misconception-correction.png",
+      "candidateSha256": "1229943a309a10d95048e9a1dee385c72e78007efeb64ae25daed06753118c1d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "visualTaskId": "THC-ENC-367:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Raised Beds, Containers, and In-Ground Rooting. Objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-367_10_summary-reference-graphic.png",
+      "candidateSha256": "ec39e65b1d0361d559cf667ea695ab378799357779cb19a2f812bf6411abfdfd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-367_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Raised Beds, Containers, and In-Ground Rooting: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Raised Beds, Containers, and In-Ground Rooting — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "root-zone volume",
+        "perched water",
+        "capillary continuity",
+        "thermal buffering",
+        "root restriction",
+        "drainage outlet",
+        "anchorage",
+        "hydraulic conductivity"
+      ],
+      "accuracyRequirements": [
+        "In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+        "Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+        "System choice also changes anchorage and infrastructure. Large outdoor plants in containers can become top-heavy and vulnerable to wind. Beds and pots may need structural support, runoff capture, winter protection, and more frequent monitoring. In-ground systems can be harder to isolate after soilborne disease or contamination."
+      ],
+      "misconceptionGuards": [
+        "A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+        "Raised beds automatically drain well: Drainage depends on physical properties, surrounding boundaries and outlet conditions, not simply on whether the rooting zone is raised."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-004",
+          "V19-SRC-008",
+          "V19-SRC-018",
+          "V19-SRC-019"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0227"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-368",
+      "visualTaskId": "THC-ENC-368:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Transplanting and Outdoor Acclimation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Transplanting and Outdoor Acclimation. Objective: Move plants outdoors while controlling light, wind, temperature, humidity, root, and handling transitions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-368_01_core-concept-overview.png",
+      "candidateSha256": "907bd2b852e97aa9ea858294f1943eb1de3398071573072803825a6b9e02a804",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-368_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Transplanting and Outdoor Acclimation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Transplanting and Outdoor Acclimation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "acclimation",
+        "hardening",
+        "transplant shock",
+        "boundary layer",
+        "root-ball integrity",
+        "sunscald",
+        "vapor-pressure gradient",
+        "establishment"
+      ],
+      "accuracyRequirements": [
+        "A greenhouse or indoor plant has leaves and stems developed under a specific light spectrum, intensity, air movement, humidity, temperature, and root environment. Outdoor transfer can abruptly increase solar radiation, ultraviolet exposure, wind, vapor-pressure demand, temperature variation, and root-zone drying. Injury can occur even when the outdoor average temperature appears suitable.",
+        "Acclimation is a staged exposure process. Increase outdoor duration and light gradually, protect from extreme midday radiation and wind at first, and monitor leaf temperature and water status. Plants need enough root occupancy to hold the plug or root ball together without severe circling or restriction. Water before transplanting to a workable moisture state, protect roots from sun and air, plant at the intended depth, remove air gaps, and irrigate the root zone rather than flooding the entire field by habit.",
+        "Transplant success depends on post-plant weather. Cold nights, heat, gusts, heavy rain, saturated soil, and low humidity can each slow establishment. The correct schedule is therefore weather- and plant-specific rather than a fixed number of days."
+      ],
+      "misconceptionGuards": [
+        "Hardening off means deliberately starving plants of water: Acclimation does not require deliberate injury or deprivation. Physiological adjustment and harmful water deficit are different concepts.",
+        "Cloudy weather eliminates transplant stress: Cloud cover changes radiation exposure but does not eliminate other environmental differences or establish the absence of physiological stress."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-001",
+        "V19-SRC-003",
+        "V19-SRC-009"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-009"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0228"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-368",
+      "visualTaskId": "THC-ENC-368:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Transplanting and Outdoor Acclimation",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Transplanting and Outdoor Acclimation. Objective: Move plants outdoors while controlling light, wind, temperature, humidity, root, and handling transitions. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-368_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "87aeab29e8d8cfa2726bac3783d79a3ef743d08d1a37a73b903ae7ef608d2c80",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-368_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Transplanting and Outdoor Acclimation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Transplanting and Outdoor Acclimation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "acclimation",
+        "hardening",
+        "transplant shock",
+        "boundary layer",
+        "root-ball integrity",
+        "sunscald",
+        "vapor-pressure gradient",
+        "establishment"
+      ],
+      "accuracyRequirements": [
+        "A greenhouse or indoor plant has leaves and stems developed under a specific light spectrum, intensity, air movement, humidity, temperature, and root environment. Outdoor transfer can abruptly increase solar radiation, ultraviolet exposure, wind, vapor-pressure demand, temperature variation, and root-zone drying. Injury can occur even when the outdoor average temperature appears suitable.",
+        "Acclimation is a staged exposure process. Increase outdoor duration and light gradually, protect from extreme midday radiation and wind at first, and monitor leaf temperature and water status. Plants need enough root occupancy to hold the plug or root ball together without severe circling or restriction. Water before transplanting to a workable moisture state, protect roots from sun and air, plant at the intended depth, remove air gaps, and irrigate the root zone rather than flooding the entire field by habit.",
+        "Transplant success depends on post-plant weather. Cold nights, heat, gusts, heavy rain, saturated soil, and low humidity can each slow establishment. The correct schedule is therefore weather- and plant-specific rather than a fixed number of days."
+      ],
+      "misconceptionGuards": [
+        "Hardening off means deliberately starving plants of water: Acclimation does not require deliberate injury or deprivation. Physiological adjustment and harmful water deficit are different concepts.",
+        "Cloudy weather eliminates transplant stress: Cloud cover changes radiation exposure but does not eliminate other environmental differences or establish the absence of physiological stress."
+      ],
+      "sourceAnchors": [
+        "V19-SRC-001",
+        "V19-SRC-003",
+        "V19-SRC-009"
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "V19-SRC-003",
+          "V19-SRC-009"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0228"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

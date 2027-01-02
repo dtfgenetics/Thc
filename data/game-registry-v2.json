@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-10-09",
+  "updated": "2027-01-01",
   "authority": {
     "productionControlRepository": "dtfgenetics/Thc",
     "developmentFreedomPolicy": "docs/GAME_DEVELOPMENT_FREEDOM.md",
@@ -55,6 +55,9 @@
     "bagseed to legacy": "high-life",
     "high-lines": "high-lines",
     "high lines": "high-lines",
+    "chess-checkers": "chess-checkers",
+    "chess & checkers": "chess-checkers",
+    "chess and checkers": "chess-checkers",
     "kush-kings": "kush-kings",
     "kush kings chess": "kush-kings",
     "thc chess": "kush-kings",
@@ -1244,14 +1247,12 @@
         "liveCheck": "Verify exact visitor route https://dtfseeds.com/games/high-iq/"
       },
       "release": {
-        "status": "public-unverified",
-        "lastVerifiedRevision": null,
-        "lastVerifiedAt": null,
-        "lastVerifiedUrl": null,
-        "blockers": [
-          "Exact current visitor-route verification metadata is not recorded in v2 yet."
-        ],
-        "nextMilestone": "Record exact live URL/revision/timestamp after verification."
+        "status": "public-verified",
+        "lastVerifiedRevision": "a6bec923ed6923f3f1c8674ec5cab1f3f23dcebe",
+        "lastVerifiedAt": "2027-01-01T20:37:12Z",
+        "lastVerifiedUrl": "https://dtfseeds.com/games/high-iq/",
+        "blockers": [],
+        "nextMilestone": "Continue source-backed question review and verify each future release against the live route."
       },
       "developmentLocations": [
         {
@@ -4616,6 +4617,135 @@
       },
       "notes": [
         "Fictional phenotypes and trait scores are game abstractions, not cultivar performance claims. Candidate browser package is registered but not yet live-verified."
+      ]
+    },
+    {
+      "id": "chess-checkers",
+      "title": "Chess & Checkers",
+      "aliases": [
+        "chess-checkers",
+        "chess & checkers",
+        "chess and checkers"
+      ],
+      "formerNames": [],
+      "relatedGameIds": [],
+      "legacyIds": [],
+      "publicRoute": "/games/chess-checkers/",
+      "goal": {
+        "summary": "full-rules chess and checkers board game",
+        "playerFantasy": "play complete chess or checkers against the computer or a friend",
+        "primaryVerbs": [
+          "move",
+          "capture",
+          "promote"
+        ],
+        "coreLoop": "Choose chess or checkers, select a piece, play a legal move, and continue until the game ends.",
+        "winCondition": "Checkmate the opposing king in chess, or leave the opponent with no pieces or legal moves in checkers.",
+        "lossCondition": "Be checkmated, resign, or lose all pieces or legal moves according to the selected game's rules.",
+        "sessionLength": "game-specific"
+      },
+      "genre": [
+        "board game"
+      ],
+      "players": {
+        "mode": "solo-or-local",
+        "min": 1,
+        "max": 2
+      },
+      "audience": "DTFSeeds browser-game players; mobile and desktop",
+      "gameDesignDoc": "site/public-route-patch/games/chess-checkers/index.html",
+      "production": {
+        "repository": "dtfgenetics/Thc",
+        "sourcePaths": [
+          "site/public-route-patch/games/chess-checkers"
+        ],
+        "sourceOfTruth": "site/public-route-patch/games/chess-checkers/index.html",
+        "integrationRepository": "dtfgenetics/Thc",
+        "integrationPath": "site/public-route-patch/games/chess-checkers",
+        "integrationMode": "local-static",
+        "runtimePath": "site/public-route-patch/games/chess-checkers",
+        "deploymentStatus": "ready-to-package",
+        "build": "node scripts/test-chess-checkers.mjs && node --check site/public-route-patch/games/chess-checkers/chess-checkers.js && test -s site/public-route-patch/games/chess-checkers/index.html && test -s site/public-route-patch/games/chess-checkers/chess-checkers.css",
+        "defaultBranch": "main",
+        "locationVerifiedAt": "2027-01-02"
+      },
+      "productionHost": "https://dtfseeds.com",
+      "apiOrigins": [],
+      "architecture": {
+        "renderer": "responsive DOM board",
+        "frameworks": [
+          "vanilla browser modules"
+        ],
+        "simulationOwner": "site/public-route-patch/games/chess-checkers/chess-checkers.js",
+        "uiLayer": "browser DOM/HUD with renderer-specific playfield where applicable",
+        "networkModel": "local",
+        "multiplayerAuthority": "not applicable",
+        "persistence": "local device save",
+        "saveVersion": null,
+        "inputModes": [
+          "keyboard",
+          "mouse/touch"
+        ],
+        "mobileContract": "responsive browser play with touch targets and safe-area containment",
+        "accessibilityContract": "keyboard operability, reduced-motion support where animation exists, readable focus/labels",
+        "audioSystem": "game-specific shared/browser audio layer",
+        "assetManifest": null,
+        "sharedSystems": [
+          "DTF game registry",
+          "DTF shared browser experience where adopted"
+        ]
+      },
+      "systems": [
+        "full chess rules including castling, en passant, and promotion",
+        "mandatory checkers captures and multi-jumps",
+        "computer opponent with three difficulty levels",
+        "same-device two-player play",
+        "legal-move highlighting, undo, and local save"
+      ],
+      "assets": {
+        "registryId": "chess-checkers",
+        "repoRoots": [
+          "site/public-route-patch/games/chess-checkers"
+        ],
+        "driveRefs": [],
+        "licensePolicy": "Only use assets/code with verified rights; preserve required third-party notices.",
+        "artDirectionDoc": null,
+        "audioRoot": null
+      },
+      "verification": {
+        "buildCommand": "node scripts/test-chess-checkers.mjs && node --check site/public-route-patch/games/chess-checkers/chess-checkers.js && test -s site/public-route-patch/games/chess-checkers/index.html && test -s site/public-route-patch/games/chess-checkers/chess-checkers.css",
+        "testCommands": [
+          "node scripts/test-chess-checkers.mjs",
+          "node --check site/public-route-patch/games/chess-checkers/chess-checkers.js"
+        ],
+        "registryChecks": [
+          "npm run games:registry:check",
+          "npm run games:locations:check"
+        ],
+        "browserQa": "Use deterministic browser/runtime QA appropriate to the game.",
+        "liveCheck": "Verify exact visitor route https://dtfseeds.com/games/chess-checkers/"
+      },
+      "release": {
+        "status": "packaged",
+        "lastVerifiedRevision": null,
+        "lastVerifiedAt": null,
+        "lastVerifiedUrl": null,
+        "blockers": [
+          "Exact current visitor-route verification metadata is not recorded in v2 yet."
+        ],
+        "nextMilestone": "Publish /games/chess-checkers/ through the public-suite packager and verify the live route."
+      },
+      "developmentLocations": [],
+      "deprecatedLocations": [],
+      "quality": {
+        "competitiveBenchmarks": [],
+        "targetExperience": "Fast-loading, understandable, responsive, polished browser gameplay with reliable state, controls, feedback, accessibility, and recovery.",
+        "knownGaps": [
+          "live production acceptance"
+        ]
+      },
+      "notes": [
+        "Runtime lives in the public-route patch. The Game Hub already links /games/chess-checkers/; packaging depends on the public-apps ready-to-package registration."
       ]
     }
   ],

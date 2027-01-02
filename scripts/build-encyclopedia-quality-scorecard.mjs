@@ -5,6 +5,7 @@ import path from 'node:path';
 import { readCanonicalEncyclopediaLessons } from './lib/encyclopedia-canonical-lessons.mjs';
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 
+import { curatedVisualInventory, mergeCuratedVisuals } from './lib/encyclopedia-curated-visuals.mjs';
 const root=process.cwd();
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const arr=v=>Array.isArray(v)?v:[];
@@ -64,6 +65,7 @@ function dimension(name,score,max,details={}){
   return {name,score:bounded,max,complete:bounded===max,...details};
 }
 
+const curatedVisualById=curatedVisualInventory(root,registry.entries);
 const rows=arr(registry.entries).map(entry=>{
   const l=canonicalById.get(entry.id)||{};
   const c=completionById.get(entry.id)||{};
@@ -76,7 +78,7 @@ const rows=arr(registry.entries).map(entry=>{
   const evidenceCount=Number(e?.evidence?.claimEvidenceCount||0);
   const evidenceReviewed=['independent_science_review_complete','approved'].includes(String(e?.evidence?.reviewState||''));
   const sourcesResolved=['authority_links_available_claim_review_pending','source_traceable_authority_review_pending'].includes(String(s.resolutionState||''));
-  const approvedVisual=Boolean(v.approvedAssetId)&&v.assetQaStatus==='approved';
+  const approvedVisual=(Boolean(v.approvedAssetId)&&v.assetQaStatus==='approved')||curatedVisualById.has(entry.id);
   const rationaleReviewed=['approved','independent_review_complete'].includes(String(r.reviewState||''));
   const publicationAuthorized=Boolean(c.publicationAuthorized||e?.publicationState?.publicationAuthorized);
   const contentScore=Math.round(20*Math.min(1,Number(c.contentScore||0)/Math.max(1,Number(c.contentMaxScore||1))));

@@ -1,0 +1,1965 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-011",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-201",
+      "title": "Vegetative-to-Reproductive Transition",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-201.json",
+      "prompts": [
+        "For \"Vegetative-to-Reproductive Transition\", explain the mechanism behind this objective: Recognize the cannabis transition from vegetative growth toward reproductive development as a staged, genotype- and environment-dependent process rather than a single instant caused by a calendar date or one light-cycle change. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The timer change is the exact biological start of flowering\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record the date of the photoperiod change separately from the date of first visible reproductive structures; they are not the same biological event. Build a verification plan using the lesson's record set (Starting state, Photoperiod, First visible response). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-201-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize the cannabis transition from vegetative growth toward reproductive development as a staged, genotype- and environment-dependent process rather than a single instant caused by a calendar date or one light-cycle change.",
+            "Use the lesson mechanism or workflow: Cannabis reproductive development is not one instantaneous switch. Induction, floral initiation, visible flower development, inflorescence expansion, anthesis, fertilization, and maturation are separable stages.",
+            "Select a discriminating observation or measurement: Starting state: Record plant age or propagation date, cultivar, plant size, and whether solitary preflowers were already present before the reproductive treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-201-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The timer change is the exact biological start of flowering: Environmental exposure and developmental response are distinct events; the latter may occur after a variable interval.",
+            "Correct it using controlled lesson science: Photoperiod-sensitive genotypes commonly accelerate reproductive development when daylength becomes sufficiently short, but internal developmental age and genotype also influence the response. Solitary flowers can appear before a dense terminal inflorescence develops.",
+            "Apply the stated transfer limit: Cannabis flowering studies demonstrate substantial genotype and protocol dependence. Definitions of flowering onset are not perfectly standardized across the literature, so comparisons should state the morphological endpoint used. Photoperiod treatments tested in one cultivar set should not be converted into a universal critical daylength for all cannabis.",
+            "Name a measurement that could distinguish the explanations: Photoperiod: Record actual light-on and light-off times, measured dark-period interruptions if known, and the date the schedule changed."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-201-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record the date of the photoperiod change separately from the date of first visible reproductive structures; they are not the same biological event.",
+            "Record a baseline and the intervention with the same method: Starting state: Record plant age or propagation date, cultivar, plant size, and whether solitary preflowers were already present before the reproductive treatment. | Photoperiod: Record actual light-on and light-off times, measured dark-period interruptions if known, and the date the schedule changed. | First visible response: Define and record the first reproductive marker used, such as paired stigmas or staminate structures at a mapped node or shoot apex.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis flowering studies demonstrate substantial genotype and protocol dependence. Definitions of flowering onset are not perfectly standardized across the literature, so comparisons should state the morphological endpoint used. Photoperiod treatments tested in one cultivar set should not be converted into a universal critical daylength for all cannabis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Ahrens A, Llewellyn D, Zheng Y. (2023). Is Twelve Hours Really the Optimum Photoperiod for Promoting Flowering in Indoor-Grown Cultivars of Cannabis sativa? Plants 12(14):2605. Ten cultivars showed cultivar-dependent initiation and early-flower responses across 12–15 h photoperiods.",
+        "Spitzer-Rimon B et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. Supports separating solitary flower development, photoperiod response, and inflorescence development.",
+        "Kurtz LE et al. (2023). Comparative genomics of flowering behavior in Cannabis sativa. Frontiers in Plant Science. Supports genetic variation in flowering behavior and the distinction between photoperiod-sensitive and autoflowering types."
+      ],
+      "evidenceLimits": [
+        "Cannabis flowering studies demonstrate substantial genotype and protocol dependence. Definitions of flowering onset are not perfectly standardized across the literature, so comparisons should state the morphological endpoint used. Photoperiod treatments tested in one cultivar set should not be converted into a universal critical daylength for all cannabis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-201-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-201-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-201-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-202",
+      "title": "Critical Night Length and Photoperiod Response",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-202.json",
+      "prompts": [
+        "For \"Critical Night Length and Photoperiod Response\", explain the mechanism behind this objective: Explain cannabis photoperiodism using cultivar-specific response thresholds, uninterrupted dark-period signaling, and measured flowering endpoints instead of treating 12/12 as a universal biological constant. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every genotype has the same exact critical daylength\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat photoperiod as a measured environmental variable: verify actual timer behavior and investigate stray light when flowering response is unexpectedly delayed or uneven. Build a verification plan using the lesson's record set (Light schedule, Dark integrity, Flowering endpoint). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-202-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabis photoperiodism using cultivar-specific response thresholds, uninterrupted dark-period signaling, and measured flowering endpoints instead of treating 12/12 as a universal biological constant.",
+            "Use the lesson mechanism or workflow: Many cannabis genotypes behave as quantitative short-day plants: shortening daylength generally promotes reproductive development, but the response curve and effective threshold differ among cultivars.",
+            "Select a discriminating observation or measurement: Light schedule: Record actual light-on and light-off times and verify them independently of the programmed timer when possible.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-202-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every genotype has the same exact critical daylength: Critical photoperiod is a population- and genotype-dependent response characteristic rather than a universal species constant.",
+            "Correct it using controlled lesson science: Controlled studies have measured substantial cultivar variation. Research on hemp found critical photoperiods ranging across different daylengths, with some cultivars showing large flowering changes from differences as small as 15 minutes near their response threshold.",
+            "Apply the stated transfer limit: Published critical-photoperiod estimates depend on cultivar, endpoint, light intensity, experiment duration, and environmental conditions. Night-interruption sensitivity also varies. This lesson therefore presents response principles and measurement requirements rather than one universal flowering schedule.",
+            "Name a measurement that could distinguish the explanations: Dark integrity: Inspect for indicator lights, door leaks, fixture afterglow, or other night interruptions and measure low light when equipment permits."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-202-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat photoperiod as a measured environmental variable: verify actual timer behavior and investigate stray light when flowering response is unexpectedly delayed or uneven.",
+            "Record a baseline and the intervention with the same method: Light schedule: Record actual light-on and light-off times and verify them independently of the programmed timer when possible. | Dark integrity: Inspect for indicator lights, door leaks, fixture afterglow, or other night interruptions and measure low light when equipment permits. | Flowering endpoint: Define the morphological criterion used to score initiation and keep it constant across treatments.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Published critical-photoperiod estimates depend on cultivar, endpoint, light intensity, experiment duration, and environmental conditions. Night-interruption sensitivity also varies. This lesson therefore presents response principles and measurement requirements rather than one universal flowering schedule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Zhang M et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp (Cannabis sativa L.) Cultivars. Frontiers in Plant Science. Demonstrated strong cultivar variation and threshold sensitivity near critical photoperiods.",
+        "Ahrens A, Llewellyn D, Zheng Y. (2023). Is Twelve Hours Really the Optimum Photoperiod for Promoting Flowering in Indoor-Grown Cultivars of Cannabis sativa? Plants 12(14):2605. Demonstrated flowering initiation through 14 h in all ten tested cultivars and cultivar-dependent responses at longer photoperiods.",
+        "The 12/12 schedule is described as a common production convention rather than a universal species constant."
+      ],
+      "evidenceLimits": [
+        "Published critical-photoperiod estimates depend on cultivar, endpoint, light intensity, experiment duration, and environmental conditions. Night-interruption sensitivity also varies. This lesson therefore presents response principles and measurement requirements rather than one universal flowering schedule.",
+        "Threshold estimates depend on the chosen endpoint and experimental design; they cannot be interpreted independently of those definitions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-202-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-202-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-202-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-203",
+      "title": "Autoflowering and Day-Neutral Phenotypes",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-203.json",
+      "prompts": [
+        "For \"Autoflowering and Day-Neutral Phenotypes\", explain the mechanism behind this objective: Explain autoflowering cannabis as a genetically influenced reduction in photoperiod dependence, distinguish day-neutral behavior from fixed-age flowering, and document developmental timing without relying on seed-label assumptions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every day-neutral plant begins flowering at the same age\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record actual developmental events for each cultivar rather than planning every intervention from a breeder's estimated day count. Build a verification plan using the lesson's record set (Developmental timeline, Photoperiod context, Architecture). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-203-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain autoflowering cannabis as a genetically influenced reduction in photoperiod dependence, distinguish day-neutral behavior from fixed-age flowering, and document developmental timing without relying on seed-label assumptions.",
+            "Use the lesson mechanism or workflow: Autoflowering cannabis is best understood as genetically influenced flowering behavior with reduced dependence on a short-day trigger. It is not evidence that flowering begins on one universal number of days after germination.",
+            "Select a discriminating observation or measurement: Developmental timeline: Record germination/emergence, first mature nodes, first preflowers, obvious reproductive transition, and later flower stages by date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-203-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every day-neutral plant begins flowering at the same age: Reduced photoperiod dependence does not imply identical developmental rates across individuals.",
+            "Correct it using controlled lesson science: Genome-wide and comparative-genomics studies support heritable differences in flowering behavior and have identified genomic regions associated with autoflowering or flowering-time variation. Modern 2026 work across a large accession panel also identified markers that separated autoflowering material from photoperiod-sensitive classes.",
+            "Apply the stated transfer limit: The genetic architecture of autoflowering is still being refined. Published studies support heritable flowering classes and candidate loci, but marker associations, inheritance patterns, and phenotype definitions can differ among populations. A commercial cultivar label should not be treated as a molecular diagnosis.",
+            "Name a measurement that could distinguish the explanations: Photoperiod context: Record the actual light/dark schedule even for day-neutral material so environmental exposure remains traceable."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-203-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record actual developmental events for each cultivar rather than planning every intervention from a breeder's estimated day count.",
+            "Record a baseline and the intervention with the same method: Developmental timeline: Record germination/emergence, first mature nodes, first preflowers, obvious reproductive transition, and later flower stages by date. | Photoperiod context: Record the actual light/dark schedule even for day-neutral material so environmental exposure remains traceable. | Architecture: Track plant height, node number, branch development, and canopy width at repeated developmental checkpoints.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The genetic architecture of autoflowering is still being refined. Published studies support heritable flowering classes and candidate loci, but marker associations, inheritance patterns, and phenotype definitions can differ among populations. A commercial cultivar label should not be treated as a molecular diagnosis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Petit J, Salentijn EMJ, Paulo M-J, Denneboom C, Trindade LM. (2020). Genetic Architecture of Flowering Time and Sex Determination in Hemp (Cannabis sativa L.): A Genome-Wide Association Study. Frontiers in Plant Science 11:569958. doi:10.3389/fpls.2020.569958. Supports heritable flowering-time variation and day-neutral phenotypes in the studied hemp panel; marker associations remain population-specific.",
+        "Kurtz LE et al. (2023). Comparative genomics of flowering behavior in Cannabis sativa. Frontiers in Plant Science. Reviews genetic divergence associated with autoflowering and cautions that inheritance remains incompletely resolved.",
+        "Integrating temporal morphophysiological and genomic markers for precise classification of flowering time in cannabis (2026). A 145-accession study reported distinct developmental trajectories and autoflower-associated genomic markers, reinforcing that flowering class is measurable rather than a fixed-day rule."
+      ],
+      "evidenceLimits": [
+        "The genetic architecture of autoflowering is still being refined. Published studies support heritable flowering classes and candidate loci, but marker associations, inheritance patterns, and phenotype definitions can differ among populations. A commercial cultivar label should not be treated as a molecular diagnosis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-203-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-203-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-203-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-204",
+      "title": "Preflowers and Developmental Maturity",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-204.json",
+      "prompts": [
+        "For \"Preflowers and Developmental Maturity\", explain the mechanism behind this objective: Identify cannabis preflowers accurately, distinguish solitary floral development from whole-plant flowering, and use repeatable observations of node position and reproductive structures to assess developmental maturity without relying on fixed age or node-count rules. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Stipules are female reproductive structures\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use magnification and clear node-level photographs when early sex identification affects crop planning or pollen containment. Build a verification plan using the lesson's record set (First reproductive structure, Image record, Distribution). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-204-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify cannabis preflowers accurately, distinguish solitary floral development from whole-plant flowering, and use repeatable observations of node position and reproductive structures to assess developmental maturity without relying on fixed age or node-count rules.",
+            "Use the lesson mechanism or workflow: Cannabis can produce solitary reproductive flowers in leaf axils before extensive terminal inflorescences develop. Their appearance demonstrates reproductive development at that site but does not mean the entire canopy has entered the same flowering stage.",
+            "Select a discriminating observation or measurement: First reproductive structure: Record date, plant ID, branch or main-stem position, node number, and whether the structure was pistillate, staminate, or uncertain.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-204-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Stipules are female reproductive structures: Stipules are vegetative appendages associated with leaves, whereas stigmas belong to reproductive floral structures.",
+            "Correct it using controlled lesson science: In female plants, early pistillate flowers can be recognized by their reproductive floral structure and emerging stigmas. The nearby stipules are separate vegetative organs and should not be used by themselves to determine sex.",
+            "Apply the stated transfer limit: Cannabis floral morphology and solitary-flower development are well described, but the timing and node position of visible preflowers vary substantially among genotypes and production conditions. This lesson therefore teaches anatomical confirmation and phenology recording rather than a universal age, node count, or calendar rule.",
+            "Name a measurement that could distinguish the explanations: Image record: Capture repeatable close-up images that include the reproductive structure and surrounding node anatomy rather than cropping away all orientation cues."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-204-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use magnification and clear node-level photographs when early sex identification affects crop planning or pollen containment.",
+            "Record a baseline and the intervention with the same method: First reproductive structure: Record date, plant ID, branch or main-stem position, node number, and whether the structure was pistillate, staminate, or uncertain. | Image record: Capture repeatable close-up images that include the reproductive structure and surrounding node anatomy rather than cropping away all orientation cues. | Distribution: Record whether reproductive structures are solitary, present at multiple nodes, or expanding into terminal or axillary inflorescences.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis floral morphology and solitary-flower development are well described, but the timing and node position of visible preflowers vary substantially among genotypes and production conditions. This lesson therefore teaches anatomical confirmation and phenology recording rather than a universal age, node count, or calendar rule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Spitzer-Rimon B et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. Describes solitary flower development and later inflorescence formation in female cannabis.",
+        "Punja ZK et al. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. Provides detailed observations of pistillate, staminate, and intersex floral morphology.",
+        "No fixed node number, chronological age, or seedling size is presented as a universal threshold for cannabis reproductive maturity."
+      ],
+      "evidenceLimits": [
+        "Cannabis floral morphology and solitary-flower development are well described, but the timing and node position of visible preflowers vary substantially among genotypes and production conditions. This lesson therefore teaches anatomical confirmation and phenology recording rather than a universal age, node count, or calendar rule."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-204-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-204-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-204-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-205",
+      "title": "Inflorescence Architecture",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-205.json",
+      "prompts": [
+        "For \"Inflorescence Architecture\", explain the mechanism behind this objective: Understand the female cannabis inflorescence as an organized cluster of many reproductive flowers and supporting tissues, then document its position, density, and dimensions without confusing visual compactness with maturity, chemistry, or quality. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A harvested bud is one giant flower\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Describe reproductive sites by branch and canopy position so later yield, disease, or chemistry observations can be traced spatially. Build a verification plan using the lesson's record set (Position, Dimensions, Architecture). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-205-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Understand the female cannabis inflorescence as an organized cluster of many reproductive flowers and supporting tissues, then document its position, density, and dimensions without confusing visual compactness with maturity, chemistry, or quality.",
+            "Use the lesson mechanism or workflow: A harvested cannabis 'bud' or 'cola' is not one flower. It is a horticultural description of an inflorescence region containing many pistillate flowers, associated bracts and small leaves, supporting axes, stigmas, and glandular tissues.",
+            "Select a discriminating observation or measurement: Position: Record plant ID, branch order, node or zone, and whether the inflorescence is terminal, upper-canopy, interior, or lower-canopy.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-205-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A harvested bud is one giant flower: The term commonly describes an inflorescence containing multiple individual flowers and associated structures.",
+            "Correct it using controlled lesson science: Female cannabis develops solitary flowers and later denser axillary and terminal inflorescence structures. Branch order and canopy position influence the geometry and developmental environment of those reproductive sites.",
+            "Apply the stated transfer limit: Cannabis inflorescence morphology is described in botanical and horticultural studies, but terminology for small associated floral organs is not perfectly consistent across publications. Architecture also varies widely among genotypes and environments, so this lesson emphasizes clearly defined measurements rather than a universal ideal flower shape or density.",
+            "Name a measurement that could distinguish the explanations: Dimensions: Use a consistent method to record inflorescence length and maximum diameter or another defined geometric measure without compressing the tissue."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-205-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Describe reproductive sites by branch and canopy position so later yield, disease, or chemistry observations can be traced spatially.",
+            "Record a baseline and the intervention with the same method: Position: Record plant ID, branch order, node or zone, and whether the inflorescence is terminal, upper-canopy, interior, or lower-canopy. | Dimensions: Use a consistent method to record inflorescence length and maximum diameter or another defined geometric measure without compressing the tissue. | Architecture: Record branching pattern, visible floral clustering, gaps, small-leaf proportion, and notable genotype-specific shape traits using standardized photographs.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis inflorescence morphology is described in botanical and horticultural studies, but terminology for small associated floral organs is not perfectly consistent across publications. Architecture also varies widely among genotypes and environments, so this lesson emphasizes clearly defined measurements rather than a universal ideal flower shape or density."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Spitzer-Rimon B et al. (2019). Architecture and Florogenesis in Female Cannabis sativa Plants. Frontiers in Plant Science 10:350. Describes female cannabis architecture, solitary flowers, and inflorescence development.",
+        "Punja ZK et al. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. Provides detailed reproductive morphology and inflorescence observations.",
+        "Danziger N, Bernstein N. (2021). Shape Matters: Plant Architecture Affects Chemical Uniformity in Large-Size Medical Cannabis Plants. Plants 10(9):1834. Supports preserving canopy position when interpreting reproductive tissue and chemical outcomes."
+      ],
+      "evidenceLimits": [
+        "Cannabis inflorescence morphology is described in botanical and horticultural studies, but terminology for small associated floral organs is not perfectly consistent across publications. Architecture also varies widely among genotypes and environments, so this lesson emphasizes clearly defined measurements rather than a universal ideal flower shape or density."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-205-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-205-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-205-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-206",
+      "title": "Early-Flower Stretch and Internode Elongation",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-206.json",
+      "prompts": [
+        "For \"Early-Flower Stretch and Internode Elongation\", explain the mechanism behind this objective: Explain the temporary increase in stem and internode elongation that can accompany the early reproductive transition, separate that response from later inflorescence condensation, and measure cultivar-specific stretch instead of relying on a universal multiplier. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every plant doubles or triples in height during flowering\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Measure plant and branch dimensions before the reproductive transition so later height change has a real baseline. Build a verification plan using the lesson's record set (Baseline architecture, Repeated elongation, Photoperiod and light). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-206-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain the temporary increase in stem and internode elongation that can accompany the early reproductive transition, separate that response from later inflorescence condensation, and measure cultivar-specific stretch instead of relying on a universal multiplier.",
+            "Use the lesson mechanism or workflow: Early flowering can include a transient period of rapid elongation rather than an immediate stop in vegetative growth. Recent controlled work in one commercial cannabis cultivar found a first short-day phase with accelerated elongation of young internodes followed by reduced elongation of newly formed internodes as a condensed inflorescence developed.",
+            "Select a discriminating observation or measurement: Baseline architecture: Record plant height, representative branch lengths, selected internode lengths, and canopy width immediately before the reproductive treatment.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-206-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every plant doubles or triples in height during flowering: Height change is a variable phenotype rather than a fixed species-wide multiplier.",
+            "Correct it using controlled lesson science: The response depends on which internodes were already present, which were expanding at the photoperiod transition, and which formed later. Treating whole-plant height change as if every internode responded identically hides this developmental pattern.",
+            "Apply the stated transfer limit: Controlled mechanistic work describing a two-phase elongation response has been demonstrated in a limited cultivar context and should not be converted into a universal day-by-day cannabis schedule. Broader production observations support strong genotype and environment effects on architecture. This lesson therefore emphasizes repeated measurements and developmental position rather than a fixed stretch multiplier.",
+            "Name a measurement that could distinguish the explanations: Repeated elongation: Measure the same marked stems or internodes at consistent intervals through early flowering rather than estimating stretch from memory."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-206-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Measure plant and branch dimensions before the reproductive transition so later height change has a real baseline.",
+            "Record a baseline and the intervention with the same method: Baseline architecture: Record plant height, representative branch lengths, selected internode lengths, and canopy width immediately before the reproductive treatment. | Repeated elongation: Measure the same marked stems or internodes at consistent intervals through early flowering rather than estimating stretch from memory. | Photoperiod and light: Record actual daylength, PPFD or fixture setting, and DLI context where available because light schedule and photon exposure can change together.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Controlled mechanistic work describing a two-phase elongation response has been demonstrated in a limited cultivar context and should not be converted into a universal day-by-day cannabis schedule. Broader production observations support strong genotype and environment effects on architecture. This lesson therefore emphasizes repeated measurements and developmental position rather than a fixed stretch multiplier."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Spitzer-Rimon B and colleagues. Inflorescence development in female cannabis plants is mediated by photoperiod and gibberellin. Horticulture Research. Controlled experiments in one commercial cultivar showed an early short-day elongation phase followed by reduced elongation of newly formed internodes and condensed inflorescence development.",
+        "The same study found return to long-day conditions increased elongation and disrupted condensed inflorescence architecture, supporting a developmental rather than purely calendar-based interpretation of stretch.",
+        "Because the study was cultivar-specific, its exact day numbers and hormone responses are not presented as universal production thresholds."
+      ],
+      "evidenceLimits": [
+        "Controlled mechanistic work describing a two-phase elongation response has been demonstrated in a limited cultivar context and should not be converted into a universal day-by-day cannabis schedule. Broader production observations support strong genotype and environment effects on architecture. This lesson therefore emphasizes repeated measurements and developmental position rather than a fixed stretch multiplier."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-206-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-206-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-206-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-207",
+      "title": "Male Floral Development and Anthesis",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-207.json",
+      "prompts": [
+        "For \"Male Floral Development and Anthesis\", explain the mechanism behind this objective: Identify the progression of staminate cannabis flowers toward anthesis and pollen release, document male reproductive timing accurately, and separate visible floral maturity from assumptions about pollen quantity or viability. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All male flowers on a cannabis plant open and shed pollen at the same time\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When pollen exclusion matters, scout male or pollen-producing structures before obvious yellow pollen deposits appear; containment decisions made after widespread dehiscence may be too late. Build a verification plan using the lesson's record set (Development stage, Plant position, Time context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-207-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify the progression of staminate cannabis flowers toward anthesis and pollen release, document male reproductive timing accurately, and separate visible floral maturity from assumptions about pollen quantity or viability.",
+            "Use the lesson mechanism or workflow: Male cannabis inflorescences contain clusters of staminate flowers. As these flowers mature, their perianth opens, stamens become exposed, and anthers dehisce to release pollen.",
+            "Select a discriminating observation or measurement: Development stage: Record closed floral clusters, visibly expanding staminate flowers, first open flowers, exposed anthers, and first observed pollen release as separate events.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-207-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All male flowers on a cannabis plant open and shed pollen at the same time: Floral development is asynchronous, so flowers at different developmental stages can coexist.",
+            "Correct it using controlled lesson science: Floral development is asynchronous across a plant. Some staminate flowers can be releasing pollen while younger flowers in the same inflorescence remain closed, so one observation should not be treated as the reproductive state of the entire plant.",
+            "Apply the stated transfer limit: Cannabis staminate morphology and pollen release are documented, but detailed diurnal anthesis studies across modern cultivars remain limited. Timing observations from individual experiments or production systems should not be converted into a universal daily pollen-release schedule. Pollen quantity and pollen viability are separate traits.",
+            "Name a measurement that could distinguish the explanations: Plant position: Record branch and inflorescence location because reproductive development may not be synchronized across the plant."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-207-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When pollen exclusion matters, scout male or pollen-producing structures before obvious yellow pollen deposits appear; containment decisions made after widespread dehiscence may be too late.",
+            "Record a baseline and the intervention with the same method: Development stage: Record closed floral clusters, visibly expanding staminate flowers, first open flowers, exposed anthers, and first observed pollen release as separate events. | Plant position: Record branch and inflorescence location because reproductive development may not be synchronized across the plant. | Time context: Record date and time of day for anthesis and pollen-shed observations when studying release patterns.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis staminate morphology and pollen release are documented, but detailed diurnal anthesis studies across modern cultivars remain limited. Timing observations from individual experiments or production systems should not be converted into a universal daily pollen-release schedule. Pollen quantity and pollen viability are separate traits."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK et al. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences—Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. Documents staminate flower and anther development and substantial pollen release from mature structures.",
+        "Nimmala M, Ross SD, Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. Reviews cannabis pollen production, wind dispersal, and limited evidence on diurnal release timing.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9:665. Demonstrates that pollen developmental stage and measured germination are relevant to viability assessment."
+      ],
+      "evidenceLimits": [
+        "Cannabis staminate morphology and pollen release are documented, but detailed diurnal anthesis studies across modern cultivars remain limited. Timing observations from individual experiments or production systems should not be converted into a universal daily pollen-release schedule. Pollen quantity and pollen viability are separate traits."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-207-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-207-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-207-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-208",
+      "title": "Pollen Grain Structure and Viability",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-208.json",
+      "prompts": [
+        "For \"Pollen Grain Structure and Viability\", explain the mechanism behind this objective: Explain cannabis pollen as the male gametophyte, distinguish structural integrity from functional viability, and show why germination-based measurements are more informative than appearance alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Yellow or abundant pollen is automatically highly viable\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat visible pollen as a potential pollination risk even when its viability has not been measured, because visual inspection cannot reliably identify nonfunctional grains. Build a verification plan using the lesson's record set (Collection stage, Sample age, Assay method). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-208-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabis pollen as the male gametophyte, distinguish structural integrity from functional viability, and show why germination-based measurements are more informative than appearance alone.",
+            "Use the lesson mechanism or workflow: Cannabis pollen is a living male gametophyte, not inert dust. Gaudet and colleagues documented bicellular Cannabis sativa pollen and developed an in-vitro germination assay that directly measures pollen-tube emergence under defined conditions.",
+            "Select a discriminating observation or measurement: Collection stage: Record the developmental condition of the staminate flowers and whether pollen was collected before, during, or after active dehiscence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-208-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Yellow or abundant pollen is automatically highly viable: Color and abundance do not establish functional germination capacity.",
+            "Correct it using controlled lesson science: Pollen appearance, stain uptake, non-abortion, and in-vitro germination are related but not interchangeable measurements. Later cannabis work comparing pollen-fitness methods found that different assays can produce different estimates, so a single visual or staining result should not be labeled absolute fertility.",
+            "Apply the stated transfer limit: Cannabis pollen germination and several fitness assays are directly documented, but laboratory germination is still a proxy for successful fertilization under whole-plant conditions. Assay-specific values should not be converted into universal fertility thresholds, and storage performance depends strongly on preparation and method.",
+            "Name a measurement that could distinguish the explanations: Sample age: Record elapsed time between collection and testing or storage."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-208-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat visible pollen as a potential pollination risk even when its viability has not been measured, because visual inspection cannot reliably identify nonfunctional grains.",
+            "Record a baseline and the intervention with the same method: Collection stage: Record the developmental condition of the staminate flowers and whether pollen was collected before, during, or after active dehiscence. | Sample age: Record elapsed time between collection and testing or storage. | Assay method: Record germination medium or other viability method, incubation conditions, scoring definition, and microscope magnification where relevant.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis pollen germination and several fitness assays are directly documented, but laboratory germination is still a proxy for successful fertilization under whole-plant conditions. Assay-specific values should not be converted into universal fertility thresholds, and storage performance depends strongly on preparation and method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Gaudet D, Yadav NS, Sorokin A, Bilichak A, Kovalchuk I. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. Identified bicellular cannabis pollen and developed a functional germination assay; pollen developmental stage affected longevity.",
+        "Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE (2022). Compared pollen non-abortion, viability, and germination approaches and emphasized that different assays do not necessarily produce equivalent estimates.",
+        "Public wording separates visible morphology from functional germination and avoids presenting one laboratory assay percentage as a universal fertility cutoff."
+      ],
+      "evidenceLimits": [
+        "Cannabis pollen germination and several fitness assays are directly documented, but laboratory germination is still a proxy for successful fertilization under whole-plant conditions. Assay-specific values should not be converted into universal fertility thresholds, and storage performance depends strongly on preparation and method."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-208-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-208-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-208-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-209",
+      "title": "Pollen Release, Transport, and Deposition",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-209.json",
+      "prompts": [
+        "For \"Pollen Release, Transport, and Deposition\", explain the mechanism behind this objective: Explain how cannabis pollen moves from anthers through air to receiving surfaces, distinguish local contamination from long-distance atmospheric transport, and replace fixed isolation-distance claims with risk-based monitoring. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cannabis pollen falls straight down near the male plant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map likely airflow paths when pollen exclusion or controlled breeding matters; distance alone is not a complete containment strategy. Build a verification plan using the lesson's record set (Source condition, Air movement, Spatial layout). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-209-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how cannabis pollen moves from anthers through air to receiving surfaces, distinguish local contamination from long-distance atmospheric transport, and replace fixed isolation-distance claims with risk-based monitoring.",
+            "Use the lesson mechanism or workflow: Cannabis is primarily wind pollinated. Once mature anthers release pollen, grains can be carried by ventilation or natural wind and later deposited on receptive flowers or other surfaces.",
+            "Select a discriminating observation or measurement: Source condition: Record the number and approximate size of pollen-producing plants, stage of anthesis, and duration of active pollen shed.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-209-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cannabis pollen falls straight down near the male plant: Air movement can carry grains away from the source before deposition.",
+            "Correct it using controlled lesson science: Pollen concentration generally declines with distance from a source, but the decline is not a simple fixed-radius boundary. Source size, release height, atmospheric stability, turbulence, wind direction, terrain, vegetation, buildings, and weather alter transport and deposition.",
+            "Apply the stated transfer limit: Long-range cannabis pollen transport is supported by atmospheric modeling and reported observations, but field-to-field fertilization probability at a particular site depends on local source strength, weather, topography, recipient phenology, and pollen viability. This lesson therefore avoids a universal safe-distance number.",
+            "Name a measurement that could distinguish the explanations: Air movement: Record fan status or outdoor wind direction and speed when available, plus major ventilation or pressure changes."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-209-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map likely airflow paths when pollen exclusion or controlled breeding matters; distance alone is not a complete containment strategy.",
+            "Record a baseline and the intervention with the same method: Source condition: Record the number and approximate size of pollen-producing plants, stage of anthesis, and duration of active pollen shed. | Air movement: Record fan status or outdoor wind direction and speed when available, plus major ventilation or pressure changes. | Spatial layout: Record source and recipient locations, separation distance, barriers, doorways, vents, and major airflow paths.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Long-range cannabis pollen transport is supported by atmospheric modeling and reported observations, but field-to-field fertilization probability at a particular site depends on local source strength, weather, topography, recipient phenology, and pollen viability. This lesson therefore avoids a universal safe-distance number."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nimmala M., Ross S.D., Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. DOI 10.1038/s41598-024-70633-x. Supports meteorology-dependent windborne transport and long-range dispersal modeling; it does not provide a universal fertilization distance.",
+        "The study and cited field literature support treating cross-pollination risk as source-pathway-recipient probability rather than as one guaranteed isolation radius.",
+        "Deposition and airborne transport are not treated as proof of successful fertilization; pollen viability, stigma receptivity, and local conditions remain separate requirements."
+      ],
+      "evidenceLimits": [
+        "Long-range cannabis pollen transport is supported by atmospheric modeling and reported observations, but field-to-field fertilization probability at a particular site depends on local source strength, weather, topography, recipient phenology, and pollen viability. This lesson therefore avoids a universal safe-distance number."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-209-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-209-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-209-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "title": "Female Floral Development and Stigma Receptivity",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-210.json",
+      "prompts": [
+        "For \"Female Floral Development and Stigma Receptivity\", explain the mechanism behind this objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use visible stigma emergence as a developmental observation, not as a stand-alone chemical-maturity or harvest indicator. Build a verification plan using the lesson's record set (Flower stage, Location, Pollination timing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-210-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity.",
+            "Use the lesson mechanism or workflow: Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+            "Select a discriminating observation or measurement: Flower stage: Record newly emerged pistillate flowers, abundant fresh stigmas, older stigmas, and visible post-pollination or senescence changes separately.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-210-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+            "Correct it using controlled lesson science: Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+            "Apply the stated transfer limit: Cannabis pistillate morphology and the general angiosperm sequence from pollen receipt through pollen-tube growth are well established, but cultivar-resolved cannabis studies defining precise stigma-receptivity windows are limited. Public wording therefore avoids a universal day count or color rule and emphasizes known pollination dates and later seed-development evidence.",
+            "Name a measurement that could distinguish the explanations: Location: Record branch, node, and inflorescence position because flower cohorts can differ within one plant."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-210-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use visible stigma emergence as a developmental observation, not as a stand-alone chemical-maturity or harvest indicator.",
+            "Record a baseline and the intervention with the same method: Flower stage: Record newly emerged pistillate flowers, abundant fresh stigmas, older stigmas, and visible post-pollination or senescence changes separately. | Location: Record branch, node, and inflorescence position because flower cohorts can differ within one plant. | Pollination timing: For controlled crosses, record exact date and parent identifier associated with pollen application or exposure.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis pistillate morphology and the general angiosperm sequence from pollen receipt through pollen-tube growth are well established, but cultivar-resolved cannabis studies defining precise stigma-receptivity windows are limited. Public wording therefore avoids a universal day count or color rule and emphasizes known pollination dates and later seed-development evidence."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidenceLimits": [
+        "Cannabis pistillate morphology and the general angiosperm sequence from pollen receipt through pollen-tube growth are well established, but cultivar-resolved cannabis studies defining precise stigma-receptivity windows are limited. Public wording therefore avoids a universal day count or color rule and emphasizes known pollination dates and later seed-development evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-210-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-210-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-210-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "title": "Fertilization and Early Embryo Development",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-211.json",
+      "prompts": [
+        "For \"Fertilization and Early Embryo Development\", explain the mechanism behind this objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Pollen touching a stigma means fertilization is complete\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When diagnosing accidental seed formation, distinguish probable pollen exposure from confirmed developing seeds and record the timing of both observations. Build a verification plan using the lesson's record set (Pollination event, Pollen condition, Female stage). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-211-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization.",
+            "Use the lesson mechanism or workflow: Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+            "Select a discriminating observation or measurement: Pollination event: Record date, parent identities, branch or inflorescence location, and whether exposure was controlled or unintended.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-211-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+            "Correct it using controlled lesson science: Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+            "Apply the stated transfer limit: The cellular sequence of double fertilization is established flowering-plant biology, while detailed cannabis-specific time courses for pollen-tube growth and embryo stages across modern cultivars remain limited. This lesson therefore explains the conserved mechanism without assigning universal hour-by-hour or day-by-day cannabis timing.",
+            "Name a measurement that could distinguish the explanations: Pollen condition: Record source, collection age, storage history, and viability result if measured."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-211-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When diagnosing accidental seed formation, distinguish probable pollen exposure from confirmed developing seeds and record the timing of both observations.",
+            "Record a baseline and the intervention with the same method: Pollination event: Record date, parent identities, branch or inflorescence location, and whether exposure was controlled or unintended. | Pollen condition: Record source, collection age, storage history, and viability result if measured. | Female stage: Record flower cohort and visible stigma condition at the time of exposure without treating appearance as a direct receptivity assay.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The cellular sequence of double fertilization is established flowering-plant biology, while detailed cannabis-specific time courses for pollen-tube growth and embryo stages across modern cultivars remain limited. This lesson therefore explains the conserved mechanism without assigning universal hour-by-hour or day-by-day cannabis timing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidenceLimits": [
+        "The cellular sequence of double fertilization is established flowering-plant biology, while detailed cannabis-specific time courses for pollen-tube growth and embryo stages across modern cultivars remain limited. This lesson therefore explains the conserved mechanism without assigning universal hour-by-hour or day-by-day cannabis timing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-211-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-211-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-211-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-212",
+      "title": "Seedless Flower Production as Pollen Exclusion",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-212.json",
+      "prompts": [
+        "For \"Seedless Flower Production as Pollen Exclusion\", explain the mechanism behind this objective: Explain seedless cannabis flower production as the biological consequence of preventing effective pollination and fertilization, and describe the documented developmental and chemical differences between fertilized and unfertilized inflorescences without turning them into universal potency claims. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Sinsemilla is a special female strain or sex category\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Treat prevention of viable pollen exposure as the controlling biological principle rather than assuming female-only starting material guarantees seedless harvests. Build a verification plan using the lesson's record set (Pollen-source audit, Scouting, Seed incidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-212-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain seedless cannabis flower production as the biological consequence of preventing effective pollination and fertilization, and describe the documented developmental and chemical differences between fertilized and unfertilized inflorescences without turning them into universal potency claims.",
+            "Use the lesson mechanism or workflow: Seedless cannabis flower is not a separate sex or botanical flower type. It results when pistillate flowers develop without successful fertilization, usually because viable pollen is excluded from receptive flowers.",
+            "Select a discriminating observation or measurement: Pollen-source audit: Record known or suspected staminate plants, intersex structures, adjacent pollen sources, shared airflow, and pollen-handling events.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-212-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Sinsemilla is a special female strain or sex category: Seedlessness describes a reproductive outcome rather than a distinct botanical sex or strain.",
+            "Correct it using controlled lesson science: Direct cannabis research has shown that fertilization can substantially reduce accumulation of many phytocannabinoids in the tested chemovars and can alter terpenoid accumulation. The magnitude and pattern were compound- and chemovar-dependent, so one study should not be converted into a universal percentage loss for every genotype.",
+            "Apply the stated transfer limit: Controlled cannabis experiments demonstrate fertilization-related reductions in phytocannabinoid accumulation and variable terpenoid effects in tested chemovars, but the exact magnitude cannot be generalized to all genetics or production systems. Seedlessness should be treated as reproductive status, not as a substitute for chemical analysis.",
+            "Name a measurement that could distinguish the explanations: Scouting: Record dates and locations of reproductive inspections and any pollen-producing structures found."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-212-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Treat prevention of viable pollen exposure as the controlling biological principle rather than assuming female-only starting material guarantees seedless harvests.",
+            "Record a baseline and the intervention with the same method: Pollen-source audit: Record known or suspected staminate plants, intersex structures, adjacent pollen sources, shared airflow, and pollen-handling events. | Scouting: Record dates and locations of reproductive inspections and any pollen-producing structures found. | Seed incidence: Record sampled inflorescences, number of mature and immature seeds observed, and sampling position rather than using a vague 'seeded/unseeded' label.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Controlled cannabis experiments demonstrate fertilization-related reductions in phytocannabinoid accumulation and variable terpenoid effects in tested chemovars, but the exact magnitude cannot be generalized to all genetics or production systems. Seedlessness should be treated as reproductive status, not as a substitute for chemical analysis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Directly compared fertilized and unfertilized cannabis inflorescences and found substantial phytocannabinoid reductions with more variable terpenoid responses.",
+        "Oregon State University Extension, Hemp sex-ed: A primer on pollination. Explains the production conflict between pollen-producing seed systems and pollen-exclusion flower systems and emphasizes unintended transfer risk.",
+        "Public wording avoids universal potency-loss percentages because fertilization responses were chemovar- and compound-dependent."
+      ],
+      "evidenceLimits": [
+        "Controlled cannabis experiments demonstrate fertilization-related reductions in phytocannabinoid accumulation and variable terpenoid effects in tested chemovars, but the exact magnitude cannot be generalized to all genetics or production systems. Seedlessness should be treated as reproductive status, not as a substitute for chemical analysis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-212-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-212-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-212-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-213",
+      "title": "Controlled Pollination and Parent Identity",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-213.json",
+      "prompts": [
+        "For \"Controlled Pollination and Parent Identity\", explain the mechanism behind this objective: Explain controlled pollination as a parentage-control process, distinguish seed parent from pollen parent, and establish the labeling and record practices needed to preserve cross identity from pollination through harvested seed. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If only two parent plants were intended, every resulting seed must belong to that cross\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Assign the cross identifier before pollen is applied so the pollination event begins with an established record rather than being reconstructed later. Build a verification plan using the lesson's record set (Cross ID, Parent identity, Pollination event). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-213-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain controlled pollination as a parentage-control process, distinguish seed parent from pollen parent, and establish the labeling and record practices needed to preserve cross identity from pollination through harvested seed.",
+            "Use the lesson mechanism or workflow: A cannabis seed carries genetic contributions from both the seed parent and pollen parent. Controlled breeding therefore depends on knowing which pollen source reached which reproductive tissue, not simply on knowing which plants were present in a room or field.",
+            "Select a discriminating observation or measurement: Cross ID: Use one unique identifier that appears on the plant or branch label, pollination record, harvest container, cleaned seed lot, and later germination/progeny records.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-213-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If only two parent plants were intended, every resulting seed must belong to that cross: Unintended pollen contributions can produce ancestry different from the intended cross.",
+            "Correct it using controlled lesson science: Cannabis produces abundant, mobile pollen and can be highly heterozygous. Unintended pollen can create progeny whose ancestry differs from the breeder's label, while even correctly made crosses can segregate widely because parent identity does not guarantee uniform offspring phenotype.",
+            "Apply the stated transfer limit: Controlled pollination can greatly improve parentage confidence, but physical containment cannot prove genetic identity by itself. Cannabis pollen mobility and heterozygosity make documentation especially important. Where exact parentage is critical, validated molecular testing can supplement but not replace chain-of-identity records.",
+            "Name a measurement that could distinguish the explanations: Parent identity: Record seed-parent accession or clone ID and pollen-parent accession or clone ID as separate fields."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-213-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Assign the cross identifier before pollen is applied so the pollination event begins with an established record rather than being reconstructed later.",
+            "Record a baseline and the intervention with the same method: Cross ID: Use one unique identifier that appears on the plant or branch label, pollination record, harvest container, cleaned seed lot, and later germination/progeny records. | Parent identity: Record seed-parent accession or clone ID and pollen-parent accession or clone ID as separate fields. | Pollination event: Record date, receiving branch or inflorescence, pollen source batch, operator, and any containment method used.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Controlled pollination can greatly improve parentage confidence, but physical containment cannot prove genetic identity by itself. Cannabis pollen mobility and heterozygosity make documentation especially important. Where exact parentage is critical, validated molecular testing can supplement but not replace chain-of-identity records."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Wizenberg SB, Weis AE, Campbell LG. (2020). Comparing methods for controlled capture and quantification of pollen in Cannabis sativa. Applications in Plant Sciences 8(9):e11389. doi:10.1002/aps3.11389. Cannabis-specific controlled pollen collection and quantification study; it supports deliberate pollen handling but does not by itself prove parentage.",
+        "Nimmala M, Ross SD, Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. doi:10.1038/s41598-024-70633-x. Cannabis/hemp wind-dispersal modeling demonstrates that unintended pollen movement is a realistic parentage-control risk; the model does not define a universal isolation distance.",
+        "Controlled pollination records increase parentage confidence, but exact parentage still requires validated genetic evidence when the scientific or commercial decision demands confirmation."
+      ],
+      "evidenceLimits": [
+        "Controlled pollination can greatly improve parentage confidence, but physical containment cannot prove genetic identity by itself. Cannabis pollen mobility and heterozygosity make documentation especially important. Where exact parentage is critical, validated molecular testing can supplement but not replace chain-of-identity records."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-213-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-213-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-213-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-214",
+      "title": "Pollen Collection, Drying, and Storage",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-214.json",
+      "prompts": [
+        "For \"Pollen Collection, Drying, and Storage\", explain the mechanism behind this objective: Explain why cannabis pollen storage depends on developmental stage, moisture management, temperature, packaging, and validated viability testing, and distinguish evidence-backed preservation from casual short-term handling folklore. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any cannabis pollen placed in a freezer will remain viable indefinitely\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate short-term pollen handling from validated long-term preservation; the same container and temperature assumptions should not automatically be used for both. Build a verification plan using the lesson's record set (Pollen identity, Collection stage, Preparation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-214-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain why cannabis pollen storage depends on developmental stage, moisture management, temperature, packaging, and validated viability testing, and distinguish evidence-backed preservation from casual short-term handling folklore.",
+            "Use the lesson mechanism or workflow: Cannabis pollen longevity depends on more than cold temperature. Developmental stage at collection, water content, desiccation method, storage temperature, container integrity, and handling after removal from storage all affect later function.",
+            "Select a discriminating observation or measurement: Pollen identity: Record pollen-parent accession or clone ID, source branch or plant, and collection date.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-214-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any cannabis pollen placed in a freezer will remain viable indefinitely: Cold storage alone does not establish indefinite viability.",
+            "Correct it using controlled lesson science: Gaudet and colleagues developed a cannabis pollen germination assay and demonstrated that pollen collected at different growth stages differed in longevity. They also reported a cryopreservation method combining pollen with baked whole-wheat flour, vacuum desiccation, and liquid-nitrogen storage that retained measurable germination after four months.",
+            "Apply the stated transfer limit: Direct cannabis pollen-preservation research supports defined germination assays and successful cryogenic storage under a specific preparation protocol. It does not establish unlimited shelf life for ordinary household freezing, universal drying targets, or equivalence among storage systems. Public guidance therefore focuses on documented sample history and post-storage viability testing.",
+            "Name a measurement that could distinguish the explanations: Collection stage: Record visible flower/anther stage and whether pollen was freshly shed or collected from previously opened structures."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-214-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate short-term pollen handling from validated long-term preservation; the same container and temperature assumptions should not automatically be used for both.",
+            "Record a baseline and the intervention with the same method: Pollen identity: Record pollen-parent accession or clone ID, source branch or plant, and collection date. | Collection stage: Record visible flower/anther stage and whether pollen was freshly shed or collected from previously opened structures. | Preparation: Record drying/desiccation method, carrier or diluent if used, duration, and container type.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct cannabis pollen-preservation research supports defined germination assays and successful cryogenic storage under a specific preparation protocol. It does not establish unlimited shelf life for ordinary household freezing, universal drying targets, or equivalence among storage systems. Public guidance therefore focuses on documented sample history and post-storage viability testing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Gaudet D, Yadav NS, Sorokin A, Bilichak A, Kovalchuk I. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. Demonstrated developmental-stage differences in pollen longevity and retained germination after four months in a specific cryopreservation protocol.",
+        "Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE (2022). Reinforces that pollen condition should be assessed with explicit fitness or germination methods rather than appearance alone.",
+        "Public wording does not present the published cryopreservation protocol as proof of indefinite viability under ordinary freezer storage."
+      ],
+      "evidenceLimits": [
+        "Direct cannabis pollen-preservation research supports defined germination assays and successful cryogenic storage under a specific preparation protocol. It does not establish unlimited shelf life for ordinary household freezing, universal drying targets, or equivalence among storage systems. Public guidance therefore focuses on documented sample history and post-storage viability testing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-214-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-214-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-214-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-215",
+      "title": "Pollen Containment and Decontamination",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-215.json",
+      "prompts": [
+        "For \"Pollen Containment and Decontamination\", explain the mechanism behind this objective: Treat cannabis pollen control as a source-pathway-recipient problem, explain why airflow and handling can spread grains beyond the source plant, and establish evidence-bounded containment and cleanup records without claiming a perfect universal decontamination method. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Removing the male plant after pollen shed eliminates the pollination risk that already occurred\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Design work flow so pollen handling occurs after clean-crop tasks or in a separate area, reducing the chance that workers carry grains back toward receptive plants. Build a verification plan using the lesson's record set (Source inventory, Pathway map, Control actions). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-215-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Treat cannabis pollen control as a source-pathway-recipient problem, explain why airflow and handling can spread grains beyond the source plant, and establish evidence-bounded containment and cleanup records without claiming a perfect universal decontamination method.",
+            "Use the lesson mechanism or workflow: Cannabis pollen is a mobile biological particle. Once shed, grains can move through outdoor wind, indoor ventilation, fans, pressure differences, worker movement, tools, clothing, containers, and direct contact with flowering plants.",
+            "Select a discriminating observation or measurement: Source inventory: Record pollen-producing plants or samples, anthesis stage, handling dates, and rooms or zones where pollen was open.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-215-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Removing the male plant after pollen shed eliminates the pollination risk that already occurred: Removing the source cannot undo exposure that has already occurred.",
+            "Correct it using controlled lesson science: Containment is strongest when it starts before anthesis and acts on several pathways at once. Removing or isolating a source after widespread pollen release cannot erase exposure that has already occurred.",
+            "Apply the stated transfer limit: Cannabis pollen dispersal, airborne capture methods, and pollen viability are directly studied, but controlled cannabis-specific comparisons of complete room-decontamination protocols are limited. This lesson therefore recommends multiple barriers, documented workflow control, and verification rather than claiming a single universal inactivation recipe.",
+            "Name a measurement that could distinguish the explanations: Pathway map: Record airflow direction, fans, vents, doorways, shared tools, clothing movement, and transfer routes between pollen and pollen-exclusion areas."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-215-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Design work flow so pollen handling occurs after clean-crop tasks or in a separate area, reducing the chance that workers carry grains back toward receptive plants.",
+            "Record a baseline and the intervention with the same method: Source inventory: Record pollen-producing plants or samples, anthesis stage, handling dates, and rooms or zones where pollen was open. | Pathway map: Record airflow direction, fans, vents, doorways, shared tools, clothing movement, and transfer routes between pollen and pollen-exclusion areas. | Control actions: Record isolation, filtration, cleaning, material segregation, workflow changes, and dates rather than relying on undocumented routine practice.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis pollen dispersal, airborne capture methods, and pollen viability are directly studied, but controlled cannabis-specific comparisons of complete room-decontamination protocols are limited. This lesson therefore recommends multiple barriers, documented workflow control, and verification rather than claiming a single universal inactivation recipe."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Nimmala M, Ross SD, Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. Demonstrates meteorology-dependent airborne cannabis pollen transport and supports pathway-based rather than fixed-distance risk control.",
+        "Wizenberg SB, Weis AE, Campbell LG. (2020). Comparing methods for controlled capture and quantification of pollen in Cannabis sativa. Applications in Plant Sciences 8:e11389. Provides cannabis-specific evidence that airborne pollen can be deliberately captured and quantified with defined methods.",
+        "Oregon State University Extension's hemp pollination guidance identifies wind, insects, and mechanical transfer as pollen pathways and emphasizes incompatibility between nearby seed-producing and pollen-exclusion systems without mitigation."
+      ],
+      "evidenceLimits": [
+        "Cannabis pollen dispersal, airborne capture methods, and pollen viability are directly studied, but controlled cannabis-specific comparisons of complete room-decontamination protocols are limited. This lesson therefore recommends multiple barriers, documented workflow control, and verification rather than claiming a single universal inactivation recipe."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-215-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-215-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-215-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-216",
+      "title": "Seed Maturation and Harvest",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-216.json",
+      "prompts": [
+        "For \"Seed Maturation and Harvest\", explain the mechanism behind this objective: Explain cannabis seed maturation as an asynchronous developmental process, distinguish visual maturity from tested seed quality, and establish harvest and sampling records that preserve reproductive history. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All cannabis seeds on one plant mature at the same time\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect multiple positions on a seeded plant rather than assuming one seed represents the maturity of the entire crop. Build a verification plan using the lesson's record set (Pollination reference, Maturity sampling, Harvest date). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-216-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabis seed maturation as an asynchronous developmental process, distinguish visual maturity from tested seed quality, and establish harvest and sampling records that preserve reproductive history.",
+            "Use the lesson mechanism or workflow: Cannabis seed maturation is not perfectly synchronized across an inflorescence. Seed-bearing hemp literature describes successive maturation along the reproductive structure, so mature, semi-mature, and immature seeds can coexist at one harvest date.",
+            "Select a discriminating observation or measurement: Pollination reference: Link each harvested seed lot to the cross ID, seed parent, pollen parent, and pollination date or exposure window when known.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-216-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All cannabis seeds on one plant mature at the same time: Seeds can mature asynchronously within an inflorescence.",
+            "Correct it using controlled lesson science: A 2025 Cannabis sativa study directly compared seeds collected at different maturity stages for germination and emergence performance, reinforcing that maturity stage affects later seed performance and should not be treated as a purely cosmetic distinction.",
+            "Apply the stated transfer limit: Direct seed-maturity studies in Cannabis sativa are less extensive than in major seed crops, and much of the available harvest literature concerns industrial hemp seed production. Those data support asynchronous maturation and maturity-dependent seed performance, but they do not justify one universal harvest percentage, color rule, or days-after-pollination threshold for all drug-type and hemp genetics.",
+            "Name a measurement that could distinguish the explanations: Maturity sampling: Record observations from several inflorescence positions and distinguish mature, semi-mature, visibly immature, damaged, and aborted seed."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-216-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect multiple positions on a seeded plant rather than assuming one seed represents the maturity of the entire crop.",
+            "Record a baseline and the intervention with the same method: Pollination reference: Link each harvested seed lot to the cross ID, seed parent, pollen parent, and pollination date or exposure window when known. | Maturity sampling: Record observations from several inflorescence positions and distinguish mature, semi-mature, visibly immature, damaged, and aborted seed. | Harvest date: Record date, plant or branch identifier, environmental conditions, and whether harvest was single-pass or staggered.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct seed-maturity studies in Cannabis sativa are less extensive than in major seed crops, and much of the available harvest literature concerns industrial hemp seed production. Those data support asynchronous maturation and maturity-dependent seed performance, but they do not justify one universal harvest percentage, color rule, or days-after-pollination threshold for all drug-type and hemp genetics."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Yılmaz G, Yıldırım C, Gür ND. (2025). Determination of Germination and Emergence Performance of Hemp (Cannabis sativa L.) Seeds at Different Maturity Stages. Turkish Journal of Agriculture - Food Science and Technology 13(1):175–180. Directly compared mature, semi-mature, and immature cannabis seed performance.",
+        "Review of Seed Hemp (Cannabis sativa L.) Harvesting Techniques and the Challenges of Harvesting Technologies for This Crop. Agronomy (2026). Describes successive/asynchronous seed maturation within hemp inflorescences and the harvest compromise it creates.",
+        "Public wording does not turn industrial-hemp harvest percentages into a universal maturity prescription for all cannabis seed crops."
+      ],
+      "evidenceLimits": [
+        "Direct seed-maturity studies in Cannabis sativa are less extensive than in major seed crops, and much of the available harvest literature concerns industrial hemp seed production. Those data support asynchronous maturation and maturity-dependent seed performance, but they do not justify one universal harvest percentage, color rule, or days-after-pollination threshold for all drug-type and hemp genetics."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-216-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-216-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-216-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-217",
+      "title": "Reproductive Stress and Intersex Monitoring",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-217.json",
+      "prompts": [
+        "For \"Reproductive Stress and Intersex Monitoring\", explain the mechanism behind this objective: Explain cannabis sex-expression plasticity and intersex reproductive structures as a genotype-by-development-by-environment phenomenon, and establish monitoring records that distinguish observation from unsupported single-cause claims. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every intersex cannabis flower is caused by light leaks\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Continue reproductive scouting after initial sex identification, especially where pollen exclusion or controlled breeding is important. Build a verification plan using the lesson's record set (Plant identity, Structure observation, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-217-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabis sex-expression plasticity and intersex reproductive structures as a genotype-by-development-by-environment phenomenon, and establish monitoring records that distinguish observation from unsupported single-cause claims.",
+            "Use the lesson mechanism or workflow: Cannabis is commonly dioecious, but sex expression is plastic. Current reviews describe reproductive phenotype as the outcome of genetic architecture, hormonal signaling, developmental stage, chemical treatment, and environmental conditions rather than a single on/off environmental switch.",
+            "Select a discriminating observation or measurement: Plant identity: Record genotype, clone or seed accession, plant ID, and known prior observations of reproductive instability.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-217-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every intersex cannabis flower is caused by light leaks: Sex expression reflects interacting genetic, hormonal and environmental factors.",
+            "Correct it using controlled lesson science: A 2026 review of cannabis hermaphroditism concluded that genotype, treatment regime, developmental stage, and environmental conditions interact to shape sexual phenotype. This means an observed intersex event should not automatically be attributed to one stress without comparative evidence.",
+            "Apply the stated transfer limit: Cannabis sex-expression plasticity and hormonal control are well supported, and a growing literature addresses environmental and genetic contributors to intersex expression. However, causal thresholds for individual environmental stressors are not established across all cultivars. Public guidance therefore emphasizes repeated phenotyping and environmental records instead of universal trigger rules.",
+            "Name a measurement that could distinguish the explanations: Structure observation: Record date, node/branch/inflorescence location, developmental stage, structure type, abundance, and photographs where possible."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-217-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Continue reproductive scouting after initial sex identification, especially where pollen exclusion or controlled breeding is important.",
+            "Record a baseline and the intervention with the same method: Plant identity: Record genotype, clone or seed accession, plant ID, and known prior observations of reproductive instability. | Structure observation: Record date, node/branch/inflorescence location, developmental stage, structure type, abundance, and photographs where possible. | Environment: Record photoperiod interruptions, temperature, water status, major root-zone changes, pruning or injury, disease pressure, and other notable events without presuming one event caused the phenotype.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis sex-expression plasticity and hormonal control are well supported, and a growing literature addresses environmental and genetic contributors to intersex expression. However, causal thresholds for individual environmental stressors are not established across all cultivars. Public guidance therefore emphasizes repeated phenotyping and environmental records instead of universal trigger rules."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Hermaphroditism in Cannabis sativa L.: Impacts, Inducers, and Industry Implications. Plants 2026, 15(11):1643. Reviews genomic, hormonal, developmental, treatment, and environmental contributions to cannabis sex-expression instability and emphasizes their interaction.",
+        "Alter H et al. (2024). Inflorescence development in female cannabis plants is mediated by photoperiod and gibberellin. Horticulture Research 11(11):uhae245. Provides direct cannabis evidence that photoperiod and gibberellin signaling strongly alter reproductive architecture and development.",
+        "Public wording avoids assigning a single-cause diagnosis to intersex expression from one environmental observation."
+      ],
+      "evidenceLimits": [
+        "Cannabis sex-expression plasticity and hormonal control are well supported, and a growing literature addresses environmental and genetic contributors to intersex expression. However, causal thresholds for individual environmental stressors are not established across all cultivars. Public guidance therefore emphasizes repeated phenotyping and environmental records instead of universal trigger rules."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-217-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-217-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-217-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-218",
+      "title": "Reversion and Reflowering Biology",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-218.json",
+      "prompts": [
+        "For \"Reversion and Reflowering Biology\", explain the mechanism behind this objective: Explain how photoperiod-sensitive cannabis can reverse aspects of inflorescence development after return to long days, distinguish morphological reversion from a simple clock reset, and frame later reflowering as a new developmental transition influenced by plant history. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Revegetation instantly converts every existing flower back into a vegetative shoot\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use reversion as a developmental concept, not as a promise that a flowering plant will quickly return to its original vegetative form. Build a verification plan using the lesson's record set (Photoperiod history, Architecture, Plant identity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-218-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how photoperiod-sensitive cannabis can reverse aspects of inflorescence development after return to long days, distinguish morphological reversion from a simple clock reset, and frame later reflowering as a new developmental transition influenced by plant history.",
+            "Use the lesson mechanism or workflow: Direct cannabis experiments published in 2024 demonstrate that aspects of female inflorescence development are reversible. Plants returned from short-day to long-day conditions showed increased internode elongation, inflorescence disassembly, and resumption of long-day growth patterns.",
+            "Select a discriminating observation or measurement: Photoperiod history: Record exact dates and light/dark schedules for entry into flowering, return to long days, and any later return to reproductive conditions.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-218-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Revegetation instantly converts every existing flower back into a vegetative shoot: Developmental reversal is gradual and existing floral tissues may remain or senesce.",
+            "Correct it using controlled lesson science: The same study associated this architectural reversal with increased gibberellin GA4 and auxin levels in the shoot apex, while sustained short-day conditions supported the condensed flowering architecture. These results connect reversion to regulated developmental physiology rather than treating it as random malformed growth.",
+            "Apply the stated transfer limit: Photoperiod-driven reversal of cannabis inflorescence architecture is directly demonstrated in controlled research, but the magnitude, timing, and horticultural performance of reversion and subsequent reflowering across diverse modern cultivars are not fully characterized. Public wording therefore avoids universal recovery times or yield claims.",
+            "Name a measurement that could distinguish the explanations: Architecture: Record internode length, branch emergence, leaf-form changes, and persistence or senescence of old floral tissue at defined intervals."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-218-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use reversion as a developmental concept, not as a promise that a flowering plant will quickly return to its original vegetative form.",
+            "Record a baseline and the intervention with the same method: Photoperiod history: Record exact dates and light/dark schedules for entry into flowering, return to long days, and any later return to reproductive conditions. | Architecture: Record internode length, branch emergence, leaf-form changes, and persistence or senescence of old floral tissue at defined intervals. | Plant identity: Record genotype/clone and whether the material is photoperiod-sensitive, autoflower/day-neutral, or not yet characterized.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Photoperiod-driven reversal of cannabis inflorescence architecture is directly demonstrated in controlled research, but the magnitude, timing, and horticultural performance of reversion and subsequent reflowering across diverse modern cultivars are not fully characterized. Public wording therefore avoids universal recovery times or yield claims."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Alter H et al. (2024). Inflorescence development in female cannabis plants is mediated by photoperiod and gibberellin. Horticulture Research 11(11):uhae245. Directly showed that returning short-day plants to long days increased GA4/auxin, disassembled inflorescence architecture, increased internode elongation, and restored long-day growth patterns.",
+        "The same study shows continuous short-day exposure was required to maintain typical condensed inflorescence architecture in the tested material, supporting a reversible photoperiod-regulated morphogenic model.",
+        "Public wording does not infer universal revegetation speed, cloning success, or yield advantages from the controlled photoperiod study."
+      ],
+      "evidenceLimits": [
+        "Photoperiod-driven reversal of cannabis inflorescence architecture is directly demonstrated in controlled research, but the magnitude, timing, and horticultural performance of reversion and subsequent reflowering across diverse modern cultivars are not fully characterized. Public wording therefore avoids universal recovery times or yield claims."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-218-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-218-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-218-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-219",
+      "title": "Flower Senescence and Maturity Indicators",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-219.json",
+      "prompts": [
+        "For \"Flower Senescence and Maturity Indicators\", explain the mechanism behind this objective: Explain cannabis flower maturation and senescence as overlapping developmental processes, evaluate stigma and trichome appearance as useful but imperfect indicators, and prioritize genotype-specific measurement when harvest chemistry matters. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A single amber-trichome percentage guarantees the same cannabinoid profile in every cultivar\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect representative floral tissue at consistent positions and magnification instead of selecting only the most amber or most resinous-looking area. Build a verification plan using the lesson's record set (Flower age, Sampling position, Trichome phenotype). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-219-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain cannabis flower maturation and senescence as overlapping developmental processes, evaluate stigma and trichome appearance as useful but imperfect indicators, and prioritize genotype-specific measurement when harvest chemistry matters.",
+            "Use the lesson mechanism or workflow: Cannabis inflorescences mature through coordinated but asynchronous changes in flowers, bracts, stigmas, glandular trichomes, metabolites, and supporting tissues. Different flowers and trichomes on the same inflorescence can occupy different developmental states at the same time.",
+            "Select a discriminating observation or measurement: Flower age: Record the reference used for developmental age, such as date of short-day transition, first visible inflorescence, or another defined event.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-219-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A single amber-trichome percentage guarantees the same cannabinoid profile in every cultivar: Trichome appearance is not a quantitative chemical assay and cannot guarantee an identical chemical profile across genotypes.",
+            "Correct it using controlled lesson science: Direct microscopy studies show that capitate-stalked trichomes change during flower development and senescence. In tested genotypes, maturation was associated with visible head-color changes, altered autofluorescence, head shrinkage or collapse, and eventual dehiscence, while genotype and plant age affected trichome number and developmental state.",
+            "Apply the stated transfer limit: Cannabis-specific research supports developmental changes in trichome morphology and color and shows that stigma-color stages can correlate with cannabinoid trajectories. However, genotype, tissue position, environment, ongoing formation of new flowers/trichomes, sampling method, and analytical objective prevent one visual threshold from serving as a universal harvest rule.",
+            "Name a measurement that could distinguish the explanations: Sampling position: Record plant, branch, inflorescence position, and floral tissue sampled so repeated observations are comparable."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-219-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect representative floral tissue at consistent positions and magnification instead of selecting only the most amber or most resinous-looking area.",
+            "Record a baseline and the intervention with the same method: Flower age: Record the reference used for developmental age, such as date of short-day transition, first visible inflorescence, or another defined event. | Sampling position: Record plant, branch, inflorescence position, and floral tissue sampled so repeated observations are comparable. | Trichome phenotype: At defined magnification, record approximate proportions or counts of clear/translucent, cloudy/milky, amber/brown, collapsed, and missing heads rather than one selected trichome.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific research supports developmental changes in trichome morphology and color and shows that stigma-color stages can correlate with cannabinoid trajectories. However, genotype, tissue position, environment, ongoing formation of new flowers/trichomes, sampling method, and analytical objective prevent one visual threshold from serving as a universal harvest rule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK et al. (2023). Glandular trichome development, morphology, and maturation are influenced by plant age and genotype in high THC-containing cannabis (Cannabis sativa L.) inflorescences. Journal of Cannabis Research 5:12. Documents asynchronous trichome development, genotype/age effects, browning, senescence, collapse, and postharvest morphological changes.",
+        "Characterization of trichome phenotypes to assess maturation and flower development in Cannabis sativa L. by automatic trichome gland analysis. Smart Agricultural Technology 3 (2023):100111. Quantified clear, milky, and brown gland-head phenotypes across flowering time and multiple strains.",
+        "Determination of Optimal Harvest Time in Cannabis sativa L. Based upon Stigma Color Transition (2025). Compared stigma-color stages with LC-MS cannabinoid measurements across 25 genotypes and found the visual rule useful as an approximation for many, but not all, genotypes.",
+        "Public wording does not equate trichome or stigma color with a universal chemical endpoint."
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific research supports developmental changes in trichome morphology and color and shows that stigma-color stages can correlate with cannabinoid trajectories. However, genotype, tissue position, environment, ongoing formation of new flowers/trichomes, sampling method, and analytical objective prevent one visual threshold from serving as a universal harvest rule."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-219-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-219-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-219-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-220",
+      "title": "Reproductive Records and Seed-Batch Documentation",
+      "canonicalFile": "content/encyclopedia/volume-11/lessons/thc-enc-220.json",
+      "prompts": [
+        "For \"Reproductive Records and Seed-Batch Documentation\", explain the mechanism behind this objective: Build a traceable reproductive record from parent identity and pollination through seed harvest, testing, storage, and progeny evaluation so biological observations remain connected to the correct seed lot. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A strain name is enough information to preserve a breeding population's identity\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create the cross and lot identifiers before material begins moving between pollination, harvest, cleaning, storage, and germination stages. Build a verification plan using the lesson's record set (Parent identities, Cross event, Seed harvest). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-220-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a traceable reproductive record from parent identity and pollination through seed harvest, testing, storage, and progeny evaluation so biological observations remain connected to the correct seed lot.",
+            "Use the lesson mechanism or workflow: Reproductive data are only useful when they remain attached to the correct biological material. In cannabis, pollen mobility, heterozygosity, asynchronous seed maturation, and repeated handling steps make chain-of-identity errors a major source of avoidable uncertainty.",
+            "Select a discriminating observation or measurement: Parent identities: Record stable seed-parent and pollen-parent accession/clone IDs, source, and any relevant generation or pedigree designation.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-220-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A strain name is enough information to preserve a breeding population's identity: A name alone does not establish genetic identity, provenance or continuity of a documented population.",
+            "Correct it using controlled lesson science: A complete breeding record distinguishes the seed parent from the pollen parent and links both to stable plant or accession identifiers. The cross record then follows the pollination event into seed maturation, harvest, cleaning, storage, germination testing, and progeny evaluation.",
+            "Apply the stated transfer limit: Record systems do not eliminate biological variation or prove parentage by themselves. They preserve what was observed and intended. Molecular parentage testing, seed-quality testing, and chemical analysis answer different questions and should be linked to the lot record when used rather than being replaced by labels or recollection.",
+            "Name a measurement that could distinguish the explanations: Cross event: Record unique cross ID, pollination date, pollen batch, receiving branch/plant, operator, containment method, and known contamination risks."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-220-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create the cross and lot identifiers before material begins moving between pollination, harvest, cleaning, storage, and germination stages.",
+            "Record a baseline and the intervention with the same method: Parent identities: Record stable seed-parent and pollen-parent accession/clone IDs, source, and any relevant generation or pedigree designation. | Cross event: Record unique cross ID, pollination date, pollen batch, receiving branch/plant, operator, containment method, and known contamination risks. | Seed harvest: Record harvest date, source plant/branch, seed-lot ID, maturity observations, seed count or weight, and cleaning or sorting steps.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Record systems do not eliminate biological variation or prove parentage by themselves. They preserve what was observed and intended. Molecular parentage testing, seed-quality testing, and chemical analysis answer different questions and should be linked to the lot record when used rather than being replaced by labels or recollection."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cannabis pollen, seed-maturity, and breeding literature consistently shows that developmental stage, handling history, genotype, and environment influence reproductive outcomes; traceable lot records are required to separate those variables in later evaluation.",
+        "Yılmaz G, Yıldırım C, Gür ND. (2025). Determination of Germination and Emergence Performance of Hemp (Cannabis sativa L.) Seeds at Different Maturity Stages. Demonstrates why maturity state should be recorded rather than inferred after harvest.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Demonstrates the importance of sample stage, preparation, storage history, and explicit viability testing in reproductive records.",
+        "Public documentation guidance distinguishes recorded identity from genetically verified parentage and keeps uncertainty visible."
+      ],
+      "evidenceLimits": [
+        "Record systems do not eliminate biological variation or prove parentage by themselves. They preserve what was observed and intended. Molecular parentage testing, seed-quality testing, and chemical analysis answer different questions and should be linked to the lot record when used rather than being replaced by labels or recollection."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-220-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-220-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-220-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

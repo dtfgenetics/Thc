@@ -1,0 +1,1829 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-044",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "f34c69e00ea6d245ccfc7c3cfe0e2079f1686a89ae4e2020d320b8d7d9da4501",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Photoperiod and Total Daily Photons — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_04_measurement-or-data-reference.png",
+      "candidateSha256": "458dd844db6615568e7e340fbbc09d93108cb76af55efb46144ed89cfe334edc",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Photoperiod and Total Daily Photons — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_05_comparison-or-contrast.png",
+      "candidateSha256": "9ce924547d626291ac1b47a1147c6d39ae13d31a2df4daf49e90168846fce8df",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Photoperiod and Total Daily Photons — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "6f03754ea0a8ec933c10c06c39f67b40b09e075cd6ad10ebb31cd7ad7675e9c9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Photoperiod and Total Daily Photons — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_07_environment-or-cultivation-context.png",
+      "candidateSha256": "54c6197256e34a0d04584471d9365d3ae7bcb960c2546de99e0ea41070b47641",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Photoperiod and Total Daily Photons — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_08_microscopy-or-detail-view.png",
+      "candidateSha256": "740f37310bc1c054d44c19f5843c854d3e78f265e44c2de6c1b23a052b582bf9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Photoperiod and Total Daily Photons — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_09_misconception-correction.png",
+      "candidateSha256": "124056a997a1dc94b872d6deb28c0f96d0d3a058a4fda6959f6bb892e3be4321",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Photoperiod and Total Daily Photons — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_10_summary-reference-graphic.png",
+      "candidateSha256": "b181dd7ab3d9c025594a9622ef2243f2983534be4634904e81d790221031dbd2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Photoperiod and Total Daily Photons — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_01_core-concept-overview.png",
+      "candidateSha256": "83594f4c0239af917a9f072ad38ac4ce69799361d7ecc45fa3ba5d77b79e33f8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Measuring Canopy Light Correctly — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "f10d9bcec8e46211500089fa1ff6414a9282e233fe3ac286a1fd3425e2aadf6f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Measuring Canopy Light Correctly — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "ad28a016da3d6ce4f0f734f96b8e2612357d024a70770cfc525f89e3f2252920",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Measuring Canopy Light Correctly — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_04_measurement-or-data-reference.png",
+      "candidateSha256": "1eb2fdde159b4c247538adb0604a04d6c76877010854e9e321c7c228a7753929",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Measuring Canopy Light Correctly — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_05_comparison-or-contrast.png",
+      "candidateSha256": "108cb0b7eb65e8f07f697762b2c3464d01472fcbb80dccefb585bb10ffaaed9d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Measuring Canopy Light Correctly — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "cc79fb20940f6cc03d6a1b510d7fe83b9b8885799e8bc55eef2e16cb6fc275cf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Measuring Canopy Light Correctly — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_07_environment-or-cultivation-context.png",
+      "candidateSha256": "70aaeb3bfcf451125638d2ea057733a625ea5f7a18c61b2b6a1ef43553fc0a6b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Measuring Canopy Light Correctly — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_08_microscopy-or-detail-view.png",
+      "candidateSha256": "b9d9d49e907c535baa3f510032c17302348379aee4e47c327e08d9db7d64aff8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Measuring Canopy Light Correctly — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_09_misconception-correction.png",
+      "candidateSha256": "96c73096685ae7d8f9dbb7b65e89c3789385ede504da7979ad667254448f382d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Measuring Canopy Light Correctly — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-105",
+      "visualTaskId": "THC-ENC-105:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Measuring Canopy Light Correctly",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Measuring Canopy Light Correctly. Objective: Design a repeatable canopy-light measurement procedure that controls sensor choice, orientation, geometry, timing, and canopy condition. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-105_10_summary-reference-graphic.png",
+      "candidateSha256": "55f520f0668563de7e6d84519299a8b68fe3af4947e23c10d75c6229ad5dcdb5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-105_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Measuring Canopy Light Correctly: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Measuring Canopy Light Correctly — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Quantum sensor",
+        "Cosine response",
+        "Spectral mismatch",
+        "Measurement plane"
+      ],
+      "accuracyRequirements": [
+        "A canopy measurement is a method, not just a meter reading. Select a sensor whose wavelength response matches the metric and source. Level it horizontally for downwelling top light unless the protocol intentionally measures another direction. Keep the operator, frame, cables, and leaves from shading or reflecting light onto the detector.",
+        "Allow fixtures to reach a stable operating state, document dimming and spectral channels, and use the same room boundary condition used during production. For sunlight or mixed lighting, timestamp readings or log continuously because conditions change faster than a manual grid can be completed.",
+        "Define the crop-relevant plane. An empty-bench commissioning map, an apical-canopy map, and measurements within a mature three-dimensional canopy answer different questions. Canopy height and architecture change through the cycle, so the grid and sensor position must be repeatable or explicitly re-referenced."
+      ],
+      "misconceptionGuards": [
+        "Hold the meter anywhere near the tops: Uncontrolled height and tilt can create differences larger than the treatment being evaluated.",
+        "Phone light apps are equivalent to quantum sensors: Camera responses and conversions are device- and spectrum-dependent and require validation."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0418"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_01_core-concept-overview.png",
+      "candidateSha256": "bef835506176c10607c290204c7558fcacc5a39de85e825ee9838f1bbd0b5ec9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Light Maps and Uniformity Metrics — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "ee13600e29387095e7080175a71b9e47b763cb599d63b2d82dc1efca39fb1799",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Light Maps and Uniformity Metrics — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "98654515ed2e52db8a76bbab44ca422bcfed1f65caae5b0722d6519dc6d1e066",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Light Maps and Uniformity Metrics — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_04_measurement-or-data-reference.png",
+      "candidateSha256": "a5ac2f537f416aaa256c5eeaf8c6800c9830c9daea8877c1152d92e20b4036e8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Light Maps and Uniformity Metrics — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_05_comparison-or-contrast.png",
+      "candidateSha256": "7cae74fd23e86e0e047212ea6c5a3b65da6ac550a309f5846cca56b4d273704a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Light Maps and Uniformity Metrics — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-106",
+      "visualTaskId": "THC-ENC-106:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Light Maps and Uniformity Metrics",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Light Maps and Uniformity Metrics. Objective: Create spatial light maps and report distribution with metrics that do not hide crop-relevant dark zones or hotspots. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-106_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "2247d1a0ec2580520b9be55cf7af9d854638beeafed1c83152ede1a981950f3d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-106_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Light Maps and Uniformity Metrics: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Light Maps and Uniformity Metrics — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Grid",
+        "Uniformity ratio",
+        "Coefficient of variation",
+        "Spatial interpolation"
+      ],
+      "accuracyRequirements": [
+        "A light map preserves location. Use a fixed coordinate system, consistent cell size, and a crop-relevant measurement plane. Include edges, corners, fixture seams, and known obstructions; a grid that samples only expected good areas is biased.",
+        "Mean PPFD alone can conceal a crop with damaging hotspots and unproductive lows. Report the raw grid plus minimum, maximum, median, mean, standard deviation or coefficient of variation, and a clearly defined uniformity ratio. Percentiles can be more stable than a single extreme when measurement density is high, but extremes still require investigation.",
+        "Comparisons require identical geometry and operating conditions. Mapping an empty room may commission the installation, while mapping a mature canopy evaluates a different optical system because leaves absorb, reflect, and redistribute photons. Version each map with fixture layout and canopy state."
+      ],
+      "misconceptionGuards": [
+        "Average PPFD proves uniformity: Different distributions can have the same mean.",
+        "Minimum divided by maximum is the universal metric: Multiple definitions are used; the formula and sampling scheme must accompany the number."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0419"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

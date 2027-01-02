@@ -1,0 +1,1855 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-088",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-209",
+      "visualTaskId": "THC-ENC-209:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Pollen Release, Transport, and Deposition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Pollen Release, Transport, and Deposition. Objective: Explain how cannabis pollen moves from anthers through air to receiving surfaces, distinguish local contamination from long-distance atmospheric transport, and replace fixed isolation-distance claims with risk-based monitoring. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-209_09_misconception-correction.png",
+      "candidateSha256": "f2fd0c738493f0509a3a660ae64e6042f762add146e73eb59cadfcdc261cb4a8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-209_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Pollen Release, Transport, and Deposition: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Pollen Release, Transport, and Deposition — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "anemophily",
+        "deposition",
+        "dispersal kernel",
+        "turbulence",
+        "source strength"
+      ],
+      "accuracyRequirements": [
+        "Cannabis is primarily wind pollinated. Once mature anthers release pollen, grains can be carried by ventilation or natural wind and later deposited on receptive flowers or other surfaces.",
+        "Pollen concentration generally declines with distance from a source, but the decline is not a simple fixed-radius boundary. Source size, release height, atmospheric stability, turbulence, wind direction, terrain, vegetation, buildings, and weather alter transport and deposition.",
+        "Large-scale modeling published in 2024 showed that cannabis pollen can participate in long-range atmospheric transport and that seasonal and meteorological conditions influence dispersal. The study supports treating cross-pollination risk as a probability distribution rather than a guaranteed safe distance."
+      ],
+      "misconceptionGuards": [
+        "Cannabis pollen falls straight down near the male plant: Air movement can carry grains away from the source before deposition.",
+        "There is one universal isolation distance beyond which cross-pollination is impossible: Transport and deposition vary with meteorology, terrain and source characteristics; distance alone cannot guarantee exclusion."
+      ],
+      "sourceAnchors": [
+        "Nimmala M., Ross S.D., Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. DOI 10.1038/s41598-024-70633-x. Supports meteorology-dependent windborne transport and long-range dispersal modeling; it does not provide a universal fertilization distance.",
+        "The study and cited field literature support treating cross-pollination risk as source-pathway-recipient probability rather than as one guaranteed isolation radius.",
+        "Deposition and airborne transport are not treated as proof of successful fertilization; pollen viability, stigma receptivity, and local conditions remain separate requirements."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0043"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-209",
+      "visualTaskId": "THC-ENC-209:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Pollen Release, Transport, and Deposition",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Pollen Release, Transport, and Deposition. Objective: Explain how cannabis pollen moves from anthers through air to receiving surfaces, distinguish local contamination from long-distance atmospheric transport, and replace fixed isolation-distance claims with risk-based monitoring. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-209_10_summary-reference-graphic.png",
+      "candidateSha256": "dcebec947f625a00d34d4ffb7c83576896b9855d37f4adc91bf9eb12693de4b9",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-209_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Pollen Release, Transport, and Deposition: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Pollen Release, Transport, and Deposition — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "anemophily",
+        "deposition",
+        "dispersal kernel",
+        "turbulence",
+        "source strength"
+      ],
+      "accuracyRequirements": [
+        "Cannabis is primarily wind pollinated. Once mature anthers release pollen, grains can be carried by ventilation or natural wind and later deposited on receptive flowers or other surfaces.",
+        "Pollen concentration generally declines with distance from a source, but the decline is not a simple fixed-radius boundary. Source size, release height, atmospheric stability, turbulence, wind direction, terrain, vegetation, buildings, and weather alter transport and deposition.",
+        "Large-scale modeling published in 2024 showed that cannabis pollen can participate in long-range atmospheric transport and that seasonal and meteorological conditions influence dispersal. The study supports treating cross-pollination risk as a probability distribution rather than a guaranteed safe distance."
+      ],
+      "misconceptionGuards": [
+        "Cannabis pollen falls straight down near the male plant: Air movement can carry grains away from the source before deposition.",
+        "There is one universal isolation distance beyond which cross-pollination is impossible: Transport and deposition vary with meteorology, terrain and source characteristics; distance alone cannot guarantee exclusion."
+      ],
+      "sourceAnchors": [
+        "Nimmala M., Ross S.D., Foroutan H. (2024). Cannabis pollen dispersal across the United States. Scientific Reports 14:20605. DOI 10.1038/s41598-024-70633-x. Supports meteorology-dependent windborne transport and long-range dispersal modeling; it does not provide a universal fertilization distance.",
+        "The study and cited field literature support treating cross-pollination risk as source-pathway-recipient probability rather than as one guaranteed isolation radius.",
+        "Deposition and airborne transport are not treated as proof of successful fertilization; pollen viability, stigma receptivity, and local conditions remain separate requirements."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-031"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0043"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_01_core-concept-overview.png",
+      "candidateSha256": "7b246b7eae043bb5446c4f3cfeaad039e81a34210227b8ce0ab5ef82a9155e21",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "675a724af2ff9299137693c8ac3c59b75b0bd5d999aba7483bcc6a24f22f356f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "e1c6987bbeb9dbc4b784d437557e5ae1f5ac7587f4294758726527343ef8a953",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_04_measurement-or-data-reference.png",
+      "candidateSha256": "1c9916cf5d61eeb5623cdcc0b0ecf240d13903286f83a44620ff891808dbb53a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_05_comparison-or-contrast.png",
+      "candidateSha256": "2d1cc5f0a00252991528ec51198b406e9e613b97fec18168dd45f284dbf0ed75",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "3e1eb2aef83c701f296ed41428bfdbce87fdb9e620afd1589e2a582075a85916",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_07_environment-or-cultivation-context.png",
+      "candidateSha256": "92e7b45ab9e20a15cea678e3228629383a526503cb15e3f4dbb955d7db78396f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_08_microscopy-or-detail-view.png",
+      "candidateSha256": "a32e14e881ea5d0ea8fc1c667b10c37e50162f991b1861fed783eebe1314dcde",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_09_misconception-correction.png",
+      "candidateSha256": "84b4f26353042e4a289e490d4b0582d5de6fa8ee17aba06fb3098ee10fbf11e0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-210",
+      "visualTaskId": "THC-ENC-210:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Female Floral Development and Stigma Receptivity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Female Floral Development and Stigma Receptivity. Objective: Describe development of pistillate cannabis flowers, explain the role of stigmas in receiving pollen, and separate visible stigma appearance from direct proof of reproductive receptivity or whole-flower maturity. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-210_10_summary-reference-graphic.png",
+      "candidateSha256": "176493d9ffabee1a2613f76ff66684e0e81a435dd9d92d439d704ecfc8586ac7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-210_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Female Floral Development and Stigma Receptivity: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Female Floral Development and Stigma Receptivity — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pistillate flower",
+        "stigma",
+        "style",
+        "ovary",
+        "receptivity"
+      ],
+      "accuracyRequirements": [
+        "Female cannabis flowers are small pistillate flowers grouped within the inflorescence. Their exposed stigmatic branches are the structures most readily seen by growers, but they are only one part of a reproductive unit that also includes enclosed ovarian and ovular tissues.",
+        "Successful pollination begins when compatible viable pollen reaches a stigma under suitable physiological conditions. Adhesion and germination are followed by pollen-tube growth toward the ovule before fertilization can occur.",
+        "Stigma receptivity is a physiological trait, not simply a color category. Browning, curling, or age-related change can accompany development, pollination, injury, environmental exposure, or senescence, so visual stigma appearance alone cannot prove whether fertilization has occurred."
+      ],
+      "misconceptionGuards": [
+        "White stigmas always mean maximum receptivity and brown stigmas always mean zero receptivity: Color is not a definitive measure of physiological receptivity.",
+        "Stigma color alone can prove that a flower was pollinated: Color changes can reflect development, injury or senescence as well as pollination."
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Holmes JE. (2020). Hermaphroditism in Marijuana (Cannabis sativa L.) Inflorescences – Impact on Floral Morphology, Seed Formation, Progeny Sex Ratios, and Genetic Variation. Frontiers in Plant Science 11:718. doi:10.3389/fpls.2020.00718. Cannabis-specific floral morphology and seed-formation evidence; it does not define a universal stigma-receptivity window.",
+        "Wizenberg SB, Dang M, Campbell LG. (2022). Methods for characterizing pollen fitness in Cannabis sativa L. PLOS ONE 17(7):e0270799. doi:10.1371/journal.pone.0270799. Cannabis-specific evidence distinguishing pollen viability and non-abortion measures; successful reproduction requires competent pollen as well as receptive female tissue.",
+        "Gaudet D et al. (2020). Development and Optimization of a Germination Assay and Long-Term Storage for Cannabis sativa Pollen. Plants 9(5):665. doi:10.3390/plants9050665. Cannabis pollen germination evidence used for reproductive-mechanism context; visible stigma color alone is not treated as proof of fertilization or receptivity."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0044"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_01_core-concept-overview.png",
+      "candidateSha256": "17310816d9a47e9974100177244d944a05455552966f90069dd88843b337d0c0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Fertilization and Early Embryo Development — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "90ea405bf35d87b1e2b1043b62c7260bd0d9b3f0585b8cbd905fc122276c1d7a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Fertilization and Early Embryo Development — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "782cb5e4af9ed9daed78f4644161cf0a591e632d5c02f6b5e20078ab946ecd94",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Fertilization and Early Embryo Development — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_04_measurement-or-data-reference.png",
+      "candidateSha256": "82e71293eb23b114700b8d74d8893c9a25ab534f8074831a2aa8e4b1d7e1549f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Fertilization and Early Embryo Development — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_05_comparison-or-contrast.png",
+      "candidateSha256": "61f067c2fc4f5fd500f1122da6657038943e27fb3bbf4baf2ba52efba319ca07",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Fertilization and Early Embryo Development — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "82897c1fe743af1d62812b3b5760f96abfac6fbd52f41ad5639e14263814af89",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Fertilization and Early Embryo Development — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_07_environment-or-cultivation-context.png",
+      "candidateSha256": "ba960a8fef17fad7d57cbe4c328bc013ae614c2f8abf86905d5e7131f9442ac8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Fertilization and Early Embryo Development — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_08_microscopy-or-detail-view.png",
+      "candidateSha256": "023f6596f753fbb9be3650dd0f887b72834052fb54072d878bedc12c5afb8735",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Fertilization and Early Embryo Development — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_09_misconception-correction.png",
+      "candidateSha256": "82b9a7f3febfa94187c8cf6578e2132d3f283ca7c05c6d0fbcb8fae0a1405ff5",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Fertilization and Early Embryo Development — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-211",
+      "visualTaskId": "THC-ENC-211:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Fertilization and Early Embryo Development",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Fertilization and Early Embryo Development. Objective: Follow the reproductive sequence from compatible pollen germination through pollen-tube growth, fertilization, embryo and endosperm initiation, and early seed development without treating pollen contact as equivalent to completed fertilization. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-211_10_summary-reference-graphic.png",
+      "candidateSha256": "b60e194d132a6f91ae3f6e9b6ae30d5a532837874058ad46c64b837e5cd215f2",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-211_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Fertilization and Early Embryo Development: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Fertilization and Early Embryo Development — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "pollen tube",
+        "fertilization",
+        "double fertilization",
+        "embryo",
+        "endosperm"
+      ],
+      "accuracyRequirements": [
+        "Pollination and fertilization are separate events. Pollination places pollen on a receptive stigma; successful reproduction still requires pollen hydration and germination, pollen-tube growth, gamete delivery, fertilization, and continued seed development.",
+        "Cannabis is a flowering plant and follows the angiosperm pattern of double fertilization. The resulting embryo and supporting seed tissues develop inside the fertilized ovule while surrounding maternal tissues form the mature seed covering and associated fruit structures.",
+        "Not every deposited pollen grain produces a seed. Pollen viability, compatibility, stigma condition, pollen-tube performance, ovule status, environment, genotype, and later embryo survival can all affect the final outcome."
+      ],
+      "misconceptionGuards": [
+        "Pollen touching a stigma means fertilization is complete: Pollination precedes pollen-tube growth, gamete delivery and fertilization.",
+        "Every viable pollen grain that lands on a female flower becomes a seed: Compatibility, ovule condition and subsequent development influence seed formation."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Provides direct cannabis evidence that successful pollination/fertilization changes subsequent inflorescence development and chemistry.",
+        "Cannabis-specific pollen studies establish functional germination as a prerequisite distinct from simple grain presence; general angiosperm reproductive biology provides the conserved double-fertilization mechanism.",
+        "Exact pollen-tube and embryo-stage timing is not presented as universal because cultivar-resolved cannabis developmental datasets remain sparse."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-032",
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0087"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-212",
+      "visualTaskId": "THC-ENC-212:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Seedless Flower Production as Pollen Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Seedless Flower Production as Pollen Exclusion. Objective: Explain seedless cannabis flower production as the biological consequence of preventing effective pollination and fertilization, and describe the documented developmental and chemical differences between fertilized and unfertilized inflorescences without turning them into universal potency claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-212_01_core-concept-overview.png",
+      "candidateSha256": "806d4c1a8c498ba179c9033c48e508e1fa93d3732785dcdc72cbc80ba5b73afe",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-212_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Seedless Flower Production as Pollen Exclusion: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Seedless Flower Production as Pollen Exclusion — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "sinsemilla",
+        "pollen exclusion",
+        "fertilized flower",
+        "resource allocation",
+        "secondary metabolite"
+      ],
+      "accuracyRequirements": [
+        "Seedless cannabis flower is not a separate sex or botanical flower type. It results when pistillate flowers develop without successful fertilization, usually because viable pollen is excluded from receptive flowers.",
+        "Direct cannabis research has shown that fertilization can substantially reduce accumulation of many phytocannabinoids in the tested chemovars and can alter terpenoid accumulation. The magnitude and pattern were compound- and chemovar-dependent, so one study should not be converted into a universal percentage loss for every genotype.",
+        "Fertilization redirects reproductive development toward seed formation. Unfertilized flowers continue their own developmental program without investing in embryos and mature seeds, which contributes to the production differences observed between seeded and seedless inflorescences."
+      ],
+      "misconceptionGuards": [
+        "Sinsemilla is a special female strain or sex category: Seedlessness describes a reproductive outcome rather than a distinct botanical sex or strain.",
+        "Starting with female plants guarantees seedless flowers: Pistillate flowers can form seeds following successful fertilization."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Directly compared fertilized and unfertilized cannabis inflorescences and found substantial phytocannabinoid reductions with more variable terpenoid responses.",
+        "Oregon State University Extension, Hemp sex-ed: A primer on pollination. Explains the production conflict between pollen-producing seed systems and pollen-exclusion flower systems and emphasizes unintended transfer risk.",
+        "Public wording avoids universal potency-loss percentages because fertilization responses were chemovar- and compound-dependent."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0088"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-212",
+      "visualTaskId": "THC-ENC-212:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Seedless Flower Production as Pollen Exclusion",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Seedless Flower Production as Pollen Exclusion. Objective: Explain seedless cannabis flower production as the biological consequence of preventing effective pollination and fertilization, and describe the documented developmental and chemical differences between fertilized and unfertilized inflorescences without turning them into universal potency claims. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-212_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "f026b59da126c765a5e933bdd3cc8a24f7cc3a3a4a0fc1db657d893707c10d9f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-212_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Seedless Flower Production as Pollen Exclusion: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Seedless Flower Production as Pollen Exclusion — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "sinsemilla",
+        "pollen exclusion",
+        "fertilized flower",
+        "resource allocation",
+        "secondary metabolite"
+      ],
+      "accuracyRequirements": [
+        "Seedless cannabis flower is not a separate sex or botanical flower type. It results when pistillate flowers develop without successful fertilization, usually because viable pollen is excluded from receptive flowers.",
+        "Direct cannabis research has shown that fertilization can substantially reduce accumulation of many phytocannabinoids in the tested chemovars and can alter terpenoid accumulation. The magnitude and pattern were compound- and chemovar-dependent, so one study should not be converted into a universal percentage loss for every genotype.",
+        "Fertilization redirects reproductive development toward seed formation. Unfertilized flowers continue their own developmental program without investing in embryos and mature seeds, which contributes to the production differences observed between seeded and seedless inflorescences."
+      ],
+      "misconceptionGuards": [
+        "Sinsemilla is a special female strain or sex category: Seedlessness describes a reproductive outcome rather than a distinct botanical sex or strain.",
+        "Starting with female plants guarantees seedless flowers: Pistillate flowers can form seeds following successful fertilization."
+      ],
+      "sourceAnchors": [
+        "Lipson Feder C et al. (2021). Fertilization Following Pollination Predominantly Decreases Phytocannabinoids Accumulation and Alters the Accumulation of Terpenoids in Cannabis Inflorescences. Frontiers in Plant Science 12:753847. Directly compared fertilized and unfertilized cannabis inflorescences and found substantial phytocannabinoid reductions with more variable terpenoid responses.",
+        "Oregon State University Extension, Hemp sex-ed: A primer on pollination. Explains the production conflict between pollen-producing seed systems and pollen-exclusion flower systems and emphasizes unintended transfer risk.",
+        "Public wording avoids universal potency-loss percentages because fertilization responses were chemovar- and compound-dependent."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-065"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0088"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

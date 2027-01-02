@@ -7,8 +7,22 @@ const batchArg=process.argv.find(x=>/^\d+$/.test(x))||process.env.ENCYCLOPEDIA_V
 const batchNo=String(Number(batchArg)).padStart(3,'0');
 const packetPath=path.join(root,'content','encyclopedia','visual-production-batches',`batch-${batchNo}.json`);
 const outDir=path.join(root,'build','encyclopedia-visual-candidates',`batch-${batchNo}`);
+const nothingToAdd=message=>{
+  console.log('Nothing to add: '+message);
+  process.exit(0);
+};
+if(!fs.existsSync(packetPath)){
+  const indexPath=path.join(path.dirname(packetPath),'index.json');
+  if(fs.existsSync(indexPath)){
+    const index=JSON.parse(fs.readFileSync(indexPath,'utf8'));
+    if(index?.batchCount===0&&index?.visualTaskCount===0&&index?.artworkNeededCount===0&&Array.isArray(index.batches)&&index.batches.length===0)
+      nothingToAdd('no pending artwork batches.');
+  }
+}
 if(!fs.existsSync(packetPath)) throw new Error(`Production packet not found: ${packetPath}`);
 const packet=JSON.parse(fs.readFileSync(packetPath,'utf8'));
+if(Array.isArray(packet.items)&&packet.items.length===0)
+  nothingToAdd('visual production batch '+String(packet.batchId||batchNo)+' is empty.');
 fs.rmSync(outDir,{recursive:true,force:true});
 fs.mkdirSync(outDir,{recursive:true});
 

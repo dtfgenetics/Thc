@@ -53,17 +53,17 @@ const visualAssetRoot=path.join(root,'site','wordpress','assets','infographics')
 const visualMapRoot=path.join(root,'site','wordpress','education','encyclopedia');
 const curatedVisualById=new Map();
 if(fs.existsSync(visualMapRoot)){
-  for(const name of fs.readdirSync(visualMapRoot).filter(name=>/^volume\\d+-visual-map\\.json$/i.test(name)).sort()){
+  for(const name of fs.readdirSync(visualMapRoot).filter(name=>/^volume\d+-visual-map\.json$/i.test(name)).sort()){
     const doc=JSON.parse(fs.readFileSync(path.join(visualMapRoot,name),'utf8'));
     for(const item of arr(doc.items)){
-      if(/^THC-ENC-\\d{3,}$/.test(String(item?.id||'')))curatedVisualById.set(item.id,{...item,mapFile:name});
+      if(/^THC-ENC-\d{3,}$/.test(String(item?.id||'')))curatedVisualById.set(item.id,{...item,mapFile:name});
     }
   }
 }
 const visualCandidatesById=new Map();
 if(fs.existsSync(visualAssetRoot)){
-  for(const name of fs.readdirSync(visualAssetRoot).filter(name=>/\\.(?:png|jpe?g|webp)$/i.test(name)).sort()){
-    const match=name.match(/^(THC-ENC-\\d{3,})(?:_|\\b)/i);if(!match)continue;
+  for(const name of fs.readdirSync(visualAssetRoot).filter(name=>/\.(?:png|jpe?g|webp)$/i.test(name)).sort()){
+    const match=name.match(/^(THC-ENC-\d{3,})(?:_|\b)/i);if(!match)continue;
     const id=match[1].toUpperCase();const rows=visualCandidatesById.get(id)||[];rows.push(name);visualCandidatesById.set(id,rows);
   }
 }

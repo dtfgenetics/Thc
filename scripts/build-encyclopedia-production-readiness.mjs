@@ -6,6 +6,7 @@ import { approvedVisualInventory, uniqueApprovedVisuals } from './lib/encycloped
 import { loadEncyclopediaRegistry } from './lib/encyclopedia-registry.mjs';
 import { indexArtifact } from './lib/encyclopedia-readiness-integrity.mjs';
 
+import { curatedVisualInventory, mergeCuratedVisuals } from './lib/encyclopedia-curated-visuals.mjs';
 const root = process.cwd();
 const outPath = path.join(root,'data','encyclopedia-production-readiness.json');
 const registryState = loadEncyclopediaRegistry(root);
@@ -32,6 +33,7 @@ const evidenceById = byId(evidence.lessons,'evidence tracking');
 const rationaleById = byId(rationales.lessons,'assessment rationale');
 const visualById = byId(visuals.items,'visual briefs');
 const approvedVisualById = approvedVisualInventory(root, arr(approvedVisuals.assets));
+const curatedVisualById = curatedVisualInventory(root, registryState.entries);
 const sourceById = byId(sourceQueue.lessons || sourceQueue.items || [],'source resolution');
 const priorityById = byId(evidencePriority.lessons || [],'evidence priority');
 
@@ -49,8 +51,12 @@ const lessons = ids.map(id => {
   const e = evidenceById.get(id) || {};
   const r = rationaleById.get(id) || {};
   const v = visualById.get(id) || {};
-  const visualAssets = approvedVisualById.get(id) || [];
-  const uniqueAssets = uniqueApprovedVisuals(visualAssets);
+  const ledgerVisualAssets = approvedVisualById.get(id) || [];
+  const curatedVisual = curatedVisualById.get(id);
+  const uniqueAssets = mergeCuratedVisuals(uniqueApprovedVisuals(ledgerVisualAssets), curatedVisual);
+  const visualAssets = curatedVisual && uniqueAssets.includes(curatedVisual)
+    ? [...ledgerVisualAssets, curatedVisual]
+    : ledgerVisualAssets;
   const av = uniqueAssets[0] || visualAssets[0] || {};
   const q = sourceById.get(id) || {};
   const p = priorityById.get(id) || {};
@@ -133,7 +139,13 @@ const lessons = ids.map(id => {
       approvedAssetBytes:Number(av.bytes || 0) || null,
       accuracyReview:v.accuracyReview || null,
       accessibilityReview:v.accessibilityReview || null,
-      assetQaStatus:av.assetQaStatus || v.assetQaStatus || null
+      assetQaStatus:av.assetQaStatus || v.assetQaStatus || null,
+      ...(curatedVisual ? {curatedVisual:{
+        repositoryPath:curatedVisual.repositoryPath,
+        sourceMap:curatedVisual.sourceMap,
+        sha256:curatedVisual.sha256,
+        integrityBasis:curatedVisual.integrityBasis
+      }} : {})
     },
     assessment:{
       promptCount:arr(r.prompts).length,
@@ -220,6 +232,7 @@ const output = {
     evidenceReviewed:count(x=>x.evidence.claimEvidenceReviewed),
     evidenceComplete:count(x=>x.evidence.claimEvidenceComplete && x.evidence.sourcesResolved),
     visualApproved:count(x=>x.visual.approved),
+    curatedVisuals:count(x=>Boolean(x.visual.curatedVisual)),
     rationaleReviewed:count(x=>x.assessment.reviewed),
     publicationAuthorized:count(x=>x.publication.authorized),
     releaseReady:count(x=>x.state==='release_ready'),

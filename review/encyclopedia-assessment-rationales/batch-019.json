@@ -1,0 +1,1994 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-019",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-361",
+      "title": "Site Selection and Production Goals",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-361.json",
+      "prompts": [
+        "For \"Site Selection and Production Goals\", explain the mechanism behind this objective: Evaluate an outdoor or protected-cultivation site by matching lawful production goals to climate, soil, water, access, contamination, infrastructure, and risk. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A sunny field is automatically a good cannabis site.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a written site decision before purchasing infrastructure or planting. Rank limiting factors, define what can be corrected, identify what requires professional design or testing, and reject sites whose legal, water, contamination, access, or drainage risks cannot be controlled. Build a verification plan using the lesson's record set (Site coordinates and boundaries; lawful use and crop goal; soil map units and field samples; water source, quantity and quality; slope/aspect; shade and wind map; flood/frost history; neighboring crops and chemical use; wildlife routes; utilities; worker access; emergency and postharvest routes; unresolved risks and approver.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-361-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate an outdoor or protected-cultivation site by matching lawful production goals to climate, soil, water, access, contamination, infrastructure, and risk.",
+            "Use the lesson mechanism or workflow: A cultivation site is a biological environment, a logistics system, and a risk boundary. The same parcel can be suitable for fiber, grain, seed, nursery stock, or unpollinated flower under one management plan and unsuitable under another. Start with the intended crop, cultivar type, planting and harvest window, quality specification, testing obligations, labor model, irrigation demand, security, and postharvest capacity.",
+            "Select a discriminating observation or measurement: Before evaluating site selection and production goals, record the site, crop, and measurement context, including Site coordinates and boundaries, lawful use and crop goal, soil map units and field samples, water source, quantity and quality. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-361-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A sunny field is automatically a good cannabis site: Sun exposure alone does not establish site suitability. Soil drainage, water availability, wind exposure, contamination history, crop requirements, worker safety and lawful access can independently constrain the suitability of a parcel.",
+            "Correct it using controlled lesson science: Site selection must separate mapped information from field verification. Climate normals, soil surveys, topography, aerial imagery, and water records are useful screening tools, but they cannot reveal every compacted layer, perched water table, contaminated fill area, frost pocket, broken drain, neighboring pollen source, pesticide drift pathway, wildlife route, or smoke exposure. Walk the site during wet and dry conditions and inspect access, slopes, drainage outlets, wind exposure, shade, utility corridors, neighboring land use, and emergency routes.",
+            "Apply the stated transfer limit: No universal site score applies across crop goals, jurisdictions, soils, climates, structures, and product specifications. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track slope/aspect, shade and wind map, flood/frost history, neighboring crops and chemical use, wildlife routes together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-361-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a written site decision before purchasing infrastructure or planting. Rank limiting factors, define what can be corrected, identify what requires professional design or testing, and reject sites whose legal, water, contamination, access, or drainage risks cannot be controlled. Separate documented observations from assumptions about the parcel. Record the source, date, scale and uncertainty of each finding, and distinguish an unresolved concern from a verified defect. Where evidence is incomplete, identify the responsible specialist and the information needed before an irreversible decision is made.",
+            "Record a baseline and the intervention with the same method: Before evaluating site selection and production goals, record the site, crop, and measurement context, including Site coordinates and boundaries, lawful use and crop goal, soil map units and field samples, water source, quantity and quality. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track slope/aspect, shade and wind map, flood/frost history, neighboring crops and chemical use, wildlife routes together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document utilities, worker access, emergency and postharvest routes, unresolved risks and approver. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: No universal site score applies across crop goals, jurisdictions, soils, climates, structures, and product specifications. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-033"
+      ],
+      "evidenceLimits": [
+        "No universal site score applies across crop goals, jurisdictions, soils, climates, structures, and product specifications. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-361-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-361-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-361-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-362",
+      "title": "Latitude, Daylength, and Seasonal Flowering",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-362.json",
+      "prompts": [
+        "For \"Latitude, Daylength, and Seasonal Flowering\", explain the mechanism behind this objective: Explain how latitude, date, twilight, cultivar genetics, and plant history interact to control seasonal flowering. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All photoperiod cannabis begins flowering at exactly 12 hours of light.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build a location-specific flowering record rather than copying a generic calendar. Trial unfamiliar genetics in small numbers, record first preflowers and first sustained floral development, and protect dark periods from artificial light where photoperiod sensitivity matters. Build a verification plan using the lesson's record set (Latitude/longitude; sunrise/sunset and civil twilight; horizon obstruction; artificial-night-light sources; cultivar/source/propagation mode; transplant date; node and age; first preflower; first sustained flower; sex expression; weather; frost and harvest dates.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-362-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how latitude, date, twilight, cultivar genetics, and plant history interact to control seasonal flowering.",
+            "Use the lesson mechanism or workflow: Cannabis flowering is controlled by genetics interacting with the daily light-dark cycle. Many cultivars are quantitative short-day plants: flowering becomes faster or more complete as daylength falls below a cultivar-dependent threshold. The threshold is not universally 12 hours. Controlled studies have found meaningful differences among cultivars and responses to changes as small as minutes near a critical photoperiod. Low-intensity civil twilight can also be biologically effective.",
+            "Select a discriminating observation or measurement: Before evaluating latitude, daylength, and seasonal flowering, record the site, crop, and measurement context, including Latitude/longitude, sunrise/sunset and civil twilight, horizon obstruction, artificial-night-light sources. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-362-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All photoperiod cannabis begins flowering at exactly 12 hours of light: Photoperiodic sensitivity varies among genotypes and developmental states. A single numerical threshold does not describe every population.",
+            "Correct it using controlled lesson science: Latitude changes the seasonal daylength curve, but latitude alone does not provide the date of flowering. Local horizon obstruction, artificial light at night, cloud cover, transplant age, plant size, sex expression, photoperiod history, and cultivar identity can shift observed timing. Cultivars sold under the same name can differ genetically and respond differently.",
+            "Apply the stated transfer limit: Critical photoperiod values are cultivar-, method-, intensity-, stage-, and history-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track cultivar/source/propagation mode, transplant date, node and age, first preflower together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-362-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build a location-specific flowering record rather than copying a generic calendar. Trial unfamiliar genetics in small numbers, record first preflowers and first sustained floral development, and protect dark periods from artificial light where photoperiod sensitivity matters.",
+            "Record a baseline and the intervention with the same method: Before evaluating latitude, daylength, and seasonal flowering, record the site, crop, and measurement context, including Latitude/longitude, sunrise/sunset and civil twilight, horizon obstruction, artificial-night-light sources. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track cultivar/source/propagation mode, transplant date, node and age, first preflower together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document first sustained flower, sex expression, weather, frost and harvest dates. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Critical photoperiod values are cultivar-, method-, intensity-, stage-, and history-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-005",
+        "V19-SRC-006",
+        "V19-SRC-003"
+      ],
+      "evidenceLimits": [
+        "Critical photoperiod values are cultivar-, method-, intensity-, stage-, and history-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-362-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-362-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-362-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-363",
+      "title": "Climate Normals and Local Weather Records",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-363.json",
+      "prompts": [
+        "For \"Climate Normals and Local Weather Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A 30-year average predicts this year’s weather.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create seasonal thresholds for preparation, warning, action, and recovery. Use forecasts for immediate decisions, normals for planning, and local observations to verify what the crop actually experienced. Build a verification plan using the lesson's record set (Reference station and period; site sensors and positions; calibration/verification; hourly temperature/RH/dew point; rainfall amount/intensity; wind/gust/direction; solar radiation or DLI; leaf wetness; frost/hail/smoke events; missing data; actions and crop response.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-363-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use long-term climate baselines and site weather records without confusing averages with guarantees.",
+            "Use the lesson mechanism or workflow: Climate normals summarize long-term observations, commonly over 30 years. They help compare sites and seasons, but an average monthly temperature or rainfall total does not show the timing, intensity, or sequence that plants experience. Two seasons with the same rainfall can differ biologically if one receives gentle weekly rain and the other receives one storm followed by drought.",
+            "Select a discriminating observation or measurement: Before evaluating climate normals and local weather records, record the site, crop, and measurement context, including Reference station and period, site sensors and positions, calibration/verification, hourly temperature/RH/dew point. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-363-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A 30-year average predicts this year’s weather: A thirty-year normal describes a historical reference period. It is not a prediction of the precise sequence of future weather events.",
+            "Correct it using controlled lesson science: For outdoor cultivation, important variables include minimum and maximum temperature, frost dates, heat waves, rainfall intensity and duration, dew and leaf-wetness periods, solar radiation, wind speed and gusts, humidity, hail, smoke, and drought status. Percentiles and extremes are often more useful for risk planning than means. A site weather station adds local detail but must be installed, maintained, and interpreted correctly.",
+            "Apply the stated transfer limit: Station records may not represent canopy, soil, slope, tunnel, or greenhouse microclimates. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track rainfall amount/intensity, wind/gust/direction, solar radiation or DLI, leaf wetness together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-363-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create seasonal thresholds for preparation, warning, action, and recovery. Use forecasts for immediate decisions, normals for planning, and local observations to verify what the crop actually experienced.",
+            "Record a baseline and the intervention with the same method: Before evaluating climate normals and local weather records, record the site, crop, and measurement context, including Reference station and period, site sensors and positions, calibration/verification, hourly temperature/RH/dew point. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track rainfall amount/intensity, wind/gust/direction, solar radiation or DLI, leaf wetness together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document frost/hail/smoke events, missing data, actions and crop response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Station records may not represent canopy, soil, slope, tunnel, or greenhouse microclimates. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-009",
+        "V19-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Station records may not represent canopy, soil, slope, tunnel, or greenhouse microclimates. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-363-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-363-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-363-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-364",
+      "title": "Microclimates, Slope, Aspect, and Cold-Air Drainage",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-364.json",
+      "prompts": [
+        "For \"Microclimates, Slope, Aspect, and Cold-Air Drainage\", explain the mechanism behind this objective: Predict and verify small-scale temperature, radiation, wind, and moisture differences across a site. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The lowest point is always the warmest because heat rises.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Place sensitive cultivars, nurseries, tunnels, and harvest-critical blocks where frost, wind, and wetness risk can be managed. Avoid locating drainage obstructions or dense barriers where cold air and moisture need to move. Build a verification plan using the lesson's record set (Elevation and contour map; slope/aspect; sunrise/sunset obstruction; soil/surface cover; wind barriers; nighttime temperature transects; frost occurrence; dew/leaf-wetness duration; canopy and soil temperature; drainage path; corrective action.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-364-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Predict and verify small-scale temperature, radiation, wind, and moisture differences across a site.",
+            "Use the lesson mechanism or workflow: Microclimate is the environment experienced at the crop rather than at a regional weather station. Elevation differences of only a few meters, slope direction, nearby trees, buildings, water, soil color, surface cover, and wind exposure can change temperature, humidity, radiation, and wetness.",
+            "Select a discriminating observation or measurement: Before evaluating microclimates, slope, aspect, and cold-air drainage, record the site, crop, and measurement context, including Elevation and contour map, slope/aspect, sunrise/sunset obstruction, soil/surface cover. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-364-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The lowest point is always the warmest because heat rises: Cooler air can be denser than neighboring warmer air and collect in depressions; the local temperature pattern depends on terrain and atmospheric conditions.",
+            "Correct it using controlled lesson science: At night, exposed surfaces radiate heat and cool. Dense cold air can move downslope and collect in low areas, creating frost pockets even when a nearby station remains above freezing. South- and west-facing slopes in the Northern Hemisphere commonly receive more afternoon energy, while north-facing slopes may remain cooler and wetter. These patterns reverse with hemisphere and are modified by terrain and shading.",
+            "Apply the stated transfer limit: Microclimate patterns change with canopy size, season, soil moisture, wind direction, structures, and land management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track wind barriers, nighttime temperature transects, frost occurrence, dew/leaf-wetness duration together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-364-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Place sensitive cultivars, nurseries, tunnels, and harvest-critical blocks where frost, wind, and wetness risk can be managed. Avoid locating drainage obstructions or dense barriers where cold air and moisture need to move.",
+            "Record a baseline and the intervention with the same method: Before evaluating microclimates, slope, aspect, and cold-air drainage, record the site, crop, and measurement context, including Elevation and contour map, slope/aspect, sunrise/sunset obstruction, soil/surface cover. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track wind barriers, nighttime temperature transects, frost occurrence, dew/leaf-wetness duration together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document canopy and soil temperature, drainage path, corrective action. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Microclimate patterns change with canopy size, season, soil moisture, wind direction, structures, and land management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-004",
+        "V19-SRC-023"
+      ],
+      "evidenceLimits": [
+        "Microclimate patterns change with canopy size, season, soil moisture, wind direction, structures, and land management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-364-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-364-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-364-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-365",
+      "title": "Sun Path, Shade, and Outdoor DLI",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-365.json",
+      "prompts": [
+        "For \"Sun Path, Shade, and Outdoor DLI\", explain the mechanism behind this objective: Measure how solar geometry, weather, obstructions, structures, and canopy development shape outdoor daily light integral. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Full sun means the same DLI in every season.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map representative and worst-case positions before planting and as the canopy changes. Use integrated sensors or repeated measurements, record shading events, and evaluate light together with leaf temperature and water status. Build a verification plan using the lesson's record set (Location/date/latitude; sun-path obstruction; sensor/model/calibration; PPFD interval; calculated DLI; cloud/smoke; film/transmission; canopy position; leaf temperature; irrigation and stress response.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-365-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Measure how solar geometry, weather, obstructions, structures, and canopy development shape outdoor daily light integral.",
+            "Use the lesson mechanism or workflow: Outdoor light changes continuously with latitude, date, time, cloud cover, smoke, terrain, trees, buildings, greenhouse coverings, and the crop itself. Sun-path diagrams show where the sun can appear, while measurements show how much photosynthetically active radiation reaches a specific position.",
+            "Select a discriminating observation or measurement: Before evaluating sun path, shade, and outdoor dli, record the site, crop, and measurement context, including Location/date/latitude, sun-path obstruction, sensor/model/calibration, PPFD interval. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-365-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Full sun means the same DLI in every season: An unobstructed view of the sky does not establish identical cumulative photon exposure across dates or weather conditions.",
+            "Correct it using controlled lesson science: Daily light integral is the total photosynthetic photon exposure over a day. A noon PPFD reading cannot describe DLI, and an unshaded weather-station value cannot describe a plant beside a tree line or under polyethylene. Diffuse light can penetrate canopies differently from direct sun. Greenhouse and tunnel films reduce and redistribute radiation according to material, age, condensation, dust, and structure.",
+            "Apply the stated transfer limit: Cannabis light-response findings are cultivar-, stage-, density-, temperature-, water-, and system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track calculated DLI, cloud/smoke, film/transmission together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-365-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map representative and worst-case positions before planting and as the canopy changes. Use integrated sensors or repeated measurements, record shading events, and evaluate light together with leaf temperature and water status.",
+            "Record a baseline and the intervention with the same method: Before evaluating sun path, shade, and outdoor dli, record the site, crop, and measurement context, including Location/date/latitude, sun-path obstruction, sensor/model/calibration, PPFD interval. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track calculated DLI, cloud/smoke, film/transmission together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document canopy position, leaf temperature, irrigation and stress response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis light-response findings are cultivar-, stage-, density-, temperature-, water-, and system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-016",
+        "V19-SRC-017"
+      ],
+      "evidenceLimits": [
+        "Cannabis light-response findings are cultivar-, stage-, density-, temperature-, water-, and system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-365-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-365-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-365-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-366",
+      "title": "Field Soil Testing and Preparation",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-366.json",
+      "prompts": [
+        "For \"Field Soil Testing and Preparation\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"Dark soil is automatically fertile and safe.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Reject or isolate unsuitable zones, correct drainage and traffic before planting, and create baseline tests that allow changes to be evaluated later. Build a verification plan using the lesson's record set (Soil survey map; field history; sampling zones/depth/date; cores per composite; profile description; texture; bulk density/penetration; infiltration/drainage; pH/EC/organic matter/nutrients; metals or residues when indicated; amendment analysis/rate; post-treatment verification.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-366-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Combine mapped soil information, field profile inspection, representative sampling, and laboratory analysis before amendment or construction.",
+            "Use the lesson mechanism or workflow: Field soil is spatially variable. A mapped soil unit provides a planning description, not a guarantee that every point has the same texture, depth, drainage, organic matter, pH, salinity, nutrient status, or contamination history. Construction, fill, erosion, compaction, manure piles, former roads, and localized flooding can create conditions not obvious in the map.",
+            "Select a discriminating observation or measurement: Before evaluating field soil testing and preparation, record the site, crop, and measurement context, including Soil survey map, field history, sampling zones/depth/date, cores per composite. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-366-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Dark soil is automatically fertile and safe: Dark color can reflect several soil constituents and does not independently establish fertility, contaminant status or suitability.",
+            "Correct it using controlled lesson science: Separate soil physical, chemical, and biological questions. Dig profile pits or cores to examine horizons, rooting depth, restrictive layers, mottling, stones, compaction, and water movement. Collect representative laboratory samples by defined depth and management zone. Keep unusual areas separate rather than diluting them into a large composite.",
+            "Apply the stated transfer limit: Laboratory extraction methods and interpretation ranges differ; soil results must be matched to method, crop, product goal, and local guidance. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track profile description, texture, bulk density/penetration, infiltration/drainage together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-366-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Reject or isolate unsuitable zones, correct drainage and traffic before planting, and create baseline tests that allow changes to be evaluated later.",
+            "Record a baseline and the intervention with the same method: Before evaluating field soil testing and preparation, record the site, crop, and measurement context, including Soil survey map, field history, sampling zones/depth/date, cores per composite. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track profile description, texture, bulk density/penetration, infiltration/drainage together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document pH/EC/organic matter/nutrients, metals or residues when indicated, amendment analysis/rate, post-treatment verification. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Laboratory extraction methods and interpretation ranges differ; soil results must be matched to method, crop, product goal, and local guidance. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-010",
+        "V19-SRC-011",
+        "V19-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Laboratory extraction methods and interpretation ranges differ; soil results must be matched to method, crop, product goal, and local guidance. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-366-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-366-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-366-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-367",
+      "title": "Raised Beds, Containers, and In-Ground Rooting",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-367.json",
+      "prompts": [
+        "For \"Raised Beds, Containers, and In-Ground Rooting\", explain the mechanism behind this objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A larger pot always means fewer irrigation problems.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Choose a rooting system from site limitations and production goals, then validate drainage, irrigation distribution, temperature, anchorage, and root access under the actual crop size. Build a verification plan using the lesson's record set (System dimensions and volume; soil/media recipe and analysis; bed/container material; drainage outlets; infiltration or saturation test; temperature and moisture by depth; irrigation frequency/volume; root distribution; anchorage; runoff; disease and corrective actions.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-367-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Compare root-zone volume, buffering, drainage, temperature, irrigation, anchorage, and disease risk among in-ground, raised-bed, and container systems.",
+            "Use the lesson mechanism or workflow: In-ground soil connects roots to a large and heterogeneous volume. It can buffer temperature and drying but may contain compaction, poor drainage, variable fertility, pathogens, or contaminants. Raised beds increase control over depth and amendment but can interrupt capillary continuity, shed or collect water depending on construction, and warm or dry faster than surrounding soil.",
+            "Select a discriminating observation or measurement: Before evaluating raised beds, containers, and in-ground rooting, record the site, crop, and measurement context, including System dimensions and volume, soil/media recipe and analysis, bed/container material, drainage outlets. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-367-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A larger pot always means fewer irrigation problems: Container volume alone does not establish water distribution, drainage or the conditions experienced by roots.",
+            "Correct it using controlled lesson science: Containers create a finite root zone with strong edge effects. Media height, particle size, container geometry, outlet position, irrigation frequency, and root density shape air-water balance. A large container is not equivalent to field soil, and a shallow wide bed behaves differently from a tall narrow pot with the same volume.",
+            "Apply the stated transfer limit: Performance depends on geometry, material properties, climate, plant size, irrigation hardware, and management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track infiltration or saturation test, temperature and moisture by depth, irrigation frequency/volume, root distribution together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-367-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Choose a rooting system from site limitations and production goals, then validate drainage, irrigation distribution, temperature, anchorage, and root access under the actual crop size.",
+            "Record a baseline and the intervention with the same method: Before evaluating raised beds, containers, and in-ground rooting, record the site, crop, and measurement context, including System dimensions and volume, soil/media recipe and analysis, bed/container material, drainage outlets. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track infiltration or saturation test, temperature and moisture by depth, irrigation frequency/volume, root distribution together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document anchorage, runoff, disease and corrective actions. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Performance depends on geometry, material properties, climate, plant size, irrigation hardware, and management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-004",
+        "V19-SRC-008",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidenceLimits": [
+        "Performance depends on geometry, material properties, climate, plant size, irrigation hardware, and management. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-367-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-367-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-367-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-368",
+      "title": "Transplanting and Outdoor Acclimation",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-368.json",
+      "prompts": [
+        "For \"Transplanting and Outdoor Acclimation\", explain the mechanism behind this objective: Move plants outdoors while controlling light, wind, temperature, humidity, root, and handling transitions. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Hardening off means deliberately starving plants of water.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a transplant-readiness checklist and small test group. Delay transfer when extreme weather or unprepared irrigation would create unnecessary loss. Build a verification plan using the lesson's record set (Plant ID/source/age/node; propagation environment; root-ball condition; acclimation dates/durations/light/wind; transplant date/time; soil/media temperature and moisture; weather; planting depth; irrigation; wilting, burn, breakage, growth restart, and mortality.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-368-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Move plants outdoors while controlling light, wind, temperature, humidity, root, and handling transitions.",
+            "Use the lesson mechanism or workflow: A greenhouse or indoor plant has leaves and stems developed under a specific light spectrum, intensity, air movement, humidity, temperature, and root environment. Outdoor transfer can abruptly increase solar radiation, ultraviolet exposure, wind, vapor-pressure demand, temperature variation, and root-zone drying. Injury can occur even when the outdoor average temperature appears suitable.",
+            "Select a discriminating observation or measurement: Before evaluating transplanting and outdoor acclimation, record the site, crop, and measurement context, including Plant ID/source/age/node, propagation environment, root-ball condition, acclimation dates/durations/light/wind, transplant date/time. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-368-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Hardening off means deliberately starving plants of water: Acclimation does not require deliberate injury or deprivation. Physiological adjustment and harmful water deficit are different concepts.",
+            "Correct it using controlled lesson science: Acclimation is a staged exposure process. Increase outdoor duration and light gradually, protect from extreme midday radiation and wind at first, and monitor leaf temperature and water status. Plants need enough root occupancy to hold the plug or root ball together without severe circling or restriction. Water before transplanting to a workable moisture state, protect roots from sun and air, plant at the intended depth, remove air gaps, and irrigate the root zone rather than flooding the entire field by habit.",
+            "Apply the stated transfer limit: Acclimation responses vary with cultivar, stage, root condition, prior environment, and outdoor weather sequence. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track soil/media temperature and moisture, weather, planting depth, irrigation, wilting together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-368-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a transplant-readiness checklist and small test group. Delay transfer when extreme weather or unprepared irrigation would create unnecessary loss.",
+            "Record a baseline and the intervention with the same method: Before evaluating transplanting and outdoor acclimation, record the site, crop, and measurement context, including Plant ID/source/age/node, propagation environment, root-ball condition, acclimation dates/durations/light/wind, transplant date/time. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track soil/media temperature and moisture, weather, planting depth, irrigation, wilting together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document burn, breakage, growth restart, and mortality. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Acclimation responses vary with cultivar, stage, root condition, prior environment, and outdoor weather sequence. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-001",
+        "V19-SRC-003",
+        "V19-SRC-009"
+      ],
+      "evidenceLimits": [
+        "Acclimation responses vary with cultivar, stage, root condition, prior environment, and outdoor weather sequence. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-368-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-368-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-368-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-369",
+      "title": "Irrigation Scheduling and Distribution Uniformity",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-369.json",
+      "prompts": [
+        "For \"Irrigation Scheduling and Distribution Uniformity\", explain the mechanism behind this objective: Schedule irrigation from measured crop and root-zone conditions while verifying that the system applies water uniformly. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The same runtime gives the same water to every plant.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create irrigation zones that match soil, slope, crop size, and hardware. Use warning limits for pressure, emitter flow, soil moisture, runoff, and drainage, and document corrective actions. Build a verification plan using the lesson's record set (Zone/plant/soil; weather and ET source; rainfall; root depth; pre/post moisture by depth; system pressure; emitter specification and measured flow; run time; applied volume/depth; distribution metric; drainage/runoff; salinity; maintenance and crop response.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-369-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Schedule irrigation from measured crop and root-zone conditions while verifying that the system applies water uniformly.",
+            "Use the lesson mechanism or workflow: An irrigation schedule answers when to irrigate and how much to apply. It should combine root-zone water storage, crop size, weather demand, rainfall, system capacity, drainage, salinity, and product goals. Plant appearance alone is a late and ambiguous signal, while a fixed calendar ignores changing weather and root depth.",
+            "Select a discriminating observation or measurement: Before evaluating irrigation scheduling and distribution uniformity, record the site, crop, and measurement context, including Zone/plant/soil, weather and ET source, rainfall, root depth, pre/post moisture by depth. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-369-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The same runtime gives the same water to every plant: Runtime is a duration, not a measured quantity of delivered water. Differences in flow can produce unequal volumes over the same interval.",
+            "Correct it using controlled lesson science: Distribution uniformity describes how evenly water reaches the managed area. Clogged emitters, pressure loss, elevation, line length, manufacturing variation, leaks, root intrusion, and damaged tubing create dry and wet zones. An average system flow can hide individual plant failure. Surface and subsurface drip alter evaporation, weeds, wetting geometry, inspection, and maintenance; one method is not universally superior.",
+            "Apply the stated transfer limit: Water use and crop coefficients are system-, climate-, canopy-, genotype-, stage-, and method-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track system pressure, emitter specification and measured flow, run time, applied volume/depth together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-369-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create irrigation zones that match soil, slope, crop size, and hardware. Use warning limits for pressure, emitter flow, soil moisture, runoff, and drainage, and document corrective actions.",
+            "Record a baseline and the intervention with the same method: Before evaluating irrigation scheduling and distribution uniformity, record the site, crop, and measurement context, including Zone/plant/soil, weather and ET source, rainfall, root depth, pre/post moisture by depth. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track system pressure, emitter specification and measured flow, run time, applied volume/depth together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document distribution metric, drainage/runoff, salinity, maintenance and crop response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Water use and crop coefficients are system-, climate-, canopy-, genotype-, stage-, and method-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-008",
+        "V19-SRC-009",
+        "V19-SRC-018",
+        "V19-SRC-019"
+      ],
+      "evidenceLimits": [
+        "Water use and crop coefficients are system-, climate-, canopy-, genotype-, stage-, and method-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-369-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-369-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-369-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-370",
+      "title": "Mulches, Cover Crops, and Soil Moisture",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-370.json",
+      "prompts": [
+        "For \"Mulches, Cover Crops, and Soil Moisture\", explain the mechanism behind this objective: Evaluate surface covers and living vegetation through water, temperature, erosion, nutrients, pests, fire, and disease tradeoffs. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All mulch cools soil.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define the purpose of mulch or cover crop, select clean material, monitor moisture and temperature beneath it, and record pest and disease effects rather than assuming a practice is universally regenerative. Build a verification plan using the lesson's record set (Material/species/source; seeding or application rate; thickness/coverage; termination; soil temperature/moisture/infiltration; irrigation position; weeds; pests/rodents; disease; nutrient tests; fire and contamination checks; corrective action.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-370-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate surface covers and living vegetation through water, temperature, erosion, nutrients, pests, fire, and disease tradeoffs.",
+            "Use the lesson mechanism or workflow: Mulch changes radiation, evaporation, raindrop impact, runoff, soil temperature, weed emergence, and soil-contact conditions. Organic residues can add carbon and nutrients as they decompose, while plastic films can strongly alter heat and water movement. Material thickness, color, particle size, continuity, contamination, and fire behavior matter.",
+            "Select a discriminating observation or measurement: Before evaluating mulches, cover crops, and soil moisture, record the site, crop, and measurement context, including Material/species/source, seeding or application rate, thickness/coverage, termination. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-370-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All mulch cools soil: Different materials absorb and reflect radiation differently and alter heat exchange. Surface cover does not necessarily lower soil temperature.",
+            "Correct it using controlled lesson science: Cover crops protect soil and support roots and organisms, but they also use water, nutrients, light, and space. Species choice and termination timing affect residue, nitrogen release or immobilization, insects, rodents, traffic, and disease. A cover crop that benefits one rotation can increase inoculum risk for another crop; recent hemp field research, for example, found cover-crop history affected Fusarium head blight and mycotoxin outcomes.",
+            "Apply the stated transfer limit: Results depend on climate, species, residue, soil, irrigation, crop stage, pest complex, and prior land use. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track soil temperature/moisture/infiltration, irrigation position, weeds, pests/rodents together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-370-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define the purpose of mulch or cover crop, select clean material, monitor moisture and temperature beneath it, and record pest and disease effects rather than assuming a practice is universally regenerative.",
+            "Record a baseline and the intervention with the same method: Before evaluating mulches, cover crops, and soil moisture, record the site, crop, and measurement context, including Material/species/source, seeding or application rate, thickness/coverage, termination. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track soil temperature/moisture/infiltration, irrigation position, weeds, pests/rodents together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document disease, nutrient tests, fire and contamination checks, corrective action. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Results depend on climate, species, residue, soil, irrigation, crop stage, pest complex, and prior land use. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-020",
+        "V19-SRC-021",
+        "V19-SRC-013",
+        "V19-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Results depend on climate, species, residue, soil, irrigation, crop stage, pest complex, and prior land use. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-370-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-370-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-370-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-371",
+      "title": "Wind Exposure and Structural Support",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-371.json",
+      "prompts": [
+        "For \"Wind Exposure and Structural Support\", explain the mechanism behind this objective: Relate wind speed, gusts, turbulence, canopy form, soil anchorage, and support design to plant injury and system failure. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More plant movement always creates stronger plants.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map prevailing and storm winds, orient rows and structures deliberately, install support before plants become difficult to handle, and inspect after every major event. Build a verification plan using the lesson's record set (Wind station/height; gust/direction; terrain and barriers; row orientation; plant height/width; support component/specification; anchor depth; tie positions; wet canopy condition; damage type/location; repairs; structure inspection.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-371-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Relate wind speed, gusts, turbulence, canopy form, soil anchorage, and support design to plant injury and system failure.",
+            "Use the lesson mechanism or workflow: Wind imposes force on leaves, branches, stems, trellises, tunnels, and greenhouse coverings. Force rises rapidly with wind speed, while a tall wide canopy increases drag and leverage. Repeated moderate movement can strengthen stems, but acute gusts can split unions, abrade tissue, uproot plants, collapse supports, or tear films.",
+            "Select a discriminating observation or measurement: Before evaluating wind exposure and structural support, record the site, crop, and measurement context, including Wind station/height, gust/direction, terrain and barriers, row orientation. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-371-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More plant movement always creates stronger plants: Mechanical stimulation can induce biological responses, but excessive loads can injure tissue. Movement is not a direct measure of structural strength.",
+            "Correct it using controlled lesson science: The wind experienced inside a crop differs from the weather-station wind. Terrain, buildings, tree lines, solid fences, row orientation, canopy porosity, and openings create acceleration, turbulence, and sheltered zones. Solid barriers can produce strong eddies downwind; designed porous windbreaks reduce speed over a broader area.",
+            "Apply the stated transfer limit: Structural design requires site-specific loads, materials, installation, inspection, and qualified engineering where applicable. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track plant height/width, support component/specification, anchor depth, tie positions together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-371-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map prevailing and storm winds, orient rows and structures deliberately, install support before plants become difficult to handle, and inspect after every major event.",
+            "Record a baseline and the intervention with the same method: Before evaluating wind exposure and structural support, record the site, crop, and measurement context, including Wind station/height, gust/direction, terrain and barriers, row orientation. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track plant height/width, support component/specification, anchor depth, tie positions together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document wet canopy condition, damage type/location, repairs, structure inspection. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Structural design requires site-specific loads, materials, installation, inspection, and qualified engineering where applicable. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-023",
+        "V19-SRC-031",
+        "V19-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Structural design requires site-specific loads, materials, installation, inspection, and qualified engineering where applicable. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-371-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-371-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-371-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-372",
+      "title": "Heat, Drought, and Sunscald",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-372.json",
+      "prompts": [
+        "For \"Heat, Drought, and Sunscald\", explain the mechanism behind this objective: Separate atmospheric heat, radiation load, root-zone drought, hydraulic limitation, and tissue sunscald. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Heat stress begins at one universal air temperature.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use leaf and root-zone measurements, not air temperature alone. Maintain reliable irrigation, reduce abrupt exposure, preserve root oxygen, and define emergency actions for pump failure, heat waves, and wildfire-related power loss. Build a verification plan using the lesson's record set (Air/leaf/soil temperature; RH/VPD; solar radiation/DLI; wind; soil moisture by depth; irrigation and pressure; plant water status observations; EC/salinity; symptom distribution; recovery; biomass and quality effects.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-372-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate atmospheric heat, radiation load, root-zone drought, hydraulic limitation, and tissue sunscald.",
+            "Use the lesson mechanism or workflow: Air temperature is not leaf temperature. Solar radiation, wind, humidity, transpiration, leaf angle, color, and boundary-layer thickness can make tissues warmer or cooler than the surrounding air. Drought reduces the water available for transpiration and can drive stomatal closure, higher leaf temperature, reduced photosynthesis, wilting, leaf loss, and impaired growth.",
+            "Select a discriminating observation or measurement: Before evaluating heat, drought, and sunscald, record the site, crop, and measurement context, including Air/leaf/soil temperature, RH/VPD, solar radiation/DLI, wind. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-372-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Heat stress begins at one universal air temperature: Thermal injury depends on tissue temperature, duration, biological characteristics and other conditions; one air-temperature threshold cannot describe every response.",
+            "Correct it using controlled lesson science: Sunscald is localized tissue injury caused by excessive radiation and temperature, often after sudden exposure, pruning, transplanting, or canopy movement. It should be distinguished from nutrient disorders, pathogens, spray injury, and drought-wide symptoms. Heat and drought interact, but wet soil does not guarantee cooling when roots are diseased, saline, oxygen-limited, or too small.",
+            "Apply the stated transfer limit: Thresholds vary with genotype, acclimation, stage, tissue, radiation, humidity, wind, root system, salinity, and measurement method. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track soil moisture by depth, irrigation and pressure, plant water status observations, EC/salinity together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-372-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use leaf and root-zone measurements, not air temperature alone. Maintain reliable irrigation, reduce abrupt exposure, preserve root oxygen, and define emergency actions for pump failure, heat waves, and wildfire-related power loss.",
+            "Record a baseline and the intervention with the same method: Before evaluating heat, drought, and sunscald, record the site, crop, and measurement context, including Air/leaf/soil temperature, RH/VPD, solar radiation/DLI, wind. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track soil moisture by depth, irrigation and pressure, plant water status observations, EC/salinity together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document symptom distribution, recovery, biomass and quality effects. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Thresholds vary with genotype, acclimation, stage, tissue, radiation, humidity, wind, root system, salinity, and measurement method. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-009",
+        "V19-SRC-011",
+        "V19-SRC-012",
+        "V19-SRC-031"
+      ],
+      "evidenceLimits": [
+        "Thresholds vary with genotype, acclimation, stage, tissue, radiation, humidity, wind, root system, salinity, and measurement method. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-372-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-372-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-372-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-373",
+      "title": "Rain, Dew, and Flower-Disease Pressure",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-373.json",
+      "prompts": [
+        "For \"Rain, Dew, and Flower-Disease Pressure\", explain the mechanism behind this objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Low average RH means flowers cannot stay wet.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map wetness-prone zones, scout inside representative flowers without spreading contamination, protect clean blocks, improve spacing and drainage, and use documented hold and testing procedures for suspect material. Build a verification plan using the lesson's record set (Rain amount/intensity/time; dew point and wetness duration; canopy/flower position; cultivar and flower density; temperature/RH; wind and drying time; injury/pests; symptoms/odor; sample and test method; hold/disposition; corrective action.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-373-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate how wetness duration, flower architecture, temperature, inoculum, injury, and crop stage influence disease risk.",
+            "Use the lesson mechanism or workflow: Rain and dew affect disease through more than relative humidity. Free water, tissue wetness duration, splash, wound creation, spore movement, flower density, temperature, and drying rate determine whether a favorable infection window develops. A weather station can report moderate RH while interior flowers remain wet.",
+            "Select a discriminating observation or measurement: Before evaluating rain, dew, and flower-disease pressure, record the site, crop, and measurement context, including Rain amount/intensity/time, dew point and wetness duration, canopy/flower position, cultivar and flower density. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-373-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Low average RH means flowers cannot stay wet: A low average relative humidity does not exclude local condensation or persistent liquid water on a surface.",
+            "Correct it using controlled lesson science: Dense inflorescences create protected microenvironments. Rain can wet outer tissues and enter interior spaces; dew can form when tissue temperature falls to the local dew point. Hail, wind abrasion, insect feeding, senescence, and trapped debris create infection sites. Recent hemp field work detected latent Fusarium before visible disease and found stronger infection around flowering with relationships to rain and RH. Greenhouse Cannabis studies likewise show that Botrytis outcomes depend on stage, cultivar, isolate, and environment.",
+            "Apply the stated transfer limit: Disease risk and test interpretation are pathogen-, cultivar-, tissue-, stage-, weather-, sampling-, and jurisdiction-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track temperature/RH, wind and drying time, injury/pests, symptoms/odor together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-373-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map wetness-prone zones, scout inside representative flowers without spreading contamination, protect clean blocks, improve spacing and drainage, and use documented hold and testing procedures for suspect material.",
+            "Record a baseline and the intervention with the same method: Before evaluating rain, dew, and flower-disease pressure, record the site, crop, and measurement context, including Rain amount/intensity/time, dew point and wetness duration, canopy/flower position, cultivar and flower density. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track temperature/RH, wind and drying time, injury/pests, symptoms/odor together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document sample and test method, hold/disposition, corrective action. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Disease risk and test interpretation are pathogen-, cultivar-, tissue-, stage-, weather-, sampling-, and jurisdiction-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-013",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Disease risk and test interpretation are pathogen-, cultivar-, tissue-, stage-, weather-, sampling-, and jurisdiction-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-373-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-373-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-373-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-374",
+      "title": "Smoke, Dust, and Particulate Contamination",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-374.json",
+      "prompts": [
+        "For \"Smoke, Dust, and Particulate Contamination\", explain the mechanism behind this objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"If leaves still photosynthesize, the crop is safe.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create a smoke/dust response plan before the season. Suspend unsafe work, document air and deposition conditions, protect water and equipment, place exposed product on hold when indicated, and use qualified laboratories and regulators for disposition. Build a verification plan using the lesson's record set (Event source/location/time; AQI/PM data and station; wind/rain; visible ash/dust; crop stage and exposure duration; worker restrictions; water/soil impacts; photographs; sample map and chain of custody; analyte panel; results; cleaning attempt if authorized; disposition.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-374-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate plant physiological effects, worker exposure, surface deposition, chemical contamination, and product-release decisions during smoke or dust events.",
+            "Use the lesson mechanism or workflow: Smoke and dust are mixtures, not single stresses. Particles can shade leaves, alter leaf temperature, obstruct or influence stomata, carry chemicals, abrade surfaces, and become trapped by trichomes and flower structures. Controlled studies in other plant species show that dust effects depend on particle size, load, leaf traits, timing, and chemistry. Cannabis-specific dose-response and product-cleaning evidence are limited.",
+            "Select a discriminating observation or measurement: Before evaluating smoke, dust, and particulate contamination, record the site, crop, and measurement context, including Event source/location/time, AQI/PM data and station, wind/rain, visible ash/dust, crop stage and exposure duration. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-374-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: If leaves still photosynthesize, the crop is safe: Photosynthesis is a physiological function, not a validated test for chemical or particulate contamination.",
+            "Correct it using controlled lesson science: A wildfire-smoke event also creates worker and operational hazards. Air-quality guidance for people does not determine whether a crop is releasable. Product decisions require the event source, duration, wind, ash or particle deposition, irrigation-water impacts, nearby combustion materials, product stage, sampling design, analytical methods, and current rules.",
+            "Apply the stated transfer limit: Cannabis-specific evidence is sparse; chemical identity, dose, product form, sampling, analytical scope, and jurisdiction control conclusions. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track worker restrictions, water/soil impacts, photographs, sample map and chain of custody together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-374-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a smoke/dust response plan before the season. Suspend unsafe work, document air and deposition conditions, protect water and equipment, place exposed product on hold when indicated, and use qualified laboratories and regulators for disposition.",
+            "Record a baseline and the intervention with the same method: Before evaluating smoke, dust, and particulate contamination, record the site, crop, and measurement context, including Event source/location/time, AQI/PM data and station, wind/rain, visible ash/dust, crop stage and exposure duration. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track worker restrictions, water/soil impacts, photographs, sample map and chain of custody together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document analyte panel, results, cleaning attempt if authorized, disposition. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific evidence is sparse; chemical identity, dose, product form, sampling, analytical scope, and jurisdiction control conclusions. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-025",
+        "V19-SRC-026",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific evidence is sparse; chemical identity, dose, product form, sampling, analytical scope, and jurisdiction control conclusions. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-374-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-374-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-374-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-375",
+      "title": "Wildlife, Vertebrate Damage, and Exclusion",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-375.json",
+      "prompts": [
+        "For \"Wildlife, Vertebrate Damage, and Exclusion\", explain the mechanism behind this objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All missing leaves are deer damage.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use evidence to identify the likely animal, install preventive exclusion before crop value rises, inspect the entire perimeter, and record non-target impacts. Build a verification plan using the lesson's record set (Damage type/height/distribution; tracks/droppings/camera; species confidence; time; crop stage; attractants and habitat; fence/net specification; gate and ground gaps; inspection; repair; non-target injury; lawful authority.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-375-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify vertebrate damage from evidence and select lawful exclusion measures that do not create new crop, worker, or ecological hazards.",
+            "Use the lesson mechanism or workflow: Wildlife injury can include browsing, broken branches, stem girdling, digging, root disturbance, burrows, contamination, and irrigation damage. The same symptom can have several causes: clipped leaves may reflect deer, rabbits, rodents, insects, tools, or wind. Identification should use tracks, droppings, bite pattern, height, camera records, timing, and spatial distribution.",
+            "Select a discriminating observation or measurement: Before evaluating wildlife, vertebrate damage, and exclusion, record the site, crop, and measurement context, including Damage type/height/distribution, tracks/droppings/camera, species confidence, time. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-375-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All missing leaves are deer damage: Several animals and nonbiological mechanisms can cause missing or damaged leaves. The responsible species requires corroborating evidence.",
+            "Correct it using controlled lesson science: Exclusion is usually more reliable than repeated harassment, but it must match the animal and site. Fence height, mesh size, bottom sealing, gates, corners, soil contact, climbing surfaces, and maintenance determine performance. Bird netting can trap wildlife and workers if poorly installed. Electric fencing, traps, repellents, and wildlife handling are regulated and require lawful, labeled, and humane use.",
+            "Apply the stated transfer limit: Wildlife laws, species behavior, migration, pressure, terrain, and structure design vary locally. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track crop stage, attractants and habitat, fence/net specification, gate and ground gaps together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-375-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use evidence to identify the likely animal, install preventive exclusion before crop value rises, inspect the entire perimeter, and record non-target impacts.",
+            "Record a baseline and the intervention with the same method: Before evaluating wildlife, vertebrate damage, and exclusion, record the site, crop, and measurement context, including Damage type/height/distribution, tracks/droppings/camera, species confidence, time. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track crop stage, attractants and habitat, fence/net specification, gate and ground gaps together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document inspection, repair, non-target injury, lawful authority. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Wildlife laws, species behavior, migration, pressure, terrain, and structure design vary locally. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-024",
+        "V19-SRC-034",
+        "V19-SRC-035"
+      ],
+      "evidenceLimits": [
+        "Wildlife laws, species behavior, migration, pressure, terrain, and structure design vary locally. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-375-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-375-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-375-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-376",
+      "title": "Outdoor Pest and Beneficial-Insect Ecology",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-376.json",
+      "prompts": [
+        "For \"Outdoor Pest and Beneficial-Insect Ecology\", explain the mechanism behind this objective: Interpret outdoor arthropod communities by separating presence, injury, natural enemies, pollinators, and decision thresholds. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every insect on cannabis is a pest.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build a field-specific pest calendar and action framework. Protect beneficials through identification and selective, lawful decisions rather than assuming every insect requires treatment. Build a verification plan using the lesson's record set (Date/weather; field/zone/plant part; scouting method and units; pest stage/count; injury and crop stage; predator/parasitoid/pollinator; specimen/image ID; trend; threshold basis; action; label/legal check; outcome.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-376-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret outdoor arthropod communities by separating presence, injury, natural enemies, pollinators, and decision thresholds.",
+            "Use the lesson mechanism or workflow: Outdoor cannabis hosts pests, predators, parasitoids, pollinators, decomposers, and incidental visitors. Finding an insect does not establish that it is causing damage, and finding a predator does not prove that a pest population is controlled. The crop stage, plant part, abundance, injury pattern, weather, field margin, and natural-enemy activity all matter.",
+            "Select a discriminating observation or measurement: Before evaluating outdoor pest and beneficial-insect ecology, record the site, crop, and measurement context, including Date/weather, field/zone/plant part, scouting method and units, pest stage/count. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-376-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every insect on cannabis is a pest: An insect may be a herbivore, predator, parasitoid, pollinator or incidental visitor. Presence alone does not demonstrate injury.",
+            "Correct it using controlled lesson science: Hemp field studies show strong effects of cultivar, flowering time, stress, and season. Corn earworm injury can differ among varieties and maturity classes. Tachinid parasitoids can attack larvae, but host and parasitoid outcomes are variable. Water and wind stress can alter plant chemistry and the arthropod community, so pest pressure cannot be interpreted independently of crop condition.",
+            "Apply the stated transfer limit: Occurrence records do not establish economic thresholds, treatment efficacy, or legal control options for every location. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track injury and crop stage, predator/parasitoid/pollinator, specimen/image ID, trend together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-376-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build a field-specific pest calendar and action framework. Protect beneficials through identification and selective, lawful decisions rather than assuming every insect requires treatment.",
+            "Record a baseline and the intervention with the same method: Before evaluating outdoor pest and beneficial-insect ecology, record the site, crop, and measurement context, including Date/weather, field/zone/plant part, scouting method and units, pest stage/count. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track injury and crop stage, predator/parasitoid/pollinator, specimen/image ID, trend together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document threshold basis, action, label/legal check, outcome. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Occurrence records do not establish economic thresholds, treatment efficacy, or legal control options for every location. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-028",
+        "V19-SRC-029",
+        "V19-SRC-030",
+        "V19-SRC-031"
+      ],
+      "evidenceLimits": [
+        "Occurrence records do not establish economic thresholds, treatment efficacy, or legal control options for every location. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-376-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-376-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-376-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-377",
+      "title": "Pollen Drift and Neighboring Crops",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-377.json",
+      "prompts": [
+        "For \"Pollen Drift and Neighboring Crops\", explain the mechanism behind this objective: Assess unwanted pollination through source strength, flowering overlap, wind, atmospheric stability, distance, topography, and receptor sensitivity. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A fixed buffer guarantees no pollen.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map potential pollen sources well before flowering, separate seed-production and unpollinated-flower goals, inspect plants early and repeatedly, and document risk decisions. Build a verification plan using the lesson's record set (Crop/line/sex system; source locations and areas; male/monoecious/feral observations; flowering overlap; wind direction/speed/stability; distance/topography/barriers; pollen monitoring if used; seed set; affected lots; communication and corrective action.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-377-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Assess unwanted pollination through source strength, flowering overlap, wind, atmospheric stability, distance, topography, and receptor sensitivity.",
+            "Use the lesson mechanism or workflow: Cannabis is wind pollinated and can release large quantities of small pollen grains. Risk requires a source, viable pollen, overlapping flowering, atmospheric transport, and receptive female flowers. Distance reduces average deposition but does not create a sharp zero-risk boundary.",
+            "Select a discriminating observation or measurement: Before evaluating pollen drift and neighboring crops, record the site, crop, and measurement context, including Crop/line/sex system, source locations and areas, male/monoecious/feral observations, flowering overlap. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-377-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A fixed buffer guarantees no pollen: A fixed distance does not establish zero exposure; transport is variable and evidence about a particular boundary has limited scope.",
+            "Correct it using controlled lesson science: Recent U.S. modeling shows that dispersal patterns vary by region, month, time of day, convection, and wind shear. Daytime conditions can transport pollen broadly, while nighttime conditions can favor deposition nearer the source. The model illustrates why one universal isolation distance is scientifically weak. Local male plants, feral hemp, breeding blocks, fiber or grain fields, and contaminated seed lots can all act as sources.",
+            "Apply the stated transfer limit: Pollen viability, release, atmospheric transport, deposition, fertilization, and seed set are distinct processes with substantial spatial and temporal variability. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track wind direction/speed/stability, distance/topography/barriers, pollen monitoring if used together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-377-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map potential pollen sources well before flowering, separate seed-production and unpollinated-flower goals, inspect plants early and repeatedly, and document risk decisions.",
+            "Record a baseline and the intervention with the same method: Before evaluating pollen drift and neighboring crops, record the site, crop, and measurement context, including Crop/line/sex system, source locations and areas, male/monoecious/feral observations, flowering overlap. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track wind direction/speed/stability, distance/topography/barriers, pollen monitoring if used together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document seed set, affected lots, communication and corrective action. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Pollen viability, release, atmospheric transport, deposition, fertilization, and seed set are distinct processes with substantial spatial and temporal variability. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-007",
+        "V19-SRC-005",
+        "V19-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Pollen viability, release, atmospheric transport, deposition, fertilization, and seed set are distinct processes with substantial spatial and temporal variability. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-377-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-377-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-377-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-378",
+      "title": "Greenhouse Ventilation, Shading, and Humidity",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-378.json",
+      "prompts": [
+        "For \"Greenhouse Ventilation, Shading, and Humidity\", explain the mechanism behind this objective: Control greenhouse climate by balancing solar load, ventilation, air movement, shading, heating, cooling, irrigation, and moisture removal. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More fan speed always lowers humidity.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map canopy and risk-zone sensors, stage ventilation and shading, maintain drains and screens, inspect condensation, and verify climate after crop loading or structural changes. Build a verification plan using the lesson's record set (Outside and inside temperature/RH/dew point; solar radiation/DLI; vent and fan position; airflow map; shade material/deployment; heating/cooling/dehumidification state; irrigation and leaf wetness; canopy/flower temperature; condensation; disease observations; alarms/actions.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-378-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Control greenhouse climate by balancing solar load, ventilation, air movement, shading, heating, cooling, irrigation, and moisture removal.",
+            "Use the lesson mechanism or workflow: A greenhouse captures solar energy and restricts air exchange. Temperature and humidity result from radiation, plant transpiration, wet surfaces, ventilation, leakage, heating, cooling, dehumidification, fogging, crop load, and outside air. Opening vents changes both heat and moisture; it may cool effectively in dry wind or bring warm humid air into the structure.",
+            "Select a discriminating observation or measurement: Before evaluating greenhouse ventilation, shading, and humidity, record the site, crop, and measurement context, including Outside and inside temperature/RH/dew point, solar radiation/DLI, vent and fan position, airflow map. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-378-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More fan speed always lowers humidity: Fan speed is not a direct measure of moisture removal. Circulation and exchange have different physical effects.",
+            "Correct it using controlled lesson science: Shading reduces solar gain but also reduces photosynthetic light. Material, position, deployment timing, cleanliness, and spectral transmission determine the effect. Internal air movement can reduce local gradients and condensation risk but does not remove moisture from the structure. Fans can also spread spores or create damaging jets.",
+            "Apply the stated transfer limit: Setpoints and equipment performance are structure-, climate-, crop-load-, cultivar-, stage-, sensor-, and control-system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track shade material/deployment, heating/cooling/dehumidification state, irrigation and leaf wetness, canopy/flower temperature together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-378-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map canopy and risk-zone sensors, stage ventilation and shading, maintain drains and screens, inspect condensation, and verify climate after crop loading or structural changes.",
+            "Record a baseline and the intervention with the same method: Before evaluating greenhouse ventilation, shading, and humidity, record the site, crop, and measurement context, including Outside and inside temperature/RH/dew point, solar radiation/DLI, vent and fan position, airflow map. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track shade material/deployment, heating/cooling/dehumidification state, irrigation and leaf wetness, canopy/flower temperature together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document condensation, disease observations, alarms/actions. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Setpoints and equipment performance are structure-, climate-, crop-load-, cultivar-, stage-, sensor-, and control-system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-002",
+        "V19-SRC-014",
+        "V19-SRC-015",
+        "V19-SRC-016"
+      ],
+      "evidenceLimits": [
+        "Setpoints and equipment performance are structure-, climate-, crop-load-, cultivar-, stage-, sensor-, and control-system-specific. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-378-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-378-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-378-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-379",
+      "title": "High Tunnels and Season Extension",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-379.json",
+      "prompts": [
+        "For \"High Tunnels and Season Extension\", explain the mechanism behind this objective: Explain how high tunnels alter radiation, temperature, humidity, rainfall, wind, soil, season length, and crop risk. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A high tunnel is a climate-controlled greenhouse.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use tunnels to address a defined constraint, not as a generic upgrade. Instrument the structure, map edge and center zones, and compare tunnel and outdoor blocks before scaling. Build a verification plan using the lesson's record set (Structure dimensions/orientation/material/age; engineering and anchoring; vent/side positions; inside/outside temperature/RH/DLI/wind; soil temperature/moisture/salts; crop density/cultivar; rain exclusion; disease; yield/quality; film damage; storm response.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-379-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Explain how high tunnels alter radiation, temperature, humidity, rainfall, wind, soil, season length, and crop risk.",
+            "Use the lesson mechanism or workflow: A high tunnel is a covered, usually passively ventilated structure that modifies rather than fully controls weather. It excludes much direct rain, reduces some wind, raises daytime temperature, changes nighttime heat loss, alters radiation, and can extend planting or harvest windows. The same structure can overheat rapidly, trap humidity, reduce light, concentrate salts, and fail under wind or snow.",
+            "Select a discriminating observation or measurement: Before evaluating high tunnels and season extension, record the site, crop, and measurement context, including Structure dimensions/orientation/material/age, engineering and anchoring, vent/side positions, inside/outside temperature/RH/DLI/wind. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-379-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A high tunnel is a climate-controlled greenhouse: A high tunnel does not necessarily provide active control of environmental variables. Its name does not establish measured climate performance.",
+            "Correct it using controlled lesson science: Cannabis and hemp research has found system- and cultivar-specific differences between high tunnels and open fields. Greater vegetative growth or yield in one cultivar does not prove universal quality improvement. Tunnel film, age, orientation, ventilation, soil, density, irrigation, harvest date, and disease pressure all influence outcomes.",
+            "Apply the stated transfer limit: High-tunnel outcomes depend on local climate, structure, film, ventilation, soil, irrigation, cultivar, density, and season. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track soil temperature/moisture/salts, crop density/cultivar, rain exclusion, disease together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-379-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use tunnels to address a defined constraint, not as a generic upgrade. Instrument the structure, map edge and center zones, and compare tunnel and outdoor blocks before scaling.",
+            "Record a baseline and the intervention with the same method: Before evaluating high tunnels and season extension, record the site, crop, and measurement context, including Structure dimensions/orientation/material/age, engineering and anchoring, vent/side positions, inside/outside temperature/RH/DLI/wind. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track soil temperature/moisture/salts, crop density/cultivar, rain exclusion, disease together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document yield/quality, film damage, storm response. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: High-tunnel outcomes depend on local climate, structure, film, ventilation, soil, irrigation, cultivar, density, and season. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-017",
+        "V19-SRC-008",
+        "V19-SRC-022",
+        "V19-SRC-034"
+      ],
+      "evidenceLimits": [
+        "High-tunnel outcomes depend on local climate, structure, film, ventilation, soil, irrigation, cultivar, density, and season. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-379-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-379-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-379-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-380",
+      "title": "Weather Response Plans and Outdoor Crop Records",
+      "canonicalFile": "content/encyclopedia/volume-19/lessons/thc-enc-380.json",
+      "prompts": [
+        "For \"Weather Response Plans and Outdoor Crop Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A weather alert is a complete response plan.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create block-specific checklists and seasonal drills. Pre-stage labels, backup power or water where justified, repair materials, worker communication, sampling supplies, and hold locations. Build a verification plan using the lesson's record set (Event ID/type; forecast source/time; trigger and authority; affected blocks/structures; pre-event conditions; actions; measured weather; power/water/irrigation status; injury/contamination/disease; photographs/samples; holds; repairs; CAPA; approver and release date.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-380-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build a traceable prepare–monitor–respond–recover system for outdoor and protected-crop weather events.",
+            "Use the lesson mechanism or workflow: Outdoor crop management requires decisions before, during, and after weather events. A response plan converts forecast and measured information into named actions. It should define who monitors, which source is authoritative, which crop blocks and systems are vulnerable, what thresholds trigger preparation or shutdown, and who can release work or product afterward.",
+            "Select a discriminating observation or measurement: Before evaluating weather response plans and outdoor crop records, record the site, crop, and measurement context, including Event ID/type, forecast source/time, trigger and authority, affected blocks/structures, pre-event conditions. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-380-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A weather alert is a complete response plan: An alert provides information about a potential event; it does not establish responsibilities, actions or verification criteria.",
+            "Correct it using controlled lesson science: Events include frost, heat, drought, pump failure, heavy rain, flooding, hail, high wind, lightning, snow load, smoke, power loss, greenhouse overheating, torn film, and prolonged leaf wetness. One event can create several secondary hazards: a storm can damage supports, contaminate water, interrupt irrigation, spread disease, block access, and mix plant identities.",
+            "Apply the stated transfer limit: Triggers, worker protections, structural limits, sampling, product holds, and release authority require local rules, qualified review, and current procedures. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+            "Name a measurement that could distinguish the explanations: During the observation period, track actions, measured weather, power/water/irrigation status, injury/contamination/disease, photographs/samples together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-380-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create block-specific checklists and seasonal drills. Pre-stage labels, backup power or water where justified, repair materials, worker communication, sampling supplies, and hold locations.",
+            "Record a baseline and the intervention with the same method: Before evaluating weather response plans and outdoor crop records, record the site, crop, and measurement context, including Event ID/type, forecast source/time, trigger and authority, affected blocks/structures, pre-event conditions. Use fixed locations, definitions, and instruments so later comparisons are not confounded by changing observation methods. | During the observation period, track actions, measured weather, power/water/irrigation status, injury/contamination/disease, photographs/samples together with date and time, weather or structure state, crop stage, and any intervention that could change the response. Preserve raw measurements and notable spatial variation rather than only summary values. | At the decision point, document holds, repairs, CAPA, approver and release date. Compare the result with the production objective, note uncertainty and exceptions, and retain enough traceability to reconstruct why the action was taken.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Triggers, worker protections, structural limits, sampling, product holds, and release authority require local rules, qualified review, and current procedures. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V19-SRC-003",
+        "V19-SRC-018",
+        "V19-SRC-027",
+        "V19-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Triggers, worker protections, structural limits, sampling, product holds, and release authority require local rules, qualified review, and current procedures. Numerical thresholds and response magnitudes should therefore be treated as context-specific unless the cited evidence matches the site, cultivar, developmental stage, measurement method, and production system under review.",
+        "Climate normals, extension guidance, engineering references, and non-cannabis crop studies can support mechanism and planning, but they do not establish a universal cannabis target. Current local weather, site measurements, structural limits, and applicable rules remain required controls."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-380-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-380-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-380-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

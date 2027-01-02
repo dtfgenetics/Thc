@@ -1,0 +1,2002 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-021",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-401",
+      "title": "Measurement Units and Conversion Discipline",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-401.json",
+      "prompts": [
+        "For \"Measurement Units and Conversion Discipline\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"ppm is one universal concentration unit in every context.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context. Build a verification plan using the lesson's record set (Quantity name; value; unit and symbol; prefix; sample or system basis; wet/dry state; numerator/denominator; conversion equation and source; original value; reported value; rounding rule; reviewer.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-401-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use quantities, units, symbols, prefixes, bases, and dimensional checks consistently so cultivation records can be interpreted and reproduced.",
+            "Use the lesson mechanism or workflow: A number without a defined quantity and unit is not a complete measurement. “500” could mean microlitres, millilitres, litres, milligrams per litre, microsiemens per centimetre, watts, micromoles per square metre per second, or an instrument count. Controlled records name the quantity first, then the value, unit, method, basis, position, and time. SI rules distinguish unit symbols from abbreviations: symbols are not pluralized, are case sensitive, and do not take periods except at the end of a sentence.",
+            "Select a discriminating observation or measurement: Record the quantity name, original value, unit symbol, prefix, sample or system basis, wet or dry state, and numerator/denominator definition before any conversion. Preserve the unconverted source value so later reviewers can reconstruct the calculation.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-401-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: ppm is one universal concentration unit in every context: Parts per million is a ratio and its practical meaning depends on whether the basis is mass/mass, mass/volume, or an instrument-specific estimate.",
+            "Correct it using controlled lesson science: Conversions must preserve dimensions and basis. A conversion factor can change litres to millilitres, but it cannot convert electrical conductivity to dissolved-solids concentration without a model and stated factor. Percent can represent mass fraction, volume fraction, mass per volume, relative change, or percentage points; these are not interchangeable. Moisture content on a wet basis differs from moisture on a dry basis. Cannabinoid concentration in fresh material differs from a dry-mass-corrected result. Records must state numerator, denominator, sample state, and calculation.",
+            "Apply the stated transfer limit: Correct units prevent dimensional and conversion errors but do not establish sample representativeness, instrument accuracy, method suitability, or biological causation.",
+            "Name a measurement that could distinguish the explanations: For every conversion, record the equation, conversion factor and source, intermediate precision, rounding rule, and final reported value. When converting conductivity-derived TDS or other instrument-dependent values, record the instrument factor instead of treating the display as a universal unit."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-401-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create one approved unit dictionary for the project. Label every field, graph axis, form, sensor channel, and calculation. Reject ambiguous abbreviations and never infer a missing basis from context.",
+            "Record a baseline and the intervention with the same method: Record the quantity name, original value, unit symbol, prefix, sample or system basis, wet or dry state, and numerator/denominator definition before any conversion. Preserve the unconverted source value so later reviewers can reconstruct the calculation. | For every conversion, record the equation, conversion factor and source, intermediate precision, rounding rule, and final reported value. When converting conductivity-derived TDS or other instrument-dependent values, record the instrument factor instead of treating the display as a universal unit. | At review, verify dimensional consistency, basis consistency, and whether percentage, ppm, mg/L, mg/kg, µmol/m²/s, or other expressions are being compared on equivalent terms. Flag values that cannot be normalized without additional context.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Correct units prevent dimensional and conversion errors but do not establish sample representativeness, instrument accuracy, method suitability, or biological causation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-003",
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Correct units prevent dimensional and conversion errors but do not establish sample representativeness, instrument accuracy, method suitability, or biological causation.",
+        "Conversions can preserve numerical consistency while still misrepresenting the underlying measurand if the original basis, moisture state, denominator, or instrument assumption is wrong."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-401-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-401-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-401-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-402",
+      "title": "Accuracy, Precision, Resolution, and Uncertainty",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-402.json",
+      "prompts": [
+        "For \"Accuracy, Precision, Resolution, and Uncertainty\", explain the mechanism behind this objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More decimal places mean greater accuracy.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Characterize critical meters and methods using references, repeats, range checks, and documented uncertainty or practical tolerance. Report meaningful digits and avoid ranking plants or treatments by differences smaller than the process can resolve. Build a verification plan using the lesson's record set (Measurand; method; sample; reference value; repeated results; mean/spread; bias estimate; resolution; environmental conditions; uncertainty components; combined/expanded uncertainty where used; coverage statement; decision rule.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-402-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish measurement trueness, precision, repeatability, resolution, bias, variability, and uncertainty.",
+            "Use the lesson mechanism or workflow: Accuracy is a qualitative concept describing closeness between a measured value and the quantity value being measured. It is not a numerical synonym for precision. Trueness concerns systematic difference from a reference, while precision concerns agreement among repeated measurements under stated conditions. A meter can produce tightly clustered values that are consistently biased, or scattered values whose average is near a reference. Neither pattern should be described only as “accurate” without evidence.",
+            "Select a discriminating observation or measurement: Define the measurand, sample, method, reference or comparison value, instrument resolution, environmental conditions, and intended decision before interpreting repeat measurements.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-402-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More decimal places mean greater accuracy: Display resolution can exceed the actual accuracy supported by calibration, sampling, and method performance.",
+            "Correct it using controlled lesson science: Resolution is the smallest display or scale increment, not proof that the final digit is meaningful. A controller displaying 0.01 °C may have much larger sensor, placement, calibration, response-time, and environmental uncertainty. Repeatability describes variation under closely matched conditions; reproducibility includes changed laboratories, operators, equipment, or conditions. Biological variation, sampling variation, and measurement variation must be separated when possible because adding more instrument repeats does not increase the number of independent plants or samples.",
+            "Apply the stated transfer limit: Uncertainty estimates depend on the measurement model, available calibration and repeatability evidence, environmental controls, and chosen coverage method.",
+            "Name a measurement that could distinguish the explanations: Record repeated results, mean, spread, apparent bias, resolution, known calibration information, and identified uncertainty contributors. Keep technical repeats distinct from independent biological replicates."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-402-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Characterize critical meters and methods using references, repeats, range checks, and documented uncertainty or practical tolerance. Report meaningful digits and avoid ranking plants or treatments by differences smaller than the process can resolve.",
+            "Record a baseline and the intervention with the same method: Define the measurand, sample, method, reference or comparison value, instrument resolution, environmental conditions, and intended decision before interpreting repeat measurements. | Record repeated results, mean, spread, apparent bias, resolution, known calibration information, and identified uncertainty contributors. Keep technical repeats distinct from independent biological replicates. | When uncertainty is reported, record how it was estimated, whether it is standard or expanded uncertainty, the coverage factor or confidence interpretation where applicable, and the decision rule used near a specification or threshold. Include the stated coverage convention and the uncertainty associated with the reference, where available.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Uncertainty estimates depend on the measurement model, available calibration and repeatability evidence, environmental controls, and chosen coverage method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-005",
+        "V21-SRC-007",
+        "V21-SRC-018"
+      ],
+      "evidenceLimits": [
+        "Uncertainty estimates depend on the measurement model, available calibration and repeatability evidence, environmental controls, and chosen coverage method.",
+        "A precise instrument reading cannot repair biased sampling, an ill-defined measurand, or a method that is unsuitable for the matrix or decision."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-402-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-402-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-402-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-403",
+      "title": "Calibration, Verification, and Traceability",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-403.json",
+      "prompts": [
+        "For \"Calibration, Verification, and Traceability\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A calibration sticker proves every result is traceable and fit for purpose.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria. Build a verification plan using the lesson's record set (Instrument ID/model/serial/firmware; measurand/range; procedure; reference ID/lot/value/uncertainty/expiry; environmental conditions; as-found results; adjustment; as-left results; tolerance; pass/fail; affected-data review; approver; next due date.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-403-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Control instruments through calibration, verification, reference standards, as-found condition, adjustments, and traceable records.",
+            "Use the lesson mechanism or workflow: Calibration establishes a relationship between indications and reference quantity values under stated conditions. It does not automatically adjust an instrument, prove fitness for every use, or create permanent accuracy. Verification checks whether specified requirements are met. Adjustment changes instrument response. These activities must be named correctly because a routine check against a buffer or standard may be verification rather than a full calibration.",
+            "Select a discriminating observation or measurement: Record instrument ID, model, serial number, firmware where relevant, measurand, range, calibration or verification procedure, reference standard ID, lot, assigned value, uncertainty, expiry, and environmental conditions.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-403-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A calibration sticker proves every result is traceable and fit for purpose: Traceability also requires a documented chain to appropriate references, a suitable method, and evidence that the instrument was performing within the needed range.",
+            "Correct it using controlled lesson science: Metrological traceability belongs to a measurement result, not merely to a sticker on an instrument. It requires a documented unbroken chain of calibrations to a reference, with each link contributing uncertainty. Traceability alone does not establish that the uncertainty, range, method, or sample handling is adequate for the decision. A traceable scale can still be inappropriate for a tiny sample, and a calibrated pH meter can still be wrong in a dirty, damaged, poorly stored, or temperature-mismatched electrode.",
+            "Apply the stated transfer limit: Calibration evidence does not compensate for nonrepresentative samples, unsuitable methods, uncontrolled environmental effects, or incorrect data handling.",
+            "Name a measurement that could distinguish the explanations: Preserve as-found results before adjustment, any adjustment made, as-left results, tolerance, pass/fail decision, operator, date, and next due date. Do not overwrite the pre-adjustment state."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-403-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create instrument-specific schedules based on risk and use, not one universal calendar. Place independent checks around critical measurements and define hold, correction, data review, and return-to-service criteria.",
+            "Record a baseline and the intervention with the same method: Record instrument ID, model, serial number, firmware where relevant, measurand, range, calibration or verification procedure, reference standard ID, lot, assigned value, uncertainty, expiry, and environmental conditions. | Preserve as-found results before adjustment, any adjustment made, as-left results, tolerance, pass/fail decision, operator, date, and next due date. Do not overwrite the pre-adjustment state. | When a check fails, document the affected date range and data, assess whether prior measurements may be invalid, record corrective action, and obtain review approval before closing the event.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Calibration evidence does not compensate for nonrepresentative samples, unsuitable methods, uncontrolled environmental effects, or incorrect data handling."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-004",
+        "V21-SRC-006",
+        "V21-SRC-007",
+        "V21-SRC-008"
+      ],
+      "evidenceLimits": [
+        "Calibration evidence does not compensate for nonrepresentative samples, unsuitable methods, uncontrolled environmental effects, or incorrect data handling.",
+        "Traceability supports comparability of measurements but does not prove that the measurement is biologically meaningful or sufficient for a cultivation decision."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-403-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-403-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-403-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-404",
+      "title": "Sampling Plans and Representative Measurements",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-404.json",
+      "prompts": [
+        "For \"Sampling Plans and Representative Measurements\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A larger composite always detects localized contamination.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Write the sampling plan before inspection or testing. Include a map, selection rule, number of units, sample mass or volume, handling, retained samples, and inference limits. Build a verification plan using the lesson's record set (Target population and decision; sampling frame; unit/increment/composite definition; strata; randomization or route; sample count and rationale; locations/times; sample mass/volume; tools/containers; preservation; chain of custody; missing/deviation rule; retained sample; inference statement.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-404-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design sampling that connects the stated population and decision to representative spatial, temporal, and biological observations.",
+            "Use the lesson mechanism or workflow: A measurement describes the material actually observed or submitted. Extending it to a plant, room, irrigation zone, field, batch, or cultivar requires a sampling design. Begin by defining the target population and decision. A “room average” can refer to sensors, plants, canopy positions, or time points. A “batch sample” can refer to a few selected flowers, randomized increments, a composite, or material chosen for appearance. These designs support different inferences.",
+            "Select a discriminating observation or measurement: Define the target population, decision, sampling frame, sampling unit, increment or composite rules, strata, and any inaccessible portions before collecting material.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-404-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A larger composite always detects localized contamination: Compositing can dilute a hotspot below detection even while improving estimation of an average condition.",
+            "Correct it using controlled lesson science: Heterogeneity should guide stratification. Useful strata include cultivar, propagation lot, room zone, canopy height, irrigation line position, soil unit, flowering stage, drying rack, container depth, and time. Random selection reduces conscious preference, while systematic routes improve repeatability but can align with hidden patterns. Composite samples estimate an average but can conceal hotspots; individual increments preserve spatial information but cost more to analyze.",
+            "Apply the stated transfer limit: Representative sampling reduces sampling error but cannot eliminate uncertainty from rare hotspots, inaccessible units, temporal change, destructive testing, or incomplete frames.",
+            "Name a measurement that could distinguish the explanations: Record the randomization or route, number of samples and rationale, exact locations and times, sample mass or volume, tools, containers, preservation, chain of custody, and rules for missing or unusable samples."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-404-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Write the sampling plan before inspection or testing. Include a map, selection rule, number of units, sample mass or volume, handling, retained samples, and inference limits.",
+            "Record a baseline and the intervention with the same method: Define the target population, decision, sampling frame, sampling unit, increment or composite rules, strata, and any inaccessible portions before collecting material. | Record the randomization or route, number of samples and rationale, exact locations and times, sample mass or volume, tools, containers, preservation, chain of custody, and rules for missing or unusable samples. | At interpretation, state what population the sample is intended to represent, how compositing may hide spatial variation, whether retained samples exist, and which rare or localized conditions the design could reasonably miss.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Representative sampling reduces sampling error but cannot eliminate uncertainty from rare hotspots, inaccessible units, temporal change, destructive testing, or incomplete frames."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-009",
+        "V21-SRC-019",
+        "V21-SRC-020"
+      ],
+      "evidenceLimits": [
+        "Representative sampling reduces sampling error but cannot eliminate uncertainty from rare hotspots, inaccessible units, temporal change, destructive testing, or incomplete frames.",
+        "Analytical sensitivity cannot compensate for poor population coverage; a highly accurate result from a biased sample remains a biased estimate of the batch or crop."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-404-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-404-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-404-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-405",
+      "title": "Plant, Batch, Room, and Genetic Identifiers",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-405.json",
+      "prompts": [
+        "For \"Plant, Batch, Room, and Genetic Identifiers\", explain the mechanism behind this objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A cultivar name uniquely identifies genetics.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection. Build a verification plan using the lesson's record set (Entity type; permanent ID; human-readable label; source system; creation date; parent IDs; genetic/source/lot IDs; current location; status; aliases; label replacement; correction/supersession history; responsible person.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-405-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Build permanent identifiers that preserve biological identity, location, lineage, treatment, and batch relationships without overwriting history.",
+            "Use the lesson mechanism or workflow: Identity and location are different. A plant can move rooms while remaining the same plant, and a room can hold many changing plants. Permanent identifiers should not encode mutable facts that will later become false. Use separate fields for plant ID, genetic-source ID, seed lot, clone batch, mother plant, room, bench, position, treatment, harvest batch, sample, and storage container.",
+            "Select a discriminating observation or measurement: Assign a permanent machine-readable ID to each plant, batch, room, genetic line, clone, seed lot, or other tracked entity. Record entity type, creation date, source system, parent relationships, source or lot IDs, and responsible person.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-405-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A cultivar name uniquely identifies genetics: The same name can be used for unrelated or genetically variable material, while the same genotype can be sold under different names.",
+            "Correct it using controlled lesson science: Relationships create traceability. A clone should link to its mother, cutting batch, propagation event, and later plant ID. A seedling should link to seed lot and germination event. A harvest sub-batch should link to plants or field block, harvest event, drying location, samples, laboratory reports, packaging lot, holds, and disposition. Aliases and commercial names can be retained as labels but should not replace controlled genetic or accession IDs.",
+            "Apply the stated transfer limit: Identifiers support traceability only when labels, relationships, access controls, backups, and human practices remain reliable.",
+            "Name a measurement that could distinguish the explanations: Maintain a separate human-readable label and alias history so labels can change without changing identity. Record location, status, transfers, relabeling events, and relationships among plant, batch, genetic, and room records."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-405-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define an ID grammar, issuing authority, uniqueness check, label durability, replacement rule, and parent-child model before scaling data collection.",
+            "Record a baseline and the intervention with the same method: Assign a permanent machine-readable ID to each plant, batch, room, genetic line, clone, seed lot, or other tracked entity. Record entity type, creation date, source system, parent relationships, source or lot IDs, and responsible person. | Maintain a separate human-readable label and alias history so labels can change without changing identity. Record location, status, transfers, relabeling events, and relationships among plant, batch, genetic, and room records. | When an identifier is wrong, preserve the original record, mark it superseded or corrected, link it to the replacement, record who made the change and why, and avoid deleting the audit trail.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Identifiers support traceability only when labels, relationships, access controls, backups, and human practices remain reliable."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-011",
+        "V21-SRC-013",
+        "V21-SRC-016"
+      ],
+      "evidenceLimits": [
+        "Identifiers support traceability only when labels, relationships, access controls, backups, and human practices remain reliable.",
+        "A perfect ID system cannot prove biological identity by itself; genetic, source, or chain-of-custody evidence may still be required for disputed or high-risk records."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-405-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-405-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-405-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-406",
+      "title": "Environmental Data Logging",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-406.json",
+      "prompts": [
+        "For \"Environmental Data Logging\", explain the mechanism behind this objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"More frequent logging automatically creates more independent information.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup. Build a verification plan using the lesson's record set (Channel and sensor ID; quantity/unit; location/height/orientation; calibration/verification; logger/controller/firmware; interval; timestamp/time zone; raw value; validity flag; missing-data reason; aggregation equation; alarm/action; maintenance/change record.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-406-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Collect environmental time-series data with controlled sensor identity, placement, timing, missing-data, and aggregation rules.",
+            "Use the lesson mechanism or workflow: Environmental data are inseparable from place and time. Temperature, humidity, carbon dioxide, light, soil moisture, pressure, airflow, and leaf wetness can vary across centimetres and seconds. A data channel therefore needs sensor ID, measured quantity, unit, location, height, orientation, shielding, surrounding crop condition, logging interval, controller relationship, and clock basis.",
+            "Select a discriminating observation or measurement: Record channel and sensor ID, quantity, unit, location, height, orientation, calibration or verification state, logger or controller ID, firmware, logging interval, timestamp convention, and time zone.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-406-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: More frequent logging automatically creates more independent information: High-frequency observations from the same sensor are often strongly autocorrelated and may add detail without increasing independent replication.",
+            "Correct it using controlled lesson science: Timestamps should use a documented time zone and daylight-saving rule or coordinated universal time. Clock drift, power loss, duplicate timestamps, firmware changes, and controller resets can break alignment among sensors, irrigation, lighting, weather, and crop events. Preserve raw data and flag missing, substituted, clipped, or invalid values. Do not silently interpolate a long outage or replace an extreme value because it appears inconvenient.",
+            "Apply the stated transfer limit: Logged values represent the sensor's exposure and method, not every leaf, flower, root zone, worker, or location in the room.",
+            "Name a measurement that could distinguish the explanations: Preserve raw values with validity flags, missing-data reasons, maintenance events, power or network interruptions, and changes in sensor placement. Do not keep only dashboard summaries."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-406-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Build a sensor map and data dictionary. Test the complete path from sensor to database to graph to alarm, including time synchronization, missing-data flags, export, and backup.",
+            "Record a baseline and the intervention with the same method: Record channel and sensor ID, quantity, unit, location, height, orientation, calibration or verification state, logger or controller ID, firmware, logging interval, timestamp convention, and time zone. | Preserve raw values with validity flags, missing-data reasons, maintenance events, power or network interruptions, and changes in sensor placement. Do not keep only dashboard summaries. | For every aggregation such as hourly mean, daily maximum, DLI, or VPD summary, record the source interval, calculation method, missing-data rule, and alarm or action threshold so the summary can be reproduced.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Logged values represent the sensor's exposure and method, not every leaf, flower, root zone, worker, or location in the room."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-006",
+        "V21-SRC-009",
+        "V21-SRC-010",
+        "V21-SRC-026"
+      ],
+      "evidenceLimits": [
+        "Logged values represent the sensor's exposure and method, not every leaf, flower, root zone, worker, or location in the room.",
+        "Sensor density, placement, response time, shielding, calibration, and aggregation choices determine what environmental variation can actually be inferred."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-406-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-406-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-406-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-407",
+      "title": "Irrigation and Fertigation Records",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-407.json",
+      "prompts": [
+        "For \"Irrigation and Fertigation Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A programmed runtime proves every plant received the intended volume.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a controlled event ID linking recipe, equipment, delivered water, representative root-zone measurements, deviations, and plant response. Build a verification plan using the lesson's record set (Event ID/date/time; water-source and analysis; tank and batch; stock/product IDs and lots; amounts and units; target/measured pH/EC/temperature; zone/pressure/flow/runtime/volume; distribution checks; pre/post moisture; drainage/runoff; plant observations; deviation/correction/approver.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-407-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Create records that connect water source, mixture, equipment, applied volume, distribution, root-zone response, and corrective action.",
+            "Use the lesson mechanism or workflow: An irrigation record should describe what entered the system, what the system delivered, and what the root zone experienced. A recipe alone is incomplete. Record water source, batch, treatment, temperature, starting chemistry, stock identities, lot numbers, mixing order, target and measured concentrations, tank volume, agitation, pH and EC method, and release decision.",
+            "Select a discriminating observation or measurement: Record event ID, date and time, water source and analysis, tank or batch, stock or product IDs and lots, preparation amounts, units, target and measured pH, EC, temperature, and any relevant source-water corrections.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-407-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A programmed runtime proves every plant received the intended volume: Actual delivery depends on pressure, emitter performance, clogging, plumbing, and distribution uniformity.",
+            "Correct it using controlled lesson science: Delivery records need zone, valve, pressure, emitter or nozzle specification, start and stop time, runtime, flow, applied volume, maintenance condition, and distribution checks. Controller commands are not proof of delivery. A clogged emitter, leaking line, empty stock tank, pressure change, pump fault, or blocked drain can make the logged command biologically false for individual plants.",
+            "Apply the stated transfer limit: Irrigation targets and interpretations depend on root-zone system, container geometry, developmental stage, climate, cultivar, irrigation strategy, and measurement method.",
+            "Name a measurement that could distinguish the explanations: For each zone, record pressure, flow, runtime, delivered volume or emitter output, distribution checks, pre- and post-irrigation substrate moisture where measured, drainage or runoff volume, and representative plant observations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-407-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a controlled event ID linking recipe, equipment, delivered water, representative root-zone measurements, deviations, and plant response.",
+            "Record a baseline and the intervention with the same method: Record event ID, date and time, water source and analysis, tank or batch, stock or product IDs and lots, preparation amounts, units, target and measured pH, EC, temperature, and any relevant source-water corrections. | For each zone, record pressure, flow, runtime, delivered volume or emitter output, distribution checks, pre- and post-irrigation substrate moisture where measured, drainage or runoff volume, and representative plant observations. | Document deviations such as clogged emitters, skipped zones, recipe changes, runoff anomalies, or failed measurements, along with correction, approver, and whether affected plants or batches require follow-up.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Irrigation targets and interpretations depend on root-zone system, container geometry, developmental stage, climate, cultivar, irrigation strategy, and measurement method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-024",
+        "V21-SRC-025",
+        "V21-SRC-026"
+      ],
+      "evidenceLimits": [
+        "Irrigation targets and interpretations depend on root-zone system, container geometry, developmental stage, climate, cultivar, irrigation strategy, and measurement method.",
+        "Runoff, leachate, or substrate readings are samples of a dynamic root-zone process and should not be generalized beyond the sampled locations and timing without adequate replication."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-407-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-407-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-407-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-408",
+      "title": "pH, EC, and Water-Quality Records",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-408.json",
+      "prompts": [
+        "For \"pH, EC, and Water-Quality Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"Equal EC means equal nutrient composition.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Create separate records for field meter checks and laboratory water analysis, then link both to the source, date, treatment, irrigation event, and decision. Build a verification plan using the lesson's record set (Sample ID/source/location/time; sample type and preservation; temperature; instrument/method; standard IDs/expected/observed; pH/EC and compensation; alkalinity/hardness/ions/metals/microbes where relevant; units; detection limits; lab/method/scope; interpretation and action.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-408-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Record water and solution measurements with controlled sampling, temperature, instrument checks, chemistry context, and interpretation limits.",
+            "Use the lesson mechanism or workflow: pH and electrical conductivity are method-dependent measurements, not complete descriptions of water. pH describes hydrogen-ion activity under the method conditions. EC describes the solution’s ability to conduct current and is influenced by ion concentration, mobility, temperature, and instrument compensation. Two waters can share EC but contain very different ions, alkalinity, sodium, chloride, nutrients, or contaminants.",
+            "Select a discriminating observation or measurement: Record sample ID, source, location, date and time, sample type, preservation, temperature, instrument or laboratory method, and the standards or buffers used for instrument checks.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-408-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Equal EC means equal nutrient composition: Conductivity reflects the combined ionic content and can be similar for solutions with very different nutrient ratios.",
+            "Correct it using controlled lesson science: Records should distinguish source water, treated water, stock, final solution, input, root-zone extract, runoff, leachate, and laboratory sample. Sample temperature, equilibration, container, storage, aeration, and time can change results. A meter needs electrode or cell identity, cleaning, storage condition, standard lots, verification results, temperature mode, and maintenance. TDS or ppm estimates derived from EC require the instrument factor and should not replace direct chemical analysis.",
+            "Apply the stated transfer limit: Field pH and EC meters measure narrow properties. Overall water fitness depends on intended use, alkalinity, ion composition, contaminants, treatment, sampling, and seasonal variation.",
+            "Name a measurement that could distinguish the explanations: Record pH, EC, temperature compensation, alkalinity, hardness, major ions, metals, or microbiological results only when actually measured, together with units, detection limits, laboratory, method version, and scope."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-408-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create separate records for field meter checks and laboratory water analysis, then link both to the source, date, treatment, irrigation event, and decision.",
+            "Record a baseline and the intervention with the same method: Record sample ID, source, location, date and time, sample type, preservation, temperature, instrument or laboratory method, and the standards or buffers used for instrument checks. | Record pH, EC, temperature compensation, alkalinity, hardness, major ions, metals, or microbiological results only when actually measured, together with units, detection limits, laboratory, method version, and scope. | Interpret results against the intended use. Document whether the issue is acidity, alkalinity reserve, salinity, individual ions, contamination, or treatment need rather than using one meter value as a complete water-quality diagnosis.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Field pH and EC meters measure narrow properties. Overall water fitness depends on intended use, alkalinity, ion composition, contaminants, treatment, sampling, and seasonal variation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-004",
+        "V21-SRC-008",
+        "V21-SRC-025"
+      ],
+      "evidenceLimits": [
+        "Field pH and EC meters measure narrow properties. Overall water fitness depends on intended use, alkalinity, ion composition, contaminants, treatment, sampling, and seasonal variation.",
+        "Laboratory chemistry describes the submitted sample at a point in time; source-water variability and distribution-system changes can require repeated sampling."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-408-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-408-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-408-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-409",
+      "title": "Morphology and Growth Measurements",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-409.json",
+      "prompts": [
+        "For \"Morphology and Growth Measurements\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"Tall, bushy, frosty, and dense are complete phenotype measurements.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Publish a controlled phenotype dictionary before collecting trial data. Train observers using examples and counterexamples, then retain raw measurements and images. Build a verification plan using the lesson's record set (Plant/genetic/treatment IDs; stage/date/time; trait name and definition; anatomy and reference points; position; instrument; units; observer; repeated measurement; image ID/scale/lighting; fresh/dry/trim basis; missing/damaged rule.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-409-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Convert descriptive plant appearance into repeatable measurements using defined anatomy, position, stage, reference points, and image methods.",
+            "Use the lesson mechanism or workflow: Morphology becomes comparable data only after the trait is operationally defined. Plant height can mean substrate line to highest natural point, apical tip after straightening, or support height. Canopy width can mean one axis, two perpendicular axes, or projected area. Node count depends on which nodes are included. Stem diameter depends on measurement height and tool. Each definition changes the result.",
+            "Select a discriminating observation or measurement: Define each trait anatomically before measurement, including reference points, plant position, developmental stage, date and time, units, instrument, and observer.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-409-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Tall, bushy, frosty, and dense are complete phenotype measurements: These descriptions need operational definitions and quantitative or reproducible scoring methods before they can support comparison.",
+            "Correct it using controlled lesson science: Plant measurements must include identity, developmental stage, treatment history, posture, time relative to irrigation and light, and organ position. Leaf dimensions require a defined leaf age and node. Internode measurements require named node pairs. Flower and trichome observations require sample sites and optical method. Fresh mass, dry mass, trimmed mass, and saleable mass answer different questions and must not be mixed.",
+            "Apply the stated transfer limit: Phenotypes reflect genetics, environment, management, developmental stage, observer, and measurement method; trait measurements alone do not identify the cause of a difference.",
+            "Name a measurement that could distinguish the explanations: Record plant, genotype, treatment, and environment IDs with repeated measurements, images that include scale and standardized viewpoint, and rules for damaged, missing, or unmeasurable organs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-409-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Publish a controlled phenotype dictionary before collecting trial data. Train observers using examples and counterexamples, then retain raw measurements and images.",
+            "Record a baseline and the intervention with the same method: Define each trait anatomically before measurement, including reference points, plant position, developmental stage, date and time, units, instrument, and observer. | Record plant, genotype, treatment, and environment IDs with repeated measurements, images that include scale and standardized viewpoint, and rules for damaged, missing, or unmeasurable organs. | For mass or yield traits, record fresh or dry basis, trimmed or untrimmed fraction, moisture method, rejected material, and the denominator used. Keep repeated observations on one plant distinct from independent plant replication. Record the measurement definition and any deviation from the stated method.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Phenotypes reflect genetics, environment, management, developmental stage, observer, and measurement method; trait measurements alone do not identify the cause of a difference."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Phenotypes reflect genetics, environment, management, developmental stage, observer, and measurement method; trait measurements alone do not identify the cause of a difference.",
+        "Image-derived and manual measurements require validation for repeatability and agreement before they can substitute for direct reference methods."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-409-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-409-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-409-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-410",
+      "title": "Scouting and Plant-Health Records",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-410.json",
+      "prompts": [
+        "For \"Scouting and Plant-Health Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"One symptomatic leaf establishes the diagnosis.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use fixed scouting routes plus targeted risk zones. Trend plant, trap, and symptom data over time and link actions to lawful label and quarantine records. Build a verification plan using the lesson's record set (Field/room/zone; route and sampled units; date/time/observer/weather; plant IDs and stage; organ/position; incidence denominator; severity scale; symptom/sign; organism and confidence; photo/specimen/test IDs; environmental/treatment context; threshold/action; outcome.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-410-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Record plant-health observations using repeatable routes, units, severity scales, organism confidence, and diagnostic boundaries.",
+            "Use the lesson mechanism or workflow: Scouting is structured observation, not a casual walk. Define the crop population, route, number and type of units, plant parts, canopy layers, substrate or soil zones, traps, and observation interval. Incidence is the proportion of units affected; severity is the amount of tissue or impact within an affected unit. Counts, ratings, and percentages require an explicit denominator and scale.",
+            "Select a discriminating observation or measurement: Define the scouting area, route, number of sampled units, date, time, observer, weather or room conditions, plant stage, and the organs or positions inspected.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-410-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: One symptomatic leaf establishes the diagnosis: Many disorders share visual symptoms, so diagnosis requires pattern, context, differential reasoning, and sometimes confirmatory testing.",
+            "Correct it using controlled lesson science: Symptoms are plant responses; signs are physical evidence of an organism. Yellowing, necrosis, wilt, spots, distortion, root discoloration, odor, webbing, frass, spores, and insects can each have several causes. Record distribution, progression, environmental and treatment history, and co-occurring evidence. Identify organisms to the justified level and preserve photographs or specimens when confidence is limited.",
+            "Apply the stated transfer limit: Scouting sensitivity varies with organism distribution, life stage, symptom expression, sampling route, observer skill, and diagnostic method.",
+            "Name a measurement that could distinguish the explanations: Record incidence with a denominator, severity using a defined scale, symptoms, signs, suspected organism, confidence level, trap counts where relevant, and photo, specimen, or laboratory-test IDs."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-410-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use fixed scouting routes plus targeted risk zones. Trend plant, trap, and symptom data over time and link actions to lawful label and quarantine records.",
+            "Record a baseline and the intervention with the same method: Define the scouting area, route, number of sampled units, date, time, observer, weather or room conditions, plant stage, and the organs or positions inspected. | Record incidence with a denominator, severity using a defined scale, symptoms, signs, suspected organism, confidence level, trap counts where relevant, and photo, specimen, or laboratory-test IDs. | Link each observation to environmental and treatment history, threshold or action taken, and follow-up outcome. Preserve negative findings and sample size so 'zero detected' has an interpretable meaning. Record the distinction between observed signs, provisional interpretations and confirmed findings.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Scouting sensitivity varies with organism distribution, life stage, symptom expression, sampling route, observer skill, and diagnostic method."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-011",
+        "V21-SRC-026",
+        "V21-SRC-033"
+      ],
+      "evidenceLimits": [
+        "Scouting sensitivity varies with organism distribution, life stage, symptom expression, sampling route, observer skill, and diagnostic method.",
+        "Visual scouting can prioritize hypotheses but cannot reliably distinguish all nutrient, environmental, infectious, and pest causes without supporting evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-410-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-410-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-410-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-411",
+      "title": "Harvest, Drying, Curing, and Storage Records",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-411.json",
+      "prompts": [
+        "For \"Harvest, Drying, Curing, and Storage Records\", which records are required to make the result traceable and decision-ready, and which missing field would most weaken the conclusion?",
+        "A learner claims, \"A dry-room average describes every flower.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use one event timeline and linked IDs so a reviewer can reconstruct who handled each batch, where it was, what conditions occurred, which samples represented it, and who authorized release. Build a verification plan using the lesson's record set (Crop/plant/harvest/sub-batch IDs; decision and approver; cut/trim/transfer times; personnel/tools/cleaning; incoming/final mass; drying location and load map; sensor data; moisture/aW method and sample map; defects/holds; conditioning/storage container; excursions; laboratory and retained samples; release/disposition.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-411-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Preserve batch identity and measured conditions from harvest decision through drying, conditioning, storage, sampling, hold, and release.",
+            "Use the lesson mechanism or workflow: Postharvest records begin before the first cut. Link the harvest decision to crop identity, cultivar or line, field or room, flowering history, plant-health status, treatments, weather, maturity observations, assigned batch, tools, workers, and destination. Whole-plant, branch, wet-trim, dry-trim, and separated-flower workflows create different units and must retain labels through every transfer.",
+            "Select a discriminating observation or measurement: Link crop, plant, harvest, and sub-batch IDs to the harvest decision, approver, cut time, trim status, personnel, tools, sanitation, incoming mass, and transfer history.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-411-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A dry-room average describes every flower: Product temperature, airflow, density, position, and flower size can create substantial within-room variation.",
+            "Correct it using controlled lesson science: Drying records need load geometry and position as well as room averages. Record rack, line, height, incoming mass and form, sensor locations, air and product temperature, humidity, dew point, airflow or equipment state, mass change, moisture or water activity samples, inspection findings, interventions, and final transfer. Conditioning or curing records should define the process, starting material state, container, fill, headspace, openings or mixing, sampling, and acceptance evidence.",
+            "Apply the stated transfer limit: Postharvest specifications, testing requirements, storage conditions, remediation rules, and release authority vary by product, process, evidence base, and jurisdiction.",
+            "Name a measurement that could distinguish the explanations: Record drying location, load map, sensor IDs, environmental data, airflow context, sample positions, moisture or water-activity method, mass change, defects, and any holds or deviations."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-411-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use one event timeline and linked IDs so a reviewer can reconstruct who handled each batch, where it was, what conditions occurred, which samples represented it, and who authorized release.",
+            "Record a baseline and the intervention with the same method: Link crop, plant, harvest, and sub-batch IDs to the harvest decision, approver, cut time, trim status, personnel, tools, sanitation, incoming mass, and transfer history. | Record drying location, load map, sensor IDs, environmental data, airflow context, sample positions, moisture or water-activity method, mass change, defects, and any holds or deviations. | Record conditioning or storage container, transfer times, temperature or humidity excursions, laboratory samples, retained samples, release decision, and final disposition so the complete postharvest chain can be reconstructed. Record missing or conflicting observations explicitly rather than reconstructing them as measured facts.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Postharvest specifications, testing requirements, storage conditions, remediation rules, and release authority vary by product, process, evidence base, and jurisdiction."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-002",
+        "V21-SRC-008",
+        "V21-SRC-019",
+        "V21-SRC-020"
+      ],
+      "evidenceLimits": [
+        "Postharvest specifications, testing requirements, storage conditions, remediation rules, and release authority vary by product, process, evidence base, and jurisdiction.",
+        "Measurements taken from a few locations or samples may not describe the full drying load or batch without a representative sampling plan."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-411-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-411-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-411-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-412",
+      "title": "Laboratory Sample and Result Tracking",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-412.json",
+      "prompts": [
+        "For \"Laboratory Sample and Result Tracking\", explain the mechanism behind this objective: Connect laboratory results to sample identity, chain of custody, preparation, method, scope, uncertainty, and batch inference. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A COA proves every unit in the batch has the reported value.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Maintain a sample manifest and result-review checklist. Preserve original reports, amended reports, machine-readable data where possible, and the decision record that used them. Build a verification plan using the lesson's record set (Sample/source/batch IDs; collection plan and increments; collector/time; container/preservation; custody transfers; lab/accession; matrix; preparation/homogenization; method/version/scope; units/basis; LOD/LOQ; QC/qualifiers; result/uncertainty; report revision; retained sample; review and disposition.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-412-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Connect laboratory results to sample identity, chain of custody, preparation, method, scope, uncertainty, and batch inference.",
+            "Use the lesson mechanism or workflow: A laboratory result belongs to the submitted sample and method. Extending it to a plant, batch, product, or cultivar requires representative sampling and intact identity. The record should link sample ID, source population, increments, composite or individual status, collector, date, mass, container, preservation, transport, receipt condition, laboratory accession, subsampling, preparation, and remaining retained material.",
+            "Select a discriminating observation or measurement: Record source plant or batch ID, sampling plan, increments or subsamples, collector, date and time, container, preservation, custody transfers, laboratory accession number, and matrix.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-412-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A COA proves every unit in the batch has the reported value: The result characterizes the submitted sample under the method used and supports batch inference only to the extent the sampling plan is representative.",
+            "Correct it using controlled lesson science: Method scope matters. A validated cannabinoid method for dried flower may not be valid for roots, extracts, wet tissue, soil, or a different concentration range. Results need units, wet or dry basis, sample preparation, method version, instrument platform, calibration, quality controls, detection and quantitation limits, dilution, uncertainty where available, and accreditation scope. “Not detected” means below the method’s detection capability under the reported conditions—not zero.",
+            "Apply the stated transfer limit: Laboratory competence and method performance do not repair biased sampling, lost identity, inappropriate inference, or use of a method outside its validated scope.",
+            "Name a measurement that could distinguish the explanations: Record preparation and homogenization method, analytical method and version, accreditation scope where relevant, units and basis, LOD or LOQ, QC results, qualifiers, reported result, uncertainty, and report revision."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-412-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Maintain a sample manifest and result-review checklist. Preserve original reports, amended reports, machine-readable data where possible, and the decision record that used them.",
+            "Record a baseline and the intervention with the same method: Record source plant or batch ID, sampling plan, increments or subsamples, collector, date and time, container, preservation, custody transfers, laboratory accession number, and matrix. | Record preparation and homogenization method, analytical method and version, accreditation scope where relevant, units and basis, LOD or LOQ, QC results, qualifiers, reported result, uncertainty, and report revision. | Link each result back to the exact decision it supports. Preserve amended reports, retained-sample information, review notes, and final disposition rather than replacing earlier result versions. Preserve the reporting threshold and all qualifiers alongside the numerical value.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Laboratory competence and method performance do not repair biased sampling, lost identity, inappropriate inference, or use of a method outside its validated scope."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-020",
+        "V21-SRC-021",
+        "V21-SRC-022"
+      ],
+      "evidenceLimits": [
+        "Laboratory competence and method performance do not repair biased sampling, lost identity, inappropriate inference, or use of a method outside its validated scope.",
+        "Results near detection limits, thresholds, or specifications should be interpreted with method uncertainty, sample variability, and the applicable decision rule."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-412-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-412-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-412-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-413",
+      "title": "Deviations, Root-Cause Analysis, and CAPA",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-413.json",
+      "prompts": [
+        "For \"Deviations, Root-Cause Analysis, and CAPA\", explain the mechanism behind this objective: Control departures from requirements through containment, evidence preservation, impact assessment, root-cause analysis, corrective action, and effectiveness verification. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Completing the action item proves the CAPA was effective.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then identify the effectiveness evidence and follow-up interval needed before closure.",
+        "Applied case — Use a single controlled deviation record linked to affected plants, batches, instruments, files, samples, SOP versions, and release decisions. Build a verification plan using the lesson's record set (Deviation ID; requirement and version; event date/time/location; reporter; affected entities; immediate safety/containment; raw evidence; timeline; impact and uncertainty; causes and evidence; correction; CAPA owner/due date; change control; effectiveness metric/date; disposition/approver; closure.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-413-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Control departures from requirements through containment, evidence preservation, impact assessment, root-cause analysis, corrective action, and effectiveness verification.",
+            "Use the lesson mechanism or workflow: A deviation is a departure from an approved requirement, method, range, identity, process, or record. First protect people, crop, samples, equipment, and data. Containment can include stopping work, isolating material, preserving logs, marking affected units, securing samples, and preventing further processing. A correction restores an immediate condition; it is not automatically a corrective action that prevents recurrence.",
+            "Select a discriminating observation or measurement: Assign a deviation ID and record the applicable requirement and version, event date and time, location, affected entities, reporter, immediate safety or containment action, and preserved raw evidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-413-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Passing a retest automatically invalidates the original failure: A retest is additional evidence and does not erase the need to explain the original result and determine whether the retest was justified.",
+            "Correct it using controlled lesson science: Investigation should reconstruct the event timeline and define the problem precisely: what requirement applied, what occurred, when, where, to which units, for how long, and with what evidence. Review equipment, environment, materials, methods, training, workload, design, software, and prior events. “Operator error” is usually incomplete unless the system explains why the error was possible, undetected, or repeated. Five Whys, fishbone diagrams, fault trees, and change analysis organize questions but do not prove cause.",
+            "Apply the stated transfer limit: Root-cause certainty can remain incomplete even after a careful investigation; decisions should state evidence strength, uncertainty, residual risk, and authority.",
+            "Name a measurement that could distinguish the explanations: Build a timeline and assess impact, uncertainty, extent, and potential recurrence before assigning causes. Distinguish direct cause, contributing factors, systemic conditions, and unsupported assumptions."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-413-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a single controlled deviation record linked to affected plants, batches, instruments, files, samples, SOP versions, and release decisions.",
+            "Record a baseline and the intervention with the same method: Assign a deviation ID and record the applicable requirement and version, event date and time, location, affected entities, reporter, immediate safety or containment action, and preserved raw evidence. | Build a timeline and assess impact, uncertainty, extent, and potential recurrence before assigning causes. Distinguish direct cause, contributing factors, systemic conditions, and unsupported assumptions. | Record correction, corrective and preventive actions, owner, due date, linked change control, effectiveness metric, verification date, residual risk, disposition, approver, and closure evidence. Document conflicting evidence and the unresolved questions that limit the causal conclusion.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Root-cause certainty can remain incomplete even after a careful investigation; decisions should state evidence strength, uncertainty, residual risk, and authority."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-008",
+        "V21-SRC-026",
+        "V21-SRC-027",
+        "V21-SRC-028"
+      ],
+      "evidenceLimits": [
+        "Root-cause certainty can remain incomplete even after a careful investigation; decisions should state evidence strength, uncertainty, residual risk, and authority.",
+        "CAPA systems can improve control but cannot guarantee zero recurrence, especially when underlying mechanisms are only partially understood."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-413-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-413-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-413-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-414",
+      "title": "Control Charts, Trends, and Alert Limits",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-414.json",
+      "prompts": [
+        "For \"Control Charts, Trends, and Alert Limits\", explain the mechanism behind this objective: Use time-series graphics and control charts to distinguish expected variation, unusual signals, drift, and decision limits. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A point inside control limits is automatically acceptable.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows. Build a verification plan using the lesson's record set (Process and measurand; data source; sampling/subgroup rule; time base; chart type; center and limit method; reference period; specification/alert/action limits; missing/outlier rule; annotations; signal; investigation; action; effectiveness.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-414-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use time-series graphics and control charts to distinguish expected variation, unusual signals, drift, and decision limits.",
+            "Use the lesson mechanism or workflow: A run chart preserves values in time order and can reveal shifts, trends, cycles, and sudden changes. A control chart adds statistically derived limits based on a stable process model. Control limits describe expected process variation; specification, alert, and action limits describe requirements or decisions. They are not interchangeable. A process can be stable but consistently outside a specification, or unstable while most individual points remain inside a wide specification.",
+            "Select a discriminating observation or measurement: Define the process, measurand, data source, sampling or subgroup rule, time base, chart type, reference period, center-line method, and control-limit calculation before interpreting signals.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-414-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A point inside control limits is automatically acceptable: Statistical control describes process behavior, while acceptability depends on specifications or biological requirements.",
+            "Correct it using controlled lesson science: Chart choice depends on the data: continuous measurements, counts, proportions, individual values, subgroup means, ranges, or moving ranges. Sampling interval, subgroup definition, measurement resolution, censoring, missing data, seasonality, and autocorrelation affect limits and signals. Recalculating limits after every excursion can hide deterioration. Limits should be established from an appropriate reference period and changed through documented review.",
+            "Apply the stated transfer limit: Control-chart validity depends on an appropriate process model, stable measurement, meaningful subgrouping, and treatment of autocorrelation or nonstationarity.",
+            "Name a measurement that could distinguish the explanations: Keep specification, alert, and action limits separate from statistical control limits. Record missing-data rules, outlier handling, maintenance or process annotations, and any known changes in measurement systems."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-414-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use charts for stable, repeated processes such as meter checks, irrigation delivery, room conditions, drying mass, laboratory controls, and recurring quality metrics. Define who reviews signals and what action follows.",
+            "Record a baseline and the intervention with the same method: Define the process, measurand, data source, sampling or subgroup rule, time base, chart type, reference period, center-line method, and control-limit calculation before interpreting signals. | Keep specification, alert, and action limits separate from statistical control limits. Record missing-data rules, outlier handling, maintenance or process annotations, and any known changes in measurement systems. | For each signal, document the rule triggered, investigation, suspected and confirmed causes, action taken, and whether subsequent data demonstrate recovery or a new stable process. Record the reference dataset and the statistical method used to derive the plotted limits.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Control-chart validity depends on an appropriate process model, stable measurement, meaningful subgrouping, and treatment of autocorrelation or nonstationarity."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-018",
+        "V21-SRC-019",
+        "V21-SRC-026"
+      ],
+      "evidenceLimits": [
+        "Control-chart validity depends on an appropriate process model, stable measurement, meaningful subgrouping, and treatment of autocorrelation or nonstationarity.",
+        "A statistically stable process can still be biologically poor or outside specification, and an improving process can temporarily be statistically unstable."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-414-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-414-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-414-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-415",
+      "title": "Reading a Scientific Paper",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-415.json",
+      "prompts": [
+        "For \"Reading a Scientific Paper\", a paper presents a representative photograph and a table of quantitative measurements. Explain which claims each can support and identify the sampling information, units and uncertainty required to interpret the table.",
+        "A learner claims, \"Peer reviewed means the paper is correct and universally applicable.\" Explain why this is unreliable, and identify the study-design and publication-status evidence you would examine before accepting the claim.",
+        "Applied case — A hypothetical study reports different leaf coloration in two groups. Build an evidence-extraction record separating the image observation, the measured endpoint, the authors' inference and alternative explanations. Identify the experimental unit, control, sample size, imaging conditions, uncertainty and exact evidence location. Explain what missing evidence would prevent a causal conclusion."
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-415-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate a paper by connecting its question, material, design, methods, results, uncertainty, limitations, and publication status to the claim being used.",
+            "Use the lesson mechanism or workflow: Begin with the claim you need to evaluate, not the paper’s title. Identify the research question, biological material, cultivar or accession, propagation mode, plant count, experimental unit, environment, treatments, controls, endpoints, sampling positions, methods, and analysis. Abstracts compress evidence and may omit exclusions, null results, protocol details, uncertainty, and limitations.",
+            "Select a discriminating observation or measurement: Record full citation, DOI or other persistent identifier, version or publication status, correction or retraction state, and the exact claim being evaluated before extracting evidence.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-415-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Peer reviewed means the paper is correct and universally applicable: Peer review filters work before publication but does not guarantee validity, reproducibility, or transfer to every cultivar or production system.",
+            "Correct it using controlled lesson science: Read figures and tables with units, denominators, axes, sample sizes, error bars, and captions. Statistical significance does not state biological importance. Examine effect size, uncertainty, variability, missing data, model assumptions, multiple comparisons, and whether the stated conclusion matches the design. A controlled-environment result may establish mechanism while having limited transfer to commercial rooms or outdoor crops.",
+            "Apply the stated transfer limit: Structured appraisal reduces citation misuse but cannot reveal every undocumented deviation, data error, unpublished negative result, or future correction.",
+            "Name a measurement that could distinguish the explanations: For each claim, record the study population or material, experimental unit, treatments and controls, sample size, methods, endpoints, units, effect estimate, uncertainty, limitations, conflicts of interest, and exact page, figure, table, or section supporting the interpretation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-415-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Create a structured evidence-extraction record instead of saving only a citation. Separate what the study observed, what the authors inferred, what the project may publish, and what remains unresolved.",
+            "Record a baseline and the intervention with the same method: Record full citation, DOI or other persistent identifier, version or publication status, correction or retraction state, and the exact claim being evaluated before extracting evidence. | For each claim, record the study population or material, experimental unit, treatments and controls, sample size, methods, endpoints, units, effect estimate, uncertainty, limitations, conflicts of interest, and exact page, figure, table, or section supporting the interpretation. | Document applicability to the cultivation question, competing evidence, data availability, reviewer, review date, and the project decision. Separate what the paper directly found from what you infer or recommend.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Structured appraisal reduces citation misuse but cannot reveal every undocumented deviation, data error, unpublished negative result, or future correction."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-014",
+        "V21-SRC-015",
+        "V21-SRC-030"
+      ],
+      "evidenceLimits": [
+        "Structured appraisal reduces citation misuse but cannot reveal every undocumented deviation, data error, unpublished negative result, or future correction.",
+        "Applicability is always conditional on the studied genetics, environment, methods, outcomes, and scale; evidence should be transferred only as far as those similarities justify."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-415-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-415-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-415-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-416",
+      "title": "Experimental Design, Controls, and Replication",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-416.json",
+      "prompts": [
+        "For \"Experimental Design, Controls, and Replication\", explain the mechanism behind this objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every plant is an independent replicate even when one shared system receives the treatment.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits. Build a verification plan using the lesson's record set (Question/hypothesis; biological material; experimental unit; treatments and doses; control; allocation/randomization; blocks; independent replication; subsamples; endpoints; measurement method; sample-size rationale; exclusions; analysis; protocol deviations; repeat cycles.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-416-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Design cultivation experiments with defined experimental units, controls, randomization, replication, blocking, and preplanned analysis.",
+            "Use the lesson mechanism or workflow: The experimental unit is the smallest independently assigned unit. If one nutrient tank supplies twenty plants and the tank receives the treatment, the tank—not each plant—is generally the experimental unit for that treatment. Measuring many leaves, flowers, or time points creates subsamples or repeated observations, not additional independent treatment replicates. Misidentifying the unit inflates apparent sample size and confidence.",
+            "Select a discriminating observation or measurement: State the question or hypothesis, biological material, experimental unit, treatment and dose definitions, control, allocation method, randomization, blocking factors, and sample-size rationale before collecting outcome data.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-416-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every plant is an independent replicate even when one shared system receives the treatment: Plants sharing one treatment-delivery unit can be subsamples of the same experimental unit.",
+            "Correct it using controlled lesson science: Randomization reduces systematic allocation bias. Blocking groups similar units by room position, bench, soil zone, planting date, mother plant, or other known source of variation, then randomizes within blocks. Controls define the comparison: untreated, standard practice, vehicle, sham operation, or baseline. Factorial designs estimate interactions, such as light response changing with cultivar, but require enough independent units and a model matching the design.",
+            "Apply the stated transfer limit: A strong design supports inference for the defined material, treatments, and environment; external validity still requires replication across relevant genetics, systems, and conditions.",
+            "Name a measurement that could distinguish the explanations: Record independent replicates separately from subsamples and repeated observations. Preserve room, bench, reservoir, tray, pot, or plant relationships so pseudoreplication can be detected during analysis."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-416-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use a one-page design map linking question, mechanism, treatment, experimental unit, control, blocks, randomization, measurements, analysis, and transfer limits.",
+            "Record a baseline and the intervention with the same method: State the question or hypothesis, biological material, experimental unit, treatment and dose definitions, control, allocation method, randomization, blocking factors, and sample-size rationale before collecting outcome data. | Record independent replicates separately from subsamples and repeated observations. Preserve room, bench, reservoir, tray, pot, or plant relationships so pseudoreplication can be detected during analysis. | Record endpoints, measurement methods, planned exclusions, missing data, protocol deviations, analysis plan, and repeat cycles. When one shared system receives a treatment, treat that shared system—not each plant inside it—as the experimental unit unless the design supports otherwise.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: A strong design supports inference for the defined material, treatments, and environment; external validity still requires replication across relevant genetics, systems, and conditions."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-026",
+        "V21-SRC-030",
+        "V21-SRC-031"
+      ],
+      "evidenceLimits": [
+        "A strong design supports inference for the defined material, treatments, and environment; external validity still requires replication across relevant genetics, systems, and conditions.",
+        "Randomization and replication reduce bias and estimate variation but do not repair an incorrectly defined experimental unit or an intervention that cannot be independently applied."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-416-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-416-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-416-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-417",
+      "title": "Correlation, Causation, and Confounding",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-417.json",
+      "prompts": [
+        "For \"Correlation, Causation, and Confounding\", explain the mechanism behind this objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A strong correlation proves a strong causal effect.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis. Build a verification plan using the lesson's record set (Exposure and outcome definitions; time order; population; candidate confounders/mediators/colliders; allocation; control; repeated measures; missingness; model; effect estimate/uncertainty; sensitivity checks; alternative explanations; causal wording decision.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-417-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Separate association from causal evidence by identifying temporal order, confounders, mediators, selection effects, and alternative explanations.",
+            "Use the lesson mechanism or workflow: Correlation describes variables changing together; it does not identify why. Temperature and irrigation volume may rise together because hot weather causes both. Diseased plants may receive more treatment because symptoms prompted intervention, creating an association between treatment and poor outcome even when the treatment did not cause the disease. Reverse causation and management response are common in observational cultivation records.",
+            "Select a discriminating observation or measurement: Define exposure, outcome, population, time order, and the causal question explicitly. Draw or document plausible confounders, mediators, colliders, selection mechanisms, and alternative explanations before choosing adjustment variables.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-417-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A strong correlation proves a strong causal effect: Correlation can be produced by confounding, reverse causation, selection, shared trends, or measurement structure.",
+            "Correct it using controlled lesson science: A confounder influences both the proposed cause and outcome. Cultivar, plant size, room position, root-zone volume, crop stage, worker, season, and prior health can confound comparisons. A mediator lies on the causal pathway and should not always be “controlled away.” Conditioning on a collider—an outcome influenced by two variables—can create a false association. Causal diagrams help state assumptions before analysis.",
+            "Apply the stated transfer limit: Causal conclusions depend on design plus assumptions about confounding, selection, measurement, interference, and model structure; some assumptions cannot be verified from the observed data alone.",
+            "Name a measurement that could distinguish the explanations: Record allocation or intervention status, controls, repeated measures, missingness, model specification, effect estimates, uncertainty, sensitivity analyses, and whether key variables were measured before or after the exposure."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-417-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Before stating “X caused Y,” draw the plausible pathways and list competing explanations. Phrase conclusions at the level supported: observed association, treatment effect under the experiment, mechanism, or transfer hypothesis.",
+            "Record a baseline and the intervention with the same method: Define exposure, outcome, population, time order, and the causal question explicitly. Draw or document plausible confounders, mediators, colliders, selection mechanisms, and alternative explanations before choosing adjustment variables. | Record allocation or intervention status, controls, repeated measures, missingness, model specification, effect estimates, uncertainty, sensitivity analyses, and whether key variables were measured before or after the exposure. | Match the final wording to the design: use association language for observational evidence unless stronger causal assumptions are justified, and state which assumptions remain untested. Record the assumptions supporting a causal interpretation and distinguish them from observed data.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Causal conclusions depend on design plus assumptions about confounding, selection, measurement, interference, and model structure; some assumptions cannot be verified from the observed data alone."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-009",
+        "V21-SRC-030",
+        "V21-SRC-032",
+        "V21-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Causal conclusions depend on design plus assumptions about confounding, selection, measurement, interference, and model structure; some assumptions cannot be verified from the observed data alone.",
+        "Sensitivity analysis can show how conclusions change under alternative assumptions but cannot prove that unmeasured bias is absent."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-417-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-417-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-417-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-418",
+      "title": "Cultivar-Specific Evidence and Generalization Limits",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-418.json",
+      "prompts": [
+        "For \"Cultivar-Specific Evidence and Generalization Limits\", explain the mechanism behind this objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Cultivars with the same name are genetically identical.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Record source, propagation mode, genetic verification where used, and health status. Replicate critical claims across multiple justified cultivars or clearly label them cultivar-specific. Build a verification plan using the lesson's record set (Controlled genetic ID and aliases; source and chain; seed/clone/tissue-culture mode; parentage evidence; molecular marker method; health/pathogen status; environment and management; stage; phenotype and chemistry; interaction analysis; target population; transfer statement.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-418-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate whether evidence from one cultivar, line, clone, population, stage, and system can support a broader cultivation claim.",
+            "Use the lesson mechanism or workflow: Cannabis populations can differ in flowering response, architecture, sex expression, disease susceptibility, nutrient response, water use, cannabinoid-acid profile, volatile composition, and stress tolerance. A commercial cultivar name may not uniquely identify a genotype. Seed-derived plants within a named population can segregate, while clones share a source genotype but can differ through health, epigenetic state, pathogen status, age, and environment.",
+            "Select a discriminating observation or measurement: Record controlled genetic ID, aliases, source and chain of custody, seed or clone propagation mode, parentage evidence, molecular marker method if used, and current health or pathogen status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-418-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Cultivars with the same name are genetically identical: Names can contain multiple genetic populations or be reused across unrelated material, so controlled identity requires more than a label.",
+            "Correct it using controlled lesson science: Genotype-by-environment interaction occurs when relative performance changes across environments. Genotype-by-management interaction extends the idea to irrigation, density, pruning, lighting, nutrition, and harvest practices. A treatment that increases yield in one cultivar can have no effect or reduce quality in another. Ranking stability requires replicated comparison across relevant conditions rather than assuming the highest performer in one trial is broadly superior.",
+            "Apply the stated transfer limit: Transfer depends on identity quality, genetic relatedness, environment, management, stage, health status, measurement method, and the outcome being predicted.",
+            "Name a measurement that could distinguish the explanations: Record environment, management, developmental stage, phenotype, chemistry, experimental design, and any genotype-by-environment or genotype-by-management interaction tested."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-418-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Record source, propagation mode, genetic verification where used, and health status. Replicate critical claims across multiple justified cultivars or clearly label them cultivar-specific.",
+            "Record a baseline and the intervention with the same method: Record controlled genetic ID, aliases, source and chain of custody, seed or clone propagation mode, parentage evidence, molecular marker method if used, and current health or pathogen status. | Record environment, management, developmental stage, phenotype, chemistry, experimental design, and any genotype-by-environment or genotype-by-management interaction tested. | Define the target population for transfer and write an explicit transfer statement describing which genetics, environments, methods, and outcomes are sufficiently similar—and which remain untested. Record the source and target populations, relevant differences between them, and any uncertainty about transferability.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Transfer depends on identity quality, genetic relatedness, environment, management, stage, health status, measurement method, and the outcome being predicted."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-011",
+        "V21-SRC-012",
+        "V21-SRC-033",
+        "V21-SRC-034"
+      ],
+      "evidenceLimits": [
+        "Transfer depends on identity quality, genetic relatedness, environment, management, stage, health status, measurement method, and the outcome being predicted.",
+        "Replication across genetically and environmentally diverse material is needed before narrow cultivar-specific evidence can support broader recommendations."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-418-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-418-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-418-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-419",
+      "title": "Source Hierarchy, Citation, and Revision Control",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-419.json",
+      "prompts": [
+        "For \"Source Hierarchy, Citation, and Revision Control\", distinguish evidence supporting a scientific claim from evidence permitting image reuse. Which source record would you inspect to verify each decision?",
+        "A learner claims, \"A DOI means the source is permanent and unchanged.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then identify the publisher record or correction notice you would check.",
+        "Applied case — An openly licensed photograph of onion cells is proposed for a cannabis anatomy lesson. Build a verification plan: identify the bounded comparative claim, file-level license and credit, exact source revision, caption, alternative text and review decision. What would you compare if the photograph were replaced, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-419-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Select sources by claim type, cite exact evidence, track versions and corrections, and preserve supersession history.",
+            "Use the lesson mechanism or workflow: Source quality depends on the claim. A primary experiment can support what was measured under its design. A systematic review can summarize a body of evidence but inherits differences and weaknesses among studies. Official regulations, pesticide labels, standards, instrument manuals, and government methods control legal or operational requirements within their scope. Extension sources translate knowledge but should not replace primary evidence for high-risk numerical claims.",
+            "Select a discriminating observation or measurement: Assign each important claim a stable claim ID and record source type, evidence tier, full citation, persistent identifier, version, publication date, access date, and exact evidence location.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-419-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A DOI means the source is permanent and unchanged: The identifier is persistent, but articles can receive corrections, retractions, updated versions, or changed supplementary material.",
+            "Correct it using controlled lesson science: A citation should connect an atomic claim to an exact evidence location and use context. Record page, section, table, figure, equation, dataset, or quoted concept; identify the population, method, and limitations. A source URL alone is not a claim ledger. DOI and persistent identifiers improve retrieval, but they do not prove current validity. Check publisher records, Crossmark, PubMed notices, errata, corrections, retractions, and current standard editions.",
+            "Apply the stated transfer limit: Source hierarchy and revision control reduce stale or misapplied evidence but cannot guarantee that publications are error-free or that all corrections are discoverable immediately.",
+            "Name a measurement that could distinguish the explanations: Record the source's role for the claim, studied population, methods, limitations, correction or retraction status, reviewer, review date, and the decision made from that evidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-419-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Apply a source hierarchy and publication-decision field to every claim. Schedule freshness reviews for law, standards, methods, health and safety, product limits, and fast-moving science.",
+            "Record a baseline and the intervention with the same method: Assign each important claim a stable claim ID and record source type, evidence tier, full citation, persistent identifier, version, publication date, access date, and exact evidence location. | Record the source's role for the claim, studied population, methods, limitations, correction or retraction status, reviewer, review date, and the decision made from that evidence. | When evidence changes, preserve the superseded source and decision, link the new version, identify affected lessons or outputs, and schedule the next review instead of deleting history. Record the affected claim identifiers and the specific evidence location.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Source hierarchy and revision control reduce stale or misapplied evidence but cannot guarantee that publications are error-free or that all corrections are discoverable immediately."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-013",
+        "V21-SRC-014",
+        "V21-SRC-015"
+      ],
+      "evidenceLimits": [
+        "Source hierarchy and revision control reduce stale or misapplied evidence but cannot guarantee that publications are error-free or that all corrections are discoverable immediately.",
+        "Evidence tiers should guide scrutiny rather than replace direct appraisal of methods, relevance, and limitations for the specific claim."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-419-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-419-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-419-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-420",
+      "title": "Building an Evidence-Based Cultivation Knowledge System",
+      "canonicalFile": "content/encyclopedia/volume-21/lessons/thc-enc-420.json",
+      "prompts": [
+        "For \"Building an Evidence-Based Cultivation Knowledge System\", explain the mechanism behind this objective: Integrate permanent identities, claims, evidence, manuscripts, visuals, assessments, downloads, software, reviews, releases, and corrections into one auditable system. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A finished manuscript is a finished educational product.\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use the 420 permanent lesson IDs as the spine of the system. Complete one end-to-end reference release, audit it, then scale the proven package rather than producing disconnected drafts. Build a verification plan using the lesson's record set (Permanent IDs and relationships; canonical files and repository paths; versions/revisions/checksums; claim/source/visual/assessment records; review owners and evidence; approval and effective date; build/deployment commit; live verification; downloads; accessibility; backup/rollback; correction and supersession history.). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-420-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Integrate permanent identities, claims, evidence, manuscripts, visuals, assessments, downloads, software, reviews, releases, and corrections into one auditable system.",
+            "Use the lesson mechanism or workflow: A knowledge system is more than a folder of documents. Every lesson, course, SOP, guide, visual, form, source, claim, route, download, and release needs a permanent identity and defined relationship. The canonical source should be clear: Drive can control manuscripts, evidence, visual masters, rights, and approval; a repository can control structured website content and code. Copies and exports are derivatives that must retain source version and checksum or revision evidence.",
+            "Select a discriminating observation or measurement: Assign permanent IDs and canonical repository paths to lessons, claims, sources, visuals, assessments, downloads, and release artifacts. Preserve relationships, versions, checksums, and revision history so every public statement can be traced backward.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-420-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A finished manuscript is a finished educational product: Publication also requires review, structured data, navigation, visuals where needed, accessibility, applicable assessments, citations, deployment, and live verification.",
+            "Correct it using controlled lesson science: Claims should be atomic enough to review. A ledger connects each claim to exact sources, evidence class, applicability limits, risk, reviewer decision, review date, and affected outputs. Visuals require the same control because diagrams can introduce unsupported relationships, scales, thresholds, or labels. Where formal assessments are included, they need answer rationale and source mapping. Accessibility text, print files, metadata, search terms, routes, and downloads are part of the educational deliverable—not optional decoration.",
+            "Apply the stated transfer limit: Governance can make evidence auditable, reproducible, and correctable, but quality still depends on qualified review, accurate source interpretation, reliable software, and explicit accountability.",
+            "Name a measurement that could distinguish the explanations: Record review owner, scientific evidence, editorial status, visual and accessibility review, approval state, effective date, build or deployment commit, public route, and live-verification result separately. A merged source change is not the same state as scientific approval or public deployment."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-420-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use the 420 permanent lesson IDs as the spine of the system. Complete one end-to-end reference release, audit it, then scale the proven package rather than producing disconnected drafts.",
+            "Record a baseline and the intervention with the same method: Assign permanent IDs and canonical repository paths to lessons, claims, sources, visuals, assessments, downloads, and release artifacts. Preserve relationships, versions, checksums, and revision history so every public statement can be traced backward. | Record review owner, scientific evidence, editorial status, visual and accessibility review, approval state, effective date, build or deployment commit, public route, and live-verification result separately. A merged source change is not the same state as scientific approval or public deployment. | Maintain backup, rollback, correction, supersession, and deprecation records. Periodically verify that the live system still matches the approved canonical source and that search, navigation, downloads, and citations expose the intended version.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Governance can make evidence auditable, reproducible, and correctable, but quality still depends on qualified review, accurate source interpretation, reliable software, and explicit accountability."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "V21-SRC-010",
+        "V21-SRC-013",
+        "V21-SRC-016",
+        "V21-SRC-017"
+      ],
+      "evidenceLimits": [
+        "Governance can make evidence auditable, reproducible, and correctable, but quality still depends on qualified review, accurate source interpretation, reliable software, and explicit accountability.",
+        "No knowledge system is permanently complete. New evidence, corrected studies, changing terminology, software changes, and user-discovered gaps require controlled revision without erasing prior states."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-420-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-420-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-420-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

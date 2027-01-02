@@ -58,6 +58,18 @@ for(const lesson of candidates.lessons||[]){
   });
 }
 
+if(!out.length){
+  console.log(JSON.stringify({
+    status:'nothing_to_add',
+    message:'Nothing to add: no new safe candidate evidence records.',
+    generatedBatch:null,
+    mappedLessons:0,
+    skippedLessons:skipped.length,
+    skipped
+  },null,2));
+  process.exit(0);
+}
+
 const batchNo=maxBatch+1;
 const batch={
   schemaVersion:'1.0.0',
@@ -87,4 +99,3 @@ const report={
 };
 fs.writeFileSync(path.join(root,'data','encyclopedia-candidate-evidence-batch-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
-if(!out.length) throw new Error('No safe candidate evidence records could be generated.');

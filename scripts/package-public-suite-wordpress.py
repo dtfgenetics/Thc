@@ -580,7 +580,7 @@ for item in allowed:
                 continue
             rel = path.relative_to(root).as_posix()
             # Atlas plate .b64 payloads ship via the atlasRuntime patch lane
-            # (package-atlas-runtime-patch.py), not the 64MiB public suite.
+            # (package-atlas-runtime-patch.py), not the 96MiB public suite.
             if rel.startswith("atlas/assets/") and rel.endswith(".b64"):
                 continue
             add_file(path, rel)

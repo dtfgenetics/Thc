@@ -1,0 +1,1817 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-061",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_01_core-concept-overview.png",
+      "candidateSha256": "16eb5489b06a78f7b4fe5665d3523f6cf0264e407f888551c62a5ec8511b6f11",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Heritability and Environmental Variance: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Heritability and Environmental Variance — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "080d0eeebf997745eeb33a68893c3135fd8d3ea6c87bf94dbfbb7099522f5e85",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Heritability and Environmental Variance: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Heritability and Environmental Variance — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "7151738df537022a7c22655786901bbacf3c2ff22198c609f3a8e6997e784f6b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Heritability and Environmental Variance: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Heritability and Environmental Variance — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_04_measurement-or-data-reference.png",
+      "candidateSha256": "933f44063cc16c5e41331fafd2402d344d74057db575035d8af6fab19b18bc0d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Heritability and Environmental Variance: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Heritability and Environmental Variance — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_05_comparison-or-contrast.png",
+      "candidateSha256": "bb4b1ff063f77d1660d9c759a563d70df1b3a9a9b7770d64e5c3cfc9e07412eb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Heritability and Environmental Variance: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Heritability and Environmental Variance — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "8b44b509b8762068a01acc0e9b47395f2f29f149563d0dbbd2bf74d0651c74cd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Heritability and Environmental Variance: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Heritability and Environmental Variance — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_07_environment-or-cultivation-context.png",
+      "candidateSha256": "39917a4f9b7a545e97b7b4e4f57cea7cb7541f61f1bd93da099354827cfe5980",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Heritability and Environmental Variance: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Heritability and Environmental Variance — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_08_microscopy-or-detail-view.png",
+      "candidateSha256": "04ee4abe5906fba1c57cd1f1d98b60b0cc5633b5b28dad6feec64a34e563305d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Heritability and Environmental Variance: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Heritability and Environmental Variance — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_09_misconception-correction.png",
+      "candidateSha256": "125023674a6e1f67e30f3a08d399b3de297a99025e382c9a961f4cf43985a848",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Heritability and Environmental Variance: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Heritability and Environmental Variance — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-145",
+      "visualTaskId": "THC-ENC-145:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Heritability and Environmental Variance",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Heritability and Environmental Variance. Objective: Interpret heritability as a population- and environment-specific variance ratio rather than a permanent percentage of genetic control. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-145_10_summary-reference-graphic.png",
+      "candidateSha256": "73550c6b3870da483b723b265fa84ee89d6b2f8855af3327d5edb992a4a3e0e3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-145_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Heritability and Environmental Variance: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Heritability and Environmental Variance — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Phenotypic variance",
+        "Broad-sense heritability",
+        "Narrow-sense heritability",
+        "Repeatability"
+      ],
+      "accuracyRequirements": [
+        "Heritability describes variation in a population under a particular design. Broad-sense heritability can include additive, dominance, and epistatic genetic variance; narrow-sense heritability focuses on transmissible additive variance. Neither number states what fraction of one plant's trait was 'caused by genes.'",
+        "Changing environmental uniformity, population diversity, replication, or measurement error changes the variance components and therefore the estimate. A highly heritable flowering date can still change with photoperiod and temperature. A low estimate can reflect noisy measurements or a narrow genetic sample rather than absence of useful genetic differences.",
+        "Clonal replicates help estimate environmental and residual variation because ramets share a starting genotype. Seed families provide different relatedness structures. Both require randomization, blocking, adequate replication, and a statistical model that matches the design."
+      ],
+      "misconceptionGuards": [
+        "Heritability is fixed for a trait: It changes with population, environment, design, and measurement.",
+        "High heritability means environment does not matter: Environmental shifts can change the mean even when rank differences are genetic."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Woods P. et al. (2021). Quantitative trait loci controlling agronomic and biochemical traits in Cannabis sativa. Genetics 219:iyab099.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0447"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_01_core-concept-overview.png",
+      "candidateSha256": "cf408d87e8dcfcf944ac77821c39400910bfeb6761ca4b7c8f8a3931ab93452e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "a679877eabb6c331261768e4f87042cd66c4147b10c4949d4b3abe033589af14",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "9899a81af4b19c0e1e01c38ca2aa5195604c4ca887e2efaf424f9c321fdb5da4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_04_measurement-or-data-reference.png",
+      "candidateSha256": "9ec926c6ce34a2d0a3b891a002bc7c92d42fff38300f137f91851d343b15bce1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_05_comparison-or-contrast.png",
+      "candidateSha256": "e420caeebf2b94c966bcb817726795e5ca94e7382fbbd7909ad78d3c6811679d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "7cced78c3c863229cb611200459af540a07209ad2f0d4deba4d7620c0106ee82",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_07_environment-or-cultivation-context.png",
+      "candidateSha256": "78cb42827aa9551f53718d0655d217d6f50147d5e3108f8f352cd152aa2ca244",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9c44e0f3d0932cd34a194c21a03f665da49e402be548cae45f2234f1f6ecdb02",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_09_misconception-correction.png",
+      "candidateSha256": "1c13bd7eab9783a5237d77e09e78c4f75d6d814963270ab452e5acb9267c2fef",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-146",
+      "visualTaskId": "THC-ENC-146:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Genotype, Phenotype, and Phenotypic Plasticity",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Genotype, Phenotype, and Phenotypic Plasticity. Objective: Separate inherited genotype from the phenotype expressed at a particular stage, place, treatment, and sampling method. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-146_10_summary-reference-graphic.png",
+      "candidateSha256": "9a3c5e69ee180642293025f24c3d416dccff5ac6fc9b84d1083a8fac80c4fa7c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-146_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Genotype, Phenotype, and Phenotypic Plasticity: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Genotype, Phenotype, and Phenotypic Plasticity — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Genotype",
+        "Phenotype",
+        "Plasticity",
+        "Reaction norm"
+      ],
+      "accuracyRequirements": [
+        "Phenotype is not genotype made visible without interference. A useful model is phenotype = genotype + environment + genotype-by-environment interaction + development + measurement error. Plant age, node position, reproductive status, canopy location, root condition, and prior stress can change the measured outcome.",
+        "Plasticity can be adaptive, neutral, or harmful. The same clone may change branch number under different spectra, rooting success under different propagation environments, or metabolite concentration across canopy positions and harvest dates. Such changes do not automatically indicate genetic contamination.",
+        "A phenotype becomes comparable only after the protocol defines the organ, stage, environment, unit, sampling intensity, and data treatment. Photographs are valuable records but rarely replace quantitative measurements or chemistry."
+      ],
+      "misconceptionGuards": [
+        "Clones should look identical: Shared genotype does not erase environmental, developmental, or biological variation.",
+        "Any off-type is a mutation: Mislabeling, plasticity, disease, nutrition, and sampling should be tested first."
+      ],
+      "sourceAnchors": [
+        "Campbell L.G. et al. (2019). Phenotypic plasticity influences the success of clonal propagation in industrial pharmaceutical Cannabis sativa. PLOS ONE 14:e0213434.",
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-132"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0335"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "visualTaskId": "THC-ENC-147:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Genotype-by-Environment Interaction",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Genotype-by-Environment Interaction. Objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-147_01_core-concept-overview.png",
+      "candidateSha256": "ffc31ac5ddde1b8032f834ab9b0a7777a5fd3236b321d46f002ce3765e644c13",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-147_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Genotype-by-Environment Interaction: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Genotype-by-Environment Interaction — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "GxE",
+        "Crossover interaction",
+        "Stability",
+        "Target population of environments"
+      ],
+      "accuracyRequirements": [
+        "A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
+        "Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
+        "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful."
+      ],
+      "misconceptionGuards": [
+        "The best cultivar is best everywhere: Crossover interactions can reverse rankings.",
+        "One room proves genetic stability: Stability requires defined variation across multiple relevant environments."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0448"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "visualTaskId": "THC-ENC-147:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Genotype-by-Environment Interaction",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Genotype-by-Environment Interaction. Objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-147_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "8fc722dccd3bea273a7b59e507be046a2dfb3a3569c2657c1935ce470e0cc1bd",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-147_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Genotype-by-Environment Interaction: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Genotype-by-Environment Interaction — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "GxE",
+        "Crossover interaction",
+        "Stability",
+        "Target population of environments"
+      ],
+      "accuracyRequirements": [
+        "A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
+        "Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
+        "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful."
+      ],
+      "misconceptionGuards": [
+        "The best cultivar is best everywhere: Crossover interactions can reverse rankings.",
+        "One room proves genetic stability: Stability requires defined variation across multiple relevant environments."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0448"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "visualTaskId": "THC-ENC-147:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Genotype-by-Environment Interaction",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Genotype-by-Environment Interaction. Objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-147_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "ffdf3656db481a255c7543e954cdd2e78a2ada609cdc2529d09efc99d00cb308",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-147_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Genotype-by-Environment Interaction: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Genotype-by-Environment Interaction — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "GxE",
+        "Crossover interaction",
+        "Stability",
+        "Target population of environments"
+      ],
+      "accuracyRequirements": [
+        "A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
+        "Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
+        "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful."
+      ],
+      "misconceptionGuards": [
+        "The best cultivar is best everywhere: Crossover interactions can reverse rankings.",
+        "One room proves genetic stability: Stability requires defined variation across multiple relevant environments."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0448"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-147",
+      "visualTaskId": "THC-ENC-147:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Genotype-by-Environment Interaction",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Genotype-by-Environment Interaction. Objective: Recognize and measure when genotypes respond differently across environments, including changes in ranking. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-147_04_measurement-or-data-reference.png",
+      "candidateSha256": "44b8cd4970faea4e89f467b37d5bd187fa69f468c2af981b1dda3c3cd877c425",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-147_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Genotype-by-Environment Interaction: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Genotype-by-Environment Interaction — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "GxE",
+        "Crossover interaction",
+        "Stability",
+        "Target population of environments"
+      ],
+      "accuracyRequirements": [
+        "A main genotype effect describes average differences; a main environment effect describes average shifts; GxE describes different response patterns. If two cultivars both gain the same amount under higher light, the environment changed the mean without crossover. If one gains and the other declines, the interaction changes cultivar choice.",
+        "Environment includes more than geographic site. Room, season, photoperiod, spectrum, density, substrate, irrigation, fertility, temperature, disease pressure, and operator practice can create different test environments. Confounding all factors at once can show that rooms differ but cannot identify why.",
+        "Stability is trait-specific. A cultivar can be stable for flowering date but unstable for yield, cannabinoid concentration, disease severity, or architecture. Mean performance and stability must be reported together; a consistently poor genotype is stable but not useful."
+      ],
+      "misconceptionGuards": [
+        "The best cultivar is best everywhere: Crossover interactions can reverse rankings.",
+        "One room proves genetic stability: Stability requires defined variation across multiple relevant environments."
+      ],
+      "sourceAnchors": [
+        "Campbell B.J. et al. (2019). Genotype x environment interactions of industrial hemp cultivars. Agrosystems, Geosciences & Environment 2:1-11.",
+        "Petit J. et al. (2020). Genetic variability of morphological, flowering, and biomass quality traits in hemp. Frontiers in Plant Science 11:102.",
+        "Stack G.M. et al. (2023). Correlations among morphological and biochemical traits in high-cannabinoid hemp. Plant Direct 7:e503.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0448"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

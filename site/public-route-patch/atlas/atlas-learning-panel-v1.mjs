@@ -113,6 +113,8 @@ export function renderScienceSections(doc, m) {
   // Plain heading for the existing where-to-look copy (no new facts).
   if (m.whenYouSeeIt) section('What to look for — When you see it', m.whenYouSeeIt);
   section('Common identification mistakes', m.science?.mistakes);
+  section('Check it on a real plant', m.science?.observe);
+  section('How it connects', m.science?.connects);
   out.push(el('h4', 'atlas-panel-heading', 'Evidence — How sure are we?'));
   out.push(el('p', 'atlas-panel-evidence', m.evidenceEmpty
     ? 'No sources have been added for this part yet. Treat this as a plain-words overview.'

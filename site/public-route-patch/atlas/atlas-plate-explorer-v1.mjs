@@ -5,7 +5,7 @@
 import { buildPanelModel, RELATED_STRUCTURES, renderScienceSections } from './atlas-learning-panel-v1.mjs';
 import { renderStructureGallery, buildTopicView, EXTRA_TOPICS, extraTopicById, systemTopic } from './atlas-structure-gallery-v1.mjs';
 import { structureInfo } from './atlas-structure-info-v1.mjs';
-import { PLATE_REGIONS, WIRE_MAP_MODES, polygonPoints, regionCentroid, isMode } from './atlas-wire-map-v1.mjs';
+import { PLATE_REGIONS, WIRE_MAP_MODES, polygonPoints, regionCentroid, regionsForMode, isMode } from './atlas-wire-map-v1.mjs';
 
 export const PLATE_SLOT_ID = 'ATLAS-REF-005';
 // Legacy marker anchors (kept for journey/other consumers); the wire-map
@@ -32,6 +32,29 @@ export const PLATE_HOTSPOTS = Object.freeze([
   { id: 'root-tip', x: 49, y: 97, label: 'Root tips' },
 ].map(Object.freeze));
 export { PLATE_REGIONS, WIRE_MAP_MODES };
+
+// --- Improve7: numbered annotation pins --------------------------------
+// Optional overlay (default off, plate stays clean). Each pin sits at the
+// measured centroid of its traced wire-map region — a teaching guide at
+// the region centre, not an exact anatomical point. Numbers are stable
+// (region order) across modes; internal-layer pins only show in modes
+// where internal regions are visible/clickable, and pins follow the
+// exploded offset in exploded mode.
+export function platePinData(mode = 'wire') {
+  const visible = new Set(regionsForMode(mode).map((r) => r.id));
+  return PLATE_REGIONS.map((r, i) => {
+    const c = regionCentroid(r);
+    const ex = mode === 'exploded' ? r.explode : { dx: 0, dy: 0 };
+    // Clamp to the plate so an exploded pin at the very top/bottom edge
+    // (shoot apex, root tips) stays on the image.
+    const clamp = (v) => Math.min(100, Math.max(0, v));
+    return {
+      id: r.id, label: r.label, layer: r.layer, number: i + 1,
+      centroidX: c.x, centroidY: c.y, x: clamp(c.x + ex.dx), y: clamp(c.y + ex.dy),
+      visible: visible.has(r.id),
+    };
+  });
+}
 
 
 // --- Improve6: find-a-part search, short tours, visited progress -------
@@ -184,6 +207,19 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       modeBar.appendChild(b);
       return b;
     });
+    // Numbered pins toggle (default off so the plate stays clean).
+    let pinsOn = false;
+    const pinsBtn = el('button', 'plate-mode-btn plate-pins-toggle', 'Show pins');
+    pinsBtn.type = 'button';
+    pinsBtn.setAttribute('aria-pressed', 'false');
+    pinsBtn.addEventListener('click', () => {
+      pinsOn = !pinsOn;
+      pinsBtn.textContent = pinsOn ? 'Hide pins' : 'Show pins';
+      pinsBtn.classList.toggle('is-on', pinsOn);
+      pinsBtn.setAttribute('aria-pressed', pinsOn ? 'true' : 'false');
+      updatePins();
+    });
+    modeBar.appendChild(pinsBtn);
     const img = el('img', 'plate-img');
     img.alt = 'Flowering cannabis illustration with exposed roots';
     img.width = 1024; img.height = 1536; img.decoding = 'async';
@@ -252,9 +288,45 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       svg.append(poly, text);
     }
     wrap.appendChild(svg);
+    // Numbered annotation pins: real buttons in an HTML overlay, one per
+    // traced region, positioned at the region centroid (percent). Later
+    // (smaller) regions paint on top, matching wire-map hit order.
+    const pinsOverlay = el('div', 'plate-pins');
+    pinsOverlay.setAttribute('role', 'group');
+    pinsOverlay.setAttribute('aria-label', 'Numbered pins for plant parts');
+    pinsOverlay.hidden = true;
+    const pinBtns = platePinData(mode).map((pin) => {
+      const b = el('button', `plate-annotation-pin plate-annotation-pin--${pin.layer}`);
+      b.type = 'button';
+      b.dataset.structure = pin.id;
+      b.dataset.layer = pin.layer;
+      b.setAttribute('aria-label', `Pin ${pin.number}: ${pin.label}`);
+      const num = el('span', 'plate-annotation-pin-num', String(pin.number));
+      num.setAttribute('aria-hidden', 'true');
+      b.appendChild(num);
+      b.addEventListener('click', () => select(pin.id, b));
+      const announce = () => { status.textContent = pin.label; };
+      b.addEventListener('pointerenter', announce);
+      b.addEventListener('focus', announce);
+      pinsOverlay.appendChild(b);
+      return b;
+    });
+    wrap.appendChild(pinsOverlay);
+    // Pins follow layer visibility and the exploded transform of their
+    // region in the current mode; hidden entirely while toggled off.
+    function updatePins() {
+      pinsOverlay.hidden = !pinsOn;
+      const byId = new Map(platePinData(mode).map((p) => [p.id, p]));
+      for (const b of pinBtns) {
+        const pin = byId.get(b.dataset.structure);
+        b.hidden = !pinsOn || !pin.visible;
+        b.style.left = `${pin.x}%`;
+        b.style.top = `${pin.y}%`;
+      }
+    }
     fig.append(modeBar, modeNote, wrap, status);
     const cap = el('figcaption', 'plate-caption',
-      'Region outlines are teaching guides traced over the plant, not exact boundaries. Photorealistic generated imagery, not a photograph; sizes are illustrative. Microscopic parts (trichome head and stalk) open from Related parts and picture pop-ups.');
+      'Region outlines are teaching guides traced over the plant, not exact boundaries. Numbered pins (Show pins) sit at the centres of the traced regions — teaching guides, not exact anatomy. Photorealistic generated imagery, not a photograph; sizes are illustrative. Microscopic parts (trichome head and stalk) open from Related parts and picture pop-ups.');
     fig.appendChild(cap);
     const compare = el('a', 'plate-related-btn', 'Compare flower types');
     compare.href = '/plant-atlas-video/#flower-types';
@@ -281,6 +353,7 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
         poly.setAttribute('transform', t);
         if (label?.classList?.contains('plate-region-label')) label.setAttribute('transform', t);
       }
+      updatePins();
     }
     host._setPlateMode = setMode;
     setMode(mode);
@@ -416,6 +489,11 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       if (on) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
       p.nextElementSibling?.classList?.toggle('is-selected', on);
     }
+    for (const b of host.querySelectorAll('.plate-annotation-pin')) {
+      const on = b.dataset.structure === id;
+      b.classList.toggle('is-selected', on);
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    }
     if (host._plateStatus) host._plateStatus.textContent = `Selected: ${m.label ?? m.title}`;
     panel.replaceChildren();
     const close = el('button', 'plate-panel-close', '× Close');
@@ -492,6 +570,10 @@ export function mountPlateExplorer(host, { loadJSON, evidenceIdFor = (x) => x, c
       p.setAttribute('aria-pressed', 'false');
       p.removeAttribute('aria-current');
       p.nextElementSibling?.classList?.remove('is-selected');
+    }
+    for (const b of host.querySelectorAll('.plate-annotation-pin')) {
+      b.classList.remove('is-selected');
+      b.removeAttribute('aria-current');
     }
     showIntro(); lastRegion?.focus?.();
   }

@@ -1,0 +1,1799 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-043",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_09_misconception-correction.png",
+      "candidateSha256": "bf210aa7dbd1298209a9c6a6df42297e034b904372f92ef67c12e9285682cc01",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Light as Photons: PAR and ePAR — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-101",
+      "visualTaskId": "THC-ENC-101:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Light as Photons: PAR and ePAR",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Light as Photons: PAR and ePAR. Objective: Distinguish photon-based plant-light measurements from human-vision and energy measurements, and state the wavelength band used for every value. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-101_10_summary-reference-graphic.png",
+      "candidateSha256": "85b5318248f7c16a2da5a73e876548fcde1825efd2e5af7a06b19e8443992bb7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-101_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Light as Photons: PAR and ePAR: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Light as Photons: PAR and ePAR — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photon",
+        "PAR",
+        "ePAR",
+        "PFD"
+      ],
+      "accuracyRequirements": [
+        "Plants intercept photons, not lumens. Lumens weight radiation according to human visual sensitivity, while photosynthetic photon measurements count photons within a declared waveband. Irradiance in watts per square metre describes radiant energy, not photon number; the same radiant energy contains more red photons than blue photons because longer-wavelength photons carry less energy individually.",
+        "PAR is a measurement convention, not a substance emitted by a lamp. A conventional quantum sensor integrates photons from 400 to 700 nm and reports PPFD. Research showing that far-red photons can contribute to photosynthesis when combined with shorter wavelengths led to the proposed 400-750 nm ePAR range. PAR-PPFD and ePAR-ePPFD values are therefore not interchangeable.",
+        "A spectral photon distribution is the most complete description because it shows photon delivery by wavelength. A single integrated number cannot reveal blue fraction, green fraction, red peaks, far-red content, ultraviolet output, or sensor mismatch. Every record must pair the numerical value with the band, sensor model, calibration basis, location, and operating state."
+      ],
+      "misconceptionGuards": [
+        "PAR is light plants use equally: PAR defines a counting band; absorption, photosynthetic efficiency, signaling, and penetration still vary with wavelength and context.",
+        "Lux converts reliably to PPFD: Conversion depends strongly on the source spectrum and meter response; a generic factor can be seriously wrong."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0415"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_01_core-concept-overview.png",
+      "candidateSha256": "ff0ce34384c3f949c0d557d4d9d841a161bc6d283b7ac4a2dfb091a5a564770b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "fed20ac5dd830bb025361ec672b0bb1e0b0613e66791717e0f5b7a707adb8d87",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "495cbf61e9f5a4d80c5bbf9fe26a34195b83f18ff18d96de688c066144ae2636",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_04_measurement-or-data-reference.png",
+      "candidateSha256": "bb418712cd91b5e940b32a1b017227a7a4e004c68d2aef64d7a2df27edef9a24",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_05_comparison-or-contrast.png",
+      "candidateSha256": "c30e41457c404c6f9f8ddc4a65daf4026dfc7177599fc72469c7f0264d310a3a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "f3ad9a9018bae2f0447e1113bc8e77be2cbd36799f02466ea3ff66faa3a5ff2e",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_07_environment-or-cultivation-context.png",
+      "candidateSha256": "99fbaae0b5687e08aecd21baa05caed99d04ea3cd472cd98b714ae85d7a0dd65",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_08_microscopy-or-detail-view.png",
+      "candidateSha256": "91ca41d02837b8470accc023a5dacbbb3df8c46928f5929ae3b1a2de0cb32b32",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_09_misconception-correction.png",
+      "candidateSha256": "8f54a9a4597d4c1285a9ad7ce597a258ca11d56526a91bdfd0103548cd1817b0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-102",
+      "visualTaskId": "THC-ENC-102:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "PPF, PPFD, and Fixture Output",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: PPF, PPFD, and Fixture Output. Objective: Separate total fixture photon output from photon density at the crop and use each metric for the decision it actually supports. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-102_10_summary-reference-graphic.png",
+      "candidateSha256": "270f37bf52cd81d1bbd5d81fbd89a9908efc3fb52e39f50b2938ce821db70abb",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-102_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "PPF, PPFD, and Fixture Output: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "PPF, PPFD, and Fixture Output — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "PPF",
+        "PPFD",
+        "Photon efficacy",
+        "System efficiency"
+      ],
+      "accuracyRequirements": [
+        "PPF describes total photon output from a source; PPFD describes spatial density at a receiving surface. A high-PPF fixture can still produce poor canopy PPFD if mounted too high, aimed badly, blocked, used without suitable overlap, or placed in a reflective geometry different from its test condition.",
+        "Photon efficacy is an equipment conversion metric, not crop productivity. It does not include fixture placement, room interception, spectrum-dependent response, canopy architecture, photoperiod, dimming losses, heat-removal energy, or yield quality. Wall-plug power must be measured under the actual operating state when energy calculations matter.",
+        "A fixture specification is only comparable when test method, input voltage, thermal state, spectrum, dimming level, and measurement uncertainty are known. Crop design must use a measured canopy map after installation; manufacturer PPF and distribution files are inputs to design, not proof of delivered photons."
+      ],
+      "misconceptionGuards": [
+        "More PPF guarantees more crop light: Room geometry and interception determine how much output reaches useful plant surfaces.",
+        "Micromoles per joule predicts yield: It describes photon conversion at the fixture, not biological or economic conversion by the crop system."
+      ],
+      "sourceAnchors": [
+        "Resource Innovation Institute (2021). LED Lighting for Cannabis Cultivation and Controlled Environment Agriculture: Best Practices Guide.",
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0416"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_01_core-concept-overview.png",
+      "candidateSha256": "a042c2101b06e897af6c93b29f56e96fa30163c7c98876356e1e2d5cf5870ef3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Daily Light Integral Calculation: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Daily Light Integral Calculation — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "14dbf54a901b85911aba68683bd2f78e00e41e19ce78f1cb34b906518088219a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Daily Light Integral Calculation: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Daily Light Integral Calculation — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "5e94bc7a4e73d9472bab4f1fb43bff9d7040a02cfa9e850f055f58c0a6ccf3ac",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Daily Light Integral Calculation: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Daily Light Integral Calculation — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_04_measurement-or-data-reference.png",
+      "candidateSha256": "646d7386355b522eaed4d3cde2dc8719e33ca110ebdaf4b41c89a8690e7ed577",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Daily Light Integral Calculation: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Daily Light Integral Calculation — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_05_comparison-or-contrast.png",
+      "candidateSha256": "08b5b3dae052bef62f692b45288c78d2a8277000012e0c4ebd8f0cd9baadf8c4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Daily Light Integral Calculation: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Daily Light Integral Calculation — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "a3c013c5b6cf785c21d68411b41ff625dc31004e46fe55436f2dc33f5e4c5ee0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Daily Light Integral Calculation: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Daily Light Integral Calculation — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_07_environment-or-cultivation-context.png",
+      "candidateSha256": "5be4199a326733f9d1e07b5c3f6d2b9ce038804ad77e985c42fbc1bd0fa22d05",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Daily Light Integral Calculation: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Daily Light Integral Calculation — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_08_microscopy-or-detail-view.png",
+      "candidateSha256": "9ffa83c99368da060ce295c57f36b19f0fdde13ff0870b839484eb13e6847476",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Daily Light Integral Calculation: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Daily Light Integral Calculation — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_09_misconception-correction.png",
+      "candidateSha256": "b83fe757b8c6ffa0f2e461b814898c6621c3e5c7ab6c7fdc1a8a9570e67bfbd4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Daily Light Integral Calculation: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Daily Light Integral Calculation — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-103",
+      "visualTaskId": "THC-ENC-103:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Daily Light Integral Calculation",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Daily Light Integral Calculation. Objective: Calculate DLI from constant or time-varying photon flux and identify errors caused by units, sampling, and wavelength-band mismatch. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-103_10_summary-reference-graphic.png",
+      "candidateSha256": "ef65af9c18f365f04582273bfeea66a1cae290806e006b79a638f181c8669017",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-103_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Daily Light Integral Calculation: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Daily Light Integral Calculation — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "DLI",
+        "Instantaneous PPFD",
+        "Integration interval",
+        "Temporal profile"
+      ],
+      "accuracyRequirements": [
+        "For a constant PPFD, DLI = PPFD x photoperiod hours x 0.0036. The factor converts micromoles per second and hours to moles per day. For example, 500 micromoles m-2 s-1 for 18 hours equals 32.4 mol m-2 d-1. The calculation must retain whether the input is PPFD or ePPFD.",
+        "When light changes with clouds, curtains, sunrise, dimming, or control events, DLI must be integrated from logged readings: sum(PFD_i x interval seconds) / 1,000,000. A midday spot reading multiplied by day length can substantially overstate or understate the true integral.",
+        "DLI compresses time into a daily total. Equal DLI can come from different intensities and photoperiods, but plants may respond differently because photosynthesis is nonlinear, signaling depends on timing, heat and water loads differ, and dark-period biology is not preserved by the arithmetic."
+      ],
+      "misconceptionGuards": [
+        "DLI is PPFD with a new label: PPFD is a rate at a moment; DLI is the time-integrated daily dose.",
+        "Equal DLI means equal growth: Intensity, duration, spectrum, timing, dark period, and other resources can change the response."
+      ],
+      "sourceAnchors": [
+        "Apogee Instruments (2021). The New 400-750 nm ePAR Range Explained.",
+        "Collado C.E. et al. (2024). Supplemental Greenhouse Lighting Increased the Water Use Efficiency, Growth, and Cutting Production of Cannabis Stock Plants. Frontiers in Plant Science 15:1371702.",
+        "Rodriguez-Morrison V., Llewellyn D., and Zheng Y. (2021). Cannabis Yield, Potency, and Leaf Photosynthesis Respond Differently to Increasing Light Levels in an Indoor Environment. Frontiers in Plant Science 12:646020.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [],
+        "claimEvidenceIds": [
+          "ENC-EVID-0417"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_01_core-concept-overview.png",
+      "candidateSha256": "e98310067844ad470d5930760e746bb54ae348728093cb8a4504d7d481fd6dcf",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Photoperiod and Total Daily Photons — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-104",
+      "visualTaskId": "THC-ENC-104:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Photoperiod and Total Daily Photons",
+      "visualFamily": "mechanism-process-diagram",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Photoperiod and Total Daily Photons. Objective: Explain how photon dose and light-dark timing interact without reducing photoperiod biology to a DLI calculation. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-104_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "07dfa564395babad4ed8efb48dedae2c280a1acd20619b75677d774839e04a10",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-104_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Photoperiod and Total Daily Photons: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Photoperiod and Total Daily Photons — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "Photoperiod",
+        "Scotoperiod",
+        "Critical photoperiod",
+        "Circadian entrainment"
+      ],
+      "accuracyRequirements": [
+        "Total daily photons are the integral of photon flux over time, but photoperiod also organizes development. A 12-hour and an 18-hour schedule can be set to the same DLI by changing PPFD; they are not biologically identical because photon rate, dark duration, phytochrome state, circadian timing, temperature cycle, transpiration, and carbohydrate use differ.",
+        "Photoperiod cannabis generally behaves as a facultative short-day crop, while day-neutral or autoflowering germplasm is less dependent on the same inductive night signal. Critical responses vary among cultivars. Research across hemp cultivars found meaningful differences in flowering response, including sensitivity to small photoperiod changes and biologically effective twilight.",
+        "Timers must control actual light at the plant, not merely commanded fixture hours. Sunrise and sunset ramps, greenhouse sunlight, indicator lamps, door openings, controller failures, and spectral channels can alter the effective schedule. A photon threshold used to define 'lights on' must be documented rather than assumed."
+      ],
+      "misconceptionGuards": [
+        "DLI replaces photoperiod: The integral does not preserve dark duration or photoreceptor and circadian timing.",
+        "Every cannabis cultivar flowers at exactly 12 hours: Twelve hours is a common production schedule, not a universal biological threshold."
+      ],
+      "sourceAnchors": [
+        "Zhang M. et al. (2021). Photoperiodic Flowering Response of Essential Oil, Grain, and Fiber Hemp Cultivars. Frontiers in Plant Science 12:694153.",
+        "Dang M., Muthu Arachchige N., and Campbell L.G. (2022). Optimizing Photoperiod Switch to Maximize Floral Biomass and Cannabinoid Yield: A Meta-Analytic Quantile Regression Approach. Frontiers in Plant Science 12:797425.",
+        "THC Cannabis Plant Science Source Packet v1.1 (project source, May 2026).",
+        "THC Cultivation SOP Source Materials Packet v1.0 (project source, May 2026)."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 2,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-146",
+          "ENC-AUTH-147",
+          "ENC-AUTH-155",
+          "ENC-AUTH-156"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0303",
+          "ENC-EVID-0310"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

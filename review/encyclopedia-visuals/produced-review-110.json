@@ -1,0 +1,1903 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-VIS-PRODUCED-REVIEW-110",
+  "packetType": "existing-raster-independent-review-input",
+  "boundary": "These existing rasters remain unapproved. A real independent reviewer must enter identity, timestamp, decision, notes and controlled checks.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "booleanReviewFields": [
+    "scienceAccuracy",
+    "labelingAccuracy",
+    "misconceptionSafety",
+    "accessibilityQuality",
+    "provenanceRights",
+    "responsiveLegibility"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-262",
+      "visualTaskId": "THC-ENC-262:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Symptom Distribution by Plant Age and Location",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Symptom Distribution by Plant Age and Location. Objective: Interpret cannabis symptom position through tissue age, nutrient mobility, vascular supply, exposure, and canopy microclimate without treating location as proof of one cause. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-262_07_environment-or-cultivation-context.png",
+      "candidateSha256": "864d42e06d0b404bcc634a5b2ea0e082281ef94a1dd73521669158954d90edd0",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-262_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Symptom Distribution by Plant Age and Location: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Symptom Distribution by Plant Age and Location — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source-sink relation",
+        "nutrient mobility",
+        "canopy layer",
+        "exposure pattern",
+        "matched control"
+      ],
+      "accuracyRequirements": [
+        "Tissue age and plant position influence symptom expression because leaves and growing points differ in expansion rate, photosynthetic demand, nutrient remobilization, vascular connection, transpiration, light exposure, temperature, and cumulative injury history.",
+        "Older leaves can show senescence, remobilization of mobile elements, accumulated salt or physical injury, lower-canopy shading, or long exposure to root-zone problems. Expanding leaves can show deformation or chlorosis when developing tissues cannot obtain or use required resources, but age-location patterns are not element-specific diagnoses.",
+        "The common mobile-versus-immobile nutrient framework is useful for hypothesis generation, not as a universal photographic key. Element mobility, root supply, transpiration, genotype, developmental stage, salinity, pH, water status, and interacting deficiencies can alter the expected pattern."
+      ],
+      "misconceptionGuards": [
+        "Symptoms on old leaves always identify a mobile-nutrient deficiency: Tissue age is one diagnostic clue, but multiple physiological and environmental processes can affect older leaves.",
+        "Symptoms on new leaves always identify calcium or iron deficiency: Developmental location alone cannot uniquely identify a nutrient or physiological cause."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current diagnostic guidance emphasizes whole-plant and site patterns, affected versus unaffected comparisons, and management history rather than isolated symptoms.",
+        "Saloner A, Bernstein N. (2020); Shiponi S, Bernstein N. (2021); and Saloner A, Sacks MM, Bernstein N. (2019) provide direct medical-cannabis evidence that nitrogen, phosphorus, and potassium responses are genotype-, supply-, growth-, and tissue-context dependent rather than universal photo keys.",
+        "Controlled Volume 14 manuscript v1.0 explicitly treats mobile-versus-immobile nutrient rules and canopy position as hypotheses requiring root-zone, environmental, historical, and biological evidence."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0134"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-262",
+      "visualTaskId": "THC-ENC-262:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Symptom Distribution by Plant Age and Location",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Symptom Distribution by Plant Age and Location. Objective: Interpret cannabis symptom position through tissue age, nutrient mobility, vascular supply, exposure, and canopy microclimate without treating location as proof of one cause. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-262_08_microscopy-or-detail-view.png",
+      "candidateSha256": "51011aa125ef2f52dd5d36c0e3e011a078333f9f88df4c15e086f30ef7983b96",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-262_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Symptom Distribution by Plant Age and Location: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Symptom Distribution by Plant Age and Location — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source-sink relation",
+        "nutrient mobility",
+        "canopy layer",
+        "exposure pattern",
+        "matched control"
+      ],
+      "accuracyRequirements": [
+        "Tissue age and plant position influence symptom expression because leaves and growing points differ in expansion rate, photosynthetic demand, nutrient remobilization, vascular connection, transpiration, light exposure, temperature, and cumulative injury history.",
+        "Older leaves can show senescence, remobilization of mobile elements, accumulated salt or physical injury, lower-canopy shading, or long exposure to root-zone problems. Expanding leaves can show deformation or chlorosis when developing tissues cannot obtain or use required resources, but age-location patterns are not element-specific diagnoses.",
+        "The common mobile-versus-immobile nutrient framework is useful for hypothesis generation, not as a universal photographic key. Element mobility, root supply, transpiration, genotype, developmental stage, salinity, pH, water status, and interacting deficiencies can alter the expected pattern."
+      ],
+      "misconceptionGuards": [
+        "Symptoms on old leaves always identify a mobile-nutrient deficiency: Tissue age is one diagnostic clue, but multiple physiological and environmental processes can affect older leaves.",
+        "Symptoms on new leaves always identify calcium or iron deficiency: Developmental location alone cannot uniquely identify a nutrient or physiological cause."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current diagnostic guidance emphasizes whole-plant and site patterns, affected versus unaffected comparisons, and management history rather than isolated symptoms.",
+        "Saloner A, Bernstein N. (2020); Shiponi S, Bernstein N. (2021); and Saloner A, Sacks MM, Bernstein N. (2019) provide direct medical-cannabis evidence that nitrogen, phosphorus, and potassium responses are genotype-, supply-, growth-, and tissue-context dependent rather than universal photo keys.",
+        "Controlled Volume 14 manuscript v1.0 explicitly treats mobile-versus-immobile nutrient rules and canopy position as hypotheses requiring root-zone, environmental, historical, and biological evidence."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0134"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-262",
+      "visualTaskId": "THC-ENC-262:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Symptom Distribution by Plant Age and Location",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Symptom Distribution by Plant Age and Location. Objective: Interpret cannabis symptom position through tissue age, nutrient mobility, vascular supply, exposure, and canopy microclimate without treating location as proof of one cause. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-262_09_misconception-correction.png",
+      "candidateSha256": "428baa01d0d80cbf04b1b3b26a41d04ceeb9afe18ae63bfa762f8ec76af0600f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-262_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Symptom Distribution by Plant Age and Location: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Symptom Distribution by Plant Age and Location — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source-sink relation",
+        "nutrient mobility",
+        "canopy layer",
+        "exposure pattern",
+        "matched control"
+      ],
+      "accuracyRequirements": [
+        "Tissue age and plant position influence symptom expression because leaves and growing points differ in expansion rate, photosynthetic demand, nutrient remobilization, vascular connection, transpiration, light exposure, temperature, and cumulative injury history.",
+        "Older leaves can show senescence, remobilization of mobile elements, accumulated salt or physical injury, lower-canopy shading, or long exposure to root-zone problems. Expanding leaves can show deformation or chlorosis when developing tissues cannot obtain or use required resources, but age-location patterns are not element-specific diagnoses.",
+        "The common mobile-versus-immobile nutrient framework is useful for hypothesis generation, not as a universal photographic key. Element mobility, root supply, transpiration, genotype, developmental stage, salinity, pH, water status, and interacting deficiencies can alter the expected pattern."
+      ],
+      "misconceptionGuards": [
+        "Symptoms on old leaves always identify a mobile-nutrient deficiency: Tissue age is one diagnostic clue, but multiple physiological and environmental processes can affect older leaves.",
+        "Symptoms on new leaves always identify calcium or iron deficiency: Developmental location alone cannot uniquely identify a nutrient or physiological cause."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current diagnostic guidance emphasizes whole-plant and site patterns, affected versus unaffected comparisons, and management history rather than isolated symptoms.",
+        "Saloner A, Bernstein N. (2020); Shiponi S, Bernstein N. (2021); and Saloner A, Sacks MM, Bernstein N. (2019) provide direct medical-cannabis evidence that nitrogen, phosphorus, and potassium responses are genotype-, supply-, growth-, and tissue-context dependent rather than universal photo keys.",
+        "Controlled Volume 14 manuscript v1.0 explicitly treats mobile-versus-immobile nutrient rules and canopy position as hypotheses requiring root-zone, environmental, historical, and biological evidence."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0134"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-262",
+      "visualTaskId": "THC-ENC-262:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Symptom Distribution by Plant Age and Location",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Symptom Distribution by Plant Age and Location. Objective: Interpret cannabis symptom position through tissue age, nutrient mobility, vascular supply, exposure, and canopy microclimate without treating location as proof of one cause. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-262_10_summary-reference-graphic.png",
+      "candidateSha256": "6a4e66b4103e2e522d5c34e5f8299d3b2916e3867d82644a735c7f24a3a97965",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-262_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Symptom Distribution by Plant Age and Location: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Symptom Distribution by Plant Age and Location — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "source-sink relation",
+        "nutrient mobility",
+        "canopy layer",
+        "exposure pattern",
+        "matched control"
+      ],
+      "accuracyRequirements": [
+        "Tissue age and plant position influence symptom expression because leaves and growing points differ in expansion rate, photosynthetic demand, nutrient remobilization, vascular connection, transpiration, light exposure, temperature, and cumulative injury history.",
+        "Older leaves can show senescence, remobilization of mobile elements, accumulated salt or physical injury, lower-canopy shading, or long exposure to root-zone problems. Expanding leaves can show deformation or chlorosis when developing tissues cannot obtain or use required resources, but age-location patterns are not element-specific diagnoses.",
+        "The common mobile-versus-immobile nutrient framework is useful for hypothesis generation, not as a universal photographic key. Element mobility, root supply, transpiration, genotype, developmental stage, salinity, pH, water status, and interacting deficiencies can alter the expected pattern."
+      ],
+      "misconceptionGuards": [
+        "Symptoms on old leaves always identify a mobile-nutrient deficiency: Tissue age is one diagnostic clue, but multiple physiological and environmental processes can affect older leaves.",
+        "Symptoms on new leaves always identify calcium or iron deficiency: Developmental location alone cannot uniquely identify a nutrient or physiological cause."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current diagnostic guidance emphasizes whole-plant and site patterns, affected versus unaffected comparisons, and management history rather than isolated symptoms.",
+        "Saloner A, Bernstein N. (2020); Shiponi S, Bernstein N. (2021); and Saloner A, Sacks MM, Bernstein N. (2019) provide direct medical-cannabis evidence that nitrogen, phosphorus, and potassium responses are genotype-, supply-, growth-, and tissue-context dependent rather than universal photo keys.",
+        "Controlled Volume 14 manuscript v1.0 explicitly treats mobile-versus-immobile nutrient rules and canopy position as hypotheses requiring root-zone, environmental, historical, and biological evidence."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0134"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_01_core-concept-overview.png",
+      "candidateSha256": "b67be1587b0716d1dbdc33df271671b1b96d1b2db330e6ff635e770428d96dc1",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Chlorosis Patterns: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Chlorosis Patterns — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "04017238b74396977aa0b5680d37e8011780420956cc5163eca2e0df74b79763",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Chlorosis Patterns: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Chlorosis Patterns — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "b111c1fc367b2fe56b239036da0a72a067a8f92ed5885b5ab45b1bf352b4cd0f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Chlorosis Patterns: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Chlorosis Patterns — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_04_measurement-or-data-reference.png",
+      "candidateSha256": "9a18fc286b01750fdae4b00ebe05e6bbdbf9b04dab15e5b78d12de6ca55f01ad",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Chlorosis Patterns: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Chlorosis Patterns — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_05_comparison-or-contrast.png",
+      "candidateSha256": "f070460103c504dae4e75d055ab5abe3b7fdd82b484a2c7e70868ed246028ba8",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Chlorosis Patterns: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Chlorosis Patterns — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "703c97d4a66bad3055ea706960c5fe9df7188db1df292ffc2fbc731417ebb7e3",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Chlorosis Patterns: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Chlorosis Patterns — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_07_environment-or-cultivation-context.png",
+      "candidateSha256": "b3e737cf79707fb5416d24f3bc20ced79381279bb2127e1ccdbd9c1ad6b1d14a",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Chlorosis Patterns: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Chlorosis Patterns — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_08_microscopy-or-detail-view.png",
+      "candidateSha256": "b286b933b7a8fad948db6e95189d0aa3c00115bef219453e14970cb6ea3a4ff7",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Chlorosis Patterns: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Chlorosis Patterns — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_09_misconception-correction.png",
+      "candidateSha256": "5246bd90001d225c77a9b541f4698c7ed58d37137f0961a6656519abb8ec473c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Chlorosis Patterns: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Chlorosis Patterns — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-263",
+      "visualTaskId": "THC-ENC-263:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Chlorosis Patterns",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Chlorosis Patterns. Objective: Describe cannabis chlorosis accurately and use uniform, interveinal, marginal, mottled, localized, and developmental patterns to build competing hypotheses instead of naming a deficiency from color alone. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-263_10_summary-reference-graphic.png",
+      "candidateSha256": "eb1189f1f263a75d0be3a1182ee0a3a50a5d0bb01c325ea6984617a48a7c3fca",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-263_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Chlorosis Patterns: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Chlorosis Patterns — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "chlorosis",
+        "interveinal chlorosis",
+        "mottling",
+        "vein clearing",
+        "senescence"
+      ],
+      "accuracyRequirements": [
+        "Chlorosis is an observation of reduced green pigmentation, not a nutrient diagnosis. It can arise from altered chlorophyll synthesis, chloroplast injury, nutrient limitation or imbalance, senescence, root dysfunction, salinity, water stress, excessive radiation, cold, chemical injury, pests, pathogens, or interacting causes.",
+        "Pattern vocabulary improves diagnostic precision. Uniform yellowing, interveinal yellowing, marginal bands, irregular mottling, sharply localized bleaching, vein-associated changes, and whole-leaf senescence have different distributions and therefore support different hypothesis sets.",
+        "Direct controlled medical-cannabis nutrition studies show that nitrogen, phosphorus, and potassium supply can alter growth, chlorophyll-related traits, mineral composition, morphology, and physiology. The magnitude and visible response depend on genotype, supply level, stage, and experimental system, so those studies do not validate a universal photo-based deficiency chart."
+      ],
+      "misconceptionGuards": [
+        "Interveinal chlorosis always identifies magnesium deficiency: Interveinal yellowing is a nonspecific pattern shared by several physiological disorders.",
+        "Yellowing always means the plant needs more fertilizer: Loss of green pigmentation does not independently establish nutrient deficiency."
+      ],
+      "sourceAnchors": [
+        "Saloner A, Bernstein N. (2020). Response of Medical Cannabis to Nitrogen Supply Under Long Photoperiod. Frontiers in Plant Science 11:572293. Direct cannabis evidence for supply-dependent growth, chlorophyll/physiology, and ionomic responses.",
+        "Shiponi S, Bernstein N. (2021). The Highs and Lows of P Supply in Medical Cannabis. Frontiers in Plant Science 12:657323. Direct cannabis evidence for phosphorus-dependent morphology, physiology, root-zone pH, and nutrient interactions.",
+        "Saloner A, Sacks MM, Bernstein N. (2019). Response of Medical Cannabis Genotypes to K Supply Under Long Photoperiod. Frontiers in Plant Science 10:1369. Demonstrates genotype- and K-supply-dependent responses rather than a universal visual symptom rule.",
+        "Controlled Volume 14 manuscript v1.0 requires visual nutrient patterns to remain hypotheses pending roots, pH, EC, delivery, tissue/media tests, and competing-cause review."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-040",
+          "ENC-AUTH-096",
+          "ENC-AUTH-097",
+          "ENC-AUTH-098"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0135"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:core-concept-overview:1",
+      "visualRole": "core-concept-overview",
+      "visualOrdinal": 1,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_01_core-concept-overview.png",
+      "candidateSha256": "8eab5b5dfe6e3b2b1bd54728b05f219b00ea64a88553d51de6a395b2e84d840f",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_01_core-concept-overview.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Orient the learner with a concise visual model of the lesson’s central idea and major relationships.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — core concept overview. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:labeled-anatomy-or-structure:2",
+      "visualRole": "labeled-anatomy-or-structure",
+      "visualOrdinal": 2,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Identify the physical structures, components, or spatial relationships that the learner must recognize. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_02_labeled-anatomy-or-structure.png",
+      "candidateSha256": "7fff83c96938ad08c5f8481ec02ba20221621c226fd6f0c8133cc802ed3694d4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_02_labeled-anatomy-or-structure.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Identify the physical structures, components, or spatial relationships that the learner must recognize.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — labeled anatomy or structure. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:mechanism-or-process-sequence:3",
+      "visualRole": "mechanism-or-process-sequence",
+      "visualOrdinal": 3,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show the causal or chronological steps that explain how the lesson’s process works. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_03_mechanism-or-process-sequence.png",
+      "candidateSha256": "0b69f305caa4267d897c124dd60905b826500ca11ac297922202de27837a9b5c",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_03_mechanism-or-process-sequence.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show the causal or chronological steps that explain how the lesson’s process works.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Show the causal or chronological steps that explain how the lesson’s process works.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — mechanism or process sequence. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:measurement-or-data-reference:4",
+      "visualRole": "measurement-or-data-reference",
+      "visualOrdinal": 4,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_04_measurement-or-data-reference.png",
+      "candidateSha256": "8838554237c83eb208d705087c0ab26a471a22e0f08a4e79e4e2343f83e35677",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_04_measurement-or-data-reference.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Show what is measured, the relevant units or observations, and how to interpret the data without inventing universal targets.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — measurement or data reference. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:comparison-or-contrast:5",
+      "visualRole": "comparison-or-contrast",
+      "visualOrdinal": 5,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_05_comparison-or-contrast.png",
+      "candidateSha256": "20c6468be22c50b39dbd785e7b4e0b36714e746e12a192b1ae851d497cebf456",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_05_comparison-or-contrast.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Contrast closely related states, methods, structures, or outcomes so meaningful differences are visible.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — comparison or contrast. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:diagnostic-or-observation-example:6",
+      "visualRole": "diagnostic-or-observation-example",
+      "visualOrdinal": 6,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_06_diagnostic-or-observation-example.png",
+      "candidateSha256": "76206eff8a40591c12ace6c413642db22f776600d21f520477d53038d839398d",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_06_diagnostic-or-observation-example.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Show observable evidence and distinguishing cues while preserving uncertainty and avoiding diagnosis from appearance alone.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — diagnostic or observation example. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:environment-or-cultivation-context:7",
+      "visualRole": "environment-or-cultivation-context",
+      "visualOrdinal": 7,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Place the concept in realistic plant, environment, or cultivation context and show important interactions. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_07_environment-or-cultivation-context.png",
+      "candidateSha256": "84d591c1e67a8c65d28c39b7cd3470c25a2662d82e8007fa417da98e669405d4",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_07_environment-or-cultivation-context.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Place the concept in realistic plant, environment, or cultivation context and show important interactions.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — environment or cultivation context. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:microscopy-or-detail-view:8",
+      "visualRole": "microscopy-or-detail-view",
+      "visualOrdinal": 8,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_08_microscopy-or-detail-view.png",
+      "candidateSha256": "a19e43d792b78260e7282864a12cc32a1991ef6934d6e4267ded1e70362934f6",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_08_microscopy-or-detail-view.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Magnify a fine structure or small-scale feature that is difficult to understand at normal viewing scale.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — microscopy or detail view. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:misconception-correction:9",
+      "visualRole": "misconception-correction",
+      "visualOrdinal": 9,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_09_misconception-correction.png",
+      "candidateSha256": "fe0f6ecd3fd065dff0e367f67f2d4f54db496a3377c6c0a1710f77fc2cd28430",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_09_misconception-correction.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Visually contrast a common misconception with the evidence-supported interpretation taught by the lesson.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — misconception correction. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    },
+    {
+      "lessonId": "THC-ENC-264",
+      "visualTaskId": "THC-ENC-264:summary-reference-graphic:10",
+      "visualRole": "summary-reference-graphic",
+      "visualOrdinal": 10,
+      "title": "Necrosis, Scorching, and Margin Injury",
+      "visualFamily": "diagnostic-decision-tree",
+      "purpose": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways. Lesson: Necrosis, Scorching, and Margin Injury. Objective: Differentiate cannabis dead-tissue patterns by boundary, tissue age, exposure, water relation, root-zone history, chemical history, and progression rather than diagnosing every brown tip or margin as nutrient burn. Use the lesson accuracy requirements, labels, misconception guards, and source anchors; do not add unsupported numerical targets or claims.",
+      "targetRepositoryPath": "site/wordpress/assets/infographics/THC-ENC-264_10_summary-reference-graphic.png",
+      "candidateSha256": "daed0486dc9242b4da619f87dfb75a93beb4cb48a85e398b75f1131dcea6cb1b",
+      "candidateAssetPaths": [
+        "site/wordpress/assets/infographics/THC-ENC-264_10_summary-reference-graphic.png"
+      ],
+      "candidateCount": 1,
+      "machineChecks": {
+        "lessonId": true,
+        "targetPath": true,
+        "altText": true,
+        "caption": true,
+        "requiredLabels": true,
+        "accuracyRequirements": true,
+        "misconceptionGuards": true,
+        "sourceAnchors": true,
+        "reviewBoundary": true
+      },
+      "machinePreflightPassed": true,
+      "teachingIntent": "Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "altTextDraft": "Necrosis, Scorching, and Margin Injury: Provide a compact review graphic that reinforces the lesson’s terminology, relationships, and practical takeaways.",
+      "captionDraft": "Necrosis, Scorching, and Margin Injury — summary reference graphic. Interpret this visual within the lesson context, evidence limits, and measurement method.",
+      "requiredLabels": [
+        "necrosis",
+        "scorch",
+        "margin injury",
+        "lesion",
+        "advancing margin"
+      ],
+      "accuracyRequirements": [
+        "Necrosis is tissue death, not a cause. It can begin at tips, margins, interveinal regions, isolated spots, contact surfaces, vascularly supplied sectors, wounds, or entire organs depending on where the damaging mechanism acts and how injury progresses.",
+        "Leaf tips and margins can be vulnerable when water delivery, root function, osmotic conditions, transpiration demand, heat, or ion accumulation become limiting. Similar edge injury can also follow chemical contact, spray concentration during drying, fan desiccation, fixture or hot-surface contact, cold injury, mechanical abrasion, pests, or pathogens.",
+        "The geometry of dead tissue is diagnostic evidence. Symmetric margin burn across many plants suggests a different hypothesis set than round droplet-sized spots, a one-sided fan-facing injury, a sharply bounded contact lesion, or irregular expanding lesions with visible pathogen signs."
+      ],
+      "misconceptionGuards": [
+        "Brown tips always mean nutrient burn: Tip necrosis is a nonspecific symptom with multiple possible causes.",
+        "Crisp leaf margins always prove underwatering: Margin injury can result from several mechanisms besides insufficient water supply."
+      ],
+      "sourceAnchors": [
+        "Penn State Extension current plant-diagnostic guidance emphasizes symptom progression, spatial pattern, cultural history, and signs versus symptoms when differentiating abiotic and infectious causes.",
+        "Controlled Volume 14 source register integrates direct cannabis nutrient/root-zone evidence with plant-water, salinity, temperature, lighting, phytotoxicity, and wound literature to treat tip and margin injury as nonspecific endpoints rather than single-cause markers.",
+        "Controlled Volume 14 manuscript v1.0 requires containment of new injury and normal new growth as recovery criteria because necrotic tissue itself is irreversible."
+      ],
+      "evidence": {
+        "claimEvidenceCount": 1,
+        "authoritativeSourceIds": [
+          "ENC-AUTH-027",
+          "ENC-AUTH-095"
+        ],
+        "claimEvidenceIds": [
+          "ENC-EVID-0136"
+        ],
+        "reviewState": "source_collected_needs_independent_review"
+      },
+      "reviewInput": {
+        "decision": null,
+        "reviewedSha256": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "scienceAccuracy": null,
+        "labelingAccuracy": null,
+        "misconceptionSafety": null,
+        "accessibilityQuality": null,
+        "provenanceRights": null,
+        "responsiveLegibility": null
+      },
+      "currentPromotionEligible": false
+    }
+  ]
+}

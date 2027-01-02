@@ -1,0 +1,1978 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "ENC-ASSESS-REVIEW-016",
+  "packetType": "assessment-rationale-independent-review-input",
+  "boundary": "Reviewer fields must be completed by a real independent reviewer. Blank fields are intentional and non-promoting.",
+  "decisionValues": [
+    "approved",
+    "changes_requested",
+    "rejected"
+  ],
+  "questionReviewRule": "Review all three question IDs separately; lesson-level approval must not substitute for question-level scientific and evidence review.",
+  "questionReviewCount": 60,
+  "booleanReviewFields": [
+    "taughtByLesson",
+    "reasoningAccuracy",
+    "misconceptionHandling",
+    "measurementAlignment",
+    "evidenceBoundaryAlignment"
+  ],
+  "items": [
+    {
+      "lessonId": "THC-ENC-301",
+      "title": "The Disease Triangle and Disease Cycle",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-301.json",
+      "prompts": [
+        "For \"The Disease Triangle and Disease Cycle\", explain the mechanism behind this objective: Use host susceptibility, pathogen presence, environmental favorability, time, and pathogen life-cycle stages to explain why infectious disease develops and to separate disease risk from symptom appearance alone. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Finding a microorganism automatically proves it caused the symptoms\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When disease is suspected, record the host genotype and stage, symptom distribution, environmental history, irrigation or propagation links, and evidence for a specific pathogen instead of diagnosing from one symptom. Build a verification plan using the lesson's record set (Host, Symptoms and signs, Environment). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-301-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Use host susceptibility, pathogen presence, environmental favorability, time, and pathogen life-cycle stages to explain why infectious disease develops and to separate disease risk from symptom appearance alone.",
+            "Use the lesson mechanism or workflow: Infectious disease requires more than a pathogen name. Disease expression depends on the interaction of a susceptible Cannabis host, a pathogenic organism or infectious agent, and environmental conditions that permit infection and disease development. Time, plant stage, inoculum quantity, and repeated exposure modify the amount of disease that develops.",
+            "Select a discriminating observation or measurement: Host: Record cultivar/genotype, plant age or stage, propagation lot, and any known susceptibility or prior disease history.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-301-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Finding a microorganism automatically proves it caused the symptoms: Detection establishes presence, not causation; pathogenicity requires evidence connecting the agent with the observed disease.",
+            "Correct it using controlled lesson science: The disease cycle describes a chain of events that may include inoculum production, dispersal, contact with a susceptible infection court, penetration or entry, infection, colonization, symptom development, reproduction, secondary spread, and survival between crops. Different pathogens use different routes and do not complete every stage in the same way.",
+            "Apply the stated transfer limit: The disease triangle and disease-cycle framework is general plant pathology. Cannabis-specific pathogen behavior must still be supported by organism-specific evidence. Environmental associations identify conditions that may alter risk; they do not by themselves establish infection or causation.",
+            "Name a measurement that could distinguish the explanations: Symptoms and signs: Record tissue affected, distribution, onset date, progression, visible pathogen signs if present, and representative photos."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-301-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When disease is suspected, record the host genotype and stage, symptom distribution, environmental history, irrigation or propagation links, and evidence for a specific pathogen instead of diagnosing from one symptom.",
+            "Record a baseline and the intervention with the same method: Host: Record cultivar/genotype, plant age or stage, propagation lot, and any known susceptibility or prior disease history. | Symptoms and signs: Record tissue affected, distribution, onset date, progression, visible pathogen signs if present, and representative photos. | Environment: Record temperature, humidity or leaf/root-zone moisture context, airflow, irrigation events, and other conditions relevant to the suspected pathogen.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The disease triangle and disease-cycle framework is general plant pathology. Cannabis-specific pathogen behavior must still be supported by organism-specific evidence. Environmental associations identify conditions that may alter risk; they do not by themselves establish infection or causation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension, Preventing and Managing Plant Diseases. Defines the disease triangle and disease-cycle sequence including inoculum, spread, penetration, infection, and secondary cycles. https://extension.missouri.edu/publications/mg13",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. doi:10.3390/plants13060786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Pathogens. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidenceLimits": [
+        "The disease triangle and disease-cycle framework is general plant pathology. Cannabis-specific pathogen behavior must still be supported by organism-specific evidence. Environmental associations identify conditions that may alter risk; they do not by themselves establish infection or causation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-301-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-301-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-301-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-302",
+      "title": "Powdery Mildew Biology",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-302.json",
+      "prompts": [
+        "For \"Powdery Mildew Biology\", explain the mechanism behind this objective: Recognize Cannabis powdery mildew as a living, polycyclic host-pathogen system; distinguish characteristic fungal growth from look-alike residues; and interpret genotype, inoculum, and environment without turning symptom recognition into unsupported treatment advice. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every white patch on a Cannabis leaf is powdery mildew\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Scout young and mature leaves as well as interior canopy tissues and flowering-associated leaves; record the first location and date of confirmed fungal growth rather than only a whole-room severity impression. Build a verification plan using the lesson's record set (Colony location, Identification evidence, Severity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-302-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize Cannabis powdery mildew as a living, polycyclic host-pathogen system; distinguish characteristic fungal growth from look-alike residues; and interpret genotype, inoculum, and environment without turning symptom recognition into unsupported treatment advice.",
+            "Use the lesson mechanism or workflow: Powdery mildew on Cannabis commonly appears as white superficial colonies on leaves and can extend to petioles, stems, and inflorescence-associated tissues. The visible powder is fungal mycelium and conidia, not a nutrient precipitate or mineral residue.",
+            "Select a discriminating observation or measurement: Colony location: Record plant ID or location, leaf surface or tissue, canopy position, and whether colonies are isolated or coalescing.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-302-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every white patch on a Cannabis leaf is powdery mildew: White surface features may represent deposits, other organisms or tissue changes, and require diagnostic examination.",
+            "Correct it using controlled lesson science: Current Cannabis and hemp literature identifies Golovinomyces ambrosiae as a primary causal organism. Taxonomic names in older reports may differ because the Golovinomyces species complex has been revised, so organism identity should follow current molecular or diagnostic evidence rather than relying only on an older species label.",
+            "Apply the stated transfer limit: Cannabis powdery-mildew taxonomy has been refined over time, and local populations may differ. Genotype-resistance findings are population- and experiment-specific. Disease recognition should not be converted into a universal environmental setpoint, action threshold, or pesticide recommendation.",
+            "Name a measurement that could distinguish the explanations: Identification evidence: Record visible mycelium/conidia, microscopy, molecular result, or diagnostic-lab identification and confidence."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-302-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Scout young and mature leaves as well as interior canopy tissues and flowering-associated leaves; record the first location and date of confirmed fungal growth rather than only a whole-room severity impression.",
+            "Record a baseline and the intervention with the same method: Colony location: Record plant ID or location, leaf surface or tissue, canopy position, and whether colonies are isolated or coalescing. | Identification evidence: Record visible mycelium/conidia, microscopy, molecular result, or diagnostic-lab identification and confidence. | Severity: Use a defined scale or percent-area estimate consistently over time; do not switch scoring methods mid-trend without noting it.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis powdery-mildew taxonomy has been refined over time, and local populations may differ. Genotype-resistance findings are population- and experiment-specific. Disease recognition should not be converted into a universal environmental setpoint, action threshold, or pesticide recommendation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. doi:10.3390/plants13060786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Brochu AS, et al. First Report of Powdery Mildew Caused by Golovinomyces ambrosiae on Cannabis sativa in Quebec, Canada. Plant Disease. 2022. PMID:35350887. https://pubmed.ncbi.nlm.nih.gov/35350887/"
+      ],
+      "evidenceLimits": [
+        "Cannabis powdery-mildew taxonomy has been refined over time, and local populations may differ. Genotype-resistance findings are population- and experiment-specific. Disease recognition should not be converted into a universal environmental setpoint, action threshold, or pesticide recommendation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-302-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-302-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-302-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-303",
+      "title": "Botrytis Gray Mold and Inflorescence Rot",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-303.json",
+      "prompts": [
+        "For \"Botrytis Gray Mold and Inflorescence Rot\", explain the mechanism behind this objective: Identify Botrytis cinerea as a major Cannabis inflorescence-rot pathogen, recognize its disease pattern and epidemiological context, and separate confirmed Botrytis disease from other bud rots and postharvest molds. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"All bud rot in Cannabis is caused by Botrytis cinerea\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect maturing inflorescences internally as well as externally when disease is suspected, because decay can begin inside dense floral tissue before surface symptoms become obvious. Build a verification plan using the lesson's record set (Affected tissue, Incidence, Severity). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-303-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Identify Botrytis cinerea as a major Cannabis inflorescence-rot pathogen, recognize its disease pattern and epidemiological context, and separate confirmed Botrytis disease from other bud rots and postharvest molds.",
+            "Use the lesson mechanism or workflow: Botrytis cinerea is a documented Cannabis pathogen that can cause destructive gray mold and inflorescence rot. Early disease may appear as localized browning or decay within developing floral tissue before extensive gray sporulation becomes visible.",
+            "Select a discriminating observation or measurement: Affected tissue: Record inflorescence position, internal versus external decay, leaf/bract involvement, lesion color, texture, and visible sporulation.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-303-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: All bud rot in Cannabis is caused by Botrytis cinerea: Internal decay has multiple possible causes, and organism identification requires supporting diagnostic evidence.",
+            "Correct it using controlled lesson science: Cannabis studies have recovered and molecularly identified B. cinerea from diseased inflorescences and reproduced disease experimentally. Advanced infections can destroy large portions of an inflorescence, and infection present before harvest can contribute to postharvest loss.",
+            "Apply the stated transfer limit: Cannabis Botrytis risk is strongly context dependent. Natural-infection greenhouse observations can show genotype and seasonal associations but do not establish a universal humidity threshold or guaranteed control response. Bud-rot diagnosis should remain organism-specific where decisions have significant consequences.",
+            "Name a measurement that could distinguish the explanations: Incidence: Record affected plants and affected inflorescences using a defined denominator and consistent scouting method."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-303-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect maturing inflorescences internally as well as externally when disease is suspected, because decay can begin inside dense floral tissue before surface symptoms become obvious.",
+            "Record a baseline and the intervention with the same method: Affected tissue: Record inflorescence position, internal versus external decay, leaf/bract involvement, lesion color, texture, and visible sporulation. | Incidence: Record affected plants and affected inflorescences using a defined denominator and consistent scouting method. | Severity: Use a defined ordinal or percent-tissue scale and record whether assessment occurred preharvest, at harvest, or postharvest.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis Botrytis risk is strongly context dependent. Natural-infection greenhouse observations can show genotype and seasonal associations but do not establish a universal humidity threshold or guaranteed control response. Bud-rot diagnosis should remain organism-specific where decisions have significant consequences."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, et al. Pathogens and Molds Affecting Production and Quality of Cannabis sativa L. Front Plant Sci. 2019. PMID:31681341. https://pmc.ncbi.nlm.nih.gov/articles/PMC6811654/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. doi:10.3390/plants13060786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Pathogens. 2024. PMID:38203190. https://pubmed.ncbi.nlm.nih.gov/38203190/",
+        "Microbial hazards during harvesting and processing at an outdoor United States cannabis farm. PMID:29370578. Documents B. cinerea sequences in cannabis-farm environmental samples. https://pubmed.ncbi.nlm.nih.gov/29370578/"
+      ],
+      "evidenceLimits": [
+        "Cannabis Botrytis risk is strongly context dependent. Natural-infection greenhouse observations can show genotype and seasonal associations but do not establish a universal humidity threshold or guaranteed control response. Bud-rot diagnosis should remain organism-specific where decisions have significant consequences."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-303-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-303-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-303-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-304",
+      "title": "Fusarium Root, Crown, and Vascular Diseases",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-304.json",
+      "prompts": [
+        "For \"Fusarium Root, Crown, and Vascular Diseases\", explain the mechanism behind this objective: Recognize Fusarium as a diverse group of Cannabis pathogens that can affect roots, crowns, vascular tissues, stems, and inflorescences; distinguish Fusarium syndromes from look-alikes; and interpret propagation, water, and diagnostic evidence without treating genus detection as proof of disease. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every Fusarium isolate from Cannabis is pathogenic\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When wilt, stunting, or internal stem browning occurs, compare affected and unaffected plants from the same propagation lot and inspect both roots and crown tissues rather than focusing only on leaves. Build a verification plan using the lesson's record set (Plant pattern, Root/crown observations, Diagnostic evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-304-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize Fusarium as a diverse group of Cannabis pathogens that can affect roots, crowns, vascular tissues, stems, and inflorescences; distinguish Fusarium syndromes from look-alikes; and interpret propagation, water, and diagnostic evidence without treating genus detection as proof of disease.",
+            "Use the lesson mechanism or workflow: Multiple Fusarium species and lineages have been recovered from diseased Cannabis roots, crowns, stems, and inflorescences. Documented symptoms include root browning, crown and pith discoloration, yellowing, stunting, wilt, plant collapse, and in some cases floral infection.",
+            "Select a discriminating observation or measurement: Plant pattern: Record plant IDs, propagation lot, mother source, cultivar, crop stage, incidence, and spatial clustering.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-304-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every Fusarium isolate from Cannabis is pathogenic: Members of the genus can include pathogenic and nonpathogenic organisms; isolation alone does not demonstrate pathogenicity.",
+            "Correct it using controlled lesson science: The Fusarium oxysporum complex is not a single uniform pathogen population. A 2022 study of Cannabis-associated wilt isolates from Israel, Italy, and North America found a polyphyletic assemblage and experimentally confirmed pathogenicity of diverse lineages, showing that strain identity and aggressiveness matter.",
+            "Apply the stated transfer limit: Fusarium taxonomy and pathogenicity are strain- and complex-specific. Disease severity varies with genotype, plant stage, inoculum, propagation pathway, root-zone conditions, and pathogen lineage. Genus-level detection must not be converted into a universal diagnosis or treatment recommendation.",
+            "Name a measurement that could distinguish the explanations: Root/crown observations: Record root color and integrity, crown lesions, stem base condition, pith/xylem discoloration, and representative photos."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-304-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When wilt, stunting, or internal stem browning occurs, compare affected and unaffected plants from the same propagation lot and inspect both roots and crown tissues rather than focusing only on leaves.",
+            "Record a baseline and the intervention with the same method: Plant pattern: Record plant IDs, propagation lot, mother source, cultivar, crop stage, incidence, and spatial clustering. | Root/crown observations: Record root color and integrity, crown lesions, stem base condition, pith/xylem discoloration, and representative photos. | Diagnostic evidence: Record culture or molecular identification to species/complex or strain level when available, tissue sampled, lab method, and confidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Fusarium taxonomy and pathogenicity are strain- and complex-specific. Disease severity varies with genotype, plant stage, inoculum, propagation pathway, root-zone conditions, and pathogen lineage. Genus-level detection must not be converted into a universal diagnosis or treatment recommendation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, et al. Pathogens and Molds Affecting Production and Quality of Cannabis sativa L. Front Plant Sci. 2019. PMID:31681341. https://pmc.ncbi.nlm.nih.gov/articles/PMC6811654/",
+        "Members of the Fusarium oxysporum Complex Causing Wilt Symptoms in Medical Cannabis in Israel, Italy, and North America Comprise a Polyphyletic Assemblage. Plant Disease. 2022. PMID:35412332. doi:10.1094/PDIS-01-22-0155-RE. https://pubmed.ncbi.nlm.nih.gov/35412332/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidenceLimits": [
+        "Fusarium taxonomy and pathogenicity are strain- and complex-specific. Disease severity varies with genotype, plant stage, inoculum, propagation pathway, root-zone conditions, and pathogen lineage. Genus-level detection must not be converted into a universal diagnosis or treatment recommendation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-304-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-304-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-304-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-305",
+      "title": "Pythium and Oomycete Root Rot",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-305.json",
+      "prompts": [
+        "For \"Pythium and Oomycete Root Rot\", explain the mechanism behind this objective: Recognize Pythium-associated damping-off, root rot, and crown rot in Cannabis; distinguish oomycetes from true fungi and abiotic root decline; and use plant, water, and laboratory evidence to support diagnosis without overgeneralizing from one species or production system. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Pythium is simply another true fungus\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect the root system and crown of declining plants and compare them with healthy plants from the same cultivar, propagation cohort, irrigation zone, and substrate lot. Build a verification plan using the lesson's record set (Root/crown condition, Plant pattern, Water context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-305-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize Pythium-associated damping-off, root rot, and crown rot in Cannabis; distinguish oomycetes from true fungi and abiotic root decline; and use plant, water, and laboratory evidence to support diagnosis without overgeneralizing from one species or production system.",
+            "Use the lesson mechanism or workflow: Pythium species are documented Cannabis and hemp pathogens. Cannabis studies have recovered P. myriotylum, P. dissotocum, P. aphanidermatum, P. ultimum, and other Pythium taxa from symptomatic roots and crowns, with disease patterns including browning, water-soaked or necrotic crown tissue, stunting, chlorosis, wilt, collapse, and plant death.",
+            "Select a discriminating observation or measurement: Root/crown condition: Record root color, firmness, sloughing, crown lesions, water-soaked tissue, stem-base condition, and representative photos.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-305-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Pythium is simply another true fungus: Oomycetes belong to a lineage distinct from true fungi despite superficial similarities in growth form.",
+            "Correct it using controlled lesson science: Pythium is an oomycete, not a true fungus. This biological distinction matters for taxonomy, diagnostic interpretation, survival structures, water-associated spread, and the fact that products effective against some true fungi are not automatically effective or appropriate against oomycetes.",
+            "Apply the stated transfer limit: Cannabis and hemp reports involve multiple Pythium species, cultivars, climates, substrates, and production systems. Disease-note pathogenicity studies establish causal capability under defined conditions but do not create universal incidence, environmental thresholds, or treatment rules.",
+            "Name a measurement that could distinguish the explanations: Plant pattern: Record cultivar, propagation lot, age/stage, incidence, spatial clustering, irrigation zone, substrate/media lot, and collapse timing."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-305-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect the root system and crown of declining plants and compare them with healthy plants from the same cultivar, propagation cohort, irrigation zone, and substrate lot.",
+            "Record a baseline and the intervention with the same method: Root/crown condition: Record root color, firmness, sloughing, crown lesions, water-soaked tissue, stem-base condition, and representative photos. | Plant pattern: Record cultivar, propagation lot, age/stage, incidence, spatial clustering, irrigation zone, substrate/media lot, and collapse timing. | Water context: Record irrigation source, recirculation, reservoir connections, flooding or saturation events, root-zone moisture history, and relevant water-test results.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis and hemp reports involve multiple Pythium species, cultivars, climates, substrates, and production systems. Disease-note pathogenicity studies establish causal capability under defined conditions but do not create universal incidence, environmental thresholds, or treatment rules."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, et al. Pathogens and Molds Affecting Production and Quality of Cannabis sativa L. Front Plant Sci. 2019. PMID:31681341. https://pmc.ncbi.nlm.nih.gov/articles/PMC6811654/",
+        "Pitman TL, et al. First report of Pythium ultimum causing crown rot in greenhouse grown Cannabis sativa in California. Plant Disease. 2020. PMID:33337241. doi:10.1094/PDIS-10-20-2228-PDN. https://pubmed.ncbi.nlm.nih.gov/33337241/",
+        "Hu J. First Report of Crown and Root Rot Caused by Pythium myriotylum on Hemp (Cannabis sativa) in Arizona. Plant Disease. 2021. doi:10.1094/PDIS-12-20-2712-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-12-20-2712-PDN",
+        "Brown A, et al. First Report of Pythium myriotylum Causing Damping off and Root Rot in Cannabis sativa in Florida. Plant Disease. 2026;110(3). doi:10.1094/PDIS-07-25-1413-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-07-25-1413-PDN"
+      ],
+      "evidenceLimits": [
+        "Cannabis and hemp reports involve multiple Pythium species, cultivars, climates, substrates, and production systems. Disease-note pathogenicity studies establish causal capability under defined conditions but do not create universal incidence, environmental thresholds, or treatment rules.",
+        "Organism detection and causal attribution require distinct forms of evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-305-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-305-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-305-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-306",
+      "title": "Rhizoctonia and Damping-Off Complexes",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-306.json",
+      "prompts": [
+        "For \"Rhizoctonia and Damping-Off Complexes\", explain the mechanism behind this objective: Treat damping-off as a seedling disease syndrome with multiple possible biological and abiotic causes; recognize where Rhizoctonia fits in the differential diagnosis; and use root, crown, seedling-pattern, and laboratory evidence before assigning a causal organism. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Damping-off is the name of one pathogen\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Track seedling or cutting losses by propagation lot, tray, cultivar, media lot, irrigation zone, and date so a localized introduction can be distinguished from a general propagation-environment problem. Build a verification plan using the lesson's record set (Cohort loss, Tissue pattern, Root-zone context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-306-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Treat damping-off as a seedling disease syndrome with multiple possible biological and abiotic causes; recognize where Rhizoctonia fits in the differential diagnosis; and use root, crown, seedling-pattern, and laboratory evidence before assigning a causal organism.",
+            "Use the lesson mechanism or workflow: Damping-off is a syndrome rather than a single-pathogen diagnosis. Current hemp disease guidance lists Pythium/Globisporangium species, Fusarium species, Rhizoctonia solani, and potentially other organisms as causes or contributors to seed decay, root/crown rot, stunting, and seedling collapse.",
+            "Select a discriminating observation or measurement: Cohort loss: Record seeds planted or cuttings stuck, emerged/established plants, pre-emergence loss, post-emergence collapse, and dates.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-306-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Damping-off is the name of one pathogen: Damping-off is a syndrome associated with several possible pathogens and other contributing conditions.",
+            "Correct it using controlled lesson science: Cannabis- and hemp-specific pathogenicity evidence is strongest for several Fusarium and Pythium species. Rhizoctonia is included in hemp diagnostic guidance and is biologically plausible as part of the damping-off complex, but the direct Cannabis-specific experimental literature is less developed. That evidence difference should be stated rather than hidden.",
+            "Apply the stated transfer limit: Current Cannabis/hemp evidence supports a multi-organism damping-off framework, but the depth of direct pathogenicity evidence is not equal for every listed organism. Rhizoctonia should therefore remain a differential diagnosis unless specimen or laboratory evidence supports it in the affected crop.",
+            "Name a measurement that could distinguish the explanations: Tissue pattern: Record hypocotyl lesions, constriction, crown discoloration, root browning, root integrity, and representative photos."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-306-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Track seedling or cutting losses by propagation lot, tray, cultivar, media lot, irrigation zone, and date so a localized introduction can be distinguished from a general propagation-environment problem.",
+            "Record a baseline and the intervention with the same method: Cohort loss: Record seeds planted or cuttings stuck, emerged/established plants, pre-emergence loss, post-emergence collapse, and dates. | Tissue pattern: Record hypocotyl lesions, constriction, crown discoloration, root browning, root integrity, and representative photos. | Root-zone context: Record media/soil lot, moisture status, drainage/aeration, temperature, irrigation history, salinity/EC context, and planting depth where relevant.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Current Cannabis/hemp evidence supports a multi-organism damping-off framework, but the depth of direct pathogenicity evidence is not equal for every listed organism. Rhizoctonia should therefore remain a differential diagnosis unless specimen or laboratory evidence supports it in the affected crop."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Damping-off. Revised March 2026. Lists Pythium/Globisporangium, Fusarium, Rhizoctonia solani, and other organisms in the hemp damping-off complex. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-damping",
+        "Khan MFR, et al. First Report of Damping-Off and Seedling Rot of Hemp (Cannabis sativa) Caused by Fusarium solani in North Dakota, U.S.A. Plant Disease. 2023;107(1). doi:10.1094/PDIS-12-21-2681-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-12-21-2681-PDN",
+        "Pitman TL, et al. First report of Pythium ultimum causing crown rot in greenhouse grown Cannabis sativa in California. Plant Disease. 2020. PMID:33337241. doi:10.1094/PDIS-10-20-2228-PDN. https://pubmed.ncbi.nlm.nih.gov/33337241/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pubmed.ncbi.nlm.nih.gov/33527549/"
+      ],
+      "evidenceLimits": [
+        "Current Cannabis/hemp evidence supports a multi-organism damping-off framework, but the depth of direct pathogenicity evidence is not equal for every listed organism. Rhizoctonia should therefore remain a differential diagnosis unless specimen or laboratory evidence supports it in the affected crop."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-306-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-306-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-306-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-307",
+      "title": "Sclerotinia and Stem-Rot Risks",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-307.json",
+      "prompts": [
+        "For \"Sclerotinia and Stem-Rot Risks\", explain the mechanism behind this objective: Recognize Sclerotinia sclerotiorum white mold and stem/inflorescence rot as a documented Cannabis disease, identify characteristic lesions, white mycelium and sclerotia, and separate this pathogen from other stem and flower rots using tissue and laboratory evidence. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Every white fungal growth on a Cannabis stem is Sclerotinia\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Inspect both the exterior and pith/cavity of symptomatic stem or crown tissue for white mycelium and sclerotia and preserve representative material for diagnostic confirmation. Build a verification plan using the lesson's record set (Lesion anatomy, Distribution, Environmental context). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-307-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize Sclerotinia sclerotiorum white mold and stem/inflorescence rot as a documented Cannabis disease, identify characteristic lesions, white mycelium and sclerotia, and separate this pathogen from other stem and flower rots using tissue and laboratory evidence.",
+            "Use the lesson mechanism or workflow: Sclerotinia sclerotiorum is the causal agent of white mold and is now supported by direct Cannabis infection research as well as North American disease reports. Cannabis infections have included tan-to-brown necrotic lesions and cankers on the crown and stem, floral infection, white mycelium, and sclerotia in or around affected tissues.",
+            "Select a discriminating observation or measurement: Lesion anatomy: Record crown/stem/inflorescence location, lesion color and texture, pith involvement, vascular involvement, white mycelium, and sclerotia.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-307-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Every white fungal growth on a Cannabis stem is Sclerotinia: White growth is not a species-specific characteristic and requires diagnostic examination.",
+            "Correct it using controlled lesson science: A 2026 Cannabis study followed infection in floral tissue and documented rapid degradation of epidermal and cortical parenchyma followed by infection of vascular phloem. Dual RNA sequencing showed major transcriptional responses in both Cannabis and S. sclerotiorum, providing direct cellular and molecular evidence for this pathosystem.",
+            "Apply the stated transfer limit: Direct Cannabis infection and host-response evidence has improved substantially, but epidemiological details such as dominant inoculum route, genotype-specific susceptibility, and production-system-specific thresholds remain less developed than in major field crops. Cross-crop life-cycle mechanisms should be labeled as general Sclerotinia biology when applied to Cannabis.",
+            "Name a measurement that could distinguish the explanations: Distribution: Record affected plants, exact locations, cultivar/genotype, developmental stage, and dates of new cases."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-307-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Inspect both the exterior and pith/cavity of symptomatic stem or crown tissue for white mycelium and sclerotia and preserve representative material for diagnostic confirmation.",
+            "Record a baseline and the intervention with the same method: Lesion anatomy: Record crown/stem/inflorescence location, lesion color and texture, pith involvement, vascular involvement, white mycelium, and sclerotia. | Distribution: Record affected plants, exact locations, cultivar/genotype, developmental stage, and dates of new cases. | Environmental context: Record recent moisture, rainfall or irrigation events, humidity/condensation context, canopy density, and tissue-wounding or senescence history.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct Cannabis infection and host-response evidence has improved substantially, but epidemiological details such as dominant inoculum route, genotype-specific susceptibility, and production-system-specific thresholds remain less developed than in major field crops. Cross-crop life-cycle mechanisms should be labeled as general Sclerotinia biology when applied to Cannabis."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Cale NL, et al. Dual RNA sequencing reveals the transcriptomic and cellular response of Cannabis sativa to infection by the fungal pathogen Sclerotinia sclerotiorum. Scientific Reports. 2026;16:17739. Published 16 Apr 2026. https://www.nature.com/articles/s41598-026-47998-2",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidenceLimits": [
+        "Direct Cannabis infection and host-response evidence has improved substantially, but epidemiological details such as dominant inoculum route, genotype-specific susceptibility, and production-system-specific thresholds remain less developed than in major field crops. Cross-crop life-cycle mechanisms should be labeled as general Sclerotinia biology when applied to Cannabis."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-307-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-307-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-307-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-308",
+      "title": "Leaf Spots and Foliar Pathogen Differentiation",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-308.json",
+      "prompts": [
+        "For \"Leaf Spots and Foliar Pathogen Differentiation\", explain the mechanism behind this objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A circular brown spot is enough to identify Septoria\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Sample the active edge of several representative lesions rather than only old necrotic centers, and include both symptomatic and apparently healthy comparison tissue when the diagnostic laboratory requests it. Build a verification plan using the lesson's record set (Lesion morphology, Plant distribution, Progression). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-308-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Differentiate common Cannabis and hemp leaf-spot syndromes by lesion pattern, pathogen signs, epidemiology, and laboratory evidence, with particular attention to Septoria cannabis and Alternaria species while recognizing bacterial and abiotic look-alikes.",
+            "Use the lesson mechanism or workflow: Leaf spots are a symptom category, not a diagnosis. Cannabis and hemp foliar lesions can be caused by fungi such as Septoria cannabis and Alternaria species, bacterial pathogens such as Serratia or Xanthomonas, systemic disease, chemical injury, nutrient or environmental stress, spray injury, and mechanical damage.",
+            "Select a discriminating observation or measurement: Lesion morphology: Record lesion size, shape, margin, color, halo, vein limitation, concentric rings, perforation, visible fruiting bodies/spores, and leaf surface.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-308-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A circular brown spot is enough to identify Septoria: Lesion geometry overlaps among pathogens and noninfectious disorders and is insufficient for species identification.",
+            "Correct it using controlled lesson science: Septoria leaf spot is well documented in field-grown hemp. A 2026 replicated Cannabis sativa germplasm study confirmed substantial variation in susceptibility among accessions, reinforcing that genotype affects observed disease severity and that one cultivar's field response should not be generalized to all Cannabis.",
+            "Apply the stated transfer limit: Leaf-spot morphology overlaps strongly among pathogens and abiotic disorders. Direct Cannabis/hemp evidence is strong for Septoria cannabis and some Alternaria isolates, but local pathogen populations and cultivar responses vary. Visual keys should guide sampling, not substitute for causal confirmation.",
+            "Name a measurement that could distinguish the explanations: Plant distribution: Record cultivar/genotype, plant age, canopy position, field/room/bench location, incidence, and whether lesions are clustered or widespread."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-308-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Sample the active edge of several representative lesions rather than only old necrotic centers, and include both symptomatic and apparently healthy comparison tissue when the diagnostic laboratory requests it.",
+            "Record a baseline and the intervention with the same method: Lesion morphology: Record lesion size, shape, margin, color, halo, vein limitation, concentric rings, perforation, visible fruiting bodies/spores, and leaf surface. | Plant distribution: Record cultivar/genotype, plant age, canopy position, field/room/bench location, incidence, and whether lesions are clustered or widespread. | Progression: Record first detection, lesion expansion, coalescence, defoliation, new lesion appearance, and recent weather or leaf-wetness context.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Leaf-spot morphology overlaps strongly among pathogens and abiotic disorders. Direct Cannabis/hemp evidence is strong for Septoria cannabis and some Alternaria isolates, but local pathogen populations and cultivar responses vary. Visual keys should guide sampling, not substitute for causal confirmation."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Tang L, et al. First Report of Leaf Spot on Industrial Hemp (Cannabis sativa) Caused by Alternaria alternata in China. Plant Disease. 2021;105(10):3294. PMID:33904327. doi:10.1094/PDIS-01-21-0130-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-01-21-0130-PDN",
+        "Pacific Northwest Plant Disease Management Handbook. Hemp (Cannabis sativa)-Brown Blight (Alternaria Diseases). Revised March 2026. https://pnwhandbooks.org/plantdisease/host-disease/hemp-cannabis-sativa-brown-blight-alternaria-diseases",
+        "Wang S. Diagnosing Hemp and Cannabis Crop Diseases. UC Davis Western Institute for Food Safety and Security / diagnostic guide, 2026. https://hemp.ucdavis.edu/sites/g/files/dgvnsk12601/files/media/documents/Diagnosing%20Hemp%20and%20Cannabis%20Crop%20Diseases%20-%20Shouhua%20Wang.pdf"
+      ],
+      "evidenceLimits": [
+        "Leaf-spot morphology overlaps strongly among pathogens and abiotic disorders. Direct Cannabis/hemp evidence is strong for Septoria cannabis and some Alternaria isolates, but local pathogen populations and cultivar responses vary. Visual keys should guide sampling, not substitute for causal confirmation."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-308-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-308-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-308-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-309",
+      "title": "Bacterial Diseases and Opportunistic Infection",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-309.json",
+      "prompts": [
+        "For \"Bacterial Diseases and Opportunistic Infection\", explain the mechanism behind this objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Any bacterium found inside a Cannabis plant is a bacterial disease\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When bacterial disease is suspected, collect active lesion margins before tissue becomes dominated by secondary decay and submit representative samples for laboratory diagnosis. Build a verification plan using the lesson's record set (Lesion pattern, Microscopic/field signs, Isolation and identification). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-309-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize documented bacterial diseases of Cannabis and hemp while distinguishing pathogenic bacteria from commensal, endophytic, epiphytic, saprophytic, and secondary organisms; use lesion pattern, isolation, molecular evidence, and pathogenicity testing to support causation.",
+            "Use the lesson mechanism or workflow: Confirmed bacterial diseases of Cannabis and hemp are fewer than fungal and oomycete diseases, and many bacteria detected in Cannabis tissues are endophytes, epiphytes, saprophytes, or secondary colonizers. Therefore, bacterial detection must not be equated automatically with pathogenicity.",
+            "Select a discriminating observation or measurement: Lesion pattern: Record size, shape, vein limitation, water-soaking, halo, coalescence, tissue affected, and whether stems or floral parts are involved.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-309-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Any bacterium found inside a Cannabis plant is a bacterial disease: Plant-associated bacteria include commensals, beneficial organisms and pathogens; presence alone does not establish disease.",
+            "Correct it using controlled lesson science: Serratia marcescens has been demonstrated to cause hemp leaf spot. North Carolina greenhouse cases produced small dark, vein-limited lesions that expanded into substantial necrosis, and pathogenicity work supported a causal role. Pseudomonas syringae has also produced lesions in hemp inoculation studies, while Xanthomonas campestris pv. cannabis is recognized in diagnostic references as a hemp leaf-spot pathogen.",
+            "Apply the stated transfer limit: The bacterial disease literature for Cannabis and hemp remains smaller than the literature for major fungal, oomycete, and viroid pathogens. Several bacterial associations are based on limited reports or emerging pathosystems, so public wording should distinguish well-supported pathogenicity from detection, speculation, or opportunistic colonization.",
+            "Name a measurement that could distinguish the explanations: Microscopic/field signs: Record bacterial streaming or exudate if observed and the method used; do not infer species from streaming alone."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-309-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When bacterial disease is suspected, collect active lesion margins before tissue becomes dominated by secondary decay and submit representative samples for laboratory diagnosis.",
+            "Record a baseline and the intervention with the same method: Lesion pattern: Record size, shape, vein limitation, water-soaking, halo, coalescence, tissue affected, and whether stems or floral parts are involved. | Microscopic/field signs: Record bacterial streaming or exudate if observed and the method used; do not infer species from streaming alone. | Isolation and identification: Record tissue sampled, culture result, molecular identification, sequencing target where available, and whether the organism was recovered consistently from multiple lesions.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The bacterial disease literature for Cannabis and hemp remains smaller than the literature for major fungal, oomycete, and viroid pathogens. Several bacterial associations are based on limited reports or emerging pathosystems, so public wording should distinguish well-supported pathogenicity from detection, speculation, or opportunistic colonization."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Schappe T, Ritchie DF, Thiessen LD. First Report of Serratia marcescens Causing a Leaf Spot Disease on Industrial Hemp (Cannabis sativa). Plant Disease. 2020;104(4):1248. doi:10.1094/PDIS-04-19-0782-PDN. https://apsjournals.apsnet.org/doi/10.1094/PDIS-04-19-0782-PDN",
+        "Surveying for Potential Diseases and Abiotic Disorders of Industrial Hemp (Cannabis sativa) Production. Plant Health Progress. Reports pathogenicity observations for Pseudomonas syringae and Serratia marcescens and emphasizes diagnostic uncertainty. https://apsjournals.apsnet.org/doi/10.1094/PHP-03-20-0017-RS",
+        "Buirs L, Punja ZK. Endophytes in Cannabis sativa: Identifying and Characterizing Microbes with Beneficial and Detrimental Effects on Plant Health. Plants. 2025;14(8):1247. PMID:40284136. doi:10.3390/plants14081247. https://pmc.ncbi.nlm.nih.gov/articles/PMC12030312/",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. doi:10.1002/ps.6307. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/"
+      ],
+      "evidenceLimits": [
+        "The bacterial disease literature for Cannabis and hemp remains smaller than the literature for major fungal, oomycete, and viroid pathogens. Several bacterial associations are based on limited reports or emerging pathosystems, so public wording should distinguish well-supported pathogenicity from detection, speculation, or opportunistic colonization."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-309-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-309-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-309-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-310",
+      "title": "Hop Latent Viroid",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-310.json",
+      "prompts": [
+        "For \"Hop Latent Viroid\", explain the mechanism behind this objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A healthy-looking Cannabis plant cannot have HLVd\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Use validated molecular testing and a defined sampling plan for mother stock, propagation material, and suspect plants rather than diagnosing HLVd from 'dudding' appearance alone. Build a verification plan using the lesson's record set (Plant identity, Sample metadata, Repeated testing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-310-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Understand hop latent viroid as an infectious RNA pathogen of Cannabis, recognize that infection can be asymptomatic or associated with dudding/stunting and quality loss, and interpret tissue testing, propagation, root/water, seed/pollen, and possible insect associations without overstating transmission routes.",
+            "Use the lesson mechanism or workflow: HLVd is a 256-nucleotide infectious RNA and is a well-documented cause of Cannabis stunt or dudding disease. Infected plants may be symptomless for a period or may develop stunting, malformed or yellowing foliage, reduced vigor, altered rooting, and reduced floral/metabolite performance. These symptoms overlap with many other disorders, so molecular testing is central to diagnosis.",
+            "Select a discriminating observation or measurement: Plant identity: Record plant ID, genotype, mother/clone relationship, propagation lot, developmental stage, and symptom status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-310-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A healthy-looking Cannabis plant cannot have HLVd: Viroid infection may be asymptomatic and requires evidence beyond visual appearance.",
+            "Correct it using controlled lesson science: A 2025 Cannabis transmission study detected HLVd in asymptomatic stock plants and rooted cuttings, in recirculated nutrient solution from propagation systems, and demonstrated plant-to-plant spread through root infection in hydroponic cultivation. After experimental stem inoculation, roots became detectably infected before foliage in the tested system, showing that tissue choice and timing affect test sensitivity.",
+            "Apply the stated transfer limit: HLVd epidemiology is rapidly developing. Controlled studies demonstrate several transmission and persistence pathways, but route frequency and importance can vary by genotype, production system, tissue, developmental stage, and assay. Molecular detection establishes target RNA presence; interpretation of infectivity and causal contribution still depends on sampling and experimental context.",
+            "Name a measurement that could distinguish the explanations: Sample metadata: Record tissue type, plant position, collection date, plant age/stage, laboratory, assay type, target/controls, and result."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-310-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Use validated molecular testing and a defined sampling plan for mother stock, propagation material, and suspect plants rather than diagnosing HLVd from 'dudding' appearance alone.",
+            "Record a baseline and the intervention with the same method: Plant identity: Record plant ID, genotype, mother/clone relationship, propagation lot, developmental stage, and symptom status. | Sample metadata: Record tissue type, plant position, collection date, plant age/stage, laboratory, assay type, target/controls, and result. | Repeated testing: Record retest dates and alternate tissues when warranted; preserve prior negatives as time-specific observations rather than permanent clearance.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: HLVd epidemiology is rapidly developing. Controlled studies demonstrate several transmission and persistence pathways, but route frequency and importance can vary by genotype, production system, tissue, developmental stage, and assay. Molecular detection establishes target RNA presence; interpretation of infectivity and causal contribution still depends on sampling and experimental context."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid, a Widespread and Destructive Pathogen Affecting Cannabis (Cannabis sativa L.) Plants in North America. Plants. 2025;14(5):830. PMID:40094815. PMCID:PMC11902214. doi:10.3390/plants14050830. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. PMCID:PMC10819085. doi:10.3390/v16010030. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/",
+        "Ong M, et al. Acquisition of hop latent viroid from viroid-infected cannabis plants by rice root aphids and cannabis aphids. Arch Virol. 2025. PMID:41065859. doi:10.1007/s00705-025-06422-2. https://pubmed.ncbi.nlm.nih.gov/41065859/",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). 2023. PMCID:PMC10385567. Compares tissue and developmental-stage HLVd detection with RT-qPCR. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/"
+      ],
+      "evidenceLimits": [
+        "HLVd epidemiology is rapidly developing. Controlled studies demonstrate several transmission and persistence pathways, but route frequency and importance can vary by genotype, production system, tissue, developmental stage, and assay. Molecular detection establishes target RNA presence; interpretation of infectivity and causal contribution still depends on sampling and experimental context."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-310-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-310-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-310-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-311",
+      "title": "Beet Curly Top Virus",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-311.json",
+      "prompts": [
+        "For \"Beet Curly Top Virus\", explain the mechanism behind this objective: Recognize Beet curly top virus as an important hemp virus transmitted by beet leafhoppers, distinguish vector presence from confirmed plant infection, and interpret symptom, strain, seed, genotype, and molecular-test evidence without assuming every curled or stunted plant has BCTV. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Leaf curling or stunting proves BCTV\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — When BCTV is suspected, record plant symptoms and leafhopper activity separately and confirm infection with an appropriate laboratory assay rather than using sticky-card capture or leaf curl as the diagnosis. Build a verification plan using the lesson's record set (Plant symptoms, Vector observations, Virus testing). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-311-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Recognize Beet curly top virus as an important hemp virus transmitted by beet leafhoppers, distinguish vector presence from confirmed plant infection, and interpret symptom, strain, seed, genotype, and molecular-test evidence without assuming every curled or stunted plant has BCTV.",
+            "Use the lesson mechanism or workflow: BCTV is a documented viral pathogen of hemp and Cannabis sativa in the western United States. Infection can be associated with stunting, leaf curling or twisting, chlorosis, abnormal growth, and reduced performance, but these symptoms overlap with other viruses, viroids, herbicide or environmental injury, nutrition problems, and genetic phenotypes.",
+            "Select a discriminating observation or measurement: Plant symptoms: Record stunting, leaf curl/twist, chlorosis, abnormal branching or growth, onset date, cultivar, stage, and representative images.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-311-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Leaf curling or stunting proves BCTV: Curling and stunting are nonspecific symptoms shared by multiple disorders.",
+            "Correct it using controlled lesson science: The beet leafhopper is the established BCTV vector. Detecting leafhoppers in or near a crop increases epidemiological relevance but does not prove that a particular insect carries BCTV or that a symptomatic plant is infected. Plant infection requires pathogen-specific testing when diagnostic certainty matters.",
+            "Apply the stated transfer limit: BCTV strain prevalence, seed-associated transmission frequency, symptom severity, and cannabinoid effects vary by location and genotype. Vector biology establishes beet leafhopper as the transmission agent, but local insect abundance or capture does not identify infection status without pathogen testing.",
+            "Name a measurement that could distinguish the explanations: Vector observations: Record beet leafhopper identification method, counts/trap method, dates, locations, and nearby host or weed context separately from virus test results."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-311-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: When BCTV is suspected, record plant symptoms and leafhopper activity separately and confirm infection with an appropriate laboratory assay rather than using sticky-card capture or leaf curl as the diagnosis.",
+            "Record a baseline and the intervention with the same method: Plant symptoms: Record stunting, leaf curl/twist, chlorosis, abnormal branching or growth, onset date, cultivar, stage, and representative images. | Vector observations: Record beet leafhopper identification method, counts/trap method, dates, locations, and nearby host or weed context separately from virus test results. | Virus testing: Record tissue, collection date, assay/laboratory, BCTV result, strain/genotype information when available, and quality-control interpretation.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: BCTV strain prevalence, seed-associated transmission frequency, symptom severity, and cannabinoid effects vary by location and genotype. Vector biology establishes beet leafhopper as the transmission agent, but local insect abundance or capture does not identify infection status without pathogen testing."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Han J, et al. Beet Curly Top Virus Genetic Diversity, Impact on Cannabinoids, Potential Seed Transmission, and Vector Biology in Hemp. Phytopathology. 2026;116(5):813-824. PMID:41563377. doi:10.1094/PHYTO-09-25-0297-R. https://pubmed.ncbi.nlm.nih.gov/41563377/",
+        "Interactions of beet leafhopper (Hemiptera: Cicadellidae), vector of beet curly top virus, and hemp in New Mexico. Environ Entomol. 2023. PMID:37478402. doi:10.1093/ee/nvad069. https://pubmed.ncbi.nlm.nih.gov/37478402/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidenceLimits": [
+        "BCTV strain prevalence, seed-associated transmission frequency, symptom severity, and cannabinoid effects vary by location and genotype. Vector biology establishes beet leafhopper as the transmission agent, but local insect abundance or capture does not identify infection status without pathogen testing."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-311-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-311-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-311-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-312",
+      "title": "Other Viruses and Viroid-Like Symptoms",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-312.json",
+      "prompts": [
+        "For \"Other Viruses and Viroid-Like Symptoms\", explain the mechanism behind this objective: Interpret mosaic, mottling, chlorosis, curling, twisting, stunting, and other virus-like Cannabis symptoms as diagnostic hypotheses rather than virus diagnoses, and use targeted molecular tests or sequencing to distinguish confirmed viruses, viroids, mixed infections, and noninfectious look-alikes. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Mosaic automatically means tobacco mosaic virus\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Describe the phenotype before naming a pathogen: record mosaic, vein clearing, chlorosis, curling, distortion, stunting, growth pattern, and plant distribution as observations. Build a verification plan using the lesson's record set (Phenotype, Plant distribution, Vector/exposure history). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-312-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret mosaic, mottling, chlorosis, curling, twisting, stunting, and other virus-like Cannabis symptoms as diagnostic hypotheses rather than virus diagnoses, and use targeted molecular tests or sequencing to distinguish confirmed viruses, viroids, mixed infections, and noninfectious look-alikes.",
+            "Use the lesson mechanism or workflow: Cannabis and hemp can display mosaic, mottling, streaking, chlorosis, twisting, curling, stunting, and abnormal growth, but these appearances are not specific to viral disease. Abiotic stress, genetic variation, herbicide or chemical injury, nutrient imbalance, insect feeding, HLVd, and other pathogens can produce overlapping phenotypes.",
+            "Select a discriminating observation or measurement: Phenotype: Record exact visual pattern, tissue age, symmetry/asymmetry, canopy position, onset, progression, and photos before assigning a disease name.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-312-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Mosaic automatically means tobacco mosaic virus: Mosaic is a symptom pattern rather than a species-specific viral diagnosis.",
+            "Correct it using controlled lesson science: Molecular surveys of field-grown hemp have detected a diverse virus/viroid community including Beet curly top virus, Alfalfa mosaic virus, Tobacco streak virus, Cannabis cryptic virus, Cannabis sativa mitovirus 1, Citrus yellow-vein-associated virus, Tomato bushy stunt virus, and HLVd. Detection does not mean each agent caused the observed symptoms in every sample.",
+            "Apply the stated transfer limit: The Cannabis/hemp virome is still being described, and causal relationships are much stronger for some agents than others. Sequencing expands detection but not automatic causal inference. Virus-like phenotypes should remain descriptive until diagnostic and biological evidence support attribution.",
+            "Name a measurement that could distinguish the explanations: Plant distribution: Record genotype, propagation or seed lot, indoor/outdoor status, field/room location, incidence, and clustering."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-312-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Describe the phenotype before naming a pathogen: record mosaic, vein clearing, chlorosis, curling, distortion, stunting, growth pattern, and plant distribution as observations.",
+            "Record a baseline and the intervention with the same method: Phenotype: Record exact visual pattern, tissue age, symmetry/asymmetry, canopy position, onset, progression, and photos before assigning a disease name. | Plant distribution: Record genotype, propagation or seed lot, indoor/outdoor status, field/room location, incidence, and clustering. | Vector/exposure history: Record relevant leafhopper, whitefly, thrips, aphid, seed, clone, or tool exposure as hypotheses rather than confirmed routes.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: The Cannabis/hemp virome is still being described, and causal relationships are much stronger for some agents than others. Sequencing expands detection but not automatic causal inference. Virus-like phenotypes should remain descriptive until diagnostic and biological evidence support attribution."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Int J Mol Sci. 2024;25(1):14. PMID:38203190. PMCID:PMC10779078. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/",
+        "Han J, et al. Beet Curly Top Virus Genetic Diversity, Impact on Cannabinoids, Potential Seed Transmission, and Vector Biology in Hemp. Phytopathology. 2026;116(5):813-824. PMID:41563377. https://pubmed.ncbi.nlm.nih.gov/41563377/",
+        "Wagstaff C, et al. First Report of ‘Candidatus Phytoplasma trifolii’ and Spiroplasma citri in Cannabis sativa in Washington State, U.S.A. Plant Disease. 2026;110(4). doi:10.1094/PDIS-08-25-1736-PDN. https://apsjournals.apsnet.org/doi/full/10.1094/PDIS-08-25-1736-PDN",
+        "Punja ZK. Emerging diseases of Cannabis sativa and sustainable management. Pest Manag Sci. 2021;77:3857-3870. PMID:33527549. https://pmc.ncbi.nlm.nih.gov/articles/PMC8451794/"
+      ],
+      "evidenceLimits": [
+        "The Cannabis/hemp virome is still being described, and causal relationships are much stronger for some agents than others. Sequencing expands detection but not automatic causal inference. Virus-like phenotypes should remain descriptive until diagnostic and biological evidence support attribution."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-312-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-312-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-312-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-313",
+      "title": "Pathogen-Free Appearance Versus Latent Infection",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-313.json",
+      "prompts": [
+        "For \"Pathogen-Free Appearance Versus Latent Infection\", explain the mechanism behind this objective: Distinguish visual health from tested pathogen status, understand how latent, asymptomatic, early, localized, or low-titer infections can escape symptom-based scouting, and use risk-based testing without assuming every symptom-free Cannabis plant is infected. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Healthy-looking means pathogen-free\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Separate routine visual scouting records from laboratory pathogen-status records so a healthy appearance is not silently converted into a negative test. Build a verification plan using the lesson's record set (Visual status, Pathogen status, Exposure history). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-313-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Distinguish visual health from tested pathogen status, understand how latent, asymptomatic, early, localized, or low-titer infections can escape symptom-based scouting, and use risk-based testing without assuming every symptom-free Cannabis plant is infected.",
+            "Use the lesson mechanism or workflow: A symptom-free Cannabis plant is not automatically pathogen-free. Several important agents can be present before obvious disease develops, and some infections may remain visually subtle or asymptomatic depending on genotype, tissue, developmental stage, environment, and pathogen load.",
+            "Select a discriminating observation or measurement: Visual status: Record symptom-free, symptomatic, or uncertain; inspection date; plant stage; tissue examined; and relevant photos separately from test status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-313-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Healthy-looking means pathogen-free: Infection can occur without visible symptoms, so appearance alone cannot establish pathogen absence.",
+            "Correct it using controlled lesson science: HLVd provides direct Cannabis evidence for this principle. Studies have detected the viroid in asymptomatic stock plants and vegetative cuttings, and tissue-distribution research shows that viroid abundance can differ among roots, petioles, leaves, canopy positions, genotypes, and time points.",
+            "Apply the stated transfer limit: Latent and asymptomatic behavior is pathogen- and genotype-specific. HLVd offers strong Cannabis examples, but the timing and detectability of one pathogen should not be imposed on unrelated fungi, bacteria, viruses, or oomycetes. Testing frequency should be justified by biology and consequence rather than a universal schedule.",
+            "Name a measurement that could distinguish the explanations: Pathogen status: Record named pathogen, test method, sample tissue, sample date, laboratory, result, controls/quality note, and any retest recommendation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-313-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Separate routine visual scouting records from laboratory pathogen-status records so a healthy appearance is not silently converted into a negative test.",
+            "Record a baseline and the intervention with the same method: Visual status: Record symptom-free, symptomatic, or uncertain; inspection date; plant stage; tissue examined; and relevant photos separately from test status. | Pathogen status: Record named pathogen, test method, sample tissue, sample date, laboratory, result, controls/quality note, and any retest recommendation. | Exposure history: Record mother/clone relationship, shared tools or water, neighboring positives, seed/pollen source, vector exposure, and dates.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Latent and asymptomatic behavior is pathogen- and genotype-specific. HLVd offers strong Cannabis examples, but the timing and detectability of one pathogen should not be imposed on unrelated fungi, bacteria, viruses, or oomycetes. Testing frequency should be justified by biology and consequence rather than a universal schedule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Int J Mol Sci. 2024;25(1):14. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/",
+        "Cannabis genotypes display differences in the tissue distribution and levels of Hop latent viroid in leaves and roots following inoculation. Can J Plant Pathol. 2026. https://www.tandfonline.com/doi/full/10.1080/07060661.2026.2680120",
+        "New Insights into Hop Latent Viroid Detection, Infectivity, Host Range, and Transmission. Viruses. 2024;16(1):30. PMID:38257731. https://pmc.ncbi.nlm.nih.gov/articles/PMC10819085/"
+      ],
+      "evidenceLimits": [
+        "Latent and asymptomatic behavior is pathogen- and genotype-specific. HLVd offers strong Cannabis examples, but the timing and detectability of one pathogen should not be imposed on unrelated fungi, bacteria, viruses, or oomycetes. Testing frequency should be justified by biology and consequence rather than a universal schedule."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-313-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-313-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-313-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-314",
+      "title": "Sampling Plants for Laboratory Diagnosis",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-314.json",
+      "prompts": [
+        "For \"Sampling Plants for Laboratory Diagnosis\", explain the mechanism behind this objective: Collect representative Cannabis disease samples that preserve diagnostic value, match the suspected pathogen and tissue, include appropriate comparison material and metadata, and support laboratory interpretation without contaminating or biasing the specimen. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"The most severely dead tissue is always the best disease sample\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Define the question before cutting tissue: organism confirmation, syndrome diagnosis, asymptomatic screening, outbreak mapping, or clearance testing each requires a different sampling design. Build a verification plan using the lesson's record set (Sample ID, Diagnostic question, Tissue and disease stage). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-314-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Collect representative Cannabis disease samples that preserve diagnostic value, match the suspected pathogen and tissue, include appropriate comparison material and metadata, and support laboratory interpretation without contaminating or biasing the specimen.",
+            "Use the lesson mechanism or workflow: Laboratory accuracy begins before the sample reaches the laboratory. Tissue choice, disease stage, number of plants, specimen quality, packaging, timing, and metadata determine whether culture, microscopy, PCR, sequencing, or other methods can address the diagnostic question.",
+            "Select a discriminating observation or measurement: Sample ID: Use a unique identifier linked to plant ID, cultivar/genotype, propagation lot, exact location, collection date/time, and collector.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-314-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: The most severely dead tissue is always the best disease sample: Extensively degraded tissue may no longer retain diagnostic features of the original disorder.",
+            "Correct it using controlled lesson science: For localized lesions, recently affected tissue and active lesion margins are often more informative than completely dead, dry, or decomposed tissue, which may be dominated by secondary organisms. For root/crown problems, intact roots, crown tissue, and whole-plant context can be essential.",
+            "Apply the stated transfer limit: There is no universal specimen protocol for all Cannabis diseases. Sample type, quantity, preservation, pooling, and timing must be matched to the suspected organism and validated assay. General plant-clinic guidance supports specimen quality principles, while Cannabis-specific HLVd research demonstrates why tissue distribution can require organism-specific sampling.",
+            "Name a measurement that could distinguish the explanations: Diagnostic question: State the suspected pathogen or syndrome and whether the sample is symptomatic diagnosis, exposure follow-up, or asymptomatic screening."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-314-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Define the question before cutting tissue: organism confirmation, syndrome diagnosis, asymptomatic screening, outbreak mapping, or clearance testing each requires a different sampling design.",
+            "Record a baseline and the intervention with the same method: Sample ID: Use a unique identifier linked to plant ID, cultivar/genotype, propagation lot, exact location, collection date/time, and collector. | Diagnostic question: State the suspected pathogen or syndrome and whether the sample is symptomatic diagnosis, exposure follow-up, or asymptomatic screening. | Tissue and disease stage: Record tissue type, canopy/root position, lesion stage, symptom status, and whether active margins/comparison tissue are included.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: There is no universal specimen protocol for all Cannabis diseases. Sample type, quantity, preservation, pooling, and timing must be matched to the suspected organism and validated assay. General plant-clinic guidance supports specimen quality principles, while Cannabis-specific HLVd research demonstrates why tissue distribution can require organism-specific sampling."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "University of Missouri Extension. Plant Diagnostic Clinic: Guidelines for Collecting and Submitting Samples. Reviewed March 2026. https://extension.missouri.edu/publications/f260",
+        "Kansas State University Plant Disease Diagnostic Lab. Specimen Collection Guidelines. Current 2026 guidance. https://www.plantpath.k-state.edu/extension/plant-disease-diagnostic-lab/collection-guidelines/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Int J Mol Sci. 2024;25(1):14. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/",
+        "Cannabis genotypes display differences in the tissue distribution and levels of Hop latent viroid in leaves and roots following inoculation. Can J Plant Pathol. 2026. https://www.tandfonline.com/doi/full/10.1080/07060661.2026.2680120"
+      ],
+      "evidenceLimits": [
+        "There is no universal specimen protocol for all Cannabis diseases. Sample type, quantity, preservation, pooling, and timing must be matched to the suspected organism and validated assay. General plant-clinic guidance supports specimen quality principles, while Cannabis-specific HLVd research demonstrates why tissue distribution can require organism-specific sampling."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-314-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-314-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-314-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-315",
+      "title": "False Negatives, Composite Samples, and Test Timing",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-315.json",
+      "prompts": [
+        "For \"False Negatives, Composite Samples, and Test Timing\", explain the mechanism behind this objective: Interpret negative Cannabis pathogen tests as sample- and time-specific evidence, understand how tissue distribution, pathogen load, assay sensitivity, inhibitors, sampling error, pooling, and infection timing can produce false negatives, and design retesting decisions around biological risk rather than certainty language. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A negative PCR means the whole plant is guaranteed pathogen-free\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Report negatives as 'not detected in this sample' with tissue, method, laboratory, and date rather than using the unqualified word 'clean.' Build a verification plan using the lesson's record set (Negative-result metadata, Timing, Pool design). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-315-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret negative Cannabis pathogen tests as sample- and time-specific evidence, understand how tissue distribution, pathogen load, assay sensitivity, inhibitors, sampling error, pooling, and infection timing can produce false negatives, and design retesting decisions around biological risk rather than certainty language.",
+            "Use the lesson mechanism or workflow: A negative pathogen result means the target was not detected in the tested specimen under that assay's conditions. It does not create absolute proof that the entire plant, propagation lot, room, or crop is pathogen-free.",
+            "Select a discriminating observation or measurement: Negative-result metadata: Record pathogen target, assay, laboratory, tissue, plant ID or pool members, date, plant stage, symptom/exposure status, and quality-control notes.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-315-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A negative PCR means the whole plant is guaranteed pathogen-free: A negative result means the target was not detected in the tested specimen under that assay's conditions; tissue choice, timing, target load, specimen quality, and assay limits still constrain what can be concluded.",
+            "Correct it using controlled lesson science: False negatives can arise before or during analysis. Important causes include collecting a tissue with little or no pathogen, sampling too early after exposure, uneven within-plant distribution, low target concentration, degraded specimens, extraction failure or inhibitors, assay mismatch with pathogen variation, and errors in collection, labeling, or handling.",
+            "Apply the stated transfer limit: False-negative mechanisms are assay- and pathogen-specific. HLVd provides unusually detailed Cannabis evidence for tissue and temporal variation, but exact retest intervals, preferred tissues, pool sizes, and decision thresholds should come from the validated laboratory method and pathogen-specific evidence rather than a universal Cannabis rule.",
+            "Name a measurement that could distinguish the explanations: Timing: Record known or estimated exposure date and days between exposure, symptom onset, sampling, and any retest."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-315-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Report negatives as 'not detected in this sample' with tissue, method, laboratory, and date rather than using the unqualified word 'clean.'",
+            "Record a baseline and the intervention with the same method: Negative-result metadata: Record pathogen target, assay, laboratory, tissue, plant ID or pool members, date, plant stage, symptom/exposure status, and quality-control notes. | Timing: Record known or estimated exposure date and days between exposure, symptom onset, sampling, and any retest. | Pool design: Record number of plants/tissues combined, contribution per source, pooling method, laboratory validation or instruction, and individual identities retained for follow-up.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: False-negative mechanisms are assay- and pathogen-specific. HLVd provides unusually detailed Cannabis evidence for tissue and temporal variation, but exact retest intervals, preferred tissues, pool sizes, and decision thresholds should come from the validated laboratory method and pathogen-specific evidence rather than a universal Cannabis rule."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. Int J Mol Sci. 2024;25(1):14. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Cannabis genotypes display differences in the tissue distribution and levels of Hop latent viroid in leaves and roots following inoculation. Can J Plant Pathol. 2026. https://www.tandfonline.com/doi/full/10.1080/07060661.2026.2680120",
+        "A Novel, Precise and High-Throughput Technology for Viroid Detection in Cannabis (MFDetect). Viruses. 2023;15(7):1487. PMCID:PMC10385567. https://pmc.ncbi.nlm.nih.gov/articles/PMC10385567/"
+      ],
+      "evidenceLimits": [
+        "False-negative mechanisms are assay- and pathogen-specific. HLVd provides unusually detailed Cannabis evidence for tissue and temporal variation, but exact retest intervals, preferred tissues, pool sizes, and decision thresholds should come from the validated laboratory method and pathogen-specific evidence rather than a universal Cannabis rule."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-315-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-315-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-315-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-316",
+      "title": "Tool-Mediated and Clone-Mediated Transmission",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-316.json",
+      "prompts": [
+        "For \"Tool-Mediated and Clone-Mediated Transmission\", explain the mechanism behind this objective: Trace how pathogens can move with vegetative propagation, infected mother stock, sap-contaminated handling, pruning, and shared equipment while distinguishing demonstrated transmission routes from plausible but unconfirmed contact pathways. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A healthy-looking mother always produces pathogen-free clones\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Keep mother/clone relationships traceable so positive stock plants can be linked to downstream cohorts without automatically classifying every daughter plant as infected. Build a verification plan using the lesson's record set (Propagation lineage, Handling events, Tool movement). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-316-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Trace how pathogens can move with vegetative propagation, infected mother stock, sap-contaminated handling, pruning, and shared equipment while distinguishing demonstrated transmission routes from plausible but unconfirmed contact pathways.",
+            "Use the lesson mechanism or workflow: Vegetative propagation creates a direct biological link between Cannabis mother plants and daughter cuttings. Pathogens present in mother stock can therefore enter propagation cohorts even when the source plant has mild or no visible symptoms.",
+            "Select a discriminating observation or measurement: Propagation lineage: Record mother ID, cutting date, clone batch, rooting location, destination, and pathogen-test status for source and daughter material.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-316-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A healthy-looking mother always produces pathogen-free clones: An asymptomatic source plant can contain an infectious agent that is also present in derived tissue.",
+            "Correct it using controlled lesson science: Cannabis studies and production observations have demonstrated spread of Fusarium from stock plants through cuttings into vegetatively propagated plants. HLVd has likewise been detected in asymptomatic stock plants and rooted cuttings, establishing clonal propagation as an important pathway for pathogen movement.",
+            "Apply the stated transfer limit: Direct Cannabis evidence is strong for clonal spread of important pathogens such as Fusarium and HLVd and for mechanical infectivity of HLVd sap. Exact fomite survival, transfer efficiency, infectious dose, and sanitation efficacy vary by pathogen, material, surface, product, and contact conditions.",
+            "Name a measurement that could distinguish the explanations: Handling events: Record pruning, cutting, training, defoliation, harvest, or other high-contact events and the equipment/work group involved when relevant to an investigation."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-316-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Keep mother/clone relationships traceable so positive stock plants can be linked to downstream cohorts without automatically classifying every daughter plant as infected.",
+            "Record a baseline and the intervention with the same method: Propagation lineage: Record mother ID, cutting date, clone batch, rooting location, destination, and pathogen-test status for source and daughter material. | Handling events: Record pruning, cutting, training, defoliation, harvest, or other high-contact events and the equipment/work group involved when relevant to an investigation. | Tool movement: Document movement between rooms, lots, or suspect/clean zones and the sanitation procedure used; avoid claiming sterilization unless the process is validated as such.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct Cannabis evidence is strong for clonal spread of important pathogens such as Fusarium and HLVd and for mechanical infectivity of HLVd sap. Exact fomite survival, transfer efficiency, infectious dose, and sanitation efficacy vary by pathogen, material, surface, product, and contact conditions."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, et al. Pathogens and Molds Affecting Production and Quality of Cannabis sativa L. Front Plant Sci. 2019. PMID:31681341. https://pmc.ncbi.nlm.nih.gov/articles/PMC6811654/"
+      ],
+      "evidenceLimits": [
+        "Direct Cannabis evidence is strong for clonal spread of important pathogens such as Fusarium and HLVd and for mechanical infectivity of HLVd sap. Exact fomite survival, transfer efficiency, infectious dose, and sanitation efficacy vary by pathogen, material, surface, product, and contact conditions."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-316-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-316-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-316-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-317",
+      "title": "Water, Media, and Facility Reservoirs",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-317.json",
+      "prompts": [
+        "For \"Water, Media, and Facility Reservoirs\", explain the mechanism behind this objective: Evaluate irrigation water, recirculated nutrient solution, growing media, benches, gutters, emitters, debris, and other facility niches as possible pathogen reservoirs while separating environmental detection from proven plant infection or outbreak source attribution. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A positive water test means every plant sharing the water is infected\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Map hydraulic connections, reservoirs, propagation tables, drainage return paths, media lots, benches, and plant movement before an outbreak so environmental results can be interpreted spatially. Build a verification plan using the lesson's record set (System map, Environmental sample, Plant correlation). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-317-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Evaluate irrigation water, recirculated nutrient solution, growing media, benches, gutters, emitters, debris, and other facility niches as possible pathogen reservoirs while separating environmental detection from proven plant infection or outbreak source attribution.",
+            "Use the lesson mechanism or workflow: Cannabis root and systemic pathogens can move through shared production environments. Fusarium and Pythium root pathogens are associated with diseased roots and can be dispersed by water, while HLVd has been detected in recirculated nutrient solution and experimentally shown to spread plant-to-plant through root infection in hydroponic Cannabis.",
+            "Select a discriminating observation or measurement: System map: Document water source, reservoirs, return lines, emitters, benches/tables, drainage, media lots, and which plant groups share each connection.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-317-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A positive water test means every plant sharing the water is infected: An environmental detection does not establish the infection status of every exposed individual.",
+            "Correct it using controlled lesson science: A reservoir is not the same as a confirmed outbreak source. Detection of pathogen DNA, RNA, spores, or propagules in water, media, or a facility surface establishes presence in the sampled location; source attribution requires compatible timing, organism identity, exposure pathways, and infected recipients.",
+            "Apply the stated transfer limit: Direct Cannabis evidence supports water-associated spread for important root pathogens and HLVd, but survival, infectious dose, sampling sensitivity, and reservoir importance are pathogen- and system-specific. Environmental nucleic-acid detection can persist without proving infectious viability.",
+            "Name a measurement that could distinguish the explanations: Environmental sample: Record exact location, material sampled, volume/area when relevant, date/time, collection method, assay, result, and controls."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-317-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Map hydraulic connections, reservoirs, propagation tables, drainage return paths, media lots, benches, and plant movement before an outbreak so environmental results can be interpreted spatially.",
+            "Record a baseline and the intervention with the same method: System map: Document water source, reservoirs, return lines, emitters, benches/tables, drainage, media lots, and which plant groups share each connection. | Environmental sample: Record exact location, material sampled, volume/area when relevant, date/time, collection method, assay, result, and controls. | Plant correlation: Link environmental detections to plant IDs, symptom/test status, onset dates, and upstream/downstream position without assuming causation.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Direct Cannabis evidence supports water-associated spread for important root pathogens and HLVd, but survival, infectious dose, sampling sensitivity, and reservoir importance are pathogen- and system-specific. Environmental nucleic-acid detection can persist without proving infectious viability."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Punja ZK, Scott C, Tso HH, Munz J, Buirs L. Transmission, Spread, Longevity and Management of Hop Latent Viroid. Plants. 2025;14(5):830. PMID:40094815. https://pmc.ncbi.nlm.nih.gov/articles/PMC11902214/",
+        "Punja ZK, et al. Challenges to Cannabis sativa Production from Pathogens and Microbes—The Role of Molecular Diagnostics and Bioinformatics. 2024. PMID:38203190. https://pmc.ncbi.nlm.nih.gov/articles/PMC10779078/"
+      ],
+      "evidenceLimits": [
+        "Direct Cannabis evidence supports water-associated spread for important root pathogens and HLVd, but survival, infectious dose, sampling sensitivity, and reservoir importance are pathogen- and system-specific. Environmental nucleic-acid detection can persist without proving infectious viability.",
+        "Environmental detection cannot independently establish transmission direction or individual infection status."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-317-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-317-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-317-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-318",
+      "title": "Postharvest Microbes and Mycotoxin Context",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-318.json",
+      "prompts": [
+        "For \"Postharvest Microbes and Mycotoxin Context\", explain the mechanism behind this objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A high total yeast and mold count proves mycotoxins are present\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Trace a high postharvest microbial result backward through flowering-room observations, harvest lot, drying location/method, trim equipment, storage container, handling events, and sampling history rather than assuming contamination occurred at one stage. Build a verification plan using the lesson's record set (Batch identity, Visible condition, Microbial assay). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-318-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret postharvest Cannabis microbial contamination, total yeast and mold results, toxigenic fungal detection, and mycotoxin testing as related but distinct quality and safety measurements, and trace contamination across preharvest, harvest, drying, trimming, storage, and analytical stages.",
+            "Use the lesson mechanism or workflow: Cannabis inflorescences carry a complex mycobiome that can include pathogens, epiphytes, endophytes, and postharvest molds. Frequently discussed genera include Aspergillus, Penicillium, Fusarium, Mucor, and other fungi, but detection frequency and health significance depend on species or strain, viability, abundance, analytical method, product type, and jurisdictional standards.",
+            "Select a discriminating observation or measurement: Batch identity: Record cultivar/genotype, source room/area, harvest date, lot/batch ID, drying and trimming locations, storage container, and processing dates.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-318-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A high total yeast and mold count proves mycotoxins are present: Aggregate microbial counts do not establish the presence or concentration of specific toxins.",
+            "Correct it using controlled lesson science: Microbial load and mycotoxin concentration are not interchangeable measurements. A culture count can be elevated without a tested mycotoxin being present, while detecting a toxigenic fungal taxon does not prove that it produced toxin in the sampled material. Mycotoxin claims require toxin-specific analytical evidence.",
+            "Apply the stated transfer limit: Cannabis-specific microbial and mycotoxin data are expanding, but organism-toxin relationships, strain-level toxigenicity, analytical-method comparability, and regulatory thresholds vary. Public content should distinguish organism identity, viability, abundance, toxin production, chemical quantification, and legal compliance.",
+            "Name a measurement that could distinguish the explanations: Visible condition: Record visible mold, discoloration, odor change, tissue breakdown, foreign material, and photographs separately from laboratory results."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-318-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Trace a high postharvest microbial result backward through flowering-room observations, harvest lot, drying location/method, trim equipment, storage container, handling events, and sampling history rather than assuming contamination occurred at one stage.",
+            "Record a baseline and the intervention with the same method: Batch identity: Record cultivar/genotype, source room/area, harvest date, lot/batch ID, drying and trimming locations, storage container, and processing dates. | Visible condition: Record visible mold, discoloration, odor change, tissue breakdown, foreign material, and photographs separately from laboratory results. | Microbial assay: Record laboratory, method, sample preparation, total yeast/mold or organism result, units, detection/quantitation limits where supplied, and regulatory criterion if applicable.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis-specific microbial and mycotoxin data are expanding, but organism-toxin relationships, strain-level toxigenicity, analytical-method comparability, and regulatory thresholds vary. Public content should distinguish organism identity, viability, abundance, toxin production, chemical quantification, and legal compliance."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Gwinn KD, Leung MCK, Stephens AB, Punja ZK. Fungal and mycotoxin contaminants in cannabis and hemp flowers: implications for consumer health and directions for further research. Front Microbiol. 2023. PMID:37928692. https://pubmed.ncbi.nlm.nih.gov/37928692/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Cannabis Products and Contaminant Detection: Critical Review of Regulatory Oversight and Analytical Methodologies. 2026. PMID:41952362. https://pubmed.ncbi.nlm.nih.gov/41952362/"
+      ],
+      "evidenceLimits": [
+        "Cannabis-specific microbial and mycotoxin data are expanding, but organism-toxin relationships, strain-level toxigenicity, analytical-method comparability, and regulatory thresholds vary. Public content should distinguish organism identity, viability, abundance, toxin production, chemical quantification, and legal compliance.",
+        "Microbial enumeration and toxin quantification require distinct analytical evidence."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-318-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-318-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-318-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-319",
+      "title": "Disease Resistance and Susceptibility",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-319.json",
+      "prompts": [
+        "For \"Disease Resistance and Susceptibility\", explain the mechanism behind this objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"A cultivar resistant to one disease is broadly disease-resistant\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Keep disease observations linked to exact genotype or accession identity rather than broad market labels such as indica, sativa, hemp, or hybrid. Build a verification plan using the lesson's record set (Genetic identity, Pathogen challenge, Disease phenotype). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-319-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Interpret disease resistance, tolerance, and susceptibility as genotype-by-pathogen-by-environment traits; use replicated Cannabis evidence without converting one resistant accession, locus, or trial into a universal cultivar claim.",
+            "Use the lesson mechanism or workflow: Cannabis genotypes vary substantially in disease susceptibility. Direct screening has documented large differences in powdery-mildew severity among Cannabis sativa germplasm, including entries with consistently low disease in replicated trials, and a 2026 Septoria study likewise found substantial susceptibility variation among accessions.",
+            "Select a discriminating observation or measurement: Genetic identity: Record cultivar/accession, source, propagation lot, and any verified pedigree or marker information relevant to the study.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-319-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: A cultivar resistant to one disease is broadly disease-resistant: Resistance is often specific to the infectious agent or variant studied.",
+            "Correct it using controlled lesson science: Resistance is pathogen specific. A genotype with low powdery-mildew severity should not be assumed resistant to Septoria, Botrytis, Fusarium, HLVd, BCTV, or another disease unless that interaction has been tested.",
+            "Apply the stated transfer limit: Cannabis resistance research is rapidly expanding but remains uneven across diseases. Powdery mildew and Septoria now have direct replicated germplasm evidence, while many other pathosystems have smaller datasets. Public claims should specify pathogen, genotype, trial conditions, endpoint, and whether resistance was replicated.",
+            "Name a measurement that could distinguish the explanations: Pathogen challenge: Record pathogen species/strain or population, inoculation/natural-exposure context, disease pressure, and confirmation method."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-319-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Keep disease observations linked to exact genotype or accession identity rather than broad market labels such as indica, sativa, hemp, or hybrid.",
+            "Record a baseline and the intervention with the same method: Genetic identity: Record cultivar/accession, source, propagation lot, and any verified pedigree or marker information relevant to the study. | Pathogen challenge: Record pathogen species/strain or population, inoculation/natural-exposure context, disease pressure, and confirmation method. | Disease phenotype: Use a defined incidence/severity scale, pathogen quantification where available, dates, plant stage, and assessor method.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Cannabis resistance research is rapidly expanding but remains uneven across diseases. Powdery mildew and Septoria now have direct replicated germplasm evidence, while many other pathosystems have smaller datasets. Public claims should specify pathogen, genotype, trial conditions, endpoint, and whether resistance was replicated."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Screening Diverse Cannabis sativa Germplasm for Resistance to Golovinomyces ambrosiae. Plant Disease. 2026. PMID:41319034. doi:10.1094/PDIS-07-25-1591-RE. https://pubmed.ncbi.nlm.nih.gov/41319034/",
+        "Schwartz JA, et al. Screening of Cannabis sativa Germplasm for Susceptibility to Septoria Leaf Spot. Plant Disease. 2026;110(5):1750-1756. PMID:40920100. doi:10.1094/PDIS-07-25-1367-RE. https://pubmed.ncbi.nlm.nih.gov/40920100/",
+        "Genetic Mapping, Identification, and Characterization of a Candidate Susceptibility Gene for Powdery Mildew in Cannabis sativa. Plant Disease. 2024. PMID:37750850. https://pubmed.ncbi.nlm.nih.gov/37750850/",
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/"
+      ],
+      "evidenceLimits": [
+        "Cannabis resistance research is rapidly expanding but remains uneven across diseases. Powdery mildew and Septoria now have direct replicated germplasm evidence, while many other pathosystems have smaller datasets. Public claims should specify pathogen, genotype, trial conditions, endpoint, and whether resistance was replicated."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-319-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-319-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-319-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    },
+    {
+      "lessonId": "THC-ENC-320",
+      "title": "Disease Incident Records and Eradication Review",
+      "canonicalFile": "content/encyclopedia/volume-16/lessons/thc-enc-320.json",
+      "prompts": [
+        "For \"Disease Incident Records and Eradication Review\", explain the mechanism behind this objective: Document a Cannabis disease incident from first signal through diagnosis, containment, source/pathway analysis, corrective action, verification, and closure so conclusions remain traceable and future crop cycles can test whether the problem truly recurred or was resolved. Which observation or measurement would best test whether that mechanism is operating in the real crop?",
+        "A learner claims, \"Removing all visibly sick plants proves the pathogen is eradicated\" Use the lesson's science and evidence limits to explain why that claim is unreliable, then name one observation or measurement that could separate the competing explanations.",
+        "Applied case — Open an incident record when a defined trigger is met, such as a confirmed high-consequence pathogen, unusual cluster, repeated unexplained losses, or a facility threshold established by the operating program. Build a verification plan using the lesson's record set (Incident header, Case map, Diagnostic evidence). What would you compare before and after the action, and what result would make you revise the original interpretation?"
+      ],
+      "rationales": [
+        {
+          "questionId": "THC-ENC-320-Q1",
+          "expectedReasoning": [
+            "Connect the answer to the controlled objective: Document a Cannabis disease incident from first signal through diagnosis, containment, source/pathway analysis, corrective action, verification, and closure so conclusions remain traceable and future crop cycles can test whether the problem truly recurred or was resolved.",
+            "Use the lesson mechanism or workflow: Disease incidents are easier to interpret when the evidence sequence is preserved: first symptom or positive test, case definition, plant and facility map, samples and results, suspected pathways, interventions, new cases over time, and final verification. Retrospective memory is much weaker than contemporaneous records.",
+            "Select a discriminating observation or measurement: Incident header: Record unique incident ID, discovery date/time, reporter, crop/room/field, genotype/lot, trigger, and current incident status.",
+            "State what result would support the interpretation and what result would weaken it."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-320-Q2",
+          "expectedReasoning": [
+            "Identify the shortcut being tested: Removing all visibly sick plants proves the pathogen is eradicated: Absence of visible symptoms does not establish elimination of an infectious agent.",
+            "Correct it using controlled lesson science: Accurate diagnosis is central to integrated disease management. Cannabis greenhouse guidance recommends identifying disease hot spots, recording affected plant locations, and using diagnostic testing when the causal pathogen is unclear. These records allow later comparison among crop cycles and can reveal recurring sources or seasonal patterns.",
+            "Apply the stated transfer limit: Incident management combines Cannabis-specific disease evidence with general greenhouse biosecurity and quality-record principles. The appropriate trigger, containment action, testing plan, closure criteria, and legal reporting obligation depend on the pathogen, production system, jurisdiction, crop value, and facility program.",
+            "Name a measurement that could distinguish the explanations: Case map: Define confirmed/probable/suspect/exposed/unaffected categories and maintain dated plant/location counts and maps as status changes."
+          ]
+        },
+        {
+          "questionId": "THC-ENC-320-Q3",
+          "expectedReasoning": [
+            "Frame the practical decision: Open an incident record when a defined trigger is met, such as a confirmed high-consequence pathogen, unusual cluster, repeated unexplained losses, or a facility threshold established by the operating program.",
+            "Record a baseline and the intervention with the same method: Incident header: Record unique incident ID, discovery date/time, reporter, crop/room/field, genotype/lot, trigger, and current incident status. | Case map: Define confirmed/probable/suspect/exposed/unaffected categories and maintain dated plant/location counts and maps as status changes. | Diagnostic evidence: Link sample IDs, tissues, assays, laboratories, results, negatives, retests, organism identity, and diagnostic confidence.",
+            "Compare like units, sampling positions, timing, and environmental context.",
+            "Revise the interpretation when the measured response conflicts with the proposed mechanism or falls outside this limit: Incident management combines Cannabis-specific disease evidence with general greenhouse biosecurity and quality-record principles. The appropriate trigger, containment action, testing plan, closure criteria, and legal reporting obligation depend on the pathogen, production system, jurisdiction, crop value, and facility program."
+          ]
+        }
+      ],
+      "sourceAnchors": [
+        "Buirs L, Punja ZK. Integrated Management of Pathogens and Microbes in Cannabis sativa L. under Greenhouse Conditions. Plants. 2024;13(6):786. PMID:38592798. Notes recording disease hot spots, diagnostic confirmation, sanitation, monitoring, and recurring crop-cycle risks. https://pmc.ncbi.nlm.nih.gov/articles/PMC10974757/",
+        "Penn State Extension. Assessing the Risk of Disease in Greenhouses. Updated 2025. Emphasizes scouting responsibility, treatment/environment records, records of recurring root/stem/cutting rots, damping-off, leaf spots, flower blights, and review of likely sources/resolution. https://extension.psu.edu/assessing-the-risk-of-disease-in-greenhouses",
+        "University of Missouri Extension. Plant Biosecurity Preparedness Plan for U.S. Agricultural Producers. Emphasizes operation maps/records, scouting, risk assessment, response procedures, mitigation, drills, and plan revision. https://extension.missouri.edu/publications/mp745"
+      ],
+      "evidenceLimits": [
+        "Incident management combines Cannabis-specific disease evidence with general greenhouse biosecurity and quality-record principles. The appropriate trigger, containment action, testing plan, closure criteria, and legal reporting obligation depend on the pathogen, production system, jurisdiction, crop value, and facility program."
+      ],
+      "reviewInput": {
+        "decision": null,
+        "reviewerId": null,
+        "reviewerName": null,
+        "reviewedAt": null,
+        "reviewNotes": null,
+        "taughtByLesson": null,
+        "reasoningAccuracy": null,
+        "misconceptionHandling": null,
+        "measurementAlignment": null,
+        "evidenceBoundaryAlignment": null
+      },
+      "questionReviews": [
+        {
+          "questionId": "THC-ENC-320-Q1",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-320-Q2",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        },
+        {
+          "questionId": "THC-ENC-320-Q3",
+          "reviewInput": {
+            "decision": null,
+            "reviewerId": null,
+            "reviewedAt": null,
+            "reviewNotes": null,
+            "reasoningAccuracy": null,
+            "alignmentWithPrompt": null,
+            "evidenceBoundaryAlignment": null
+          }
+        }
+      ]
+    }
+  ]
+}

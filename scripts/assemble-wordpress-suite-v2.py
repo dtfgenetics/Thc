@@ -8,7 +8,7 @@ import sys
 # Canonical SHA-256 of the executable v2 deployer after the long-lived guarded
 # source normalizations below. Customer-shell release adjustments are applied
 # only after this base hash passes and each adjustment must match exactly once.
-EXPECTED_SHA256 = "ce032fd96fa576bd4f485f22eedf7209fa444bd784bcb6acea2af7216446a34b"
+EXPECTED_SHA256 = "479252d39c24435f69d56daede14bf91a91532dd150b392b89bdad9df700b95c"
 PART_DIR = pathlib.Path(__file__).resolve().parent / "wordpress-suite-v2"
 OUTPUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "deploy-public-suite-via-wordpress-v2.mjs")
 
