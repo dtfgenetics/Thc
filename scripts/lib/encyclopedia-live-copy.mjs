@@ -1,5 +1,6 @@
 import { splitMisconceptionPair } from './encyclopedia-copy-pair.mjs';
 import { prose } from './encyclopedia-instructional-depth.mjs';
+import { hasArticle, inline } from './encyclopedia-article.mjs';
 
 const namedEntities = {
   amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',
@@ -59,6 +60,16 @@ export function canonicalContentDefects(lesson,text) {
     const needle=normalizeLessonCopy(value);
     if(needle&&!haystack.includes(needle))missing.push(id);
   };
+  // Article pages show the article text in place of the lesson worksheet.
+  if(hasArticle(lesson)){
+    const shown=value=>visibleLessonText(inline(value));
+    lesson.article.lead.forEach((p,i)=>check(shown(p),'article-lead-'+(i+1)+'-missing'));
+    for(const section of lesson.article.sections) section.blocks.forEach((block,i)=>{
+      for(const value of block.p?[block.p]:block.ul||[]) check(shown(value),'article-'+section.id+'-'+(i+1)+'-missing');
+    });
+    lesson.article.references.forEach(r=>check(shown(r.text),'article-reference-'+r.n+'-missing'));
+    return missing;
+  }
   for(const [index,paragraph] of (Array.isArray(lesson.coreScience)?lesson.coreScience:[]).entries()){
     check(paragraph,'core-science-'+(index+1)+'-missing');
   }
