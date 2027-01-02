@@ -1,5 +1,6 @@
 // Shared static directory renderer; no browser JS required.
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,6 +37,27 @@ export async function loadDirectoryPresentation({ root = repositoryRoot, assetRo
   }
   if (directory.home.some(tile => !tile.artwork)) throw new Error('Every homepage tile requires assigned artwork');
   return { registry, directory, artwork };
+}
+
+export async function rebaseWordPressDirectoryArtwork(html, {root = repositoryRoot} = {}) {
+  const refs = [...html.matchAll(/\bsrc=(["'])\/directory-artwork\/([a-z0-9-]+)\.webp\1/g)];
+  if (!refs.length) return html;
+  const map = JSON.parse(await readFile(join(root, 'data/directory-wordpress-media.json'), 'utf8'));
+  const resolved = new Map();
+  for (const [, , key] of refs) {
+    if (resolved.has(key)) continue;
+    const entry = map[key];
+    if (!entry || typeof entry.path !== 'string' || !/^\/wp-content\/uploads\/\d{4}\/\d{2}\/dtf-directory-[a-z0-9-]+\.webp$/.test(entry.path) ||
+        !entry.path.endsWith('/dtf-directory-' + key + '.webp') || !/^[a-f0-9]{64}$/.test(entry.sha256 || '')) {
+      throw new Error('Missing or invalid WordPress directory media: ' + key);
+    }
+    const bytes = await readFile(join(root, 'site/public-route-patch/directory-artwork', key + '.webp'));
+    if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+      throw new Error('WordPress directory media does not match canonical artwork: ' + key);
+    }
+    resolved.set(key, entry.path);
+  }
+  return html.replace(/\bsrc=(["'])\/directory-artwork\/([a-z0-9-]+)\.webp\1/g, (_, quote, key) => 'src=' + quote + resolved.get(key) + quote);
 }
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
