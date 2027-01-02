@@ -131,7 +131,7 @@ jobs:
           ! grep -Fq 'style="' "$high_land"
           # Only unreleased candidates require holding-page markup.
           # Packaged Ganjumanji and THC RPG retain their separate bundle checks.
-          for slug in weedopolis crossword who-took-it; do
+          for slug in weedopolis who-took-it; do
             page="site/public-route-patch/games/$slug/index.html"
             test -s "$page"
             grep -Fq 'href="/games/dtf-route.css"' "$page"
@@ -139,14 +139,14 @@ jobs:
             grep -Fq 'class="route-placeholder-card"' "$page"
             ! grep -Fq '<style>' "$page"
           done
-          for slug in weedopolis crossword who-took-it; do
+          for slug in weedopolis who-took-it; do
             grep -Fq 'data-route-state="candidate"' "site/public-route-patch/games/$slug/index.html"
           done
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('site/public-route-patch/games/index.html', 'utf8');
           const cards = html.split('<article').slice(1).map((chunk) => '<article' + chunk.split('</article>')[0] + '</article>');
-          for (const slug of ['weedopolis','crossword','who-took-it']) {
+          for (const slug of ['weedopolis','who-took-it']) {
             const card = cards.find((article) =>
               article.includes('data-release-state="candidate"')
               && article.includes('href="/games/' + slug + '/"')
@@ -154,6 +154,14 @@ jobs:
             if (!card) throw new Error('Candidate game card is missing for ' + slug);
             if (/Play now|>Play [^<]*→/.test(card)) throw new Error('Candidate game is still advertised as playable: ' + slug);
             if (!/Release candidate/.test(card)) throw new Error('Candidate status label missing for ' + slug);
+          }
+          const crossword = cards.find((article) => article.includes('href="/games/crossword/"'));
+          if (!crossword) throw new Error('Playable Crossword card is missing');
+          if (!/Play now/.test(crossword) || !/Play Crossword/.test(crossword)) {
+            throw new Error('THC Daily Crossword must be advertised as a playable public route');
+          }
+          if (/Release candidate|View Crossword status/.test(crossword)) {
+            throw new Error('THC Daily Crossword is still advertised as a release candidate');
           }
           NODE
 
