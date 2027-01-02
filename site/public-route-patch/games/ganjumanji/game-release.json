@@ -1,0 +1,34 @@
+{
+  "id": "ganjumanji",
+  "title": "Ganjumanji: The Lost Grower's Temple",
+  "route": "/games/ganjumanji/",
+  "runtime": "phaser-vite-typescript",
+  "status": "production-candidate",
+  "version": "0.4.1",
+  "players": "1",
+  "input": ["keyboard", "touch"],
+  "campaign": {
+    "regions": 5,
+    "relicSeeds": 10,
+    "saveVersion": 5,
+    "pressureCurve": [9, 7, 5, 6, 5]
+  },
+  "features": [
+    "five-region campaign",
+    "separate autosave and safe-checkpoint recovery",
+    "versioned save migration",
+    "mid-campaign max-health progression",
+    "exact surge countdown",
+    "resin wards",
+    "expedition kits",
+    "guardian encounters",
+    "sanctuary healing",
+    "escalating regional surge pressure",
+    "campaign solvability validation",
+    "persistent best-run records",
+    "desktop and mobile controls",
+    "responsive low-chrome HUD and field journal",
+    "win and loss results",
+    "progressive audio cues"
+  ]
+}
